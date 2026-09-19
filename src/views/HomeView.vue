@@ -30,27 +30,53 @@
               <h2 class="section-main-title">{{ t.pillars.title }}</h2>
               <p class="section-sub-title">{{ t.pillars.subtitle }}</p>
             </div>
-            <div class="pillars-grid-cards">
-              <div v-for="pillar in t.pillars.list" :key="pillar.id" class="pillar-card">
-                <div class="pillar-card-img-wrap">
-                  <img :src="pillar.image" :alt="pillar.titleKhmer" class="pillar-img" />
-                  <span class="pillar-num-badge">{{ pillar.number }}</span>
+            
+            <div class="pillars-showcase-list">
+              <article 
+                v-for="pillar in t.pillars.list" 
+                :key="pillar.id" 
+                :class="['pillar-showcase-card', `pillar-theme-${pillar.id}`]"
+              >
+                <!-- Image with subtle overlay and number badge -->
+                <div class="pillar-showcase-media">
+                  <img :src="pillar.image" :alt="pillar.titleKhmer" class="pillar-showcase-img" />
+                  <div class="pillar-showcase-badge">
+                    <span class="badge-num">{{ pillar.number }}</span>
+                  </div>
                 </div>
-                <div class="pillar-card-content">
-                  <h4 class="pillar-title-main">{{ lang === 'km' ? pillar.titleKhmer : pillar.titleEng }}</h4>
-                  <h5 class="pillar-title-sub">{{ lang === 'km' ? pillar.titleEng : pillar.titleKhmer }}</h5>
-                  <p class="pillar-desc">{{ pillar.desc }}</p>
-                  <ul class="pillar-feature-bullets">
-                    <li v-for="(feat, idx) in pillar.features.slice(0, 2)" :key="idx">
-                      <CheckCircle2 size="13" /> <span>{{ feat }}</span>
-                    </li>
-                  </ul>
-                  <router-link :to="getPillarRoute(pillar.id)" class="pillar-card-btn">
-                    <span>{{ lang === 'km' ? 'ព័ត៌មានលម្អិត' : 'Learn More' }}</span>
-                    <ArrowRight size="12" />
-                  </router-link>
+
+                <!-- Content Area -->
+                <div class="pillar-showcase-body">
+                  <div class="pillar-showcase-head">
+                    <div class="pillar-title-wrap">
+                      <div class="pillar-icon-box">
+                        <component :is="getPillarIcon(pillar.id)" size="18" />
+                      </div>
+                      <div>
+                        <h3 class="pillar-main-name">{{ lang === 'km' ? pillar.titleKhmer : pillar.titleEng }}</h3>
+                        <span class="pillar-sub-name">{{ lang === 'km' ? pillar.titleEng : pillar.titleKhmer }}</span>
+                      </div>
+                    </div>
+
+                    <router-link :to="getPillarRoute(pillar.id)" class="pillar-detail-btn">
+                      <span>{{ lang === 'km' ? 'ព័ត៌មានលម្អិត' : 'Learn More' }}</span>
+                      <ArrowRight size="14" />
+                    </router-link>
+                  </div>
+
+                  <p class="pillar-summary-text">{{ pillar.desc }}</p>
+
+                  <!-- Highlights Grid -->
+                  <div class="pillar-features-box">
+                    <div class="features-grid-items">
+                      <div v-for="(feat, idx) in pillar.features.slice(0, 2)" :key="idx" class="feature-bullet-item">
+                        <CheckCircle2 size="15" class="bullet-check-ico" />
+                        <span class="feature-text">{{ feat }}</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              </div>
+              </article>
             </div>
           </section>
 
@@ -162,7 +188,10 @@ import {
   Quote, 
   CheckCircle2, 
   Sparkles, 
-  ShoppingBag 
+  ShoppingBag,
+  HeartHandshake,
+  Briefcase,
+  Home as HomeIcon
 } from 'lucide-vue-next';
 
 const { t, lang, openInquiryModal } = useLanguage();
@@ -172,6 +201,13 @@ const getPillarRoute = (id) => {
   if (id === 'careers') return '/pillars/great-careers';
   if (id === 'families') return '/pillars/wonderful-families';
   return '/pillars';
+};
+
+const getPillarIcon = (id) => {
+  if (id === 'couples') return HeartHandshake;
+  if (id === 'careers') return Briefcase;
+  if (id === 'families') return HomeIcon;
+  return Sparkles;
 };
 </script>
 
@@ -235,118 +271,194 @@ const getPillarRoute = (id) => {
   flex-shrink: 0;
 }
 
-/* 3 Pillars Grid */
-.pillars-grid-cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+/* 3 Pillars Modern Showcase */
+.pillars-showcase-list {
+  display: flex;
+  flex-direction: column;
   gap: 16px;
 }
 
-.pillar-card {
-  border: none;
-  border-radius: var(--radius-sm);
-  overflow: hidden;
+.pillar-showcase-card {
+  display: grid;
+  grid-template-columns: 190px 1fr;
   background: #ffffff;
-  box-shadow: 0 4px 16px rgba(0, 45, 92, 0.06);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  display: flex;
-  flex-direction: column;
+  border-radius: var(--radius-md, 10px);
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.pillar-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(0, 45, 92, 0.12);
+.pillar-showcase-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 45, 92, 0.09);
+  border-color: #cbd5e1;
 }
 
-.pillar-card-img-wrap {
+.pillar-showcase-media {
   position: relative;
-  height: 120px;
+  overflow: hidden;
+  background: #0f172a;
+  min-height: 160px;
 }
 
-.pillar-img {
+.pillar-showcase-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.4s ease;
+  opacity: 0.95;
 }
 
-.pillar-num-badge {
+.pillar-showcase-card:hover .pillar-showcase-img {
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+.pillar-showcase-badge {
   position: absolute;
-  top: 8px;
-  right: 8px;
-  background: var(--primary-dark);
+  top: 10px;
+  left: 10px;
+  background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-dark) 100%);
   color: var(--accent-gold);
   font-weight: 800;
-  font-size: 0.85rem;
-  padding: 2px 8px;
-  border-radius: 3px;
-  border: none;
+  font-size: 0.82rem;
+  padding: 3px 9px;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  letter-spacing: 0.5px;
 }
 
-.pillar-card-content {
-  padding: 14px;
+.pillar-showcase-body {
+  padding: 16px 18px;
   display: flex;
   flex-direction: column;
-  flex: 1;
+  justify-content: space-between;
+  gap: 10px;
 }
 
-.pillar-title-main {
-  color: var(--primary-blue);
-  font-size: 1.05rem;
-  font-weight: 700;
+.pillar-showcase-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
-.pillar-title-sub {
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  margin-bottom: 6px;
-  font-weight: 500;
-}
-
-.pillar-desc {
-  font-size: 0.88rem;
-  color: #475569;
-  line-height: 1.55;
-  margin-bottom: 10px;
-  flex: 1;
-}
-
-.pillar-feature-bullets {
-  list-style: none;
-  margin-bottom: 12px;
-}
-
-.pillar-feature-bullets li {
+.pillar-title-wrap {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.85rem;
-  color: #334155;
-  margin-bottom: 4px;
-  line-height: 1.4;
+  gap: 10px;
 }
 
-.pillar-feature-bullets svg {
-  color: #16a34a;
-  flex-shrink: 0;
-}
-
-.pillar-card-btn {
+.pillar-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+}
+
+.pillar-theme-couples .pillar-icon-box {
+  background: #fff1f2;
+  color: #e11d48;
+}
+
+.pillar-theme-careers .pillar-icon-box {
+  background: #f0fdf4;
+  color: #0d9488;
+}
+
+.pillar-theme-families .pillar-icon-box {
+  background: #fffbeb;
+  color: #d97706;
+}
+
+.pillar-main-name {
+  color: var(--primary-blue);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0;
+}
+
+.pillar-sub-name {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-top: 1px;
+}
+
+.pillar-detail-btn {
+  display: inline-flex;
+  align-items: center;
   gap: 6px;
   background: #f1f5f9;
   color: var(--primary-blue);
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  padding: 7px;
-  border-radius: 3px;
-  transition: background-color 0.2s ease;
+  padding: 6px 14px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
-.pillar-card-btn:hover {
+.pillar-detail-btn:hover {
   background: var(--primary-blue);
-  color: #fff;
+  color: #ffffff;
+}
+
+.pillar-summary-text {
+  font-size: 0.92rem;
+  color: #334155;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.pillar-features-box {
+  background: #f8fafc;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #f1f5f9;
+}
+
+.features-grid-items {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px 14px;
+}
+
+.feature-bullet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 0.84rem;
+  color: #1e293b;
+  line-height: 1.5;
+}
+
+.bullet-check-ico {
+  color: #16a34a;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+@media (max-width: 900px) {
+  .pillar-showcase-card {
+    grid-template-columns: 1fr;
+  }
+  
+  .pillar-showcase-media {
+    height: 160px;
+    min-height: 160px;
+  }
+  
+  .features-grid-items {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Revenue Streams */

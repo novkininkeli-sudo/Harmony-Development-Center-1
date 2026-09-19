@@ -217,7 +217,7 @@ export const siteData = {
         {
           id: "couples",
           number: "01",
-          titleKhmer: "គូជីវិតឥតកាត់ថ្លៃបាន",
+          titleKhmer: "គូស្នេហ៍",
           titleEng: "Priceless Couples",
           icon: "HeartHandshake",
           image: "/images/image1.jpg",
@@ -308,7 +308,7 @@ export const siteData = {
       items: [
         {
           id: 1,
-          name: "សៀវភៅ «កសាងគូជីវិតឥតកាត់ថ្លៃបាន»",
+          name: "សៀវភៅ «កសាងគូស្នេហ៍»",
           category: "សៀវភៅ",
           price: "$18.00",
           image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=400&q=80",
@@ -515,7 +515,7 @@ export const siteData = {
       mainEvents: [
         {
           id: 1,
-          title: "សន្និសីទប្រចាំឆ្នាំ «គ្រួសាររុងរឿង និងគូជីវិតឥតកាត់ថ្លៃបាន ២០២៦»",
+          title: "សន្និសីទប្រចាំឆ្នាំ «គ្រួសាររុងរឿង និងគូស្នេហ៍ ២០២៦»",
           date: "ថ្ងៃទី ២៥ ខែ តុលា ឆ្នាំ ២០២៦",
           time: "08:00 AM - 05:00 PM",
           location: "សាលសន្និសីទធំ កោះស្លាកែត HDC",

@@ -84,7 +84,7 @@
               <span>{{ lang === 'km' ? '២. គោលបំណង' : '2. Purpose & Mission' }}</span>
             </router-link>
             <router-link to="/overview/vmg" class="drawer-sub-link" @click="onNavClick">
-              <span>{{ lang === 'km' ? '៣. ចក្ខុវិស័យ (VMG)' : '3. Vision, Mission & Goal' }}</span>
+              <span>{{ lang === 'km' ? '៣. ចក្ខុវិស័យ និងបេសកកម្ម' : '3. Vision, Mission & Goal' }}</span>
             </router-link>
             <router-link to="/overview/core-values" class="drawer-sub-link" @click="onNavClick">
               <span>{{ lang === 'km' ? '៤. គុណតម្លៃស្នូល' : '4. Core Values' }}</span>
@@ -109,13 +109,13 @@
           </router-link>
           <div class="drawer-group-sublinks">
             <router-link to="/pillars/priceless-couples" class="drawer-sub-link" @click="onNavClick">
-              <span>{{ lang === 'km' ? '១. គូជីវិតឥតគណនា (Priceless Couples)' : '1. Priceless Couples' }}</span>
+              <span>{{ lang === 'km' ? '១. គូជីវិតឥតគណនា' : '1. Priceless Couples' }}</span>
             </router-link>
             <router-link to="/pillars/great-careers" class="drawer-sub-link" @click="onNavClick">
-              <span>{{ lang === 'km' ? '២. អាជីពឆ្នើម (Great Careers)' : '2. Great Careers' }}</span>
+              <span>{{ lang === 'km' ? '២. អាជីពឆ្នើម' : '2. Great Careers' }}</span>
             </router-link>
             <router-link to="/pillars/wonderful-families" class="drawer-sub-link" @click="onNavClick">
-              <span>{{ lang === 'km' ? '៣. គ្រួសាររុងរឿង (Wonderful Families)' : '3. Wonderful Families' }}</span>
+              <span>{{ lang === 'km' ? '៣. គ្រួសាររុងរឿង' : '3. Wonderful Families' }}</span>
             </router-link>
           </div>
         </div>
@@ -150,7 +150,7 @@
           <router-link to="/merchandise" class="drawer-direct-link" @click="onNavClick">
             <div class="item-left">
               <ShoppingBag size="15" class="item-icon gold" />
-              <span class="item-title">D. {{ lang === 'km' ? 'ទំនិញ HDC (Merchandise)' : 'Merchandise Store' }}</span>
+              <span class="item-title">D. {{ lang === 'km' ? 'ទំនិញ HDC' : 'Merchandise Store' }}</span>
             </div>
             <ChevronRight size="13" class="arrow-icon" />
           </router-link>
@@ -197,9 +197,9 @@
             <span class="group-title-text">G. {{ lang === 'km' ? 'កញ្ចប់សេវាកម្ម' : 'Package Products' }}</span>
           </router-link>
           <div class="drawer-group-sublinks">
-            <router-link to="/packages/micro-wedding" class="drawer-sub-link" @click="onNavClick"><span>{{ lang === 'km' ? '១. អាពាហ៍ពិពាហ៍ខ្នាតតូច (Micro Wedding)' : '1. Micro Wedding' }}</span></router-link>
-            <router-link to="/packages/transforming-life" class="drawer-sub-link" @click="onNavClick"><span>{{ lang === 'km' ? '២. កែប្រែជីវិត (Transforming Life)' : '2. Transforming Life' }}</span></router-link>
-            <router-link to="/packages/parenting" class="drawer-sub-link" @click="onNavClick"><span>{{ lang === 'km' ? '៣. ភាពជាឪពុកម្តាយ (Parenting)' : '3. Positive Parenting' }}</span></router-link>
+            <router-link to="/packages/micro-wedding" class="drawer-sub-link" @click="onNavClick"><span>{{ lang === 'km' ? '១. អាពាហ៍ពិពាហ៍ខ្នាតតូច' : '1. Micro Wedding' }}</span></router-link>
+            <router-link to="/packages/transforming-life" class="drawer-sub-link" @click="onNavClick"><span>{{ lang === 'km' ? '២. កែប្រែជីវិត' : '2. Transforming Life' }}</span></router-link>
+            <router-link to="/packages/parenting" class="drawer-sub-link" @click="onNavClick"><span>{{ lang === 'km' ? '៣. ភាពជាឪពុកម្តាយ' : '3. Positive Parenting' }}</span></router-link>
           </div>
         </div>
 

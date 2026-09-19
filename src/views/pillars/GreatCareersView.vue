@@ -20,14 +20,10 @@
       <section class="content-box">
         <div class="pillar-hero-banner">
           <img :src="currentPillar.image" :alt="lang === 'km' ? currentPillar.titleKhmer : currentPillar.titleEng" class="hero-image" />
-          <div class="hero-overlay">
-            <span class="hero-tag">{{ lang === 'km' ? 'សសរស្តម្ភទី ០២' : 'Pillar 02' }}</span>
-            <h2>{{ lang === 'km' ? currentPillar.titleKhmer : currentPillar.titleEng }}</h2>
-            <p>{{ currentPillar.desc }}</p>
-          </div>
         </div>
 
         <div class="pillar-details-section">
+          <p class="pillar-intro-text">{{ currentPillar.desc }}</p>
           <div class="detail-header">
             <Briefcase size="20" class="header-icon" />
             <h3>{{ lang === 'km' ? 'សេវាកម្ម និងកម្មវិធីលម្អិត' : 'Services & Programs' }}</h3>
@@ -92,47 +88,27 @@ const currentPillar = computed(() => {
 }
 .pillar-hero-banner {
   position: relative;
-  height: 280px;
+  height: 300px;
   border-radius: var(--radius-sm);
   overflow: hidden;
   margin-bottom: 24px;
+  border: 1px solid var(--border-color);
 }
 .hero-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, rgba(10, 25, 47, 0.9) 0%, rgba(10, 25, 47, 0.3) 100%);
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  color: #fff;
-}
-.hero-tag {
-  align-self: flex-start;
-  background: var(--accent-gold);
-  color: #fff;
-  font-size: 0.75rem;
-  font-weight: 800;
-  padding: 4px 10px;
-  border-radius: 4px;
-  margin-bottom: 8px;
-}
-.hero-overlay h2 {
-  font-size: 1.5rem;
-  margin-bottom: 6px;
-  color: #fff;
-}
-.hero-overlay p {
-  font-size: 0.9rem;
-  opacity: 0.9;
-  max-width: 650px;
-  margin: 0;
-  line-height: 1.5;
+.pillar-intro-text {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--text-color);
+  margin-bottom: 24px;
+  background: var(--bg-hover);
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  border-left: 4px solid var(--accent-gold);
 }
 .features-grid {
   display: grid;

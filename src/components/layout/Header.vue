@@ -11,7 +11,7 @@
       </router-link>
     </div>
 
-    <!-- 3 Campus/Facility Image Showcase Cards -->
+    <!-- 3 Campus/Facility Image Showcase Cards (Pure Cards Without Text) -->
     <div class="beltei-large-campuses-section">
       <div class="container">
         <div class="large-campuses-grid">
@@ -113,11 +113,11 @@ const campusCards = [
   width: 100%;
   height: 220px;
   background: #ffffff;
-  border: none;
+  border: 1.5px solid var(--accent-gold, #e5a91b);
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 4px 16px rgba(0, 45, 92, 0.12);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   display: block;
   text-decoration: none;
   box-sizing: border-box;
@@ -125,7 +125,8 @@ const campusCards = [
 
 .beltei-card-frame:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0, 45, 92, 0.2);
+  box-shadow: 0 8px 24px rgba(229, 169, 27, 0.25);
+  border-color: #f59e0b;
 }
 
 .card-building-img {

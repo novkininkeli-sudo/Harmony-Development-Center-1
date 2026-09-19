@@ -21,7 +21,7 @@
           <router-link to="/pillars/priceless-couples" class="sub-nav-card">
             <HeartHandshake size="22" class="card-ico" />
             <div class="card-info">
-              <strong>{{ lang === 'km' ? '១. គូជីវិតឥតគណនា' : '1. Priceless Couples' }}</strong>
+              <strong>{{ lang === 'km' ? '១. គូស្នេហ៍' : '1. Priceless Couples' }}</strong>
               <small>{{ lang === 'km' ? 'Priceless Couples' : 'Matchmaking & Pre-marital' }}</small>
             </div>
           </router-link>
