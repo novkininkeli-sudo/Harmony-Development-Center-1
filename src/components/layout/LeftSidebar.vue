@@ -4,7 +4,7 @@
     <div class="sidebar-card nav-sidebar-box">
       <div class="sidebar-card-header">
         <Menu size="16" style="flex-shrink: 0;" />
-        <h4 class="nav-header-title">{{ lang === 'km' ? 'មាតិកាស្ថាប័ន' : 'INSTITUTIONAL DIRECTORY' }}</h4>
+        <h4 class="nav-header-title">{{ lang === 'km' ? 'មាតិកា' : 'HDC DIRECTORY' }}</h4>
       </div>
 
       <div class="sidebar-card-body nav-body-padding">
@@ -33,7 +33,7 @@
                 <span>{{ lang === 'km' ? '២. គោលបំណង' : '2. Purpose & Mission' }}</span>
               </router-link>
               <router-link to="/overview/vmg" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '៣. ចក្ខុវិស័យ និងបេសកកម្ម' : '3. Vision, Mission & Goal' }}</span>
+                <span>{{ lang === 'km' ? '៣. ចក្ខុវិស័យ បេសកកម្ម និងគោលដៅ' : '3. Vision, Mission & Goals' }}</span>
               </router-link>
               <router-link to="/overview/core-values" class="acc-sub-link">
                 <span>{{ lang === 'km' ? '៤. គុណតម្លៃស្នូល' : '4. Core Values' }}</span>

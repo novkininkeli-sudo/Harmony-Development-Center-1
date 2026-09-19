@@ -122,9 +122,9 @@ export const siteData = {
       },
       vmg: {
         title: "ចក្ខុវិស័យ បេសកកម្ម និងគោលដៅ (VMG)",
-        vision: "ក្លាយជាមជ្ឈមណ្ឌលអភិវឌ្ឍន៍ធនធានមនុស្ស គ្រួសារ និងអាជីពឈានមុខគេបង្អស់នៅកម្ពុជា និងក្នុងតំបន់អាស៊ីអាគ្នេយ៍។",
-        mission: "ផ្តល់ការបណ្តុះបណ្តាលគុណភាពខ្ពស់ ការប្រឹក្សាស៊ីជម្រៅ សេវាកម្មផ្គូផ្គងដៃគូជីវិត និងការកសាងបណ្តាញទំនាក់ទំនងប្រកបដោយទំនុកចិត្ត និងនិរន្តរភាព។",
-        goal: "ជួយឱ្យបុគ្គលយ៉ាងហោច ១០០,០០០ នាក់ទទួលបានការផ្លាស់ប្តូរជីវិតជាវិជ្ជមាន កសាងគូស្រករគំរូរាប់ពាន់គូ និងលើកកម្ពស់សេដ្ឋកិច្ចគ្រួសារ។",
+        vision: "ក្លាយជាមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនាដំបូង និង ឈានមុខគេនៅក្នុងប្រទេសកម្ពុជា ដើម្បីលើកកំពស់ភាពសុខដុមរមនាសំរាប់មនុស្សជាតិ។",
+        mission: "ផ្តល់នូវកម្មវិធីអភិវឌ្ឍន៍ ការបណ្តុះបណ្តាល ការប្រឹក្សាយោបល់ ការស្រាវជ្រាវ និងកិច្ចសហប្រតិបត្តិការយុទ្ធសាស្រ្តប្រកបដោយវិជ្ជាជីវៈ ដើម្បីលើកកំពស់ភាពសុខដុមរមនា ភាពជាអ្នកដឹកនាំ សុខុមាលភាព និងការអភិវឌ្ឍប្រកបដោយចីរភាព សំរាប់បុគ្គល គ្រួសារ សហគមន៍ សង្គម និងរួមចំណែកដល់ការរីកចំរើនរបស់ប្រទេសជាតិ។",
+        goal: "កសាងគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា អោយក្លាយជាមជ្ឈមណ្ឌលសំរាប់ការអភិវឌ្ឍជីវិតប្រកបដោយគុណភាព និងទំនាក់ទំនងដែលបង្កើតឥទ្ធិពលវិជ្ជមានយូរអង្វែងដល់បុគ្គល គ្រួសារ និងសង្គមព្រមទាំងពង្រីកការទទួលស្គាល់ទៅកាន់តំបន់ និងពិភពលោក។",
       },
       coreValues: {
         title: "គុណតម្លៃស្នូល (Core Values)",
@@ -694,10 +694,10 @@ export const siteData = {
         slogan: "Strong couples, thriving careers, prosperous families, and harmonious communities.",
       },
       vmg: {
-        title: "Mission, Vision, and Goal (VMG)",
-        vision: "To be the premier Human, Family, and Career Development Center in Cambodia and Southeast Asia.",
-        mission: "Delivering high-caliber training, deep clinical counselling, trusted matchmaking, and sustainable networking platforms.",
-        goal: "Positively transform the lives of over 100,000 individuals, nurture thousands of exemplary couples, and elevate family well-being.",
+        title: "Vision, Mission, and Goals (VMG)",
+        vision: "To become Cambodia’s first and leading Harmony Development Center, dedicated to advancing harmony for humanity.",
+        mission: "To serve as a leading professional platform for development, training, advisory services, research, and strategic collaboration, dedicated to advancing harmony, leadership, wellbeing, and sustainable development for individuals, families, communities, and society, while contributing to the sustainable progress and prosperity of Cambodia.",
+        goal: "To establish Kou PrenGPret Harmony Development Center as a leading center for quality-of-life enhancement and meaningful relationships, generating a lasting positive impact on individuals, families, and society while achieving regional and global recognition.",
       },
       coreValues: {
         title: "Core Values",

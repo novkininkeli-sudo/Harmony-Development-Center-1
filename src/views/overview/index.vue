@@ -36,7 +36,7 @@
           <router-link to="/overview/vmg" class="sub-nav-card">
             <Compass size="20" class="card-ico" />
             <div class="card-info">
-              <strong>{{ lang === 'km' ? '៣. ចក្ខុវិស័យ (VMG)' : '3. Mission, Vision, Goal' }}</strong>
+              <strong>{{ lang === 'km' ? '៣. ចក្ខុវិស័យ បេសកកម្ម និងគោលដៅ' : '3. Vision, Mission & Goals' }}</strong>
               <small>{{ lang === 'km' ? 'ចក្ខុវិស័យ បេសកកម្ម គោលដៅ' : 'Vision, Mission, Goal' }}</small>
             </div>
           </router-link>
