@@ -433,32 +433,12 @@
   width: 100%;
 }
 
-/* Sidebars (Fixed / Sticky so they stay in place and don't move when scrolling) */
+/* Sidebars (Full height display, natural page scrolling) */
 .sidebar-panel {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  position: sticky;
-  top: 15px;
-  align-self: start;
-  max-height: calc(100vh - 30px);
-  overflow-y: auto;
-  overflow-x: hidden;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(8, 59, 102, 0.2) transparent;
-}
-
-.sidebar-panel::-webkit-scrollbar {
-  width: 4px;
-}
-
-.sidebar-panel::-webkit-scrollbar-thumb {
-  background: rgba(8, 59, 102, 0.25);
-  border-radius: 4px;
-}
-
-.sidebar-panel::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-gold);
+  width: 100%;
 }
 
 .sidebar-card {
