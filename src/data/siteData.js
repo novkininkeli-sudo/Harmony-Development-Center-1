@@ -217,7 +217,7 @@ export const siteData = {
         {
           id: "couples",
           number: "01",
-          titleKhmer: "គូជីវិតឥតគណនា",
+          titleKhmer: "គូជីវិតឥតកាត់ថ្លៃបាន",
           titleEng: "Priceless Couples",
           icon: "HeartHandshake",
           image: "/images/image1.jpg",
