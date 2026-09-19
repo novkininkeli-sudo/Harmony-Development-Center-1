@@ -1,0 +1,554 @@
+<template>
+  <div class="container page-layout-grid">
+    <LeftSidebar />
+
+    <main class="main-content-pane">
+      <!-- Page Breadcrumb & Title Header -->
+      <div class="content-box">
+        <div class="breadcrumb-trail">
+          <router-link to="/">{{ t.nav.home }}</router-link>
+          <span>/</span>
+          <span class="active-crumb">A. {{ t.overview.title }}</span>
+        </div>
+        <div class="section-title-box" style="margin-top: 10px;">
+          <h1 class="section-main-title">{{ t.overview.title }}</h1>
+          <p class="section-sub-title">{{ t.overview.subtitle }}</p>
+        </div>
+      </div>
+
+      <!-- Overview Quick Navigation Sub-grid -->
+      <div class="content-box sub-nav-grid-box">
+        <div class="sub-nav-grid">
+          <router-link to="/overview/president" class="sub-nav-card">
+            <Award size="20" class="card-ico" />
+            <div class="card-info">
+              <strong>{{ lang === 'km' ? '១. សារពីប្រធាន' : '1. President Message' }}</strong>
+              <small>{{ lang === 'km' ? 'សារស្វាគមន៍ពីស្ថាបនិក' : 'Welcome message' }}</small>
+            </div>
+          </router-link>
+          <router-link to="/overview/purpose" class="sub-nav-card">
+            <Target size="20" class="card-ico" />
+            <div class="card-info">
+              <strong>{{ lang === 'km' ? '២. គោលបំណង' : '2. Purpose' }}</strong>
+              <small>{{ lang === 'km' ? 'គោលបំណងយុទ្ធសាស្ត្រ' : 'Strategic goals' }}</small>
+            </div>
+          </router-link>
+          <router-link to="/overview/vmg" class="sub-nav-card">
+            <Compass size="20" class="card-ico" />
+            <div class="card-info">
+              <strong>{{ lang === 'km' ? '៣. ចក្ខុវិស័យ (VMG)' : '3. Mission, Vision, Goal' }}</strong>
+              <small>{{ lang === 'km' ? 'ចក្ខុវិស័យ បេសកកម្ម គោលដៅ' : 'Vision, Mission, Goal' }}</small>
+            </div>
+          </router-link>
+          <router-link to="/overview/core-values" class="sub-nav-card">
+            <ShieldCheck size="20" class="card-ico" />
+            <div class="card-info">
+              <strong>{{ lang === 'km' ? '៤. គុណតម្លៃស្នូល' : '4. Core Values' }}</strong>
+              <small>{{ lang === 'km' ? 'គុណតម្លៃទាំង ៤ យ៉ាង' : '4 Core institutional values' }}</small>
+            </div>
+          </router-link>
+          <router-link to="/overview/history-location" class="sub-nav-card">
+            <MapPin size="20" class="card-ico" />
+            <div class="card-info">
+              <strong>{{ lang === 'km' ? '៥. ប្រវត្តិ និងទីតាំង' : '5. History & Location' }}</strong>
+              <small>{{ lang === 'km' ? 'ប្រវត្តិបង្កើត និងទីតាំង' : 'Establishment & Address' }}</small>
+            </div>
+          </router-link>
+          <router-link to="/overview/structure" class="sub-nav-card">
+            <GitFork size="20" class="card-ico" />
+            <div class="card-info">
+              <strong>{{ lang === 'km' ? '៦. រចនាសម្ព័ន្ធដឹកនាំ' : '6. Organization' }}</strong>
+              <small>{{ lang === 'km' ? 'ក្រុមប្រឹក្សាភិបាល' : 'Board & Management' }}</small>
+            </div>
+          </router-link>
+          <router-link to="/overview/why-hdc" class="sub-nav-card">
+            <CheckCircle2 size="20" class="card-ico" />
+            <div class="card-info">
+              <strong>{{ lang === 'km' ? '៧. ហេតុអ្វីជ្រើសរើស HDC' : '7. Why HDC' }}</strong>
+              <small>{{ lang === 'km' ? 'ឧត្តមភាព និងអត្ថប្រយោជន៍' : 'Key advantages' }}</small>
+            </div>
+          </router-link>
+        </div>
+      </div>
+
+      <!-- 1. Messages from President -->
+      <section id="president" class="content-box section-anchor">
+        <div class="detail-header">
+          <Award size="20" class="header-icon" />
+          <h3>1. {{ t.overview.presidentMessage.title }}</h3>
+          <router-link to="/overview/president" class="view-detail-link">
+            <span>{{ lang === 'km' ? 'មើលទំព័រដាច់ដោយឡែក' : 'View Page' }} &rarr;</span>
+          </router-link>
+        </div>
+        <div class="president-full-speech">
+          <div class="speech-media">
+            <img :src="t.overview.presidentMessage.avatar" alt="President" class="pres-full-img" />
+            <div class="pres-speech-caption">
+              <strong>{{ t.overview.presidentMessage.speaker }}</strong>
+              <span>{{ lang === 'km' ? 'ប្រធានក្រុមប្រឹក្សាភិបាល និងស្ថាបនិក HDC' : 'Founder & Chairman, HDC' }}</span>
+            </div>
+          </div>
+          <div class="speech-text-content">
+            <p>{{ t.overview.presidentMessage.content }}</p>
+            <blockquote class="president-blockquote">
+              <Quote size="20" />
+              <span>{{ t.overview.presidentMessage.quote }}</span>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Purpose -->
+      <section id="purpose" class="content-box section-anchor">
+        <div class="detail-header">
+          <Target size="20" class="header-icon" />
+          <h3>2. {{ t.overview.purpose.title }}</h3>
+          <router-link to="/overview/purpose" class="view-detail-link">
+            <span>{{ lang === 'km' ? 'មើលទំព័រដាច់ដោយឡែក' : 'View Page' }} &rarr;</span>
+          </router-link>
+        </div>
+        <ul class="purpose-checklist">
+          <li v-for="(point, idx) in t.overview.purpose.points" :key="idx">
+            <div class="bullet-badge">{{ idx + 1 }}</div>
+            <p>{{ point }}</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 3. Mission, Vision, and Goal (VMG) -->
+      <section id="vmg" class="content-box section-anchor">
+        <div class="detail-header">
+          <Compass size="20" class="header-icon" />
+          <h3>3. {{ t.overview.vmg.title }}</h3>
+          <router-link to="/overview/vmg" class="view-detail-link">
+            <span>{{ lang === 'km' ? 'មើលទំព័រដាច់ដោយឡែក' : 'View Page' }} &rarr;</span>
+          </router-link>
+        </div>
+        <div class="vmg-cards-grid">
+          <div class="vmg-card v-card">
+            <div class="vmg-icon"><Eye size="24" /></div>
+            <h4>{{ lang === 'km' ? 'ចក្ខុវិស័យ (Vision)' : 'Vision' }}</h4>
+            <p>{{ t.overview.vmg.vision }}</p>
+          </div>
+          <div class="vmg-card m-card">
+            <div class="vmg-icon"><Rocket size="24" /></div>
+            <h4>{{ lang === 'km' ? 'បេសកកម្ម (Mission)' : 'Mission' }}</h4>
+            <p>{{ t.overview.vmg.mission }}</p>
+          </div>
+          <div class="vmg-card g-card">
+            <div class="vmg-icon"><Flag size="24" /></div>
+            <h4>{{ lang === 'km' ? 'គោលដៅ (Goal)' : 'Goal' }}</h4>
+            <p>{{ t.overview.vmg.goal }}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Core Value -->
+      <section id="core-values" class="content-box section-anchor">
+        <div class="detail-header">
+          <ShieldCheck size="20" class="header-icon" />
+          <h3>4. {{ t.overview.coreValues.title }}</h3>
+          <router-link to="/overview/core-values" class="view-detail-link">
+            <span>{{ lang === 'km' ? 'មើលទំព័រដាច់ដោយឡែក' : 'View Page' }} &rarr;</span>
+          </router-link>
+        </div>
+        <div class="core-values-grid">
+          <div v-for="(val, idx) in t.overview.coreValues.values" :key="idx" class="core-val-card">
+            <span class="val-number">0{{ idx + 1 }}</span>
+            <h4>{{ val.title }}</h4>
+            <p>{{ val.desc }}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. History & Location -->
+      <section id="history" class="content-box section-anchor">
+        <div class="detail-header">
+          <MapPin size="20" class="header-icon" />
+          <h3>5. {{ t.overview.history.title }}</h3>
+          <router-link to="/overview/history-location" class="view-detail-link">
+            <span>{{ lang === 'km' ? 'មើលទំព័រដាច់ដោយឡែក' : 'View Page' }} &rarr;</span>
+          </router-link>
+        </div>
+        <p class="history-body">{{ t.overview.history.content }}</p>
+        <div class="location-visual-row">
+          <div class="loc-badge">
+            <strong>{{ lang === 'km' ? '📍 ទីតាំង ១ (Koh Slaket):' : '📍 Location 1 (Koh Slaket):' }}</strong>
+            <span>{{ lang === 'km' ? 'កោះស្លាកែត ស្ទូឌីយោ និងសាលប្រជុំ' : 'Koh Slaket Studios & Meeting Hall' }}</span>
+          </div>
+          <div class="loc-badge">
+            <strong>{{ lang === 'km' ? '📍 ទីតាំង ២ (Chann Flats):' : '📍 Location 2 (Chann Flats):' }}</strong>
+            <span>{{ lang === 'km' ? 'ផ្ទះល្វែងច័ន្ទ កន្លែងស្នាក់នៅ និងកន្លែងពិគ្រោះយោបល់' : 'Chann Flats & Accommodation' }}</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Organizational Structure -->
+      <section id="structure" class="content-box section-anchor">
+        <div class="detail-header">
+          <GitFork size="20" class="header-icon" />
+          <h3>6. {{ t.overview.structure.title }}</h3>
+          <router-link to="/overview/structure" class="view-detail-link">
+            <span>{{ lang === 'km' ? 'មើលទំព័រដាច់ដោយឡែក' : 'View Page' }} &rarr;</span>
+          </router-link>
+        </div>
+        <div class="structure-timeline">
+          <div v-for="(item, idx) in t.overview.structure.levels" :key="idx" class="structure-node">
+            <div class="node-badge">{{ idx + 1 }}</div>
+            <div class="node-info">
+              <h4>{{ item.role }}</h4>
+              <p>{{ item.desc }}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Why Choosing HDC -->
+      <section id="why-hdc" class="content-box section-anchor">
+        <div class="detail-header">
+          <CheckCircle2 size="20" class="header-icon" />
+          <h3>7. {{ t.overview.whyHdc.title }}</h3>
+          <router-link to="/overview/why-hdc" class="view-detail-link">
+            <span>{{ lang === 'km' ? 'មើលទំព័រដាច់ដោយឡែក' : 'View Page' }} &rarr;</span>
+          </router-link>
+        </div>
+        <div class="why-grid">
+          <div v-for="(reason, idx) in t.overview.whyHdc.reasons" :key="idx" class="why-card">
+            <div class="why-num">{{ idx + 1 }}</div>
+            <h4>{{ reason.title }}</h4>
+            <p>{{ reason.desc }}</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <RightSidebar />
+  </div>
+</template>
+
+<script setup>
+import { useLanguage } from '../../composables/useLanguage';
+import LeftSidebar from '../../components/layout/LeftSidebar.vue';
+import RightSidebar from '../../components/layout/RightSidebar.vue';
+import { Award, Target, Compass, ShieldCheck, MapPin, GitFork, CheckCircle2, Quote, Eye, Rocket, Flag } from 'lucide-vue-next';
+
+const { t, lang } = useLanguage();
+</script>
+
+<style scoped>
+.breadcrumb-trail {
+  display: flex;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.breadcrumb-trail a {
+  color: var(--primary-blue);
+  font-weight: 600;
+}
+.active-crumb {
+  color: var(--accent-red);
+  font-weight: 600;
+}
+.sub-nav-grid-box {
+  background: var(--bg-surface);
+}
+.sub-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.sub-nav-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+.sub-nav-card:hover {
+  background: #ffffff;
+  border-color: var(--accent-gold);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+.sub-nav-card .card-ico {
+  color: var(--accent-gold);
+  flex-shrink: 0;
+}
+.sub-nav-card .card-info {
+  display: flex;
+  flex-direction: column;
+}
+.sub-nav-card .card-info strong {
+  font-size: 0.82rem;
+  color: var(--primary-blue);
+}
+.sub-nav-card .card-info small {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+.view-detail-link {
+  margin-left: auto;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-gold);
+  text-decoration: none;
+}
+.view-detail-link:hover {
+  text-decoration: underline;
+  color: var(--primary-blue);
+}
+.president-full-speech {
+  display: flex;
+  gap: 24px;
+}
+.speech-media {
+  width: 180px;
+  flex-shrink: 0;
+  text-align: center;
+}
+.pres-full-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 3px solid var(--accent-gold);
+}
+.pres-speech-caption {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+}
+.pres-speech-caption strong {
+  font-size: 0.85rem;
+  color: var(--primary-blue);
+}
+.pres-speech-caption span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.speech-text-content {
+  flex: 1;
+}
+.speech-text-content p {
+  line-height: 1.8;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+.president-blockquote {
+  margin: 16px 0;
+  padding: 14px 18px;
+  background: #f8fafc;
+  border-left: 4px solid var(--accent-gold);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--primary-blue);
+  font-weight: 600;
+  font-style: italic;
+}
+.purpose-checklist {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.purpose-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 16px;
+  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+.bullet-badge {
+  width: 24px;
+  height: 24px;
+  background: var(--primary-blue);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+.purpose-checklist p {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+.vmg-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.vmg-card {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: #ffffff;
+}
+.vmg-card h4 {
+  font-size: 1rem;
+  color: var(--primary-blue);
+  margin: 10px 0 8px;
+}
+.vmg-card p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+.vmg-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.v-card .vmg-icon { background: #e0f2fe; color: #0284c7; }
+.m-card .vmg-icon { background: #fef3c7; color: #d97706; }
+.g-card .vmg-icon { background: #dcfce7; color: #16a34a; }
+.core-values-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.core-val-card {
+  padding: 18px;
+  background: #f8fafc;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  position: relative;
+}
+.val-number {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #e2e8f0;
+}
+.core-val-card h4 {
+  font-size: 0.95rem;
+  color: var(--primary-blue);
+  margin-bottom: 6px;
+}
+.core-val-card p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.history-body {
+  line-height: 1.8;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+.location-visual-row {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.loc-badge {
+  padding: 12px 16px;
+  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.loc-badge strong {
+  font-size: 0.85rem;
+  color: var(--primary-blue);
+}
+.loc-badge span {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+.structure-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.structure-node {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  background: #f8fafc;
+  border-radius: var(--radius-sm);
+  border-left: 4px solid var(--primary-blue);
+}
+.node-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--primary-blue);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+.node-info h4 {
+  font-size: 0.95rem;
+  color: var(--primary-blue);
+  margin-bottom: 2px;
+}
+.node-info p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.why-card {
+  padding: 16px;
+  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+.why-num {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--accent-gold);
+  margin-bottom: 4px;
+}
+.why-card h4 {
+  font-size: 0.9rem;
+  color: var(--primary-blue);
+  margin-bottom: 4px;
+}
+.why-card p {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .president-full-speech {
+    flex-direction: column;
+  }
+  .speech-media {
+    width: 100%;
+  }
+  .vmg-cards-grid,
+  .core-values-grid,
+  .location-visual-row,
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
