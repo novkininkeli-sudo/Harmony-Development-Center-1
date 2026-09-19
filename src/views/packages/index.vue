@@ -22,21 +22,21 @@
             <HeartHandshake size="20" class="card-ico" />
             <div class="card-info">
               <strong>1. Micro Wedding</strong>
-              <small>អាពាហ៍ពិពាហ៍ខ្នាតតូច</small>
+              <small>{{ lang === 'km' ? 'អាពាហ៍ពិពាហ៍ខ្នាតតូច' : 'Intimate Celebrations' }}</small>
             </div>
           </router-link>
           <router-link to="/packages/transforming-life" class="sub-nav-card">
             <Sparkles size="20" class="card-ico" />
             <div class="card-info">
               <strong>2. Transforming Life</strong>
-              <small>ការផ្លាស់ប្តូរជីវិត</small>
+              <small>{{ lang === 'km' ? 'ការផ្លាស់ប្តូរជីវិត' : 'Mindset & Personal Growth' }}</small>
             </div>
           </router-link>
           <router-link to="/packages/parenting" class="sub-nav-card">
             <Users size="20" class="card-ico" />
             <div class="card-info">
               <strong>3. Parenting</strong>
-              <small>ភាពជាឪពុកម្តាយ</small>
+              <small>{{ lang === 'km' ? 'ភាពជាឪពុកម្តាយ' : 'Parenting Masterclasses' }}</small>
             </div>
           </router-link>
         </div>
@@ -128,7 +128,7 @@ const getPackageRoute = (id) => {
   gap: 12px;
   padding: 12px 14px;
   background: #f8fafc;
-  border: 1px solid var(--border-color);
+  border: none;
   border-radius: var(--radius-sm);
   transition: all var(--transition-fast);
 }
@@ -159,7 +159,7 @@ const getPackageRoute = (id) => {
 .package-card-layout {
   display: flex;
   gap: 24px;
-  border-left: 4px solid var(--primary-blue);
+  border-left: none;
 }
 .pkg-image-wrapper {
   width: 240px;
@@ -184,7 +184,7 @@ const getPackageRoute = (id) => {
   font-size: 0.85rem;
   padding: 4px 8px;
   border-radius: 4px;
-  border: 1px solid var(--accent-gold);
+  border: none;
 }
 .pkg-body {
   flex: 1;
@@ -213,7 +213,7 @@ const getPackageRoute = (id) => {
   color: var(--accent-gold);
   text-decoration: none;
   padding: 4px 10px;
-  border: 1px solid var(--accent-gold);
+  border: none;
   border-radius: var(--radius-sm);
 }
 .pkg-detail-link:hover {

@@ -14,6 +14,9 @@
           <span>{{ t.nav.home }}</span>
         </router-link>
 
+
+
+
         <!-- Navigation Directory (Always Fully Expanded) -->
         <div class="sidebar-accordion">
           <!-- A. HDC Overview -->
@@ -24,25 +27,25 @@
             </router-link>
             <div class="nav-group-items">
               <router-link to="/overview/president" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '១. សារពីប្រធាន' : '1. Messages from President' }}</span>
+                <span>{{ lang === 'km' ? '១. សារពីប្រធាន' : '1. President Message' }}</span>
               </router-link>
               <router-link to="/overview/purpose" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '២. គោលបំណង' : '2. Purpose' }}</span>
+                <span>{{ lang === 'km' ? '២. គោលបំណង' : '2. Purpose & Mission' }}</span>
               </router-link>
               <router-link to="/overview/vmg" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '៣. ចក្ខុវិស័យ បេសកកម្ម និងគោលដៅ (VMG)' : '3. Mission, Vision & Goal' }}</span>
+                <span>{{ lang === 'km' ? '៣. ចក្ខុវិស័យ (VMG)' : '3. Vision, Mission & Goal' }}</span>
               </router-link>
               <router-link to="/overview/core-values" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '៤. គុណតម្លៃស្នូល' : '4. Core Value' }}</span>
+                <span>{{ lang === 'km' ? '៤. គុណតម្លៃស្នូល' : '4. Core Values' }}</span>
               </router-link>
               <router-link to="/overview/history-location" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '៥. ប្រវត្តិ និងទីតាំង HDC' : '5. History & Location' }}</span>
+                <span>{{ lang === 'km' ? '៥. ប្រវត្តិ និងទីតាំង' : '5. History & Location' }}</span>
               </router-link>
               <router-link to="/overview/structure" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '៦. រចនាសម្ព័ន្ធដឹកនាំ' : '6. Structure' }}</span>
+                <span>{{ lang === 'km' ? '៦. រចនាសម្ព័ន្ធដឹកនាំ' : '6. Organization Structure' }}</span>
               </router-link>
               <router-link to="/overview/why-hdc" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '៧. ហេតុអ្វីជ្រើសរើស HDC?' : '7. Why choosing HDC?' }}</span>
+                <span>{{ lang === 'km' ? '៧. ហេតុអ្វីជ្រើសរើស HDC?' : '7. Why Choose HDC?' }}</span>
               </router-link>
             </div>
           </div>
@@ -74,19 +77,19 @@
             </router-link>
             <div class="nav-group-items">
               <router-link to="/revenue/counselling" class="acc-sub-link">
-                <span>1. Counselling (ការប្រឹក្សាយោបល់)</span>
+                <span>{{ lang === 'km' ? '១. ការប្រឹក្សាយោបល់ (Counselling)' : '1. Counselling' }}</span>
               </router-link>
               <router-link to="/revenue/networking" class="acc-sub-link">
-                <span>2. Networking (បណ្តាញទំនាក់ទំនង)</span>
+                <span>{{ lang === 'km' ? '២. បណ្តាញទំនាក់ទំនង (Networking)' : '2. Networking' }}</span>
               </router-link>
               <router-link to="/revenue/recruitment" class="acc-sub-link">
-                <span>3. Recruitment (ជ្រើសរើសបុគ្គលិក)</span>
+                <span>{{ lang === 'km' ? '៣. ជ្រើសរើសបុគ្គលិក (Recruitment)' : '3. Recruitment' }}</span>
               </router-link>
               <router-link to="/revenue/capacity-building" class="acc-sub-link">
-                <span>4. Capacity Building (កសាងសមត្ថភាព)</span>
+                <span>{{ lang === 'km' ? '៤. កសាងសមត្ថភាព (Capacity Building)' : '4. Capacity Building' }}</span>
               </router-link>
               <router-link to="/revenue/matchmaking" class="acc-sub-link">
-                <span>5. Matchmaking (ការផ្គូផ្គងដៃគូ)</span>
+                <span>{{ lang === 'km' ? '៥. ការផ្គូផ្គងដៃគូ (Matchmaking)' : '5. Matchmaking' }}</span>
               </router-link>
             </div>
           </div>
@@ -122,14 +125,14 @@
               <span>F. {{ lang === 'km' ? 'ហេដ្ឋារចនាសម្ព័ន្ធ (៨)' : 'Facilities (8)' }}</span>
             </router-link>
             <div class="nav-group-items">
-              <router-link to="/facilities/koh-slaket" class="acc-sub-link"><span>1. Koh Slaket Studios</span></router-link>
-              <router-link to="/facilities/pool-gym" class="acc-sub-link"><span>2. Swimming Pool & Gym</span></router-link>
-              <router-link to="/facilities/restaurant" class="acc-sub-link"><span>3. Restaurant</span></router-link>
-              <router-link to="/facilities/meeting-hall" class="acc-sub-link"><span>4. Meeting Hall</span></router-link>
-              <router-link to="/facilities/cafe" class="acc-sub-link"><span>5. Café</span></router-link>
-              <router-link to="/facilities/recording-studios" class="acc-sub-link"><span>6. Recording Studios</span></router-link>
-              <router-link to="/facilities/chann-flats" class="acc-sub-link"><span>7. ផ្ទះល្វែងច័ន្ទ</span></router-link>
-              <router-link to="/facilities/accommodation" class="acc-sub-link"><span>8. Accommodation</span></router-link>
+              <router-link to="/facilities/koh-slaket" class="acc-sub-link"><span>{{ lang === 'km' ? '១. កោះស្លាកែត ស្ទូឌីយោ' : '1. Koh Slaket Studios' }}</span></router-link>
+              <router-link to="/facilities/pool-gym" class="acc-sub-link"><span>{{ lang === 'km' ? '២. អាងហែលទឹក & Gym' : '2. Swimming Pool & Gym' }}</span></router-link>
+              <router-link to="/facilities/restaurant" class="acc-sub-link"><span>{{ lang === 'km' ? '៣. ភោជនីយដ្ឋាន HDC' : '3. Restaurant & Dining' }}</span></router-link>
+              <router-link to="/facilities/meeting-hall" class="acc-sub-link"><span>{{ lang === 'km' ? '៤. សាលប្រជុំធំ' : '4. Grand Meeting Hall' }}</span></router-link>
+              <router-link to="/facilities/cafe" class="acc-sub-link"><span>{{ lang === 'km' ? '៥. ហាងកាហ្វេ HDC' : '5. Harmony Café' }}</span></router-link>
+              <router-link to="/facilities/recording-studios" class="acc-sub-link"><span>{{ lang === 'km' ? '៦. ស្ទូឌីយោថតសំឡេង' : '6. Recording Studios' }}</span></router-link>
+              <router-link to="/facilities/chann-flats" class="acc-sub-link"><span>{{ lang === 'km' ? '៧. ផ្ទះល្វែងច័ន្ទ' : '7. Chann Flats Living' }}</span></router-link>
+              <router-link to="/facilities/accommodation" class="acc-sub-link"><span>{{ lang === 'km' ? '៨. កន្លែងស្នាក់នៅ VIP' : '8. Accommodation & Suites' }}</span></router-link>
             </div>
           </div>
 
@@ -137,12 +140,12 @@
           <div class="nav-group-section">
             <router-link to="/packages" :class="['nav-group-title', { active: $route.path === '/packages' }]">
               <Package size="15" class="acc-icon" />
-              <span>G. {{ lang === 'km' ? 'កញ្ចប់សេវាកម្ម' : 'Package Product' }}</span>
+              <span>G. {{ lang === 'km' ? 'កញ្ចប់សេវាកម្ម' : 'Package Products' }}</span>
             </router-link>
             <div class="nav-group-items">
-              <router-link to="/packages/micro-wedding" class="acc-sub-link"><span>1. Micro Wedding</span></router-link>
-              <router-link to="/packages/transforming-life" class="acc-sub-link"><span>2. Transforming Life</span></router-link>
-              <router-link to="/packages/parenting" class="acc-sub-link"><span>3. Parenting</span></router-link>
+              <router-link to="/packages/micro-wedding" class="acc-sub-link"><span>{{ lang === 'km' ? '១. អាពាហ៍ពិពាហ៍ខ្នាតតូច (Micro Wedding)' : '1. Micro Wedding' }}</span></router-link>
+              <router-link to="/packages/transforming-life" class="acc-sub-link"><span>{{ lang === 'km' ? '២. កែប្រែជីវិត (Transforming Life)' : '2. Transforming Life' }}</span></router-link>
+              <router-link to="/packages/parenting" class="acc-sub-link"><span>{{ lang === 'km' ? '៣. ភាពជាឪពុកម្តាយ (Parenting)' : '3. Positive Parenting' }}</span></router-link>
             </div>
           </div>
 
@@ -154,10 +157,10 @@
             </router-link>
             <div class="nav-group-items">
               <router-link to="/kou-prengpret/activities" class="acc-sub-link">
-                <span>H. {{ lang === 'km' ? 'សកម្មភាពគូព្រេងព្រឹទ្ធ' : 'Activities' }}</span>
+                <span>{{ lang === 'km' ? 'H. សកម្មភាពគូព្រេងព្រឹទ្ធ' : 'H. Activities & Retreats' }}</span>
               </router-link>
               <router-link to="/kou-prengpret/members" class="acc-sub-link">
-                <span>I. {{ lang === 'km' ? 'បញ្ជីរាយនាម Senior/Junior' : 'Member Roster' }}</span>
+                <span>{{ lang === 'km' ? 'I. បញ្ជីរាយនាម Senior/Junior' : 'I. Member Roster (Senior/Junior)' }}</span>
               </router-link>
             </div>
           </div>
@@ -170,10 +173,10 @@
             </router-link>
             <div class="nav-group-items">
               <router-link to="/events/main-events" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '១. កម្មវិធីធំៗប្រចាំឆ្នាំ' : '1. Main Events' }}</span>
+                <span>{{ lang === 'km' ? '១. កម្មវិធីធំៗប្រចាំឆ្នាំ' : '1. Annual Summits' }}</span>
               </router-link>
               <router-link to="/events/announcements" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '២. សេចក្តីជូនដំណឹង' : '2. Announcements' }}</span>
+                <span>{{ lang === 'km' ? '២. សេចក្តីជូនដំណឹង' : '2. Official Announcements' }}</span>
               </router-link>
             </div>
           </div>
@@ -265,24 +268,33 @@ const { t, lang, openInquiryModal } = useLanguage();
   align-items: center;
   gap: 8px;
   padding: 9px 14px;
-  font-size: 0.84rem;
+  margin: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.94rem;
   color: var(--text-main);
   font-weight: 600;
-  border-bottom: 1px solid #f1f5f9;
+  border-bottom: none;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 45, 92, 0.04);
   transition: all 0.2s ease;
 }
 
 .home-sidebar-link {
-  background: #f8fafc;
+  background: #ffffff;
   color: var(--primary-blue);
-  border-bottom: 2px solid #e2e8f0;
+  border-bottom: none;
 }
 
 .sidebar-primary-link:hover,
 .sidebar-primary-link.active {
-  background: #e0f2fe;
-  color: var(--primary-blue);
+  background: #083b66;
+  color: #ffffff;
   padding-left: 18px;
+}
+
+.sidebar-primary-link:hover .link-icon,
+.sidebar-primary-link.active .link-icon {
+  color: var(--accent-gold);
 }
 
 .link-icon,
@@ -297,19 +309,24 @@ const { t, lang, openInquiryModal } = useLanguage();
 }
 
 .nav-group-section {
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: none;
+  margin: 4px 8px 6px;
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 45, 92, 0.04);
 }
 
 .nav-group-title {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 14px;
-  font-size: 0.84rem;
+  padding: 9px 12px;
+  font-size: 0.94rem;
   font-weight: 700;
   color: var(--primary-blue);
-  background: #f1f5f9;
-  border-left: 3px solid var(--accent-gold);
+  background: #f8fafc;
+  border-left: none;
   transition: all 0.2s ease;
 }
 
@@ -317,24 +334,25 @@ const { t, lang, openInquiryModal } = useLanguage();
 .nav-group-title.active {
   background: #e0f2fe;
   color: var(--primary-dark);
-  border-left-color: var(--accent-red);
 }
 
 .nav-group-items {
   background: #ffffff;
-  padding: 2px 0 4px 10px;
+  padding: 3px 6px 5px 8px;
   display: flex;
   flex-direction: column;
 }
 
 .acc-sub-link {
-  padding: 5px 12px 5px 14px;
-  font-size: 0.77rem;
+  padding: 6px 10px 6px 14px;
+  font-size: 0.88rem;
   color: #475569;
-  border-bottom: 1px dashed #f1f5f9;
+  border-bottom: none;
+  border-radius: 4px;
   transition: all 0.15s ease;
   display: block;
   position: relative;
+  line-height: 1.45;
 }
 
 .acc-sub-link::before {
@@ -344,7 +362,7 @@ const { t, lang, openInquiryModal } = useLanguage();
   top: 50%;
   transform: translateY(-50%);
   color: #94a3b8;
-  font-size: 0.8rem;
+  font-size: 0.9rem;
 }
 
 .acc-sub-link:hover,
@@ -352,7 +370,7 @@ const { t, lang, openInquiryModal } = useLanguage();
   color: var(--accent-red);
   font-weight: 600;
   padding-left: 18px;
-  background: #f8fafc;
+  background: #f1f5f9;
 }
 
 .acc-sub-link.router-link-exact-active::before {
@@ -364,8 +382,8 @@ const { t, lang, openInquiryModal } = useLanguage();
   background: var(--accent-red);
   color: #fff;
   font-weight: 700;
-  font-size: 0.82rem;
-  padding: 9px 14px;
+  font-size: 0.92rem;
+  padding: 10px 14px;
   border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
@@ -386,7 +404,7 @@ const { t, lang, openInquiryModal } = useLanguage();
   align-items: center;
   gap: 4px;
   margin-top: 10px;
-  font-size: 0.78rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--primary-blue);
   text-decoration: underline;
@@ -410,14 +428,14 @@ const { t, lang, openInquiryModal } = useLanguage();
 
 .help-card-inner h5 {
   color: var(--text-gold);
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   margin-bottom: 6px;
 }
 
 .help-card-inner p {
-  font-size: 0.76rem;
+  font-size: 0.86rem;
   color: #cbd5e1;
-  line-height: 1.4;
+  line-height: 1.5;
   margin-bottom: 12px;
 }
 
@@ -425,8 +443,8 @@ const { t, lang, openInquiryModal } = useLanguage();
   background: var(--accent-gold);
   color: var(--primary-dark);
   font-weight: 700;
-  font-size: 0.78rem;
-  padding: 8px 14px;
+  font-size: 0.88rem;
+  padding: 9px 14px;
   border-radius: var(--radius-sm);
   width: 100%;
   transition: all 0.2s ease;

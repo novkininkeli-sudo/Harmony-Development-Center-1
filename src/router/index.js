@@ -255,7 +255,8 @@ const router = createRouter({
     if (to.hash) {
       return { el: to.hash, behavior: "smooth" };
     }
-    return { top: 0, behavior: "smooth" };
+    // Don't auto-scroll to top when switching pages/links so user position in sidebar & content is maintained
+    return false;
   },
 });
 

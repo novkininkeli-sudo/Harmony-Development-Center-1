@@ -21,22 +21,22 @@
           <router-link to="/pillars/priceless-couples" class="sub-nav-card">
             <HeartHandshake size="22" class="card-ico" />
             <div class="card-info">
-              <strong>១. គូជីវិតឥតគណនា</strong>
-              <small>Priceless Couples</small>
+              <strong>{{ lang === 'km' ? '១. គូជីវិតឥតគណនា' : '1. Priceless Couples' }}</strong>
+              <small>{{ lang === 'km' ? 'Priceless Couples' : 'Matchmaking & Pre-marital' }}</small>
             </div>
           </router-link>
           <router-link to="/pillars/great-careers" class="sub-nav-card">
             <Briefcase size="22" class="card-ico" />
             <div class="card-info">
-              <strong>២. អាជីពឆ្នើម</strong>
-              <small>Great Careers</small>
+              <strong>{{ lang === 'km' ? '២. អាជីពឆ្នើម' : '2. Great Careers' }}</strong>
+              <small>{{ lang === 'km' ? 'Great Careers' : 'Leadership & Executive Skills' }}</small>
             </div>
           </router-link>
           <router-link to="/pillars/wonderful-families" class="sub-nav-card">
             <HomeIcon size="22" class="card-ico" />
             <div class="card-info">
-              <strong>៣. គ្រួសាររុងរឿង</strong>
-              <small>Wonderful Families</small>
+              <strong>{{ lang === 'km' ? '៣. គ្រួសាររុងរឿង' : '3. Wonderful Families' }}</strong>
+              <small>{{ lang === 'km' ? 'Wonderful Families' : 'Parenting & Family Harmony' }}</small>
             </div>
           </router-link>
         </div>
@@ -47,14 +47,14 @@
         <section v-for="item in t.pillars.list" :key="item.id" :id="item.id" class="content-box pillar-section-box">
           <div class="pillar-overview-layout">
             <div class="pillar-img-box">
-              <img :src="item.image" :alt="item.titleKhmer" class="pillar-feature-img" />
+              <img :src="item.image" :alt="lang === 'km' ? item.titleKhmer : item.titleEng" class="pillar-feature-img" />
               <div class="pillar-badge-num">{{ item.number }}</div>
             </div>
             <div class="pillar-details">
               <div class="pillar-title-row">
                 <div>
-                  <h2 class="pillar-title">{{ item.titleKhmer }}</h2>
-                  <span class="pillar-subtitle">{{ item.titleEng }}</span>
+                  <h2 class="pillar-title">{{ lang === 'km' ? item.titleKhmer : item.titleEng }}</h2>
+                  <span class="pillar-subtitle">{{ lang === 'km' ? item.titleEng : item.titleKhmer }}</span>
                 </div>
                 <router-link :to="getPillarRoute(item.id)" class="view-detail-btn">
                   {{ lang === 'km' ? 'មើលទំព័រពេញលេញ' : 'View Page' }} &rarr;
@@ -123,7 +123,7 @@ const getPillarRoute = (id) => {
   gap: 12px;
   padding: 14px 16px;
   background: #f8fafc;
-  border: 1px solid var(--border-color);
+  border: none;
   border-radius: var(--radius-sm);
   transition: all var(--transition-fast);
 }
@@ -181,7 +181,7 @@ const getPillarRoute = (id) => {
   font-size: 0.85rem;
   padding: 4px 10px;
   border-radius: 4px;
-  border: 1px solid var(--accent-gold);
+  border: none;
 }
 .pillar-details {
   flex: 1;
@@ -208,7 +208,7 @@ const getPillarRoute = (id) => {
   color: var(--accent-gold);
   text-decoration: none;
   padding: 6px 12px;
-  border: 1px solid var(--accent-gold);
+  border: none;
   border-radius: var(--radius-sm);
   transition: all var(--transition-fast);
 }

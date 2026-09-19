@@ -96,7 +96,7 @@ const currentStream = computed(() => {
   padding: 20px;
   background: #f8fafc;
   border-radius: var(--radius-sm);
-  border-left: 4px solid var(--primary-blue);
+  border-left: none;
 }
 .stream-detail-icon {
   width: 60px;
@@ -128,7 +128,7 @@ const currentStream = computed(() => {
 .nperk-card {
   padding: 18px;
   background: #ffffff;
-  border: 1px solid var(--border-color);
+  border: none;
   border-radius: var(--radius-sm);
 }
 .nperk-card h4 {

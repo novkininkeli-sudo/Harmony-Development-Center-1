@@ -22,49 +22,49 @@
             <Building size="18" class="card-ico" />
             <div class="card-info">
               <strong>1. Koh Slaket</strong>
-              <small>កោះស្លាកែត ស្ទូឌីយោ</small>
+              <small>{{ lang === 'km' ? 'កោះស្លាកែត ស្ទូឌីយោ' : 'Eco Campus & Retreat' }}</small>
             </div>
           </router-link>
           <router-link to="/facilities/pool-gym" class="sub-nav-card">
             <Activity size="18" class="card-ico" />
             <div class="card-info">
               <strong>2. Pool & Gym</strong>
-              <small>អាងហែលទឹក និងក្លឹប</small>
+              <small>{{ lang === 'km' ? 'អាងហែលទឹក និងក្លឹប' : 'Fitness & Swimming Pool' }}</small>
             </div>
           </router-link>
           <router-link to="/facilities/restaurant" class="sub-nav-card">
             <Utensils size="18" class="card-ico" />
             <div class="card-info">
               <strong>3. Restaurant</strong>
-              <small>ភោជនីយដ្ឋាន HDC</small>
+              <small>{{ lang === 'km' ? 'ភោជនីយដ្ឋាន HDC' : 'Fine Dining & Banquet' }}</small>
             </div>
           </router-link>
           <router-link to="/facilities/meeting-hall" class="sub-nav-card">
             <Users size="18" class="card-ico" />
             <div class="card-info">
               <strong>4. Meeting Hall</strong>
-              <small>សាលប្រជុំធំ</small>
+              <small>{{ lang === 'km' ? 'សាលប្រជុំធំ' : 'Grand Conference Halls' }}</small>
             </div>
           </router-link>
           <router-link to="/facilities/cafe" class="sub-nav-card">
             <Coffee size="18" class="card-ico" />
             <div class="card-info">
               <strong>5. Café</strong>
-              <small>កាហ្វេ HDC</small>
+              <small>{{ lang === 'km' ? 'កាហ្វេ HDC' : 'Garden Coffee & Lounge' }}</small>
             </div>
           </router-link>
           <router-link to="/facilities/recording-studios" class="sub-nav-card">
             <Mic size="18" class="card-ico" />
             <div class="card-info">
               <strong>6. Studios</strong>
-              <small>ស្ទូឌីយោថតសំឡេង</small>
+              <small>{{ lang === 'km' ? 'ស្ទូឌីយោថតសំឡេង' : 'Media & Podcast Studios' }}</small>
             </div>
           </router-link>
           <router-link to="/facilities/chann-flats" class="sub-nav-card">
             <HomeIcon size="18" class="card-ico" />
             <div class="card-info">
               <strong>7. Chann Flats</strong>
-              <small>ផ្ទះល្វែងច័ន្ទ</small>
+              <small>{{ lang === 'km' ? 'ផ្ទះល្វែងច័ន្ទ' : 'Modern Living Spaces' }}</small>
             </div>
           </router-link>
           <router-link to="/facilities/accommodation" class="sub-nav-card">
@@ -156,7 +156,7 @@ const getFacilityRoute = (id) => {
   gap: 10px;
   padding: 10px 12px;
   background: #f8fafc;
-  border: 1px solid var(--border-color);
+  border: none;
   border-radius: var(--radius-sm);
   transition: all var(--transition-fast);
 }
@@ -186,7 +186,7 @@ const getFacilityRoute = (id) => {
 }
 .facility-card {
   background: #ffffff;
-  border: 1px solid var(--border-color);
+  border: none;
   border-radius: var(--radius-sm);
   overflow: hidden;
   display: flex;
@@ -226,7 +226,7 @@ const getFacilityRoute = (id) => {
   justify-content: center;
   font-weight: 800;
   font-size: 0.82rem;
-  border: 2px solid var(--accent-gold);
+  border: none;
 }
 .fac-card-body {
   padding: 16px;

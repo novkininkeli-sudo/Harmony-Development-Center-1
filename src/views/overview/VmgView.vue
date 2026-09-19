@@ -10,7 +10,7 @@
           <span class="crumb-sep">/</span>
           <router-link to="/overview">{{ t.overview.title }}</router-link>
           <span class="crumb-sep">/</span>
-          <span class="active-crumb">៣. {{ t.overview.vmg.title }}</span>
+          <span class="active-crumb">{{ lang === 'km' ? '៣. ' : '3. ' }}{{ t.overview.vmg.title }}</span>
         </nav>
 
         <!-- 2. Header Section -->
@@ -83,7 +83,7 @@ const { t, lang } = useLanguage();
   padding: 30px 34px 38px;
   background: #ffffff;
   border-radius: var(--radius-md);
-  border: 1px solid #e2e8f0;
+  border: none;
   box-shadow: 0 2px 12px rgba(0, 45, 92, 0.06);
 }
 
@@ -121,7 +121,7 @@ const { t, lang } = useLanguage();
   gap: 6px;
   background: #f0f7ff;
   color: var(--primary-blue);
-  border: 1px solid #bae6fd;
+  border: none;
   padding: 3px 10px;
   border-radius: 4px;
   font-size: 0.74rem;
@@ -161,7 +161,7 @@ const { t, lang } = useLanguage();
 .vmg-card-detail {
   padding: 22px 24px;
   border-radius: 10px;
-  border: 1px solid #e2e8f0;
+  border: none;
   background: #ffffff;
   transition: all 0.25s ease;
   position: relative;

@@ -117,7 +117,7 @@ const { t, lang } = useLanguage();
   gap: 12px;
   padding: 14px 16px;
   background: #f8fafc;
-  border: 1px solid var(--border-color);
+  border: none;
   border-radius: var(--radius-sm);
   transition: all var(--transition-fast);
 }
@@ -167,7 +167,7 @@ const { t, lang } = useLanguage();
   gap: 12px;
   padding: 14px 16px;
   background: #f8fafc;
-  border: 1px solid var(--border-color);
+  border: none;
   border-radius: var(--radius-sm);
   font-size: 0.9rem;
   font-weight: 600;

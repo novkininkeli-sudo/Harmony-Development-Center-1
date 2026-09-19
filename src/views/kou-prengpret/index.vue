@@ -165,7 +165,7 @@ const { t, lang, openInquiryModal } = useLanguage();
   gap: 12px;
   padding: 14px 16px;
   background: #f8fafc;
-  border: 1px solid var(--border-color);
+  border: none;
   border-radius: var(--radius-sm);
   transition: all var(--transition-fast);
 }
@@ -207,7 +207,7 @@ const { t, lang, openInquiryModal } = useLanguage();
   padding: 20px;
   background: #f8fafc;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border-color);
+  border: none;
   display: flex;
   flex-direction: column;
 }
@@ -267,11 +267,11 @@ const { t, lang, openInquiryModal } = useLanguage();
   font-weight: 700;
   text-align: left;
   padding: 10px 14px;
-  border: 1px solid var(--border-color);
+  border: none;
 }
 .roster-table td {
   padding: 10px 14px;
-  border: 1px solid var(--border-color);
+  border: none;
   color: var(--text-secondary);
 }
 .cohort-name {

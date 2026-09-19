@@ -142,7 +142,7 @@ const pkg = computed(() => {
   gap: 14px;
   padding: 14px 18px;
   background: #f8fafc;
-  border: 1px solid var(--border-color);
+  border: none;
   border-radius: var(--radius-sm);
 }
 .pfeat-num {

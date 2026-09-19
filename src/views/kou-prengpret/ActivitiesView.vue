@@ -84,7 +84,7 @@ const { t, lang, openInquiryModal } = useLanguage();
   padding: 22px;
   background: #f8fafc;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border-color);
+  border: none;
   transition: all var(--transition-fast);
 }
 .activity-detail-card:hover {

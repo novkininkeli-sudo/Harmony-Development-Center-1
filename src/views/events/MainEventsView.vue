@@ -9,10 +9,10 @@
           <span>/</span>
           <router-link to="/events">{{ t.events.title }}</router-link>
           <span>/</span>
-          <span class="active-crumb">១. កម្មវិធីធំៗប្រចាំឆ្នាំ</span>
+          <span class="active-crumb">{{ lang === 'km' ? '១. កម្មវិធីធំៗប្រចាំឆ្នាំ' : '1. Annual Main Events & Conferences' }}</span>
         </div>
         <div class="section-title-box" style="margin-top: 10px;">
-          <h1 class="section-main-title">១. កម្មវិធីធំៗប្រចាំឆ្នាំ (Main Events & Conferences)</h1>
+          <h1 class="section-main-title">{{ lang === 'km' ? '១. កម្មវិធីធំៗប្រចាំឆ្នាំ (Main Events & Conferences)' : '1. Annual Main Events & Conferences' }}</h1>
           <p class="section-sub-title">{{ lang === 'km' ? 'សន្និសីទជាតិ សិក្ខាសាលាធុរកិច្ច និងការជួបជុំសមាជិកប្រចាំឆ្នាំរបស់ HDC' : 'Annual National Conferences, Summits & Institutional Expos' }}</p>
         </div>
       </div>
@@ -84,7 +84,7 @@ const { t, lang, openInquiryModal } = useLanguage();
   padding: 20px;
   background: #f8fafc;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border-color);
+  border: none;
   transition: all var(--transition-fast);
 }
 .ev-stack-card:hover {
@@ -134,7 +134,7 @@ const { t, lang, openInquiryModal } = useLanguage();
   color: var(--text-secondary);
   margin-bottom: 12px;
   padding-bottom: 10px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: none;
 }
 .ev-stack-desc {
   font-size: 0.88rem;

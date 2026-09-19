@@ -90,7 +90,7 @@ const { t, lang, openInquiryModal } = useLanguage();
 }
 .merch-item-card {
   background: #ffffff;
-  border: 1px solid var(--border-color);
+  border: none;
   border-radius: var(--radius-sm);
   overflow: hidden;
   display: flex;

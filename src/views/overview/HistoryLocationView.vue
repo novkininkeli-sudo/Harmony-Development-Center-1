@@ -3,28 +3,25 @@
     <LeftSidebar />
 
     <main class="main-content-pane">
-      <div class="content-box">
-        <div class="breadcrumb-trail">
-          <router-link to="/">{{ t.nav.home }}</router-link>
-          <span>/</span>
-          <router-link to="/overview">{{ t.overview.title }}</router-link>
-          <span>/</span>
-          <span class="active-crumb">៥. {{ t.overview.history.title }}</span>
-        </div>
-        <div class="section-title-box" style="margin-top: 10px;">
-          <h1 class="section-main-title">៥. {{ t.overview.history.title }}</h1>
-          <p class="section-sub-title">{{ lang === 'km' ? 'ប្រវត្តិបង្កើត និងទីតាំងយុទ្ធសាស្ត្ររបស់មជ្ឈមណ្ឌល HDC' : 'Establishment History & Strategic Locations of HDC' }}</p>
-        </div>
-      </div>
+      <article class="content-box history-main-card">
+        <!-- Page Header -->
+        <header class="history-page-header">
+          <div class="history-title-group">
+            <h1 class="history-main-heading">{{ lang === 'km' ? '៥. ' : '5. ' }}{{ t.overview.history.title }}</h1>
+            <p class="history-sub-heading">{{ lang === 'km' ? 'ប្រវត្តិបង្កើត និងទីតាំងយុទ្ធសាស្ត្ររបស់មជ្ឈមណ្ឌល HDC' : 'Establishment History & Strategic Locations of HDC' }}</p>
+          </div>
+          <div class="history-header-line"></div>
+        </header>
 
-      <section class="content-box">
-        <div class="detail-header">
-          <History size="20" class="header-icon" />
-          <h3>{{ lang === 'km' ? 'ប្រវត្តិសង្ខេបនៃមជ្ឈមណ្ឌល' : 'Brief History of HDC' }}</h3>
+        <div class="history-body-section">
+          <div class="detail-header">
+            <History size="20" class="header-icon" />
+            <h3>{{ lang === 'km' ? 'ប្រវត្តិសង្ខេបនៃមជ្ឈមណ្ឌល' : 'Brief History of HDC' }}</h3>
+          </div>
+          <p class="history-content-text">{{ t.overview.history.content }}</p>
         </div>
-        <p class="history-content-text">{{ t.overview.history.content }}</p>
 
-        <div class="location-cards-grid" style="margin-top: 24px;">
+        <div class="location-cards-grid">
           <div class="loc-detail-card">
             <div class="loc-card-header">
               <MapPin size="20" class="loc-ico" />
@@ -43,7 +40,7 @@
             <span class="loc-tag">📍 Chann Flats & Consultation Living</span>
           </div>
         </div>
-      </section>
+      </article>
     </main>
 
     <RightSidebar />
@@ -60,66 +57,120 @@ const { t, lang } = useLanguage();
 </script>
 
 <style scoped>
-.breadcrumb-trail {
-  display: flex;
-  gap: 8px;
-  font-size: 0.8rem;
-  color: var(--text-muted);
+.history-main-card {
+  padding: 30px 34px 40px;
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 20px rgba(0, 45, 92, 0.04);
 }
-.breadcrumb-trail a {
+
+.history-page-header {
+  margin-bottom: 24px;
+}
+
+.history-main-heading {
+  font-family: var(--font-khmer-title);
+  font-size: 1.45rem;
+  font-weight: 700;
   color: var(--primary-blue);
-  font-weight: 600;
+  line-height: 1.4;
+  margin: 0 0 4px 0;
 }
-.active-crumb {
-  color: var(--accent-red);
-  font-weight: 600;
+
+.history-sub-heading {
+  font-size: 0.92rem;
+  color: #64748b;
+  margin: 0 0 14px 0;
+  font-weight: 500;
 }
+
+.history-header-line {
+  height: 2px;
+  background: linear-gradient(90deg, #d4af37 0%, rgba(212, 175, 55, 0.2) 80%, transparent 100%);
+  width: 100%;
+}
+
+.history-body-section {
+  margin-bottom: 24px;
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: var(--primary-blue);
+}
+
+.detail-header h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
+}
+
 .history-content-text {
-  font-size: 0.95rem;
-  line-height: 1.8;
-  color: var(--text-secondary);
+  font-size: 1.04rem;
+  line-height: 2.0;
+  color: var(--text-main);
+  text-align: justify;
+  text-align-last: left;
+  text-indent: 2rem;
 }
+
 .location-cards-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
+  margin-top: 20px;
 }
+
 .loc-detail-card {
-  padding: 20px;
+  padding: 22px;
   background: #f8fafc;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-color);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  border-radius: 12px;
+  border: none;
+  transition: all var(--transition-fast);
 }
+
+.loc-detail-card:hover {
+  background: #edf5fe;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(8, 59, 102, 0.08);
+}
+
 .loc-card-header {
   display: flex;
   align-items: center;
   gap: 10px;
+  margin-bottom: 10px;
 }
-.loc-card-header h4 {
-  font-size: 0.95rem;
+
+.loc-ico {
+  color: var(--primary-blue);
+}
+
+.loc-detail-card h4 {
+  font-size: 1rem;
+  font-weight: 700;
   color: var(--primary-blue);
   margin: 0;
 }
-.loc-ico {
-  color: var(--accent-gold);
-}
+
 .loc-detail-card p {
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   color: var(--text-secondary);
-  line-height: 1.6;
-  margin: 0;
+  line-height: 1.65;
+  margin-bottom: 14px;
 }
+
 .loc-tag {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  background: #ffffff;
-  padding: 4px 8px;
+  display: inline-block;
+  font-size: 0.78rem;
+  color: var(--primary-blue);
+  background: #e0edfa;
+  padding: 4px 10px;
   border-radius: 4px;
-  border: 1px solid var(--border-color);
-  align-self: flex-start;
+  font-weight: 600;
 }
 
 @media (max-width: 768px) {

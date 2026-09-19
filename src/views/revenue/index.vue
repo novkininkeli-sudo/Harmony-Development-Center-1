@@ -22,35 +22,35 @@
             <MessageSquareHeart size="20" class="card-ico" />
             <div class="card-info">
               <strong>1. Counselling</strong>
-              <small>ការប្រឹក្សាយោបល់</small>
+              <small>{{ lang === 'km' ? 'ការប្រឹក្សាយោបល់' : 'Clinical & Marital Therapy' }}</small>
             </div>
           </router-link>
           <router-link to="/revenue/networking" class="sub-nav-card">
             <Share2 size="20" class="card-ico" />
             <div class="card-info">
               <strong>2. Networking</strong>
-              <small>បណ្តាញទំនាក់ទំនង</small>
+              <small>{{ lang === 'km' ? 'បណ្តាញទំនាក់ទំនង' : 'Executive Business Hub' }}</small>
             </div>
           </router-link>
           <router-link to="/revenue/recruitment" class="sub-nav-card">
             <UserCheck size="20" class="card-ico" />
             <div class="card-info">
               <strong>3. Recruitment</strong>
-              <small>ជ្រើសរើសបុគ្គលិក</small>
+              <small>{{ lang === 'km' ? 'ជ្រើសរើសបុគ្គលិក' : 'Talent & Executive Search' }}</small>
             </div>
           </router-link>
           <router-link to="/revenue/capacity-building" class="sub-nav-card">
             <GraduationCap size="20" class="card-ico" />
             <div class="card-info">
               <strong>4. Capacity Building</strong>
-              <small>កសាងសមត្ថភាព</small>
+              <small>{{ lang === 'km' ? 'កសាងសមត្ថភាព' : 'Leadership & Soft Skills' }}</small>
             </div>
           </router-link>
           <router-link to="/revenue/matchmaking" class="sub-nav-card">
             <Sparkles size="20" class="card-ico" />
             <div class="card-info">
               <strong>5. Matchmaking</strong>
-              <small>ការផ្គូផ្គងដៃគូ</small>
+              <small>{{ lang === 'km' ? 'ការផ្គូផ្គងដៃគូ' : 'Priceless Soulmate Matching' }}</small>
             </div>
           </router-link>
         </div>
@@ -134,7 +134,7 @@ const getIcon = (id) => {
   gap: 12px;
   padding: 12px 14px;
   background: #f8fafc;
-  border: 1px solid var(--border-color);
+  border: none;
   border-radius: var(--radius-sm);
   transition: all var(--transition-fast);
 }
@@ -163,7 +163,7 @@ const getIcon = (id) => {
   gap: 16px;
 }
 .revenue-stream-card {
-  border-left: 4px solid var(--primary-blue);
+  border-left: none;
 }
 .stream-header {
   display: flex;
@@ -202,7 +202,7 @@ const getIcon = (id) => {
   color: var(--accent-gold);
   text-decoration: none;
   padding: 4px 10px;
-  border: 1px solid var(--accent-gold);
+  border: none;
   border-radius: var(--radius-sm);
 }
 .view-stream-link:hover {

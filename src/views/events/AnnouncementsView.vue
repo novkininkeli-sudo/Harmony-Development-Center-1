@@ -9,10 +9,10 @@
           <span>/</span>
           <router-link to="/events">{{ t.events.title }}</router-link>
           <span>/</span>
-          <span class="active-crumb">២. សេចក្តីជូនដំណឹង</span>
+          <span class="active-crumb">{{ lang === 'km' ? '២. សេចក្តីជូនដំណឹង' : '2. Official Announcements' }}</span>
         </div>
         <div class="section-title-box" style="margin-top: 10px;">
-          <h1 class="section-main-title">២. សេចក្តីជូនដំណឹង និងព័ត៌មានផ្លូវការ (Official Announcements)</h1>
+          <h1 class="section-main-title">{{ lang === 'km' ? '២. សេចក្តីជូនដំណឹង និងព័ត៌មានផ្លូវការ (Official Announcements)' : '2. Official Announcements & Press Releases' }}</h1>
           <p class="section-sub-title">{{ lang === 'km' ? 'សេចក្តីប្រកាសព័ត៌មាន សេចក្តីជូនដំណឹង និងព្រឹត្តិការណ៍ថ្មីៗរបស់ស្ថាប័ន' : 'Institutional Press Releases, Official Notices & Updates' }}</p>
         </div>
       </div>
@@ -71,7 +71,7 @@ const { t, lang } = useLanguage();
   padding: 20px;
   background: #f8fafc;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border-color);
+  border: none;
   border-left: 5px solid var(--accent-gold);
   transition: all var(--transition-fast);
 }

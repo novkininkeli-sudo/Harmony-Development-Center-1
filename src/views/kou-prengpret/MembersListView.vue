@@ -128,11 +128,11 @@ const { t, lang } = useLanguage();
   font-weight: 700;
   text-align: left;
   padding: 12px 16px;
-  border: 1px solid var(--border-color);
+  border: none;
 }
 .roster-table td {
   padding: 12px 16px;
-  border: 1px solid var(--border-color);
+  border: none;
   color: var(--text-secondary);
 }
 .cohort-name {

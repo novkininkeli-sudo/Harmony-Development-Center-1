@@ -264,7 +264,7 @@ const { t, lang } = useLanguage();
   gap: 12px;
   padding: 12px 14px;
   background: #f8fafc;
-  border: 1px solid var(--border-color);
+  border: none;
   border-radius: var(--radius-sm);
   transition: all var(--transition-fast);
 }
@@ -315,7 +315,7 @@ const { t, lang } = useLanguage();
   height: 220px;
   object-fit: cover;
   border-radius: var(--radius-sm);
-  border: 3px solid var(--accent-gold);
+  border: none;
 }
 .pres-speech-caption {
   margin-top: 8px;
@@ -342,7 +342,7 @@ const { t, lang } = useLanguage();
   margin: 16px 0;
   padding: 14px 18px;
   background: #f8fafc;
-  border-left: 4px solid var(--accent-gold);
+  border-left: none;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -363,7 +363,7 @@ const { t, lang } = useLanguage();
   gap: 14px;
   padding: 12px 16px;
   background: #f8fafc;
-  border: 1px solid var(--border-color);
+  border: none;
   border-radius: var(--radius-sm);
 }
 .bullet-badge {
@@ -393,7 +393,7 @@ const { t, lang } = useLanguage();
 .vmg-card {
   padding: 20px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--border-color);
+  border: none;
   background: #ffffff;
 }
 .vmg-card h4 {
@@ -426,7 +426,7 @@ const { t, lang } = useLanguage();
   padding: 18px;
   background: #f8fafc;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border-color);
+  border: none;
   position: relative;
 }
 .val-number {
@@ -461,7 +461,7 @@ const { t, lang } = useLanguage();
 .loc-badge {
   padding: 12px 16px;
   background: #f8fafc;
-  border: 1px solid var(--border-color);
+  border: none;
   border-radius: var(--radius-sm);
   display: flex;
   flex-direction: column;
@@ -487,7 +487,7 @@ const { t, lang } = useLanguage();
   padding: 14px 18px;
   background: #f8fafc;
   border-radius: var(--radius-sm);
-  border-left: 4px solid var(--primary-blue);
+  border-left: none;
 }
 .node-badge {
   width: 32px;
@@ -517,7 +517,7 @@ const { t, lang } = useLanguage();
 .why-card {
   padding: 16px;
   background: #f8fafc;
-  border: 1px solid var(--border-color);
+  border: none;
   border-radius: var(--radius-sm);
 }
 .why-num {

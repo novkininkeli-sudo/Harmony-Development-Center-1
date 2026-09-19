@@ -9,20 +9,20 @@
           <span>/</span>
           <router-link to="/pillars">{{ t.pillars.title }}</router-link>
           <span>/</span>
-          <span class="active-crumb">៣. {{ currentPillar.titleKhmer }}</span>
+          <span class="active-crumb">{{ lang === 'km' ? '៣. ' + currentPillar.titleKhmer : '3. ' + currentPillar.titleEng }}</span>
         </div>
         <div class="section-title-box" style="margin-top: 10px;">
-          <h1 class="section-main-title">៣. {{ currentPillar.titleKhmer }} ({{ currentPillar.titleEng }})</h1>
+          <h1 class="section-main-title">{{ lang === 'km' ? '៣. ' + currentPillar.titleKhmer + ' (' + currentPillar.titleEng + ')' : '3. ' + currentPillar.titleEng }}</h1>
           <p class="section-sub-title">{{ lang === 'km' ? 'សសរស្តម្ភទី ៣: ការកសាងគ្រឹះគ្រួសាររឹងមាំ សុភមង្គល និងការអប់រំកូនចៅឱ្យមានគុណធម៌' : 'Pillar 3: Building Resilient Families, Happiness & Virtuous Parenting' }}</p>
         </div>
       </div>
 
       <section class="content-box">
         <div class="pillar-hero-banner">
-          <img :src="currentPillar.image" :alt="currentPillar.titleKhmer" class="hero-image" />
+          <img :src="currentPillar.image" :alt="lang === 'km' ? currentPillar.titleKhmer : currentPillar.titleEng" class="hero-image" />
           <div class="hero-overlay">
-            <span class="hero-tag">Pillar 03</span>
-            <h2>{{ currentPillar.titleKhmer }}</h2>
+            <span class="hero-tag">{{ lang === 'km' ? 'សសរស្តម្ភទី ០៣' : 'Pillar 03' }}</span>
+            <h2>{{ lang === 'km' ? currentPillar.titleKhmer : currentPillar.titleEng }}</h2>
             <p>{{ currentPillar.desc }}</p>
           </div>
         </div>
@@ -146,7 +146,7 @@ const currentPillar = computed(() => {
   gap: 14px;
   padding: 16px 18px;
   background: #f8fafc;
-  border: 1px solid var(--border-color);
+  border: none;
   border-radius: var(--radius-sm);
   transition: all var(--transition-fast);
 }
@@ -183,7 +183,7 @@ const currentPillar = computed(() => {
   margin-top: 24px;
   padding: 20px 24px;
   background: #eff6ff;
-  border: 1px solid #bfdbfe;
+  border: none;
   border-radius: var(--radius-sm);
   display: flex;
   justify-content: space-between;

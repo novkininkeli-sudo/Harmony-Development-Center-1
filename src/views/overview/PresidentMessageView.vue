@@ -90,8 +90,8 @@ const { t, lang } = useLanguage();
   padding: 32px 36px 40px;
   background: #ffffff;
   border-radius: var(--radius-md);
-  box-shadow: 0 2px 12px rgba(0, 45, 92, 0.06);
-  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 20px rgba(0, 45, 92, 0.05);
+  border: none;
 }
 
 /* 1. Clean Page Header */
@@ -126,10 +126,10 @@ const { t, lang } = useLanguage();
   display: flex;
   align-items: center;
   gap: 22px;
-  padding: 16px 20px;
+  padding: 18px 22px;
   background: #f8fafc;
-  border: 1px solid #edf2f7;
-  border-radius: 10px;
+  border: none;
+  border-radius: 12px;
   margin-bottom: 24px;
 }
 
@@ -137,10 +137,10 @@ const { t, lang } = useLanguage();
   width: 110px;
   height: 125px;
   flex-shrink: 0;
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
-  border: 2px solid #e5a91b;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  border: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
   background: #ffffff;
 }
 
@@ -165,7 +165,7 @@ const { t, lang } = useLanguage();
   font-weight: 700;
   color: var(--primary-blue);
   background: #e0edfa;
-  padding: 2px 10px;
+  padding: 3px 10px;
   border-radius: 4px;
   width: fit-content;
 }
@@ -198,37 +198,40 @@ const { t, lang } = useLanguage();
 .pres-text-content {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
   margin-bottom: 24px;
 }
 
 .pres-body-para {
   margin: 0;
-  color: #334155;
-  font-size: 1rem;
+  color: var(--text-main);
+  font-size: 1.05rem;
   line-height: 1.95;
-  text-align: left;
-  text-indent: 1.8rem;
+  text-align: justify;
+  text-align-last: left;
+  text-indent: 2rem;
   font-family: var(--font-body);
+  font-weight: 400;
+  word-break: break-word;
 }
 
 /* 4. Four Pillars (Light & Modern Cards) */
 .pres-pillars-section {
-  margin-bottom: 24px;
-  padding: 18px 20px;
+  margin-bottom: 28px;
+  padding: 20px 24px;
   background: #f0f7ff;
-  border: 1px solid #d0e4f7;
-  border-radius: 10px;
+  border: none;
+  border-radius: 12px;
 }
 
 .pillars-title {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.92rem;
+  font-size: 0.98rem;
   font-weight: 700;
   color: var(--primary-blue);
-  margin: 0 0 12px 0;
+  margin: 0 0 14px 0;
 }
 
 .pillars-icon {
@@ -246,10 +249,10 @@ const { t, lang } = useLanguage();
   align-items: center;
   gap: 10px;
   background: #ffffff;
-  border: 1px solid #cbd5e1;
-  padding: 10px 14px;
-  border-radius: 6px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  border: none;
+  padding: 11px 16px;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 45, 92, 0.05);
 }
 
 .pillar-check-icon {
@@ -270,11 +273,12 @@ const { t, lang } = useLanguage();
   gap: 14px;
   background: #fffdfa;
   padding: 18px 22px;
-  border-left: 4px solid #d4af37;
-  border-radius: 0 8px 8px 0;
-  border-top: 1px solid #fef3c7;
-  border-bottom: 1px solid #fef3c7;
-  border-right: 1px solid #fef3c7;
+  border-left: none;
+  border-radius: 0 10px 10px 0;
+  border-top: none;
+  border-bottom: none;
+  border-right: none;
+  box-shadow: 0 2px 10px rgba(212, 175, 55, 0.08);
   margin-bottom: 24px;
 }
 
@@ -299,7 +303,7 @@ const { t, lang } = useLanguage();
   justify-content: space-between;
   align-items: flex-end;
   padding-top: 18px;
-  border-top: 1px dashed #cbd5e1;
+  border-top: none;
 }
 
 .signoff-text {

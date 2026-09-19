@@ -9,36 +9,43 @@
   --accent-red: #a31d1d;
   --accent-red-hover: #c42626;
 
-  /* Neutral tones */
   --bg-page: #d8e8f8; /* Elegant Institutional Light Blue outer background */
   --bg-container: #ffffff;
   --bg-card: #ffffff;
+  --bg-sidebar-card: #edf4fc; /* Distinct soft blue-grey sidebar background */
+  --bg-sidebar-item: #ffffff;
   --bg-banner: linear-gradient(135deg, #052647 0%, #0a4073 60%, #06315b 100%);
   --bg-header-top: #031c33;
   --bg-nav: linear-gradient(180deg, #0a4275 0%, #062e54 100%);
   --bg-nav-hover: #d39e00;
+  --bg-surface: #ffffff;
+  --border-color: #e2e8f0;
+  --transition-fast: 0.2s ease;
 
   /* Typography */
-  --font-khmer-title: 'Kantumruy Pro', 'Outfit', sans-serif;
+  --font-khmer-title: 'Kantumruy Pro', 'Noto Sans Khmer', 'Plus Jakarta Sans', sans-serif;
   --font-khmer-display: 'Moul', cursive, serif;
   --font-khmer-sub: 'Moulpali', 'Kantumruy Pro', serif;
-  --font-body: 'Kantumruy Pro', 'Siemreap', 'Outfit', sans-serif;
-  --font-eng-title: 'Outfit', sans-serif;
+  --font-body: 'Kantumruy Pro', 'Noto Sans Khmer', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-eng-title: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-eng-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Text colors */
-  --text-main: #1e293b;
+  /* Text colors - Higher contrast for effortless reading */
+  --text-main: #0f172a;
+  --text-secondary: #334155;
   --text-muted: #64748b;
   --text-light: #ffffff;
   --text-gold: #f8c028;
 
   /* Borders & Shadows */
-  --border-gold: 1px solid #d4af37;
-  --border-light: 1px solid #e2e8f0;
-  --border-subtle: 1px solid rgba(255, 255, 255, 0.15);
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
-  --shadow-md: 0 4px 12px rgba(8, 59, 102, 0.08);
-  --shadow-lg: 0 10px 25px rgba(8, 59, 102, 0.14);
-  --shadow-gold: 0 4px 15px rgba(229, 169, 27, 0.35);
+  --border-gold: none;
+  --border-light: none;
+  --border-subtle: none;
+  --border-color: transparent;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 16px rgba(8, 59, 102, 0.06);
+  --shadow-lg: 0 10px 30px rgba(8, 59, 102, 0.1);
+  --shadow-gold: 0 4px 15px rgba(229, 169, 27, 0.25);
 
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -47,20 +54,55 @@
   --container-max: 1280px;
 }
 
+/* English Typography Overrides */
+html[lang="en"] {
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-khmer-title: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-khmer-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-khmer-sub: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-eng-title: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html {
+  font-size: 16px;
+}
+
+html[lang="km"] {
+  font-size: 16.5px;
+}
+
+html[lang="en"] {
+  font-size: 15.5px;
+}
+
 html, body {
   font-family: var(--font-body);
   background-color: var(--bg-page);
   color: var(--text-main);
-  line-height: 1.6;
+  line-height: 1.85;
+  font-size: 1rem;
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   overflow-x: hidden;
   max-width: 100vw;
+}
+
+html[lang="km"] body {
+  line-height: 1.95;
+  letter-spacing: 0.01em;
+}
+
+html[lang="en"] body {
+  line-height: 1.65;
+  letter-spacing: -0.01em;
 }
 
 a {

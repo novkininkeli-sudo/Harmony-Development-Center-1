@@ -11,7 +11,7 @@
           <span class="crumb-sep">/</span>
           <router-link to="/overview">{{ t.overview.title }}</router-link>
           <span class="crumb-sep">/</span>
-          <span class="active-crumb">២. {{ t.overview.purpose.title }}</span>
+          <span class="active-crumb">{{ lang === 'km' ? '២. ' : '2. ' }}{{ t.overview.purpose.title }}</span>
         </nav>
 
         <!-- 2. Header Section -->
@@ -146,7 +146,7 @@ const getPillarIcon = (idx) => {
   padding: 30px 34px 38px;
   background: #ffffff;
   border-radius: var(--radius-md);
-  border: 1px solid #e2e8f0;
+  border: none;
   box-shadow: 0 2px 12px rgba(0, 45, 92, 0.06);
 }
 
@@ -191,7 +191,7 @@ const getPillarIcon = (idx) => {
   gap: 6px;
   background: #f0f7ff;
   color: var(--primary-blue);
-  border: 1px solid #bae6fd;
+  border: none;
   padding: 3px 10px;
   border-radius: 4px;
   font-size: 0.74rem;
@@ -222,11 +222,11 @@ const getPillarIcon = (idx) => {
   gap: 16px;
   padding: 18px 22px;
   background: #f8fafc;
-  border-left: 4px solid var(--primary-blue);
+  border-left: none;
   border-radius: 0 8px 8px 0;
-  border-top: 1px solid #e2e8f0;
-  border-right: 1px solid #e2e8f0;
-  border-bottom: 1px solid #e2e8f0;
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
   margin-bottom: 26px;
 }
 
@@ -277,7 +277,7 @@ const getPillarIcon = (idx) => {
   border-radius: 6px;
   font-size: 0.88rem;
   font-weight: 700;
-  border: 1px solid rgba(229, 169, 27, 0.4);
+  border: none;
 }
 
 /* 5. Three Key Pillars Cards */
@@ -292,7 +292,7 @@ const getPillarIcon = (idx) => {
   display: flex;
   flex-direction: column;
   background: #ffffff;
-  border: 1px solid #dbeafe;
+  border: none;
   border-radius: 10px;
   overflow: hidden;
   box-shadow: 0 4px 12px rgba(8, 59, 102, 0.05);
@@ -312,7 +312,7 @@ const getPillarIcon = (idx) => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 2px solid #e5a91b;
+  border-bottom: none;
   position: relative;
   overflow: hidden;
 }
@@ -329,7 +329,7 @@ const getPillarIcon = (idx) => {
   height: 38px;
   border-radius: 8px;
   background: rgba(229, 169, 27, 0.18);
-  border: 1px solid rgba(229, 169, 27, 0.4);
+  border: none;
   color: #ffea79;
   display: flex;
   align-items: center;
@@ -411,7 +411,7 @@ const getPillarIcon = (idx) => {
 .inst-card-footer {
   padding: 10px 22px 12px;
   background: #f8fafc;
-  border-top: 1px solid #f1f5f9;
+  border-top: none;
 }
 
 .inst-tag-pill {
@@ -419,7 +419,7 @@ const getPillarIcon = (idx) => {
   align-items: center;
   gap: 6px;
   background: #ffffff;
-  border: 1px solid #cbd5e1;
+  border: none;
   padding: 3px 12px;
   border-radius: 9999px;
   font-size: 0.76rem;
@@ -437,7 +437,7 @@ const getPillarIcon = (idx) => {
   align-items: center;
   gap: 18px;
   background: linear-gradient(135deg, #fffdf5 0%, #fef8e7 100%);
-  border: 1.5px solid #d4af37;
+  border: none;
   border-radius: 10px;
   padding: 20px 24px;
   margin-bottom: 26px;
@@ -490,7 +490,7 @@ const getPillarIcon = (idx) => {
   background: linear-gradient(135deg, #083b66 0%, #042442 100%);
   padding: 18px 24px;
   border-radius: 8px;
-  border: 1px solid rgba(229, 169, 27, 0.35);
+  border: none;
   box-shadow: 0 4px 14px rgba(0, 45, 92, 0.12);
   flex-wrap: wrap;
 }

@@ -193,7 +193,7 @@ const handleSubmitMessage = () => {
 .form-input {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid var(--border-color);
+  border: none;
   border-radius: var(--radius-sm);
   font-family: inherit;
   font-size: 0.88rem;

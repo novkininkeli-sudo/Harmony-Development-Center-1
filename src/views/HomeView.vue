@@ -37,8 +37,8 @@
                   <span class="pillar-num-badge">{{ pillar.number }}</span>
                 </div>
                 <div class="pillar-card-content">
-                  <h4 class="pillar-title-kh">{{ pillar.titleKhmer }}</h4>
-                  <h5 class="pillar-title-en">{{ pillar.titleEng }}</h5>
+                  <h4 class="pillar-title-main">{{ lang === 'km' ? pillar.titleKhmer : pillar.titleEng }}</h4>
+                  <h5 class="pillar-title-sub">{{ lang === 'km' ? pillar.titleEng : pillar.titleKhmer }}</h5>
                   <p class="pillar-desc">{{ pillar.desc }}</p>
                   <ul class="pillar-feature-bullets">
                     <li v-for="(feat, idx) in pillar.features.slice(0, 2)" :key="idx">
@@ -178,7 +178,7 @@ const getPillarRoute = (id) => {
 <style scoped>
 /* President Welcome Card */
 .president-welcome-card {
-  border-left: 4px solid var(--accent-gold);
+  border-left: none;
 }
 
 .president-welcome-flex {
@@ -192,12 +192,13 @@ const getPillarRoute = (id) => {
   height: 140px;
   object-fit: cover;
   border-radius: var(--radius-sm);
-  border: 2px solid var(--accent-gold);
+  border: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   flex-shrink: 0;
 }
 
 .section-tag {
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: var(--accent-red);
   text-transform: uppercase;
@@ -206,14 +207,14 @@ const getPillarRoute = (id) => {
 
 .pres-welcome-title {
   color: var(--primary-blue);
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   margin: 4px 0 8px;
 }
 
 .pres-welcome-body {
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: #334155;
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
 .pres-quote-box {
@@ -221,11 +222,12 @@ const getPillarRoute = (id) => {
   align-items: center;
   gap: 8px;
   background: #f8fafc;
-  padding: 8px 12px;
+  padding: 10px 14px;
   border-radius: var(--radius-sm);
-  margin-top: 10px;
+  margin-top: 12px;
   color: var(--primary-blue);
-  font-size: 0.82rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
 }
 
 .quote-icon {
@@ -241,10 +243,11 @@ const getPillarRoute = (id) => {
 }
 
 .pillar-card {
-  border: 1px solid #e2e8f0;
+  border: none;
   border-radius: var(--radius-sm);
   overflow: hidden;
   background: #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 45, 92, 0.06);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   display: flex;
   flex-direction: column;
@@ -252,8 +255,7 @@ const getPillarRoute = (id) => {
 
 .pillar-card:hover {
   transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--accent-gold);
+  box-shadow: 0 8px 24px rgba(0, 45, 92, 0.12);
 }
 
 .pillar-card-img-wrap {
@@ -274,51 +276,53 @@ const getPillarRoute = (id) => {
   background: var(--primary-dark);
   color: var(--accent-gold);
   font-weight: 800;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   padding: 2px 8px;
   border-radius: 3px;
-  border: 1px solid var(--accent-gold);
+  border: none;
 }
 
 .pillar-card-content {
-  padding: 12px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
 
-.pillar-title-kh {
+.pillar-title-main {
   color: var(--primary-blue);
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   font-weight: 700;
 }
 
-.pillar-title-en {
+.pillar-title-sub {
   color: var(--text-muted);
-  font-size: 0.78rem;
+  font-size: 0.85rem;
   margin-bottom: 6px;
+  font-weight: 500;
 }
 
 .pillar-desc {
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   color: #475569;
-  line-height: 1.4;
-  margin-bottom: 8px;
+  line-height: 1.55;
+  margin-bottom: 10px;
   flex: 1;
 }
 
 .pillar-feature-bullets {
   list-style: none;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .pillar-feature-bullets li {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   color: #334155;
-  margin-bottom: 3px;
+  margin-bottom: 4px;
+  line-height: 1.4;
 }
 
 .pillar-feature-bullets svg {
@@ -333,9 +337,9 @@ const getPillarRoute = (id) => {
   gap: 6px;
   background: #f1f5f9;
   color: var(--primary-blue);
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  padding: 6px;
+  padding: 7px;
   border-radius: 3px;
   transition: background-color 0.2s ease;
 }
@@ -355,22 +359,23 @@ const getPillarRoute = (id) => {
 .revenue-card {
   display: flex;
   gap: 12px;
-  padding: 12px;
-  border: 1px solid #e2e8f0;
+  padding: 14px;
+  border: none;
   border-radius: var(--radius-sm);
   background: #f8fafc;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
   transition: all 0.2s ease;
 }
 
 .revenue-card:hover {
   background: #fff;
-  border-color: var(--accent-gold);
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 6px 18px rgba(0, 45, 92, 0.08);
+  transform: translateY(-2px);
 }
 
 .rev-icon-wrap {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   background: var(--primary-blue);
   color: var(--accent-gold);
   border-radius: 50%;
@@ -381,15 +386,15 @@ const getPillarRoute = (id) => {
 }
 
 .rev-info h4 {
-  font-size: 0.88rem;
+  font-size: 0.98rem;
   color: var(--primary-blue);
   margin-bottom: 4px;
 }
 
 .rev-info p {
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   color: #475569;
-  line-height: 1.4;
+  line-height: 1.5;
   margin-bottom: 6px;
 }
 
@@ -398,7 +403,7 @@ const getPillarRoute = (id) => {
   align-items: center;
   gap: 4px;
   color: var(--accent-red);
-  font-size: 0.78rem;
+  font-size: 0.86rem;
   font-weight: 700;
 }
 
@@ -414,49 +419,50 @@ const getPillarRoute = (id) => {
 }
 
 .pkg-card {
-  border: 1px solid #e2e8f0;
+  border: none;
   border-radius: var(--radius-sm);
   overflow: hidden;
   background: #fff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
 }
 
 .pkg-thumb {
-  height: 100px;
+  height: 110px;
   width: 100%;
   object-fit: cover;
 }
 
 .pkg-content {
-  padding: 10px;
+  padding: 12px;
 }
 
 .pkg-price {
-  font-size: 0.75rem;
+  font-size: 0.82rem;
   font-weight: 700;
   color: var(--accent-red);
   display: block;
 }
 
 .pkg-content h4 {
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: var(--primary-blue);
-  margin: 3px 0 4px;
+  margin: 3px 0 5px;
 }
 
 .pkg-content p {
-  font-size: 0.74rem;
+  font-size: 0.84rem;
   color: #64748b;
-  margin-bottom: 8px;
-  line-height: 1.3;
+  margin-bottom: 10px;
+  line-height: 1.45;
 }
 
 .pkg-btn {
   width: 100%;
   background: var(--primary-blue);
   color: #fff;
-  font-size: 0.76rem;
+  font-size: 0.86rem;
   font-weight: 600;
-  padding: 6px;
+  padding: 7px;
   border-radius: 3px;
   transition: background 0.2s ease;
 }
@@ -475,7 +481,7 @@ const getPillarRoute = (id) => {
 
 .fac-preview-card {
   position: relative;
-  height: 120px;
+  height: 130px;
   border-radius: var(--radius-sm);
   overflow: hidden;
 }
@@ -493,16 +499,16 @@ const getPillarRoute = (id) => {
   right: 0;
   background: linear-gradient(0deg, rgba(4, 36, 66, 0.95) 0%, rgba(4, 36, 66, 0.3) 100%);
   color: #fff;
-  padding: 8px 10px;
+  padding: 8px 12px;
 }
 
 .fac-preview-overlay h5 {
-  font-size: 0.82rem;
+  font-size: 0.92rem;
   color: var(--text-gold);
 }
 
 .fac-preview-overlay p {
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   color: #cbd5e1;
   white-space: nowrap;
   overflow: hidden;
@@ -515,11 +521,12 @@ const getPillarRoute = (id) => {
   gap: 6px;
   background: var(--primary-blue);
   color: #fff;
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  padding: 8px 18px;
+  padding: 9px 20px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--accent-gold);
+  border: none;
+  box-shadow: 0 2px 8px rgba(8, 59, 102, 0.2);
 }
 
 .btn-view-all-fac:hover {
@@ -535,43 +542,44 @@ const getPillarRoute = (id) => {
 }
 
 .merch-card {
-  border: 1px solid #e2e8f0;
+  border: none;
   border-radius: var(--radius-sm);
   overflow: hidden;
   background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
   display: flex;
   flex-direction: column;
 }
 
 .merch-img {
-  height: 100px;
+  height: 110px;
   width: 100%;
   object-fit: cover;
 }
 
 .merch-info {
-  padding: 8px;
+  padding: 10px;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
 
 .merch-cat {
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
   text-transform: uppercase;
 }
 
 .merch-info h5 {
-  font-size: 0.76rem;
+  font-size: 0.88rem;
   color: var(--primary-blue);
-  margin: 2px 0 4px;
-  line-height: 1.2;
+  margin: 3px 0 5px;
+  line-height: 1.3;
   flex: 1;
 }
 
 .merch-price {
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--accent-red);
   margin-bottom: 6px;
@@ -584,10 +592,11 @@ const getPillarRoute = (id) => {
   gap: 4px;
   background: #f1f5f9;
   color: var(--primary-blue);
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  padding: 4px;
+  padding: 6px;
   border-radius: 3px;
+  border: none;
   transition: all 0.2s ease;
 }
 

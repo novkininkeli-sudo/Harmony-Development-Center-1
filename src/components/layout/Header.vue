@@ -24,9 +24,11 @@
               <img :src="campus.image" :alt="campus.nameKhmer" class="card-building-img" />
             </router-link>
 
+
+
             <!-- Text Title Below the Image -->
             <router-link :to="campus.link" class="campus-bottom-label">
-              <h3>{{ campus.bottomTitle }}</h3>
+              <h3>{{ lang === 'km' ? campus.bottomTitle : campus.bottomTitleEn }}</h3>
             </router-link>
           </div>
         </div>
@@ -45,6 +47,7 @@ const campusCards = [
     id: "hq-koh-slaket",
     badge: "HDC HQ",
     bottomTitle: "ស្នាក់ការកណ្តាល កោះស្លាកែត",
+    bottomTitleEn: "KOH SLAKET HEADQUARTERS",
     nameKhmer: "ស្នាក់ការកណ្តាល កោះស្លាកែត HDC",
     nameEng: "KOH SLAKET HEADQUARTERS",
     addressKh: "អគារកោះស្លាកែត ស្ទូឌីយោ រាជធានីភ្នំពេញ",
@@ -57,6 +60,7 @@ const campusCards = [
     id: "campus-1-chann",
     badge: "CAMPUS 1",
     bottomTitle: "ទីតាំងទី១ ផ្ទះល្វែងច័ន្ទ",
+    bottomTitleEn: "CAMPUS 1 - CHANN FLATS LIVING",
     nameKhmer: "ទីតាំងទី១ ផ្ទះល្វែងច័ន្ទ HDC",
     nameEng: "CAMPUS 1 CHANN FLATS LIVING",
     addressKh: "ផ្ទះល្វែងច័ន្ទ វីឡាសហគមន៍ រាជធានីភ្នំពេញ",
@@ -69,6 +73,7 @@ const campusCards = [
     id: "campus-2-pool",
     badge: "CAMPUS 2",
     bottomTitle: "ទីតាំងទី២ អាងហែលទឹក & Gym",
+    bottomTitleEn: "CAMPUS 2 - POOL & WELLNESS GYM",
     nameKhmer: "ទីតាំងទី២ អាងហែលទឹក & Gym",
     nameEng: "CAMPUS 2 POOL & WELLNESS",
     addressKh: "មជ្ឈមណ្ឌលសុខភាពកោះស្លាកែត រាជធានីភ្នំពេញ",
@@ -83,8 +88,8 @@ const campusCards = [
 <style scoped>
 .beltei-header-root {
   width: 100%;
-  border-bottom: 3px solid #e5a91b;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  border-bottom: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
 }
 
 /* Main KouPrenGPret - HDC Header Banner (Centered Alignment & Wave Ribbons) */
@@ -93,7 +98,7 @@ const campusCards = [
   padding: 24px 0;
   position: relative;
   overflow: hidden;
-  border-bottom: 3px solid #e5a91b;
+  border-bottom: none;
 }
 
 /* Organic Ribbon Wave Accents matching the artwork */
@@ -112,7 +117,7 @@ const campusCards = [
   padding: 0;
   margin: 0;
   background: #063158;
-  border-bottom: 3.5px solid #d4af37;
+  border-bottom: none;
   display: block;
   overflow: hidden;
 }
@@ -145,8 +150,8 @@ const campusCards = [
 .beltei-large-campuses-section {
   background: #ffffff;
   padding: 18px 0 14px;
-  border-top: 3px solid #002d5c;
-  border-bottom: 2px solid #e2e8f0;
+  border-top: none;
+  border-bottom: none;
 }
 
 .large-campuses-grid {
@@ -167,11 +172,11 @@ const campusCards = [
   width: 100%;
   height: 220px;
   background: #ffffff;
-  border: 3.5px solid #ffcc00;
+  border: none;
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 4px 14px rgba(0, 45, 92, 0.16);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  box-shadow: 0 4px 16px rgba(0, 45, 92, 0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
   display: block;
   text-decoration: none;
   box-sizing: border-box;
@@ -179,8 +184,7 @@ const campusCards = [
 
 .beltei-card-frame:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 20px rgba(0, 45, 92, 0.28);
-  border-color: #e5a91b;
+  box-shadow: 0 8px 24px rgba(0, 45, 92, 0.2);
 }
 
 .card-building-img {
@@ -208,7 +212,7 @@ const campusCards = [
 
 .campus-bottom-label h3 {
   font-family: 'Moul', 'Kantumruy Pro', cursive, serif;
-  font-size: 0.92rem;
+  font-size: 1.05rem;
   color: #002d5c;
   line-height: 1.4;
   transition: color 0.2s ease;

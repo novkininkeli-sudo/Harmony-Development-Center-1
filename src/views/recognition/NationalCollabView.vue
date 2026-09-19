@@ -9,10 +9,10 @@
           <span>/</span>
           <router-link to="/recognition">{{ t.recognition.title }}</router-link>
           <span>/</span>
-          <span class="active-crumb">១. {{ t.recognition.national.title }}</span>
+          <span class="active-crumb">{{ lang === 'km' ? '១. ' : '1. ' }}{{ t.recognition.national.title }}</span>
         </div>
         <div class="section-title-box" style="margin-top: 10px;">
-          <h1 class="section-main-title">១. {{ t.recognition.national.title }}</h1>
+          <h1 class="section-main-title">{{ lang === 'km' ? '១. ' : '1. ' }}{{ t.recognition.national.title }}</h1>
           <p class="section-sub-title">{{ lang === 'km' ? 'កិច្ចសហការ និងអនុស្សរណៈនៃការយោគយល់ (MoU) ជាមួយដៃគូថ្នាក់ជាតិ' : 'National Memorandums of Understanding (MoU) & Strategic Partnerships' }}</p>
         </div>
       </div>
@@ -81,7 +81,7 @@ const { t, lang } = useLanguage();
   padding: 16px 20px;
   background: #f8fafc;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border-color);
+  border: none;
   transition: all var(--transition-fast);
 }
 .partner-detail-card:hover {

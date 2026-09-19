@@ -158,12 +158,13 @@ const resetAndClose = () => {
 }
 
 .form-desc {
-  font-size: 0.82rem;
+  font-size: 0.92rem;
   color: var(--text-muted);
   background: #f8fafc;
-  padding: 10px;
+  padding: 12px;
   border-radius: var(--radius-sm);
   border-left: 3px solid var(--accent-gold);
+  line-height: 1.6;
 }
 
 .form-row {
@@ -175,11 +176,11 @@ const resetAndClose = () => {
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 
 .form-group label {
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--text-main);
 }
@@ -187,11 +188,11 @@ const resetAndClose = () => {
 .form-group input,
 .form-group select,
 .form-group textarea {
-  padding: 8px 12px;
+  padding: 9px 12px;
   border: 1px solid #cbd5e1;
   border-radius: var(--radius-sm);
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: 0.92rem;
   outline: none;
   transition: border-color 0.2s ease;
 }
@@ -211,10 +212,10 @@ const resetAndClose = () => {
 }
 
 .cancel-btn {
-  padding: 8px 16px;
+  padding: 9px 18px;
   border: 1px solid #cbd5e1;
   border-radius: var(--radius-sm);
-  font-size: 0.85rem;
+  font-size: 0.92rem;
   color: var(--text-muted);
 }
 
@@ -225,9 +226,9 @@ const resetAndClose = () => {
 .submit-btn {
   background: var(--primary-blue);
   color: #fff;
-  padding: 8px 18px;
+  padding: 9px 20px;
   border-radius: var(--radius-sm);
-  font-size: 0.85rem;
+  font-size: 0.92rem;
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -241,7 +242,7 @@ const resetAndClose = () => {
 
 .success-message-box {
   text-align: center;
-  padding: 20px;
+  padding: 24px;
 }
 
 .success-icon {
@@ -251,13 +252,14 @@ const resetAndClose = () => {
 
 .success-message-box h4 {
   color: var(--primary-blue);
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   margin-bottom: 8px;
 }
 
 .success-message-box p {
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: var(--text-muted);
+  line-height: 1.6;
 }
 
 @media (max-width: 576px) {

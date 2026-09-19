@@ -160,10 +160,11 @@ const formatEventDate = (dateStr) => {
   align-items: center;
   justify-content: flex-start;
   gap: 7px;
-  padding: 6px 8px;
-  border-radius: var(--radius-sm);
-  border: 1.5px solid #e2e8f0;
-  background: #f8fafc;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: none;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 45, 92, 0.05);
   cursor: pointer;
   transition: all 0.2s ease;
   box-sizing: border-box;
@@ -171,14 +172,13 @@ const formatEventDate = (dateStr) => {
 }
 
 .lang-choice-card:hover {
-  background: #ffffff;
-  border-color: var(--primary-blue);
+  background: #f8fafc;
   transform: translateY(-1px);
 }
 
 .lang-choice-card.active {
   background: linear-gradient(180deg, #083b66 0%, #042442 100%);
-  border-color: var(--accent-gold);
+  border: none;
   color: #ffffff;
   box-shadow: 0 2px 8px rgba(8, 59, 102, 0.2);
 }
@@ -197,13 +197,13 @@ const formatEventDate = (dateStr) => {
 }
 
 .lang-name-primary {
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   font-weight: 700;
   line-height: 1.2;
 }
 
 .lang-name-secondary {
-  font-size: 0.65rem;
+  font-size: 0.78rem;
   opacity: 0.85;
   line-height: 1.1;
 }
@@ -224,102 +224,130 @@ const formatEventDate = (dateStr) => {
 /* Event side item */
 .event-side-item {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid #f1f5f9;
+  padding: 12px;
+  border-radius: 8px;
+  background: #ffffff;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 4px rgba(0, 45, 92, 0.04);
+  transition: all 0.2s ease;
+}
+
+.event-side-item:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0, 45, 92, 0.08);
 }
 
 .event-date-badge {
   background: linear-gradient(180deg, #083b66 0%, #042442 100%);
   color: #ffffff;
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 5px 6px;
   text-align: center;
-  width: 52px;
-  min-width: 52px;
+  width: 50px;
+  min-width: 50px;
   height: 52px;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border-top: 2.5px solid var(--accent-gold);
-  box-shadow: 0 2px 6px rgba(0, 45, 92, 0.15);
+  border-top: none;
+  box-shadow: 0 2px 8px rgba(8, 59, 102, 0.15);
   box-sizing: border-box;
 }
 
 .event-month {
-  font-size: 0.62rem;
+  font-size: 0.65rem;
   font-weight: 700;
   text-transform: uppercase;
   color: #ffea79;
-  letter-spacing: 0.5px;
-  line-height: 1.1;
+  letter-spacing: 0.6px;
+  line-height: 1;
   margin-bottom: 2px;
   white-space: nowrap;
 }
 
 .event-day {
-  font-size: 0.95rem;
-  font-weight: 800;
+  font-size: 1.15rem;
+  font-weight: 700;
   color: #ffffff;
   line-height: 1;
+  font-family: var(--font-eng-title);
 }
 
 .event-side-info {
   flex: 1;
-  overflow: hidden;
+  min-width: 0;
 }
 
 .event-side-info h6 {
-  font-size: 0.8rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  line-height: 1.35;
-  color: var(--text-main);
-  margin-bottom: 3px;
+  line-height: 1.4;
+  color: #0f172a;
+  margin-bottom: 4px;
 }
 
 .event-loc {
-  font-size: 0.7rem;
-  color: var(--text-muted);
+  font-size: 0.78rem;
+  color: #64748b;
   display: flex;
-  align-items: center;
-  gap: 3px;
+  align-items: flex-start;
+  gap: 4px;
+  line-height: 1.35;
+}
+
+.event-loc svg {
+  color: #94a3b8;
+  margin-top: 2px;
+  flex-shrink: 0;
 }
 
 .anno-side-item {
-  padding: 8px 0;
-  border-bottom: 1px dashed #e2e8f0;
+  padding: 12px;
+  border-radius: 8px;
+  background: #ffffff;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 4px rgba(0, 45, 92, 0.04);
+  transition: all 0.2s ease;
+}
+
+.anno-side-item:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0, 45, 92, 0.08);
 }
 
 .anno-category-tag {
-  background: #f1f5f9;
-  color: var(--primary-blue);
-  font-size: 0.65rem;
-  padding: 2px 6px;
-  border-radius: 2px;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 4px;
   font-weight: 600;
+  display: inline-block;
 }
 
 .anno-side-item h6 {
-  font-size: 0.78rem;
-  color: var(--text-main);
-  margin: 4px 0 2px;
-  line-height: 1.3;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 4px 0 3px;
+  line-height: 1.4;
 }
 
 .anno-date {
-  font-size: 0.68rem;
-  color: var(--text-muted);
+  font-size: 0.76rem;
+  color: #94a3b8;
   display: flex;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
 }
 
 .events-body-box,
 .annos-body-box {
-  padding: 12px 14px 14px;
+  padding: 10px;
 }
 
 .side-view-all {
@@ -327,36 +355,36 @@ const formatEventDate = (dateStr) => {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  font-size: 0.82rem;
-  font-weight: 700;
+  font-size: 0.84rem;
+  font-weight: 600;
   color: var(--primary-blue);
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
-  border-radius: var(--radius-sm);
+  background: #ffffff;
+  border: none;
+  border-radius: 6px;
   padding: 9px 12px;
-  margin-top: 12px;
+  margin-top: 6px;
   text-decoration: none;
+  box-shadow: 0 1px 4px rgba(0, 45, 92, 0.04);
   transition: all 0.2s ease;
-  line-height: 1.5;
+  line-height: 1.4;
   box-sizing: border-box;
   width: 100%;
 }
 
 .side-view-all:hover {
-  background: #e0edfa;
-  border-color: var(--primary-blue);
-  color: #042442;
-  transform: translateY(-1px);
+  background: var(--primary-blue);
+  color: #ffffff;
+  box-shadow: 0 3px 8px rgba(8, 59, 102, 0.15);
 }
 
 .kou-badge-card {
   background: radial-gradient(circle at top right, #e5a91b 0%, #083b66 80%);
   color: #fff;
-  border: 1px solid var(--accent-gold);
+  border: none;
 }
 
 .kou-badge-inner {
-  padding: 16px;
+  padding: 18px;
   text-align: center;
 }
 
@@ -366,16 +394,16 @@ const formatEventDate = (dateStr) => {
 }
 
 .kou-badge-inner h5 {
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   color: #fff;
   font-weight: 700;
   margin-bottom: 6px;
 }
 
 .kou-badge-inner p {
-  font-size: 0.76rem;
+  font-size: 0.86rem;
   color: #f1f5f9;
-  line-height: 1.4;
+  line-height: 1.5;
   margin-bottom: 12px;
 }
 
@@ -383,10 +411,11 @@ const formatEventDate = (dateStr) => {
   background: var(--accent-gold);
   color: var(--primary-dark);
   font-weight: 700;
-  font-size: 0.8rem;
-  padding: 8px 16px;
+  font-size: 0.88rem;
+  padding: 9px 16px;
   border-radius: var(--radius-sm);
   width: 100%;
+  border: none;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
   transition: all 0.2s ease;
 }

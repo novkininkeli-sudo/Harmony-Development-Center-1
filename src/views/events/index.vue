@@ -131,7 +131,7 @@ const { t, lang, openInquiryModal } = useLanguage();
   gap: 12px;
   padding: 14px 16px;
   background: #f8fafc;
-  border: 1px solid var(--border-color);
+  border: none;
   border-radius: var(--radius-sm);
   transition: all var(--transition-fast);
 }
@@ -174,7 +174,7 @@ const { t, lang, openInquiryModal } = useLanguage();
   gap: 20px;
   padding: 18px;
   background: #f8fafc;
-  border: 1px solid var(--border-color);
+  border: none;
   border-radius: var(--radius-sm);
 }
 .event-image-wrap {
@@ -253,7 +253,7 @@ const { t, lang, openInquiryModal } = useLanguage();
   padding: 14px 18px;
   background: #f8fafc;
   border-radius: var(--radius-sm);
-  border-left: 4px solid var(--accent-gold);
+  border-left: none;
 }
 .anno-date-badge {
   display: flex;

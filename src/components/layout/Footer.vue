@@ -4,7 +4,7 @@
       <div class="footer-grid">
         <!-- Col 1: About HDC -->
         <div class="footer-col">
-          <h4>{{ t.brand.nameKhmer }}</h4>
+          <h4>{{ lang === 'km' ? t.brand.nameKhmer : t.brand.nameEng }}</h4>
           <p>{{ t.footer.aboutText }}</p>
           <div class="footer-contact-summary" style="margin-top: 14px;">
             <div class="f-contact-item"><Phone size="14" /> <span>{{ t.brand.hotline }}</span></div>

@@ -132,7 +132,7 @@ const facility = computed(() => {
   padding: 20px;
   background: #f8fafc;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border-color);
+  border: none;
 }
 .amenities-box h4 {
   font-size: 0.95rem;
