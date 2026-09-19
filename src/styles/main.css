@@ -467,6 +467,7 @@
   box-shadow: var(--shadow-sm);
   border: 1px solid #e2e8f0;
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .sidebar-card-header {

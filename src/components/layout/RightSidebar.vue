@@ -45,7 +45,7 @@
         <Calendar size="16" />
         <h4>{{ lang === 'km' ? 'កម្មវិធីធំៗខាងមុខ' : 'Upcoming Summits' }}</h4>
       </div>
-      <div class="sidebar-card-body" style="padding: 10px;">
+      <div class="sidebar-card-body events-body-box">
         <div v-for="event in t.events.mainEvents" :key="event.id" class="event-side-item">
           <div class="event-date-badge">
             <span class="event-month">{{ formatEventDate(event.date).month }}</span>
@@ -69,7 +69,7 @@
         <Bell size="16" />
         <h4>{{ lang === 'km' ? 'សេចក្តីជូនដំណឹង' : 'Announcements' }}</h4>
       </div>
-      <div class="sidebar-card-body" style="padding: 10px;">
+      <div class="sidebar-card-body annos-body-box">
         <div v-for="anno in t.events.announcements" :key="anno.id" class="anno-side-item">
           <span class="anno-category-tag">{{ anno.category }}</span>
           <h6>{{ anno.title }}</h6>
@@ -311,6 +311,11 @@ const formatEventDate = (dateStr) => {
   gap: 3px;
 }
 
+.events-body-box,
+.annos-body-box {
+  padding: 12px 14px 14px;
+}
+
 .side-view-all {
   display: flex;
   align-items: center;
@@ -322,11 +327,13 @@ const formatEventDate = (dateStr) => {
   background: #f1f5f9;
   border: 1px solid #e2e8f0;
   border-radius: var(--radius-sm);
-  padding: 8px 12px;
+  padding: 9px 12px;
   margin-top: 12px;
   text-decoration: none;
   transition: all 0.2s ease;
-  line-height: 1.4;
+  line-height: 1.5;
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .side-view-all:hover {
