@@ -2,8 +2,8 @@
   <aside class="sidebar-panel right-sidebar">
     <!-- 1. Dedicated Language Selector Widget (Right Bar) -->
     <div class="sidebar-card lang-switcher-card">
-      <div class="sidebar-card-header">
-        <Languages size="16" />
+      <div class="sidebar-card-header compact-header">
+        <Languages size="15" />
         <h4>{{ lang === 'km' ? 'ជ្រើសរើសភាសា (LANGUAGES)' : 'SELECT LANGUAGE' }}</h4>
       </div>
       <div class="sidebar-card-body lang-body-box">
@@ -12,13 +12,13 @@
             @click="setLanguage('km')" 
             :class="['lang-choice-card', { active: lang === 'km' }]"
           >
-            <span class="flag-emoji-big">🇰🇭</span>
-            <div class="lang-text-under">
+            <span class="flag-emoji-compact">🇰🇭</span>
+            <div class="lang-text-inline">
               <strong class="lang-name-primary">ភាសាខ្មែរ</strong>
               <span class="lang-name-secondary">Khmer</span>
             </div>
             <div v-if="lang === 'km'" class="lang-active-pill">
-              <CheckCircle2 size="14" />
+              <CheckCircle2 size="12" />
             </div>
           </button>
 
@@ -26,13 +26,13 @@
             @click="setLanguage('en')" 
             :class="['lang-choice-card', { active: lang === 'en' }]"
           >
-            <span class="flag-emoji-big">🇬🇧</span>
-            <div class="lang-text-under">
+            <span class="flag-emoji-compact">🇬🇧</span>
+            <div class="lang-text-inline">
               <strong class="lang-name-primary">English</strong>
               <span class="lang-name-secondary">អង់គ្លេស</span>
             </div>
             <div v-if="lang === 'en'" class="lang-active-pill">
-              <CheckCircle2 size="14" />
+              <CheckCircle2 size="12" />
             </div>
           </button>
         </div>
@@ -134,8 +134,17 @@ const formatEventDate = (dateStr) => {
   border-top: 3px solid var(--accent-gold);
 }
 
+.lang-switcher-card .compact-header {
+  padding: 7px 12px;
+}
+
+.lang-switcher-card .compact-header h4 {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
 .lang-body-box {
-  padding: 10px;
+  padding: 8px 10px;
 }
 
 .lang-toggle-grid-row {
@@ -147,11 +156,11 @@ const formatEventDate = (dateStr) => {
 .lang-choice-card {
   position: relative;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 12px 6px 10px;
+  justify-content: flex-start;
+  gap: 7px;
+  padding: 6px 8px;
   border-radius: var(--radius-sm);
   border: 1.5px solid #e2e8f0;
   background: #f8fafc;
@@ -164,42 +173,39 @@ const formatEventDate = (dateStr) => {
 .lang-choice-card:hover {
   background: #ffffff;
   border-color: var(--primary-blue);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 10px rgba(8, 59, 102, 0.1);
+  transform: translateY(-1px);
 }
 
 .lang-choice-card.active {
   background: linear-gradient(180deg, #083b66 0%, #042442 100%);
   border-color: var(--accent-gold);
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(8, 59, 102, 0.25);
+  box-shadow: 0 2px 8px rgba(8, 59, 102, 0.2);
 }
 
-.flag-emoji-big {
-  font-size: 1.75rem;
+.flag-emoji-compact {
+  font-size: 1.25rem;
   line-height: 1;
-  margin-bottom: 6px;
-  display: block;
+  flex-shrink: 0;
 }
 
-.lang-text-under {
+.lang-text-inline {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  width: 100%;
+  align-items: flex-start;
+  text-align: left;
 }
 
 .lang-name-primary {
-  font-size: 0.86rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.2;
 }
 
 .lang-name-secondary {
-  font-size: 0.72rem;
+  font-size: 0.65rem;
   opacity: 0.85;
-  line-height: 1.35;
+  line-height: 1.1;
 }
 
 .lang-choice-card.active .lang-name-secondary {
@@ -209,8 +215,8 @@ const formatEventDate = (dateStr) => {
 
 .lang-active-pill {
   position: absolute;
-  top: 5px;
-  right: 5px;
+  top: 3px;
+  right: 3px;
   color: var(--accent-gold);
   line-height: 1;
 }
