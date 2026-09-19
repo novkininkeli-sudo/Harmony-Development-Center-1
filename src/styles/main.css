@@ -745,33 +745,129 @@ html[lang="en"] .content-box p {
   padding: 20px;
 }
 
-/* Responsive Media Queries */
-@media (max-width: 1100px) {
+/* ========================================================= */
+/* Comprehensive Multi-Tier Responsive System for All Devices */
+/* ========================================================= */
+
+/* 1. Large Laptops / Small Desktops (992px to 1199px) */
+@media (max-width: 1199px) {
   .page-layout-grid {
-    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 16px;
   }
   .right-sidebar {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 20px;
+    gap: 16px;
     position: static;
     max-height: none;
+    margin-top: 10px;
+  }
+  .large-campuses-grid {
+    gap: 14px;
+  }
+  .beltei-card-frame {
+    height: 190px;
   }
   .campus-grid {
     grid-template-columns: repeat(2, 1fr);
   }
   .footer-grid {
     grid-template-columns: 1fr 1fr;
+    gap: 24px;
   }
 }
 
+/* 2. Tablets & Medium Screens (768px to 991px) */
+@media (max-width: 991px) {
+  .container {
+    padding: 0 14px;
+  }
+  .content-box {
+    padding: 22px;
+  }
+  .large-campuses-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .beltei-card-frame {
+    height: 160px;
+  }
+  .campus-bottom-label h3 {
+    font-size: 0.92rem;
+  }
+  .pillars-grid-cards,
+  .revenue-grid,
+  .revenue-grid-cards,
+  .packages-grid,
+  .packages-cards-grid,
+  .facilities-preview-grid,
+  .facilities-cards-grid,
+  .why-cards-grid,
+  .location-cards-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 14px;
+  }
+  .merch-showcase-grid,
+  .merch-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 12px;
+  }
+  .sub-nav-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px;
+  }
+}
+
+/* 3. Mobile & Small Tablets (Below 768px) */
 @media (max-width: 768px) {
+  #hdc-app-root {
+    box-shadow: none;
+    border-left: none;
+    border-right: none;
+  }
+  .container {
+    padding: 0 12px;
+  }
+  .top-header-inner {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    padding: 8px 12px;
+  }
+  .top-contact-group {
+    justify-content: center;
+    gap: 12px;
+  }
+  .top-actions-group {
+    width: 100%;
+    justify-content: center;
+  }
+  .beltei-large-campuses-section {
+    padding: 12px 0 8px;
+  }
+  .large-campuses-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .beltei-card-frame {
+    height: 200px;
+    border-radius: 10px;
+  }
+  .campus-bottom-label {
+    min-height: auto;
+    margin-top: 6px;
+  }
+  .campus-bottom-label h3 {
+    font-size: 1rem;
+  }
   .page-layout-grid,
   .page-layout-wide {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 18px;
   }
   .main-content-pane,
   .main-center-content {
@@ -791,19 +887,141 @@ html[lang="en"] .content-box p {
     position: static;
     max-height: none;
     width: 100%;
+    margin-top: 0;
   }
-  .banner-content-grid {
+  .content-box {
+    padding: 18px 16px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+  }
+  .section-main-title {
+    font-size: 1.25rem;
+    line-height: 1.35;
+  }
+  .section-sub-title {
+    font-size: 0.88rem;
+  }
+  .pres-welcome-flex {
     flex-direction: column;
-    align-items: flex-start;
+    text-align: center;
+    gap: 14px;
   }
-  .banner-search-box {
+  .pres-welcome-img {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto;
+  }
+  .pres-profile-row {
+    flex-direction: column;
+    text-align: center;
+    gap: 14px;
+    padding: 16px;
+  }
+  .pres-photo-frame {
+    width: 100px;
+    height: 115px;
+    margin: 0 auto;
+  }
+  .pres-position-tag {
+    margin: 0 auto;
+  }
+  .pres-signoff-row {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+  }
+  .pillars-grid-cards,
+  .revenue-grid,
+  .revenue-grid-cards,
+  .packages-grid,
+  .packages-cards-grid,
+  .facilities-preview-grid,
+  .facilities-cards-grid,
+  .why-cards-grid,
+  .location-cards-grid,
+  .dept-grid,
+  .sub-nav-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px;
+  }
+  .merch-showcase-grid,
+  .merch-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px;
+  }
+  .hero-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .stat-card {
+    padding: 12px 10px;
+  }
+  .stat-num {
+    font-size: 1.4rem;
+  }
+  .why-cta-banner {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    gap: 14px;
+    padding: 18px 16px;
+  }
+  .why-cta-button {
+    text-align: center;
     width: 100%;
-  }
-  .campus-grid {
-    grid-template-columns: 1fr;
   }
   .footer-grid {
     grid-template-columns: 1fr;
+    gap: 22px;
+    padding-bottom: 20px;
+  }
+  .institutional-footer {
+    padding-top: 30px;
+  }
+  .footer-bottom {
+    text-align: center;
+  }
+  .footer-bottom-inner {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+  .modal-card {
+    width: calc(100% - 20px);
+    margin: 10px auto;
+    max-height: 90vh;
+  }
+  .modal-body {
+    padding: 16px;
+  }
+}
+
+/* 4. Small Mobile Screens (< 480px) */
+@media (max-width: 480px) {
+  html {
+    font-size: 15px;
+  }
+  .container {
+    padding: 0 10px;
+  }
+  .content-box {
+    padding: 16px 12px;
+  }
+  .merch-showcase-grid,
+  .merch-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .hero-stats-grid {
+    grid-template-columns: 1fr;
+  }
+  .pres-body-para {
+    text-indent: 1.2rem;
+    font-size: 0.98rem;
+    line-height: 1.85;
+  }
+  .beltei-card-frame {
+    height: 180px;
   }
 }
 
