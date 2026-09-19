@@ -3,8 +3,8 @@
     <!-- Primary Institutional Navigation Menu -->
     <div class="sidebar-card nav-sidebar-box">
       <div class="sidebar-card-header">
-        <Menu size="16" />
-        <h4>{{ lang === 'km' ? 'មាតិកាស្ថាប័ន (NAVIGATION)' : 'INSTITUTIONAL DIRECTORY' }}</h4>
+        <Menu size="16" style="flex-shrink: 0;" />
+        <h4 class="nav-header-title">{{ lang === 'km' ? 'មាតិកាស្ថាប័ន (NAVIGATION)' : 'INSTITUTIONAL DIRECTORY' }}</h4>
       </div>
 
       <div class="sidebar-card-body nav-body-padding">
@@ -255,6 +255,15 @@ const { t, lang, openInquiryModal } = useLanguage();
 </script>
 
 <style scoped>
+.nav-header-title {
+  white-space: nowrap;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .nav-sidebar-box {
   border-top: 3px solid var(--accent-gold);
 }
