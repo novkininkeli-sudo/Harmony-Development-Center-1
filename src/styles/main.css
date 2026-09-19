@@ -415,16 +415,22 @@
 /* Main Layout Grid (Beltei 3-Column / 2-Column portal style) */
 .page-layout-grid {
   display: grid;
-  grid-template-columns: 240px 1fr 280px;
+  grid-template-columns: 240px minmax(0, 1fr) 280px;
   gap: 20px;
   padding: 24px 0 40px;
 }
 
 .page-layout-wide {
   display: grid;
-  grid-template-columns: 260px 1fr;
+  grid-template-columns: 260px minmax(0, 1fr);
   gap: 24px;
   padding: 24px 0 40px;
+}
+
+.main-content-pane,
+.main-center-content {
+  min-width: 0;
+  width: 100%;
 }
 
 /* Sidebars (Fixed / Sticky so they stay in place and don't move when scrolling) */
@@ -705,13 +711,15 @@
 /* Responsive Media Queries */
 @media (max-width: 1100px) {
   .page-layout-grid {
-    grid-template-columns: 220px 1fr;
+    grid-template-columns: 220px minmax(0, 1fr);
   }
   .right-sidebar {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
+    position: static;
+    max-height: none;
   }
   .campus-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -724,10 +732,28 @@
 @media (max-width: 768px) {
   .page-layout-grid,
   .page-layout-wide {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .main-content-pane,
+  .main-center-content {
+    order: 1;
+    width: 100%;
+  }
+  .left-sidebar {
+    order: 2;
+    position: static;
+    max-height: none;
+    width: 100%;
   }
   .right-sidebar {
-    grid-template-columns: 1fr;
+    order: 3;
+    display: flex;
+    flex-direction: column;
+    position: static;
+    max-height: none;
+    width: 100%;
   }
   .banner-content-grid {
     flex-direction: column;
@@ -735,9 +761,6 @@
   }
   .banner-search-box {
     width: 100%;
-  }
-  .nav-links-list {
-    display: none; /* Can be toggled on mobile */
   }
   .campus-grid {
     grid-template-columns: 1fr;

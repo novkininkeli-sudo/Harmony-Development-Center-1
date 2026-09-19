@@ -58,6 +58,7 @@ export const siteData = {
         speaker: "ប្រធាន",
         organization: "មជ្ឈមណ្ឌលអភិវឌ្ឍន៍ សុខដុមរមនា",
         quote: "គូព្រេងព្រឹទ្ធ • អាជីពអស្ចារ្យ • គ្រួសាររុងរឿង • ជីវិតមានតម្លៃ",
+        content: "ខ្ញុំមានកិត្តិយស និងសេចក្តីរីករាយយ៉ាងខ្លាំង ដែលបានចូលរួមជាមួយអ្នកទាំងអស់គ្នា ក្នុងការកសាងជីវិតដែលមានតម្លៃ មានសុភមង្គល និងមានអនាគតភ្លឺស្វាង។ នៅ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍ សុខដុមរមនា យើងជឿជាក់ថា គូព្រេងព្រឹទ្ធ គឺជាមូលដ្ឋានសំខាន់សម្រាប់ គ្រួសារអស្ចារ្យ។",
         paragraphs: [
           "ខ្ញុំមានកិត្តិយស និងសេចក្តីរីករាយយ៉ាងខ្លាំង ដែលបានចូលរួមជាមួយអ្នកទាំងអស់គ្នា ក្នុងការកសាងជីវិតដែលមានតម្លៃ មានសុភមង្គល និងមានអនាគតភ្លឺស្វាង។",
           "នៅ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍ សុខដុមរមនា  យើងជឿជាក់ថា គូព្រេងព្រឹទ្ធ គឺជាមូលដ្ឋានសំខាន់សម្រាប់ គ្រួសារអស្ចារ្យ ។ នៅពេលដែលប្តីប្រពន្ធចេះស្រឡាញ់ គោរព យល់ចិត្ត និងគាំទ្រគ្នាទៅវិញទៅមក គ្រួសារ ក៏កាន់តែរឹងមាំ និងពោរពេញដោយសុភមង្គល។",
@@ -77,6 +78,11 @@ export const siteData = {
       purpose: {
         title: "គោលបំណងនៃមជ្ឈមណ្ឌលអភិវឌ្ឍន៍ សុខដុមរមនា (HDC)",
         intro: "មជ្ឈមណ្ឌលអភិវឌ្ឍន៍ សុខដុមរមនា (HDC) ដែលប្រតិបត្តិការក្រោមម៉ាកសញ្ញា «គូព្រេងព្រឹទ្ធ» (Kou PrenGPret) ត្រូវបានបង្កើតឡើងដោយស្ថាបនិក Koh Slaket Studios និងសមាជិក «គូព្រេងព្រឹទ្ធ» ដទៃទៀត។ បេសកកម្មរបស់យើង គឺរួមចំណែកកសាងគូស្វាមីភរិយារឹងមាំ គ្រួសាររីករាយ និងសហគមន៍ប្រកបដោយសុខដុមរមនា។",
+        points: [
+          "ផ្តល់ការអប់រំ និងការប្រឹក្សាយោបល់សម្រាប់គូស្នេហ៍ និងជីវិតអាពាហ៍ពិពាហ៍។",
+          "គាំទ្រការអភិវឌ្ឍជំនាញការងារ ភាពជាអ្នកដឹកនាំ និងសហគ្រិនភាព។",
+          "លើកកម្ពស់ការអប់រំកុមារ សុខភាព និងសុខុមាលភាពទូទៅនៃគ្រួសារ និងសហគមន៍។",
+        ],
         pillars: [
           {
             id: "couples",
@@ -625,6 +631,7 @@ export const siteData = {
         speaker: "President",
         organization: "Harmony Development Center",
         quote: "Kou PrenGPret • Great Careers • Prosperous Families • Valuable Lives",
+        content: "It is a great honor and immense pleasure for me to join all of you in building a life of value, happiness, and a bright future. At Harmony Development Center, we believe that 'Kou PrenGPret' (Soulmate Couples) forms the vital foundation for 'Wonderful Families.'",
         paragraphs: [
           "It is a great honor and immense pleasure for me to join all of you in building a life of value, happiness, and a bright future.",
           'At Harmony Development Center, we believe that "Kou PrenGPret" (Soulmate Couples) forms the vital foundation for "Wonderful Families." When husbands and wives love, respect, understand, and support one another, families grow stronger and flourish with happiness.',
@@ -644,6 +651,11 @@ export const siteData = {
       purpose: {
         title: "Purpose of the Harmony Development Center (HDC)",
         intro: 'The Harmony Development Center, operating under the “Kou PrenGPret” (Soulmate) brand, was founded by the founders of Koh Slaket Studios and other “Kou PrenGPret” members. Our mission is to contribute to building strong couples, happy families, and harmonious communities.',
+        points: [
+          "Provide education and counseling for couples and married life.",
+          "Support the development of job skills, leadership, and entrepreneurship.",
+          "Promote children's education, health, and overall family well-being.",
+        ],
         pillars: [
           {
             id: "couples",
