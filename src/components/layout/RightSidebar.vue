@@ -316,10 +316,24 @@ const formatEventDate = (dateStr) => {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: 0.82rem;
+  font-weight: 700;
   color: var(--primary-blue);
-  padding-top: 8px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  margin-top: 12px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  line-height: 1.4;
+}
+
+.side-view-all:hover {
+  background: #e0edfa;
+  border-color: var(--primary-blue);
+  color: #042442;
+  transform: translateY(-1px);
 }
 
 .kou-badge-card {
