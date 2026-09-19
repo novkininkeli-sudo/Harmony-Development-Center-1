@@ -205,14 +205,12 @@ const { t, lang } = useLanguage();
 .pres-body-para {
   margin: 0;
   color: var(--text-main);
-  font-size: 1.05rem;
-  line-height: 1.95;
-  text-align: justify;
-  text-align-last: left;
-  text-indent: 2rem;
+  font-size: 0.98rem;
+  line-height: 1.85;
+  text-align: left;
   font-family: var(--font-body);
   font-weight: 400;
-  word-break: break-word;
+  overflow-wrap: break-word;
 }
 
 /* 4. Four Pillars (Light & Modern Cards) */
@@ -298,44 +296,61 @@ const { t, lang } = useLanguage();
 }
 
 /* 6. Formal Sign-off */
+/* 6. Formal Sign-off (Centered & Harmonious) */
 .pres-signoff-row {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  padding-top: 18px;
-  border-top: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-top: 24px;
+  gap: 12px;
+  margin-top: 8px;
+  border-top: 1px dashed #e2e8f0;
 }
 
 .signoff-text {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .signoff-closing {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-style: italic;
   color: #64748b;
-  margin: 0 0 6px 0;
+  margin: 0 0 8px 0;
+  text-align: center;
+  font-family: var(--font-khmer-title);
+  line-height: 1.5;
 }
 
 .signoff-name {
   font-family: var(--font-khmer-title);
-  font-size: 1.1rem;
+  font-size: 1.18rem;
+  font-weight: 700;
   color: var(--primary-blue);
-  margin: 0 0 2px 0;
+  margin: 0 0 4px 0;
+  text-align: center;
 }
 
 .signoff-org {
-  font-size: 0.82rem;
-  color: #64748b;
+  font-size: 0.88rem;
+  color: #475569;
   margin: 0;
+  text-align: center;
+  font-family: var(--font-khmer-title);
+  line-height: 1.4;
 }
 
 .signoff-badge {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   color: #94a3b8;
+  margin-top: 4px;
 }
 
 .seal-icon {
@@ -344,30 +359,58 @@ const { t, lang } = useLanguage();
 }
 
 .seal-text {
-  font-size: 0.62rem;
+  font-size: 0.65rem;
   font-weight: 800;
   letter-spacing: 1px;
 }
 
 @media (max-width: 800px) {
+  .president-article-card {
+    padding: 16px 14px 24px;
+  }
+  .pres-main-heading {
+    font-size: 1.18rem;
+    line-height: 1.35;
+  }
+  .pres-sub-heading {
+    font-size: 0.78rem;
+    margin-bottom: 10px;
+  }
   .pres-profile-row {
     flex-direction: column;
     text-align: center;
     align-items: center;
+    padding: 14px 12px;
+    gap: 12px;
+  }
+  .pres-photo-frame {
+    width: 90px;
+    height: 100px;
   }
   .pres-position-tag {
     margin: 0 auto;
+    font-size: 0.76rem;
+  }
+  .pres-org-name {
+    font-size: 0.88rem;
   }
   .pres-welcome-quote {
     justify-content: center;
+    font-size: 0.85rem;
+  }
+  .pres-body-para {
+    font-size: 0.92rem;
+    line-height: 1.78;
+    text-align: left;
   }
   .pillars-grid {
     grid-template-columns: 1fr;
   }
   .pres-signoff-row {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
   }
 }
 </style>

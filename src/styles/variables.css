@@ -23,10 +23,10 @@
   --transition-fast: 0.2s ease;
 
   /* Typography */
-  --font-khmer-title: 'Kantumruy Pro', 'Noto Sans Khmer', 'Plus Jakarta Sans', sans-serif;
-  --font-khmer-display: 'Moul', cursive, serif;
-  --font-khmer-sub: 'Moulpali', 'Kantumruy Pro', serif;
-  --font-body: 'Kantumruy Pro', 'Noto Sans Khmer', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-khmer-title: 'Kantumruy Pro', 'Khmer Sangam MN', 'Noto Sans Khmer', sans-serif;
+  --font-khmer-display: 'Moul', 'Moulpali', 'Khmer Sangam MN', cursive, serif;
+  --font-khmer-sub: 'Moulpali', 'Kantumruy Pro', 'Khmer Sangam MN', serif;
+  --font-body: 'Kantumruy Pro', 'Khmer Sangam MN', 'Noto Sans Khmer', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-eng-title: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-eng-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
@@ -74,7 +74,7 @@ html {
 }
 
 html[lang="km"] {
-  font-size: 16.5px;
+  font-size: 16px;
 }
 
 html[lang="en"] {
@@ -96,8 +96,9 @@ html, body {
 }
 
 html[lang="km"] body {
-  line-height: 1.95;
-  letter-spacing: 0.01em;
+  line-height: 1.85;
+  letter-spacing: normal !important;
+  word-spacing: normal !important;
 }
 
 html[lang="en"] body {

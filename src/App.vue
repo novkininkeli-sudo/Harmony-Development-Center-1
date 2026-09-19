@@ -1,5 +1,8 @@
 <template>
   <div id="hdc-app-root">
+    <!-- Mobile Sticky Top Bar (Accessible Navigation & Quick Language Switcher) -->
+    <MobileTopBar />
+
     <!-- BELTEI Institutional Header Banner & Campus Strip -->
     <Header />
 
@@ -12,6 +15,12 @@
     <!-- Institutional Footer -->
     <Footer />
 
+    <!-- Mobile Slide-out Drawer Navigation (Categorized A-J Directory + Search) -->
+    <MobileNavDrawer />
+
+    <!-- Floating Back To Top Button -->
+    <BackToTop />
+
     <!-- Global Application / Booking Modal -->
     <InquiryModal />
   </div>
@@ -19,6 +28,9 @@
 
 <script setup>
 import Header from './components/layout/Header.vue';
+import MobileTopBar from './components/layout/MobileTopBar.vue';
+import MobileNavDrawer from './components/layout/MobileNavDrawer.vue';
+import BackToTop from './components/common/BackToTop.vue';
 import NewsTicker from './components/common/NewsTicker.vue';
 import Footer from './components/layout/Footer.vue';
 import InquiryModal from './components/common/InquiryModal.vue';
@@ -40,5 +52,11 @@ import InquiryModal from './components/common/InquiryModal.vue';
 
 main {
   flex: 1;
+}
+
+@media (max-width: 991px) {
+  #hdc-app-root {
+    padding-top: 0;
+  }
 }
 </style>

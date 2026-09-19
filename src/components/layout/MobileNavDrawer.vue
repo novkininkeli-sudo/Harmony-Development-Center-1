@@ -1,0 +1,730 @@
+<template>
+  <div class="mobile-drawer-root" :class="{ 'drawer-visible': isDrawerOpen }">
+    <!-- Backdrop Overlay -->
+    <div 
+      class="mobile-drawer-backdrop" 
+      @click="closeDrawer"
+      :class="{ 'backdrop-open': isDrawerOpen }"
+    ></div>
+
+    <!-- Direct Flat Slide-out Drawer Panel (No Collapse) -->
+    <div class="mobile-drawer-panel" :class="{ 'panel-open': isDrawerOpen }">
+      <!-- 1. Drawer Header -->
+      <div class="drawer-header">
+        <div class="drawer-brand-block">
+          <img src="/images/logo.png" alt="HDC Logo" class="drawer-logo" />
+          <div class="drawer-brand-info">
+            <h4>{{ lang === 'km' ? 'មជ្ឈមណ្ឌល HDC' : 'Harmony Dev Center' }}</h4>
+            <span>{{ lang === 'km' ? 'មាតិកាស្ថាប័ន' : 'Institutional Directory' }}</span>
+          </div>
+        </div>
+        <button 
+          @click="closeDrawer" 
+          class="drawer-close-btn"
+          :aria-label="lang === 'km' ? 'បិទម៉ឺនុយ' : 'Close Menu'"
+        >
+          <X size="18" />
+        </button>
+      </div>
+
+      <!-- 2. Segmented Language Switcher -->
+      <div class="drawer-lang-strip">
+        <div class="lang-segmented-control">
+          <button 
+            @click="setLanguage('km')" 
+            :class="['drawer-lang-btn', { active: lang === 'km' }]"
+          >
+            <span>🇰🇭 ភាសាខ្មែរ</span>
+          </button>
+          <button 
+            @click="setLanguage('en')" 
+            :class="['drawer-lang-btn', { active: lang === 'en' }]"
+          >
+            <span>🇬🇧 English</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. Slim Search Box -->
+      <div class="drawer-search-box">
+        <Search size="13" class="search-icon" />
+        <input 
+          v-model="searchFilter" 
+          type="text" 
+          :placeholder="lang === 'km' ? 'ស្វែងរកមាតិកា...' : 'Search directory...'"
+          class="drawer-search-input"
+        />
+        <button v-if="searchFilter" @click="searchFilter = ''" class="clear-search-btn">
+          <X size="12" />
+        </button>
+      </div>
+
+      <!-- 4. Scrollable Full Navigation Directory (Direct & Open - No Collapse) -->
+      <div class="drawer-nav-scrollable">
+        <!-- Home Link -->
+        <router-link to="/" class="drawer-direct-link home-link" @click="onNavClick">
+          <div class="item-left">
+            <Home size="15" class="item-icon gold" />
+            <span class="item-title">{{ t.nav.home }}</span>
+          </div>
+          <ChevronRight size="13" class="arrow-icon" />
+        </router-link>
+
+        <!-- A. HDC Overview -->
+        <div v-show="matchesSection('overview')" class="drawer-direct-group">
+          <router-link to="/overview" class="drawer-group-head" @click="onNavClick">
+            <Award size="15" class="item-icon gold" />
+            <span class="group-title-text">A. {{ lang === 'km' ? 'អំពី HDC' : 'Overview' }}</span>
+          </router-link>
+          <div class="drawer-group-sublinks">
+            <router-link to="/overview/president" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? '១. សារពីប្រធាន' : '1. President Message' }}</span>
+            </router-link>
+            <router-link to="/overview/purpose" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? '២. គោលបំណង' : '2. Purpose & Mission' }}</span>
+            </router-link>
+            <router-link to="/overview/vmg" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? '៣. ចក្ខុវិស័យ (VMG)' : '3. Vision, Mission & Goal' }}</span>
+            </router-link>
+            <router-link to="/overview/core-values" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? '៤. គុណតម្លៃស្នូល' : '4. Core Values' }}</span>
+            </router-link>
+            <router-link to="/overview/history-location" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? '៥. ប្រវត្តិ និងទីតាំង' : '5. History & Location' }}</span>
+            </router-link>
+            <router-link to="/overview/structure" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? '៦. រចនាសម្ព័ន្ធដឹកនាំ' : '6. Structure' }}</span>
+            </router-link>
+            <router-link to="/overview/why-hdc" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? '៧. ហេតុអ្វីជ្រើសរើស HDC?' : '7. Why Choose HDC?' }}</span>
+            </router-link>
+          </div>
+        </div>
+
+        <!-- B. 3 Main Pillars -->
+        <div v-show="matchesSection('pillars')" class="drawer-direct-group">
+          <router-link to="/pillars" class="drawer-group-head" @click="onNavClick">
+            <Columns size="15" class="item-icon gold" />
+            <span class="group-title-text">B. {{ lang === 'km' ? 'សសរស្តម្ភទាំង ៣' : '3 Main Pillars' }}</span>
+          </router-link>
+          <div class="drawer-group-sublinks">
+            <router-link to="/pillars/priceless-couples" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? '១. គូជីវិតឥតគណនា (Priceless Couples)' : '1. Priceless Couples' }}</span>
+            </router-link>
+            <router-link to="/pillars/great-careers" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? '២. អាជីពឆ្នើម (Great Careers)' : '2. Great Careers' }}</span>
+            </router-link>
+            <router-link to="/pillars/wonderful-families" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? '៣. គ្រួសាររុងរឿង (Wonderful Families)' : '3. Wonderful Families' }}</span>
+            </router-link>
+          </div>
+        </div>
+
+        <!-- C. 5 Main Revenue Streams -->
+        <div v-show="matchesSection('revenue')" class="drawer-direct-group">
+          <router-link to="/revenue-streams" class="drawer-group-head" @click="onNavClick">
+            <Sparkles size="15" class="item-icon gold" />
+            <span class="group-title-text">C. {{ lang === 'km' ? 'ប្រភពចំណូលទាំង ៥' : '5 Revenue Streams' }}</span>
+          </router-link>
+          <div class="drawer-group-sublinks">
+            <router-link to="/revenue/counselling" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? '១. ការប្រឹក្សាយោបល់' : '1. Counselling' }}</span>
+            </router-link>
+            <router-link to="/revenue/networking" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? '២. បណ្តាញទំនាក់ទំនង' : '2. Networking' }}</span>
+            </router-link>
+            <router-link to="/revenue/recruitment" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? '៣. ជ្រើសរើសបុគ្គលិក' : '3. Recruitment' }}</span>
+            </router-link>
+            <router-link to="/revenue/capacity-building" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? '៤. កសាងសមត្ថភាព' : '4. Capacity Building' }}</span>
+            </router-link>
+            <router-link to="/revenue/matchmaking" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? '៥. ការផ្គូផ្គងដៃគូ' : '5. Matchmaking' }}</span>
+            </router-link>
+          </div>
+        </div>
+
+        <!-- D. HDC Merchandise -->
+        <div v-show="matchesSection('merchandise')" class="drawer-direct-group single-link-group">
+          <router-link to="/merchandise" class="drawer-direct-link" @click="onNavClick">
+            <div class="item-left">
+              <ShoppingBag size="15" class="item-icon gold" />
+              <span class="item-title">D. {{ lang === 'km' ? 'ទំនិញ HDC (Merchandise)' : 'Merchandise Store' }}</span>
+            </div>
+            <ChevronRight size="13" class="arrow-icon" />
+          </router-link>
+        </div>
+
+        <!-- E. Recognition -->
+        <div v-show="matchesSection('recognition')" class="drawer-direct-group">
+          <router-link to="/recognition" class="drawer-group-head" @click="onNavClick">
+            <Globe size="15" class="item-icon gold" />
+            <span class="group-title-text">E. {{ lang === 'km' ? 'ការទទួលស្គាល់' : 'Recognition' }}</span>
+          </router-link>
+          <div class="drawer-group-sublinks">
+            <router-link to="/recognition/national" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? '១. កិច្ចសហការថ្នាក់ជាតិ' : '1. National Partners' }}</span>
+            </router-link>
+            <router-link to="/recognition/international" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? '២. កិច្ចសហការអន្តរជាតិ' : '2. International Partners' }}</span>
+            </router-link>
+          </div>
+        </div>
+
+        <!-- F. Facilities (8 Locations) -->
+        <div v-show="matchesSection('facilities')" class="drawer-direct-group">
+          <router-link to="/facilities" class="drawer-group-head" @click="onNavClick">
+            <Building size="15" class="item-icon gold" />
+            <span class="group-title-text">F. {{ lang === 'km' ? 'ហេដ្ឋារចនាសម្ព័ន្ធ (៨ ទីតាំង)' : 'Facilities (8 Hubs)' }}</span>
+          </router-link>
+          <div class="drawer-group-sublinks">
+            <router-link to="/facilities/koh-slaket" class="drawer-sub-link" @click="onNavClick"><span>{{ lang === 'km' ? '១. កោះស្លាកែត ស្ទូឌីយោ' : '1. Koh Slaket Studios' }}</span></router-link>
+            <router-link to="/facilities/pool-gym" class="drawer-sub-link" @click="onNavClick"><span>{{ lang === 'km' ? '២. អាងហែលទឹក & Gym' : '2. Pool & Gym' }}</span></router-link>
+            <router-link to="/facilities/restaurant" class="drawer-sub-link" @click="onNavClick"><span>{{ lang === 'km' ? '៣. ភោជនីយដ្ឋាន HDC' : '3. Restaurant' }}</span></router-link>
+            <router-link to="/facilities/meeting-hall" class="drawer-sub-link" @click="onNavClick"><span>{{ lang === 'km' ? '៤. សាលប្រជុំធំ' : '4. Meeting Hall' }}</span></router-link>
+            <router-link to="/facilities/cafe" class="drawer-sub-link" @click="onNavClick"><span>{{ lang === 'km' ? '៥. ហាងកាហ្វេ HDC' : '5. Café' }}</span></router-link>
+            <router-link to="/facilities/recording-studios" class="drawer-sub-link" @click="onNavClick"><span>{{ lang === 'km' ? '៦. ស្ទូឌីយោថតសំឡេង' : '6. Recording' }}</span></router-link>
+            <router-link to="/facilities/chann-flats" class="drawer-sub-link" @click="onNavClick"><span>{{ lang === 'km' ? '៧. ផ្ទះល្វែងច័ន្ទ' : '7. Chann Flats' }}</span></router-link>
+            <router-link to="/facilities/accommodation" class="drawer-sub-link" @click="onNavClick"><span>{{ lang === 'km' ? '៨. កន្លែងស្នាក់នៅ VIP' : '8. Accommodation' }}</span></router-link>
+          </div>
+        </div>
+
+        <!-- G. Package Products -->
+        <div v-show="matchesSection('packages')" class="drawer-direct-group">
+          <router-link to="/packages" class="drawer-group-head" @click="onNavClick">
+            <Package size="15" class="item-icon gold" />
+            <span class="group-title-text">G. {{ lang === 'km' ? 'កញ្ចប់សេវាកម្ម' : 'Package Products' }}</span>
+          </router-link>
+          <div class="drawer-group-sublinks">
+            <router-link to="/packages/micro-wedding" class="drawer-sub-link" @click="onNavClick"><span>{{ lang === 'km' ? '១. អាពាហ៍ពិពាហ៍ខ្នាតតូច (Micro Wedding)' : '1. Micro Wedding' }}</span></router-link>
+            <router-link to="/packages/transforming-life" class="drawer-sub-link" @click="onNavClick"><span>{{ lang === 'km' ? '២. កែប្រែជីវិត (Transforming Life)' : '2. Transforming Life' }}</span></router-link>
+            <router-link to="/packages/parenting" class="drawer-sub-link" @click="onNavClick"><span>{{ lang === 'km' ? '៣. ភាពជាឪពុកម្តាយ (Parenting)' : '3. Positive Parenting' }}</span></router-link>
+          </div>
+        </div>
+
+        <!-- H & I. Kou PrenGPret -->
+        <div v-show="matchesSection('kouprengpret')" class="drawer-direct-group">
+          <router-link to="/kou-prengpret" class="drawer-group-head" @click="onNavClick">
+            <HeartHandshake size="15" class="item-icon gold" />
+            <span class="group-title-text">H & I. {{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធ' : 'Kou PrenGPret' }}</span>
+          </router-link>
+          <div class="drawer-group-sublinks">
+            <router-link to="/kou-prengpret/activities" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? 'H. សកម្មភាពគូព្រេងព្រឹទ្ធ' : 'H. Activities' }}</span>
+            </router-link>
+            <router-link to="/kou-prengpret/members" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? 'I. បញ្ជីរាយនាម Senior/Junior' : 'I. Member Directory' }}</span>
+            </router-link>
+          </div>
+        </div>
+
+        <!-- J. Events & News -->
+        <div v-show="matchesSection('events')" class="drawer-direct-group">
+          <router-link to="/events" class="drawer-group-head" @click="onNavClick">
+            <Calendar size="15" class="item-icon gold" />
+            <span class="group-title-text">J. {{ lang === 'km' ? 'កម្មវិធីធំៗ និងដំណឹង' : 'Events & News' }}</span>
+          </router-link>
+          <div class="drawer-group-sublinks">
+            <router-link to="/events/main-events" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? '១. កម្មវិធីធំៗប្រចាំឆ្នាំ' : '1. Annual Summits' }}</span>
+            </router-link>
+            <router-link to="/events/announcements" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? '២. សេចក្តីជូនដំណឹង' : '2. Announcements' }}</span>
+            </router-link>
+          </div>
+        </div>
+
+        <!-- Contact Link -->
+        <div v-show="matchesSection('contact')" class="drawer-direct-group single-link-group">
+          <router-link to="/contact" class="drawer-direct-link" @click="onNavClick">
+            <div class="item-left">
+              <PhoneCall size="15" class="item-icon gold" />
+              <span class="item-title">{{ t.nav.contact }}</span>
+            </div>
+            <ChevronRight size="13" class="arrow-icon" />
+          </router-link>
+        </div>
+      </div>
+
+      <!-- 5. Compact Bottom Actions Bar -->
+      <div class="drawer-bottom-actions">
+        <button @click="openApply" class="drawer-apply-btn">
+          <Send size="12" />
+          <span>{{ lang === 'km' ? 'ចុះឈ្មោះ / កក់សេវា' : 'Apply Now' }}</span>
+        </button>
+        <a :href="'tel:' + t.brand.hotline.split('/')[0].trim()" class="drawer-hotline-btn">
+          <Phone size="12" />
+          <span>{{ t.brand.hotline.split('/')[0].trim() }}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref } from 'vue';
+import { useLanguage } from '../../composables/useLanguage';
+import { useMobileNav } from '../../composables/useMobileNav';
+import {
+  X,
+  Search,
+  Home,
+  Award,
+  Columns,
+  Sparkles,
+  ShoppingBag,
+  Globe,
+  Building,
+  Package,
+  HeartHandshake,
+  Calendar,
+  PhoneCall,
+  Phone,
+  ChevronRight,
+  Send
+} from 'lucide-vue-next';
+
+const { t, lang, setLanguage, openInquiryModal } = useLanguage();
+const { isDrawerOpen, closeDrawer } = useMobileNav();
+
+const searchFilter = ref('');
+
+const onNavClick = () => {
+  closeDrawer();
+  if (typeof window !== 'undefined') {
+    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }
+};
+
+const openApply = () => {
+  closeDrawer();
+  openInquiryModal({ title: t.value.nav.applyNow, type: 'general' });
+};
+
+const matchesSection = (section) => {
+  if (!searchFilter.value) return true;
+  const q = searchFilter.value.toLowerCase();
+  const sectionKeywords = {
+    overview: 'overview អំពី ប្រធាន គោលបំណង vmg គុណតម្លៃ ប្រវត្តិ ទីតាំង រចនាសម្ព័ន្ធ why hdc president purpose mission values history structure',
+    pillars: 'pillars សសរស្តម្ភ គូជីវិត priceless couples អាជីព great careers គ្រួសារ wonderful families',
+    revenue: 'revenue ចំណូល counselling ប្រឹក្សា networking recruitment capacity building matchmaking ផ្គូផ្គង',
+    merchandise: 'merchandise ទំនិញ អាវ សៀវភៅ mug book shirt store shop',
+    recognition: 'recognition ទទួលស្គាល់ national international កិច្ចសហការ ជាតិ អន្តរជាតិ',
+    facilities: 'facilities ហេដ្ឋារចនាសម្ព័ន្ធ កោះស្លាកែត pool gym restaurant សាលប្រជុំ cafe ស្ទូឌីយោ ផ្ទះល្វែងច័ន្ទ accommodation',
+    packages: 'packages កញ្ចប់ wedding transforming life parenting អាពាហ៍ពិពាហ៍ កែប្រែជីវិត ឪពុកម្តាយ',
+    kouprengpret: 'kou prengpret គូព្រេងព្រឹទ្ធ សកម្មភាព members បញ្ជីរាយនាម roster activities',
+    events: 'events ដំណឹង កម្មវិធី summits announcements សេចក្តីជូនដំណឹង',
+    contact: 'contact ទំនាក់ទំនង hotline ទូរស័ព្ទ អាសយដ្ឋាន'
+  };
+  return sectionKeywords[section]?.includes(q) || false;
+};
+</script>
+
+<style scoped>
+.mobile-drawer-root {
+  display: block;
+  pointer-events: none;
+  position: relative;
+  z-index: 2100;
+}
+
+.mobile-drawer-root.drawer-visible {
+  pointer-events: auto;
+}
+
+/* Backdrop */
+.mobile-drawer-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(3, 20, 38, 0.6);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+  z-index: 2110;
+}
+
+.mobile-drawer-backdrop.backdrop-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Slide-out Drawer Panel */
+.mobile-drawer-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 285px;
+  max-width: 80vw;
+  background: #ffffff;
+  z-index: 2120;
+  transform: translateX(-100%);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 3px 0 20px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-drawer-panel.panel-open {
+  transform: translateX(0);
+}
+
+/* Drawer Header */
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  background: linear-gradient(135deg, #021a30 0%, #063158 100%);
+  color: #ffffff;
+  border-bottom: 2px solid var(--accent-gold);
+}
+
+.drawer-brand-block {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.drawer-logo {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 1px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+}
+
+.drawer-brand-info h4 {
+  font-family: 'Kantumruy Pro', 'Khmer Sangam MN', 'Noto Sans Khmer', sans-serif;
+  color: #ffea79;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+  letter-spacing: normal !important;
+}
+
+.drawer-brand-info span {
+  font-family: 'Kantumruy Pro', 'Khmer Sangam MN', sans-serif;
+  font-size: 0.7rem;
+  color: #cbd5e1;
+  line-height: 1.25;
+  display: block;
+  letter-spacing: normal !important;
+}
+
+.drawer-close-btn {
+  background: rgba(255, 255, 255, 0.12);
+  border: none;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  flex-shrink: 0;
+}
+
+.drawer-close-btn:active {
+  background: var(--accent-red);
+}
+
+/* Segmented Language Strip */
+.drawer-lang-strip {
+  padding: 6px 8px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.lang-segmented-control {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  background: #e2e8f0;
+  padding: 2px;
+  border-radius: 6px;
+}
+
+.drawer-lang-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 6px;
+  border-radius: 4px;
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.drawer-lang-btn.active {
+  background: #ffffff;
+  color: var(--primary-blue);
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Slim Search Box */
+.drawer-search-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.search-icon {
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+.drawer-search-input {
+  width: 100%;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+  padding: 4px 8px;
+  font-size: 0.78rem;
+  font-family: var(--font-body);
+  outline: none;
+  background: #f8fafc;
+  height: 28px;
+  box-sizing: border-box;
+}
+
+.drawer-search-input:focus {
+  border-color: var(--primary-blue);
+  background: #ffffff;
+}
+
+.clear-search-btn {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+}
+
+/* Scrollable Nav Area */
+.drawer-nav-scrollable {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 6px 6px 14px;
+  background: #fafcff;
+}
+
+/* Direct Group Style (No Accordion / Always Open) */
+.drawer-direct-group {
+  margin-bottom: 6px;
+  background: #ffffff;
+  border-radius: 6px;
+  border: 1px solid #f1f5f9;
+  box-shadow: 0 1px 2px rgba(0, 45, 92, 0.03);
+  overflow: hidden;
+}
+
+.drawer-group-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: #f0f7ff;
+  border-bottom: 1px solid #e2e8f0;
+  text-decoration: none;
+  color: var(--primary-blue);
+  font-weight: 700;
+  font-size: 0.82rem;
+  transition: all 0.15s ease;
+}
+
+.drawer-group-head:active,
+.drawer-group-head.router-link-exact-active {
+  background: #e0f2fe;
+  color: var(--accent-red);
+}
+
+.group-title-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.25;
+}
+
+.drawer-group-sublinks {
+  background: #ffffff;
+  padding: 2px 4px 4px 6px;
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer-sub-link {
+  padding: 5px 6px 5px 12px;
+  font-size: 0.76rem;
+  color: #475569;
+  text-decoration: none;
+  border-radius: 4px;
+  line-height: 1.35;
+  margin-bottom: 1px;
+  transition: all 0.15s ease;
+  display: block;
+  position: relative;
+}
+
+.drawer-sub-link::before {
+  content: "•";
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  font-size: 0.75rem;
+}
+
+.drawer-sub-link:active,
+.drawer-sub-link.router-link-exact-active {
+  background: #f1f5f9;
+  color: var(--accent-red);
+  font-weight: 700;
+  padding-left: 14px;
+}
+
+.drawer-sub-link.router-link-exact-active::before {
+  color: var(--accent-red);
+}
+
+/* Single Links (Home, Merchandise, Contact) */
+.drawer-direct-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 8px;
+  background: #ffffff;
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--primary-dark);
+  font-weight: 600;
+  font-size: 0.82rem;
+  box-shadow: 0 1px 2px rgba(0, 45, 92, 0.03);
+  transition: all 0.15s ease;
+  border: 1px solid #f1f5f9;
+}
+
+.drawer-direct-link.home-link {
+  margin-bottom: 6px;
+}
+
+.drawer-direct-link:active,
+.drawer-direct-link.router-link-exact-active {
+  background: var(--primary-blue);
+  color: #ffffff;
+}
+
+.drawer-direct-link:active .gold,
+.drawer-direct-link.router-link-exact-active .gold {
+  color: var(--accent-gold);
+}
+
+.drawer-direct-link:active .arrow-icon,
+.drawer-direct-link.router-link-exact-active .arrow-icon {
+  color: #ffffff;
+}
+
+.item-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.item-icon.gold {
+  color: var(--accent-gold-dark);
+  flex-shrink: 0;
+}
+
+.item-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.25;
+}
+
+.arrow-icon {
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+/* Compact Bottom Actions */
+.drawer-bottom-actions {
+  padding: 6px 8px;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 6px;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.drawer-apply-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: var(--accent-red);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 6px 4px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(163, 29, 29, 0.3);
+  transition: background 0.15s ease;
+  white-space: nowrap;
+}
+
+.drawer-apply-btn:active {
+  background: var(--accent-red-hover);
+}
+
+.drawer-hotline-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: #f1f5f9;
+  color: var(--primary-blue);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 6px 4px;
+  border-radius: 5px;
+  text-decoration: none;
+  border: 1px solid #cbd5e1;
+  white-space: nowrap;
+}
+
+.drawer-hotline-btn:active {
+  background: #e2e8f0;
+}
+</style>

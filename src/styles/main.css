@@ -846,60 +846,51 @@ html[lang="en"] .content-box p {
     justify-content: center;
   }
   .beltei-large-campuses-section {
-    padding: 12px 0 8px;
+    padding: 10px 0 6px;
   }
-  .large-campuses-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-  .beltei-card-frame {
-    height: 200px;
-    border-radius: 10px;
-  }
-  .campus-bottom-label {
-    min-height: auto;
-    margin-top: 6px;
-  }
-  .campus-bottom-label h3 {
-    font-size: 1rem;
+  html, html[lang="km"] {
+    font-size: 15px;
   }
   .page-layout-grid,
   .page-layout-wide {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 14px;
+    padding: 12px 0 24px;
   }
   .main-content-pane,
   .main-center-content {
-    order: 1;
     width: 100%;
   }
-  .left-sidebar {
-    order: 2;
-    position: static;
-    max-height: none;
-    width: 100%;
-  }
+  .left-sidebar,
   .right-sidebar {
-    order: 3;
-    display: flex;
-    flex-direction: column;
-    position: static;
-    max-height: none;
-    width: 100%;
-    margin-top: 0;
+    display: none !important;
   }
   .content-box {
-    padding: 18px 16px;
+    padding: 16px 14px;
     border-radius: 10px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
+  }
+  .content-box p,
+  .pres-body-para,
+  .president-welcome-card p,
+  p {
+    font-size: 0.94rem !important;
+    line-height: 1.8 !important;
+    text-align: left !important;
+    text-indent: 0 !important;
+    letter-spacing: normal !important;
+    overflow-wrap: break-word;
+    word-break: normal;
   }
   .section-main-title {
-    font-size: 1.25rem;
-    line-height: 1.35;
+    font-size: 1.18rem !important;
+    line-height: 1.35 !important;
   }
   .section-sub-title {
-    font-size: 0.88rem;
+    font-size: 0.8rem !important;
+    line-height: 1.4 !important;
+    margin-top: 3px;
   }
   .pres-welcome-flex {
     flex-direction: column;
@@ -1021,7 +1012,35 @@ html[lang="en"] .content-box p {
     line-height: 1.85;
   }
   .beltei-card-frame {
-    height: 180px;
+    height: 160px;
+  }
+}
+
+/* Mobile & Touch Utilities */
+.table-responsive-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 16px;
+}
+
+table {
+  max-width: 100%;
+}
+
+img, svg {
+  max-width: 100%;
+}
+
+/* Touch Friendly Targets */
+@media (pointer: coarse) {
+  button, 
+  a, 
+  input, 
+  select, 
+  .sidebar-menu-link,
+  .acc-sub-link {
+    min-height: 38px;
   }
 }
 

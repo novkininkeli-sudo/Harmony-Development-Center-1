@@ -255,7 +255,10 @@ const router = createRouter({
     if (to.hash) {
       return { el: to.hash, behavior: "smooth" };
     }
-    // Don't auto-scroll to top when switching pages/links so user position in sidebar & content is maintained
+    // For mobile devices (<= 991px), always scroll to the top of the page on navigation
+    if (typeof window !== 'undefined' && window.innerWidth <= 991) {
+      return { top: 0, left: 0, behavior: "smooth" };
+    }
     return false;
   },
 });

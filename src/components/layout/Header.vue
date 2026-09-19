@@ -22,9 +22,8 @@
           >
             <router-link :to="campus.link" class="beltei-card-frame">
               <img :src="campus.image" :alt="campus.nameKhmer" class="card-building-img" />
+              <div class="campus-badge-tag">{{ campus.badge }}</div>
             </router-link>
-
-
 
             <!-- Text Title Below the Image -->
             <router-link :to="campus.link" class="campus-bottom-label">
@@ -45,7 +44,7 @@ const { t, lang } = useLanguage();
 const campusCards = [
   {
     id: "hq-koh-slaket",
-    badge: "HDC HQ",
+    badge: "HQ",
     bottomTitle: "ស្នាក់ការកណ្តាល កោះស្លាកែត",
     bottomTitleEn: "KOH SLAKET HEADQUARTERS",
     nameKhmer: "ស្នាក់ការកណ្តាល កោះស្លាកែត HDC",
@@ -92,25 +91,6 @@ const campusCards = [
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
 }
 
-/* Main KouPrenGPret - HDC Header Banner (Centered Alignment & Wave Ribbons) */
-.beltei-main-banner.kou-header-theme {
-  background: linear-gradient(135deg, #021a30 0%, #063158 50%, #031c36 100%);
-  padding: 24px 0;
-  position: relative;
-  overflow: hidden;
-  border-bottom: none;
-}
-
-/* Organic Ribbon Wave Accents matching the artwork */
-.header-wave-decor {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 140px;
-  pointer-events: none;
-  opacity: 0.35;
-}
-
 /* Full Graphic Header Banner Strip (100% Edge-to-Edge Full Width) */
 .beltei-main-banner-graphic-strip {
   width: 100%;
@@ -144,9 +124,7 @@ const campusCards = [
   opacity: 0.98;
 }
 
-/* ========================================================= */
-/* Authentic Large BELTEI Campus Photo Cards (EQUAL SIZE)   */
-/* ========================================================= */
+/* 3 Large Campuses Section */
 .beltei-large-campuses-section {
   background: #ffffff;
   padding: 18px 0 14px;
@@ -180,6 +158,7 @@ const campusCards = [
   display: block;
   text-decoration: none;
   box-sizing: border-box;
+  position: relative;
 }
 
 .beltei-card-frame:hover {
@@ -196,6 +175,21 @@ const campusCards = [
 
 .beltei-card-frame:hover .card-building-img {
   transform: scale(1.03);
+}
+
+.campus-badge-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(3, 28, 51, 0.85);
+  color: var(--accent-gold);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(229, 169, 27, 0.4);
 }
 
 /* Prominent Khmer Title beneath each card */
@@ -232,28 +226,57 @@ const campusCards = [
   }
 }
 
+/* Mobile: Horizontal Swipeable Showcase (Saves Vertical Space & Very Easy on Mobile) */
 @media (max-width: 768px) {
-  .banner-brand-anchor {
-    flex-direction: column;
-    text-align: center;
+  .beltei-large-campuses-section {
+    padding: 10px 0 6px;
   }
-  .banner-headings-block {
-    text-align: center;
+  .large-campuses-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 12px;
+    padding: 4px 4px 12px;
+    margin: 0 -4px;
   }
-  .beltei-sub-slogan {
-    justify-content: center;
+  .large-campuses-grid::-webkit-scrollbar {
+    height: 4px;
   }
-  .beltei-khmer-title {
-    font-size: 1.3rem;
+  .large-campuses-grid::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
   }
-  .beltei-english-title {
-    font-size: 0.95rem;
+  .large-campuses-grid::-webkit-scrollbar-thumb {
+    background: var(--accent-gold);
+    border-radius: 4px;
+  }
+  .campus-column-item {
+    flex: 0 0 78%;
+    min-width: 250px;
+    max-width: 320px;
+    scroll-snap-align: start;
+  }
+  .beltei-card-frame {
+    height: 165px;
+    border-radius: 10px;
+  }
+  .campus-bottom-label {
+    min-height: 34px;
+    margin-top: 6px;
+  }
+  .campus-bottom-label h3 {
+    font-size: 0.94rem;
   }
 }
 
-@media (max-width: 576px) {
-  .large-campuses-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 480px) {
+  .campus-column-item {
+    flex: 0 0 84%;
+    min-width: 240px;
+  }
+  .beltei-card-frame {
+    height: 155px;
   }
 }
 </style>

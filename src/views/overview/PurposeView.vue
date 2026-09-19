@@ -24,44 +24,44 @@
           <div class="gold-divider"></div>
         </header>
 
-        <!-- 3. Official Mission & Brand Intro Box -->
+        <!-- 3. Official Mission & Brand Intro Box (Clean & Full Width) -->
         <div class="purpose-intro-card">
-          <div class="intro-crest-wrap">
-            <Award size="28" class="intro-crest-icon" />
+          <div class="intro-header-row">
+            <div class="intro-icon-wrap">
+              <Award size="20" class="intro-icon" />
+            </div>
+            <h2 class="intro-heading">{{ lang === 'km' ? 'បេសកកម្ម និងប្រភពដើម' : 'Our Foundation & Mission' }}</h2>
           </div>
-          <div class="intro-content">
-            <h3 class="intro-heading">{{ lang === 'km' ? 'បេសកកម្ម និងប្រភពដើម' : 'Our Foundation & Mission' }}</h3>
-            <p class="intro-text">{{ t.overview.purpose.intro }}</p>
+          <p class="intro-text">{{ t.overview.purpose.intro }}</p>
+        </div>
+
+        <!-- 4. Three Core Pillars Section Header -->
+        <div class="pillars-section-header">
+          <div class="header-title-wrap">
+            <span class="title-bar"></span>
+            <h2 class="section-title-text">{{ lang === 'km' ? 'សសរស្តម្ភគន្លឹះទាំង ៣ របស់មជ្ឈមណ្ឌល' : 'Our Center Focuses on Three Key Pillars' }}</h2>
           </div>
         </div>
 
-        <!-- 4. Three Core Pillars Header -->
-        <div class="pillars-section-title">
-          <div class="pillars-badge">
-            <Sparkles size="16" />
-            <span>{{ lang === 'km' ? 'សសរស្តម្ភគន្លឹះទាំង ៣ របស់មជ្ឈមណ្ឌល' : 'Our Center Focuses on Three Key Pillars' }}</span>
-          </div>
-        </div>
-
-        <!-- 5. Three Key Pillars (Institutional Navy & Gold Cards) -->
+        <!-- 5. Three Key Pillars Cards (Clean Institutional Style) -->
         <div class="purpose-pillars-grid">
           <div 
             v-for="(pillar, idx) in t.overview.purpose.pillars" 
             :key="pillar.id || idx" 
             class="inst-purpose-card"
           >
-            <!-- Card Header: Navy + Gold -->
+            <!-- Card Header -->
             <div class="inst-card-header">
               <div class="inst-header-left">
                 <div class="inst-icon-badge">
-                  <component :is="getPillarIcon(idx)" size="20" />
+                  <component :is="getPillarIcon(idx)" size="18" />
                 </div>
                 <div class="inst-title-wrap">
                   <span class="inst-obj-label">{{ lang === 'km' ? `សសរស្តម្ភទី ០${idx + 1}` : `PILLAR 0${idx + 1}` }}</span>
                   <h3 class="inst-card-title">{{ pillar.title }}</h3>
                 </div>
               </div>
-              <span class="inst-watermark-num">0{{ idx + 1 }}</span>
+              <div class="inst-num-badge">0{{ idx + 1 }}</div>
             </div>
 
             <!-- Card Body: Bullet Points -->
@@ -87,7 +87,7 @@
         <!-- 6. Official Slogan Highlight Banner -->
         <div class="purpose-slogan-banner">
           <div class="slogan-icon-wrap">
-            <Quote size="28" />
+            <Quote size="24" />
           </div>
           <div class="slogan-text-block">
             <span class="slogan-label">{{ lang === 'km' ? 'បាវចនា (Slogan)' : 'Our Slogan' }}</span>
@@ -103,7 +103,7 @@
           </div>
           <router-link to="/packages" class="cta-button">
             <span>{{ lang === 'km' ? 'មើលកញ្ចប់សេវាកម្ម' : 'Explore Packages' }}</span>
-            <ArrowRight size="16" />
+            <ArrowRight size="15" />
           </router-link>
         </div>
 
@@ -120,7 +120,6 @@ import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { 
   Target, 
-  Sparkles, 
   ShieldCheck, 
   HeartHandshake, 
   Briefcase, 
@@ -147,7 +146,7 @@ const getPillarIcon = (idx) => {
   background: #ffffff;
   border-radius: var(--radius-md);
   border: none;
-  box-shadow: 0 2px 12px rgba(0, 45, 92, 0.06);
+  box-shadow: 0 2px 12px rgba(0, 45, 92, 0.05);
 }
 
 /* 1. Breadcrumb Trail */
@@ -157,7 +156,8 @@ const getPillarIcon = (idx) => {
   gap: 8px;
   font-size: 0.8rem;
   color: #64748b;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
 }
 
 .breadcrumb-trail a {
@@ -191,22 +191,21 @@ const getPillarIcon = (idx) => {
   gap: 6px;
   background: #f0f7ff;
   color: var(--primary-blue);
-  border: none;
-  padding: 3px 10px;
+  border: 1px solid #dbeafe;
+  padding: 4px 10px;
   border-radius: 4px;
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 0.5px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .purpose-title {
   font-family: var(--font-khmer-title);
-  font-size: 1.4rem;
+  font-size: 1.35rem;
   font-weight: 700;
   color: var(--primary-blue);
   margin: 0 0 12px 0;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 .gold-divider {
@@ -215,25 +214,27 @@ const getPillarIcon = (idx) => {
   width: 100%;
 }
 
-/* 3. Official Mission & Brand Intro Box */
+/* 3. Official Mission & Brand Intro Box (Full Width & Clean) */
 .purpose-intro-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  padding: 18px 22px;
   background: #f8fafc;
-  border-left: none;
-  border-radius: 0 8px 8px 0;
-  border-top: none;
-  border-right: none;
-  border-bottom: none;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid var(--primary-blue);
+  border-radius: 8px;
+  padding: 18px 20px;
   margin-bottom: 26px;
 }
 
-.intro-crest-wrap {
-  width: 44px;
-  height: 44px;
-  border-radius: 8px;
+.intro-header-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.intro-icon-wrap {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
   background: #e0edfa;
   color: var(--primary-blue);
   display: flex;
@@ -242,94 +243,96 @@ const getPillarIcon = (idx) => {
   flex-shrink: 0;
 }
 
-.intro-content {
-  flex: 1;
-}
-
 .intro-heading {
   font-family: var(--font-khmer-title);
-  font-size: 0.98rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--primary-blue);
-  margin: 0 0 6px 0;
+  margin: 0;
+  line-height: 1.35;
 }
 
 .intro-text {
-  font-size: 0.92rem;
-  line-height: 1.8;
+  font-size: 0.95rem;
+  line-height: 1.85;
   color: #334155;
   margin: 0;
   font-family: var(--font-body);
+  text-align: left;
 }
 
 /* 4. Pillars Section Header */
-.pillars-section-title {
-  margin-bottom: 18px;
+.pillars-section-header {
+  margin-bottom: 16px;
 }
 
-.pillars-badge {
-  display: inline-flex;
+.header-title-wrap {
+  display: flex;
   align-items: center;
   gap: 8px;
-  background: linear-gradient(135deg, #083b66 0%, #042442 100%);
-  color: #ffea79;
-  padding: 6px 14px;
-  border-radius: 6px;
-  font-size: 0.88rem;
+}
+
+.title-bar {
+  width: 4px;
+  height: 18px;
+  background: var(--accent-gold);
+  border-radius: 2px;
+}
+
+.section-title-text {
+  font-family: var(--font-khmer-title);
+  font-size: 1.1rem;
   font-weight: 700;
-  border: none;
+  color: var(--primary-dark);
+  margin: 0;
+  line-height: 1.35;
 }
 
 /* 5. Three Key Pillars Cards */
 .purpose-pillars-grid {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  margin-bottom: 28px;
+  gap: 18px;
+  margin-bottom: 26px;
 }
 
 .inst-purpose-card {
   display: flex;
   flex-direction: column;
   background: #ffffff;
-  border: none;
-  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 4px 12px rgba(8, 59, 102, 0.05);
-  transition: all 0.28s ease;
+  box-shadow: 0 2px 8px rgba(0, 45, 92, 0.04);
+  transition: all 0.2s ease;
 }
 
 .inst-purpose-card:hover {
-  transform: translateY(-2px);
-  border-color: #e5a91b;
-  box-shadow: 0 8px 24px rgba(8, 59, 102, 0.12), 0 0 0 1px #e5a91b;
+  border-color: var(--accent-gold);
+  box-shadow: 0 4px 16px rgba(0, 45, 92, 0.08);
 }
 
 /* Card Header */
 .inst-card-header {
-  background: linear-gradient(135deg, #083b66 0%, #042442 100%);
-  padding: 14px 18px;
+  background: #063158;
+  padding: 10px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: none;
-  position: relative;
-  overflow: hidden;
+  color: #ffffff;
 }
 
 .inst-header-left {
   display: flex;
   align-items: center;
-  gap: 12px;
-  z-index: 1;
+  gap: 10px;
 }
 
 .inst-icon-badge {
-  width: 38px;
-  height: 38px;
-  border-radius: 8px;
-  background: rgba(229, 169, 27, 0.18);
-  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: rgba(229, 169, 27, 0.2);
   color: #ffea79;
   display: flex;
   align-items: center;
@@ -345,37 +348,32 @@ const getPillarIcon = (idx) => {
 .inst-obj-label {
   font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.8px;
-  color: #e5a91b;
+  color: #ffea79;
   text-transform: uppercase;
-  margin-bottom: 2px;
+  letter-spacing: 0.5px;
 }
 
 .inst-card-title {
   font-family: var(--font-khmer-title);
-  font-size: 1.05rem;
+  font-size: 0.98rem;
   font-weight: 700;
   color: #ffffff;
   margin: 0;
   line-height: 1.35;
 }
 
-.inst-watermark-num {
-  font-size: 2rem;
-  font-weight: 900;
-  color: rgba(255, 255, 255, 0.08);
-  font-family: var(--font-eng-title);
-  line-height: 1;
-  position: absolute;
-  right: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  user-select: none;
+.inst-num-badge {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2px 8px;
+  border-radius: 4px;
 }
 
 /* Card Body */
 .inst-card-body {
-  padding: 18px 22px;
+  padding: 14px 18px;
   flex: 1;
 }
 
@@ -383,7 +381,7 @@ const getPillarIcon = (idx) => {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   margin: 0;
   padding: 0;
 }
@@ -391,7 +389,7 @@ const getPillarIcon = (idx) => {
 .pillar-point-item {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 8px;
 }
 
 .point-check-icon {
@@ -409,20 +407,20 @@ const getPillarIcon = (idx) => {
 
 /* Card Footer */
 .inst-card-footer {
-  padding: 10px 22px 12px;
+  padding: 8px 18px;
   background: #f8fafc;
-  border-top: none;
+  border-top: 1px solid #f1f5f9;
 }
 
 .inst-tag-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   background: #ffffff;
-  border: none;
-  padding: 3px 12px;
-  border-radius: 9999px;
-  font-size: 0.76rem;
+  border: 1px solid #e2e8f0;
+  padding: 2px 10px;
+  border-radius: 4px;
+  font-size: 0.74rem;
   font-weight: 600;
   color: #475569;
 }
@@ -435,48 +433,46 @@ const getPillarIcon = (idx) => {
 .purpose-slogan-banner {
   display: flex;
   align-items: center;
-  gap: 18px;
-  background: linear-gradient(135deg, #fffdf5 0%, #fef8e7 100%);
-  border: none;
-  border-radius: 10px;
-  padding: 20px 24px;
-  margin-bottom: 26px;
-  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.12);
+  gap: 14px;
+  background: #fffdf5;
+  border: 1px solid #fef3c7;
+  border-left: 4px solid var(--accent-gold);
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-bottom: 24px;
 }
 
 .slogan-icon-wrap {
-  width: 50px;
-  height: 50px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #083b66 0%, #042442 100%);
+  background: #063158;
   color: #ffea79;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 }
 
 .slogan-text-block {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
 
 .slogan-label {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 800;
   text-transform: uppercase;
   color: #b8860b;
-  letter-spacing: 0.8px;
 }
 
 .slogan-quote {
   font-family: var(--font-khmer-title);
-  font-size: 1.05rem;
+  font-size: 0.98rem;
   font-weight: 700;
   color: var(--primary-blue);
-  line-height: 1.6;
+  line-height: 1.5;
   margin: 0;
   font-style: italic;
 }
@@ -486,37 +482,36 @@ const getPillarIcon = (idx) => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  background: linear-gradient(135deg, #083b66 0%, #042442 100%);
-  padding: 18px 24px;
+  gap: 14px;
+  background: #063158;
+  padding: 16px 20px;
   border-radius: 8px;
-  border: none;
-  box-shadow: 0 4px 14px rgba(0, 45, 92, 0.12);
+  color: #ffffff;
   flex-wrap: wrap;
 }
 
 .cta-text-group h4 {
   color: #ffea79;
-  font-size: 0.96rem;
+  font-size: 0.92rem;
   font-weight: 700;
   margin: 0 0 4px 0;
 }
 
 .cta-text-group p {
-  color: #e2e8f0;
-  font-size: 0.82rem;
+  color: #cbd5e1;
+  font-size: 0.8rem;
   margin: 0;
 }
 
 .cta-button {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  background: #e5a91b;
-  color: #042442;
-  font-size: 0.84rem;
+  gap: 6px;
+  background: var(--accent-red);
+  color: #ffffff;
+  font-size: 0.82rem;
   font-weight: 700;
-  padding: 8px 18px;
+  padding: 7px 16px;
   border-radius: 6px;
   text-decoration: none;
   transition: all 0.2s ease;
@@ -524,19 +519,24 @@ const getPillarIcon = (idx) => {
 }
 
 .cta-button:hover {
-  background: #ffd056;
-  transform: translateX(2px);
-  box-shadow: 0 2px 10px rgba(229, 169, 27, 0.4);
+  background: var(--accent-red-hover);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 800px) {
+  .purpose-main-card {
+    padding: 16px 14px 24px;
+  }
+  .purpose-title {
+    font-size: 1.15rem;
+    line-height: 1.35;
+  }
+  .intro-text {
+    font-size: 0.92rem;
+    line-height: 1.78;
+  }
   .purpose-cta-bar {
     flex-direction: column;
     align-items: flex-start;
-  }
-  .purpose-slogan-banner {
-    flex-direction: column;
-    text-align: center;
   }
 }
 </style>
