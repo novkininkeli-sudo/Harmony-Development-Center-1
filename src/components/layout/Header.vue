@@ -1,18 +1,5 @@
 <template>
   <header class="beltei-header-root">
-    <!-- Top Micro Utility Bar -->
-    <div class="top-utility-strip">
-      <div class="container utility-flex">
-        <div class="utility-left">
-          <span class="utility-item"><Phone size="12" /> {{ t.brand.hotline }}</span>
-          <span class="utility-sep">|</span>
-          <span class="utility-item"><Mail size="12" /> {{ t.brand.email }}</span>
-          <span class="utility-sep">|</span>
-          <span class="utility-item"><MapPin size="12" /> {{ t.brand.address }}</span>
-        </div>
-      </div>
-    </div>
-
     <!-- Main Institutional Banner (Full Graphic Banner Image - 100% Full Width) -->
     <div class="beltei-main-banner-graphic-strip">
       <router-link to="/" class="banner-graphic-link">
@@ -50,7 +37,6 @@
 
 <script setup>
 import { useLanguage } from '../../composables/useLanguage';
-import { Phone, Mail, MapPin } from 'lucide-vue-next';
 
 const { t, lang } = useLanguage();
 
@@ -99,44 +85,6 @@ const campusCards = [
   width: 100%;
   border-bottom: 3px solid #e5a91b;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-}
-
-/* Micro Top Utility Bar */
-.top-utility-strip {
-  background: #021a30;
-  color: #cbd5e1;
-  font-size: 0.76rem;
-  border-bottom: 1px solid rgba(229, 169, 27, 0.3);
-  padding: 5px 0;
-}
-
-.utility-flex {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.utility-left {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.utility-item {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.utility-item svg {
-  color: #f59e0b;
-}
-
-.utility-sep {
-  color: #475569;
 }
 
 /* Main KouPrenGPret - HDC Header Banner (Centered Alignment & Wave Ribbons) */
