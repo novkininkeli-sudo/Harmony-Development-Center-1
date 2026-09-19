@@ -4,7 +4,7 @@
     <div class="sidebar-card nav-sidebar-box">
       <div class="sidebar-card-header">
         <Menu size="16" style="flex-shrink: 0;" />
-        <h4 class="nav-header-title">{{ lang === 'km' ? 'មាតិកាស្ថាប័ន (NAVIGATION)' : 'INSTITUTIONAL DIRECTORY' }}</h4>
+        <h4 class="nav-header-title">{{ lang === 'km' ? 'មាតិកាស្ថាប័ន' : 'INSTITUTIONAL DIRECTORY' }}</h4>
       </div>
 
       <div class="sidebar-card-body nav-body-padding">
@@ -33,7 +33,7 @@
                 <span>{{ lang === 'km' ? '២. គោលបំណង' : '2. Purpose & Mission' }}</span>
               </router-link>
               <router-link to="/overview/vmg" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '៣. ចក្ខុវិស័យ (VMG)' : '3. Vision, Mission & Goal' }}</span>
+                <span>{{ lang === 'km' ? '៣. ចក្ខុវិស័យ និងបេសកកម្ម' : '3. Vision, Mission & Goal' }}</span>
               </router-link>
               <router-link to="/overview/core-values" class="acc-sub-link">
                 <span>{{ lang === 'km' ? '៤. គុណតម្លៃស្នូល' : '4. Core Values' }}</span>
@@ -58,13 +58,13 @@
             </router-link>
             <div class="nav-group-items">
               <router-link to="/pillars/priceless-couples" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '១. គូជីវិតឥតគណនា (Priceless Couples)' : '1. Priceless Couples' }}</span>
+                <span>{{ lang === 'km' ? '១. គូជីវិតឥតគណនា' : '1. Priceless Couples' }}</span>
               </router-link>
               <router-link to="/pillars/great-careers" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '២. អាជីពឆ្នើម (Great Careers)' : '2. Great Careers' }}</span>
+                <span>{{ lang === 'km' ? '២. អាជីពឆ្នើម' : '2. Great Careers' }}</span>
               </router-link>
               <router-link to="/pillars/wonderful-families" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '៣. គ្រួសាររុងរឿង (Wonderful Families)' : '3. Wonderful Families' }}</span>
+                <span>{{ lang === 'km' ? '៣. គ្រួសាររុងរឿង' : '3. Wonderful Families' }}</span>
               </router-link>
             </div>
           </div>
@@ -77,19 +77,19 @@
             </router-link>
             <div class="nav-group-items">
               <router-link to="/revenue/counselling" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '១. ការប្រឹក្សាយោបល់ (Counselling)' : '1. Counselling' }}</span>
+                <span>{{ lang === 'km' ? '១. ការប្រឹក្សាយោបល់' : '1. Counselling' }}</span>
               </router-link>
               <router-link to="/revenue/networking" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '២. បណ្តាញទំនាក់ទំនង (Networking)' : '2. Networking' }}</span>
+                <span>{{ lang === 'km' ? '២. បណ្តាញទំនាក់ទំនង' : '2. Networking' }}</span>
               </router-link>
               <router-link to="/revenue/recruitment" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '៣. ជ្រើសរើសបុគ្គលិក (Recruitment)' : '3. Recruitment' }}</span>
+                <span>{{ lang === 'km' ? '៣. ជ្រើសរើសបុគ្គលិក' : '3. Recruitment' }}</span>
               </router-link>
               <router-link to="/revenue/capacity-building" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '៤. កសាងសមត្ថភាព (Capacity Building)' : '4. Capacity Building' }}</span>
+                <span>{{ lang === 'km' ? '៤. កសាងសមត្ថភាព' : '4. Capacity Building' }}</span>
               </router-link>
               <router-link to="/revenue/matchmaking" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '៥. ការផ្គូផ្គងដៃគូ (Matchmaking)' : '5. Matchmaking' }}</span>
+                <span>{{ lang === 'km' ? '៥. ការផ្គូផ្គងដៃគូ' : '5. Matchmaking' }}</span>
               </router-link>
             </div>
           </div>
@@ -143,9 +143,9 @@
               <span>G. {{ lang === 'km' ? 'កញ្ចប់សេវាកម្ម' : 'Package Products' }}</span>
             </router-link>
             <div class="nav-group-items">
-              <router-link to="/packages/micro-wedding" class="acc-sub-link"><span>{{ lang === 'km' ? '១. អាពាហ៍ពិពាហ៍ខ្នាតតូច (Micro Wedding)' : '1. Micro Wedding' }}</span></router-link>
-              <router-link to="/packages/transforming-life" class="acc-sub-link"><span>{{ lang === 'km' ? '២. កែប្រែជីវិត (Transforming Life)' : '2. Transforming Life' }}</span></router-link>
-              <router-link to="/packages/parenting" class="acc-sub-link"><span>{{ lang === 'km' ? '៣. ភាពជាឪពុកម្តាយ (Parenting)' : '3. Positive Parenting' }}</span></router-link>
+              <router-link to="/packages/micro-wedding" class="acc-sub-link"><span>{{ lang === 'km' ? '១. អាពាហ៍ពិពាហ៍ខ្នាតតូច' : '1. Micro Wedding' }}</span></router-link>
+              <router-link to="/packages/transforming-life" class="acc-sub-link"><span>{{ lang === 'km' ? '២. កែប្រែជីវិត' : '2. Transforming Life' }}</span></router-link>
+              <router-link to="/packages/parenting" class="acc-sub-link"><span>{{ lang === 'km' ? '៣. ភាពជាឪពុកម្តាយ' : '3. Positive Parenting' }}</span></router-link>
             </div>
           </div>
 
@@ -347,13 +347,14 @@ const { t, lang, openInquiryModal } = useLanguage();
 
 .nav-group-items {
   background: #ffffff;
-  padding: 3px 6px 5px 8px;
+  padding: 4px 6px 6px 6px;
   display: flex;
   flex-direction: column;
+  gap: 2px;
 }
 
 .acc-sub-link {
-  padding: 6px 10px 6px 14px;
+  padding: 7px 10px 7px 16px;
   font-size: 0.88rem;
   color: #475569;
   border-bottom: none;
@@ -361,24 +362,27 @@ const { t, lang, openInquiryModal } = useLanguage();
   transition: all 0.15s ease;
   display: block;
   position: relative;
-  line-height: 1.45;
+  line-height: 1.55;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .acc-sub-link::before {
   content: "•";
   position: absolute;
-  left: 4px;
+  left: 6px;
   top: 50%;
   transform: translateY(-50%);
   color: #94a3b8;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
 }
 
 .acc-sub-link:hover,
 .acc-sub-link.router-link-exact-active {
   color: var(--accent-red);
   font-weight: 600;
-  padding-left: 18px;
+  padding-left: 20px;
   background: #f1f5f9;
 }
 

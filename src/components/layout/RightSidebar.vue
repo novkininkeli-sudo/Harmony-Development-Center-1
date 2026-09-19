@@ -48,8 +48,8 @@
       <div class="sidebar-card-body events-body-box">
         <div v-for="event in t.events.mainEvents" :key="event.id" class="event-side-item">
           <div class="event-date-badge">
-            <span class="event-month">{{ formatEventDate(event.date).month }}</span>
-            <span class="event-day">{{ formatEventDate(event.date).day }}</span>
+            <div class="date-badge-top">{{ formatEventDate(event.date).month }}</div>
+            <div class="date-badge-bottom">{{ formatEventDate(event.date).day }}</div>
           </div>
           <div class="event-side-info">
             <h6>{{ event.title }}</h6>
@@ -116,7 +116,7 @@ const formatEventDate = (dateStr) => {
   if (lang.value === 'km') {
     const parts = dateStr.split(' ');
     const day = parts[1] || '២៥';
-    const month = parts[3] ? `ខែ${parts[3]}` : 'តុលា';
+    const month = parts[3] || 'វិច្ឆិកា';
     return { month, day };
   } else {
     const parts = dateStr.replace(/,/g, '').split(' ');
@@ -240,41 +240,44 @@ const formatEventDate = (dateStr) => {
 }
 
 .event-date-badge {
-  background: linear-gradient(180deg, #083b66 0%, #042442 100%);
-  color: #ffffff;
+  width: 52px;
+  min-width: 52px;
   border-radius: 8px;
-  padding: 5px 6px;
-  text-align: center;
-  width: 50px;
-  min-width: 50px;
-  height: 52px;
-  flex-shrink: 0;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 2px 8px rgba(0, 45, 92, 0.08);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border-top: none;
-  box-shadow: 0 2px 8px rgba(8, 59, 102, 0.15);
-  box-sizing: border-box;
+  text-align: center;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.event-month {
-  font-size: 0.65rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: #ffea79;
-  letter-spacing: 0.6px;
-  line-height: 1;
-  margin-bottom: 2px;
-  white-space: nowrap;
+.event-side-item:hover .event-date-badge {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 45, 92, 0.14);
 }
 
-.event-day {
-  font-size: 1.15rem;
-  font-weight: 700;
+.date-badge-top {
+  background: linear-gradient(135deg, #a31d1d 0%, #881337 100%);
   color: #ffffff;
-  line-height: 1;
-  font-family: var(--font-eng-title);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 2px;
+  line-height: 1.25;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.date-badge-bottom {
+  background: #ffffff;
+  color: var(--primary-dark);
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.15;
+  padding: 4px 2px 5px;
+  font-family: var(--font-khmer-title);
 }
 
 .event-side-info {
