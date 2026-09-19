@@ -1,5 +1,5 @@
 <template>
-  <aside class="sidebar-panel left-sidebar">
+  <aside ref="sidebarRef" @scroll="onSidebarScroll" class="sidebar-panel left-sidebar">
     <!-- Primary Institutional Navigation Menu -->
     <div class="sidebar-card nav-sidebar-box">
       <div class="sidebar-card-header">
@@ -227,7 +227,14 @@
   </aside>
 </template>
 
+<script>
+// Module-level variable to persist scroll position across route changes and component remounts
+let savedLeftSidebarScroll = 0;
+</script>
+
 <script setup>
+import { ref, onMounted, onBeforeUnmount, nextTick, watch } from 'vue';
+import { useRoute } from 'vue-router';
 import { useLanguage } from '../../composables/useLanguage';
 import { 
   Menu,
@@ -249,6 +256,47 @@ import {
 } from 'lucide-vue-next';
 
 const { t, lang, openInquiryModal } = useLanguage();
+const route = useRoute();
+const sidebarRef = ref(null);
+
+const onSidebarScroll = (e) => {
+  if (e?.target) {
+    savedLeftSidebarScroll = e.target.scrollTop;
+  }
+};
+
+const restoreAndScrollActive = () => {
+  if (!sidebarRef.value) return;
+  // 1. Restore saved scroll position
+  if (savedLeftSidebarScroll > 0) {
+    sidebarRef.value.scrollTop = savedLeftSidebarScroll;
+  }
+  // 2. Ensure active route link is comfortably in view
+  const activeEl = sidebarRef.value.querySelector('.router-link-exact-active, .acc-sub-link.active, .nav-group-title.active, .sidebar-primary-link.active');
+  if (activeEl) {
+    activeEl.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    savedLeftSidebarScroll = sidebarRef.value.scrollTop;
+  }
+};
+
+onMounted(() => {
+  nextTick(() => {
+    restoreAndScrollActive();
+    setTimeout(restoreAndScrollActive, 50);
+  });
+});
+
+onBeforeUnmount(() => {
+  if (sidebarRef.value) {
+    savedLeftSidebarScroll = sidebarRef.value.scrollTop;
+  }
+});
+
+watch(() => route.fullPath, () => {
+  nextTick(() => {
+    restoreAndScrollActive();
+  });
+});
 </script>
 
 <style scoped>

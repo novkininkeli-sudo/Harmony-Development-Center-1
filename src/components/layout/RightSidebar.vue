@@ -1,5 +1,5 @@
 <template>
-  <aside class="sidebar-panel right-sidebar">
+  <aside ref="sidebarRef" @scroll="onSidebarScroll" class="sidebar-panel right-sidebar">
     <!-- 1. Dedicated Language Selector Widget (Right Bar) -->
     <div class="sidebar-card lang-switcher-card">
       <div class="sidebar-card-header">
@@ -96,7 +96,14 @@
   </aside>
 </template>
 
+<script>
+// Module-level variable to persist scroll position across route changes and component remounts
+let savedRightSidebarScroll = 0;
+</script>
+
 <script setup>
+import { ref, onMounted, onBeforeUnmount, nextTick, watch } from 'vue';
+import { useRoute } from 'vue-router';
 import { useLanguage } from '../../composables/useLanguage';
 import { 
   Languages,
@@ -110,6 +117,39 @@ import {
 } from 'lucide-vue-next';
 
 const { t, lang, setLanguage, openInquiryModal } = useLanguage();
+const route = useRoute();
+const sidebarRef = ref(null);
+
+const onSidebarScroll = (e) => {
+  if (e?.target) {
+    savedRightSidebarScroll = e.target.scrollTop;
+  }
+};
+
+const restoreScroll = () => {
+  if (sidebarRef.value && savedRightSidebarScroll > 0) {
+    sidebarRef.value.scrollTop = savedRightSidebarScroll;
+  }
+};
+
+onMounted(() => {
+  nextTick(() => {
+    restoreScroll();
+    setTimeout(restoreScroll, 50);
+  });
+});
+
+onBeforeUnmount(() => {
+  if (sidebarRef.value) {
+    savedRightSidebarScroll = sidebarRef.value.scrollTop;
+  }
+});
+
+watch(() => route.fullPath, () => {
+  nextTick(() => {
+    restoreScroll();
+  });
+});
 
 const formatEventDate = (dateStr) => {
   if (!dateStr) return { month: '2026', day: '25' };
