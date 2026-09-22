@@ -82,18 +82,14 @@
         </div>
         <div class="president-full-speech">
           <div class="speech-media">
-            <img :src="t.overview.presidentMessage.avatar" alt="President" class="pres-full-img" />
             <div class="pres-speech-caption">
               <strong>{{ t.overview.presidentMessage.speaker }}</strong>
               <span>{{ lang === 'km' ? 'អគ្គនាយក មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' : 'President of HDC' }}</span>
             </div>
           </div>
+
           <div class="speech-text-content">
             <p>{{ t.overview.presidentMessage.content }}</p>
-            <blockquote class="president-blockquote">
-              <Quote size="20" />
-              <span>{{ t.overview.presidentMessage.quote }}</span>
-            </blockquote>
           </div>
         </div>
       </section>

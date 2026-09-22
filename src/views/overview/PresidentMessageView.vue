@@ -23,8 +23,7 @@
             <div class="pres-position-tag">{{ t.overview.presidentMessage.position || (lang === 'km' ? 'អគ្គនាយក' : 'President') }}</div>
             <h2 class="pres-org-name">{{ t.overview.presidentMessage.speaker }} - {{ t.overview.presidentMessage.organization }}</h2>
             <p class="pres-welcome-quote">
-              <Quote size="16" class="quote-mini-icon" />
-              <span>{{ t.overview.presidentMessage.welcome }}</span>
+               <span>{{ t.overview.presidentMessage.welcome }}</span>
             </p>
           </div>
         </div>
