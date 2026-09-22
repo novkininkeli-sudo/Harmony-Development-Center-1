@@ -78,7 +78,7 @@
           </router-link>
           <div class="drawer-group-sublinks">
             <router-link to="/overview/president" class="drawer-sub-link" @click="onNavClick">
-              <span>{{ lang === 'km' ? '១. សារពីអគ្គនាយក' : '1. President Message' }}</span>
+              <span>{{ lang === 'km' ? '១. សារពីអគ្គនាយិកា' : '1. President Message' }}</span>
             </router-link>
             <router-link to="/overview/purpose" class="drawer-sub-link" @click="onNavClick">
               <span>{{ lang === 'km' ? '២. គោលបំណង' : '2. Purpose & Mission' }}</span>

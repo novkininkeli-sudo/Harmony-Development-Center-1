@@ -13,7 +13,7 @@
             <div class="president-welcome-flex">
               <img :src="t.overview.presidentMessage.avatar" alt="President" class="pres-welcome-img" />
               <div class="pres-welcome-text">
-                <span class="section-tag">{{ lang === 'km' ? 'សារស្វាគមន៍ពី អគ្គនាយក' : "President's Message" }}</span>
+                <span class="section-tag">{{ lang === 'km' ? 'សារស្វាគមន៍ពី អគ្គនាយិកា' : "President's Message" }}</span>
                 <h3 class="pres-welcome-title">{{ t.overview.presidentMessage.title }}</h3>
                 <p class="pres-welcome-body">{{ t.overview.presidentMessage.content }}</p>
                 <div class="pres-quote-box">
