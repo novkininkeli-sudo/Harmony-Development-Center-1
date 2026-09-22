@@ -33,7 +33,7 @@
                 <span>{{ lang === 'km' ? '២. គោលបំណង' : '2. Purpose & Mission' }}</span>
               </router-link>
               <router-link to="/overview/vmg" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '៣. ចក្ខុវិស័យ បេសកកម្ម និងគោលដៅ' : '3. Vision, Mission & Goals' }}</span>
+                <span>{{ lang === 'km' ? '៣. VMG' : '3. VMG' }}</span>
               </router-link>
               <router-link to="/overview/core-values" class="acc-sub-link">
                 <span>{{ lang === 'km' ? '៤. គុណតម្លៃស្នូល' : '4. Core Values' }}</span>
