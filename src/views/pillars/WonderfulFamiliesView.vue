@@ -29,13 +29,16 @@
             <h3>{{ lang === 'km' ? 'សេវាកម្ម និងកម្មវិធីលម្អិត' : 'Services & Programs' }}</h3>
           </div>
 
-          <div class="features-grid">
-            <div v-for="(feature, idx) in currentPillar.features" :key="idx" class="feature-card">
-              <div class="feature-num">{{ idx + 1 }}</div>
-              <div class="feature-info">
-                <h4>{{ feature }}</h4>
-                <p>{{ lang === 'km' ? 'កម្មវិធីអភិវឌ្ឍន៍សុភមង្គលគ្រួសារ និងការដោះស្រាយបញ្ហាជីវិតប្តីប្រពន្ធ' : 'Family development masterclasses and inter-generational communication' }}</p>
+          <div class="programs-cards-grid">
+            <div v-for="(item, idx) in programsList" :key="idx" class="program-card">
+              <div class="program-card-top">
+                <span class="program-index">{{ item.number || ('0' + (idx + 1)) }}</span>
+                <div class="program-icon-wrap">
+                  <CheckCircle2 size="18" class="program-check-icon" />
+                </div>
               </div>
+              <h4>{{ item.title }}</h4>
+              <p>{{ item.desc }}</p>
             </div>
           </div>
 
@@ -62,12 +65,25 @@ import { computed } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { Home as HomeIcon, Send } from 'lucide-vue-next';
+import { Home as HomeIcon, Send, CheckCircle2 } from 'lucide-vue-next';
 
 const { t, lang, openInquiryModal } = useLanguage();
 
 const currentPillar = computed(() => {
   return t.value.pillars.list.find(p => p.id === 'families') || t.value.pillars.list[2];
+});
+
+const programsList = computed(() => {
+  if (currentPillar.value && currentPillar.value.detailedPrograms && currentPillar.value.detailedPrograms.length) {
+    return currentPillar.value.detailedPrograms;
+  }
+  return (currentPillar.value?.features || []).map((f, i) => ({
+    number: '0' + (i + 1),
+    title: f,
+    desc: lang.value === 'km' 
+      ? 'កម្មវិធីអភិវឌ្ឍន៍សុភមង្គលគ្រួសារ និងការដោះស្រាយបញ្ហាជីវិតប្តីប្រពន្ធ' 
+      : 'Family development masterclasses and inter-generational communication'
+  }));
 });
 </script>
 
@@ -110,51 +126,92 @@ const currentPillar = computed(() => {
   border-radius: var(--radius-sm);
   border-left: 4px solid var(--accent-gold);
 }
-.features-grid {
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  color: var(--primary-blue);
+}
+
+.detail-header h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--primary-blue);
+  font-family: var(--font-khmer-title);
+}
+
+.header-icon {
+  color: var(--primary-blue);
+}
+
+.programs-cards-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
-  margin-top: 14px;
+  margin-bottom: 24px;
 }
-.feature-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 16px 18px;
+
+.program-card {
+  padding: 22px;
   background: #f8fafc;
+  border-radius: 12px;
   border: none;
-  border-radius: var(--radius-sm);
   transition: all var(--transition-fast);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
 }
-.feature-card:hover {
-  background: #ffffff;
-  border-color: var(--accent-gold);
-  box-shadow: var(--shadow-sm);
+
+.program-card:hover {
+  background: #edf5fe;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(8, 59, 102, 0.08);
 }
-.feature-num {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--primary-blue);
-  color: #fff;
+
+.program-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.program-index {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--accent-gold);
+  line-height: 1;
+}
+
+.program-icon-wrap {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #e0edfa;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: bold;
-  font-size: 0.88rem;
-  flex-shrink: 0;
-}
-.feature-info h4 {
-  font-size: 0.92rem;
   color: var(--primary-blue);
-  margin-bottom: 4px;
 }
-.feature-info p {
-  font-size: 0.8rem;
-  color: var(--text-muted);
+
+.program-card h4 {
+  font-family: var(--font-khmer-title);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin-bottom: 8px;
+  line-height: 1.45;
+}
+
+.program-card p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
   margin: 0;
-  line-height: 1.4;
 }
+
 .pillar-cta-box {
   margin-top: 24px;
   padding: 20px 24px;
@@ -196,7 +253,7 @@ const currentPillar = computed(() => {
 }
 
 @media (max-width: 768px) {
-  .features-grid {
+  .programs-cards-grid {
     grid-template-columns: 1fr;
   }
 }

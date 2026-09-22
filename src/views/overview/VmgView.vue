@@ -15,67 +15,54 @@
 
         <!-- 2. Header Section -->
         <header class="vmg-header-section">
+          <div class="header-badge">
+            <Compass size="14" />
+            <span>{{ lang === 'km' ? 'ទិសដៅយុទ្ធសាស្ត្រស្ថាប័ន' : 'STRATEGIC FOUNDATION' }}</span>
+          </div>
           <h1 class="vmg-title">{{ lang === 'km' ? '៣. ចក្ខុវិស័យ បេសកកម្ម និងគោលដៅ' : '3. Vision, Mission & Goals (VMG)' }}</h1>
+          <p class="vmg-subtitle">{{ lang === 'km' ? 'គោលការណ៍គ្រឹះដឹកនាំ និងទស្សនវិស័យយុទ្ធសាស្ត្រក្នុងការលើកកម្ពស់ភាពសុខដុមរមនា' : 'Core guiding principles and strategic horizon driving harmony across all dimensions' }}</p>
           <div class="gold-divider"></div>
         </header>
 
-        <!-- 3. The 3 VMG Main Strategic Pillars -->
-        <div class="vmg-showcase-container">
-          
-          <!-- PILLAR 1: VISION (ចក្ខុវិស័យ) -->
-          <section class="vmg-pillar-card vmg-theme-vision">
-            <div class="vmg-pillar-header">
-              <div class="vmg-header-left">
-                <div class="vmg-icon-circle">
-                  <Eye size="24" />
-                </div>
-                <h2 class="vmg-card-heading">{{ lang === 'km' ? 'ចក្ខុវិស័យ' : 'Our Vision' }}</h2>
+        <!-- 3. The 3 VMG Cards (Signature "Why HDC" Style) -->
+        <div class="vmg-cards-list">
+          <div v-for="item in vmgItems" :key="item.id" class="why-detail-card vmg-detail-card">
+            <!-- Top Row: Gold Index & Soft Blue Squircle Icon Wrap -->
+            <div class="why-card-top">
+              <span class="why-index">{{ item.number }}</span>
+              <div class="why-icon-wrap">
+                <component :is="item.icon" size="18" class="why-check" />
               </div>
-              <div class="vmg-pillar-num">01</div>
             </div>
 
-            <!-- Vision Statement Quote Box -->
-            <div class="vmg-statement-box">
-              <p class="statement-main-text">“{{ t.overview.vmg.vision }}”</p>
+            <!-- Title & Subtitle Badge -->
+            <div class="vmg-heading-wrap">
+              <h3 class="vmg-card-title">{{ item.title }}</h3>
+              <span class="vmg-sub-badge">{{ item.subtitle }}</span>
             </div>
-          </section>
 
-          <!-- PILLAR 2: MISSION (បេសកកម្ម) -->
-          <section class="vmg-pillar-card vmg-theme-mission">
-            <div class="vmg-pillar-header">
-              <div class="vmg-header-left">
-                <div class="vmg-icon-circle">
-                  <Rocket size="24" />
-                </div>
-                <h2 class="vmg-card-heading">{{ lang === 'km' ? 'បេសកកម្ម' : 'Our Mission' }}</h2>
+            <!-- Statement Quote / Text -->
+            <p class="vmg-statement-text">“{{ item.statement }}”</p>
+
+            <!-- Key Strategic Highlights Chips -->
+            <div class="vmg-chips-row">
+              <div v-for="(tag, tIdx) in item.tags" :key="tIdx" class="vmg-chip">
+                <CheckCircle2 size="13" class="chip-icon" />
+                <span>{{ tag }}</span>
               </div>
-              <div class="vmg-pillar-num">02</div>
             </div>
+          </div>
+        </div>
 
-            <!-- Mission Statement Quote Box -->
-            <div class="vmg-statement-box">
-              <p class="statement-main-text">“{{ t.overview.vmg.mission }}”</p>
-            </div>
-          </section>
-
-          <!-- PILLAR 3: STRATEGIC GOALS (គោលដៅ) -->
-          <section class="vmg-pillar-card vmg-theme-goal">
-            <div class="vmg-pillar-header">
-              <div class="vmg-header-left">
-                <div class="vmg-icon-circle">
-                  <Flag size="24" />
-                </div>
-                <h2 class="vmg-card-heading">{{ lang === 'km' ? 'គោលដៅ' : 'Our Goal' }}</h2>
-              </div>
-              <div class="vmg-pillar-num">03</div>
-            </div>
-
-            <!-- Goal Statement Quote Box -->
-            <div class="vmg-statement-box">
-              <p class="statement-main-text">“{{ t.overview.vmg.goal }}”</p>
-            </div>
-          </section>
-
+        <!-- 4. Strategic Commitment Banner (Matching Why HDC Style) -->
+        <div class="why-cta-banner vmg-cta-banner">
+          <div class="cta-text">
+            <h3>{{ lang === 'km' ? 'រួមដំណើរជាមួយ HDC ឆ្ពោះទៅរកភាពសុខដុមរមនា' : 'Join HDC on the Journey to Harmony' }}</h3>
+            <p>{{ lang === 'km' ? 'ស្វែងយល់បន្ថែមអំពីកម្មវិធី និងសេវាកម្មកែប្រែជីវិតជាក់ស្តែងរបស់យើងខ្ញុំ' : 'Discover our transformative programs and expert advisory services' }}</p>
+          </div>
+          <router-link to="/pillars/families" class="why-cta-button">
+            {{ lang === 'km' ? 'ស្វែងយល់ពីសេវាកម្ម' : 'Explore Programs' }}
+          </router-link>
         </div>
 
       </article>
@@ -86,12 +73,101 @@
 </template>
 
 <script setup>
+import { computed } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { Eye, Rocket, Flag } from 'lucide-vue-next';
+import { Eye, Target, Flag, Compass, CheckCircle2 } from 'lucide-vue-next';
 
 const { t, lang } = useLanguage();
+
+const vmgItems = computed(() => {
+  if (lang.value === 'km') {
+    return [
+      {
+        id: 'vision',
+        number: '01',
+        title: 'ចក្ខុវិស័យ (Vision)',
+        subtitle: 'ទិសដៅវែងឆ្ងាយ',
+        icon: Eye,
+        statement: t.value.overview?.vmg?.vision || 'ក្លាយជាមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនាដំបូង និង ឈានមុខគេនៅក្នុងប្រទេសកម្ពុជា ដើម្បីលើកកំពស់ភាពសុខដុមរមនាសំរាប់មនុស្សជាតិ។',
+        tags: [
+          'មជ្ឈមណ្ឌលដំបូង និងឈានមុខគេនៅកម្ពុជា',
+          'លើកកម្ពស់ភាពសុខដុមរមនាសំរាប់មនុស្សជាតិ'
+        ]
+      },
+      {
+        id: 'mission',
+        number: '02',
+        title: 'បេសកកម្ម (Mission)',
+        subtitle: 'បេសកកម្មស្នូល',
+        icon: Target,
+        statement: t.value.overview?.vmg?.mission || 'ផ្តល់នូវកម្មវិធីអភិវឌ្ឍន៍ ការបណ្តុះបណ្តាល ការប្រឹក្សាយោបល់ ការស្រាវជ្រាវ និងកិច្ចសហប្រតិបត្តិការយុទ្ធសាស្រ្តប្រកបដោយវិជ្ជាជីវៈ ដើម្បីលើកកំពស់ភាពសុខដុមរមនា ភាពជាអ្នកដឹកនាំ សុខុមាលភាព និងការអភិវឌ្ឍប្រកបដោយចីរភាព សំរាប់បុគ្គល គ្រួសារ សហគមន៍ សង្គម និងរួមចំណែកដល់ការរីកចំរើនរបស់ប្រទេសជាតិ។',
+        tags: [
+          'កម្មវិធីអភិវឌ្ឍន៍ & ការបណ្តុះបណ្តាល',
+          'ការប្រឹក្សាយោបល់ & ការស្រាវជ្រាវ',
+          'កិច្ចសហប្រតិបត្តិការយុទ្ធសាស្ត្រវិជ្ជាជីវៈ',
+          'ភាពជាអ្នកដឹកនាំ & សុខុមាលភាពចីរភាព'
+        ]
+      },
+      {
+        id: 'goal',
+        number: '03',
+        title: 'គោលដៅយុទ្ធសាស្ត្រ (Strategic Goals)',
+        subtitle: 'គោលដៅចម្បង',
+        icon: Flag,
+        statement: t.value.overview?.vmg?.goal || 'កសាងគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា អោយក្លាយជាមជ្ឈមណ្ឌលសំរាប់ការអភិវឌ្ឍជីវិតប្រកបដោយគុណភាព និងទំនាក់ទំនងដែលបង្កើតឥទ្ធិពលវិជ្ជមានយូរអង្វែងដល់បុគ្គល គ្រួសារ និងសង្គមព្រមទាំងពង្រីកការទទួលស្គាល់ទៅកាន់តំបន់ និងពិភពលោក។',
+        tags: [
+          'ការអភិវឌ្ឍជីវិតប្រកបដោយគុណភាព',
+          'បង្កើតឥទ្ធិពលវិជ្ជមានយូរអង្វែង',
+          'ពង្រីកការទទួលស្គាល់កម្រិតតំបន់ & សកលលោក'
+        ]
+      }
+    ];
+  } else {
+    return [
+      {
+        id: 'vision',
+        number: '01',
+        title: 'Our Vision',
+        subtitle: 'Strategic Horizon',
+        icon: Eye,
+        statement: t.value.overview?.vmg?.vision || 'To become Cambodia’s first and leading Harmony Development Center, dedicated to advancing harmony for humanity.',
+        tags: [
+          'Cambodia’s First & Leading Center',
+          'Advancing Harmony for Humanity'
+        ]
+      },
+      {
+        id: 'mission',
+        number: '02',
+        title: 'Our Mission',
+        subtitle: 'Core Mandate',
+        icon: Target,
+        statement: t.value.overview?.vmg?.mission || 'To serve as a leading professional platform for development, training, advisory services, research, and strategic collaboration, dedicated to advancing harmony, leadership, wellbeing, and sustainable development for individuals, families, communities, and society, while contributing to the sustainable progress and prosperity of Cambodia.',
+        tags: [
+          'Development & Masterclass Training',
+          'Professional Advisory & Research',
+          'Strategic Institutional Collaboration',
+          'Leadership & Sustainable Wellbeing'
+        ]
+      },
+      {
+        id: 'goal',
+        number: '03',
+        title: 'Strategic Goals',
+        subtitle: 'Primary Target',
+        icon: Flag,
+        statement: t.value.overview?.vmg?.goal || 'To establish Kou PrenGPret Harmony Development Center as a leading center for quality-of-life enhancement and meaningful relationships, generating a lasting positive impact on individuals, families, and society while achieving regional and global recognition.',
+        tags: [
+          'Quality of Life & Relationship Excellence',
+          'Enduring Long-Term Positive Impact',
+          'Regional & International Recognition'
+        ]
+      }
+    ];
+  }
+});
 </script>
 
 <style scoped>
@@ -100,7 +176,7 @@ const { t, lang } = useLanguage();
   background: #ffffff;
   border-radius: var(--radius-md);
   border: none;
-  box-shadow: 0 4px 20px rgba(0, 45, 92, 0.06);
+  box-shadow: 0 4px 20px rgba(0, 45, 92, 0.04);
 }
 
 .breadcrumb-trail {
@@ -109,7 +185,7 @@ const { t, lang } = useLanguage();
   gap: 8px;
   font-size: 0.82rem;
   color: #64748b;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .breadcrumb-trail a {
@@ -132,13 +208,34 @@ const { t, lang } = useLanguage();
   margin-bottom: 24px;
 }
 
+.header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f0f7ff;
+  color: var(--primary-blue);
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
 .vmg-title {
   font-family: var(--font-khmer-title);
   font-size: 1.45rem;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--primary-blue);
-  margin: 0 0 14px 0;
+  margin: 0 0 6px 0;
   line-height: 1.35;
+}
+
+.vmg-subtitle {
+  font-size: 0.92rem;
+  color: #64748b;
+  margin: 0 0 14px 0;
+  line-height: 1.5;
 }
 
 .gold-divider {
@@ -147,139 +244,197 @@ const { t, lang } = useLanguage();
   width: 100%;
 }
 
-
-/* Showcase Container */
-.vmg-showcase-container {
+/* VMG Cards List (Matching Why HDC Style) */
+.vmg-cards-list {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 18px;
   margin-bottom: 28px;
 }
 
-/* Base Pillar Card */
-.vmg-pillar-card {
-  border-radius: 12px;
+.why-detail-card.vmg-detail-card {
   padding: 24px 26px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 3px 14px rgba(15, 23, 42, 0.05);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-  position: relative;
-  overflow: hidden;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 1px solid #eef2f6;
+  transition: all var(--transition-fast);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
 }
 
-.vmg-pillar-card:hover {
+.why-detail-card.vmg-detail-card:hover {
+  background: #edf5fe;
   transform: translateY(-2px);
-  box-shadow: 0 10px 28px rgba(0, 45, 92, 0.09);
+  box-shadow: 0 6px 20px rgba(8, 59, 102, 0.08);
+  border-color: #dbeafe;
 }
 
-/* Theme Top Border Accents */
-.vmg-pillar-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-}
-
-.vmg-theme-vision::before {
-  background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
-}
-
-.vmg-theme-mission::before {
-  background: linear-gradient(90deg, #d97706 0%, #fbbf24 100%);
-}
-
-.vmg-theme-goal::before {
-  background: linear-gradient(90deg, #16a34a 0%, #4ade80 100%);
-}
-
-/* Header */
-.vmg-pillar-header {
+.why-card-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
-.vmg-header-left {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+.why-index {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--accent-gold);
+  line-height: 1;
 }
 
-.vmg-icon-circle {
-  width: 48px;
-  height: 48px;
-  border-radius: 12px;
+.why-icon-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: #e0edfa;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
+  color: var(--primary-blue);
+  transition: all var(--transition-fast);
 }
 
-.vmg-theme-vision .vmg-icon-circle {
-  background: #e0f2fe;
-  color: #0284c7;
+.why-detail-card.vmg-detail-card:hover .why-icon-wrap {
+  background: var(--primary-blue);
+  color: #ffffff;
 }
 
-.vmg-theme-mission .vmg-icon-circle {
-  background: #fef3c7;
-  color: #d97706;
+.vmg-heading-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
 }
 
-.vmg-theme-goal .vmg-icon-circle {
-  background: #dcfce7;
-  color: #16a34a;
-}
-
-
-.vmg-card-heading {
+.vmg-card-title {
   font-family: var(--font-khmer-title);
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: var(--primary-blue);
   margin: 0;
+  line-height: 1.4;
 }
 
-.vmg-pillar-num {
-  font-family: var(--font-khmer-title);
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: #cbd5e1;
-  letter-spacing: 1px;
-}
-
-/* Statement Box */
-.vmg-statement-box {
-  background: #f8fafc;
-  padding: 18px 22px;
-  border-radius: 8px;
-  border-left: 3px solid;
-  margin-bottom: 0;
-}
-
-.vmg-theme-vision .vmg-statement-box {
-  background: #f0f9ff;
-  border-left-color: #0284c7;
-}
-
-.vmg-theme-mission .vmg-statement-box {
-  background: #fffbeb;
-  border-left-color: #d97706;
-}
-
-.vmg-theme-goal .vmg-statement-box {
-  background: #f0fdf4;
-  border-left-color: #16a34a;
-}
-
-.statement-main-text {
-  font-size: 1.05rem;
+.vmg-sub-badge {
+  display: inline-block;
+  background: #e2e8f0;
+  color: #475569;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.74rem;
   font-weight: 600;
-  color: #1e293b;
-  line-height: 1.85;
+  letter-spacing: 0.3px;
+}
+
+.vmg-statement-text {
+  font-size: 0.98rem;
+  color: #334155;
+  line-height: 1.8;
+  margin: 0 0 16px 0;
+  font-style: normal;
+  font-weight: 500;
+}
+
+/* Strategic Highlights Chips */
+.vmg-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px dashed #e2e8f0;
+}
+
+.vmg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  padding: 5px 11px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  color: #475569;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.chip-icon {
+  color: #0284c7;
+  flex-shrink: 0;
+}
+
+.why-detail-card.vmg-detail-card:hover .vmg-chip {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: var(--primary-blue);
+}
+
+/* CTA Banner (Matching Why HDC Style) */
+.why-cta-banner {
+  padding: 22px 26px;
+  background: linear-gradient(135deg, var(--primary-blue), #062645);
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+  flex-wrap: wrap;
+  gap: 16px;
+  box-shadow: 0 4px 16px rgba(8, 59, 102, 0.12);
+}
+
+.cta-text h3 {
+  font-family: var(--font-khmer-title);
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+  color: var(--accent-gold);
+}
+
+.cta-text p {
+  font-size: 0.9rem;
+  opacity: 0.9;
   margin: 0;
+  line-height: 1.5;
+}
+
+.why-cta-button {
+  padding: 10px 22px;
+  background: var(--accent-gold);
+  color: var(--primary-dark);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.why-cta-button:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .vmg-main-card {
+    padding: 20px 16px 30px;
+  }
+
+  .why-detail-card.vmg-detail-card {
+    padding: 18px 16px;
+  }
+
+  .why-cta-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .why-cta-button {
+    width: 100%;
+    text-align: center;
+  }
 }
 </style>

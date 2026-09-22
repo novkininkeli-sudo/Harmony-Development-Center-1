@@ -228,6 +228,28 @@ export const siteData = {
             "ការដោះស្រាយទំនាស់ និងបង្កើនភាពផ្អែមល្ហែមក្នុងជីវិតប្តីប្រពន្ធ",
             "កម្មវិធី Micro Wedding ប្រកបដោយភាពកក់ក្តៅ និងសន្សំសំចៃ",
           ],
+          detailedPrograms: [
+            {
+              number: "01",
+              title: "ការវាយតម្លៃអត្តចរិត និងចិត្តវិទ្យាផ្គូផ្គង (Compatibility Test)",
+              desc: "ការធ្វើតេស្តចិត្តវិទ្យា និងការវិភាគទិន្នន័យដើម្បីស្វែងរកដៃគូដែលមានគុណតម្លៃ និងចក្ខុវិស័យជីវិតស្របគ្នា",
+            },
+            {
+              number: "02",
+              title: "វគ្គត្រៀមខ្លួនមុនអាពាហ៍ពិពាហ៍ (Pre-Marital Preparation)",
+              desc: "បណ្តុះបណ្តាលចំណេះដឹងគន្លឹះស្តីពីការរៀបចំជីវិតអាពាហ៍ពិពាហ៍ ការគ្រប់គ្រងអារម្មណ៍ និងការយល់ដឹងពីតួនាទីភរិយាស្វាមី",
+            },
+            {
+              number: "03",
+              title: "ការដោះស្រាយទំនាស់ និងបង្កើនភាពផ្អែមល្ហែមក្នុងជីវិតប្តីប្រពន្ធ",
+              desc: "វិធីសាស្ត្រទំនាក់ទំនងប្រកបដោយប្រសិទ្ធភាព ការដោះស្រាយវិវាទ និងការបង្កើតអនុស្សាវរីយ៍ផ្អែមល្ហែមយូរអង្វែង",
+            },
+            {
+              number: "04",
+              title: "កម្មវិធី Micro Wedding ប្រកបដោយភាពកក់ក្តៅ និងសន្សំសំចៃ",
+              desc: "សេវាកម្មរៀបចំពិធីមង្គលការទំហំតូចប្រណីត ប្រកបដោយភាពកក់ក្តៅ អត្ថន័យជ្រាលជ្រៅ និងសន្សំសំចៃខ្ពស់",
+            },
+          ],
         },
         {
           id: "careers",
@@ -243,6 +265,28 @@ export const siteData = {
             "បណ្តាញជ្រើសរើសបុគ្គលិកកម្រិតខ្ពស់ (Executive Recruitment)",
             "ការបង្កើតបណ្តាញធុរកិច្ច និងឱកាសសហការវិនិយោគ",
           ],
+          detailedPrograms: [
+            {
+              number: "01",
+              title: "ការតម្រង់ទិសអាជីព និងកំណត់ផែនទីផ្លូវជីវិត (Career Roadmapping)",
+              desc: "ការវាយតម្លៃសក្តានុពលបុគ្គល និងការរៀបចំផែនទីបង្ហាញផ្លូវសម្រាប់ភាពរីកចម្រើនក្នុងអាជីពការងាររយៈពេលវែង",
+            },
+            {
+              number: "02",
+              title: "ការបណ្តុះបណ្តាលភាពជាអ្នកដឹកនាំ និងការទំនាក់ទំនងប្រកបដោយឥទ្ធិពល",
+              desc: "ពង្រឹងជំនាញភាពជាអ្នកដឹកនាំ ការបញ្ចុះបញ្ចូល ការធ្វើបទបង្ហាញ និងការចរចាប្រកបដោយទំនុកចិត្ត និងប្រសិទ្ធភាព",
+            },
+            {
+              number: "03",
+              title: "បណ្តាញជ្រើសរើសបុគ្គលិកកម្រិតខ្ពស់ (Executive Recruitment)",
+              desc: "តភ្ជាប់អ្នកជំនាញឆ្នើមជាមួយស្ថាប័នជាតិ និងអន្តរជាតិធំៗ តាមរយៈបណ្តាញទំនាក់ទំនងផ្ទាល់របស់ HDC",
+            },
+            {
+              number: "04",
+              title: "ការបង្កើតបណ្តាញធុរកិច្ច និងឱកាសសហការវិនិយោគ",
+              desc: "វេទិកាជួបជុំសហគ្រិន និងអ្នកដឹកនាំធុរកិច្ច ដើម្បីផ្លាស់ប្តូរបទពិសោធន៍ បង្កើតដៃគូ និងពង្រីកឱកាសវិនិយោគថ្មីៗ",
+            },
+          ],
         },
         {
           id: "families",
@@ -257,6 +301,28 @@ export const siteData = {
             "ការគ្រប់គ្រង និងរៀបចំផែនការហិរញ្ញវត្ថុគ្រួសារ (Family Wealth)",
             "ការថែរក្សាសុខភាពផ្លូវចិត្ត និងទំនាក់ទំនងរវាងជំនាន់",
             "ដំណើរកម្សាន្ត និងសកម្មភាពពង្រឹងចំណងមេត្រីភាពគ្រួសារ",
+          ],
+          detailedPrograms: [
+            {
+              number: "01",
+              title: "សាលាបង្រៀនភាពជាឪពុកម្តាយ (Parenting Masterclasses)",
+              desc: "បណ្តុះបណ្តាលវិធីសាស្ត្រចិញ្ចឹមកូនតាមបែបវិទ្យាសាស្ត្រ និងចិត្តវិទ្យាវិជ្ជមាន ដើម្បីកូនៗមានវិន័យ ភាពឆ្លាតវៃ និងគុណធម៌ខ្ពស់",
+            },
+            {
+              number: "02",
+              title: "ការគ្រប់គ្រង និងរៀបចំផែនការហិរញ្ញវត្ថុគ្រួសារ (Family Wealth)",
+              desc: "ការរៀបចំផែនការហិរញ្ញវត្ថុគ្រួសារ ការគ្រប់គ្រងចំណូល-ចំណាយ ការវិនិយោគរួម និងការផ្ទេរមរតកប្រកបដោយសុវត្ថិភាព និងចីរភាព",
+            },
+            {
+              number: "03",
+              title: "ការថែរក្សាសុខភាពផ្លូវចិត្ត និងទំនាក់ទំនងរវាងជំនាន់",
+              desc: "ផ្សះផ្សាគម្លាតរវាងជំនាន់ (Generational Gap) ពង្រឹងការយល់ចិត្តគ្នា ការស្តាប់ដោយមេត្រីភាព និងការកសាងបរិយាកាសកក់ក្តៅក្នុងគ្រួសារ",
+            },
+            {
+              number: "04",
+              title: "ដំណើរកម្សាន្ត និងសកម្មភាពពង្រឹងចំណងមេត្រីភាពគ្រួសារ",
+              desc: "រៀបចំកម្មវិធីបោះជំរំ ដំណើរកម្សាន្ត និងសកម្មភាពបង្កើតអនុស្សាវរីយ៍ល្អៗរួមគ្នា ដើម្បីរឹតចំណងស្នេហ៍ និងមនោសញ្ចេតនាក្នុងរង្វង់គ្រួសារ",
+            },
           ],
         },
       ],
@@ -352,15 +418,59 @@ export const siteData = {
           "សភាពាណិជ្ជកម្មកម្ពុជា (CCC)",
           "បណ្តាញសាកលវិទ្យាល័យ និងវិទ្យាស្ថានបណ្តុះបណ្តាលវិជ្ជាជីវៈ",
         ],
+        detailedPartners: [
+          {
+            number: "01",
+            title: "សមាគមសហគ្រិនស្រ្តីកម្ពុជា (CWEA)",
+            desc: "កិច្ចសហការលើការបណ្តុះបណ្តាលភាពជាអ្នកដឹកនាំ ជំនាញធុរកិច្ច និងការលើកកម្ពស់សមត្ថភាពសហគ្រិនស្រ្តីឆ្នើមក្នុងសង្គម",
+          },
+          {
+            number: "02",
+            title: "សហព័ន្ធសេវាអប់រំនៅកម្ពុជា (FES-Cambodia)",
+            desc: "កិច្ចសហប្រតិបត្តិការអភិវឌ្ឍគុណភាពអប់រំ ការតម្រង់ទិសអាជីព និងកម្មវិធីបណ្តុះបណ្តាលជំនាញទន់សម្រាប់យុវជនជំនាន់ក្រោយ",
+          },
+          {
+            number: "03",
+            title: "សភាពាណិជ្ជកម្មកម្ពុជា (CCC)",
+            desc: "ការតភ្ជាប់បណ្តាញធុរកិច្ចជាតិ ការលើកកម្ពស់ឱកាសវិនិយោគ និងការផ្គត់ផ្គង់ធនធានមនុស្សកម្រិតខ្ពស់សម្រាប់សហគ្រាស",
+          },
+          {
+            number: "04",
+            title: "បណ្តាញសាកលវិទ្យាល័យ និងវិទ្យាស្ថានបណ្តុះបណ្តាលវិជ្ជាជីវៈ",
+            desc: "កិច្ចសហការផ្ទេរចំណេះដឹង ការស្រាវជ្រាវរួម ការចុះកម្មសិក្សា និងការតភ្ជាប់ឱកាសការងារជាក់ស្តែងជូននិស្សិតឆ្នើម",
+          },
+        ],
       },
       international: {
-        title: "២. កិច្ចសហការអន្តរជាតិ (International Collaboration)",
+        title: "២. កិច្ចសហប្រតិបត្តិការអន្តរជាតិ (International Collaboration)",
         desc: "កិច្ចសហប្រតិបត្តិការជាមួយវិទ្យាស្ថានអភិវឌ្ឍន៍មនុស្សជាតិ និងសមាគមចិត្តវិទ្យាអន្តរជាតិ។",
         partners: [
           "International Family Development Federation (IFDF - USA)",
           "Asian Counselling and Psychotherapy Network (Singapore)",
           "Global Human Capital Institute (UK)",
           "ASEAN Youth Leadership & Career Alliance",
+        ],
+        detailedPartners: [
+          {
+            number: "01",
+            title: "International Family Development Federation (IFDF - USA)",
+            desc: "កិច្ចសហប្រតិបត្តិការលើការស្រាវជ្រាវ និងការអភិវឌ្ឍកម្មវិធីសុភមង្គលគ្រួសារកម្រិតសកល",
+          },
+          {
+            number: "02",
+            title: "Asian Counselling and Psychotherapy Network (Singapore)",
+            desc: "ការផ្លាស់ប្តូរបទពិសោធន៍វិជ្ជាជីវៈប្រឹក្សាផ្លូវចិត្ត និងការបណ្តុះបណ្តាលអ្នកជំនាញចិត្តវិទ្យា",
+          },
+          {
+            number: "03",
+            title: "Global Human Capital Institute (UK)",
+            desc: "ការទទួលស្គាល់ស្តង់ដារគុណវុឌ្ឍិវិជ្ជាជីវៈ និងការបណ្តុះបណ្តាលភាពជាអ្នកដឹកនាំកម្រិតអន្តរជាតិ",
+          },
+          {
+            number: "04",
+            title: "ASEAN Youth Leadership & Career Alliance",
+            desc: "បណ្តាញអភិវឌ្ឍន៍យុវជនអាស៊ាន សម្រាប់ការផ្លាស់ប្តូរវប្បធម៌ និងការតភ្ជាប់ឱកាសការងារក្នុងតំបន់",
+          },
         ],
       },
     },
@@ -801,6 +911,28 @@ export const siteData = {
             "Conflict Resolution & Deep Intimacy Enhancement",
             "Signature Micro Wedding Packages with intimate elegance",
           ],
+          detailedPrograms: [
+            {
+              number: "01",
+              title: "Psychometric Compatibility & Value Assessment",
+              desc: "Scientific compatibility profiling and values assessment to match couples destined for long-term fulfillment.",
+            },
+            {
+              number: "02",
+              title: "Comprehensive Pre-Marital Readiness Masterclasses",
+              desc: "Essential emotional, relational, and psychological readiness training for prospective life partners.",
+            },
+            {
+              number: "03",
+              title: "Conflict Resolution & Deep Intimacy Enhancement",
+              desc: "Advanced communication strategies, conflict de-escalation, and nurturing enduring marital affection.",
+            },
+            {
+              number: "04",
+              title: "Signature Micro Wedding Packages with Intimate Elegance",
+              desc: "Curated boutique micro-weddings emphasizing emotional intimacy, exquisite beauty, and smart expenditure.",
+            },
+          ],
         },
         {
           id: "careers",
@@ -816,6 +948,28 @@ export const siteData = {
             "Executive Headhunting & Talent Matchmaking",
             "High-net-worth Business Networking & Joint Ventures",
           ],
+          detailedPrograms: [
+            {
+              number: "01",
+              title: "Personal Life & Career Roadmapping Strategy",
+              desc: "In-depth career potential assessment and personalized long-term strategic execution roadmaps.",
+            },
+            {
+              number: "02",
+              title: "Executive Leadership & High-Stakes Communication",
+              desc: "Empowering leadership acumen, persuasive negotiation techniques, and public presentation confidence.",
+            },
+            {
+              number: "03",
+              title: "Executive Headhunting & Talent Matchmaking",
+              desc: "Direct recruitment and placement matching top-tier talent with reputable national and global organizations.",
+            },
+            {
+              number: "04",
+              title: "High-net-worth Business Networking & Joint Ventures",
+              desc: "Exclusive peer forums uniting entrepreneurs and industry leaders for collaboration and co-investment.",
+            },
+          ],
         },
         {
           id: "families",
@@ -830,6 +984,28 @@ export const siteData = {
             "Family Wealth Management & Succession Planning",
             "Mental Wellness & Generational Bridge Building",
             "Exclusive Family Bonding Retreats & Cultural Journeys",
+          ],
+          detailedPrograms: [
+            {
+              number: "01",
+              title: "Positive Parenting & Child Psychology Academies",
+              desc: "Science-based positive parenting and child psychology masterclasses to raise resilient, emotionally intelligent, and virtuous children.",
+            },
+            {
+              number: "02",
+              title: "Family Wealth Management & Succession Planning",
+              desc: "Strategic family financial budgeting, collaborative investments, and generational wealth succession planning.",
+            },
+            {
+              number: "03",
+              title: "Mental Wellness & Generational Bridge Building",
+              desc: "Bridging intergenerational communication gaps, nurturing emotional well-being, and building an empathetic home culture.",
+            },
+            {
+              number: "04",
+              title: "Exclusive Family Bonding Retreats & Cultural Journeys",
+              desc: "Exclusive experiential family retreats, bonding camps, and cultural journeys to deepen lifelong family memories.",
+            },
           ],
         },
       ],
@@ -925,6 +1101,28 @@ export const siteData = {
           "Cambodia Chamber of Commerce (CCC)",
           "Leading National Universities and Professional Bodies",
         ],
+        detailedPartners: [
+          {
+            number: "01",
+            title: "Cambodia Women Entrepreneurs Association (CWEA)",
+            desc: "Strategic partnership promoting executive leadership, business development, and empowerment for female entrepreneurs.",
+          },
+          {
+            number: "02",
+            title: "Federation of Education Services in Cambodia (FES)",
+            desc: "Collaboration on advancing educational standards, career roadmapping, and soft skill development programs for youth.",
+          },
+          {
+            number: "03",
+            title: "Cambodia Chamber of Commerce (CCC)",
+            desc: "Nationwide business networking, commercial collaboration, and executive talent placement across premier enterprises.",
+          },
+          {
+            number: "04",
+            title: "Leading National Universities and Professional Bodies",
+            desc: "Academic partnerships for applied research, student internships, and direct career recruitment for top graduates.",
+          },
+        ],
       },
       international: {
         title: "2. International Collaboration",
@@ -934,6 +1132,28 @@ export const siteData = {
           "Asian Counselling and Psychotherapy Network (Singapore)",
           "Global Human Capital Institute (UK)",
           "ASEAN Youth Leadership & Career Alliance",
+        ],
+        detailedPartners: [
+          {
+            number: "01",
+            title: "International Family Development Federation (IFDF - USA)",
+            desc: "Global research collaboration and curriculum sharing on resilient family development and parent education.",
+          },
+          {
+            number: "02",
+            title: "Asian Counselling and Psychotherapy Network (Singapore)",
+            desc: "Professional practitioner exchange in clinical psychology and modern therapeutic counseling frameworks.",
+          },
+          {
+            number: "03",
+            title: "Global Human Capital Institute (UK)",
+            desc: "International human capital accreditation, leadership benchmarking, and strategic organizational coaching.",
+          },
+          {
+            number: "04",
+            title: "ASEAN Youth Leadership & Career Alliance",
+            desc: "Regional alliance fostering cross-cultural youth exchanges, career mobility, and cross-border innovation.",
+          },
         ],
       },
     },
