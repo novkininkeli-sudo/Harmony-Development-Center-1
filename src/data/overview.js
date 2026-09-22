@@ -223,7 +223,6 @@ export const overviewData = {
         "3. Wonderful Family"
       ],
       "conclusion": "We look forward to welcoming Samdach, Your Excellencies, Oknha, Lok Chumteav, civil servants, Kou PrenGPret, national and international publics, with the greatest pleasure.",
-      "closing": "Please, accept my best wishes for good health, happiness, and constantly with great success.",
       "avatar": "/images/president.jpg"
     },
     "purpose": {
