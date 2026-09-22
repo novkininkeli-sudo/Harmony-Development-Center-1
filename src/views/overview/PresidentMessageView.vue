@@ -57,7 +57,7 @@
         <!-- 6. Formal Sign-off -->
         <footer class="pres-signoff-row">
           <div class="signoff-box">
-            <p class="signoff-closing">{{ t.overview.presidentMessage.closing }}</p>
+            <p v-if="t.overview.presidentMessage?.closing" class="signoff-closing">{{ t.overview.presidentMessage.closing }}</p>
             <h5 class="signoff-role">{{ t.overview.presidentMessage.signoffRole || t.overview.presidentMessage.organization }}</h5>
             <div class="signoff-signature-space"></div>
             <h4 class="signoff-name">{{ t.overview.presidentMessage.speaker }}</h4>
