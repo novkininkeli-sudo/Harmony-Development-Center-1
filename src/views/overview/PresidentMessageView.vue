@@ -118,26 +118,28 @@ const { t, lang } = useLanguage();
   width: 100%;
 }
 
-/* 2. Clean Executive Profile Row (Light & Balanced) */
+/* 2. Clean Executive Profile Row (Vertical: Image Top, Text Below) */
 .pres-profile-row {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 22px;
-  padding: 18px 22px;
+  gap: 16px;
+  padding: 28px 22px 22px;
   background: #f8fafc;
   border: none;
   border-radius: 12px;
   margin-bottom: 24px;
+  text-align: center;
 }
 
 .pres-photo-frame {
-  width: 110px;
-  height: 125px;
+  width: 320px;
+  height: 400px;
   flex-shrink: 0;
-  border-radius: 10px;
+  border-radius: 16px;
   overflow: hidden;
   border: none;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 12px 40px rgba(0, 45, 92, 0.18);
   background: #ffffff;
 }
 
@@ -152,8 +154,9 @@ const { t, lang } = useLanguage();
 .pres-profile-info {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  flex: 1;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
 }
 
 .pres-position-tag {
@@ -172,17 +175,20 @@ const { t, lang } = useLanguage();
   font-weight: 600;
   color: #334155;
   margin: 0;
+  text-align: center;
 }
 
 .pres-welcome-quote {
   display: flex;
   align-items: flex-start;
+  justify-content: center;
   gap: 8px;
   margin: 6px 0 0 0;
   font-size: 0.92rem;
   color: #0f3d6c;
   line-height: 1.5;
   font-style: italic;
+  text-align: center;
 }
 
 .quote-mini-icon {
@@ -360,12 +366,12 @@ const { t, lang } = useLanguage();
     flex-direction: column;
     text-align: center;
     align-items: center;
-    padding: 14px 12px;
-    gap: 12px;
+    padding: 18px 12px;
+    gap: 14px;
   }
   .pres-photo-frame {
-    width: 90px;
-    height: 100px;
+    width: 160px;
+    height: 195px;
   }
   .pres-position-tag {
     margin: 0 auto;
