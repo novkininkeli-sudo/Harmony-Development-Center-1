@@ -8,7 +8,7 @@
         <header class="pres-page-header">
           <div class="pres-title-group">
             <h1 class="pres-main-heading">{{ t.overview.presidentMessage.title }}</h1>
-            <p class="pres-sub-heading">{{ lang === 'km' ? "សារពី អគ្គនាយក • មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា" : 'Official Address from HDC Leadership' }}</p>
+            <p class="pres-sub-heading">{{ lang === 'km' ? "សារពី អគ្គនាយិកា • មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា" : 'Official Address from HDC Leadership' }}</p>
           </div>
           <div class="pres-header-line"></div>
         </header>
@@ -20,7 +20,7 @@
           </div>
           
           <div class="pres-profile-info">
-            <div class="pres-position-tag">{{ t.overview.presidentMessage.position || (lang === 'km' ? 'អគ្គនាយក' : 'President') }}</div>
+            <div class="pres-position-tag">{{ t.overview.presidentMessage.position || (lang === 'km' ? 'អគ្គនាយិកា' : 'President') }}</div>
             <h2 class="pres-org-name">{{ t.overview.presidentMessage.speaker }} - {{ t.overview.presidentMessage.organization }}</h2>
             <p class="pres-welcome-quote">
                <span>{{ t.overview.presidentMessage.welcome }}</span>
