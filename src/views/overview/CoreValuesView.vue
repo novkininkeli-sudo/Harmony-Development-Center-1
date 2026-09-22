@@ -24,17 +24,17 @@
           <div class="gold-divider"></div>
         </header>
 
-        <!-- 3. Core Values Grid -->
-        <div class="core-values-detailed-grid">
-          <div v-for="(val, idx) in t.overview.coreValues.values" :key="idx" class="core-val-card-detail">
-            <div class="val-header">
-              <span class="val-num-badge">0{{ idx + 1 }}</span>
-              <div class="val-icon-box">
-                <ShieldCheck size="20" />
+        <!-- 3. Core Values Grid (Style like Why HDC) -->
+        <div class="why-cards-grid">
+          <div v-for="(val, idx) in t.overview.coreValues.values" :key="idx" class="why-detail-card">
+            <div class="why-card-top">
+              <span class="why-index">0{{ idx + 1 }}</span>
+              <div class="why-icon-wrap">
+                <CheckCircle2 size="18" class="why-check" />
               </div>
             </div>
-            <h3 class="val-title">{{ val.title }}</h3>
-            <p class="val-desc">{{ val.desc }}</p>
+            <h4>{{ val.title }}</h4>
+            <p>{{ val.desc }}</p>
           </div>
         </div>
       </article>
@@ -48,7 +48,7 @@
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { ShieldCheck, HeartHandshake } from 'lucide-vue-next';
+import { HeartHandshake, CheckCircle2 } from 'lucide-vue-next';
 
 const { t, lang } = useLanguage();
 </script>
@@ -87,7 +87,7 @@ const { t, lang } = useLanguage();
 }
 
 .core-header-section {
-  margin-bottom: 26px;
+  margin-bottom: 24px;
 }
 
 .header-badge {
@@ -107,7 +107,7 @@ const { t, lang } = useLanguage();
 
 .core-title {
   font-family: var(--font-khmer-title);
-  font-size: 1.4rem;
+  font-size: 1.45rem;
   font-weight: 700;
   color: var(--primary-blue);
   margin: 0 0 6px 0;
@@ -115,7 +115,7 @@ const { t, lang } = useLanguage();
 }
 
 .core-subtitle {
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   color: #64748b;
   margin: 0 0 14px 0;
   line-height: 1.5;
@@ -127,73 +127,73 @@ const { t, lang } = useLanguage();
   width: 100%;
 }
 
-.core-values-detailed-grid {
+.why-cards-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
+  gap: 16px;
 }
 
-.core-val-card-detail {
-  padding: 22px 20px;
-  background: #ffffff;
-  border-radius: 10px;
+.why-detail-card {
+  padding: 22px;
+  background: #f8fafc;
+  border-radius: 12px;
   border: none;
-  transition: all 0.25s ease;
-  position: relative;
-  overflow: hidden;
+  transition: all var(--transition-fast);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
 }
 
-.core-val-card-detail:hover {
+.why-detail-card:hover {
+  background: #edf5fe;
   transform: translateY(-2px);
-  border-color: #cbd5e1;
   box-shadow: 0 6px 18px rgba(8, 59, 102, 0.08);
 }
 
-.val-header {
+.why-card-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 12px;
 }
 
-.val-num-badge {
-  font-size: 1.25rem;
+.why-index {
+  font-size: 1.3rem;
   font-weight: 800;
-  color: #cbd5e1;
-  font-family: var(--font-eng-title);
+  color: var(--accent-gold);
+  line-height: 1;
 }
 
-.val-icon-box {
-  width: 38px;
-  height: 38px;
+.why-icon-wrap {
+  width: 34px;
+  height: 34px;
   border-radius: 8px;
-  background: #f0f7ff;
-  color: var(--primary-blue);
+  background: #e0edfa;
   display: flex;
   align-items: center;
   justify-content: center;
+  color: var(--primary-blue);
 }
 
-.val-title {
+.why-detail-card h4 {
   font-family: var(--font-khmer-title);
   font-size: 1.02rem;
   font-weight: 700;
   color: var(--primary-blue);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   line-height: 1.4;
 }
 
-.val-desc {
-  font-size: 0.88rem;
-  color: #475569;
-  line-height: 1.7;
+.why-detail-card p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
   margin: 0;
 }
 
 @media (max-width: 768px) {
-  .core-values-detailed-grid {
+  .why-cards-grid {
     grid-template-columns: 1fr;
   }
 }
 </style>
-

@@ -3,37 +3,44 @@
     <LeftSidebar />
 
     <main class="main-content-pane">
-      <div class="content-box">
-        <div class="breadcrumb-trail">
+      <article class="content-box core-main-card">
+        <!-- 1. Breadcrumb Trail -->
+        <nav class="breadcrumb-trail" aria-label="Breadcrumb">
           <router-link to="/">{{ t.nav.home }}</router-link>
-          <span>/</span>
+          <span class="crumb-sep">/</span>
           <router-link to="/recognition">{{ t.recognition.title }}</router-link>
-          <span>/</span>
+          <span class="crumb-sep">/</span>
           <span class="active-crumb">{{ lang === 'km' ? '១. ' : '1. ' }}{{ t.recognition.national.title }}</span>
-        </div>
-        <div class="section-title-box" style="margin-top: 10px;">
-          <h1 class="section-main-title">{{ lang === 'km' ? '១. ' : '1. ' }}{{ t.recognition.national.title }}</h1>
-          <p class="section-sub-title">{{ lang === 'km' ? 'កិច្ចសហការ និងអនុស្សរណៈនៃការយោគយល់ (MoU) ជាមួយដៃគូថ្នាក់ជាតិ' : 'National Memorandums of Understanding (MoU) & Strategic Partnerships' }}</p>
-        </div>
-      </div>
+        </nav>
 
-      <section class="content-box">
-        <div class="detail-header">
-          <Building2 size="20" class="header-icon" />
-          <h3>{{ lang === 'km' ? 'បណ្តាញស្ថាប័នដៃគូថ្នាក់ជាតិ' : 'National Partner Organizations' }}</h3>
-        </div>
-        <p class="collab-desc">{{ t.recognition.national.desc }}</p>
+        <!-- 2. Header Section -->
+        <header class="core-header-section">
+          <div class="header-badge">
+            <Building2 size="14" />
+            <span>{{ lang === 'km' ? 'កិច្ចសហការ និងដៃគូយុទ្ធសាស្ត្រ' : 'STRATEGIC PARTNERSHIPS' }}</span>
+          </div>
+          <h1 class="core-title">{{ lang === 'km' ? '១. ' : '1. ' }}{{ t.recognition.national.title }}</h1>
+          <p class="core-subtitle">{{ lang === 'km' ? 'កិច្ចសហការ និងអនុស្សរណៈនៃការយោគយល់ (MoU) ជាមួយដៃគូថ្នាក់ជាតិ' : 'National Memorandums of Understanding (MoU) & Strategic Partnerships' }}</p>
+          <div class="gold-divider"></div>
+        </header>
 
-        <div class="partner-details-grid" style="margin-top: 20px;">
-          <div v-for="(partner, idx) in t.recognition.national.partners" :key="idx" class="partner-detail-card">
-            <div class="pbadge">0{{ idx + 1 }}</div>
-            <div class="pbody">
-              <h4>{{ partner }}</h4>
-              <p>{{ lang === 'km' ? 'កិច្ចសហការលើការបណ្តុះបណ្តាល ការផ្លាស់ប្តូរបទពិសោធន៍ និងការផ្តល់ឱកាសការងារ។' : 'Collaboration on vocational training, knowledge exchange, and employment opportunities.' }}</p>
+        <!-- 3. Intro description if present -->
+        <p v-if="t.recognition.national.desc" class="collab-intro-text">{{ t.recognition.national.desc }}</p>
+
+        <!-- 4. Partners Detailed Grid (Style like Why HDC) -->
+        <div class="why-cards-grid">
+          <div v-for="(item, idx) in partnersList" :key="idx" class="why-detail-card">
+            <div class="why-card-top">
+              <span class="why-index">{{ item.number || ('0' + (idx + 1)) }}</span>
+              <div class="why-icon-wrap">
+                <CheckCircle2 size="18" class="why-check" />
+              </div>
             </div>
+            <h4>{{ item.title }}</h4>
+            <p>{{ item.desc }}</p>
           </div>
         </div>
-      </section>
+      </article>
     </main>
 
     <RightSidebar />
@@ -41,75 +48,176 @@
 </template>
 
 <script setup>
+import { computed } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { Building2 } from 'lucide-vue-next';
+import { Building2, CheckCircle2 } from 'lucide-vue-next';
 
 const { t, lang } = useLanguage();
+
+const partnersList = computed(() => {
+  if (t.value.recognition?.national?.detailedPartners && t.value.recognition.national.detailedPartners.length) {
+    return t.value.recognition.national.detailedPartners;
+  }
+  return (t.value.recognition?.national?.partners || []).map((p, idx) => ({
+    number: '0' + (idx + 1),
+    title: p,
+    desc: lang.value === 'km'
+      ? 'កិច្ចសហការលើការបណ្តុះបណ្តាល ការផ្លាស់ប្តូរបទពិសោធន៍ និងការផ្តល់ឱកាសការងារ។'
+      : 'Collaboration on vocational training, knowledge exchange, and employment opportunities.'
+  }));
+});
 </script>
 
 <style scoped>
+.core-main-card {
+  padding: 30px 34px 38px;
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  border: none;
+  box-shadow: 0 2px 12px rgba(0, 45, 92, 0.06);
+}
+
 .breadcrumb-trail {
   display: flex;
+  align-items: center;
   gap: 8px;
   font-size: 0.8rem;
-  color: var(--text-muted);
+  color: #64748b;
+  margin-bottom: 18px;
 }
+
 .breadcrumb-trail a {
   color: var(--primary-blue);
   font-weight: 600;
+  text-decoration: none;
 }
+
+.crumb-sep {
+  color: #cbd5e1;
+}
+
 .active-crumb {
   color: var(--accent-red);
   font-weight: 600;
 }
-.collab-desc {
+
+.core-header-section {
+  margin-bottom: 24px;
+}
+
+.header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f0f7ff;
+  color: var(--primary-blue);
+  border: none;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.core-title {
+  font-family: var(--font-khmer-title);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin: 0 0 6px 0;
+  line-height: 1.35;
+}
+
+.core-subtitle {
+  font-size: 0.92rem;
+  color: #64748b;
+  margin: 0 0 14px 0;
+  line-height: 1.5;
+}
+
+.gold-divider {
+  height: 2px;
+  background: linear-gradient(90deg, #d4af37 0%, rgba(212, 175, 55, 0.25) 75%, transparent 100%);
+  width: 100%;
+}
+
+.collab-intro-text {
   font-size: 0.95rem;
   line-height: 1.8;
   color: var(--text-secondary);
+  margin: 0 0 20px 0;
 }
-.partner-details-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.partner-detail-card {
-  display: flex;
-  align-items: center;
+
+.why-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
-  padding: 16px 20px;
+}
+
+.why-detail-card {
+  padding: 22px;
   background: #f8fafc;
-  border-radius: var(--radius-sm);
+  border-radius: 12px;
   border: none;
   transition: all var(--transition-fast);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
 }
-.partner-detail-card:hover {
-  background: #ffffff;
-  border-color: var(--accent-gold);
-  box-shadow: var(--shadow-sm);
+
+.why-detail-card:hover {
+  background: #edf5fe;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(8, 59, 102, 0.08);
 }
-.pbadge {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--primary-blue);
-  color: #fff;
+
+.why-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.why-index {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--accent-gold);
+  line-height: 1;
+}
+
+.why-icon-wrap {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #e0edfa;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: bold;
-  font-size: 0.9rem;
-  flex-shrink: 0;
-}
-.pbody h4 {
-  font-size: 0.95rem;
   color: var(--primary-blue);
-  margin-bottom: 4px;
 }
-.pbody p {
-  font-size: 0.85rem;
-  color: var(--text-muted);
+
+.why-detail-card h4 {
+  font-family: var(--font-khmer-title);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+.why-detail-card p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
   margin: 0;
+}
+
+@media (max-width: 768px) {
+  .why-cards-grid {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
