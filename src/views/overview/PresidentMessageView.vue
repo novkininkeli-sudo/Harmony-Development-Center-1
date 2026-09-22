@@ -8,7 +8,7 @@
         <header class="pres-page-header">
           <div class="pres-title-group">
             <h1 class="pres-main-heading">{{ t.overview.presidentMessage.title }}</h1>
-            <p class="pres-sub-heading">{{ lang === 'km' ? "Message from President • Harmony Development Center" : 'Official Address from HDC Leadership' }}</p>
+            <p class="pres-sub-heading">{{ lang === 'km' ? "សារពី អគ្គនាយក • មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា" : 'Official Address from HDC Leadership' }}</p>
           </div>
           <div class="pres-header-line"></div>
         </header>
@@ -20,8 +20,8 @@
           </div>
           
           <div class="pres-profile-info">
-            <div class="pres-position-tag">{{ t.overview.presidentMessage.speaker }}</div>
-            <h2 class="pres-org-name">{{ t.overview.presidentMessage.organization }}</h2>
+            <div class="pres-position-tag">{{ t.overview.presidentMessage.position || (lang === 'km' ? 'អគ្គនាយក' : 'President') }}</div>
+            <h2 class="pres-org-name">{{ t.overview.presidentMessage.speaker }} - {{ t.overview.presidentMessage.organization }}</h2>
             <p class="pres-welcome-quote">
               <Quote size="16" class="quote-mini-icon" />
               <span>{{ t.overview.presidentMessage.welcome }}</span>
@@ -36,11 +36,11 @@
           </p>
         </div>
 
-        <!-- 4. Four Pillars (Light, Clean 2x2 Grid) -->
+        <!-- 4. Foundational Pillars -->
         <div class="pres-pillars-section">
           <h3 class="pillars-title">
             <Sparkles size="16" class="pillars-icon" />
-            <span>{{ lang === 'km' ? 'សសរស្តម្ភ និងចក្ខុវិស័យស្នូលទាំង ៤' : 'Four Core Foundational Pillars' }}</span>
+            <span>{{ t.overview.presidentMessage.pillarsTitle || (lang === 'km' ? 'សសរស្តម្ភសំខាន់ៗនៃជីវិតដ៏មានអត្ថន័យចំនួន ៣' : '3 Main Pillars of a Meaningful Life') }}</span>
           </h3>
           <div class="pillars-grid">
             <div v-for="(pillar, pidx) in t.overview.presidentMessage.pillars" :key="pidx" class="pillar-card">
@@ -58,14 +58,11 @@
 
         <!-- 6. Formal Sign-off -->
         <footer class="pres-signoff-row">
-          <div class="signoff-text">
+          <div class="signoff-box">
             <p class="signoff-closing">{{ t.overview.presidentMessage.closing }}</p>
+            <h5 class="signoff-role">{{ t.overview.presidentMessage.signoffRole || t.overview.presidentMessage.organization }}</h5>
+            <div class="signoff-signature-space"></div>
             <h4 class="signoff-name">{{ t.overview.presidentMessage.speaker }}</h4>
-            <p class="signoff-org">{{ t.overview.presidentMessage.organization }}</p>
-          </div>
-          <div class="signoff-badge">
-            <Award size="32" class="seal-icon" />
-            <span class="seal-text">HDC OFFICIAL</span>
           </div>
         </footer>
 
@@ -238,7 +235,7 @@ const { t, lang } = useLanguage();
 
 .pillars-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 10px;
 }
 
@@ -295,73 +292,56 @@ const { t, lang } = useLanguage();
   text-align: left;
 }
 
-/* 6. Formal Sign-off */
-/* 6. Formal Sign-off (Centered & Harmonious) */
+/* 6. Formal Sign-off (Matching Cambodian Official Protocol) */
 .pres-signoff-row {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding-top: 24px;
-  gap: 12px;
-  margin-top: 8px;
+  padding-top: 36px;
+  margin-top: 16px;
   border-top: 1px dashed #e2e8f0;
 }
 
-.signoff-text {
+.signoff-box {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
+  width: 100%;
 }
 
 .signoff-closing {
-  font-size: 0.95rem;
-  font-style: italic;
-  color: #64748b;
-  margin: 0 0 8px 0;
+  font-size: 0.98rem;
+  color: #334155;
+  margin: 0 0 16px 0;
   text-align: center;
   font-family: var(--font-khmer-title);
+  line-height: 1.6;
+}
+
+.signoff-role {
+  font-family: var(--font-khmer-title);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin: 0;
+  text-align: center;
   line-height: 1.5;
+}
+
+.signoff-signature-space {
+  height: 64px;
 }
 
 .signoff-name {
   font-family: var(--font-khmer-title);
-  font-size: 1.18rem;
-  font-weight: 700;
+  font-size: 1.25rem;
+  font-weight: 800;
   color: var(--primary-blue);
-  margin: 0 0 4px 0;
-  text-align: center;
-}
-
-.signoff-org {
-  font-size: 0.88rem;
-  color: #475569;
   margin: 0;
   text-align: center;
-  font-family: var(--font-khmer-title);
-  line-height: 1.4;
-}
-
-.signoff-badge {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: #94a3b8;
-  margin-top: 4px;
-}
-
-.seal-icon {
-  color: #d4af37;
-  margin-bottom: 2px;
-}
-
-.seal-text {
-  font-size: 0.65rem;
-  font-weight: 800;
-  letter-spacing: 1px;
 }
 
 @media (max-width: 800px) {

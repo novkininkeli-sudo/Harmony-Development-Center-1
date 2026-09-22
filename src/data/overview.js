@@ -3,24 +3,32 @@ export const overviewData = {
     "title": "សេចក្តីសង្ខេបអំពី HDC (HDC Overview)",
     "subtitle": "ស្ថាប័នឈានមុខក្នុងការអភិវឌ្ឍសមត្ថភាពមនុស្ស គូជីវិត និងភាពជោគជ័យនៃគ្រួសារ",
     "presidentMessage": {
-      "title": "សាររបស់ប្រធានមជ្ឈមណ្ឌលអភិវឌ្ឍន៍ សុខដុមរមនា",
-      "welcome": "សូមស្វាគមន៍មកកាន់ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍ សុខដុមរមនា !",
-      "speaker": "ប្រធាន",
-      "organization": "មជ្ឈមណ្ឌលអភិវឌ្ឍន៍ សុខដុមរមនា",
-      "quote": "គូព្រេងព្រឹទ្ធ • អាជីពអស្ចារ្យ • គ្រួសាររុងរឿង • ជីវិតមានតម្លៃ",
-      "content": "ខ្ញុំមានកិត្តិយស និងសេចក្តីរីករាយយ៉ាងក្រៃលែង ដែលបានចូលរួមជាមួយអ្នកទាំងអស់គ្នា ក្នុងការកសាងជីវិតដែលមានតម្លៃ មានសុភមង្គល និងមានអនាគតដ៏ភ្លឺស្វាង។ នៅមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា យើងជឿជាក់យ៉ាងមុតមាំថា គូព្រេងព្រឹទ្ធ គឺជាមូលដ្ឋានគ្រឹះដ៏សំខាន់សម្រាប់គ្រួសារអស្ចារ្យ។",
+      "title": "សារស្វាគមន៍ពី អគ្គនាយក មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា",
+      "welcome": "សូមស្វាគមន៍មកកាន់ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា !",
+      "speaker": "អ្នកស្រី ចាន់ ដាវី",
+      "position": "អគ្គនាយក",
+      "organization": "មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា",
+      "signoffRole": "អគ្គនាយក មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា",
+      "slogan": "«គូជីវិតរឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា »",
+      "quote": "«គូជីវិតរឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា »",
+      "content": "ជាកិត្តិយស និងសេចក្តីសោមនស្សរីករាយយ៉ាងក្រៃលែង ដែលខ្ញុំបានស្វាគមន៍ សម្តេច ឯកឧត្តម លោកឧកញ៉ា លោកជំទាវ មន្ត្រីរាជការ គូព្រេងព្រឹទ្ធ សាធារណជនជាតិ និងអន្តរជាតិ ទាំងអស់មកកាន់ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា ដែលជាមជ្ឈមណ្ឌលប្តេជ្ញាចិត្តក្នុងការលើកទឹកចិត្តមនុស្ស ពង្រឹងទំនាក់ទំនង អភិវឌ្ឍអាជីព និងកសាងគ្រួសារដ៏ប្រកបដោយសុភមង្គល។",
       "paragraphs": [
-        "ខ្ញុំមានកិត្តិយស និងសេចក្តីរីករាយយ៉ាងក្រៃលែង ដែលបានចូលរួមជាមួយអ្នកទាំងអស់គ្នា ក្នុងការកសាងជីវិតដែលមានតម្លៃ មានសុភមង្គល និងមានអនាគតដ៏ភ្លឺស្វាង។ នៅមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា យើងជឿជាក់យ៉ាងមុតមាំថា គូព្រេងព្រឹទ្ធ គឺជាមូលដ្ឋានគ្រឹះដ៏សំខាន់សម្រាប់គ្រួសារអស្ចារ្យ។ នៅពេលដែលប្តីប្រពន្ធចេះស្រឡាញ់ គោរព យល់ចិត្ត និងគាំទ្រគ្នាទៅវិញទៅមក នោះគ្រួសារកាន់តែរឹងមាំ និងពោរពេញដោយសុភមង្គល។",
-        "ជាមួយគ្នានេះ យើងក៏ជឿជាក់ថា អាជីព គឺជាផ្នែកមួយដ៏មានគុណតម្លៃនៃជីវិត។ ការអភិវឌ្ឍចំណេះដឹង ជំនាញ ផ្នត់គំនិត និងភាពជាអ្នកដឹកនាំ នឹងជួយឱ្យមនុស្សម្នាក់ៗមានសមត្ថភាពបង្កើតឱកាស និងសម្រេចក្តីសុបិនរបស់ខ្លួន។ ហេតុដូច្នេះ គោលបំណងចម្បងរបស់យើង គឺមិនត្រឹមតែជួយឱ្យមនុស្សទទួលបានជោគជ័យក្នុងការងារប៉ុណ្ណោះទេ ប៉ុន្តែថែមទាំងជួយឱ្យពួកគេទទួលបានជោគជ័យក្នុងស្នេហា ក្នុងគ្រួសារ និងក្នុងដំណើរជីវិតទាំងមូលផងដែរ។"
+        "ជាកិត្តិយស និងសេចក្តីសោមនស្សរីករាយយ៉ាងក្រៃលែង ដែលខ្ញុំបានស្វាគមន៍ សម្តេច ឯកឧត្តម លោកឧកញ៉ា លោកជំទាវ មន្ត្រីរាជការ គូព្រេងព្រឹទ្ធ សាធារណជនជាតិ និងអន្តរជាតិ ទាំងអស់មកកាន់ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា ដែលជាមជ្ឈមណ្ឌលប្តេជ្ញាចិត្តក្នុងការលើកទឹកចិត្តមនុស្ស ពង្រឹងទំនាក់ទំនង អភិវឌ្ឍអាជីព និងកសាងគ្រួសារដ៏ប្រកបដោយសុភមង្គល។",
+        "យើងជឿជាក់ថា ការអភិវឌ្ឍពិតប្រាកដ ចាប់ផ្តើមចេញពីមនុស្ស។ នៅពេលដែលមនុស្សម្នាក់ៗស្គាល់ និងអភិវឌ្ឍសក្តានុពលរបស់ខ្លួន គូស្វាមីភរិយាមានទំនាក់ទំនងរឹងមាំ និងប្រកបដោយការគោរព អ្នកប្រកបវិជ្ជាជីវៈមានឱកាសអភិវឌ្ឍអាជីពប្រកបដោយអត្ថន័យ ហើយគ្រួសាររស់នៅដោយសេចក្តីស្រឡាញ់ និងការយោគយល់គ្នា នោះសហគមន៍នឹងកាន់តែរឹងមាំ ហើយសង្គមនឹងរីកចម្រើនទៅមុខ។",
+        "នៅ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា យើងខិតខំបង្កើតឱកាសសម្រាប់ការសិក្សា ភាពជាអ្នកដឹកនាំ ការអភិវឌ្ឍខ្លួនឯង ការអភិវឌ្ឍអាជីព ការកសាងទំនាក់ទំនង និងសុខុមាលភាពគ្រួសារ។ តាមរយៈការអប់រំ ការបណ្តុះបណ្តាល ការប្រឹក្សាយោបល់ កិច្ចសហប្រតិបត្តិការ និងការចូលរួមក្នុងសហគមន៍ យើងមានបំណងផ្តល់អំណាច និងលើកកម្ពស់សមត្ថភាពរបស់មនុស្សឱ្យក្លាយជាបុគ្គលដែលមានទំនុកចិត្ត មានការទទួលខុសត្រូវ មានមេត្តាករុណា និងទទួលបានជោគជ័យក្នុងសង្គម។",
+        "ក្នុងនាមជាអគ្គនាយក ខ្ញុំជឿជាក់ថា ភាពជាអ្នកដឹកនាំ មិនមែនមានត្រឹមតែការសម្រេចបាននូវភាពជោគជ័យប៉ុណ្ណោះទេ ប៉ុន្តែជាការបំផុសគំនិតអ្នកដទៃ ការបម្រើដោយសុចរិតភាព ការបង្កើតឱកាស និងការធ្វើឱ្យមានការផ្លាស់ប្តូរជាវិជ្ជមាន។",
+        "ដំណើររបស់យើងអាចមិនតែងតែងាយស្រួលឡើយ ប៉ុន្តែដោយមានចក្ខុវិស័យ ភាពក្លាហាន កិច្ចសហប្រតិបត្តិការ និងការប្តេជ្ញាចិត្ត យើងអាចរួមគ្នាបង្កើតការផ្លាស់ប្តូរដែលមានអត្ថន័យ និងមាននិរន្តរភាព។",
+        "ខ្ញុំសូមអញ្ជើញសម្តេច ឯកឧត្តម លោកឧកញ៉ា លោកជំទាវ មន្ត្រីរាជការ គូព្រេងព្រឹទ្ធ សាធារណជនជាតិ និងអន្តរជាតិ ចូលរួមជាមួយយើងក្នុងដំណើរដ៏មានសារៈសំខាន់នេះ។ រួមគ្នា យើងនឹងកសាងទំនាក់ទំនងឱ្យកាន់តែរឹងមាំ អាជីពឱ្យកាន់តែរីកចម្រើន គ្រួសារឱ្យកាន់តែមានសុភមង្គល និងសហគមន៍ឱ្យកាន់តែមានសុខដុមរមនា។",
+        "រួមគ្នា យើងរៀន។ រួមគ្នា យើងរីកចម្រើន។ រួមគ្នា យើងដឹកនាំ។ រួមគ្នា យើងកសាងអនាគតដ៏ប្រសើរជាមួយគ្នា។"
       ],
+      "pillarsTitle": "សសរស្តម្ភសំខាន់ៗនៃជីវិតដ៏មានអត្ថន័យចំនួន ៣",
       "pillars": [
-        "គូព្រេងព្រឹទ្ធ (Priceless Couples)",
-        "អាជីព (Great Careers)",
-        "គ្រួសាររុងរឿង (Wonderful Families)",
-        "ជីវិតមានតម្លៃ (Transforming Life)"
+        "១. គូជីវិតរឹងមាំ",
+        "២. អាជីពរីកចម្រើន",
+        "៣. គ្រួសាររុងរឿង"
       ],
-      "conclusion": "សូមឱ្យមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា ក្លាយជាទីកន្លែងដែលមនុស្សគ្រប់រូបអាចរៀនសូត្រ រីកចម្រើន ចែករំលែក និងបំផុសគំនិតគ្នា ដើម្បីរួមគ្នាកសាងអនាគតមួយដ៏ល្អប្រសើរ។ ជាមួយសេចក្តីស្រឡាញ់ ការរួបរួម និងការខិតខំប្រឹងប្រែងរបស់យើងទាំងអស់គ្នា យើងអាចបង្កើតគូស្វាមីភរិយាមានតម្លៃ អាជីព និងគ្រួសាររុងរឿងសម្រាប់សង្គមជាតិទាំងមូល។",
-      "closing": "ដោយក្តីគោរព និងសេចក្តីស្រឡាញ់ដ៏ជ្រាលជ្រៅ,",
+      "conclusion": "យើងខ្ញុំទន្ទឹងរង់ចាំស្វាគមន៍ សម្តេច ឯកឧត្តម លោកឧកញ៉ា លោកជំទាវ មន្ត្រីរាជការ គូព្រេងព្រឹទ្ធ សាធារណជនជាតិ និងអន្តរជាតិ ដោយក្តីសោមនស្សរីករាយ និងកិត្តិយសយ៉ាងក្រៃលែង។",
+      "closing": "សូម គោរពជូនពរ សុខភាពល្អ សុភមង្គល និងជោគជ័យគ្រប់ភារកិច្ចជានិច្ចនិរន្តរ៍ ។",
       "avatar": "/images/president.jpg"
     },
     "purpose": {
@@ -191,26 +199,31 @@ export const overviewData = {
     "title": "HDC Overview",
     "subtitle": "The leading institution dedicated to human potential, priceless couples, and flourishing families.",
     "presidentMessage": {
-      "title": "Message from the President",
+      "title": "Welcome Message from the President of Harmony Development Center",
       "welcome": "Welcome to Harmony Development Center!",
-      "speaker": "President",
+      "speaker": "Mrs. Chan Davy",
+      "position": "President",
       "organization": "Harmony Development Center",
-      "quote": "Kou PrenGPret • Great Careers • Prosperous Families • Valuable Lives",
-      "content": "It is a great honor and immense pleasure for me to join all of you in building a life of value, happiness, and a bright future. At Harmony Development Center, we believe that 'Kou PrenGPret' (Soulmate Couples) forms the vital foundation for 'Wonderful Families.'",
+      "signoffRole": "President of Harmony Development Center",
+      "slogan": "\"Strong life couples, thriving careers, prosperous families, and harmonious Communities\"",
+      "quote": "\"Strong life couples, thriving careers, prosperous families, and harmonious Communities\"",
+      "content": "It is my great pleasure and honor to welcome Samdach, Your Excellencies, Oknha, Lok Chumteav, civil servants, Kou PrenGPret, national and international publics, to Harmony Development Center, a Center committed to inspiring people, strengthening relationships, developing careers, and building wonderful families.",
       "paragraphs": [
-        "It is a great honor and immense pleasure for me to join all of you in building a life of value, happiness, and a bright future.",
-        "At Harmony Development Center, we believe that \"Kou PrenGPret\" (Soulmate Couples) forms the vital foundation for \"Wonderful Families.\" When husbands and wives love, respect, understand, and support one another, families grow stronger and flourish with happiness.",
-        "We also believe that \"Great Careers\" are an essential part of a life of value. Developing knowledge, skills, mindset, and leadership empowers individuals to create opportunities and realize their dreams.",
-        "Our purpose is not merely to help individuals succeed in their professional careers, but also to help them succeed in love, family, and life as a whole."
+        "It is my great pleasure and honor to welcome Samdach, Your Excellencies, Oknha, Lok Chumteav, civil servants, Kou PrenGPret, national and international publics, to Harmony Development Center, a Center committed to inspiring people, strengthening relationships, developing careers, and building wonderful families.",
+        "We believe that true development begins with people. When individuals discover their potential, couples build strong and respectful relationships, professionals pursue meaningful careers, and families live with love and understanding, communities become stronger and society moves forward.",
+        "At Harmony Development Center, we seek to create opportunities for learning, leadership, personal growth, career development, relationship building, and family well-being. Through education, training, counseling, collaboration, and community engagement, we strive to empower people to become confident, responsible, compassionate, and successful members of society.",
+        "As President, I believe that leadership is not only about achieving success; it is about inspiring others, serving with integrity, creating opportunities, and making a positive difference. Our journey may not always be easy, but with vision, courage, cooperation, and commitment, we can create meaningful and lasting change.",
+        "I invite all individuals, families, professionals, institutions, and partners to join us in this important journey. Together, let us build stronger relationships, brighter careers, happier families, and a more harmonious community.",
+        "Let us learn together. Let us grow together. Let us lead together. Let us build a better future together."
       ],
+      "pillarsTitle": "3 Main Pillars of a Meaningful Life",
       "pillars": [
-        "Kou PrenGPret (Soulmates)",
-        "Great Careers",
-        "Prosperous Families",
-        "Valuable Lives"
+        "1. Priceless Couple",
+        "2. Great Career",
+        "3. Wonderful Family"
       ],
-      "conclusion": "May Harmony Development Center be a place where everyone can learn, grow, share, and inspire each other to build a better future. Through our love, unity, and collective efforts, we can foster priceless couples, great careers, and prosperous families for our society.",
-      "closing": "With respect and love,",
+      "conclusion": "We look forward to welcoming Samdach, Your Excellencies, Oknha, Lok Chumteav, civil servants, Kou PrenGPret, national and international publics, with the greatest pleasure.",
+      "closing": "Please, accept my best wishes for good health, happiness, and constantly with great success.",
       "avatar": "/images/president.jpg"
     },
     "purpose": {
