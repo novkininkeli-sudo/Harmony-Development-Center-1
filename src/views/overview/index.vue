@@ -22,8 +22,8 @@
           <router-link to="/overview/president" class="sub-nav-card">
             <Award size="20" class="card-ico" />
             <div class="card-info">
-              <strong>{{ lang === 'km' ? '១. សារពីប្រធាន' : '1. President Message' }}</strong>
-              <small>{{ lang === 'km' ? 'សារស្វាគមន៍ពីស្ថាបនិក' : 'Welcome message' }}</small>
+              <strong>{{ lang === 'km' ? '១. សារពីអគ្គនាយក' : '1. President Message' }}</strong>
+              <small>{{ lang === 'km' ? 'សារស្វាគមន៍ពីអគ្គនាយក' : 'Welcome message' }}</small>
             </div>
           </router-link>
           <router-link to="/overview/purpose" class="sub-nav-card">
@@ -85,7 +85,7 @@
             <img :src="t.overview.presidentMessage.avatar" alt="President" class="pres-full-img" />
             <div class="pres-speech-caption">
               <strong>{{ t.overview.presidentMessage.speaker }}</strong>
-              <span>{{ lang === 'km' ? 'ប្រធានក្រុមប្រឹក្សាភិបាល និងស្ថាបនិក HDC' : 'Founder & Chairman, HDC' }}</span>
+              <span>{{ lang === 'km' ? 'អគ្គនាយក មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' : 'President of HDC' }}</span>
             </div>
           </div>
           <div class="speech-text-content">
@@ -314,6 +314,7 @@ const { t, lang } = useLanguage();
   width: 100%;
   height: 220px;
   object-fit: cover;
+  object-position: center 15%;
   border-radius: var(--radius-sm);
   border: none;
 }

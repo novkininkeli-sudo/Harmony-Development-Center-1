@@ -27,7 +27,7 @@
             </router-link>
             <div class="nav-group-items">
               <router-link to="/overview/president" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '១. សារពីប្រធាន' : '1. President Message' }}</span>
+                <span>{{ lang === 'km' ? '១. សារពីអគ្គនាយក' : '1. President Message' }}</span>
               </router-link>
               <router-link to="/overview/purpose" class="acc-sub-link">
                 <span>{{ lang === 'km' ? '២. គោលបំណង' : '2. Purpose & Mission' }}</span>
@@ -202,12 +202,12 @@
     <div class="sidebar-card">
       <div class="sidebar-card-header">
         <UserCheck size="16" />
-        <h4>{{ lang === 'km' ? 'សារពីប្រធានស្ថាប័ន' : "President's Message" }}</h4>
+        <h4>{{ lang === 'km' ? 'សារពីអគ្គនាយក' : "President's Message" }}</h4>
       </div>
       <div class="sidebar-card-body president-widget">
         <img :src="t.overview.presidentMessage.avatar" alt="President HDC" class="president-avatar" />
         <h5 class="president-name">{{ t.overview.presidentMessage.speaker }}</h5>
-        <p class="president-title">{{ lang === 'km' ? 'ស្ថាបនិក និងប្រធានក្រុមប្រឹក្សា HDC' : 'Founder & Chairman of HDC' }}</p>
+        <p class="president-title">{{ lang === 'km' ? 'អគ្គនាយក មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' : 'President of HDC' }}</p>
         <p class="president-quote">{{ t.overview.presidentMessage.quote }}</p>
         <router-link to="/overview/president" class="read-more-link">
           <span>{{ lang === 'km' ? 'អានសារពេញលេញ' : 'Read Full Message' }}</span>
