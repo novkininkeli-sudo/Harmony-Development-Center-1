@@ -51,7 +51,6 @@
 
         <!-- 5. Visionary Conclusion Box -->
         <div class="pres-conclusion-card">
-          <Quote size="24" class="conclusion-quote-icon" />
           <p class="conclusion-text">{{ t.overview.presidentMessage.conclusion }}</p>
         </div>
 
