@@ -17,7 +17,6 @@
                 <h3 class="pres-welcome-title">{{ t.overview.presidentMessage.title }}</h3>
                 <p class="pres-welcome-body">{{ t.overview.presidentMessage.content }}</p>
                 <div class="pres-quote-box">
-                  <Quote size="16" class="quote-icon" />
                   <em>{{ t.overview.presidentMessage.quote }}</em>
                 </div>
               </div>
@@ -219,18 +218,18 @@ const getPillarIcon = (id) => {
 
 .president-welcome-flex {
   display: flex;
-  gap: 20px;
-  align-items: center;
+  gap: 24px;
+  align-items: flex-start;
 }
 
 .pres-welcome-img {
-  width: 130px;
-  height: 140px;
+  width: 220px;
+  height: 280px;
   object-fit: cover;
   object-position: center 15%;
-  border-radius: var(--radius-sm);
+  border-radius: 12px;
   border: none;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 24px rgba(0, 45, 92, 0.15);
   flex-shrink: 0;
 }
 
