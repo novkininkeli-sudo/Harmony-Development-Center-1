@@ -131,21 +131,27 @@ const { t, lang } = useLanguage();
 }
 
 .pres-photo-frame {
-  width: 320px;
-  height: 400px;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 3 / 4;
+  max-height: 620px;
+  height: auto;
   flex-shrink: 0;
   border-radius: 16px;
   overflow: hidden;
   border: none;
-  box-shadow: 0 12px 40px rgba(0, 45, 92, 0.18);
+  box-shadow: 0 8px 30px rgba(0, 45, 92, 0.12);
   background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .pres-photo-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 15%;
+  object-fit: contain;
+  object-position: center;
   display: block;
 }
 
@@ -368,8 +374,11 @@ const { t, lang } = useLanguage();
     gap: 14px;
   }
   .pres-photo-frame {
-    width: 160px;
-    height: 195px;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    max-height: 420px;
   }
   .pres-position-tag {
     margin: 0 auto;

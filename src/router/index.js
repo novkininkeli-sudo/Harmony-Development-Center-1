@@ -50,7 +50,7 @@ const routes = [
     component: () => import("../views/overview/WhyHdcView.vue"),
   },
 
-  // B. 3 Main Pillars
+  // A. 3 Main Pillars
   {
     path: "/pillars",
     name: "Pillars",
@@ -58,60 +58,69 @@ const routes = [
   },
   {
     path: "/pillars/priceless-couples",
+    alias: ["/pillars/couples"],
     name: "PillarsCouples",
-    component: () => import("../views/pillars/PricelessCouplesView.vue"),
+    component: () => import("../views/pillars/CouplesView.vue"),
   },
   {
     path: "/pillars/great-careers",
+    alias: ["/pillars/careers"],
     name: "PillarsCareers",
-    component: () => import("../views/pillars/GreatCareersView.vue"),
+    component: () => import("../views/pillars/CareersView.vue"),
   },
   {
     path: "/pillars/wonderful-families",
+    alias: ["/pillars/families"],
     name: "PillarsFamilies",
-    component: () => import("../views/pillars/WonderfulFamiliesView.vue"),
+    component: () => import("../views/pillars/FamiliesView.vue"),
   },
 
-  // C. 5 Main Revenue Streams
+  // B. 5 Main Core Services
   {
-    path: "/revenue-streams",
-    name: "RevenueStreams",
-    component: () => import("../views/revenue/index.vue"),
+    path: "/services",
+    alias: ["/revenue-streams", "/revenue"],
+    name: "Services",
+    component: () => import("../views/services/index.vue"),
   },
   {
-    path: "/revenue/counselling",
-    name: "RevenueCounselling",
-    component: () => import("../views/revenue/CounsellingView.vue"),
+    path: "/services/coaching-counselling",
+    alias: ["/revenue/counselling", "/services/counselling"],
+    name: "ServiceCoachingCounselling",
+    component: () => import("../views/services/CoachingCounsellingView.vue"),
   },
   {
-    path: "/revenue/networking",
-    name: "RevenueNetworking",
-    component: () => import("../views/revenue/NetworkingView.vue"),
+    path: "/services/capacity-building",
+    alias: ["/revenue/capacity-building"],
+    name: "ServiceCapacityBuilding",
+    component: () => import("../views/services/CapacityBuildingView.vue"),
   },
   {
-    path: "/revenue/recruitment",
-    name: "RevenueRecruitment",
-    component: () => import("../views/revenue/RecruitmentView.vue"),
+    path: "/services/matchmaking",
+    alias: ["/revenue/matchmaking"],
+    name: "ServiceMatchmaking",
+    component: () => import("../views/services/MatchmakingView.vue"),
   },
   {
-    path: "/revenue/capacity-building",
-    name: "RevenueCapacityBuilding",
-    component: () => import("../views/revenue/CapacityBuildingView.vue"),
+    path: "/services/recruitment",
+    alias: ["/revenue/recruitment"],
+    name: "ServiceRecruitment",
+    component: () => import("../views/services/RecruitmentView.vue"),
   },
   {
-    path: "/revenue/matchmaking",
-    name: "RevenueMatchmaking",
-    component: () => import("../views/revenue/MatchmakingView.vue"),
+    path: "/services/networking-events",
+    alias: ["/revenue/networking", "/services/networking"],
+    name: "ServiceNetworkingEvents",
+    component: () => import("../views/services/NetworkingEventsView.vue"),
   },
 
-  // D. Merchandise
+  // C. HDC Merchandise
   {
     path: "/merchandise",
     name: "Merchandise",
     component: () => import("../views/merchandise/index.vue"),
   },
 
-  // E. Recognition
+  // D. Recognition
   {
     path: "/recognition",
     name: "Recognition",
@@ -128,7 +137,7 @@ const routes = [
     component: () => import("../views/recognition/InternationalCollabView.vue"),
   },
 
-  // F. Facilities
+  // E. Facilities
   {
     path: "/facilities",
     name: "Facilities",
@@ -165,9 +174,10 @@ const routes = [
     component: () => import("../views/facilities/RecordingStudiosView.vue"),
   },
   {
-    path: "/facilities/chann-flats",
-    name: "FacilityChannFlats",
-    component: () => import("../views/facilities/ChannFlatsView.vue"),
+    path: "/facilities/lveng-chan-house",
+    alias: ["/facilities/chann-flats"],
+    name: "FacilityLvengChanHouse",
+    component: () => import("../views/facilities/LvengChanHouseView.vue"),
   },
   {
     path: "/facilities/accommodation",
@@ -175,7 +185,7 @@ const routes = [
     component: () => import("../views/facilities/AccommodationView.vue"),
   },
 
-  // G. Packages
+  // F. Package Product
   {
     path: "/packages",
     name: "Packages",
@@ -187,9 +197,10 @@ const routes = [
     component: () => import("../views/packages/MicroWeddingView.vue"),
   },
   {
-    path: "/packages/transforming-life",
-    name: "PackageTransformingLife",
-    component: () => import("../views/packages/TransformingLifeView.vue"),
+    path: "/packages/transforming-lives",
+    alias: ["/packages/transforming-life"],
+    name: "PackageTransformingLives",
+    component: () => import("../views/packages/TransformingLivesView.vue"),
   },
   {
     path: "/packages/parenting",
@@ -197,7 +208,7 @@ const routes = [
     component: () => import("../views/packages/ParentingView.vue"),
   },
 
-  // H & I. Kou PrenGPret
+  // G & H. Kou PrenGPret
   {
     path: "/kou-prengpret",
     name: "KouPrenGPret",
@@ -214,16 +225,17 @@ const routes = [
     component: () => import("../views/kou-prengpret/MembersListView.vue"),
   },
 
-  // J. Events & Announcements
+  // I. Main Events & News
   {
     path: "/events",
     name: "Events",
     component: () => import("../views/events/index.vue"),
   },
   {
-    path: "/events/main-events",
-    name: "EventsMain",
-    component: () => import("../views/events/MainEventsView.vue"),
+    path: "/events/upcoming-events",
+    alias: ["/events/main-events"],
+    name: "EventsUpcoming",
+    component: () => import("../views/events/UpcomingEventsView.vue"),
   },
   {
     path: "/events/announcements",

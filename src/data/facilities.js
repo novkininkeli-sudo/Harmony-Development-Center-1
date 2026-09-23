@@ -47,7 +47,7 @@ export const facilitiesData = {
       },
       {
         "id": 7,
-        "name": "ផ្ទះល្វែងច័ន្ទ (Chann Flats)",
+        "name": "ផ្ទះល្វែងច័ន្ទ (Lveng Chan House)",
         "nameKh": "ផ្ទះល្វែងច័ន្ទ វីឡាសហគមន៍",
         "image": "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=600&q=80",
         "desc": "កន្លែងរស់នៅ និងស្នាក់នៅរួមបែបគ្រួសារសម្រាប់សមាជិកចូលរួមវគ្គបណ្តុះបណ្តាលស្នាក់នៅ។"
@@ -109,8 +109,8 @@ export const facilitiesData = {
       },
       {
         "id": 7,
-        "name": "ផ្ទះល្វែងច័ន្ទ (Chann Flats)",
-        "nameKh": "Chann Flats Living Community",
+        "name": "Lveng Chan House",
+        "nameKh": "ផ្ទះល្វែងច័ន្ទ (Lveng Chan House)",
         "image": "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=600&q=80",
         "desc": "Comfortable residential townhouses designed for cohort retreats and community living."
       },

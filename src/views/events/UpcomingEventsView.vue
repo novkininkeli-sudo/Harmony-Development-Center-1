@@ -9,10 +9,10 @@
           <span>/</span>
           <router-link to="/events">{{ t.events.title }}</router-link>
           <span>/</span>
-          <span class="active-crumb">{{ lang === 'km' ? '១. កម្មវិធីធំៗប្រចាំឆ្នាំ' : '1. Annual Main Events & Conferences' }}</span>
+          <span class="active-crumb">{{ lang === 'km' ? '១. កម្មវិធីខាងមុខ' : '1. Upcoming Events' }}</span>
         </div>
         <div class="section-title-box" style="margin-top: 10px;">
-          <h1 class="section-main-title">{{ lang === 'km' ? '១. កម្មវិធីធំៗប្រចាំឆ្នាំ (Main Events & Conferences)' : '1. Annual Main Events & Conferences' }}</h1>
+          <h1 class="section-main-title">{{ lang === 'km' ? '១. កម្មវិធីខាងមុខ (Upcoming Events)' : '1. Upcoming Events' }}</h1>
           <p class="section-sub-title">{{ lang === 'km' ? 'សន្និសីទជាតិ សិក្ខាសាលាធុរកិច្ច និងការជួបជុំសមាជិកប្រចាំឆ្នាំរបស់ HDC' : 'Annual National Conferences, Summits & Institutional Expos' }}</p>
         </div>
       </div>

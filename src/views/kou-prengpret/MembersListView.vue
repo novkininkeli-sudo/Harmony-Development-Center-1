@@ -9,17 +9,17 @@
           <span>/</span>
           <router-link to="/kou-prengpret">{{ t.kouPrenGPret.title }}</router-link>
           <span>/</span>
-          <span class="active-crumb">I. {{ t.kouPrenGPret.listTitle }}</span>
+          <span class="active-crumb">H. {{ t.kouPrenGPret.listTitle }}</span>
         </div>
         <div class="section-title-box" style="margin-top: 10px;">
-          <h1 class="section-main-title">I. {{ t.kouPrenGPret.listTitle }}</h1>
+          <h1 class="section-main-title">H. {{ t.kouPrenGPret.listTitle }}</h1>
           <p class="section-sub-title">{{ lang === 'km' ? 'បញ្ជីរាយនាមសមាជិកជាន់ខ្ពស់ និងយុវវ័យគូព្រេងព្រឹទ្ធ' : 'Senior & Junior Kou PrenGPret Member Cohorts' }}</p>
         </div>
       </div>
 
       <section class="content-box">
         <!-- 1. Senior Kou PrenGPret -->
-        <div class="roster-sub-section">
+        <div id="senior" class="roster-sub-section">
           <div class="roster-badge-title">
             <Award size="18" />
             <h3>1. Senior Kou PrenGPret (គូព្រេងព្រឹទ្ធ ជំនាន់រៀមច្បង)</h3>
@@ -45,7 +45,7 @@
         </div>
 
         <!-- 2. Junior Kou PrenGPret -->
-        <div class="roster-sub-section" style="margin-top: 30px;">
+        <div id="junior" class="roster-sub-section" style="margin-top: 30px;">
           <div class="roster-badge-title junior-badge">
             <Sparkles size="18" />
             <h3>2. Junior Kou PrenGPret (គូព្រេងព្រឹទ្ធ យុវវ័យ)</h3>

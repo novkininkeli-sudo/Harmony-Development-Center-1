@@ -224,9 +224,11 @@ const getPillarIcon = (id) => {
 
 .pres-welcome-img {
   width: 220px;
-  height: 280px;
-  object-fit: cover;
-  object-position: center 15%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  object-position: center;
+  background: #ffffff;
   border-radius: 12px;
   border: none;
   box-shadow: 0 8px 24px rgba(0, 45, 92, 0.15);

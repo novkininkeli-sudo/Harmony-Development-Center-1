@@ -7,10 +7,10 @@
         <div class="breadcrumb-trail">
           <router-link to="/">{{ t.nav.home }}</router-link>
           <span>/</span>
-          <span class="active-crumb">C. {{ t.revenue.title }}</span>
+          <span class="active-crumb">B. {{ t.revenue.title }}</span>
         </div>
         <div class="section-title-box" style="margin-top: 10px;">
-          <h1 class="section-main-title">{{ t.revenue.title }}</h1>
+          <h1 class="section-main-title">B. {{ t.revenue.title }}</h1>
           <p class="section-sub-title">{{ t.revenue.subtitle }}</p>
         </div>
       </div>
@@ -18,39 +18,39 @@
       <!-- Quick Sub-navigation Cards -->
       <div class="content-box">
         <div class="sub-nav-grid">
-          <router-link to="/revenue/counselling" class="sub-nav-card">
+          <router-link to="/services/coaching-counselling" class="sub-nav-card">
             <MessageSquareHeart size="20" class="card-ico" />
             <div class="card-info">
-              <strong>1. Counselling</strong>
-              <small>{{ lang === 'km' ? 'ការប្រឹក្សាយោបល់' : 'Clinical & Marital Therapy' }}</small>
+              <strong>1. Coaching & Counseling</strong>
+              <small>{{ lang === 'km' ? 'ការបង្វឹក និងប្រឹក្សាយោបល់' : 'Clinical & Marital Therapy' }}</small>
             </div>
           </router-link>
-          <router-link to="/revenue/networking" class="sub-nav-card">
-            <Share2 size="20" class="card-ico" />
-            <div class="card-info">
-              <strong>2. Networking</strong>
-              <small>{{ lang === 'km' ? 'បណ្តាញទំនាក់ទំនង' : 'Executive Business Hub' }}</small>
-            </div>
-          </router-link>
-          <router-link to="/revenue/recruitment" class="sub-nav-card">
-            <UserCheck size="20" class="card-ico" />
-            <div class="card-info">
-              <strong>3. Recruitment</strong>
-              <small>{{ lang === 'km' ? 'ជ្រើសរើសបុគ្គលិក' : 'Talent & Executive Search' }}</small>
-            </div>
-          </router-link>
-          <router-link to="/revenue/capacity-building" class="sub-nav-card">
+          <router-link to="/services/capacity-building" class="sub-nav-card">
             <GraduationCap size="20" class="card-ico" />
             <div class="card-info">
-              <strong>4. Capacity Building</strong>
-              <small>{{ lang === 'km' ? 'កសាងសមត្ថភាព' : 'Leadership & Soft Skills' }}</small>
+              <strong>2. Capacity Building & Education</strong>
+              <small>{{ lang === 'km' ? 'កសាងសមត្ថភាព និងការអប់រំ' : 'Leadership & Soft Skills' }}</small>
             </div>
           </router-link>
-          <router-link to="/revenue/matchmaking" class="sub-nav-card">
+          <router-link to="/services/matchmaking" class="sub-nav-card">
             <Sparkles size="20" class="card-ico" />
             <div class="card-info">
-              <strong>5. Matchmaking</strong>
-              <small>{{ lang === 'km' ? 'ការផ្គូផ្គងដៃគូ' : 'Priceless Soulmate Matching' }}</small>
+              <strong>3. Matchmaking & Relationship Preparation</strong>
+              <small>{{ lang === 'km' ? 'ការផ្គូផ្គង និងរៀបចំទំនាក់ទំនង' : 'Soulmate Matching' }}</small>
+            </div>
+          </router-link>
+          <router-link to="/services/recruitment" class="sub-nav-card">
+            <UserCheck size="20" class="card-ico" />
+            <div class="card-info">
+              <strong>4. Recruitment & Talent Development</strong>
+              <small>{{ lang === 'km' ? 'ការជ្រើសរើស និងអភិវឌ្ឍទេពកោសល្យ' : 'Talent & Executive Search' }}</small>
+            </div>
+          </router-link>
+          <router-link to="/services/networking-events" class="sub-nav-card">
+            <Share2 size="20" class="card-ico" />
+            <div class="card-info">
+              <strong>5. Networking & Events</strong>
+              <small>{{ lang === 'km' ? 'បណ្តាញទំនាក់ទំនង និងព្រឹត្តិការណ៍' : 'Executive Business Hub' }}</small>
             </div>
           </router-link>
         </div>
@@ -67,7 +67,7 @@
               <h3>{{ item.title }}</h3>
               <span class="stream-badge">Stream 0{{ idx + 1 }}</span>
             </div>
-            <router-link :to="`/revenue/${item.id}`" class="view-stream-link">
+            <router-link :to="`/services/${item.id === 'counselling' ? 'coaching-counselling' : item.id === 'networking' ? 'networking-events' : item.id}`" class="view-stream-link">
               {{ lang === 'km' ? 'មើលទំព័រ' : 'View Page' }} &rarr;
             </router-link>
           </div>

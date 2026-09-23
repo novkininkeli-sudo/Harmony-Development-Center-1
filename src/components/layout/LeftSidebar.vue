@@ -19,164 +19,186 @@
 
         <!-- Navigation Directory (Always Fully Expanded) -->
         <div class="sidebar-accordion">
-          <!-- A. HDC Overview -->
+          <!-- Overview (1-7) -->
           <div class="nav-group-section">
             <router-link to="/overview" :class="['nav-group-title', { active: $route.path === '/overview' }]">
               <Award size="15" class="acc-icon" />
-              <span>A. {{ lang === 'km' ? 'អំពី HDC' : 'Overview' }}</span>
+              <span>{{ lang === 'km' ? 'អំពី HDC (Overview)' : 'Overview' }}</span>
             </router-link>
             <div class="nav-group-items">
               <router-link to="/overview/president" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '១. សារពីអគ្គនាយិកា' : '1. President Message' }}</span>
+                <span>{{ lang === 'km' ? '១. សារពីអគ្គនាយិកា' : "1. President’s Message" }}</span>
               </router-link>
               <router-link to="/overview/purpose" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '២. គោលបំណង' : '2. Purpose & Mission' }}</span>
+                <span>{{ lang === 'km' ? '២. គោលបំណង' : '2. Purpose' }}</span>
               </router-link>
               <router-link to="/overview/vmg" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '៣. ចក្ខុវិស័យ បេសកកម្ម និងគោលដៅ' : '3. Vision, Mission & Goals' }}</span>
+                <span>{{ lang === 'km' ? '៣. VMG (ចក្ខុវិស័យ បេសកកម្ម គោលដៅ)' : '3. VMG' }}</span>
               </router-link>
               <router-link to="/overview/core-values" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '៤. គុណតម្លៃស្នូល' : '4. Core Values' }}</span>
+                <span>{{ lang === 'km' ? '៤. គុណតម្លៃស្នូល' : '4. Core Value' }}</span>
               </router-link>
               <router-link to="/overview/history-location" class="acc-sub-link">
                 <span>{{ lang === 'km' ? '៥. ប្រវត្តិ និងទីតាំង' : '5. History & Location' }}</span>
               </router-link>
               <router-link to="/overview/structure" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '៦. រចនាសម្ព័ន្ធដឹកនាំ' : '6. Organization Structure' }}</span>
+                <span>{{ lang === 'km' ? '៦. រចនាសម្ព័ន្ធដឹកនាំ' : '6. Organizational Structure' }}</span>
               </router-link>
               <router-link to="/overview/why-hdc" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '៧. ហេតុអ្វីជ្រើសរើស HDC?' : '7. Why Choose HDC?' }}</span>
+                <span>{{ lang === 'km' ? '៧. ហេតុអ្វីជ្រើសរើស HDC?' : '7. Why choose HDC?' }}</span>
               </router-link>
             </div>
           </div>
 
-          <!-- B. 3 Main Pillars -->
+          <!-- A. 3 Main Pillars -->
           <div class="nav-group-section">
             <router-link to="/pillars" :class="['nav-group-title', { active: $route.path === '/pillars' }]">
               <Columns size="15" class="acc-icon" />
-              <span>B. {{ lang === 'km' ? 'សសរស្តម្ភទាំង ៣' : '3 Main Pillars' }}</span>
+              <span>A. {{ lang === 'km' ? 'សសរស្តម្ភទាំង ៣' : '3 Main Pillars' }}</span>
             </router-link>
             <div class="nav-group-items">
               <router-link to="/pillars/priceless-couples" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '១. គូជីវិតឥតគណនា' : '1. Priceless Couples' }}</span>
+                <span>{{ lang === 'km' ? '១. គូជីវិត (Couples)' : '1. Couples' }}</span>
               </router-link>
               <router-link to="/pillars/great-careers" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '២. អាជីពឆ្នើម' : '2. Great Careers' }}</span>
+                <span>{{ lang === 'km' ? '២. អាជីព (Careers)' : '2. Careers' }}</span>
               </router-link>
               <router-link to="/pillars/wonderful-families" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '៣. គ្រួសាររុងរឿង' : '3. Wonderful Families' }}</span>
+                <span>{{ lang === 'km' ? '៣. គ្រួសារ (Families)' : '3. Families' }}</span>
               </router-link>
             </div>
           </div>
 
-          <!-- C. 5 Main Revenue Streams -->
+          <!-- B. 5 Main Core Services -->
           <div class="nav-group-section">
-            <router-link to="/revenue-streams" :class="['nav-group-title', { active: $route.path === '/revenue-streams' }]">
+            <router-link to="/services" :class="['nav-group-title', { active: $route.path.startsWith('/services') || $route.path.startsWith('/revenue') }]">
               <Sparkles size="15" class="acc-icon" />
-              <span>C. {{ lang === 'km' ? 'ប្រភពចំណូលទាំង ៥' : '5 Revenue Streams' }}</span>
+              <span>B. {{ lang === 'km' ? 'សេវាកម្មស្នូលទាំង ៥' : '5 Main Core Services' }}</span>
             </router-link>
             <div class="nav-group-items">
-              <router-link to="/revenue/counselling" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '១. ការប្រឹក្សាយោបល់' : '1. Counselling' }}</span>
+              <router-link to="/services/coaching-counselling" class="acc-sub-link">
+                <span>{{ lang === 'km' ? '១. ការបង្វឹក និងប្រឹក្សាយោបល់' : '1. Coaching & Counseling' }}</span>
               </router-link>
-              <router-link to="/revenue/networking" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '២. បណ្តាញទំនាក់ទំនង' : '2. Networking' }}</span>
+              <router-link to="/services/capacity-building" class="acc-sub-link">
+                <span>{{ lang === 'km' ? '២. ការកសាងសមត្ថភាព និងការអប់រំ' : '2. Capacity Building & Education' }}</span>
               </router-link>
-              <router-link to="/revenue/recruitment" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '៣. ជ្រើសរើសបុគ្គលិក' : '3. Recruitment' }}</span>
+              <router-link to="/services/matchmaking" class="acc-sub-link">
+                <span>{{ lang === 'km' ? '៣. ការផ្គូផ្គង និងរៀបចំទំនាក់ទំនង' : '3. Matchmaking & Relationship Preparation' }}</span>
               </router-link>
-              <router-link to="/revenue/capacity-building" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '៤. កសាងសមត្ថភាព' : '4. Capacity Building' }}</span>
+              <router-link to="/services/recruitment" class="acc-sub-link">
+                <span>{{ lang === 'km' ? '៤. ការជ្រើសរើស និងអភិវឌ្ឍទេពកោសល្យ' : '4. Recruitment & Talent Development' }}</span>
               </router-link>
-              <router-link to="/revenue/matchmaking" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '៥. ការផ្គូផ្គងដៃគូ' : '5. Matchmaking' }}</span>
+              <router-link to="/services/networking-events" class="acc-sub-link">
+                <span>{{ lang === 'km' ? '៥. បណ្តាញទំនាក់ទំនង និងព្រឹត្តិការណ៍' : '5. Networking & Events' }}</span>
               </router-link>
             </div>
           </div>
 
-          <!-- D. HDC Merchandise -->
+          <!-- C. HDC Merchandise -->
           <div class="nav-group-section">
             <router-link to="/merchandise" :class="['sidebar-primary-link', { active: $route.path.startsWith('/merchandise') }]">
               <ShoppingBag size="15" class="link-icon" />
-              <span>D. {{ lang === 'km' ? 'ទំនិញ HDC' : 'Merchandise' }}</span>
+              <span>C. {{ lang === 'km' ? 'ទំនិញ HDC' : 'HDC Merchandise' }}</span>
             </router-link>
           </div>
 
-          <!-- E. Recognition -->
+          <!-- D. Recognition -->
           <div class="nav-group-section">
             <router-link to="/recognition" :class="['nav-group-title', { active: $route.path === '/recognition' }]">
               <Globe size="15" class="acc-icon" />
-              <span>E. {{ lang === 'km' ? 'ការទទួលស្គាល់' : 'Recognition' }}</span>
+              <span>D. {{ lang === 'km' ? 'ការទទួលស្គាល់' : 'Recognition' }}</span>
             </router-link>
             <div class="nav-group-items">
+              <router-link to="/recognition" class="acc-sub-link">
+                <span>{{ lang === 'km' ? '១. ការទទួលស្គាល់ទូទៅ' : '1. Recognition' }}</span>
+              </router-link>
               <router-link to="/recognition/national" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '១. កិច្ចសហការថ្នាក់ជាតិ' : '1. National Collaboration' }}</span>
+                <span>{{ lang === 'km' ? '២. កិច្ចសហការថ្នាក់ជាតិ' : '2. National Collaborations' }}</span>
               </router-link>
               <router-link to="/recognition/international" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '២. កិច្ចសហការអន្តរជាតិ' : '2. International Collaboration' }}</span>
+                <span>{{ lang === 'km' ? '៣. កិច្ចសហការអន្តរជាតិ' : '3. International Collaborations' }}</span>
               </router-link>
             </div>
           </div>
 
-          <!-- F. Facilities -->
+          <!-- E. Facilities -->
           <div class="nav-group-section">
             <router-link to="/facilities" :class="['nav-group-title', { active: $route.path === '/facilities' }]">
               <Building size="15" class="acc-icon" />
-              <span>F. {{ lang === 'km' ? 'ហេដ្ឋារចនាសម្ព័ន្ធ (៨)' : 'Facilities (8)' }}</span>
+              <span>E. {{ lang === 'km' ? 'ហេដ្ឋារចនាសម្ព័ន្ធ' : 'Facilities' }}</span>
             </router-link>
             <div class="nav-group-items">
               <router-link to="/facilities/koh-slaket" class="acc-sub-link"><span>{{ lang === 'km' ? '១. កោះស្លាកែត ស្ទូឌីយោ' : '1. Koh Slaket Studios' }}</span></router-link>
               <router-link to="/facilities/pool-gym" class="acc-sub-link"><span>{{ lang === 'km' ? '២. អាងហែលទឹក & Gym' : '2. Swimming Pool & Gym' }}</span></router-link>
-              <router-link to="/facilities/restaurant" class="acc-sub-link"><span>{{ lang === 'km' ? '៣. ភោជនីយដ្ឋាន HDC' : '3. Restaurant & Dining' }}</span></router-link>
-              <router-link to="/facilities/meeting-hall" class="acc-sub-link"><span>{{ lang === 'km' ? '៤. សាលប្រជុំធំ' : '4. Grand Meeting Hall' }}</span></router-link>
-              <router-link to="/facilities/cafe" class="acc-sub-link"><span>{{ lang === 'km' ? '៥. ហាងកាហ្វេ HDC' : '5. Harmony Café' }}</span></router-link>
+              <router-link to="/facilities/restaurant" class="acc-sub-link"><span>{{ lang === 'km' ? '៣. ភោជនីយដ្ឋាន' : '3. Restaurant' }}</span></router-link>
+              <router-link to="/facilities/meeting-hall" class="acc-sub-link"><span>{{ lang === 'km' ? '៤. សាលប្រជុំ' : '4. Meeting Hall' }}</span></router-link>
+              <router-link to="/facilities/cafe" class="acc-sub-link"><span>{{ lang === 'km' ? '៥. ហាងកាហ្វេ' : '5. Café' }}</span></router-link>
               <router-link to="/facilities/recording-studios" class="acc-sub-link"><span>{{ lang === 'km' ? '៦. ស្ទូឌីយោថតសំឡេង' : '6. Recording Studios' }}</span></router-link>
-              <router-link to="/facilities/chann-flats" class="acc-sub-link"><span>{{ lang === 'km' ? '៧. ផ្ទះល្វែងច័ន្ទ' : '7. Chann Flats Living' }}</span></router-link>
-              <router-link to="/facilities/accommodation" class="acc-sub-link"><span>{{ lang === 'km' ? '៨. កន្លែងស្នាក់នៅ VIP' : '8. Accommodation & Suites' }}</span></router-link>
+              <router-link to="/facilities/lveng-chan-house" class="acc-sub-link"><span>{{ lang === 'km' ? '៧. ផ្ទះល្វែងច័ន្ទ' : '7. Lveng Chan House' }}</span></router-link>
+              <router-link to="/facilities/accommodation" class="acc-sub-link"><span>{{ lang === 'km' ? '៨. កន្លែងស្នាក់នៅ' : '8. Accommodation' }}</span></router-link>
             </div>
           </div>
 
-          <!-- G. Package Product -->
+          <!-- F. Package Product -->
           <div class="nav-group-section">
             <router-link to="/packages" :class="['nav-group-title', { active: $route.path === '/packages' }]">
               <Package size="15" class="acc-icon" />
-              <span>G. {{ lang === 'km' ? 'កញ្ចប់សេវាកម្ម' : 'Package Products' }}</span>
+              <span>F. {{ lang === 'km' ? 'កញ្ចប់សេវាកម្ម' : 'Package Product' }}</span>
             </router-link>
             <div class="nav-group-items">
               <router-link to="/packages/micro-wedding" class="acc-sub-link"><span>{{ lang === 'km' ? '១. អាពាហ៍ពិពាហ៍ខ្នាតតូច' : '1. Micro Wedding' }}</span></router-link>
-              <router-link to="/packages/transforming-life" class="acc-sub-link"><span>{{ lang === 'km' ? '២. កែប្រែជីវិត' : '2. Transforming Life' }}</span></router-link>
-              <router-link to="/packages/parenting" class="acc-sub-link"><span>{{ lang === 'km' ? '៣. ភាពជាឪពុកម្តាយ' : '3. Positive Parenting' }}</span></router-link>
+              <router-link to="/packages/transforming-lives" class="acc-sub-link"><span>{{ lang === 'km' ? '២. កែប្រែជីវិត' : '2. Transforming Lives' }}</span></router-link>
+              <router-link to="/packages/parenting" class="acc-sub-link"><span>{{ lang === 'km' ? '៣. ភាពជាឪពុកម្តាយ' : '3. Parenting' }}</span></router-link>
             </div>
           </div>
 
-          <!-- H & I. Kou PrenGPret -->
+          <!-- G. Kou PrenGPret Activities -->
           <div class="nav-group-section">
-            <router-link to="/kou-prengpret" :class="['nav-group-title', { active: $route.path === '/kou-prengpret' }]">
+            <router-link to="/kou-prengpret/activities" :class="['nav-group-title', { active: $route.path === '/kou-prengpret/activities' }]">
+              <Activity size="15" class="acc-icon" />
+              <span>G. {{ lang === 'km' ? 'សកម្មភាពគូព្រេងព្រឹទ្ធ' : 'Kou PrenGPret Activities' }}</span>
+            </router-link>
+            <div class="nav-group-items">
+              <router-link to="/kou-prengpret/activities#membership" class="acc-sub-link">
+                <span>{{ lang === 'km' ? '១. ការចុះឈ្មោះសមាជិកថ្មី' : '1. New membership of Kou PrenGPret' }}</span>
+              </router-link>
+              <router-link to="/kou-prengpret/activities#workshops" class="acc-sub-link">
+                <span>{{ lang === 'km' ? '២. សិក្ខាសាលា និងការបណ្តុះបណ្តាល' : '2. Workshops' }}</span>
+              </router-link>
+              <router-link to="/kou-prengpret/activities#deva-mission" class="acc-sub-link">
+                <span>{{ lang === 'km' ? '៣. បេសកកម្មទេវតា' : '3. Deva Mission' }}</span>
+              </router-link>
+            </div>
+          </div>
+
+          <!-- H. List of Kou PrenGPret -->
+          <div class="nav-group-section">
+            <router-link to="/kou-prengpret/members" :class="['nav-group-title', { active: $route.path === '/kou-prengpret/members' }]">
               <HeartHandshake size="15" class="acc-icon" />
-              <span>H & I. {{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធ' : 'Kou PrenGPret' }}</span>
+              <span>H. {{ lang === 'km' ? 'បញ្ជីរាយនាមគូព្រេងព្រឹទ្ធ' : 'List of Kou PrenGPret' }}</span>
             </router-link>
             <div class="nav-group-items">
-              <router-link to="/kou-prengpret/activities" class="acc-sub-link">
-                <span>{{ lang === 'km' ? 'H. សកម្មភាពគូព្រេងព្រឹទ្ធ' : 'H. Activities & Retreats' }}</span>
+              <router-link to="/kou-prengpret/members#senior" class="acc-sub-link">
+                <span>{{ lang === 'km' ? '១. គូព្រេងព្រឹទ្ធ រៀមច្បង' : '1. Senior Kou PrenGPret' }}</span>
               </router-link>
-              <router-link to="/kou-prengpret/members" class="acc-sub-link">
-                <span>{{ lang === 'km' ? 'I. បញ្ជីរាយនាម Senior/Junior' : 'I. Member Roster (Senior/Junior)' }}</span>
+              <router-link to="/kou-prengpret/members#junior" class="acc-sub-link">
+                <span>{{ lang === 'km' ? '២. គូព្រេងព្រឹទ្ធ យុវវ័យ' : '2. Junior Kou PrenGPret' }}</span>
               </router-link>
             </div>
           </div>
 
-          <!-- J. Main Events & News -->
+          <!-- I. Main Event -->
           <div class="nav-group-section">
-            <router-link to="/events" :class="['nav-group-title', { active: $route.path === '/events' }]">
+            <router-link to="/events" :class="['nav-group-title', { active: $route.path.startsWith('/events') }]">
               <Calendar size="15" class="acc-icon" />
-              <span>J. {{ lang === 'km' ? 'កម្មវិធីធំៗ និងដំណឹង' : 'Main Events & News' }}</span>
+              <span>I. {{ lang === 'km' ? 'កម្មវិធីធំៗ' : 'Main Event' }}</span>
             </router-link>
             <div class="nav-group-items">
-              <router-link to="/events/main-events" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '១. កម្មវិធីធំៗប្រចាំឆ្នាំ' : '1. Annual Summits' }}</span>
+              <router-link to="/events/upcoming-events" class="acc-sub-link">
+                <span>{{ lang === 'km' ? '១. កម្មវិធីខាងមុខ' : '1. Upcoming Events' }}</span>
               </router-link>
               <router-link to="/events/announcements" class="acc-sub-link">
-                <span>{{ lang === 'km' ? '២. សេចក្តីជូនដំណឹង' : '2. Official Announcements' }}</span>
+                <span>{{ lang === 'km' ? '២. សេចក្តីជូនដំណឹង' : '2. Announcements' }}</span>
               </router-link>
             </div>
           </div>
@@ -242,6 +264,7 @@ import {
   Globe,
   Building,
   Package,
+  Activity,
   HeartHandshake,
   Calendar,
   PhoneCall,
