@@ -113,24 +113,64 @@ export const overviewData = {
       "title": "រចនាសម្ព័ន្ធដឹកនាំ (Organizational Structure)",
       "levels": [
         {
-          "role": "ក្រុមប្រឹក្សាភិបាល (Board of Directors)",
-          "desc": "ដឹកនាំទិសដៅយុទ្ធសាស្ត្រ និងគោលនយោបាយរួម"
+          "role": "ស្ថាបនិក និងប្រធាន (Founder & President)",
+          "name": "អ្នកស្រី ចាន់ ដាវី",
+          "position": "ស្ថាបនិក និងប្រធាន (Founder & President)",
+          "image": "/images/team/member1.jpg",
+          "desc": "ដឹកនាំទិសដៅយុទ្ធសាស្ត្រ គោលនយោបាយស្ថាប័ន និងការគ្រប់គ្រងហិរញ្ញវត្ថុ",
+          "mandates": [
+            "គោលនយោបាយស្ថាប័ន",
+            "ចក្ខុវិស័យយុទ្ធសាស្ត្រ",
+            "ការគ្រប់គ្រងហានិភ័យ & ហិរញ្ញវត្ថុ"
+          ]
         },
         {
           "role": "គណៈនាយកប្រតិបត្តិ (Executive Committee)",
-          "desc": "គ្រប់គ្រងប្រតិបត្តិការប្រចាំថ្ងៃ និងកម្មវិធីអភិវឌ្ឍន៍"
+          "name": "បណ្ឌិត សុខា វីរៈ",
+          "position": "នាយកប្រតិបត្តិ (Executive Director)",
+          "image": "/images/team/member2.jpg",
+          "desc": "ដឹកនាំប្រតិបត្តិការប្រចាំថ្ងៃ សម្របសម្រួលផ្នែកជំនាញទាំង ៣ និងធានាគុណភាពសេវាកម្ម",
+          "mandates": [
+            "ការដឹកនាំប្រតិបត្តិការប្រចាំថ្ងៃ",
+            "សម្របសម្រួលផ្នែកជំនាញទាំង ៣",
+            "ការធានាគុណភាព & ស្តង់ដារ"
+          ]
         },
         {
-          "role": "ផ្នែកប្រឹក្សាយោបល់ និងផ្គូផ្គង (Counselling & Matchmaking)",
-          "desc": "ក្រុមអ្នកជំនាញចិត្តវិទ្យា និងអ្នកប្រឹក្សាជីវិត"
+          "role": "អគ្គនាយកប្រតិបត្តិ (CEO)",
+          "name": "ឯកឧត្តម ឌី រដ្ឋា",
+          "position": "CEO",
+          "image": "/images/team/member3.jpg",
+          "desc": "ដឹកនាំទិសដៅប្រតិបត្តិការរួម ការអភិវឌ្ឍស្ថាប័ន និងការពង្រីកវិសាលភាពសេវាកម្មប្រកបដោយប្រសិទ្ធភាពខ្ពស់",
+          "features": [
+            "ការដឹកនាំយុទ្ធសាស្ត្រប្រតិបត្តិការ",
+            "ការអភិវឌ្ឍស្ថាប័ន និងភាពជាដៃគូ",
+            "ការពង្រីកគុណភាព និងឧត្តមភាពសេវាកម្ម"
+          ]
         },
         {
           "role": "ផ្នែកបណ្តុះបណ្តាល និងសិក្ខាសាលា (Training & Workshops)",
-          "desc": "រៀបចំវគ្គបណ្តុះបណ្តាលអាជីព និងភាពជាឪពុកម្តាយ"
+          "name": "លោក មាន សុផល",
+          "position": "ប្រធានផ្នែកបណ្តុះបណ្តាល & សិក្ខាសាលា",
+          "image": "/images/team/member4.jpg",
+          "desc": "រៀបចំវគ្គបណ្តុះបណ្តាលអាជីព ភាពជាឪពុកម្តាយ និងភាពជាអ្នកដឹកនាំ",
+          "features": [
+            "សាលាបង្រៀនភាពជាឪពុកម្តាយ",
+            "ការតម្រង់ទិសអាជីព & ផែនទីជីវិត",
+            "ភាពជាអ្នកដឹកនាំ & ជំនាញទន់"
+          ]
         },
         {
           "role": "ផ្នែកគ្រប់គ្រងបរិក្ខារ និងស្ទូឌីយោ (Facilities & Studios)",
-          "desc": "គ្រប់គ្រងកោះស្លាកែត អាងហែលទឹក និងកន្លែងស្នាក់នៅ"
+          "name": "អ្នកស្រី ហេង បុប្ផា",
+          "position": "ប្រធានផ្នែកគ្រប់គ្រងបរិក្ខារ & ស្ទូឌីយោ",
+          "image": "/images/team/member5.jpg",
+          "desc": "គ្រប់គ្រងកោះស្លាកែត ស្ទូឌីយោផលិតមាតិកា អាងហែលទឹក និងកន្លែងស្នាក់នៅ",
+          "features": [
+            "កោះស្លាកែត ស្ទូឌីយោផលិតមាតិកា 4K",
+            "អាងហែលទឹក & ក្លឹបហាត់ប្រាណ",
+            "ភោជនីយដ្ឋាន & កន្លែងស្នាក់នៅ"
+          ]
         }
       ]
     },
@@ -307,24 +347,64 @@ export const overviewData = {
       "title": "Organizational Structure",
       "levels": [
         {
-          "role": "Board of Directors",
-          "desc": "Strategic oversight, governance, and institutional direction."
+          "role": "Founder & President",
+          "name": "Mrs. CHAN DAVY",
+          "position": "Founder & President",
+          "image": "/images/team/member1.jpg",
+          "desc": "Strategic oversight, governance, institutional policies, and wealth management.",
+          "mandates": [
+            "Institutional Policy",
+            "Strategic Vision",
+            "Risk & Wealth Oversight"
+          ]
         },
         {
           "role": "Executive Management Committee",
-          "desc": "Day-to-day operations and program execution."
+          "name": "Dr. Sokha Virak",
+          "position": "Executive Director / CEO",
+          "image": "/images/team/member2.jpg",
+          "desc": "Day-to-day operations, cross-functional synergy across 3 divisions, and quality assurance.",
+          "mandates": [
+            "Daily Operational Steering",
+            "Cross-Functional Coordination",
+            "Quality & Service Standards"
+          ]
         },
         {
-          "role": "Counselling & Matchmaking Division",
-          "desc": "Licensed clinical therapists and certified relationship consultants."
+          "role": "CEO",
+          "name": "H.E. DY RATHA",
+          "position": "CEO",
+          "image": "/images/team/member3.jpg",
+          "desc": "Strategic executive leadership, institutional development, operational oversight, and expanding HDC excellence.",
+          "features": [
+            "Executive Operational Leadership",
+            "Institutional Growth & Partnerships",
+            "Service Quality & Standards"
+          ]
         },
         {
           "role": "Capacity Building & Training Dept.",
-          "desc": "Leadership academies, career workshops, and parenting programs."
+          "name": "Mr. Mean Sophal",
+          "position": "Head of Training & Capacity Building",
+          "image": "/images/team/member4.jpg",
+          "desc": "Leadership academies, executive coaching, career roadmapping, and parenting programs.",
+          "features": [
+            "Parenting Masterclasses",
+            "Career Roadmapping",
+            "Leadership & Soft Skills"
+          ]
         },
         {
           "role": "Facilities & Media Production Dept.",
-          "desc": "Managing Koh Slaket, studios, wellness center, and accommodations."
+          "name": "Mrs. Heng Bopha",
+          "position": "Head of Facilities & Studio Management",
+          "image": "/images/team/member5.jpg",
+          "desc": "Managing Koh Slaket, 4K production studios, wellness center, and premier accommodations.",
+          "features": [
+            "Koh Slaket 4K Studios",
+            "Swimming Pool & Fitness",
+            "Accommodation & Dining"
+          ]
         }
       ]
     },
