@@ -84,7 +84,7 @@
               <span>{{ lang === 'km' ? '២. គោលបំណង' : '2. Purpose' }}</span>
             </router-link>
             <router-link to="/overview/vmg" class="drawer-sub-link" @click="onNavClick">
-              <span>{{ lang === 'km' ? '៣. VMG (ចក្ខុវិស័យ បេសកកម្ម គោលដៅ)' : '3. VMG' }}</span>
+              <span>{{ lang === 'km' ? '៣. VMG' : '3. VMG' }}</span>
             </router-link>
             <router-link to="/overview/core-values" class="drawer-sub-link" @click="onNavClick">
               <span>{{ lang === 'km' ? '៤. គុណតម្លៃស្នូល' : '4. Core Value' }}</span>
