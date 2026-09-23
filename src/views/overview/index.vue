@@ -190,9 +190,16 @@
         </div>
         <div class="structure-timeline">
           <div v-for="(item, idx) in t.overview.structure.levels" :key="idx" class="structure-node">
-            <div class="node-badge">{{ idx + 1 }}</div>
+            <div class="node-photo-wrapper">
+              <img :src="item.image" :alt="item.name" class="node-member-photo" />
+              <div class="node-badge-mini">{{ idx + 1 }}</div>
+            </div>
             <div class="node-info">
-              <h4>{{ item.role }}</h4>
+              <div class="node-name-row">
+                <h4 class="node-member-name">{{ item.name }}</h4>
+                <span class="node-member-pos">{{ item.position }}</span>
+              </div>
+              <h5 class="node-role-title">{{ item.role }}</h5>
               <p>{{ item.desc }}</p>
             </div>
           </div>
@@ -484,27 +491,76 @@ const { t, lang } = useLanguage();
   padding: 14px 18px;
   background: #f8fafc;
   border-radius: var(--radius-sm);
-  border-left: none;
+  border: 1px solid #e2e8f0;
+  transition: all 0.2s ease;
 }
-.node-badge {
-  width: 32px;
-  height: 32px;
+.structure-node:hover {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 14px rgba(8, 59, 102, 0.06);
+}
+.node-photo-wrapper {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+}
+.node-member-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid var(--primary-blue);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.node-badge-mini {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   background: var(--primary-blue);
   color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: bold;
+  border: 2px solid #fff;
 }
-.node-info h4 {
-  font-size: 0.95rem;
-  color: var(--primary-blue);
+.node-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
   margin-bottom: 2px;
+}
+.node-member-name {
+  font-family: var(--font-khmer-title);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin: 0;
+}
+.node-member-pos {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #92400e;
+  background: #fef3c7;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+.node-role-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #64748b;
+  margin: 0 0 4px 0;
 }
 .node-info p {
   font-size: 0.85rem;
   color: var(--text-muted);
+  margin: 0;
 }
 .why-grid {
   display: grid;
