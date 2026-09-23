@@ -9,10 +9,10 @@
           <span>/</span>
           <router-link to="/kou-prengpret">{{ t.kouPrenGPret.title }}</router-link>
           <span>/</span>
-          <span class="active-crumb">H. {{ t.kouPrenGPret.activitiesTitle }}</span>
+          <span class="active-crumb">G. {{ t.kouPrenGPret.activitiesTitle }}</span>
         </div>
         <div class="section-title-box" style="margin-top: 10px;">
-          <h1 class="section-main-title">H. {{ t.kouPrenGPret.activitiesTitle }}</h1>
+          <h1 class="section-main-title">G. {{ t.kouPrenGPret.activitiesTitle }}</h1>
           <p class="section-sub-title">{{ lang === 'km' ? 'សកម្មភាពសង្គម សិក្ខាសាលា និងការជួបជុំសមាជិកគូព្រេងព្រឹទ្ធ' : 'Community Initiatives, Workshops & Couple Networking Gatherings' }}</p>
         </div>
       </div>
@@ -24,7 +24,7 @@
         </div>
 
         <div class="activities-detailed-list">
-          <div v-for="act in t.kouPrenGPret.activities" :key="act.id" class="activity-detail-card">
+          <div v-for="act in t.kouPrenGPret.activities" :key="act.id" :id="act.id === 1 ? 'membership' : act.id === 2 ? 'workshops' : 'deva-mission'" class="activity-detail-card">
             <div class="act-badge-icon">
               <UserPlus v-if="act.id === 1" size="26" />
               <BookOpenCheck v-else-if="act.id === 2" size="26" />

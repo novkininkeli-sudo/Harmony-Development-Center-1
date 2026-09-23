@@ -98,18 +98,18 @@
           </ul>
         </li>
 
-        <!-- 4. C. 5 Main Revenue Streams -->
+        <!-- 4. B. 5 Main Core Services -->
         <li class="nav-item has-dropdown">
-          <router-link to="/revenue-streams" class="nav-link" @click="closeMobile">
-            <span>{{ t.nav.revenue }}</span>
+          <router-link to="/services" class="nav-link" @click="closeMobile">
+            <span>{{ lang === 'km' ? 'សេវាកម្មស្នូលទាំង ៥' : 'Core Services' }}</span>
             <ChevronDown size="13" />
           </router-link>
           <ul class="dropdown-menu">
-            <li><router-link to="/revenue-streams#counselling" class="dropdown-item" @click="closeMobile"><span>1. Counselling (ការប្រឹក្សាយោបល់)</span><ChevronRight size="12" /></router-link></li>
-            <li><router-link to="/revenue-streams#networking" class="dropdown-item" @click="closeMobile"><span>2. Networking (បណ្តាញទំនាក់ទំនង)</span><ChevronRight size="12" /></router-link></li>
-            <li><router-link to="/revenue-streams#recruitment" class="dropdown-item" @click="closeMobile"><span>3. Recruitment (ជ្រើសរើសបុគ្គលិក)</span><ChevronRight size="12" /></router-link></li>
-            <li><router-link to="/revenue-streams#capacity-building" class="dropdown-item" @click="closeMobile"><span>4. Capacity Building (កសាងសមត្ថភាព)</span><ChevronRight size="12" /></router-link></li>
-            <li><router-link to="/revenue-streams#matchmaking" class="dropdown-item" @click="closeMobile"><span>5. Matchmaking (ការផ្គូផ្គងដៃគូ)</span><ChevronRight size="12" /></router-link></li>
+            <li><router-link to="/services/coaching-counselling" class="dropdown-item" @click="closeMobile"><span>1. Coaching & Counseling (ការបង្វឹក និងប្រឹក្សា)</span><ChevronRight size="12" /></router-link></li>
+            <li><router-link to="/services/capacity-building" class="dropdown-item" @click="closeMobile"><span>2. Capacity Building & Education (កសាងសមត្ថភាព)</span><ChevronRight size="12" /></router-link></li>
+            <li><router-link to="/services/matchmaking" class="dropdown-item" @click="closeMobile"><span>3. Matchmaking & Preparation (ការផ្គូផ្គងដៃគូ)</span><ChevronRight size="12" /></router-link></li>
+            <li><router-link to="/services/recruitment" class="dropdown-item" @click="closeMobile"><span>4. Recruitment & Talent Development (ជ្រើសរើសបុគ្គលិក)</span><ChevronRight size="12" /></router-link></li>
+            <li><router-link to="/services/networking-events" class="dropdown-item" @click="closeMobile"><span>5. Networking & Events (បណ្តាញទំនាក់ទំនង)</span><ChevronRight size="12" /></router-link></li>
           </ul>
         </li>
 
@@ -120,9 +120,9 @@
             <ChevronDown size="13" />
           </router-link>
           <ul class="dropdown-menu">
-            <li><router-link to="/packages#micro-wedding" class="dropdown-item" @click="closeMobile"><span>{{ lang === 'km' ? '១. Micro Wedding' : '1. Micro Wedding' }}</span><ChevronRight size="12" /></router-link></li>
-            <li><router-link to="/packages#transforming-life" class="dropdown-item" @click="closeMobile"><span>{{ lang === 'km' ? '២. Transforming Life' : '2. Transforming Life' }}</span><ChevronRight size="12" /></router-link></li>
-            <li><router-link to="/packages#parenting" class="dropdown-item" @click="closeMobile"><span>{{ lang === 'km' ? '៣. Parenting (ភាពជាឪពុកម្តាយ)' : '3. Parenting' }}</span><ChevronRight size="12" /></router-link></li>
+            <li><router-link to="/packages/micro-wedding" class="dropdown-item" @click="closeMobile"><span>{{ lang === 'km' ? '១. Micro Wedding' : '1. Micro Wedding' }}</span><ChevronRight size="12" /></router-link></li>
+            <li><router-link to="/packages/transforming-lives" class="dropdown-item" @click="closeMobile"><span>{{ lang === 'km' ? '២. Transforming Lives' : '2. Transforming Lives' }}</span><ChevronRight size="12" /></router-link></li>
+            <li><router-link to="/packages/parenting" class="dropdown-item" @click="closeMobile"><span>{{ lang === 'km' ? '៣. Parenting (ភាពជាឪពុកម្តាយ)' : '3. Parenting' }}</span><ChevronRight size="12" /></router-link></li>
             <li><router-link to="/merchandise" class="dropdown-item" @click="closeMobile"><span>{{ lang === 'km' ? '៤. ទំនិញ HDC Merchandise' : '4. HDC Merchandise' }}</span><ChevronRight size="12" /></router-link></li>
           </ul>
         </li>
@@ -134,14 +134,14 @@
             <ChevronDown size="13" />
           </router-link>
           <ul class="dropdown-menu">
-            <li><router-link to="/facilities#koh-slaket" class="dropdown-item" @click="closeMobile"><span>1. Koh Slaket Studios</span><ChevronRight size="12" /></router-link></li>
-            <li><router-link to="/facilities#pool-gym" class="dropdown-item" @click="closeMobile"><span>2. Swimming Pool & Gym</span><ChevronRight size="12" /></router-link></li>
-            <li><router-link to="/facilities#restaurant" class="dropdown-item" @click="closeMobile"><span>3. Restaurant</span><ChevronRight size="12" /></router-link></li>
-            <li><router-link to="/facilities#meeting-hall" class="dropdown-item" @click="closeMobile"><span>4. Meeting Hall</span><ChevronRight size="12" /></router-link></li>
-            <li><router-link to="/facilities#cafe" class="dropdown-item" @click="closeMobile"><span>5. Café</span><ChevronRight size="12" /></router-link></li>
-            <li><router-link to="/facilities#recording-studios" class="dropdown-item" @click="closeMobile"><span>6. Recording Studios</span><ChevronRight size="12" /></router-link></li>
-            <li><router-link to="/facilities#chann-flats" class="dropdown-item" @click="closeMobile"><span>7. ផ្ទះល្វែងច័ន្ទ</span><ChevronRight size="12" /></router-link></li>
-            <li><router-link to="/facilities#accommodation" class="dropdown-item" @click="closeMobile"><span>8. Accommodation</span><ChevronRight size="12" /></router-link></li>
+            <li><router-link to="/facilities/koh-slaket" class="dropdown-item" @click="closeMobile"><span>1. Koh Slaket Studios</span><ChevronRight size="12" /></router-link></li>
+            <li><router-link to="/facilities/pool-gym" class="dropdown-item" @click="closeMobile"><span>2. Swimming Pool & Gym</span><ChevronRight size="12" /></router-link></li>
+            <li><router-link to="/facilities/restaurant" class="dropdown-item" @click="closeMobile"><span>3. Restaurant</span><ChevronRight size="12" /></router-link></li>
+            <li><router-link to="/facilities/meeting-hall" class="dropdown-item" @click="closeMobile"><span>4. Meeting Hall</span><ChevronRight size="12" /></router-link></li>
+            <li><router-link to="/facilities/cafe" class="dropdown-item" @click="closeMobile"><span>5. Café</span><ChevronRight size="12" /></router-link></li>
+            <li><router-link to="/facilities/recording-studios" class="dropdown-item" @click="closeMobile"><span>6. Recording Studios</span><ChevronRight size="12" /></router-link></li>
+            <li><router-link to="/facilities/lveng-chan-house" class="dropdown-item" @click="closeMobile"><span>7. ផ្ទះល្វែងច័ន្ទ (Lveng Chan House)</span><ChevronRight size="12" /></router-link></li>
+            <li><router-link to="/facilities/accommodation" class="dropdown-item" @click="closeMobile"><span>8. Accommodation</span><ChevronRight size="12" /></router-link></li>
           </ul>
         </li>
 

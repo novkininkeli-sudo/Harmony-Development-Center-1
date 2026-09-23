@@ -9,11 +9,11 @@
           <span>/</span>
           <router-link to="/facilities">{{ t.facilities.title }}</router-link>
           <span>/</span>
-          <span class="active-crumb">7. Chann Flats</span>
+          <span class="active-crumb">7. {{ lang === 'km' ? 'ផ្ទះល្វែងច័ន្ទ' : 'Lveng Chan House' }}</span>
         </div>
         <div class="section-title-box" style="margin-top: 10px;">
-          <h1 class="section-main-title">7. ផ្ទះល្វែងច័ន្ទ (Chann Flats)</h1>
-          <p class="section-sub-title">{{ lang === 'km' ? 'ផ្ទះល្វែងច័ន្ទ វីឡាសហគមន៍ កន្លែងរស់នៅ និងពិគ្រោះយោបល់ប្រកបដោយភាពកក់ក្តៅ' : 'Chann Flats Community Living & Private Consultation Suites' }}</p>
+          <h1 class="section-main-title">7. ផ្ទះល្វែងច័ន្ទ (Lveng Chan House)</h1>
+          <p class="section-sub-title">{{ lang === 'km' ? 'ផ្ទះល្វែងច័ន្ទ វីឡាសហគមន៍ កន្លែងរស់នៅ និងពិគ្រោះយោបល់ប្រកបដោយភាពកក់ក្តៅ' : 'Lveng Chan House Community Living & Private Consultation Suites' }}</p>
         </div>
       </div>
 
