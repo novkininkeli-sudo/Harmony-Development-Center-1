@@ -360,8 +360,8 @@ export const overviewData = {
         },
         {
           "role": "Executive Management Committee",
-          "name": "Dr. Sokha Virak",
-          "position": "Executive Director / CEO",
+          "name": "DUCH LINDA",
+          "position": "Secretary General",
           "image": "/images/team/member2.jpg",
           "desc": "Day-to-day operations, cross-functional synergy across 3 divisions, and quality assurance.",
           "mandates": [
@@ -384,8 +384,8 @@ export const overviewData = {
         },
         {
           "role": "Capacity Building & Training Dept.",
-          "name": "Mr. Mean Sophal",
-          "position": "Head of Training & Capacity Building",
+          "name": "SYNETH SOUM",
+          "position": "Senior Business Advisor",
           "image": "/images/team/member4.jpg",
           "desc": "Leadership academies, executive coaching, career roadmapping, and parenting programs.",
           "features": [
@@ -396,8 +396,8 @@ export const overviewData = {
         },
         {
           "role": "Facilities & Media Production Dept.",
-          "name": "Mrs. Heng Bopha",
-          "position": "Head of Facilities & Studio Management",
+          "name": "PUTH MORKOTH",
+          "position": "Director of Community Development",
           "image": "/images/team/member5.jpg",
           "desc": "Managing Koh Slaket, 4K production studios, wellness center, and premier accommodations.",
           "features": [
