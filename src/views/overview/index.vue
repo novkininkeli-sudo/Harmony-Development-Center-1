@@ -190,9 +190,20 @@
         </div>
         <div class="structure-timeline">
           <div v-for="(item, idx) in t.overview.structure.levels" :key="idx" class="structure-node">
-            <div class="node-photo-wrapper">
+            <div 
+              class="node-photo-wrapper clickable-leader-photo" 
+              @click="openLeaderFullScreen(idx)"
+              :title="lang === 'km' ? 'ចុចដើម្បីមើលរូបភាពពេញអេក្រង់' : 'Click to view full screen'"
+              role="button"
+              tabindex="0"
+              @keydown.enter="openLeaderFullScreen(idx)"
+              @keydown.space.prevent="openLeaderFullScreen(idx)"
+            >
               <img :src="item.image" :alt="item.name" class="node-member-photo" />
               <div class="node-badge-mini">{{ idx + 1 }}</div>
+              <div class="node-photo-zoom-icon">
+                <Maximize2 size="11" />
+              </div>
             </div>
             <div class="node-info">
               <div class="node-name-row">
@@ -223,6 +234,15 @@
           </div>
         </div>
       </section>
+
+      <!-- Reusable Fullscreen Lightbox Modal -->
+      <LeaderPhotoModal 
+        :is-open="isLeaderModalOpen"
+        :initial-index="activeLeaderIdx"
+        :members="t.overview.structure.levels"
+        @close="closeLeaderFullScreen"
+        @change="(newIdx) => activeLeaderIdx = newIdx"
+      />
     </main>
 
     <RightSidebar />
@@ -230,12 +250,26 @@
 </template>
 
 <script setup>
+import { ref } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { Award, Target, Compass, ShieldCheck, MapPin, GitFork, CheckCircle2, Quote, Eye, Rocket, Flag } from 'lucide-vue-next';
+import LeaderPhotoModal from '../../components/common/LeaderPhotoModal.vue';
+import { Award, Target, Compass, ShieldCheck, MapPin, GitFork, CheckCircle2, Quote, Eye, Rocket, Flag, Maximize2 } from 'lucide-vue-next';
 
 const { t, lang } = useLanguage();
+
+const isLeaderModalOpen = ref(false);
+const activeLeaderIdx = ref(0);
+
+const openLeaderFullScreen = (idx) => {
+  activeLeaderIdx.value = idx;
+  isLeaderModalOpen.value = true;
+};
+
+const closeLeaderFullScreen = () => {
+  isLeaderModalOpen.value = false;
+};
 </script>
 
 <style scoped>
@@ -505,6 +539,40 @@ const { t, lang } = useLanguage();
   height: 62px;
   flex-shrink: 0;
 }
+.clickable-leader-photo {
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.clickable-leader-photo:hover {
+  transform: scale(1.08);
+}
+.clickable-leader-photo:hover .node-member-photo {
+  border-color: #2563eb;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+}
+.node-photo-zoom-icon {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1.5px solid #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+.clickable-leader-photo:hover .node-photo-zoom-icon {
+  opacity: 1;
+  transform: scale(1);
+}
 .node-member-photo {
   width: 100%;
   height: 100%;
@@ -512,6 +580,7 @@ const { t, lang } = useLanguage();
   border-radius: 12px;
   border: 2px solid var(--primary-blue);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .node-badge-mini {
   position: absolute;

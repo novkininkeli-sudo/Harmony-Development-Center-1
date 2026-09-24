@@ -25,7 +25,7 @@
           <div class="structure-header-line"></div>
         </header>
 
-        <!-- 2. Organizational Members (1 Card Per Row, Clean, Flat, No Shadow, No Footer, No Header) -->
+        <!-- 2. Organizational Members (Full Width Photos, Clean, Flat, Interactive Full Screen) -->
         <div class="members-rows-container">
           <div 
             v-for="(member, idx) in t.overview.structure.levels" 
@@ -35,9 +35,36 @@
             <!-- Card Body Content -->
             <div class="card-inner">
               <div class="card-centered-content">
-                <!-- Large Rectangular Photo (Clean & No Shadow) -->
-                <div class="centered-photo-frame">
+                <!-- Large Rectangular Photo (Full Width, Fills Frame, Click to Open Full Screen) -->
+                <div 
+                  class="centered-photo-frame"
+                  @click="openFullScreen(idx)"
+                  :title="lang === 'km' ? 'ចុចដើម្បីមើលពេញអេក្រង់' : 'Click to View Full Screen'"
+                  role="button"
+                  tabindex="0"
+                  @keydown.enter="openFullScreen(idx)"
+                  @keydown.space.prevent="openFullScreen(idx)"
+                >
                   <img :src="getMemberImage(idx, member.image)" :alt="member.name" class="centered-photo-img" />
+
+                  <!-- Permanent Floating Full Screen Badge -->
+                  <button 
+                    type="button" 
+                    class="photo-fullscreen-trigger" 
+                    @click.stop="openFullScreen(idx)"
+                    :title="lang === 'km' ? 'ពង្រីកពេញអេក្រង់' : 'View Full Screen'"
+                  >
+                    <Maximize2 :size="14" />
+                    <span>{{ lang === 'km' ? 'ពេញអេក្រង់' : 'Full Screen' }}</span>
+                  </button>
+
+                  <!-- Hover Expand Overlay -->
+                  <div class="photo-expand-overlay">
+                    <div class="expand-icon-badge">
+                      <Maximize2 :size="24" />
+                    </div>
+                    <span class="expand-label">{{ lang === 'km' ? 'ចុចដើម្បីមើលពេញអេក្រង់' : 'Click to View Full Screen' }}</span>
+                  </div>
                 </div>
 
                 <!-- Position Tag, Name & Role, and Description (NO CARD FOOTER) -->
@@ -56,6 +83,16 @@
             </div>
           </div>
         </div>
+
+        <!-- Reusable Fullscreen Lightbox Modal -->
+        <LeaderPhotoModal 
+          :is-open="isModalOpen"
+          :initial-index="selectedMemberIdx"
+          :members="t.overview.structure.levels"
+          :member-images="memberImages"
+          @close="closeFullScreen"
+          @change="(newIdx) => selectedMemberIdx = newIdx"
+        />
       </article>
     </main>
 
@@ -64,10 +101,12 @@
 </template>
 
 <script setup>
+import { ref } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { Network } from 'lucide-vue-next';
+import LeaderPhotoModal from '../../components/common/LeaderPhotoModal.vue';
+import { Network, Maximize2 } from 'lucide-vue-next';
 
 import member1Img from '../../assets/members/1.jpg';
 import member2Img from '../../assets/members/2.png';
@@ -82,6 +121,18 @@ const getMemberImage = (idx, fallback) => {
 };
 
 const { t, lang } = useLanguage();
+
+const isModalOpen = ref(false);
+const selectedMemberIdx = ref(0);
+
+const openFullScreen = (idx) => {
+  selectedMemberIdx.value = idx;
+  isModalOpen.value = true;
+};
+
+const closeFullScreen = () => {
+  isModalOpen.value = false;
+};
 
 const getPosPillClass = (idx) => {
   const posPills = ['gold-pill', 'blue-pill-tag', 'emerald-pill', 'amber-pill', 'teal-pill'];
@@ -198,31 +249,119 @@ const getPosPillClass = (idx) => {
   text-align: center;
 }
 
-/* Large Centered Rectangular Photo (Clean, Flat, No Shadow) */
+/* Large Centered Rectangular Photo (Full Width, Fills Frame Edge-to-Edge) */
 .centered-photo-frame {
   width: 100%;
-  max-width: 440px;
-  aspect-ratio: 3 / 4;
-  max-height: 580px;
+  max-width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 600px;
   height: auto;
-  border-radius: 14px;
+  border-radius: 16px;
   overflow: hidden;
   position: relative;
-  margin: 0 auto 22px auto;
-  box-shadow: none;
-  background: #ffffff;
+  margin: 0 auto 24px auto;
+  background: #0f172a;
   display: flex;
   align-items: center;
   justify-content: center;
   border: 1px solid #e2e8f0;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.centered-photo-frame:hover {
+  transform: translateY(-2px);
+  border-color: #93c5fd;
+  box-shadow: 0 12px 30px rgba(8, 59, 102, 0.12);
 }
 
 .centered-photo-img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: center;
+  object-fit: cover;
+  object-position: center top;
   display: block;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.centered-photo-frame:hover .centered-photo-img {
+  transform: scale(1.025);
+}
+
+/* Floating Full Screen Trigger Badge */
+.photo-fullscreen-trigger {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.photo-fullscreen-trigger:hover {
+  background: #2563eb;
+  border-color: #60a5fa;
+  transform: scale(1.05);
+}
+
+/* Hover Expand Overlay */
+.photo-expand-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.05) 0%, rgba(15, 23, 42, 0.65) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.centered-photo-frame:hover .photo-expand-overlay {
+  opacity: 1;
+}
+
+.expand-icon-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--primary-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  transform: scale(0.9);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.centered-photo-frame:hover .expand-icon-badge {
+  transform: scale(1);
+}
+
+.expand-label {
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+  letter-spacing: 0.02em;
 }
 
 /* Centered Text Elements (No Footer Below) */
@@ -321,7 +460,16 @@ const getPosPillClass = (idx) => {
 
   .centered-photo-frame {
     max-width: 100%;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 4 / 5;
+    max-height: 480px;
+    border-radius: 12px;
+  }
+
+  .photo-fullscreen-trigger {
+    top: 10px;
+    right: 10px;
+    padding: 5px 10px;
+    font-size: 0.72rem;
   }
 
   .centered-member-name {
