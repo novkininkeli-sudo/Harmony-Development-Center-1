@@ -104,8 +104,9 @@ import member1Img from '../../assets/members/1.jpg';
 import member2Img from '../../assets/members/2.png';
 import member3Img from '../../assets/members/3.jpg';
 import member4Img from '../../assets/members/4.jpg';
+import member5Img from '../../assets/members/5.jpg';
 
-const memberImages = [member1Img, member2Img, member3Img, member4Img];
+const memberImages = [member1Img, member2Img, member3Img, member4Img, member5Img];
 
 const getMemberImage = (idx, fallback) => {
   return memberImages[idx] || fallback;

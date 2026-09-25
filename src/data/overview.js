@@ -123,7 +123,7 @@ export const overviewData = {
           "image": "/images/team/member2.jpg"
         },
         {
-          "name": "ឯកឧត្តម ឌី រដ្ឋា",
+          "name": "លោកជំទាវ ឌី រដ្ឋា",
           "position": "អគ្គនាយកប្រតិបត្តិ",
           "image": "/images/team/member3.jpg"
         },
@@ -131,6 +131,11 @@ export const overviewData = {
           "name": "លោកស្រី ស៊ីណេត ស៊ុម",
           "position": "ទីប្រឹក្សាធុរកិច្ចជាន់ខ្ពស់",
           "image": "/images/team/member4.jpg"
+        },
+        {
+          "name": "លោកស្រី ពុធ មរកត",
+          "position": "ប្រធានផ្នែកអភិវឌ្ឍន៍សហគមន៍",
+          "image": "/images/team/member5.jpg"
         }
       ]
     },
@@ -325,6 +330,11 @@ export const overviewData = {
           "name": "Mrs. SYNETH SOUM",
           "position": "Senior Business Advisor",
           "image": "/images/team/member4.jpg"
+        },
+        {
+          "name": "Mrs. PUTH MORKOTH",
+          "position": "Director of Community Development",
+          "image": "/images/team/member5.jpg"
         }
       ]
     },
