@@ -110,26 +110,26 @@ export const overviewData = {
       "content": "មជ្ឈមណ្ឌល HDC ត្រូវបានបង្កើតឡើងដោយការរួមបញ្ចូលគ្នារវាងអ្នកជំនាញចិត្តវិទ្យា ធនធានមនុស្ស និងសហគ្រិនឆ្នើម។ មានទីតាំងយុទ្ធសាស្ត្រនៅតំបន់កោះស្លាកែត និងផ្ទះល្វែងច័ន្ទ រាជធានីភ្នំពេញ ដែលជាតំបន់ស្ងប់ស្ងាត់ មានផាសុកភាព អំណោយផលដល់ការរៀនសូត្រ ការសម្រាកលម្ហែ និងការប្រឹក្សាសម្ងាត់។"
     },
     "structure": {
-      "title": "រចនាសម្ព័ន្ធដឹកនាំ (Organizational Structure)",
+      "title": "រចនាសម្ព័ន្ធដឹកនាំ",
       "levels": [
         {
           "name": "អ្នកស្រី ចាន់ ដាវី",
-          "position": "ស្ថាបនិក និងប្រធាន (Founder & President)",
+          "position": "ស្ថាបនិក និងប្រធាន",
           "image": "/images/team/member1.jpg"
         },
         {
-          "name": "Mrs. DUCH LINDA",
-          "position": "អគ្គលេខាធិការ (Secretary General)",
+          "name": "លោកស្រី ឌុច លីនដា",
+          "position": "អគ្គលេខាធិការ",
           "image": "/images/team/member2.jpg"
         },
         {
           "name": "ឯកឧត្តម ឌី រដ្ឋា",
-          "position": "CEO",
+          "position": "អគ្គនាយកប្រតិបត្តិ",
           "image": "/images/team/member3.jpg"
         },
         {
-          "name": "Mrs. SYNETH SOUM",
-          "position": "ទីប្រឹក្សាធុរកិច្ចជាន់ខ្ពស់ (Senior Business Advisor)",
+          "name": "លោកស្រី ស៊ីណេត ស៊ុម",
+          "position": "ទីប្រឹក្សាធុរកិច្ចជាន់ខ្ពស់",
           "image": "/images/team/member4.jpg"
         }
       ]
