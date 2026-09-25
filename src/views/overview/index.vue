@@ -210,8 +210,6 @@
                 <h4 class="node-member-name">{{ item.name }}</h4>
                 <span class="node-member-pos">{{ item.position }}</span>
               </div>
-              <h5 class="node-role-title">{{ item.role }}</h5>
-              <p>{{ item.desc }}</p>
             </div>
           </div>
         </div>

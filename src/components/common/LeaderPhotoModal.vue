@@ -104,9 +104,8 @@
               <span class="footer-pos-pill">{{ currentMember?.position }}</span>
             </div>
             <h2 class="footer-member-name">
-              {{ currentMember?.name }} <span class="footer-sep">–</span> <span class="footer-role">{{ currentMember?.role }}</span>
+              {{ currentMember?.name }}
             </h2>
-            <p v-if="currentMember?.desc" class="footer-member-desc">{{ currentMember.desc }}</p>
           </div>
 
           <!-- Dot Thumbnails Navigation -->

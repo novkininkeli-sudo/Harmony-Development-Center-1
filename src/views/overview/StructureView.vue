@@ -14,14 +14,7 @@
             <span class="active-crumb">{{ lang === 'km' ? '៦. ' : '6. ' }}{{ t.overview.structure.title }}</span>
           </nav>
 
-          <div class="header-badge-row">
-            <div class="header-badge">
-              <Network size="14" />
-              <span>{{ lang === 'km' ? 'ឋានានុក្រម និងរចនាសម្ព័ន្ធគ្រប់គ្រង' : 'GOVERNANCE & LEADERSHIP' }}</span>
-            </div>
-          </div>
           <h1 class="structure-main-heading">{{ lang === 'km' ? '៦. ' : '6. ' }}{{ t.overview.structure.title }}</h1>
-          <p class="structure-sub-heading">{{ lang === 'km' ? 'រចនាសម្ព័ន្ធដឹកនាំ គណៈគ្រប់គ្រង និងថ្នាក់ដឹកនាំស្ថាប័ន HDC ទាំង ៥ រូប' : 'Institutional Leadership Team & Governance Structure' }}</p>
           <div class="structure-header-line"></div>
         </header>
 
@@ -67,7 +60,7 @@
                   </div>
                 </div>
 
-                <!-- Position Tag, Name & Role, and Description (NO CARD FOOTER) -->
+                <!-- Position Tag & Name (Clean, Focused, Minimalist) -->
                 <div class="centered-text-block">
                   <div class="centered-pos-wrapper">
                     <span class="centered-pos-pill" :class="getPosPillClass(idx)">
@@ -75,9 +68,8 @@
                     </span>
                   </div>
                   <h3 class="centered-member-name">
-                    {{ member.name }} <span class="name-role-sep">–</span> <span class="role-highlight">{{ member.role }}</span>
+                    {{ member.name }}
                   </h3>
-                  <p class="centered-desc">{{ member.desc }}</p>
                 </div>
               </div>
             </div>
@@ -106,15 +98,14 @@ import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import LeaderPhotoModal from '../../components/common/LeaderPhotoModal.vue';
-import { Network, Maximize2 } from 'lucide-vue-next';
+import { Maximize2 } from 'lucide-vue-next';
 
 import member1Img from '../../assets/members/1.jpg';
 import member2Img from '../../assets/members/2.png';
 import member3Img from '../../assets/members/3.jpg';
 import member4Img from '../../assets/members/4.jpg';
-import member5Img from '../../assets/members/5.jpg';
 
-const memberImages = [member1Img, member2Img, member3Img, member4Img, member5Img];
+const memberImages = [member1Img, member2Img, member3Img, member4Img];
 
 const getMemberImage = (idx, fallback) => {
   return memberImages[idx] || fallback;
@@ -178,37 +169,13 @@ const getPosPillClass = (idx) => {
   font-weight: 600;
 }
 
-.header-badge-row {
-  margin-bottom: 8px;
-}
-
-.header-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: #f0f7ff;
-  color: var(--primary-blue);
-  padding: 4px 12px;
-  border-radius: 4px;
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-}
-
 .structure-main-heading {
   font-family: var(--font-khmer-title);
   font-size: 1.45rem;
   font-weight: 700;
   color: var(--primary-blue);
   line-height: 1.4;
-  margin: 0 0 4px 0;
-}
-
-.structure-sub-heading {
-  font-size: 0.92rem;
-  color: #64748b;
   margin: 0 0 14px 0;
-  font-weight: 500;
 }
 
 .structure-header-line {
