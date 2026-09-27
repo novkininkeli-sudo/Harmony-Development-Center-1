@@ -6,9 +6,9 @@ export const commonData = {
       "sloganKhmer": "កសាងគូជីវិត លើកស្ទួយអាជីព បង្កើតសុភមង្គលគ្រួសារ",
       "sloganEng": "Priceless Couples • Great Careers • Wonderful Families",
       "motto": "Motto of HDC: One Family, One Harmony (បាវចនា HDC ៖ គ្រួសារតែមួយ សុខដុមរមនាតែមួយ)",
-      "hotline": "(+855) 23 888 999 / 012 888 777",
-      "email": "info@hdc-cambodia.edu.kh",
-      "address": "កោះស្លាកែត ផ្ទះល្វែងច័ន្ទ រាជធានីភ្នំពេញ ព្រះរាជាណាចក្រកម្ពុជា"
+      "hotline": "+855 12 406 896 / +855 15 516 365",
+      "email": "ceo@kouprengpret.com",
+      "address": "ភូមិដីឥដ្ឋកោះផុស ឃុំដីឥដ្ឋ ស្រុកកៀនស្វាយ ខេត្តកណ្តាល"
     },
     "nav": {
       "home": "ទំព័រដើម",
@@ -68,9 +68,9 @@ export const commonData = {
       "sloganKhmer": "កសាងគូជីវិត លើកស្ទួយអាជីព បង្កើតសុភមង្គលគ្រួសារ",
       "sloganEng": "Priceless Couples • Great Careers • Wonderful Families",
       "motto": "Motto of HDC: One Family, One Harmony",
-      "hotline": "(+855) 23 888 999 / 012 888 777",
-      "email": "info@hdc-cambodia.edu.kh",
-      "address": "Koh Slaket, Chann Flats, Phnom Penh, Kingdom of Cambodia"
+      "hotline": "+855 12 406 896 / 015 516 365",
+      "email": "ceo@kouprengpret.com",
+      "address": "Dei Eth Koh Phos Village, Dei Eth Commune, Kien Svay District, Kandal Province."
     },
     "nav": {
       "home": "Home",
