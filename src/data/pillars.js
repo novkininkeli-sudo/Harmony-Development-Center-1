@@ -1,236 +1,250 @@
 export const pillarsData = {
   "km": {
-    "title": "សសរស្តម្ភធំៗទាំង ៣ របស់ HDC (3 Main Pillars)",
-    "subtitle": "ជីវិតដែលមានភាពសុខដុមរមនា មិនមែនកើតឡើងដោយចៃដន្យទេជីវិតរបស់យើងត្រូវបានភ្ជាប់ដោយទំនាក់ទំនង ការងារ និងគ្រួសារ។នៅពេលទំនាក់ទំនងមានបញ្ហា វាអាចប៉ះពាល់ដល់អារម្មណ៍ និងការងារ។នៅពេលអាជីពមានសម្ពាធ វាអាចប៉ះពាល់ដល់ទំនាក់ទំនង និងគ្រួសារ។នៅពេលគ្រួសារខ្វះការយល់ចិត្ត វាអាចប៉ះពាល់ដល់សុខុមាលភាព និងភាពជោគជ័យរបស់បុគ្គល។Kou PrenGPret Harmony Development Center (HDC) បង្កើតឡើងដើម្បីជួយមនុស្សមើលឃើញជីវិតទាំងមូល មិនមែនដោះស្រាយបញ្ហាតែមួយផ្នែកទេ។តាមរយៈ Couple • Career • Family យើងជួយអ្នកអភិវឌ្ឍខ្លួន ពង្រឹងទំនាក់ទំនង និងបង្កើតជីវិតដែលមាន ភាពសុខដុមរមនា តុល្យភាព និងអត្ថន័យ។\n\n",
+    "title": "សសរស្តម្ភសំខាន់ទាំង ៣ នៃជីវិតសុខដុមរមនា",
+    "subtitle": "Couple • Career • Family",
+    "introHeading": "ជីវិតដែលមានភាពសុខដុមរមនា មិនមែនកើតឡើងដោយចៃដន្យទេ",
+    "introText1": "ជីវិតរបស់យើងត្រូវបានភ្ជាប់ដោយទំនាក់ទំនង ការងារ និងគ្រួសារ។",
+    "introPoints": [
+      "នៅពេលទំនាក់ទំនងមានបញ្ហា វាអាចប៉ះពាល់ដល់អារម្មណ៍ និងការងារ។",
+      "នៅពេលអាជីពមានសម្ពាធ វាអាចប៉ះពាល់ដល់ទំនាក់ទំនង និងគ្រួសារ។",
+      "នៅពេលគ្រួសារខ្វះការយល់ចិត្ត វាអាចប៉ះពាល់ដល់សុខុមាលភាព និងភាពជោគជ័យរបស់បុគ្គល។"
+    ],
+    "introMission": "Kou PrenGPret Harmony Development Center (HDC) បង្កើតឡើងដើម្បីជួយមនុស្សមើលឃើញជីវិតទាំងមូល មិនមែនដោះស្រាយបញ្ហាតែមួយផ្នែកទេ។ តាមរយៈ Couple • Career • Family យើងជួយអ្នកអភិវឌ្ឍខ្លួន ពង្រឹងទំនាក់ទំនង និងបង្កើតជីវិតដែលមាន ភាពសុខដុមរមនា តុល្យភាព និងអត្ថន័យ។",
     "list": [
       {
         "id": "couples",
         "number": "01",
-        "titleKhmer": "គូស្នេហ៍",
-        "titleEng": "Priceless Couples",
-        "icon": "HeartHandshake",
-        "image": "/images/image1.jpg",
-        "desc": "ជួយស្វែងរក ផ្គូផ្គង និងបណ្តុះបណ្តាលគូស្នេហ៍ឱ្យក្លាយជាដៃគូជីវិតដ៏មានតម្លៃ យល់ចិត្ត និងរួមរស់ជាមួយគ្នាប្រកបដោយសេចក្តីសុខយូរអង្វែង។",
-        "features": [
-          "ការវាយតម្លៃអត្តចរិត និងចិត្តវិទ្យាផ្គូផ្គង (Compatibility Test)",
-          "វគ្គត្រៀមខ្លួនមុនអាពាហ៍ពិពាហ៍ (Pre-Marital Preparation)",
-          "ការដោះស្រាយទំនាស់ និងបង្កើនភាពផ្អែមល្ហែមក្នុងជីវិតប្តីប្រពន្ធ",
-          "កម្មវិធី Micro Wedding ប្រកបដោយភាពកក់ក្តៅ និងសន្សំសំចៃ"
+        "tag": "COUPLE",
+        "titleKhmer": "គូជីវិត",
+        "titleEng": "Couple",
+        "tagline": "រក្សាសេចក្តីស្រឡាញ់។ ពង្រឹងការយល់ចិត្ត។ កសាងភាពជាដៃគូ។",
+        "philosophy": "ទំនាក់ទំនងល្អ មិនមែនមានន័យថា “មិនដែលមានបញ្ហា” ទេ។ វាគឺជាសមត្ថភាពក្នុងការយល់គ្នា ស្តាប់គ្នា គោរពគ្នា ទទួលយកភាពខុសគ្នា និងដើរទៅមុខជាមួយគ្នាដោយក្តីពេញចិត្ត។",
+        "targetAudienceTitle": "HDC ជួយអ្នកដែលកំពុង៖",
+        "targetAudience": [
+          "រៀបចំខ្លួនសម្រាប់ជីវិតគូ",
+          "ចង់ស្វែងរកដៃគូដែលសមស្រប និងមានគោលតម្លៃស្របគ្នា",
+          "ចង់ពង្រឹងទំនាក់ទំនងជាមួយដៃគូ",
+          "ប្រឈមនឹងការយល់ច្រឡំ ឬជម្លោះក្នុងជីវិតគូ",
+          "ចង់ស្តារការយល់ចិត្ត និងភាពជិតស្និទ្ធ",
+          "ចង់រៀបចំខ្លួនឱ្យកាន់តែប្រសើរ មុនពេលឈានចូលជីវិតអាពាហ៍ពិពាហ៍"
         ],
-        "detailedPrograms": [
-          {
-            "number": "01",
-            "title": "ការវាយតម្លៃអត្តចរិត និងចិត្តវិទ្យាផ្គូផ្គង (Compatibility Test)",
-            "desc": "ការធ្វើតេស្តចិត្តវិទ្យា និងការវិភាគទិន្នន័យដើម្បីស្វែងរកដៃគូដែលមានគុណតម្លៃ និងចក្ខុវិស័យជីវិតស្របគ្នា"
-          },
-          {
-            "number": "02",
-            "title": "វគ្គត្រៀមខ្លួនមុនអាពាហ៍ពិពាហ៍ (Pre-Marital Preparation)",
-            "desc": "បណ្តុះបណ្តាលចំណេះដឹងគន្លឹះស្តីពីការរៀបចំជីវិតអាពាហ៍ពិពាហ៍ ការគ្រប់គ្រងអារម្មណ៍ និងការយល់ដឹងពីតួនាទីភរិយាស្វាមី"
-          },
-          {
-            "number": "03",
-            "title": "ការដោះស្រាយទំនាស់ និងបង្កើនភាពផ្អែមល្ហែមក្នុងជីវិតប្តីប្រពន្ធ",
-            "desc": "វិធីសាស្ត្រទំនាក់ទំនងប្រកបដោយប្រសិទ្ធភាព ការដោះស្រាយវិវាទ និងការបង្កើតអនុស្សាវរីយ៍ផ្អែមល្ហែមយូរអង្វែង"
-          },
-          {
-            "number": "04",
-            "title": "កម្មវិធី Micro Wedding ប្រកបដោយភាពកក់ក្តៅ និងសន្សំសំចៃ",
-            "desc": "សេវាកម្មរៀបចំពិធីមង្គលការទំហំតូចប្រណីត ប្រកបដោយភាពកក់ក្តៅ អត្ថន័យជ្រាលជ្រៅ និងសន្សំសំចៃខ្ពស់"
-          }
-        ]
+        "supportTitle": "OUR SUPPORT",
+        "supportItems": [
+          "Relationship Education",
+          "Couple Coaching",
+          "Counselling",
+          "Premarital Preparation",
+          "Compatibility Development",
+          "Communication Skills",
+          "Conflict Management"
+        ],
+        "purpose": "ជួយអ្នកកសាងទំនាក់ទំនងដែលមានការយល់ចិត្ត ការគោរព ការជឿទុកចិត្ត និងភាពជាដៃគូដែលអាចរីកចម្រើនជាមួយគ្នាបាន។",
+        "quote": "Your relationship deserves to grow — not just survive."
       },
       {
         "id": "careers",
         "number": "02",
+        "tag": "CAREER",
         "titleKhmer": "អាជីព",
-        "titleEng": "Great Careers",
-        "icon": "Briefcase",
-        "image": "/images/image2.jpg",
-        "desc": "បំពាក់បំប៉នជំនាញទន់ ជំនាញរឹង ភាពជាអ្នកដឹកនាំ និងការតភ្ជាប់ឱកាសការងារជាមួយស្ថាប័នជាតិ និងអន្តរជាតិធំៗ។",
-        "features": [
-          "ការតម្រង់ទិសអាជីព និងកំណត់ផែនទីផ្លូវជីវិត (Career Roadmapping)",
-          "ការបណ្តុះបណ្តាលភាពជាអ្នកដឹកនាំ និងការទំនាក់ទំនងប្រកបដោយឥទ្ធិពល",
-          "បណ្តាញជ្រើសរើសបុគ្គលិកកម្រិតខ្ពស់ (Executive Recruitment)",
-          "ការបង្កើតបណ្តាញធុរកិច្ច និងឱកាសសហការវិនិយោគ"
+        "titleEng": "Career",
+        "tagline": "អភិវឌ្ឍសមត្ថភាព។ ស្វែងរកគោលដៅច្បាស់លាស់។ រីកចម្រើនដោយមានតុល្យភាព។",
+        "philosophy": "ភាពជោគជ័យក្នុងអាជីព មិនមែនវាស់ត្រឹមតែប្រាក់ចំណូល ឬតួនាទីការងារទេ។ ភាពជោគជ័យដែលមានអត្ថន័យ គឺនៅពេលអ្នកដឹងថា អ្នកជានរណា អ្នកមានសមត្ថភាពអ្វី អ្នកចង់ទៅណា និងរបៀបដែលអ្នកអាចរីកចម្រើនដោយមិនបាត់បង់ខ្លួនឯង និងជីវិតផ្ទាល់ខ្លួន។",
+        "targetAudienceTitle": "HDC ជួយអ្នកដែលកំពុង៖",
+        "targetAudience": [
+          "ស្វែងរកទិសដៅអាជីព",
+          "ចង់អភិវឌ្ឍ Mindset និងទំនុកចិត្ត",
+          "ត្រៀមខ្លួនសម្រាប់តួនាទីដឹកនាំ",
+          "ចង់ពង្រឹងជំនាញ និងសមត្ថភាពវិជ្ជាជីវៈ",
+          "ចង់ចាប់ផ្តើម ឬអភិវឌ្ឍអាជីវកម្ម",
+          "ប្រឈមនឹងសម្ពាធ និងភាពមិនច្បាស់លាស់ក្នុងការងារ",
+          "ចង់ស្វែងរកតុល្យភាពរវាង Career និង Life"
         ],
-        "detailedPrograms": [
-          {
-            "number": "01",
-            "title": "ការតម្រង់ទិសអាជីព និងកំណត់ផែនទីផ្លូវជីវិត (Career Roadmapping)",
-            "desc": "ការវាយតម្លៃសក្តានុពលបុគ្គល និងការរៀបចំផែនទីបង្ហាញផ្លូវសម្រាប់ភាពរីកចម្រើនក្នុងអាជីពការងាររយៈពេលវែង"
-          },
-          {
-            "number": "02",
-            "title": "ការបណ្តុះបណ្តាលភាពជាអ្នកដឹកនាំ និងការទំនាក់ទំនងប្រកបដោយឥទ្ធិពល",
-            "desc": "ពង្រឹងជំនាញភាពជាអ្នកដឹកនាំ ការបញ្ចុះបញ្ចូល ការធ្វើបទបង្ហាញ និងការចរចាប្រកបដោយទំនុកចិត្ត និងប្រសិទ្ធភាព"
-          },
-          {
-            "number": "03",
-            "title": "បណ្តាញជ្រើសរើសបុគ្គលិកកម្រិតខ្ពស់ (Executive Recruitment)",
-            "desc": "តភ្ជាប់អ្នកជំនាញឆ្នើមជាមួយស្ថាប័នជាតិ និងអន្តរជាតិធំៗ តាមរយៈបណ្តាញទំនាក់ទំនងផ្ទាល់របស់ HDC"
-          },
-          {
-            "number": "04",
-            "title": "ការបង្កើតបណ្តាញធុរកិច្ច និងឱកាសសហការវិនិយោគ",
-            "desc": "វេទិកាជួបជុំសហគ្រិន និងអ្នកដឹកនាំធុរកិច្ច ដើម្បីផ្លាស់ប្តូរបទពិសោធន៍ បង្កើតដៃគូ និងពង្រីកឱកាសវិនិយោគថ្មីៗ"
-          }
-        ]
+        "supportTitle": "OUR SUPPORT",
+        "supportItems": [
+          "Career Guidance",
+          "Personal Development",
+          "Leadership Development",
+          "Coaching",
+          "Capacity Building",
+          "Entrepreneurship",
+          "Professional Skills",
+          "Mindset Development"
+        ],
+        "purpose": "ជួយអ្នកស្គាល់សមត្ថភាពរបស់ខ្លួន អភិវឌ្ឍសក្តានុពល និងបង្កើតផ្លូវអាជីពដែលមានគោលបំណង និងចីរភាព។",
+        "quote": "Your career should support the life you want to build."
       },
       {
         "id": "families",
         "number": "03",
-        "titleKhmer": "គ្រួសាររុងរឿង",
-        "titleEng": "Wonderful Families",
-        "icon": "Home",
-        "image": "/images/image3.jpg",
-        "desc": "កសាងគ្រឹះគ្រួសារប្រកបដោយសេចក្តីសុខ សុខុមាលភាព ហិរញ្ញវត្ថុរឹងមាំ និងការចិញ្ចឹមកូនឱ្យក្លាយជាពលរដ្ឋគំរូក្នុងសង្គម។",
-        "features": [
-          "សាលាបង្រៀនភាពជាឪពុកម្តាយ (Parenting Masterclasses)",
-          "ការគ្រប់គ្រង និងរៀបចំផែនការហិរញ្ញវត្ថុគ្រួសារ (Family Wealth)",
-          "ការថែរក្សាសុខភាពផ្លូវចិត្ត និងទំនាក់ទំនងរវាងជំនាន់",
-          "ដំណើរកម្សាន្ត និងសកម្មភាពពង្រឹងចំណងមេត្រីភាពគ្រួសារ"
+        "tag": "FAMILY",
+        "titleKhmer": "គ្រួសារ",
+        "titleEng": "Family",
+        "tagline": "ពង្រឹងគ្រួសារ។ បង្កើតផ្ទះដែលមានសុភមង្គល។ បណ្តុះអនាគតជំនាន់ក្រោយ។",
+        "philosophy": "គ្រួសារ គឺជាកន្លែងដែលយើងរៀនស្រឡាញ់ រៀនយល់ចិត្ត រៀនទទួលខុសត្រូវ និងរៀនក្លាយជាមនុស្សដែលយើងបានប្រថ្នា។ គ្រួសារដែលមានភាពសុខដុមរមនា មិនមែនជាគ្រួសារដែលគ្មានបញ្ហាទេ។ វាគឺជាគ្រួសារដែលមានសមត្ថភាព ស្តាប់ យល់ចិត្ត គាំទ្រ និងដោះស្រាយបញ្ហាជាមួយគ្នា។",
+        "targetAudienceTitle": "HDC ជួយគ្រួសារដែលកំពុង៖",
+        "targetAudience": [
+          "ចង់ពង្រឹងទំនាក់ទំនងក្នុងគ្រួសារ",
+          "ចង់អភិវឌ្ឍជំនាញជាឪពុកម្តាយ",
+          "ប្រឈមនឹងភាពខុសគ្នារវាងជំនាន់",
+          "ចង់កែលម្អការទំនាក់ទំនងក្នុងផ្ទះ",
+          "ចង់បង្កើតបរិយាកាសគ្រួសារដែលមានការគាំទ្រ",
+          "ចង់បង្កើតគ្រួសារដែលមានសុខុមាលភាព និងភាពសុខដុមរមនា"
         ],
-        "detailedPrograms": [
-          {
-            "number": "01",
-            "title": "សាលាបង្រៀនភាពជាឪពុកម្តាយ (Parenting Masterclasses)",
-            "desc": "បណ្តុះបណ្តាលវិធីសាស្ត្រចិញ្ចឹមកូនតាមបែបវិទ្យាសាស្ត្រ និងចិត្តវិទ្យាវិជ្ជមាន ដើម្បីកូនៗមានវិន័យ ភាពឆ្លាតវៃ និងគុណធម៌ខ្ពស់"
-          },
-          {
-            "number": "02",
-            "title": "ការគ្រប់គ្រង និងរៀបចំផែនការហិរញ្ញវត្ថុគ្រួសារ (Family Wealth)",
-            "desc": "ការរៀបចំផែនការហិរញ្ញវត្ថុគ្រួសារ ការគ្រប់គ្រងចំណូល-ចំណាយ ការវិនិយោគរួម និងការផ្ទេរមរតកប្រកបដោយសុវត្ថិភាព និងចីរភាព"
-          },
-          {
-            "number": "03",
-            "title": "ការថែរក្សាសុខភាពផ្លូវចិត្ត និងទំនាក់ទំនងរវាងជំនាន់",
-            "desc": "ផ្សះផ្សាគម្លាតរវាងជំនាន់ (Generational Gap) ពង្រឹងការយល់ចិត្តគ្នា ការស្តាប់ដោយមេត្រីភាព និងការកសាងបរិយាកាសកក់ក្តៅក្នុងគ្រួសារ"
-          },
-          {
-            "number": "04",
-            "title": "ដំណើរកម្សាន្ត និងសកម្មភាពពង្រឹងចំណងមេត្រីភាពគ្រួសារ",
-            "desc": "រៀបចំកម្មវិធីបោះជំរំ ដំណើរកម្សាន្ត និងសកម្មភាពបង្កើតអនុស្សាវរីយ៍ល្អៗរួមគ្នា ដើម្បីរឹតចំណងស្នេហ៍ និងមនោសញ្ចេតនាក្នុងរង្វង់គ្រួសារ"
-          }
-        ]
+        "supportTitle": "OUR SUPPORT",
+        "supportItems": [
+          "Family Coaching",
+          "Family Counselling",
+          "Parenting Education",
+          "Communication Development",
+          "Family Well-being",
+          "Intergenerational Understanding"
+        ],
+        "purpose": "ជួយគ្រួសារបង្កើតទំនាក់ទំនងដែលរឹងមាំ បរិយាកាសដែលមានសុវត្ថិភាព និងផ្ទះដែលមនុស្សគ្រប់រូបអាចរីកចម្រើនបាន។",
+        "quote": "A harmonious family is the foundation of a meaningful life."
       }
-    ]
+    ],
+    "synthesis": {
+      "title": "ONE LIFE. THREE DIMENSIONS. ONE HARMONY.",
+      "subtitle": "Couple • Career • Family",
+      "p1": "យើងមិនអាចបែងចែកជីវិតជាផ្នែកៗបានទាំងស្រុងទេ។",
+      "dimensions": [
+        { "name": "Couple", "desc": "ប៉ះពាល់ដល់អារម្មណ៍របស់យើង។" },
+        { "name": "Career", "desc": "ប៉ះពាល់ដល់ការរីកចម្រើន និងស្ថិរភាពរបស់យើង។" },
+        { "name": "Family", "desc": "ផ្តល់ជាមូលដ្ឋានសម្រាប់ជីវិតរបស់យើង។" }
+      ],
+      "mission": "នៅ HDC យើងភ្ជាប់វិមាត្រទាំងបីនេះ ដើម្បីជួយអ្នកមើលឃើញជីវិតកាន់តែទូលំទូលាយ និងធ្វើការផ្លាស់ប្តូរដែលមានអត្ថន័យ។",
+      "callouts": [
+        "រស់នៅឱ្យល្អជាងមុន។",
+        "ស្រឡាញ់គ្នា យោគយល់គ្នាជាងមុន។",
+        "ធ្វើការឱ្យមានគោលដៅច្បាស់លាស់ជាងមុន។",
+        "រស់នៅជាមួយភាពសុខដុមរមនា។"
+      ],
+      "badge": "HARMONY IN LIFE",
+      "slogan": "Building Harmony. Transforming Lives."
+    }
   },
   "en": {
-    "title": "3 Main Pillars of HDC",
-    "subtitle": "The three cornerstones supporting a balanced, meaningful, and prosperous life.",
+    "title": "THREE CORE PILLARS OF A HARMONIOUS LIFE",
+    "subtitle": "Couple • Career • Family",
+    "introHeading": "A harmonious life does not happen by accident",
+    "introText1": "Our lives are interconnected through relationships, work, and family.",
+    "introPoints": [
+      "When relationships struggle, it impacts our emotions and performance.",
+      "When careers face pressure, it impacts relationships and family.",
+      "When families lack understanding, it impacts personal wellbeing and success."
+    ],
+    "introMission": "Kou PrenGPret Harmony Development Center (HDC) was founded to help individuals see life as a whole, rather than solving issues in isolation. Through Couple • Career • Family, we empower personal growth, strengthen bonds, and cultivate a life of harmony, balance, and purpose.",
     "list": [
       {
         "id": "couples",
         "number": "01",
-        "titleKhmer": "គូស្នេហ៍",
-        "titleEng": "Priceless Couples",
-        "icon": "HeartHandshake",
-        "image": "/images/image1.jpg",
-        "desc": "Guiding individuals to discover, match, and nurture lifelong partnerships grounded in mutual respect, love, and harmonious understanding.",
-        "features": [
-          "Psychometric Compatibility & Value Assessment",
-          "Comprehensive Pre-Marital Readiness Masterclasses",
-          "Conflict Resolution & Deep Intimacy Enhancement",
-          "Signature Micro Wedding Packages with intimate elegance"
+        "tag": "COUPLE",
+        "titleKhmer": "គូជីវិត",
+        "titleEng": "Couple",
+        "tagline": "Nurture Love. Deepen Empathy. Build True Partnership.",
+        "philosophy": "A great relationship does not mean \"never having problems.\" It is the ability to understand, listen, respect, embrace differences, and move forward together with deep fulfillment.",
+        "targetAudienceTitle": "HDC supports individuals and couples who are:",
+        "targetAudience": [
+          "Preparing for a shared life together",
+          "Seeking a compatible partner with shared core values",
+          "Looking to deepen connection and partnership",
+          "Navigating misunderstandings or relationship friction",
+          "Restoring mutual empathy and intimacy",
+          "Preparing thoroughly prior to stepping into marriage"
         ],
-        "detailedPrograms": [
-          {
-            "number": "01",
-            "title": "Psychometric Compatibility & Value Assessment",
-            "desc": "Scientific compatibility profiling and values assessment to match couples destined for long-term fulfillment."
-          },
-          {
-            "number": "02",
-            "title": "Comprehensive Pre-Marital Readiness Masterclasses",
-            "desc": "Essential emotional, relational, and psychological readiness training for prospective life partners."
-          },
-          {
-            "number": "03",
-            "title": "Conflict Resolution & Deep Intimacy Enhancement",
-            "desc": "Advanced communication strategies, conflict de-escalation, and nurturing enduring marital affection."
-          },
-          {
-            "number": "04",
-            "title": "Signature Micro Wedding Packages with Intimate Elegance",
-            "desc": "Curated boutique micro-weddings emphasizing emotional intimacy, exquisite beauty, and smart expenditure."
-          }
-        ]
+        "supportTitle": "OUR SUPPORT",
+        "supportItems": [
+          "Relationship Education",
+          "Couple Coaching",
+          "Counselling",
+          "Premarital Preparation",
+          "Compatibility Development",
+          "Communication Skills",
+          "Conflict Management"
+        ],
+        "purpose": "To help you build relationships founded on deep empathy, mutual respect, unshakeable trust, and partnership that grows together.",
+        "quote": "Your relationship deserves to grow — not just survive."
       },
       {
         "id": "careers",
         "number": "02",
+        "tag": "CAREER",
         "titleKhmer": "អាជីព",
-        "titleEng": "Great Careers",
-        "icon": "Briefcase",
-        "image": "/images/image2.jpg",
-        "desc": "Equipping professionals with executive soft skills, strategic acumen, and direct executive placement opportunities across top employers.",
-        "features": [
-          "Personal Life & Career Roadmapping Strategy",
-          "Executive Leadership & High-Stakes Communication",
-          "Executive Headhunting & Talent Matchmaking",
-          "High-net-worth Business Networking & Joint Ventures"
+        "titleEng": "Career",
+        "tagline": "Develop Competency. Find Clear Direction. Thrive with Balance.",
+        "philosophy": "Career success is not measured solely by income or job titles. Meaningful success is when you know who you are, what capabilities you possess, where you want to go, and how you can grow without losing yourself and your personal life.",
+        "targetAudienceTitle": "HDC supports individuals who are:",
+        "targetAudience": [
+          "Seeking meaningful career direction",
+          "Developing mindset, executive presence, and self-confidence",
+          "Preparing for executive and leadership roles",
+          "Enhancing professional competencies and high-value skills",
+          "Launching or scaling an entrepreneurial venture",
+          "Managing career pressure and navigating workplace uncertainty",
+          "Striving to achieve healthy balance between Career and Life"
         ],
-        "detailedPrograms": [
-          {
-            "number": "01",
-            "title": "Personal Life & Career Roadmapping Strategy",
-            "desc": "In-depth career potential assessment and personalized long-term strategic execution roadmaps."
-          },
-          {
-            "number": "02",
-            "title": "Executive Leadership & High-Stakes Communication",
-            "desc": "Empowering leadership acumen, persuasive negotiation techniques, and public presentation confidence."
-          },
-          {
-            "number": "03",
-            "title": "Executive Headhunting & Talent Matchmaking",
-            "desc": "Direct recruitment and placement matching top-tier talent with reputable national and global organizations."
-          },
-          {
-            "number": "04",
-            "title": "High-net-worth Business Networking & Joint Ventures",
-            "desc": "Exclusive peer forums uniting entrepreneurs and industry leaders for collaboration and co-investment."
-          }
-        ]
+        "supportTitle": "OUR SUPPORT",
+        "supportItems": [
+          "Career Guidance",
+          "Personal Development",
+          "Leadership Development",
+          "Coaching",
+          "Capacity Building",
+          "Entrepreneurship",
+          "Professional Skills",
+          "Mindset Development"
+        ],
+        "purpose": "To help you discover your capabilities, develop your potential, and design a purposeful, sustainable career path.",
+        "quote": "Your career should support the life you want to build."
       },
       {
         "id": "families",
         "number": "03",
-        "titleKhmer": "គ្រួសាររុងរឿង",
-        "titleEng": "Wonderful Families",
-        "icon": "Home",
-        "image": "/images/image3.jpg",
-        "desc": "Building a fortress of warmth, financial resilience, and intergenerational harmony, raising future generations with strong moral compasses.",
-        "features": [
-          "Positive Parenting & Child Psychology Academies",
-          "Family Wealth Management & Succession Planning",
-          "Mental Wellness & Generational Bridge Building",
-          "Exclusive Family Bonding Retreats & Cultural Journeys"
+        "tag": "FAMILY",
+        "titleKhmer": "គ្រួសារ",
+        "titleEng": "Family",
+        "tagline": "Strengthen Families. Create Happy Homes. Nurture Future Generations.",
+        "philosophy": "Family is where we learn to love, empathize, shoulder responsibility, and become the individuals we aspire to be. A harmonious family is not one without problems; it is a family with the capacity to listen, empathize, support, and solve challenges together.",
+        "targetAudienceTitle": "HDC supports families who are:",
+        "targetAudience": [
+          "Seeking to strengthen familial bonds and cohesion",
+          "Developing positive, science-backed parenting competencies",
+          "Navigating generational gaps and perspectives",
+          "Improving everyday household communication",
+          "Fostering an emotionally safe, supportive home environment",
+          "Building a home of lasting wellbeing and harmony"
         ],
-        "detailedPrograms": [
-          {
-            "number": "01",
-            "title": "Positive Parenting & Child Psychology Academies",
-            "desc": "Science-based positive parenting and child psychology masterclasses to raise resilient, emotionally intelligent, and virtuous children."
-          },
-          {
-            "number": "02",
-            "title": "Family Wealth Management & Succession Planning",
-            "desc": "Strategic family financial budgeting, collaborative investments, and generational wealth succession planning."
-          },
-          {
-            "number": "03",
-            "title": "Mental Wellness & Generational Bridge Building",
-            "desc": "Bridging intergenerational communication gaps, nurturing emotional well-being, and building an empathetic home culture."
-          },
-          {
-            "number": "04",
-            "title": "Exclusive Family Bonding Retreats & Cultural Journeys",
-            "desc": "Exclusive experiential family retreats, bonding camps, and cultural journeys to deepen lifelong family memories."
-          }
-        ]
+        "supportTitle": "OUR SUPPORT",
+        "supportItems": [
+          "Family Coaching",
+          "Family Counselling",
+          "Parenting Education",
+          "Communication Development",
+          "Family Well-being",
+          "Intergenerational Understanding"
+        ],
+        "purpose": "To help families build resilient bonds, safe emotional sanctuaries, and homes where every member thrives.",
+        "quote": "A harmonious family is the foundation of a meaningful life."
       }
-    ]
+    ],
+    "synthesis": {
+      "title": "ONE LIFE. THREE DIMENSIONS. ONE HARMONY.",
+      "subtitle": "Couple • Career • Family",
+      "p1": "We cannot compartmentalize life into isolated fragments.",
+      "dimensions": [
+        { "name": "Couple", "desc": "Shapes our emotional fulfillment and inner peace." },
+        { "name": "Career", "desc": "Drives our professional growth and financial stability." },
+        { "name": "Family", "desc": "Provides the foundational bedrock for our life." }
+      ],
+      "mission": "At HDC, we connect these three dimensions to help you see the bigger picture and enact meaningful, lasting transformation.",
+      "callouts": [
+        "Live better.",
+        "Love and understand each other deeper.",
+        "Work with greater clarity and purpose.",
+        "Live in sustainable harmony."
+      ],
+      "badge": "HARMONY IN LIFE",
+      "slogan": "Building Harmony. Transforming Lives."
+    }
   }
 };

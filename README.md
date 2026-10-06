@@ -1,9 +1,9 @@
 # Harmony-Development-Center (HDC)
 មជ្ឈមណ្ឌលអភិវឌ្ឍន៍មនុស្សជាតិ HDC (Harmony Development Center)
 
-## 📌 Motto
-**"One Family, One Harmony"**  
-(បាវចនា HDC ៖ គ្រួសារតែមួយ សុខដុមរមនាតែមួយ)
+## 📌 HDC Slogan
+**"Strong life couples, thriving careers, prosperous families, and harmonious Communities"**  
+(«គូជីវិតរឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា»)
 
 ## 🌟 Core Pillars
 - **គូព្រេងព្រឹទ្ធ (Priceless Couples / Soulmates)**

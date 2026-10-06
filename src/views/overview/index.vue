@@ -104,9 +104,9 @@
           </router-link>
         </div>
         <ul class="purpose-checklist">
-          <li v-for="(point, idx) in t.overview.purpose.points" :key="idx">
-            <div class="bullet-badge">{{ idx + 1 }}</div>
-            <p>{{ point }}</p>
+          <li v-for="(point, idx) in (t.overview.purpose.objectives || t.overview.purpose.points || [])" :key="idx">
+            <div class="bullet-badge">{{ point.number || (idx + 1) }}</div>
+            <p><strong>{{ point.title ? point.title + ': ' : '' }}</strong>{{ point.desc || point }}</p>
           </li>
         </ul>
       </section>
@@ -166,7 +166,7 @@
             <span>{{ lang === 'km' ? 'មើលទំព័រដាច់ដោយឡែក' : 'View Page' }} &rarr;</span>
           </router-link>
         </div>
-        <p class="history-body">{{ t.overview.history.content }}</p>
+        <p class="history-body">{{ t.overview.history.origin ? t.overview.history.origin.p1 : t.overview.history.content }}</p>
         <div class="location-visual-row">
           <div class="loc-badge">
             <strong>{{ lang === 'km' ? '📍 ទីតាំង ១ (Koh Slaket):' : '📍 Location 1 (Koh Slaket):' }}</strong>
@@ -224,11 +224,24 @@
             <span>{{ lang === 'km' ? 'មើលទំព័រដាច់ដោយឡែក' : 'View Page' }} &rarr;</span>
           </router-link>
         </div>
-        <div class="why-grid">
+        <div class="why-grid" :class="{ 'single-item': (t.overview.whyHdc.reasons?.length || 0) <= 1 }">
           <div v-for="(reason, idx) in t.overview.whyHdc.reasons" :key="idx" class="why-card">
-            <div class="why-num">{{ idx + 1 }}</div>
-            <h4>{{ reason.title }}</h4>
-            <p>{{ reason.desc }}</p>
+            <div v-if="(t.overview.whyHdc.reasons?.length || 0) > 1" class="why-num">0{{ idx + 1 }}</div>
+            <h4 v-if="reason.title">{{ reason.title }}</h4>
+            <div class="why-paragraphs-body">
+              <p
+                v-for="(para, pIdx) in getReasonParagraphs(reason)"
+                :key="pIdx"
+                class="why-body-para"
+                :class="{
+                  'lead-para': pIdx === 0,
+                  'pillar-para': para.includes('Couple • Career • Family'),
+                  'slogan-para': para.includes('Harmony in Life') || para.includes('ភាពសុខដុមរមនាក្នុងជីវិត')
+                }"
+              >
+                {{ para }}
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -267,6 +280,16 @@ const openLeaderFullScreen = (idx) => {
 
 const closeLeaderFullScreen = () => {
   isLeaderModalOpen.value = false;
+};
+
+const getReasonParagraphs = (reason) => {
+  if (reason?.paragraphs && Array.isArray(reason.paragraphs) && reason.paragraphs.length > 0) {
+    return reason.paragraphs;
+  }
+  if (typeof reason?.desc === 'string') {
+    return reason.desc.split('\n\n').map(p => p.trim()).filter(Boolean);
+  }
+  return [];
 };
 </script>
 
@@ -634,27 +657,67 @@ const closeLeaderFullScreen = () => {
   grid-template-columns: repeat(2, 1fr);
   gap: 14px;
 }
+.why-grid.single-item {
+  grid-template-columns: 1fr;
+}
 .why-card {
-  padding: 16px;
+  padding: 24px 28px;
   background: #f8fafc;
   border: none;
   border-radius: var(--radius-sm);
 }
+.why-grid.single-item .why-card {
+  background: #f8fafc;
+  border: none;
+  box-shadow: 0 2px 12px rgba(8, 59, 102, 0.03);
+}
 .why-num {
   font-weight: 800;
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   color: var(--accent-gold);
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 }
 .why-card h4 {
-  font-size: 0.9rem;
+  font-family: var(--font-khmer-title);
+  font-size: 1.05rem;
   color: var(--primary-blue);
-  margin-bottom: 4px;
+  margin-bottom: 14px;
+  font-weight: 700;
 }
-.why-card p {
-  font-size: 0.82rem;
-  color: var(--text-secondary);
-  line-height: 1.5;
+.why-paragraphs-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.why-card .why-body-para {
+  font-size: 0.95rem;
+  color: #334155;
+  line-height: 1.8;
+  margin: 0;
+  word-break: break-word;
+}
+.why-card .why-body-para.lead-para {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #1e293b;
+  line-height: 1.85;
+}
+.why-card .why-body-para.pillar-para {
+  background: #edf2f7;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  color: #0f172a;
+}
+.why-card .why-body-para.slogan-para {
+  margin-top: 4px;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, rgba(8, 59, 102, 0.05), rgba(212, 175, 55, 0.12));
+  border-radius: 10px;
+  font-weight: 600;
+  color: var(--primary-blue);
+  white-space: pre-line;
+  line-height: 1.7;
 }
 
 @media (max-width: 900px) {

@@ -3,78 +3,210 @@
     <LeftSidebar />
 
     <main class="main-content-pane">
-      <div class="content-box">
-        <div class="breadcrumb-trail">
+      <article class="content-box pillars-main-card">
+        <!-- 1. Breadcrumb Trail -->
+        <nav class="breadcrumb-trail" aria-label="Breadcrumb">
           <router-link to="/">{{ t.nav.home }}</router-link>
-          <span>/</span>
-          <span class="active-crumb">B. {{ t.pillars.title }}</span>
-        </div>
-        <div class="section-title-box" style="margin-top: 10px;">
-          <h1 class="section-main-title">{{ t.pillars.title }}</h1>
-          <p class="section-sub-title">{{ t.pillars.subtitle }}</p>
-        </div>
-      </div>
+          <span class="crumb-sep">/</span>
+          <span class="active-crumb">{{ t.pillars.title }}</span>
+        </nav>
 
-      <!-- Quick Sub-navigation Cards -->
-      <div class="content-box">
-        <div class="sub-nav-grid">
-          <router-link to="/pillars/priceless-couples" class="sub-nav-card">
-            <HeartHandshake size="22" class="card-ico" />
-            <div class="card-info">
-              <strong>{{ lang === 'km' ? '១. គូស្នេហ៍' : '1. Priceless Couples' }}</strong>
-              <small>{{ lang === 'km' ? 'Priceless Couples' : 'Matchmaking & Pre-marital' }}</small>
-            </div>
-          </router-link>
-          <router-link to="/pillars/great-careers" class="sub-nav-card">
-            <Briefcase size="22" class="card-ico" />
-            <div class="card-info">
-              <strong>{{ lang === 'km' ? '២. អាជីពឆ្នើម' : '2. Great Careers' }}</strong>
-              <small>{{ lang === 'km' ? 'Great Careers' : 'Leadership & Executive Skills' }}</small>
-            </div>
-          </router-link>
-          <router-link to="/pillars/wonderful-families" class="sub-nav-card">
-            <HomeIcon size="22" class="card-ico" />
-            <div class="card-info">
-              <strong>{{ lang === 'km' ? '៣. គ្រួសាររុងរឿង' : '3. Wonderful Families' }}</strong>
-              <small>{{ lang === 'km' ? 'Wonderful Families' : 'Parenting & Family Harmony' }}</small>
-            </div>
-          </router-link>
-        </div>
-      </div>
+        <!-- 2. Header Section -->
+        <header class="pillars-header-section">
+          <div class="header-badge">
+            <Sparkles size="14" />
+            <span>{{ lang === 'km' ? 'សសរស្តម្ភស្ថាប័ន' : 'CORE INSTITUTIONAL PILLARS' }}</span>
+          </div>
+          <h1 class="pillars-title">{{ t.pillars.title }}</h1>
+          <p class="pillars-subtitle">{{ t.pillars.subtitle }}</p>
+          <div class="gold-divider"></div>
+        </header>
 
-      <!-- Main Pillars List Overview -->
-      <div class="pillars-detailed-container">
-        <section v-for="item in t.pillars.list" :key="item.id" :id="item.id" class="content-box pillar-section-box">
-          <div class="pillar-overview-layout">
-            <div class="pillar-img-box">
-              <img :src="item.image" :alt="lang === 'km' ? item.titleKhmer : item.titleEng" class="pillar-feature-img" />
-              <div class="pillar-badge-num">{{ item.number }}</div>
+        <!-- 3. Intro Philosophy Hero Box -->
+        <section class="intro-hero-box">
+          <h2 class="intro-heading">{{ t.pillars.introHeading }}</h2>
+          <p class="intro-subtext">{{ t.pillars.introText1 }}</p>
+
+          <!-- 3 Interconnected Pain Points / Realities -->
+          <div class="intro-points-grid">
+            <div class="intro-point-card">
+              <div class="point-icon-wrap couple-accent">
+                <HeartHandshake size="20" />
+              </div>
+              <p>{{ t.pillars.introPoints[0] }}</p>
             </div>
-            <div class="pillar-details">
-              <div class="pillar-title-row">
-                <div>
-                  <h2 class="pillar-title">{{ lang === 'km' ? item.titleKhmer : item.titleEng }}</h2>
-                  <span class="pillar-subtitle">{{ lang === 'km' ? item.titleEng : item.titleKhmer }}</span>
-                </div>
-                <router-link :to="getPillarRoute(item.id)" class="view-detail-btn">
-                  {{ lang === 'km' ? 'មើលទំព័រពេញលេញ' : 'View Page' }} &rarr;
-                </router-link>
+            <div class="intro-point-card">
+              <div class="point-icon-wrap career-accent">
+                <Briefcase size="20" />
               </div>
-              <p class="pillar-desc">{{ item.desc }}</p>
-              
-              <div class="pillar-features-box">
-                <h4>{{ lang === 'km' ? 'ចំណុចលេចធ្លោ និងកម្មវិធីចម្បង៖' : 'Key Highlights & Programs:' }}</h4>
-                <ul class="features-list">
-                  <li v-for="(feat, fIdx) in item.features" :key="fIdx">
-                    <CheckCircle2 size="16" class="check-icon" />
-                    <span>{{ feat }}</span>
-                  </li>
-                </ul>
+              <p>{{ t.pillars.introPoints[1] }}</p>
+            </div>
+            <div class="intro-point-card">
+              <div class="point-icon-wrap family-accent">
+                <HomeIcon size="20" />
               </div>
+              <p>{{ t.pillars.introPoints[2] }}</p>
             </div>
           </div>
+
+          <!-- Mission Narrative -->
+          <div class="intro-mission-box">
+            <p>{{ t.pillars.introMission }}</p>
+          </div>
         </section>
-      </div>
+
+        <!-- 4. The 3 Grand Pillar Cards -->
+        <div class="pillars-cards-list">
+          <section 
+            v-for="item in t.pillars.list" 
+            :key="item.id" 
+            :id="item.id"
+            class="pillar-grand-card"
+          >
+            <!-- Card Top Header -->
+            <div class="pillar-card-top">
+              <div class="pillar-identity">
+                <span class="pillar-number">{{ item.number }}</span>
+                <span class="pillar-tag-badge">{{ item.tag }}</span>
+              </div>
+              <div class="pillar-icon-wrap">
+                <HeartHandshake v-if="item.id === 'couples'" size="22" />
+                <Briefcase v-else-if="item.id === 'careers'" size="22" />
+                <HomeIcon v-else size="22" />
+              </div>
+            </div>
+
+            <!-- Title & Tagline -->
+            <div class="pillar-heading-block">
+              <h2 class="pillar-card-title">
+                {{ item.number }} — {{ item.tag }}
+                <span class="pillar-khmer-sub" v-if="lang === 'km'">({{ item.titleKhmer }})</span>
+              </h2>
+              <div class="pillar-tagline-text">{{ item.tagline }}</div>
+            </div>
+
+            <!-- Philosophy Statement -->
+            <div class="pillar-philosophy-quote">
+              <Quote size="18" class="quote-icon" />
+              <p>“{{ item.philosophy }}”</p>
+            </div>
+
+            <!-- Target Audience Section -->
+            <div class="pillar-audience-section">
+              <h3 class="audience-section-title">
+                <UserCheck size="16" class="section-ico" />
+                <span>{{ item.targetAudienceTitle }}</span>
+              </h3>
+              <ul class="audience-checklist">
+                <li v-for="(point, pIdx) in item.targetAudience" :key="pIdx">
+                  <CheckCircle2 size="15" class="check-ico" />
+                  <span>{{ point }}</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Support Programs Row -->
+            <div class="pillar-support-section">
+              <h3 class="support-section-title">
+                <Sparkles size="15" class="section-ico" />
+                <span>{{ item.supportTitle }}</span>
+              </h3>
+              <div class="support-chips-wrap">
+                <span v-for="(sup, sIdx) in item.supportItems" :key="sIdx" class="support-chip">
+                  {{ sup }}
+                </span>
+              </div>
+            </div>
+
+            <!-- Purpose Box -->
+            <div class="pillar-purpose-box">
+              <div class="purpose-label">{{ lang === 'km' ? 'គោលបំណងរបស់យើង៖' : 'OUR PURPOSE:' }}</div>
+              <p class="purpose-desc">{{ item.purpose }}</p>
+            </div>
+
+            <!-- Closing Quote & CTA -->
+            <div class="pillar-card-footer">
+              <div class="footer-quote-wrap">
+                <span class="closing-quote-text">“{{ item.quote }}”</span>
+              </div>
+              <div class="footer-actions">
+                <button 
+                  @click="openInquiryModal({ title: item.titleKhmer + ' (' + item.tag + ')', type: item.id })" 
+                  class="pillar-inquire-btn"
+                >
+                  <Send size="14" />
+                  <span>{{ lang === 'km' ? 'ចុះឈ្មោះប្រឹក្សា' : 'Consult Now' }}</span>
+                </button>
+                <router-link :to="getPillarRoute(item.id)" class="pillar-detail-link">
+                  <span>{{ lang === 'km' ? 'ព័ត៌មានលម្អិត' : 'View Page' }}</span>
+                  <ArrowRight size="13" />
+                </router-link>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- 5. Synthesis Banner: ONE LIFE. THREE DIMENSIONS. ONE HARMONY. -->
+        <section class="synthesis-grand-banner">
+          <div class="synthesis-header">
+            <span class="synthesis-badge">{{ t.pillars.synthesis.badge }}</span>
+            <h2 class="synthesis-title">{{ t.pillars.synthesis.title }}</h2>
+            <p class="synthesis-sub">{{ t.pillars.synthesis.subtitle }}</p>
+            <p class="synthesis-premise">{{ t.pillars.synthesis.p1 }}</p>
+          </div>
+
+          <!-- 3 Interlocking Dimension Cards -->
+          <div class="synthesis-dimensions-grid">
+            <div 
+              v-for="(dim, dIdx) in t.pillars.synthesis.dimensions" 
+              :key="dIdx" 
+              class="dimension-card"
+            >
+              <div class="dim-top">
+                <span class="dim-index">0{{ dIdx + 1 }}</span>
+                <HeartHandshake v-if="dIdx === 0" size="18" class="dim-icon" />
+                <Briefcase v-else-if="dIdx === 1" size="18" class="dim-icon" />
+                <HomeIcon v-else size="18" class="dim-icon" />
+              </div>
+              <h3 class="dim-name">{{ dim.name }}</h3>
+              <p class="dim-desc">{{ dim.desc }}</p>
+            </div>
+          </div>
+
+          <!-- Synthesis Mission -->
+          <div class="synthesis-mission">
+            <p>{{ t.pillars.synthesis.mission }}</p>
+          </div>
+
+          <!-- 4 Action Callouts -->
+          <div class="synthesis-callouts-grid">
+            <div 
+              v-for="(callout, cIdx) in t.pillars.synthesis.callouts" 
+              :key="cIdx" 
+              class="callout-pill"
+            >
+              <CheckCircle2 size="14" class="callout-icon" />
+              <span>{{ callout }}</span>
+            </div>
+          </div>
+
+          <!-- Synthesis Bottom CTA & Slogan -->
+          <div class="synthesis-footer">
+            <div class="slogan-wrap">
+              <span class="slogan-lead">{{ t.pillars.synthesis.badge }}</span>
+              <h3 class="slogan-text">{{ t.pillars.synthesis.slogan }}</h3>
+            </div>
+            <button 
+              @click="openInquiryModal({ title: 'THREE CORE PILLARS OF A HARMONIOUS LIFE', type: 'pillars' })" 
+              class="synthesis-cta-btn"
+            >
+              <Send size="15" />
+              <span>{{ lang === 'km' ? 'ទាក់ទងមកយើងខ្ញុំ' : 'Connect with HDC' }}</span>
+            </button>
+          </div>
+        </section>
+
+      </article>
     </main>
 
     <RightSidebar />
@@ -85,9 +217,19 @@
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { HeartHandshake, Briefcase, Home as HomeIcon, CheckCircle2 } from 'lucide-vue-next';
+import { 
+  HeartHandshake, 
+  Briefcase, 
+  Home as HomeIcon, 
+  CheckCircle2, 
+  Sparkles, 
+  UserCheck, 
+  Send, 
+  ArrowRight,
+  Quote
+} from 'lucide-vue-next';
 
-const { t, lang } = useLanguage();
+const { t, lang, openInquiryModal } = useLanguage();
 
 const getPillarRoute = (id) => {
   if (id === 'couples') return '/pillars/priceless-couples';
@@ -98,167 +240,639 @@ const getPillarRoute = (id) => {
 </script>
 
 <style scoped>
+.pillars-main-card {
+  padding: 30px 34px 44px;
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  border: none;
+  box-shadow: 0 4px 20px rgba(0, 45, 92, 0.04);
+}
+
+/* Breadcrumb */
 .breadcrumb-trail {
   display: flex;
+  align-items: center;
   gap: 8px;
-  font-size: 0.8rem;
-  color: var(--text-muted);
+  font-size: 0.82rem;
+  color: #64748b;
+  margin-bottom: 18px;
 }
 .breadcrumb-trail a {
   color: var(--primary-blue);
   font-weight: 600;
+  text-decoration: none;
+}
+.crumb-sep {
+  color: #cbd5e1;
 }
 .active-crumb {
   color: var(--accent-red);
   font-weight: 600;
 }
-.sub-nav-grid {
+
+/* Header Section */
+.pillars-header-section {
+  margin-bottom: 24px;
+}
+.header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f0f7ff;
+  color: var(--primary-blue);
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  border: none;
+}
+.pillars-title {
+  font-family: var(--font-khmer-title);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin: 0 0 6px 0;
+  line-height: 1.35;
+}
+.pillars-subtitle {
+  font-size: 0.95rem;
+  color: #64748b;
+  margin: 0 0 14px 0;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.gold-divider {
+  height: 2px;
+  background: linear-gradient(90deg, #d4af37 0%, rgba(212, 175, 55, 0.25) 75%, transparent 100%);
+  width: 100%;
+}
+
+/* Intro Philosophy Hero Box */
+.intro-hero-box {
+  background: #f8fafc;
+  border-radius: 14px;
+  padding: 24px 26px;
+  margin-bottom: 28px;
+  border: none;
+}
+.intro-heading {
+  font-family: var(--font-khmer-title);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin: 0 0 8px 0;
+  line-height: 1.4;
+}
+.intro-subtext {
+  font-size: 0.96rem;
+  color: #475569;
+  margin: 0 0 18px 0;
+  font-weight: 500;
+}
+.intro-points-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 14px;
+  margin-bottom: 18px;
 }
-.sub-nav-card {
+.intro-point-card {
+  background: #ffffff;
+  padding: 16px 18px;
+  border-radius: 10px;
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.point-icon-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.point-icon-wrap.couple-accent {
+  background: #fee2e2;
+  color: #dc2626;
+}
+.point-icon-wrap.career-accent {
+  background: #fef3c7;
+  color: #d97706;
+}
+.point-icon-wrap.family-accent {
+  background: #dbeafe;
+  color: #2563eb;
+}
+.intro-point-card p {
+  font-size: 0.88rem;
+  color: #334155;
+  line-height: 1.6;
+  margin: 0;
+}
+.intro-mission-box {
+  background: #edf5fe;
+  padding: 16px 20px;
+  border-radius: 10px;
+  border: none;
+}
+.intro-mission-box p {
+  font-size: 0.92rem;
+  color: var(--primary-blue);
+  line-height: 1.75;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* 4. Grand Pillar Cards */
+.pillars-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+.pillar-grand-card {
+  background: #f8fafc;
+  border-radius: 14px;
+  border: none;
+  padding: 26px 28px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+  transition: all var(--transition-fast);
+  display: flex;
+  flex-direction: column;
+}
+.pillar-grand-card:hover {
+  background: #edf5fe;
+  box-shadow: 0 6px 20px rgba(8, 59, 102, 0.08);
+  transform: translateY(-2px);
+}
+.pillar-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.pillar-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pillar-number {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--accent-gold);
+  line-height: 1;
+}
+.pillar-tag-badge {
+  background: #e2e8f0;
+  color: var(--primary-blue);
+  padding: 3px 10px;
+  border-radius: 5px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  border: none;
+}
+.pillar-icon-wrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #e0edfa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-blue);
+  transition: all var(--transition-fast);
+}
+.pillar-grand-card:hover .pillar-icon-wrap {
+  background: var(--primary-blue);
+  color: #ffffff;
+}
+.pillar-heading-block {
+  margin-bottom: 14px;
+}
+.pillar-card-title {
+  font-family: var(--font-khmer-title);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin: 0 0 6px 0;
+  line-height: 1.35;
+}
+.pillar-khmer-sub {
+  font-weight: 600;
+  color: #64748b;
+  font-size: 1.05rem;
+}
+.pillar-tagline-text {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #a31d1d;
+  line-height: 1.5;
+}
+.pillar-philosophy-quote {
+  background: #ffffff;
+  padding: 14px 18px;
+  border-radius: 10px;
+  border: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+.quote-icon {
+  color: var(--accent-gold);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.pillar-philosophy-quote p {
+  font-size: 0.92rem;
+  color: #334155;
+  line-height: 1.7;
+  margin: 0;
+  font-style: italic;
+}
+
+/* Target Audience */
+.pillar-audience-section {
+  margin-bottom: 18px;
+}
+.audience-section-title,
+.support-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin: 0 0 10px 0;
+}
+.section-ico {
+  color: #0284c7;
+  flex-shrink: 0;
+}
+.audience-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 16px;
+}
+.audience-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: #475569;
+  line-height: 1.5;
+}
+.check-ico {
+  color: #16a34a;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* Support Chips */
+.pillar-support-section {
+  margin-bottom: 18px;
+}
+.support-chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.support-chip {
+  display: inline-block;
+  background: #ffffff;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: none;
+  font-size: 0.82rem;
+  color: #334155;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+.pillar-grand-card:hover .support-chip {
+  background: #ffffff;
+  color: var(--primary-blue);
+}
+
+/* Purpose Box */
+.pillar-purpose-box {
+  background: #eff6ff;
+  border-radius: 10px;
+  padding: 12px 16px;
+  border: none;
+  margin-bottom: 18px;
+}
+.purpose-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+.purpose-desc {
+  font-size: 0.9rem;
+  color: #1e293b;
+  line-height: 1.6;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Card Footer */
+.pillar-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 14px;
+  border-top: none;
+  margin-top: auto;
+}
+.footer-quote-wrap {
+  flex: 1;
+  min-width: 240px;
+}
+.closing-quote-text {
+  font-size: 0.88rem;
+  font-style: italic;
+  font-weight: 600;
+  color: #64748b;
+}
+.footer-actions {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 14px 16px;
-  background: #f8fafc;
+}
+.pillar-inquire-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--primary-blue);
+  color: #ffffff;
   border: none;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.pillar-inquire-btn:hover {
+  background: var(--accent-gold);
+  color: var(--primary-dark);
+  transform: translateY(-1px);
+}
+.pillar-detail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #475569;
+  text-decoration: none;
+  padding: 8px 12px;
   border-radius: var(--radius-sm);
   transition: all var(--transition-fast);
 }
-.sub-nav-card:hover {
-  background: #ffffff;
-  border-color: var(--accent-gold);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-sm);
-}
-.sub-nav-card .card-ico {
-  color: var(--accent-gold);
-  flex-shrink: 0;
-}
-.sub-nav-card .card-info {
-  display: flex;
-  flex-direction: column;
-}
-.sub-nav-card .card-info strong {
-  font-size: 0.88rem;
+.pillar-detail-link:hover {
   color: var(--primary-blue);
+  background: #e2e8f0;
 }
-.sub-nav-card .card-info small {
-  font-size: 0.75rem;
-  color: var(--text-muted);
+
+/* 5. Synthesis Grand Banner */
+.synthesis-grand-banner {
+  background: linear-gradient(135deg, var(--primary-blue) 0%, #062645 100%);
+  border-radius: 16px;
+  border: none;
+  padding: 32px 34px;
+  color: #ffffff;
+  box-shadow: 0 6px 24px rgba(8, 59, 102, 0.16);
 }
-.pillars-detailed-container {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+.synthesis-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 26px auto;
 }
-.pillar-overview-layout {
-  display: flex;
-  gap: 24px;
-}
-.pillar-img-box {
-  width: 260px;
-  flex-shrink: 0;
-  position: relative;
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  height: 200px;
-}
-.pillar-feature-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.pillar-badge-num {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  background: var(--primary-blue);
-  color: #fff;
-  font-weight: 800;
-  font-size: 0.85rem;
-  padding: 4px 10px;
-  border-radius: 4px;
+.synthesis-badge {
+  display: inline-block;
+  background: rgba(212, 175, 55, 0.18);
+  color: var(--accent-gold);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  margin-bottom: 10px;
   border: none;
 }
-.pillar-details {
-  flex: 1;
+.synthesis-title {
+  font-family: var(--font-khmer-title);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--accent-gold);
+  margin: 0 0 6px 0;
+  line-height: 1.35;
+  letter-spacing: 0.5px;
 }
-.pillar-title-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 10px;
+.synthesis-sub {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  margin: 0 0 10px 0;
+  letter-spacing: 0.5px;
 }
-.pillar-title {
-  font-size: 1.2rem;
-  color: var(--primary-blue);
+.synthesis-premise {
+  font-size: 0.95rem;
+  color: #e2e8f0;
+  line-height: 1.6;
   margin: 0;
 }
-.pillar-subtitle {
-  font-size: 0.82rem;
-  color: var(--accent-red);
-  font-weight: 600;
+
+/* Dimensions Grid */
+.synthesis-dimensions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
 }
-.view-detail-btn {
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--accent-gold);
-  text-decoration: none;
-  padding: 6px 12px;
+.dimension-card {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
   border: none;
-  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+  backdrop-filter: blur(8px);
   transition: all var(--transition-fast);
 }
-.view-detail-btn:hover {
-  background: var(--accent-gold);
-  color: #fff;
+.dimension-card:hover {
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateY(-2px);
 }
-.pillar-desc {
-  font-size: 0.92rem;
-  line-height: 1.7;
-  color: var(--text-secondary);
-  margin-bottom: 14px;
+.dim-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
 }
-.pillar-features-box h4 {
+.dim-index {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--accent-gold);
+}
+.dim-icon {
+  color: #93c5fd;
+}
+.dim-name {
+  font-family: var(--font-khmer-title);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 6px 0;
+}
+.dim-desc {
   font-size: 0.88rem;
-  color: var(--primary-blue);
-  margin-bottom: 8px;
+  color: #e2e8f0;
+  line-height: 1.55;
+  margin: 0;
 }
-.features-list {
-  list-style: none;
-  padding: 0;
+
+/* Synthesis Mission */
+.synthesis-mission {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 16px 20px;
+  border: none;
+  margin-bottom: 22px;
+  text-align: center;
+}
+.synthesis-mission p {
+  font-size: 0.95rem;
+  color: #f1f5f9;
+  line-height: 1.7;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Action Callouts Grid */
+.synthesis-callouts-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 28px;
 }
-.features-list li {
+.callout-pill {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.85rem;
-  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.1);
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.84rem;
+  color: #ffffff;
+  font-weight: 600;
 }
-.check-icon {
+.callout-icon {
   color: var(--accent-gold);
   flex-shrink: 0;
 }
 
+/* Synthesis Footer */
+.synthesis-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: none;
+}
+.slogan-lead {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 2px;
+}
+.slogan-text {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+.synthesis-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent-gold);
+  color: var(--primary-dark);
+  border: none;
+  padding: 11px 22px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.synthesis-cta-btn:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
 @media (max-width: 900px) {
-  .sub-nav-grid {
+  .intro-points-grid {
     grid-template-columns: 1fr;
   }
-  .pillar-overview-layout {
+  .audience-checklist {
+    grid-template-columns: 1fr;
+  }
+  .synthesis-dimensions-grid {
+    grid-template-columns: 1fr;
+  }
+  .synthesis-callouts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .pillars-main-card {
+    padding: 20px 16px 30px;
+  }
+  .pillar-grand-card {
+    padding: 18px 16px;
+  }
+  .synthesis-grand-banner {
+    padding: 22px 18px;
+  }
+  .synthesis-callouts-grid {
+    grid-template-columns: 1fr;
+  }
+  .pillar-card-footer {
     flex-direction: column;
+    align-items: flex-start;
   }
-  .pillar-img-box {
+  .footer-actions {
     width: 100%;
-    height: 180px;
+    justify-content: space-between;
   }
-  .features-list {
-    grid-template-columns: 1fr;
+  .synthesis-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .synthesis-cta-btn {
+    width: 100%;
+    justify-content: center;
   }
 }
 </style>

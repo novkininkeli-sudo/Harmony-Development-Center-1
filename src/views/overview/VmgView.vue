@@ -256,7 +256,7 @@ const vmgItems = computed(() => {
   padding: 24px 26px;
   background: #f8fafc;
   border-radius: 12px;
-  border: 1px solid #eef2f6;
+  border: none;
   transition: all var(--transition-fast);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
   display: flex;
@@ -267,7 +267,6 @@ const vmgItems = computed(() => {
   background: #edf5fe;
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(8, 59, 102, 0.08);
-  border-color: #dbeafe;
 }
 
 .why-card-top {
@@ -344,8 +343,8 @@ const vmgItems = computed(() => {
   flex-wrap: wrap;
   gap: 8px;
   margin-top: auto;
-  padding-top: 10px;
-  border-top: 1px dashed #e2e8f0;
+  padding-top: 14px;
+  border-top: none;
 }
 
 .vmg-chip {
@@ -353,12 +352,13 @@ const vmgItems = computed(() => {
   align-items: center;
   gap: 6px;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  padding: 5px 11px;
+  border: none;
+  padding: 6px 12px;
   border-radius: 6px;
   font-size: 0.82rem;
   color: #475569;
   font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
   transition: all var(--transition-fast);
 }
 
@@ -369,8 +369,8 @@ const vmgItems = computed(() => {
 
 .why-detail-card.vmg-detail-card:hover .vmg-chip {
   background: #ffffff;
-  border-color: #cbd5e1;
   color: var(--primary-blue);
+  box-shadow: 0 2px 6px rgba(8, 59, 102, 0.08);
 }
 
 /* CTA Banner (Matching Why HDC Style) */
@@ -395,8 +395,9 @@ const vmgItems = computed(() => {
 }
 
 .cta-text p {
-  font-size: 0.9rem;
-  opacity: 0.9;
+  color: #e2e8f0 !important;
+  font-size: 0.95rem;
+  opacity: 1;
   margin: 0;
   line-height: 1.5;
 }

@@ -1128,10 +1128,10 @@ html[lang="en"] .ticker-label {
   font-size: 0.8rem;
 }
 
-html[lang="en"] .ticker-motto-badge strong {
+html[lang="en"] .ticker-slogan {
   font-family: var(--font-eng-title);
   letter-spacing: 0.2px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 html[lang="en"] .sidebar-apply-btn,

@@ -3,9 +3,8 @@ export const commonData = {
     "brand": {
       "nameKhmer": "មជ្ឈមណ្ឌលអភិវឌ្ឍន៍មនុស្សជាតិ HDC",
       "nameEng": "HUMAN DEVELOPMENT CENTER (HDC)",
-      "sloganKhmer": "កសាងគូជីវិត លើកស្ទួយអាជីព បង្កើតសុភមង្គលគ្រួសារ",
-      "sloganEng": "Priceless Couples • Great Careers • Wonderful Families",
-      "motto": "Motto of HDC: One Family, One Harmony (បាវចនា HDC ៖ គ្រួសារតែមួយ សុខដុមរមនាតែមួយ)",
+      "sloganKhmer": "«គូជីវិតរឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា»",
+      "sloganEng": "\"Strong life couples, thriving careers, prosperous families, and harmonious Communities\"",
       "hotline": "+855 12 406 896 / +855 15 516 365",
       "email": "ceo@kouprengpret.com",
       "address": "ភូមិដីឥដ្ឋកោះផុស ឃុំដីឥដ្ឋ ស្រុកកៀនស្វាយ ខេត្តកណ្តាល"
@@ -14,7 +13,7 @@ export const commonData = {
       "home": "ទំព័រដើម",
       "overview": "អំពី HDC",
       "pillars": "សសរស្តម្ភទាំង ៣",
-      "revenue": "ប្រភពចំណូលទាំង ៥",
+      "revenue": "សេវាកម្មស្នូលទាំង ៥",
       "merchandise": "ទំនិញ HDC",
       "recognition": "ការទទួលស្គាល់",
       "facilities": "ហេដ្ឋារចនាសម្ព័ន្ធ",
@@ -65,9 +64,8 @@ export const commonData = {
     "brand": {
       "nameKhmer": "មជ្ឈមណ្ឌលអភិវឌ្ឍន៍មនុស្សជាតិ HDC",
       "nameEng": "HUMAN DEVELOPMENT CENTER (HDC)",
-      "sloganKhmer": "កសាងគូជីវិត លើកស្ទួយអាជីព បង្កើតសុភមង្គលគ្រួសារ",
-      "sloganEng": "Priceless Couples • Great Careers • Wonderful Families",
-      "motto": "Motto of HDC: One Family, One Harmony",
+      "sloganKhmer": "«គូជីវិតរឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា»",
+      "sloganEng": "\"Strong life couples, thriving careers, prosperous families, and harmonious Communities\"",
       "hotline": "+855 12 406 896 / 015 516 365",
       "email": "ceo@kouprengpret.com",
       "address": "Dei Eth Koh Phos Village, Dei Eth Commune, Kien Svay District, Kandal Province."
@@ -76,7 +74,7 @@ export const commonData = {
       "home": "Home",
       "overview": "HDC Overview",
       "pillars": "3 Main Pillars",
-      "revenue": "5 Revenue Streams",
+      "revenue": "The Center's 5 Core Services",
       "merchandise": "HDC Merchandise",
       "recognition": "Recognition",
       "facilities": "Facilities",

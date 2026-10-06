@@ -128,16 +128,16 @@
           </router-link>
           <div class="drawer-group-sublinks">
             <router-link to="/services/coaching-counselling" class="drawer-sub-link" @click="onNavClick">
-              <span>{{ lang === 'km' ? '១. ការបង្វឹក និងប្រឹក្សាយោបល់' : '1. Coaching & Counseling' }}</span>
+              <span>{{ lang === 'km' ? '១. ការណែនាំ និងការប្រឹក្សា' : '1. Coaching & Counselling' }}</span>
             </router-link>
             <router-link to="/services/capacity-building" class="drawer-sub-link" @click="onNavClick">
               <span>{{ lang === 'km' ? '២. ការកសាងសមត្ថភាព និងការអប់រំ' : '2. Capacity Building & Education' }}</span>
             </router-link>
             <router-link to="/services/matchmaking" class="drawer-sub-link" @click="onNavClick">
-              <span>{{ lang === 'km' ? '៣. ការផ្គូផ្គង និងរៀបចំទំនាក់ទំនង' : '3. Matchmaking & Relationship Preparation' }}</span>
+              <span>{{ lang === 'km' ? '៣. ការផ្គូផ្គងគូ និងការរៀបចំខ្លួន' : '3. Matchmaking & Relationship Preparation' }}</span>
             </router-link>
             <router-link to="/services/recruitment" class="drawer-sub-link" @click="onNavClick">
-              <span>{{ lang === 'km' ? '៤. ការជ្រើសរើស និងអភិវឌ្ឍទេពកោសល្យ' : '4. Recruitment & Talent Development' }}</span>
+              <span>{{ lang === 'km' ? '៤. ការជ្រើសរើសបុគ្គលិក និងអភិវឌ្ឍ' : '4. Recruitment & Talent Development' }}</span>
             </router-link>
             <router-link to="/services/networking-events" class="drawer-sub-link" @click="onNavClick">
               <span>{{ lang === 'km' ? '៥. បណ្តាញទំនាក់ទំនង និងព្រឹត្តិការណ៍' : '5. Networking & Events' }}</span>
