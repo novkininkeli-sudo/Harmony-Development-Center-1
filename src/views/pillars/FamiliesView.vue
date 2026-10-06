@@ -3,57 +3,88 @@
     <LeftSidebar />
 
     <main class="main-content-pane">
-      <div class="content-box">
-        <div class="breadcrumb-trail">
+      <article class="content-box pillar-detail-page-card">
+        <!-- 1. Breadcrumb Trail -->
+        <nav class="breadcrumb-trail" aria-label="Breadcrumb">
           <router-link to="/">{{ t.nav.home }}</router-link>
-          <span>/</span>
+          <span class="crumb-sep">/</span>
           <router-link to="/pillars">{{ t.pillars.title }}</router-link>
-          <span>/</span>
-          <span class="active-crumb">{{ lang === 'km' ? '៣. ' + currentPillar.titleKhmer : '3. ' + currentPillar.titleEng }}</span>
-        </div>
-        <div class="section-title-box" style="margin-top: 10px;">
-          <h1 class="section-main-title">{{ lang === 'km' ? '៣. ' + currentPillar.titleKhmer + ' (' + currentPillar.titleEng + ')' : '3. ' + currentPillar.titleEng }}</h1>
-          <p class="section-sub-title">{{ lang === 'km' ? 'សសរស្តម្ភទី ៣: ការកសាងគ្រឹះគ្រួសាររឹងមាំ សុភមង្គល និងការអប់រំកូនចៅឱ្យមានគុណធម៌' : 'Pillar 3: Building Resilient Families, Happiness & Virtuous Parenting' }}</p>
-        </div>
-      </div>
+          <span class="crumb-sep">/</span>
+          <span class="active-crumb">{{ item.number }} — {{ item.tag }} ({{ lang === 'km' ? item.titleKhmer : item.titleEng }})</span>
+        </nav>
 
-      <section class="content-box">
-        <div class="pillar-hero-banner">
-          <img :src="currentPillar.image" :alt="lang === 'km' ? currentPillar.titleKhmer : currentPillar.titleEng" class="hero-image" />
-        </div>
-
-        <div class="pillar-details-section">
-          <p class="pillar-intro-text">{{ currentPillar.desc }}</p>
-          <div class="detail-header">
-            <HomeIcon size="20" class="header-icon" />
-            <h3>{{ lang === 'km' ? 'សេវាកម្ម និងកម្មវិធីលម្អិត' : 'Services & Programs' }}</h3>
+        <!-- 2. Header Section -->
+        <header class="pillar-header-section">
+          <div class="header-badge">
+            <HomeIcon size="14" />
+            <span>{{ lang === 'km' ? 'សសរស្តម្ភទី ០៣' : 'PILLAR 03' }}</span>
           </div>
+          <h1 class="pillar-title">{{ item.number }} — {{ item.tag }} <span v-if="lang === 'km'">({{ item.titleKhmer }})</span></h1>
+          <div class="pillar-tagline">{{ item.tagline }}</div>
+          <div class="gold-divider"></div>
+        </header>
 
-          <div class="programs-cards-grid">
-            <div v-for="(item, idx) in programsList" :key="idx" class="program-card">
-              <div class="program-card-top">
-                <span class="program-index">{{ item.number || ('0' + (idx + 1)) }}</span>
-                <div class="program-icon-wrap">
-                  <CheckCircle2 size="18" class="program-check-icon" />
-                </div>
-              </div>
-              <h4>{{ item.title }}</h4>
-              <p>{{ item.desc }}</p>
+        <!-- 3. Philosophy Quote Box -->
+        <div class="philosophy-quote-box">
+          <Quote size="22" class="quote-ico" />
+          <p>“{{ item.philosophy }}”</p>
+        </div>
+
+        <!-- 4. Target Audience (HDC ជួយអ្នកដែលកំពុង៖) -->
+        <section class="detail-section-block">
+          <div class="section-title-wrap">
+            <UserCheck size="18" class="title-ico" />
+            <h3 class="section-title">{{ item.targetAudienceTitle }}</h3>
+          </div>
+          <ul class="audience-grid">
+            <li v-for="(point, idx) in item.targetAudience" :key="idx" class="audience-item">
+              <CheckCircle2 size="16" class="check-ico" />
+              <span>{{ point }}</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 5. OUR SUPPORT Programs -->
+        <section class="detail-section-block">
+          <div class="section-title-wrap">
+            <Sparkles size="18" class="title-ico" />
+            <h3 class="section-title">{{ item.supportTitle }}</h3>
+          </div>
+          <div class="support-chips-grid">
+            <div v-for="(sup, idx) in item.supportItems" :key="idx" class="support-card">
+              <span class="sup-index">0{{ idx + 1 }}</span>
+              <span class="sup-name">{{ sup }}</span>
             </div>
           </div>
+        </section>
 
-          <div class="pillar-cta-box">
-            <div class="cta-info">
-              <h4>{{ lang === 'km' ? 'ចង់បង្កើតសុភមង្គល និងដោះស្រាយបញ្ហាគ្រួសារ?' : 'Want to Nurture Family Harmony & Parenting Skills?' }}</h4>
-              <p>{{ lang === 'km' ? 'ចុះឈ្មោះដើម្បីទទួលបានការប្រឹក្សា និងចូលរៀនវគ្គឪពុកម្តាយឆ្នើម' : 'Register today for family counseling and parenting workshops' }}</p>
-            </div>
-            <button @click="openInquiryModal({ title: currentPillar.titleKhmer, type: 'families' })" class="cta-button">
-              <Send size="16" />
-              <span>{{ lang === 'km' ? 'ចុះឈ្មោះប្រឹក្សា' : 'Consult Now' }}</span>
-            </button>
-          </div>
+        <!-- 6. Purpose Box -->
+        <div class="purpose-highlight-box">
+          <div class="purpose-title">{{ lang === 'km' ? 'គោលបំណងរបស់យើង៖' : 'OUR PURPOSE:' }}</div>
+          <p class="purpose-statement">{{ item.purpose }}</p>
         </div>
-      </section>
+
+        <!-- 7. Closing Quote & CTA -->
+        <div class="pillar-cta-banner">
+          <div class="cta-content">
+            <span class="cta-lead">{{ lang === 'km' ? 'ពាក្យស្លោកគន្លឹះ' : 'CORE INSPIRATION' }}</span>
+            <h3 class="cta-quote">“{{ item.quote }}”</h3>
+            <p>{{ lang === 'km' ? 'ទាក់ទងមក HDC ថ្ងៃនេះ ដើម្បីទទួលបានការពិគ្រោះ និងការគាំទ្រដល់សុខុមាលភាពគ្រួសារ' : 'Connect with HDC today for family coaching, parenting education, and harmonious living programs' }}</p>
+          </div>
+          <button @click="openInquiryModal({ title: item.titleKhmer + ' (' + item.tag + ')', type: 'families' })" class="cta-btn">
+            <Send size="15" />
+            <span>{{ lang === 'km' ? 'ចុះឈ្មោះប្រឹក្សា' : 'Book Consultation' }}</span>
+          </button>
+        </div>
+
+        <!-- Return Link to All Pillars -->
+        <div class="return-all-wrap">
+          <router-link to="/pillars" class="return-link">
+            &larr; {{ lang === 'km' ? 'ត្រឡប់ទៅមើលសសរស្តម្ភទាំង ៣ ទាំងអស់' : 'Back to All 3 Core Pillars' }}
+          </router-link>
+        </div>
+
+      </article>
     </main>
 
     <RightSidebar />
@@ -65,196 +96,287 @@ import { computed } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { Home as HomeIcon, Send, CheckCircle2 } from 'lucide-vue-next';
+import { Home as HomeIcon, CheckCircle2, UserCheck, Sparkles, Send, Quote } from 'lucide-vue-next';
 
 const { t, lang, openInquiryModal } = useLanguage();
 
-const currentPillar = computed(() => {
+const item = computed(() => {
   return t.value.pillars.list.find(p => p.id === 'families') || t.value.pillars.list[2];
-});
-
-const programsList = computed(() => {
-  if (currentPillar.value && currentPillar.value.detailedPrograms && currentPillar.value.detailedPrograms.length) {
-    return currentPillar.value.detailedPrograms;
-  }
-  return (currentPillar.value?.features || []).map((f, i) => ({
-    number: '0' + (i + 1),
-    title: f,
-    desc: lang.value === 'km' 
-      ? 'កម្មវិធីអភិវឌ្ឍន៍សុភមង្គលគ្រួសារ និងការដោះស្រាយបញ្ហាជីវិតប្តីប្រពន្ធ' 
-      : 'Family development masterclasses and inter-generational communication'
-  }));
 });
 </script>
 
 <style scoped>
+.pillar-detail-page-card {
+  padding: 30px 34px 44px;
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  border: none;
+  box-shadow: 0 4px 20px rgba(0, 45, 92, 0.04);
+}
+
 .breadcrumb-trail {
   display: flex;
+  align-items: center;
   gap: 8px;
-  font-size: 0.8rem;
-  color: var(--text-muted);
+  font-size: 0.82rem;
+  color: #64748b;
+  margin-bottom: 18px;
 }
 .breadcrumb-trail a {
   color: var(--primary-blue);
   font-weight: 600;
+  text-decoration: none;
+}
+.crumb-sep {
+  color: #cbd5e1;
 }
 .active-crumb {
   color: var(--accent-red);
   font-weight: 600;
 }
-.pillar-hero-banner {
-  position: relative;
-  height: 300px;
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  margin-bottom: 24px;
-  border: 1px solid var(--border-color);
-}
-.hero-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.pillar-intro-text {
-  font-size: 0.98rem;
-  line-height: 1.6;
-  color: var(--text-color);
-  margin-bottom: 24px;
-  background: var(--bg-hover);
-  padding: 14px 18px;
-  border-radius: var(--radius-sm);
-  border-left: 4px solid var(--accent-gold);
-}
 
-.detail-header {
-  display: flex;
+.pillar-header-section {
+  margin-bottom: 24px;
+}
+.header-badge {
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 16px;
-  color: var(--primary-blue);
-}
-
-.detail-header h3 {
-  font-size: 1.1rem;
+  gap: 6px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 0.74rem;
   font-weight: 700;
-  margin: 0;
-  color: var(--primary-blue);
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  border: none;
+}
+.pillar-title {
   font-family: var(--font-khmer-title);
-}
-
-.header-icon {
+  font-size: 1.45rem;
+  font-weight: 700;
   color: var(--primary-blue);
+  margin: 0 0 6px 0;
+  line-height: 1.35;
+}
+.pillar-tagline {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #a31d1d;
+  margin: 0 0 14px 0;
+  line-height: 1.5;
+}
+.gold-divider {
+  height: 2px;
+  background: linear-gradient(90deg, #d4af37 0%, rgba(212, 175, 55, 0.25) 75%, transparent 100%);
+  width: 100%;
 }
 
-.programs-cards-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  margin-bottom: 24px;
-}
-
-.program-card {
-  padding: 22px;
+.philosophy-quote-box {
   background: #f8fafc;
+  padding: 20px 24px;
   border-radius: 12px;
   border: none;
-  transition: all var(--transition-fast);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
   display: flex;
-  flex-direction: column;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 28px;
 }
-
-.program-card:hover {
-  background: #edf5fe;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(8, 59, 102, 0.08);
-}
-
-.program-card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 14px;
-}
-
-.program-index {
-  font-size: 1.35rem;
-  font-weight: 800;
+.quote-ico {
   color: var(--accent-gold);
-  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 2px;
 }
-
-.program-icon-wrap {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  background: #e0edfa;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--primary-blue);
-}
-
-.program-card h4 {
-  font-family: var(--font-khmer-title);
-  font-size: 1.02rem;
-  font-weight: 700;
-  color: var(--primary-blue);
-  margin-bottom: 8px;
-  line-height: 1.45;
-}
-
-.program-card p {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  line-height: 1.65;
-  margin: 0;
-}
-
-.pillar-cta-box {
-  margin-top: 24px;
-  padding: 20px 24px;
-  background: #eff6ff;
-  border: none;
-  border-radius: var(--radius-sm);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-.cta-info h4 {
+.philosophy-quote-box p {
   font-size: 0.98rem;
-  color: var(--primary-blue);
-  margin-bottom: 4px;
-}
-.cta-info p {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
+  line-height: 1.8;
+  color: #334155;
   margin: 0;
+  font-style: italic;
+  font-weight: 500;
 }
-.cta-button {
+
+.detail-section-block {
+  margin-bottom: 28px;
+}
+.section-title-wrap {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 20px;
-  background: var(--accent-red);
+  margin-bottom: 14px;
+}
+.title-ico {
+  color: #0284c7;
+}
+.section-title {
+  font-family: var(--font-khmer-title);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin: 0;
+}
+
+.audience-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 18px;
+}
+.audience-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.92rem;
+  color: #475569;
+  line-height: 1.55;
+}
+.check-ico {
+  color: #16a34a;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.support-chips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 14px;
+}
+.support-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: none;
+  transition: all var(--transition-fast);
+}
+.support-card:hover {
+  background: #edf5fe;
+}
+.sup-index {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--accent-gold);
+}
+.sup-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary-blue);
+}
+
+.purpose-highlight-box {
+  background: #edf5fe;
+  padding: 18px 22px;
+  border-radius: 12px;
+  border: none;
+  margin-bottom: 28px;
+}
+.purpose-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--accent-gold);
+  letter-spacing: 0.6px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+.purpose-statement {
+  font-size: 0.96rem;
+  color: #1e293b;
+  line-height: 1.7;
+  margin: 0;
+  font-weight: 500;
+}
+
+.pillar-cta-banner {
+  padding: 24px 28px;
+  background: linear-gradient(135deg, var(--primary-blue), #062645);
+  border-radius: 14px;
+  border: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   color: #fff;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 16px rgba(8, 59, 102, 0.12);
+}
+.cta-lead {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 4px;
+}
+.cta-quote {
+  font-family: var(--font-khmer-title);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 6px 0;
+}
+.cta-content p {
+  font-size: 0.92rem;
+  color: #e2e8f0;
+  margin: 0;
+  line-height: 1.5;
+}
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  background: var(--accent-gold);
+  color: var(--primary-dark);
   border: none;
   border-radius: var(--radius-sm);
-  font-weight: 600;
-  font-size: 0.85rem;
+  font-weight: 700;
+  font-size: 0.9rem;
   cursor: pointer;
-  transition: opacity var(--transition-fast);
+  transition: all var(--transition-fast);
+  white-space: nowrap;
 }
-.cta-button:hover {
-  opacity: 0.9;
+.cta-btn:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.return-all-wrap {
+  text-align: center;
+  padding-top: 10px;
+}
+.return-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary-blue);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+.return-link:hover {
+  color: var(--accent-gold);
 }
 
 @media (max-width: 768px) {
-  .programs-cards-grid {
+  .pillar-detail-page-card {
+    padding: 20px 16px 30px;
+  }
+  .audience-grid,
+  .support-chips-grid {
     grid-template-columns: 1fr;
+  }
+  .pillar-cta-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .cta-btn {
+    width: 100%;
+    justify-content: center;
   }
 }
 </style>

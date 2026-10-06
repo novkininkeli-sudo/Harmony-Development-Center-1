@@ -13,16 +13,30 @@
           <div class="why-header-line"></div>
         </header>
 
-        <div class="why-cards-grid">
+        <div class="why-cards-grid" :class="{ 'is-single-card': (t.overview.whyHdc.reasons?.length || 0) <= 1 }">
           <div v-for="(reason, idx) in t.overview.whyHdc.reasons" :key="idx" class="why-detail-card">
-            <div class="why-card-top">
+            <div v-if="(t.overview.whyHdc.reasons?.length || 0) > 1" class="why-card-top">
               <span class="why-index">0{{ idx + 1 }}</span>
               <div class="why-icon-wrap">
                 <CheckCircle2 size="18" class="why-check" />
               </div>
             </div>
-            <h4>{{ reason.title }}</h4>
-            <p>{{ reason.desc }}</p>
+            <h4 v-if="reason.title">{{ reason.title }}</h4>
+
+            <div class="why-paragraphs-wrapper">
+              <p
+                v-for="(para, pIdx) in getReasonParagraphs(reason)"
+                :key="pIdx"
+                class="why-body-para"
+                :class="{
+                  'lead-para': pIdx === 0,
+                  'pillar-para': para.includes('Couple • Career • Family'),
+                  'slogan-para': para.includes('Harmony in Life') || para.includes('ភាពសុខដុមរមនាក្នុងជីវិត')
+                }"
+              >
+                {{ para }}
+              </p>
+            </div>
           </div>
         </div>
 
@@ -49,6 +63,16 @@ import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { CheckCircle2 } from 'lucide-vue-next';
 
 const { t, lang } = useLanguage();
+
+const getReasonParagraphs = (reason) => {
+  if (reason?.paragraphs && Array.isArray(reason.paragraphs) && reason.paragraphs.length > 0) {
+    return reason.paragraphs;
+  }
+  if (typeof reason?.desc === 'string') {
+    return reason.desc.split('\n\n').map(p => p.trim()).filter(Boolean);
+  }
+  return [];
+};
 </script>
 
 <style scoped>
@@ -91,38 +115,48 @@ const { t, lang } = useLanguage();
   gap: 16px;
 }
 
+.why-cards-grid.is-single-card {
+  grid-template-columns: 1fr;
+}
+
 .why-detail-card {
-  padding: 22px;
+  padding: 28px 32px;
   background: #f8fafc;
-  border-radius: 12px;
+  border-radius: 14px;
   border: none;
   transition: all var(--transition-fast);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+}
+
+.why-cards-grid.is-single-card .why-detail-card {
+  padding: 32px 36px;
+  background: #f8fafc;
+  border: none;
+  box-shadow: 0 4px 18px rgba(8, 59, 102, 0.03);
 }
 
 .why-detail-card:hover {
-  background: #edf5fe;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(8, 59, 102, 0.08);
+  background: #f1f5f9;
+  box-shadow: 0 8px 24px rgba(8, 59, 102, 0.06);
 }
 
 .why-card-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 
 .why-index {
-  font-size: 1.3rem;
+  font-size: 1.35rem;
   font-weight: 800;
   color: var(--accent-gold);
 }
 
 .why-icon-wrap {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
   background: #e0edfa;
   display: flex;
   align-items: center;
@@ -131,43 +165,80 @@ const { t, lang } = useLanguage();
 }
 
 .why-detail-card h4 {
-  font-size: 1.02rem;
+  font-family: var(--font-khmer-title);
+  font-size: 1.15rem;
   font-weight: 700;
   color: var(--primary-blue);
-  margin-bottom: 6px;
-  line-height: 1.4;
+  margin-bottom: 16px;
+  line-height: 1.45;
 }
 
-.why-detail-card p {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  line-height: 1.65;
+.why-paragraphs-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.why-body-para {
+  font-size: 0.98rem;
+  color: #334155;
+  line-height: 1.85;
   margin: 0;
+  word-break: break-word;
+}
+
+.why-body-para.lead-para {
+  font-size: 1.04rem;
+  font-weight: 500;
+  color: #1e293b;
+  line-height: 1.9;
+}
+
+.why-body-para.pillar-para {
+  background: #edf2f7;
+  padding: 14px 18px;
+  border-radius: 10px;
+  color: #0f172a;
+  font-weight: 500;
+}
+
+.why-body-para.slogan-para {
+  margin-top: 6px;
+  padding: 18px 22px;
+  background: linear-gradient(135deg, rgba(8, 59, 102, 0.05), rgba(212, 175, 55, 0.12));
+  border-radius: 12px;
+  font-weight: 600;
+  color: var(--primary-blue);
+  white-space: pre-line;
+  line-height: 1.75;
 }
 
 .why-cta-banner {
-  margin-top: 28px;
-  padding: 22px 26px;
+  margin-top: 32px;
+  padding: 24px 28px;
   background: linear-gradient(135deg, var(--primary-blue), #062645);
   border-radius: 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  color: #fff;
+  color: #ffffff;
   flex-wrap: wrap;
   gap: 16px;
 }
 
 .cta-text h3 {
-  font-size: 1.1rem;
-  margin-bottom: 4px;
+  font-size: 1.15rem;
+  margin-bottom: 6px;
   color: var(--accent-gold);
+  font-weight: 700;
 }
 
 .cta-text p {
-  font-size: 0.9rem;
-  opacity: 0.9;
+  color: #e2e8f0 !important;
+  font-size: 0.95rem;
+  opacity: 1;
   margin: 0;
+  line-height: 1.5;
 }
 
 .why-cta-button {

@@ -32,7 +32,7 @@
                 <div 
                   class="centered-photo-frame"
                   @click="openFullScreen(idx)"
-                  :title="lang === 'km' ? 'ចុចដើម្បីមើលពេញអេក្រង់' : 'Click to View Full Screen'"
+                  :title="lang === 'km' ? 'ចុចដើម្បីមើលព័ត៌មានលម្អិត' : 'Click to View Profile'"
                   role="button"
                   tabindex="0"
                   @keydown.enter="openFullScreen(idx)"
@@ -40,23 +40,10 @@
                 >
                   <img :src="getMemberImage(idx, member.image)" :alt="member.name" class="centered-photo-img" />
 
-                  <!-- Permanent Floating Full Screen Badge -->
-                  <button 
-                    type="button" 
-                    class="photo-fullscreen-trigger" 
-                    @click.stop="openFullScreen(idx)"
-                    :title="lang === 'km' ? 'ពង្រីកពេញអេក្រង់' : 'View Full Screen'"
-                  >
-                    <Maximize2 :size="14" />
-                    <span>{{ lang === 'km' ? 'ពេញអេក្រង់' : 'Full Screen' }}</span>
-                  </button>
-
-                  <!-- Hover Expand Overlay -->
-                  <div class="photo-expand-overlay">
-                    <div class="expand-icon-badge">
-                      <Maximize2 :size="24" />
-                    </div>
-                    <span class="expand-label">{{ lang === 'km' ? 'ចុចដើម្បីមើលពេញអេក្រង់' : 'Click to View Full Screen' }}</span>
+                  <!-- Elegant Hover Action Pill -->
+                  <div class="photo-hover-pill">
+                    <Eye :size="16" />
+                    <span>{{ lang === 'km' ? 'មើលព័ត៌មានលម្អិត' : 'View Profile' }}</span>
                   </div>
                 </div>
 
@@ -98,7 +85,7 @@ import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import LeaderPhotoModal from '../../components/common/LeaderPhotoModal.vue';
-import { Maximize2 } from 'lucide-vue-next';
+import { Eye } from 'lucide-vue-next';
 
 import member1Img from '../../assets/members/1.jpg';
 import member2Img from '../../assets/members/2.png';
@@ -257,79 +244,32 @@ const getPosPillClass = (idx) => {
   transform: scale(1.025);
 }
 
-/* Floating Full Screen Trigger Badge */
-.photo-fullscreen-trigger {
+/* Elegant Hover Action Pill */
+.photo-hover-pill {
   position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 5;
+  bottom: 20px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  background: rgba(15, 23, 42, 0.78);
+  gap: 8px;
+  background: rgba(8, 59, 102, 0.9);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.22s ease;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-}
-
-.photo-fullscreen-trigger:hover {
-  background: #2563eb;
-  border-color: #60a5fa;
-  transform: scale(1.05);
-}
-
-/* Hover Expand Overlay */
-.photo-expand-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.05) 0%, rgba(15, 23, 42, 0.65) 100%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transform: translateY(8px);
+  transition: all 0.25s ease;
   pointer-events: none;
 }
 
-.centered-photo-frame:hover .photo-expand-overlay {
+.centered-photo-frame:hover .photo-hover-pill {
   opacity: 1;
-}
-
-.expand-icon-badge {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.95);
-  color: var(--primary-blue);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-  transform: scale(0.9);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.centered-photo-frame:hover .expand-icon-badge {
-  transform: scale(1);
-}
-
-.expand-label {
-  color: #ffffff;
-  font-size: 0.88rem;
-  font-weight: 600;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
-  letter-spacing: 0.02em;
+  transform: translateY(0);
 }
 
 /* Centered Text Elements (No Footer Below) */

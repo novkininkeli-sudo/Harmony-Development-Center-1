@@ -101,15 +101,15 @@
         <!-- 4. B. 5 Main Core Services -->
         <li class="nav-item has-dropdown">
           <router-link to="/services" class="nav-link" @click="closeMobile">
-            <span>{{ lang === 'km' ? 'សេវាកម្មស្នូលទាំង ៥' : 'Core Services' }}</span>
+            <span>{{ lang === 'km' ? 'សេវាកម្មស្នូលទាំង ៥' : '5 Core Services' }}</span>
             <ChevronDown size="13" />
           </router-link>
           <ul class="dropdown-menu">
-            <li><router-link to="/services/coaching-counselling" class="dropdown-item" @click="closeMobile"><span>1. Coaching & Counseling (ការបង្វឹក និងប្រឹក្សា)</span><ChevronRight size="12" /></router-link></li>
-            <li><router-link to="/services/capacity-building" class="dropdown-item" @click="closeMobile"><span>2. Capacity Building & Education (កសាងសមត្ថភាព)</span><ChevronRight size="12" /></router-link></li>
-            <li><router-link to="/services/matchmaking" class="dropdown-item" @click="closeMobile"><span>3. Matchmaking & Preparation (ការផ្គូផ្គងដៃគូ)</span><ChevronRight size="12" /></router-link></li>
-            <li><router-link to="/services/recruitment" class="dropdown-item" @click="closeMobile"><span>4. Recruitment & Talent Development (ជ្រើសរើសបុគ្គលិក)</span><ChevronRight size="12" /></router-link></li>
-            <li><router-link to="/services/networking-events" class="dropdown-item" @click="closeMobile"><span>5. Networking & Events (បណ្តាញទំនាក់ទំនង)</span><ChevronRight size="12" /></router-link></li>
+            <li><router-link to="/services/coaching-counselling" class="dropdown-item" @click="closeMobile"><span>{{ lang === 'km' ? '១. ការណែនាំ និងការប្រឹក្សា (Coaching & Counselling)' : '1. Coaching & Counselling' }}</span><ChevronRight size="12" /></router-link></li>
+            <li><router-link to="/services/capacity-building" class="dropdown-item" @click="closeMobile"><span>{{ lang === 'km' ? '២. ការកសាងសមត្ថភាព និងការអប់រំ (Capacity Building & Education)' : '2. Capacity Building & Education' }}</span><ChevronRight size="12" /></router-link></li>
+            <li><router-link to="/services/matchmaking" class="dropdown-item" @click="closeMobile"><span>{{ lang === 'km' ? '៣. ការផ្គូផ្គងគូ និងការរៀបចំខ្លួន (Matchmaking & Relationship Preparation)' : '3. Matchmaking & Relationship Preparation' }}</span><ChevronRight size="12" /></router-link></li>
+            <li><router-link to="/services/recruitment" class="dropdown-item" @click="closeMobile"><span>{{ lang === 'km' ? '៤. ការជ្រើសរើសបុគ្គលិក និងអភិវឌ្ឍទេពកោសល្យ (Recruitment & Talent Development)' : '4. Recruitment & Talent Development' }}</span><ChevronRight size="12" /></router-link></li>
+            <li><router-link to="/services/networking-events" class="dropdown-item" @click="closeMobile"><span>{{ lang === 'km' ? '៥. បណ្តាញទំនាក់ទំនង និងព្រឹត្តិការណ៍ (Networking & Events)' : '5. Networking & Events' }}</span><ChevronRight size="12" /></router-link></li>
           </ul>
         </li>
 

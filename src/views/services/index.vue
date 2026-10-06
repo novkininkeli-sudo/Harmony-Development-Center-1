@@ -3,85 +3,86 @@
     <LeftSidebar />
 
     <main class="main-content-pane">
-      <div class="content-box">
-        <div class="breadcrumb-trail">
+      <article class="content-box services-main-card">
+        <!-- 1. Breadcrumb Trail -->
+        <nav class="breadcrumb-trail" aria-label="Breadcrumb">
           <router-link to="/">{{ t.nav.home }}</router-link>
-          <span>/</span>
-          <span class="active-crumb">B. {{ t.revenue.title }}</span>
-        </div>
-        <div class="section-title-box" style="margin-top: 10px;">
-          <h1 class="section-main-title">B. {{ t.revenue.title }}</h1>
-          <p class="section-sub-title">{{ t.revenue.subtitle }}</p>
-        </div>
-      </div>
+          <span class="crumb-sep">/</span>
+          <span class="active-crumb">{{ t.revenue.title }}</span>
+        </nav>
 
-      <!-- Quick Sub-navigation Cards -->
-      <div class="content-box">
-        <div class="sub-nav-grid">
-          <router-link to="/services/coaching-counselling" class="sub-nav-card">
-            <MessageSquareHeart size="20" class="card-ico" />
-            <div class="card-info">
-              <strong>1. Coaching & Counseling</strong>
-              <small>{{ lang === 'km' ? 'ការបង្វឹក និងប្រឹក្សាយោបល់' : 'Clinical & Marital Therapy' }}</small>
-            </div>
-          </router-link>
-          <router-link to="/services/capacity-building" class="sub-nav-card">
-            <GraduationCap size="20" class="card-ico" />
-            <div class="card-info">
-              <strong>2. Capacity Building & Education</strong>
-              <small>{{ lang === 'km' ? 'កសាងសមត្ថភាព និងការអប់រំ' : 'Leadership & Soft Skills' }}</small>
-            </div>
-          </router-link>
-          <router-link to="/services/matchmaking" class="sub-nav-card">
-            <Sparkles size="20" class="card-ico" />
-            <div class="card-info">
-              <strong>3. Matchmaking & Relationship Preparation</strong>
-              <small>{{ lang === 'km' ? 'ការផ្គូផ្គង និងរៀបចំទំនាក់ទំនង' : 'Soulmate Matching' }}</small>
-            </div>
-          </router-link>
-          <router-link to="/services/recruitment" class="sub-nav-card">
-            <UserCheck size="20" class="card-ico" />
-            <div class="card-info">
-              <strong>4. Recruitment & Talent Development</strong>
-              <small>{{ lang === 'km' ? 'ការជ្រើសរើស និងអភិវឌ្ឍទេពកោសល្យ' : 'Talent & Executive Search' }}</small>
-            </div>
-          </router-link>
-          <router-link to="/services/networking-events" class="sub-nav-card">
-            <Share2 size="20" class="card-ico" />
-            <div class="card-info">
-              <strong>5. Networking & Events</strong>
-              <small>{{ lang === 'km' ? 'បណ្តាញទំនាក់ទំនង និងព្រឹត្តិការណ៍' : 'Executive Business Hub' }}</small>
-            </div>
-          </router-link>
-        </div>
-      </div>
-
-      <!-- Revenue Streams Grid -->
-      <div class="revenue-streams-container">
-        <div v-for="(item, idx) in t.revenue.list" :key="item.id" class="content-box revenue-stream-card">
-          <div class="stream-header">
-            <div class="stream-icon-badge">
-              <component :is="getIcon(item.id)" size="24" />
-            </div>
-            <div class="stream-title-box">
-              <h3>{{ item.title }}</h3>
-              <span class="stream-badge">Stream 0{{ idx + 1 }}</span>
-            </div>
-            <router-link :to="`/services/${item.id === 'counselling' ? 'coaching-counselling' : item.id === 'networking' ? 'networking-events' : item.id}`" class="view-stream-link">
-              {{ lang === 'km' ? 'មើលទំព័រ' : 'View Page' }} &rarr;
-            </router-link>
+        <!-- 2. Header Section -->
+        <header class="services-header-section">
+          <div class="header-badge">
+            <Sparkles size="14" />
+            <span>{{ lang === 'km' ? 'សសរស្តម្ភសេវាកម្មសំខាន់ៗទាំង ៥' : 'FIVE CORE SERVICE AREAS' }}</span>
           </div>
+          <h1 class="services-title">{{ t.revenue.title }}</h1>
+          <p class="services-subtitle">{{ t.revenue.subtitle }}</p>
+          <div class="gold-divider"></div>
+        </header>
 
-          <p class="stream-desc">{{ item.desc }}</p>
+        <!-- 3. The 5 Core Service Cards -->
+        <div class="services-cards-list">
+          <div 
+            v-for="(item, index) in enrichedServicesList" 
+            :key="item.id" 
+            :id="item.id"
+            class="service-detail-card"
+          >
+            <!-- Top Row: Gold Index & Squircle Icon -->
+            <div class="service-card-top">
+              <div class="index-and-badge">
+                <span class="service-index">{{ item.number }}</span>
+                <span class="service-tag-badge">{{ item.tag }}</span>
+              </div>
+              <div class="service-icon-wrap">
+                <component :is="item.iconComponent" size="20" class="service-icon" />
+              </div>
+            </div>
 
-          <div class="stream-footer">
-            <button @click="openInquiryModal({ title: item.title, type: item.id })" class="stream-btn">
-              <span>{{ item.action }}</span>
-              <ArrowRight size="14" />
-            </button>
+            <!-- Title -->
+            <div class="service-heading-wrap">
+              <h2 class="service-card-title">{{ item.title }}</h2>
+            </div>
+
+            <!-- Description -->
+            <p class="service-statement-text">{{ item.desc }}</p>
+
+            <!-- Key Offerings / Bullet Points Grid -->
+            <div class="service-items-grid">
+              <div v-for="(point, pIdx) in item.items" :key="pIdx" class="service-item-pill">
+                <CheckCircle2 size="15" class="item-check-icon" />
+                <span>{{ point }}</span>
+              </div>
+            </div>
+
+            <!-- Card Bottom Action Row -->
+            <div class="card-action-row">
+              <button @click="openInquiryModal({ title: item.title, type: item.id })" class="service-inquire-btn">
+                <Send size="14" />
+                <span>{{ item.action }}</span>
+              </button>
+              <router-link :to="item.link" class="service-detail-link">
+                <span>{{ lang === 'km' ? 'ស្វែងយល់លម្អិត' : 'Full Details' }}</span>
+                <ArrowRight size="14" />
+              </router-link>
+            </div>
           </div>
         </div>
-      </div>
+
+        <!-- 4. Strategic Commitment Banner -->
+        <div class="services-cta-banner">
+          <div class="cta-text">
+            <h3>{{ lang === 'km' ? 'ត្រៀមខ្លួនដើម្បីលើកកម្ពស់គុណភាពជីវិត និងអាជីពរបស់អ្នក?' : 'Ready to Elevate Your Life, Relationships & Career?' }}</h3>
+            <p>{{ lang === 'km' ? 'ទាក់ទងមកកាន់ HDC ថ្ងៃនេះ ដើម្បីទទួលបានការប្រឹក្សា និងព័ត៌មានលម្អិតអំពីសេវាកម្មទាំងអស់' : 'Contact HDC today for confidential advisory and comprehensive program enrollment' }}</p>
+          </div>
+          <button @click="openInquiryModal({ title: 'HDC 5 Core Services', type: 'services' })" class="services-cta-button">
+            {{ lang === 'km' ? 'ទាក់ទងមកយើងខ្ញុំ' : 'Contact Us' }}
+          </button>
+        </div>
+
+      </article>
     </main>
 
     <RightSidebar />
@@ -89,151 +90,373 @@
 </template>
 
 <script setup>
+import { computed } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { MessageSquareHeart, Share2, UserCheck, GraduationCap, Sparkles, ArrowRight } from 'lucide-vue-next';
+import { 
+  MessageSquareHeart, 
+  GraduationCap, 
+  Sparkles, 
+  UserCheck, 
+  Share2, 
+  CheckCircle2, 
+  Send, 
+  ArrowRight 
+} from 'lucide-vue-next';
 
 const { t, lang, openInquiryModal } = useLanguage();
 
-const getIcon = (id) => {
-  switch (id) {
-    case 'counselling': return MessageSquareHeart;
-    case 'networking': return Share2;
-    case 'recruitment': return UserCheck;
-    case 'capacity-building': return GraduationCap;
-    case 'matchmaking': return Sparkles;
-    default: return Sparkles;
-  }
+const iconMap = {
+  'counselling': MessageSquareHeart,
+  'capacity-building': GraduationCap,
+  'matchmaking': Sparkles,
+  'recruitment': UserCheck,
+  'networking': Share2
 };
+
+const linkMap = {
+  'counselling': '/services/coaching-counselling',
+  'capacity-building': '/services/capacity-building',
+  'matchmaking': '/services/matchmaking',
+  'recruitment': '/services/recruitment',
+  'networking': '/services/networking-events'
+};
+
+const enrichedServicesList = computed(() => {
+  const rawList = t.value?.revenue?.list || [];
+  return rawList.map((item, index) => {
+    return {
+      ...item,
+      number: `0${index + 1}`,
+      iconComponent: iconMap[item.id] || Sparkles,
+      link: linkMap[item.id] || '/services'
+    };
+  });
+});
 </script>
 
 <style scoped>
+.services-main-card {
+  padding: 30px 34px 40px;
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  border: none;
+  box-shadow: 0 4px 20px rgba(0, 45, 92, 0.04);
+}
+
 .breadcrumb-trail {
   display: flex;
+  align-items: center;
   gap: 8px;
-  font-size: 0.8rem;
-  color: var(--text-muted);
+  font-size: 0.82rem;
+  color: #64748b;
+  margin-bottom: 18px;
 }
+
 .breadcrumb-trail a {
   color: var(--primary-blue);
   font-weight: 600;
+  text-decoration: none;
 }
+
+.crumb-sep {
+  color: #cbd5e1;
+}
+
 .active-crumb {
   color: var(--accent-red);
   font-weight: 600;
 }
-.sub-nav-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-  gap: 12px;
+
+/* Header Section */
+.services-header-section {
+  margin-bottom: 24px;
 }
-.sub-nav-card {
-  display: flex;
+
+.header-badge {
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  background: #f8fafc;
-  border: none;
-  border-radius: var(--radius-sm);
-  transition: all var(--transition-fast);
-}
-.sub-nav-card:hover {
-  background: #ffffff;
-  border-color: var(--accent-gold);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-sm);
-}
-.sub-nav-card .card-ico {
-  color: var(--accent-gold);
-  flex-shrink: 0;
-}
-.sub-nav-card .card-info strong {
-  font-size: 0.85rem;
+  gap: 6px;
+  background: #f0f7ff;
   color: var(--primary-blue);
-  display: block;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+  border: none;
 }
-.sub-nav-card .card-info small {
-  font-size: 0.72rem;
-  color: var(--text-muted);
+
+.services-title {
+  font-family: var(--font-khmer-title);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin: 0 0 6px 0;
+  line-height: 1.35;
 }
-.revenue-streams-container {
+
+.services-subtitle {
+  font-size: 0.95rem;
+  color: #64748b;
+  margin: 0 0 16px 0;
+  line-height: 1.6;
+}
+
+.gold-divider {
+  height: 2px;
+  background: linear-gradient(90deg, #d4af37 0%, rgba(212, 175, 55, 0.25) 75%, transparent 100%);
+  width: 100%;
+}
+
+/* Services Cards List */
+.services-cards-list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 24px;
+  margin-top: 24px;
+  margin-bottom: 32px;
 }
-.revenue-stream-card {
-  border-left: none;
+
+.service-detail-card {
+  padding: 26px 28px;
+  background: #f8fafc;
+  border-radius: 14px;
+  border: none;
+  transition: all var(--transition-fast);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
 }
-.stream-header {
+
+.service-detail-card:hover {
+  background: #f1f6fc;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(8, 59, 102, 0.08);
+}
+
+.service-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.index-and-badge {
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 12px;
+  gap: 12px;
 }
-.stream-icon-badge {
-  width: 48px;
-  height: 48px;
+
+.service-index {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--accent-gold);
+  line-height: 1;
+}
+
+.service-tag-badge {
+  display: inline-block;
+  background: #e2e8f0;
+  color: #334155;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  border: none;
+}
+
+.service-icon-wrap {
+  width: 40px;
+  height: 40px;
   border-radius: 10px;
-  background: #eff6ff;
-  color: var(--primary-blue);
+  background: #e0edfa;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-}
-.stream-title-box {
-  flex: 1;
-}
-.stream-title-box h3 {
-  font-size: 1.05rem;
   color: var(--primary-blue);
-  margin: 0 0 2px;
-}
-.stream-badge {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--accent-gold);
-  text-transform: uppercase;
-}
-.view-stream-link {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--accent-gold);
-  text-decoration: none;
-  padding: 4px 10px;
+  transition: all var(--transition-fast);
   border: none;
-  border-radius: var(--radius-sm);
 }
-.view-stream-link:hover {
-  background: var(--accent-gold);
-  color: #fff;
+
+.service-detail-card:hover .service-icon-wrap {
+  background: var(--primary-blue);
+  color: #ffffff;
 }
-.stream-desc {
-  font-size: 0.9rem;
-  line-height: 1.7;
-  color: var(--text-secondary);
-  margin-bottom: 16px;
+
+.service-heading-wrap {
+  margin-bottom: 10px;
 }
-.stream-footer {
-  display: flex;
-  justify-content: flex-end;
+
+.service-card-title {
+  font-family: var(--font-khmer-title);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin: 0;
+  line-height: 1.4;
 }
-.stream-btn {
+
+.service-statement-text {
+  font-size: 0.95rem;
+  color: #334155;
+  line-height: 1.75;
+  margin: 0 0 18px 0;
+  font-weight: 500;
+}
+
+/* Offerings & Bullet Items Grid */
+.service-items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.service-item-pill {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 16px;
-  background: var(--primary-blue);
-  color: #fff;
-  border: none;
-  border-radius: var(--radius-sm);
-  font-size: 0.82rem;
+  gap: 8px;
+  background: #ffffff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  color: #334155;
   font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+  transition: all var(--transition-fast);
+  border: none;
+}
+
+.item-check-icon {
+  color: #0284c7;
+  flex-shrink: 0;
+}
+
+.service-detail-card:hover .service-item-pill {
+  background: #ffffff;
+  color: var(--primary-blue);
+  box-shadow: 0 2px 6px rgba(8, 59, 102, 0.06);
+}
+
+/* Card Bottom Action Row */
+.card-action-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.service-inquire-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  background: var(--accent-red);
+  color: #ffffff;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.86rem;
+  border: none;
   cursor: pointer;
   transition: all var(--transition-fast);
 }
-.stream-btn:hover {
-  background: var(--accent-red);
+
+.service-inquire-btn:hover {
+  background: #801616;
+  transform: translateY(-1px);
+}
+
+.service-detail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--primary-blue);
+  font-weight: 600;
+  font-size: 0.86rem;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.service-detail-link:hover {
+  color: var(--accent-red);
+  gap: 9px;
+}
+
+/* Strategic CTA Banner */
+.services-cta-banner {
+  padding: 24px 28px;
+  background: linear-gradient(135deg, var(--primary-blue), #062645);
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+  flex-wrap: wrap;
+  gap: 16px;
+  box-shadow: 0 4px 16px rgba(8, 59, 102, 0.12);
+  border: none;
+}
+
+.cta-text h3 {
+  font-family: var(--font-khmer-title);
+  font-size: 1.15rem;
+  margin-bottom: 4px;
+  color: var(--accent-gold);
+}
+
+.cta-text p {
+  color: #e2e8f0 !important;
+  font-size: 0.95rem;
+  opacity: 1;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.services-cta-button {
+  padding: 10px 24px;
+  background: var(--accent-gold);
+  color: var(--primary-dark);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.services-cta-button:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .services-main-card {
+    padding: 20px 16px 30px;
+  }
+
+  .service-detail-card {
+    padding: 18px 16px;
+  }
+
+  .service-items-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .services-cta-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .services-cta-button {
+    width: 100%;
+    text-align: center;
+  }
 }
 </style>

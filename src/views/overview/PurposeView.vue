@@ -18,94 +18,117 @@
         <header class="purpose-header">
           <div class="header-badge">
             <Target size="14" />
-            <span>{{ lang === 'km' ? 'គោលបំណងយុទ្ធសាស្ត្រ HDC' : 'HDC STRATEGIC PURPOSE' }}</span>
+            <span>{{ lang === 'km' ? 'គោលបំណងយុទ្ធសាស្ត្រស្ថាប័ន' : 'STRATEGIC PURPOSE' }}</span>
           </div>
-          <h1 class="purpose-title">{{ t.overview.purpose.title }}</h1>
+          <h1 class="purpose-title">{{ lang === 'km' ? '២. ' : '2. ' }}{{ t.overview.purpose.title }}</h1>
+          <p class="purpose-subtitle">{{ t.overview.purpose.subtitle }}</p>
           <div class="gold-divider"></div>
         </header>
 
-        <!-- 3. Official Mission & Brand Intro Box (Clean & Full Width) -->
-        <div class="purpose-intro-card">
-          <div class="intro-header-row">
-            <div class="intro-icon-wrap">
-              <Award size="20" class="intro-icon" />
-            </div>
-            <h2 class="intro-heading">{{ lang === 'km' ? 'បេសកកម្ម និងប្រភពដើម' : 'Our Foundation & Mission' }}</h2>
+        <!-- 3. Foundation Narrative Hero Box -->
+        <section class="purpose-hero-box">
+          <h2 class="hero-main-heading">{{ t.overview.purpose.intro1 }}</h2>
+          
+          <div class="hero-quote-card">
+            <Quote size="20" class="hero-quote-ico" />
+            <p>{{ t.overview.purpose.intro2 }}</p>
           </div>
-          <p class="intro-text">{{ t.overview.purpose.intro }}</p>
+
+          <div class="hero-environment-box">
+            <p>{{ t.overview.purpose.intro3 }}</p>
+          </div>
+        </section>
+
+        <!-- 4. The 6 Core Objectives Header -->
+        <div class="section-title-wrap">
+          <Sparkles size="18" class="title-ico" />
+          <h2 class="section-heading">{{ t.overview.purpose.objectivesTitle }}</h2>
         </div>
 
-        <!-- 4. Three Core Pillars Section Header -->
-        <div class="pillars-section-header">
-          <div class="header-title-wrap">
-            <span class="title-bar"></span>
-            <h2 class="section-title-text">{{ lang === 'km' ? 'សសរស្តម្ភគន្លឹះទាំង ៣ របស់មជ្ឈមណ្ឌល' : 'Our Center Focuses on Three Key Pillars' }}</h2>
-          </div>
-        </div>
-
-        <!-- 5. Three Key Pillars Cards (Clean Institutional Style) -->
-        <div class="purpose-pillars-grid">
+        <!-- 5. Grid of 6 Core Objectives -->
+        <div class="objectives-cards-grid">
           <div 
-            v-for="(pillar, idx) in t.overview.purpose.pillars" 
-            :key="pillar.id || idx" 
-            class="inst-purpose-card"
+            v-for="(obj, idx) in t.overview.purpose.objectives" 
+            :key="idx" 
+            class="objective-card"
           >
-            <!-- Card Header -->
-            <div class="inst-card-header">
-              <div class="inst-header-left">
-                <div class="inst-icon-badge">
-                  <component :is="getPillarIcon(idx)" size="18" />
-                </div>
-                <div class="inst-title-wrap">
-                  <span class="inst-obj-label">{{ lang === 'km' ? `សសរស្តម្ភទី ០${idx + 1}` : `PILLAR 0${idx + 1}` }}</span>
-                  <h3 class="inst-card-title">{{ pillar.title }}</h3>
-                </div>
-              </div>
-              <div class="inst-num-badge">0{{ idx + 1 }}</div>
-            </div>
-
-            <!-- Card Body: Bullet Points -->
-            <div class="inst-card-body">
-              <ul class="pillar-points-list">
-                <li v-for="(pt, pidx) in pillar.points" :key="pidx" class="pillar-point-item">
-                  <CheckCircle2 size="16" class="point-check-icon" />
-                  <span class="point-text">{{ pt }}</span>
-                </li>
-              </ul>
-            </div>
-
-            <!-- Card Footer -->
-            <div class="inst-card-footer">
-              <div class="inst-tag-pill">
-                <ShieldCheck size="13" class="inst-tag-icon" />
-                <span>{{ pillar.tag }}</span>
+            <div class="card-top-row">
+              <span class="card-index">{{ obj.number }}</span>
+              <div class="card-icon-wrap">
+                <component :is="getObjectiveIcon(idx)" size="18" />
               </div>
             </div>
+            <h3 class="card-title">{{ obj.title }}</h3>
+            <p class="card-desc">{{ obj.desc }}</p>
           </div>
         </div>
 
-        <!-- 6. Official Slogan Highlight Banner -->
-        <div class="purpose-slogan-banner">
-          <div class="slogan-icon-wrap">
-            <Quote size="24" />
+        <!-- 6. Our Belief Section (Ripple Effect & Holistic Integration) -->
+        <section class="belief-section-box">
+          <div class="belief-header">
+            <HeartHandshake size="20" class="belief-icon" />
+            <h2 class="belief-title">{{ t.overview.purpose.belief.title }}</h2>
           </div>
-          <div class="slogan-text-block">
-            <span class="slogan-label">{{ lang === 'km' ? 'បាវចនា (Slogan)' : 'Our Slogan' }}</span>
-            <p class="slogan-quote">“{{ t.overview.purpose.slogan }}”</p>
-          </div>
-        </div>
 
-        <!-- 7. Action CTA Box -->
-        <div class="purpose-cta-bar">
-          <div class="cta-text-group">
-            <h4>{{ lang === 'km' ? 'ស្វែងយល់ពីកម្មវិធី និងកញ្ចប់សេវាកម្មរបស់យើង' : 'Discover Our Programs & Service Packages' }}</h4>
-            <p>{{ lang === 'km' ? 'ចូលរួមវគ្គបណ្តុះបណ្តាល អាពាហ៍ពិពាហ៍ និងការអភិវឌ្ឍសមត្ថភាព' : 'Join our transformative training courses, matchmaking, and family coaching.' }}</p>
+          <!-- Ripple Chain Cards -->
+          <div class="ripple-chain-grid">
+            <div 
+              v-for="(point, rIdx) in t.overview.purpose.belief.ripplePoints" 
+              :key="rIdx" 
+              class="ripple-card"
+            >
+              <div class="ripple-indicator">
+                <CheckCircle2 size="16" class="ripple-check" />
+                <span class="ripple-num">0{{ rIdx + 1 }}</span>
+              </div>
+              <p class="ripple-text">{{ point }}</p>
+            </div>
           </div>
-          <router-link to="/packages" class="cta-button">
-            <span>{{ lang === 'km' ? 'មើលកញ្ចប់សេវាកម្ម' : 'Explore Packages' }}</span>
-            <ArrowRight size="15" />
-          </router-link>
-        </div>
+
+          <!-- Holistic Dimension View -->
+          <div class="holistic-view-card">
+            <p class="holistic-primary">{{ t.overview.purpose.belief.holistic1 }}</p>
+            <div class="holistic-chips-row">
+              <span class="holistic-chip">{{ lang === 'km' ? 'គូស្នេហ៍ (Couple)' : 'Couple' }}</span>
+              <span class="chip-sep">•</span>
+              <span class="holistic-chip">{{ lang === 'km' ? 'អាជីព (Career)' : 'Career' }}</span>
+              <span class="chip-sep">•</span>
+              <span class="holistic-chip">{{ lang === 'km' ? 'គ្រួសារ (Family)' : 'Family' }}</span>
+            </div>
+            <p class="holistic-secondary">{{ t.overview.purpose.belief.holistic2 }}</p>
+          </div>
+        </section>
+
+        <!-- 7. Final Grand Purpose Banner -->
+        <section class="purpose-grand-banner">
+          <div class="banner-badge">{{ t.overview.purpose.closing.badge }}</div>
+          <h2 class="banner-title">{{ t.overview.purpose.closing.title }}</h2>
+          
+          <div class="statement-lines-wrap">
+            <div 
+              v-for="(line, lIdx) in t.overview.purpose.closing.statementLines" 
+              :key="lIdx" 
+              class="statement-line"
+            >
+              <span class="line-bullet">•</span>
+              <span>{{ line }}</span>
+            </div>
+          </div>
+
+          <div class="banner-footer-row">
+            <div class="slogan-block">
+              <span class="slogan-badge">{{ lang === 'km' ? 'ពាក្យស្លោកស្ថាប័ន' : 'SLOGAN' }}</span>
+              <h3 class="slogan-content">{{ t.overview.purpose.closing.slogan }}</h3>
+            </div>
+            <button 
+              @click="openInquiryModal({ title: t.overview.purpose.title, type: 'purpose' })" 
+              class="banner-cta-button"
+            >
+              <Send size="15" />
+              <span>{{ lang === 'km' ? 'ទាក់ទងមក HDC' : 'Connect with HDC' }}</span>
+            </button>
+          </div>
+        </section>
 
       </article>
     </main>
@@ -120,425 +143,463 @@ import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { 
   Target, 
-  ShieldCheck, 
+  Sparkles, 
+  UserCheck, 
   HeartHandshake, 
+  Home as HomeIcon, 
   Briefcase, 
-  Home, 
+  Award, 
+  Users, 
+  Quote, 
   CheckCircle2, 
-  ArrowRight,
-  Award,
-  Quote
+  Send 
 } from 'lucide-vue-next';
 
-const { t, lang } = useLanguage();
+const { t, lang, openInquiryModal } = useLanguage();
 
-const getPillarIcon = (idx) => {
-  if (idx === 0) return HeartHandshake;
-  if (idx === 1) return Briefcase;
-  return Home;
+const getObjectiveIcon = (index) => {
+  const icons = [
+    UserCheck,      // 1. Empower Individuals
+    HeartHandshake, // 2. Strengthen Relationships
+    HomeIcon,       // 3. Strengthen Couples & Families
+    Briefcase,      // 4. Career & Life Development
+    Award,          // 5. Sustainable Transformation
+    Users           // 6. Harmonious Society
+  ];
+  return icons[index % icons.length];
 };
 </script>
 
 <style scoped>
-/* Main Container Card */
 .purpose-main-card {
-  padding: 30px 34px 38px;
+  padding: 30px 34px 44px;
   background: #ffffff;
   border-radius: var(--radius-md);
   border: none;
-  box-shadow: 0 2px 12px rgba(0, 45, 92, 0.05);
+  box-shadow: 0 4px 20px rgba(0, 45, 92, 0.04);
 }
 
-/* 1. Breadcrumb Trail */
+/* Breadcrumb */
 .breadcrumb-trail {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: #64748b;
-  margin-bottom: 16px;
-  flex-wrap: wrap;
+  margin-bottom: 18px;
 }
-
 .breadcrumb-trail a {
   color: var(--primary-blue);
   font-weight: 600;
   text-decoration: none;
-  transition: color 0.15s ease;
 }
-
-.breadcrumb-trail a:hover {
-  color: var(--accent-red);
-}
-
 .crumb-sep {
   color: #cbd5e1;
 }
-
 .active-crumb {
   color: var(--accent-red);
   font-weight: 600;
 }
 
-/* 2. Header Section */
+/* Header */
 .purpose-header {
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
-
 .header-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   background: #f0f7ff;
   color: var(--primary-blue);
-  border: 1px solid #dbeafe;
-  padding: 4px 10px;
+  padding: 3px 10px;
   border-radius: 4px;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  border: none;
 }
-
 .purpose-title {
   font-family: var(--font-khmer-title);
-  font-size: 1.35rem;
+  font-size: 1.45rem;
   font-weight: 700;
   color: var(--primary-blue);
-  margin: 0 0 12px 0;
-  line-height: 1.4;
+  margin: 0 0 6px 0;
+  line-height: 1.35;
 }
-
+.purpose-subtitle {
+  font-size: 0.95rem;
+  color: #64748b;
+  margin: 0 0 14px 0;
+  line-height: 1.5;
+  font-weight: 600;
+}
 .gold-divider {
   height: 2px;
   background: linear-gradient(90deg, #d4af37 0%, rgba(212, 175, 55, 0.25) 75%, transparent 100%);
   width: 100%;
 }
 
-/* 3. Official Mission & Brand Intro Box (Full Width & Clean) */
-.purpose-intro-card {
+/* Hero Narrative Box */
+.purpose-hero-box {
   background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-left: 4px solid var(--primary-blue);
+  border-radius: 14px;
+  padding: 24px 26px;
+  margin-bottom: 28px;
+  border: none;
+}
+.hero-main-heading {
+  font-family: var(--font-khmer-title);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  line-height: 1.6;
+  margin: 0 0 16px 0;
+}
+.hero-quote-card {
+  background: #ffffff;
+  padding: 16px 20px;
+  border-radius: 10px;
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+.hero-quote-ico {
+  color: var(--accent-gold);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.hero-quote-card p {
+  font-size: 0.95rem;
+  color: #334155;
+  line-height: 1.75;
+  margin: 0;
+  font-weight: 600;
+  font-style: normal;
+}
+.hero-environment-box {
+  background: #edf5fe;
+  padding: 14px 18px;
   border-radius: 8px;
-  padding: 18px 20px;
-  margin-bottom: 26px;
+  border: none;
+}
+.hero-environment-box p {
+  font-size: 0.92rem;
+  color: var(--primary-blue);
+  line-height: 1.7;
+  margin: 0;
+  font-weight: 500;
 }
 
-.intro-header-row {
+/* Section Title */
+.section-title-wrap {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.title-ico {
+  color: #0284c7;
+}
+.section-heading {
+  font-family: var(--font-khmer-title);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin: 0;
 }
 
-.intro-icon-wrap {
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
+/* Objectives Grid */
+.objectives-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 30px;
+}
+.objective-card {
+  background: #f8fafc;
+  border-radius: 12px;
+  border: none;
+  padding: 22px 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  transition: all var(--transition-fast);
+  display: flex;
+  flex-direction: column;
+}
+.objective-card:hover {
+  background: #edf5fe;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(8, 59, 102, 0.08);
+}
+.card-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.card-index {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--accent-gold);
+  line-height: 1;
+}
+.card-icon-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
   background: #e0edfa;
-  color: var(--primary-blue);
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
+  color: var(--primary-blue);
+  transition: all var(--transition-fast);
 }
-
-.intro-heading {
+.objective-card:hover .card-icon-wrap {
+  background: var(--primary-blue);
+  color: #ffffff;
+}
+.card-title {
   font-family: var(--font-khmer-title);
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--primary-blue);
+  margin: 0 0 8px 0;
+  line-height: 1.4;
+}
+.card-desc {
+  font-size: 0.9rem;
+  color: #475569;
+  line-height: 1.65;
   margin: 0;
-  line-height: 1.35;
 }
 
-.intro-text {
-  font-size: 0.95rem;
-  line-height: 1.85;
-  color: #334155;
-  margin: 0;
-  font-family: var(--font-body);
-  text-align: left;
+/* Belief Section */
+.belief-section-box {
+  background: #f8fafc;
+  border-radius: 14px;
+  padding: 24px 26px;
+  border: none;
+  margin-bottom: 30px;
 }
-
-/* 4. Pillars Section Header */
-.pillars-section-header {
+.belief-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 16px;
 }
-
-.header-title-wrap {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.belief-icon {
+  color: #0284c7;
 }
-
-.title-bar {
-  width: 4px;
-  height: 18px;
-  background: var(--accent-gold);
-  border-radius: 2px;
-}
-
-.section-title-text {
+.belief-title {
   font-family: var(--font-khmer-title);
-  font-size: 1.1rem;
+  font-size: 1.18rem;
   font-weight: 700;
-  color: var(--primary-dark);
-  margin: 0;
-  line-height: 1.35;
-}
-
-/* 5. Three Key Pillars Cards */
-.purpose-pillars-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  margin-bottom: 26px;
-}
-
-.inst-purpose-card {
-  display: flex;
-  flex-direction: column;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 45, 92, 0.04);
-  transition: all 0.2s ease;
-}
-
-.inst-purpose-card:hover {
-  border-color: var(--accent-gold);
-  box-shadow: 0 4px 16px rgba(0, 45, 92, 0.08);
-}
-
-/* Card Header */
-.inst-card-header {
-  background: #063158;
-  padding: 10px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: #ffffff;
-}
-
-.inst-header-left {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.inst-icon-badge {
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
-  background: rgba(229, 169, 27, 0.2);
-  color: #ffea79;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.inst-title-wrap {
-  display: flex;
-  flex-direction: column;
-}
-
-.inst-obj-label {
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: #ffea79;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.inst-card-title {
-  font-family: var(--font-khmer-title);
-  font-size: 0.98rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin: 0;
-  line-height: 1.35;
-}
-
-.inst-num-badge {
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: #cbd5e1;
-  background: rgba(255, 255, 255, 0.1);
-  padding: 2px 8px;
-  border-radius: 4px;
-}
-
-/* Card Body */
-.inst-card-body {
-  padding: 14px 18px;
-  flex: 1;
-}
-
-.pillar-points-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-}
-
-.pillar-point-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-}
-
-.point-check-icon {
-  color: #16a34a;
-  flex-shrink: 0;
-  margin-top: 3px;
-}
-
-.point-text {
-  font-size: 0.92rem;
-  color: #334155;
-  line-height: 1.75;
-  font-family: var(--font-body);
-}
-
-/* Card Footer */
-.inst-card-footer {
-  padding: 8px 18px;
-  background: #f8fafc;
-  border-top: 1px solid #f1f5f9;
-}
-
-.inst-tag-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  padding: 2px 10px;
-  border-radius: 4px;
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: #475569;
-}
-
-.inst-tag-icon {
   color: var(--primary-blue);
+  margin: 0;
 }
 
-/* 6. Slogan Banner */
-.purpose-slogan-banner {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  background: #fffdf5;
-  border: 1px solid #fef3c7;
-  border-left: 4px solid var(--accent-gold);
-  border-radius: 8px;
+/* Ripple Grid */
+.ripple-chain-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.ripple-card {
+  background: #ffffff;
+  border-radius: 10px;
+  border: none;
   padding: 16px 18px;
-  margin-bottom: 24px;
-}
-
-.slogan-icon-wrap {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: #063158;
-  color: #ffea79;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.slogan-text-block {
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 8px;
 }
-
-.slogan-label {
-  font-size: 0.72rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  color: #b8860b;
-}
-
-.slogan-quote {
-  font-family: var(--font-khmer-title);
-  font-size: 0.98rem;
-  font-weight: 700;
-  color: var(--primary-blue);
-  line-height: 1.5;
-  margin: 0;
-  font-style: italic;
-}
-
-/* 7. Action CTA Bar */
-.purpose-cta-bar {
+.ripple-indicator {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  background: #063158;
-  padding: 16px 20px;
-  border-radius: 8px;
-  color: #ffffff;
-  flex-wrap: wrap;
-}
-
-.cta-text-group h4 {
-  color: #ffea79;
-  font-size: 0.92rem;
-  font-weight: 700;
-  margin: 0 0 4px 0;
-}
-
-.cta-text-group p {
-  color: #cbd5e1;
-  font-size: 0.8rem;
-  margin: 0;
-}
-
-.cta-button {
-  display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: var(--accent-red);
-  color: #ffffff;
-  font-size: 0.82rem;
+}
+.ripple-check {
+  color: #16a34a;
+}
+.ripple-num {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--accent-gold);
+}
+.ripple-text {
+  font-size: 0.88rem;
+  color: #334155;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Holistic View Card */
+.holistic-view-card {
+  background: #eff6ff;
+  border-radius: 10px;
+  padding: 18px 22px;
+  border: none;
+  text-align: center;
+}
+.holistic-primary {
+  font-size: 0.95rem;
+  color: var(--primary-blue);
+  line-height: 1.7;
+  margin: 0 0 12px 0;
+  font-weight: 600;
+}
+.holistic-chips-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  padding: 6px 18px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  border: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+}
+.holistic-chip {
+  font-size: 0.84rem;
   font-weight: 700;
-  padding: 7px 16px;
-  border-radius: 6px;
-  text-decoration: none;
-  transition: all 0.2s ease;
-  white-space: nowrap;
+  color: var(--primary-blue);
+}
+.chip-sep {
+  color: var(--accent-gold);
+  font-weight: 800;
+}
+.holistic-secondary {
+  font-size: 0.9rem;
+  color: #475569;
+  line-height: 1.6;
+  margin: 0;
 }
 
-.cta-button:hover {
-  background: var(--accent-red-hover);
+/* Grand Purpose Banner */
+.purpose-grand-banner {
+  background: linear-gradient(135deg, var(--primary-blue) 0%, #062645 100%);
+  border-radius: 16px;
+  border: none;
+  padding: 30px 32px;
+  color: #ffffff;
+  box-shadow: 0 6px 22px rgba(8, 59, 102, 0.14);
+}
+.banner-badge {
+  display: inline-block;
+  background: rgba(212, 175, 55, 0.2);
+  color: var(--accent-gold);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  margin-bottom: 10px;
+  border: none;
+}
+.banner-title {
+  font-family: var(--font-khmer-title);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 14px 0;
+  line-height: 1.35;
+}
+.statement-lines-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.statement-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #f1f5f9;
+  line-height: 1.6;
+}
+.line-bullet {
+  color: var(--accent-gold);
+  font-size: 1.2rem;
+}
+.banner-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: none;
+}
+.slogan-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 2px;
+}
+.slogan-content {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+.banner-cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent-gold);
+  color: var(--primary-dark);
+  border: none;
+  padding: 10px 22px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.banner-cta-button:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
 }
 
-@media (max-width: 800px) {
+@media (max-width: 900px) {
+  .objectives-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .ripple-chain-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
   .purpose-main-card {
-    padding: 16px 14px 24px;
+    padding: 20px 16px 30px;
   }
-  .purpose-title {
-    font-size: 1.15rem;
-    line-height: 1.35;
+  .purpose-hero-box {
+    padding: 18px 16px;
   }
-  .intro-text {
-    font-size: 0.92rem;
-    line-height: 1.78;
+  .objective-card {
+    padding: 18px 16px;
   }
-  .purpose-cta-bar {
+  .purpose-grand-banner {
+    padding: 22px 18px;
+  }
+  .banner-footer-row {
     flex-direction: column;
     align-items: flex-start;
   }
+  .banner-cta-button {
+    width: 100%;
+    justify-content: center;
+  }
 }
 </style>
-
-

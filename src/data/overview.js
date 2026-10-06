@@ -1,7 +1,8 @@
 export const overviewData = {
   "km": {
-    "title": "សេចក្តីសង្ខេបអំពី HDC (HDC Overview)",
-    "subtitle": "គឺជាមជ្ឈមណ្ឌលអភិវឌ្ឍភាពសុខដុមរមនាក្នុងជីវិត ដែលជួយអភិវឌ្ឍមនុស្ស ទំនាក់ទំនង គ្រួសារ និងសហគមន៍ ឱ្យរីកចម្រើនជាមួយគ្នាប្រកបដោយភាពយល់ដឹង គុណតម្លៃ និងសុខដុមរមនា។",
+    "title": "សេចក្តីសង្ខេបអំពី HDC (Overview of Kou PrenGPret HDC)",
+    "subtitle": "Overview of Kou PrenGPret Harmony Development Center គឺជាមជ្ឈមណ្ឌលអភិវឌ្ឍភាពសុខដុមរមនាក្នុងជីវិត ដែលជួយអភិវឌ្ឍមនុស្ស ទំនាក់ទំនង គ្រួសារ និងសហគមន៍ ឱ្យរីកចម្រើនជាមួយគ្នាប្រកបដោយភាពយល់ដឹង គុណតម្លៃ និងសុខដុមរមនា។",
+    "definition": "Overview of Kou PrenGPret Harmony Development Center គឺជាមជ្ឈមណ្ឌលអភិវឌ្ឍភាពសុខដុមរមនាក្នុងជីវិត ដែលជួយអភិវឌ្ឍមនុស្ស ទំនាក់ទំនង គ្រួសារ និងសហគមន៍ ឱ្យរីកចម្រើនជាមួយគ្នាប្រកបដោយភាពយល់ដឹង គុណតម្លៃ និងសុខដុមរមនា។",
     "presidentMessage": {
       "title": "សារស្វាគមន៍ពី អគ្គនាយិកា មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា",
       "welcome": "សូមស្វាគមន៍មកកាន់ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា !",
@@ -32,51 +33,64 @@ export const overviewData = {
       "avatar": "/images/president.jpg"
     },
     "purpose": {
-      "title": "គោលបំណងនៃមជ្ឈមណ្ឌលអភិវឌ្ឍន៍ សុខដុមរមនា (HDC)",
-      "intro": "មជ្ឈមណ្ឌលអភិវឌ្ឍន៍ សុខដុមរមនា (HDC) ដែលប្រតិបត្តិការក្រោមម៉ាកសញ្ញា «គូព្រេងព្រឹទ្ធ» (Kou PrenGPret) ត្រូវបានបង្កើតឡើងដោយស្ថាបនិក Koh Slaket Studios និងសមាជិក «គូព្រេងព្រឹទ្ធ» ដទៃទៀត។ បេសកកម្មរបស់យើង គឺរួមចំណែកកសាងគូស្វាមីភរិយារឹងមាំ គ្រួសាររីករាយ និងសហគមន៍ប្រកបដោយសុខដុមរមនា។",
-      "points": [
-        "ផ្តល់ការអប់រំ និងការប្រឹក្សាយោបល់សម្រាប់គូស្នេហ៍ និងជីវិតអាពាហ៍ពិពាហ៍។",
-        "គាំទ្រការអភិវឌ្ឍជំនាញការងារ ភាពជាអ្នកដឹកនាំ និងសហគ្រិនភាព។",
-        "លើកកម្ពស់ការអប់រំកុមារ សុខភាព និងសុខុមាលភាពទូទៅនៃគ្រួសារ និងសហគមន៍។"
-      ],
-      "pillars": [
+      "title": "គោលបំណងរបស់យើង",
+      "subtitle": "ហេតុអ្វីបានជា HDC ត្រូវបានបង្កើតឡើង?",
+      "intro1": "Kou PrenGPret Harmony Development Center (HDC) ត្រូវបានបង្កើតឡើង ដោយមានគោលបំណងជួយមនុស្សឱ្យ រស់នៅបានល្អ ស្រឡាញ់បានយល់គ្នា រីកចម្រើនបានពេញសក្តានុពល និងកសាងគ្រួសារដែលមានភាពសុខដុមរមនា។",
+      "intro2": "យើងជឿថា ជីវិតដែលមានសុភមង្គល និងមានអត្ថន័យ មិនអាចកើតឡើងពីភាពជោគជ័យតែផ្នែកណាមួយឡើយ។ វាកើតឡើងពីការរីកចម្រើនដែលមានតុល្យភាពរវាង ខ្លួនឯង • ទំនាក់ទំនង • អាជីព • និងគ្រួសារ។",
+      "intro3": "ដូច្នេះ HDC បង្កើតជាបរិយាកាសដែលមានភាពកក់ក្តៅ សុវត្ថិភាព និងគាំទ្រ ដើម្បីឱ្យបុគ្គល គូស្នេហ៍ និងគ្រួសារ អាច រៀន ស្វែងយល់ អភិវឌ្ឍ កែប្រែ និងរីកចម្រើនជាមួយគ្នា។",
+      "objectivesTitle": "យើងមានគោលបំណងដើម្បី៖",
+      "objectives": [
         {
-          "id": "couples",
-          "num": "01",
-          "title": "គូស្វាមីភរិយា (Couples)",
-          "tag": "ចំណងអាពាហ៍ពិពាហ៍រឹងមាំ",
-          "points": [
-            "ផ្តល់ការអប់រំ និងការប្រឹក្សាយោបល់សម្រាប់គូស្នេហ៍ និងជីវិតអាពាហ៍ពិពាហ៍។",
-            "ពង្រឹងសេចក្តីស្រឡាញ់ ការគោរព ការយល់ចិត្ត និងទំនួលខុសត្រូវក្នុងទំនាក់ទំនង។",
-            "ជួយបង្ការ និងកាត់បន្ថយជម្លោះគ្រួសារ ការបែកបាក់ និងការលែងលះ។",
-            "រៀបចំវគ្គបណ្តុះបណ្តាលត្រៀមរៀបការ និងកម្មវិធីអភិវឌ្ឍន៍ទំនាក់ទំនងស្នេហា។"
-          ]
+          "number": "01",
+          "title": "១. អភិវឌ្ឍបុគ្គល",
+          "desc": "ជួយមនុស្សឱ្យស្គាល់ខ្លួនឯង យល់ពីតម្លៃ និងសក្តានុពលរបស់ខ្លួន អភិវឌ្ឍផ្នត់គំនិត សមត្ថភាព និងទំនុកចិត្ត ដើម្បីរស់នៅដោយមានគោលបំណង និងតុល្យភាព។"
         },
         {
-          "id": "career",
-          "num": "02",
-          "title": "អាជីព និងមុខរបរចិញ្ចឹមជីវិត (Career & Livelihood)",
-          "tag": "សហគ្រិនភាព និងការងារ",
-          "points": [
-            "គាំទ្រការអភិវឌ្ឍជំនាញការងារ ភាពជាអ្នកដឹកនាំ និងសហគ្រិនភាព។",
-            "ចែករំលែកចំណេះដឹងអំពីអាជីវកម្ម ការកសាងអាជីព និងការគ្រប់គ្រងហិរញ្ញវត្ថុគ្រួសារ។",
-            "បង្កើតឱកាសការងារ និងបណ្តាញកិច្ចសហការក្នុងចំណោមសមាជិក។",
-            "លើកទឹកចិត្តគូស្វាមីភរិយាឱ្យជួយគាំទ្រគ្នាទៅវិញទៅមកក្នុងការអភិវឌ្ឍអាជីព និងធុរកិច្ច។"
-          ]
+          "number": "02",
+          "title": "២. ពង្រឹងទំនាក់ទំនង",
+          "desc": "ជួយមនុស្សឱ្យចេះស្តាប់ យល់ចិត្ត គោរព និងទំនាក់ទំនងប្រកបដោយសុខភាពល្អ ដើម្បីកសាងទំនាក់ទំនងដែលមានការជឿទុកចិត្ត និងគាំទ្រគ្នាទៅវិញទៅមក។"
         },
         {
-          "id": "family",
-          "num": "03",
-          "title": "គ្រួសារ និងសហគមន៍ (Family & Community)",
-          "tag": "សីលធម៌ និងសង្គម",
-          "points": [
-            "លើកកម្ពស់ការអប់រំកុមារ សុខភាព និងសុខុមាលភាពទូទៅនៃគ្រួសារ។",
-            "រៀបចំកម្មវិធីសប្បុរសធម៌ និងសកម្មភាពគាំទ្រសហគមន៍។",
-            "លើកកម្ពស់គុណតម្លៃគ្រួសារខ្មែរ សីលធម៌ និងវប្បធម៌នៃការចែករំលែក។"
-          ]
+          "number": "03",
+          "title": "៣. ពង្រឹងជីវិតគូ និងគ្រួសារ",
+          "desc": "ជួយគូស្នេហ៍ និងគ្រួសារ ឱ្យមានចំណេះដឹង ជំនាញ និងការយល់ដឹងកាន់តែប្រសើរ ដើម្បីដោះស្រាយភាពខុសគ្នា ថែរក្សាទំនាក់ទំនង និងបង្កើតបរិយាកាសគ្រួសារដែលមានសេចក្តីស្រឡាញ់ និងភាពសុខដុមរមនា។"
+        },
+        {
+          "number": "04",
+          "title": "៤. លើកកម្ពស់ការរីកចម្រើនក្នុងអាជីព និងជីវិត",
+          "desc": "ជួយមនុស្សឱ្យស្គាល់ទិសដៅរបស់ខ្លួន អភិវឌ្ឍសមត្ថភាព និងស្វែងរកភាពជោគជ័យដែលមិនបាត់បង់តុល្យភាពរវាងការងារ ជីវិត និងគ្រួសារ។"
+        },
+        {
+          "number": "05",
+          "title": "៥. បង្កើតការផ្លាស់ប្តូរដែលមានន័យ",
+          "desc": "មិនត្រឹមតែជួយមនុស្សដោះស្រាយបញ្ហានៅពេលនេះទេ ប៉ុន្តែជួយពួកគេអភិវឌ្ឍចំណេះដឹង ជំនាញ និងរបៀបគិត ដែលអាចនាំទៅរកការផ្លាស់ប្តូរដ៏វិជ្ជមាន និងមានចីរភាពក្នុងជីវិត។"
+        },
+        {
+          "number": "06",
+          "title": "៦. រួមចំណែកកសាងសង្គមដែលមានភាពសុខដុមរមនា",
+          "desc": "យើងជឿថា បុគ្គលដែលមានភាពរឹងមាំ → ទំនាក់ទំនងដែលមានសុខភាពល្អ → គ្រួសារដែលមានភាពសុខដុមរមនា → សហគមន៍ដែលមានភាពរឹងមាំ → និងសង្គមដែលមានសុខដុមរមនា។"
         }
       ],
-      "slogan": "គូស្វាមីភរិយារឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍សុខដុមរមនា។"
+      "belief": {
+        "title": "ជំនឿស្នូលរបស់យើង",
+        "ripplePoints": [
+          "នៅពេលមនុស្សមានភាពសុខដុមរមនានៅក្នុងខ្លួនឯង ពួកគេអាចបង្កើតទំនាក់ទំនងដែលមានភាពសុខដុមរមនា។",
+          "នៅពេលទំនាក់ទំនងមានភាពរឹងមាំ គ្រួសារក៏មានភាពរឹងមាំ។",
+          "នៅពេលគ្រួសារមានភាពរឹងមាំ សហគមន៍ និងសង្គមក៏អាចរីកចម្រើនដោយភាពសុខដុមរមនា។"
+        ],
+        "holistic1": "ហេតុនេះហើយ Kou PrenGPret HDC មិនមើលការអភិវឌ្ឍជីវិតជាផ្នែកៗដាច់ដោយឡែកពីគ្នាទេ។ យើងមើលមនុស្សម្នាក់ៗជា ជីវិតមួយទាំងមូល ដែលត្រូវការការអភិវឌ្ឍប្រកបដោយតុល្យភាពរវាង គូស្នេហ៍ • អាជីព • គ្រួសារ។",
+        "holistic2": "វិធីសាស្ត្ររបស់យើង គឺភ្ជាប់វិមាត្រទាំងនេះចូលគ្នា ដើម្បីជួយមនុស្សកសាងតុល្យភាព សុខុមាលភាព គោលបំណង និងភាពសុខដុមរមនាក្នុងជីវិត។"
+      },
+      "closing": {
+        "title": "គោលបំណងរបស់យើង",
+        "statementLines": [
+          "កសាងភាពសុខដុមរមនា ក្នុងជីវិតមនុស្សម្នាក់ៗ",
+          "ពង្រឹងទំនាក់ទំនង និងគ្រួសារ",
+          "និងរួមចំណែកផ្លាស់ប្តូរជីវិតឱ្យកាន់តែប្រសើរ។"
+        ],
+        "badge": "ភាពសុខដុមរមនាក្នុងជីវិត",
+        "slogan": "កសាងភាពសុខដុមរមនា • ផ្លាស់ប្តូរជីវិត"
+      }
     },
     "vmg": {
       "title": "ចក្ខុវិស័យ បេសកកម្ម និងគោលដៅ (VMG)",
@@ -106,8 +120,135 @@ export const overviewData = {
       ]
     },
     "history": {
-      "title": "ប្រវត្តិ និងទីតាំង HDC (History of HDC and Location)",
-      "content": "មជ្ឈមណ្ឌល HDC ត្រូវបានបង្កើតឡើងដោយការរួមបញ្ចូលគ្នារវាងអ្នកជំនាញចិត្តវិទ្យា ធនធានមនុស្ស និងសហគ្រិនឆ្នើម។ មានទីតាំងយុទ្ធសាស្ត្រនៅតំបន់កោះស្លាកែត និងផ្ទះល្វែងច័ន្ទ រាជធានីភ្នំពេញ ដែលជាតំបន់ស្ងប់ស្ងាត់ មានផាសុកភាព អំណោយផលដល់ការរៀនសូត្រ ការសម្រាកលម្ហែ និងការប្រឹក្សាសម្ងាត់។"
+      "title": "ប្រវត្តិរបស់ Kou PrenGPret Harmony Development Center (HDC)",
+      "subtitle": "ពីបទពិសោធន៍ជាក់ស្តែង ទៅជាស្ថាប័នអភិវឌ្ឍន៍សុខដុមរមនាជាតិ",
+      "origin": {
+        "title": "ប្រវត្តិ និងចំណុចចាប់ផ្តើម",
+        "p1": "Kou PrenGPret Harmony Development Center (HDC) ត្រូវបានបង្កើតឡើងដោយផ្អែកលើគំនិត និងចក្ខុវិស័យមួយដែលជឿជាក់ថា ភាពសុខដុមរមនា គឺជាមូលដ្ឋានដ៏សំខាន់សម្រាប់ជីវិតដែលមានសុភមង្គល មានន័យ និងរីកចម្រើនប្រកបដោយចីរភាព។",
+        "p2": "តាមរយៈបទពិសោធន៍នៃការសង្កេត សិក្សា និងធ្វើការជាមួយបុគ្គល គូស្នេហ៍ គ្រួសារ អ្នកជំនាញ និងសហគមន៍ HDC បានមើលឃើញថា បញ្ហាជាច្រើនក្នុងជីវិត មិនមែនកើតឡើងដោយសារកង្វះចំណេះដឹង សមត្ថភាព ឬឱកាសតែមួយមុខនោះទេ។ បញ្ហាទាំងនោះជាច្រើនកើតចេញពី ការខ្វះតុល្យភាព និងការមិនសម្របសម្រួលរវាងទំនាក់ទំនង ជីវិតការងារ ការអភិវឌ្ឍខ្លួន និងគ្រួសារ។",
+        "p3": "ការយល់ឃើញនេះ បានក្លាយជាចំណុចចាប់ផ្តើមនៃការបង្កើតមជ្ឈមណ្ឌលមួយ ដែលមនុស្សអាចទទួលបានការអប់រំ ការណែនាំ ការប្រឹក្សា ការអភិវឌ្ឍសមត្ថភាព ការគាំទ្រផ្នែកទំនាក់ទំនង ឱកាសការងារ និងការតភ្ជាប់ដែលមានន័យ ដើម្បីជួយពួកគេកសាងជីវិតដែលមានតុល្យភាព មានគោលដៅ និងមានភាពសុខដុមរមនា។"
+      },
+      "evolution": {
+        "title": "ពីបទពិសោធន៍ ទៅជាស្ថាប័ន",
+        "p1": "HDC បានវិវត្តចេញពីគំនិត បទពិសោធន៍ និងការអនុវត្តជាក់ស្តែង ដែលបានអភិវឌ្ឍតាមរយៈ Koh Slaket Studio និងកម្មវិធីនានាដែលផ្តោតលើ សុភមង្គលគ្រួសារ ទំនាក់ទំនងរបស់មនុស្ស ការអភិវឌ្ឍខ្លួន និងការចូលរួមក្នុងសហគមន៍។",
+        "p2": "តាមរយៈការធ្វើការជាមួយបុគ្គល និងគ្រួសារដោយផ្ទាល់ គំនិត និងបទពិសោធន៍ទាំងនេះបានពង្រីកទៅជាចក្ខុវិស័យធំជាងមុន គឺការបង្កើត Harmony Development Center ដែលអាចផ្តល់សេវាដល់មនុស្សបានកាន់តែទូលំទូលាយ មានវិជ្ជាជីវៈ និងមានប្រព័ន្ធ។",
+        "p3": "ដោយហេតុនេះ Kou PrenGPret Harmony Development Center (HDC) ត្រូវបានបង្កើតឡើងជាស្ថាប័នដែលមានគោលបំណងជួយមនុស្ស យល់ពីខ្លួនឯង ពង្រឹងទំនាក់ទំនង អភិវឌ្ឍសមត្ថភាព ស្វែងរកឱកាស និងកសាងជីវិតដែលមានភាពសុខដុមរមនា និងសុខុមាលភាព។"
+      },
+      "pillarsSection": {
+        "title": "គ្រឹះស្នូលរបស់យើង៖ Couple • Career • Family",
+        "subtitle": "ជីវិតគូ • អាជីព • គ្រួសារ",
+        "belief": "យើងជឿជាក់ថា វិស័យទាំងបីនេះមានឥទ្ធិពលលើគ្នាទៅវិញទៅមក។",
+        "pillars": [
+          {
+            "name": "Couple (ជីវិតគូ)",
+            "desc": "ទំនាក់ទំនងគូស្នេហ៍ដែលមានសុខភាពល្អ ជួយបង្កើតសុខុមាលភាពផ្លូវចិត្ត និងភាពពេញចិត្តក្នុងជីវិត។"
+          },
+          {
+            "name": "Career (អាជីព)",
+            "desc": "ការអភិវឌ្ឍអាជីព បង្កើតឱកាសសម្រាប់ការរីកចម្រើន គោលបំណង ឯករាជ្យភាព និងសមិទ្ធផលក្នុងវិជ្ជាជីវៈ។"
+          },
+          {
+            "name": "Family (គ្រួសារ)",
+            "desc": "គ្រួសារដែលមានភាពសុខដុមរមនា ជាមូលដ្ឋានដ៏រឹងមាំសម្រាប់ការរីកចម្រើនរបស់បុគ្គល ទំនាក់ទំនង និងអាជីព។"
+          }
+        ],
+        "conclusion": "នៅពេលវិស័យទាំងនេះមានតុល្យភាព និងសម្របសម្រួលគ្នាបានល្អ មនុស្សអាចរស់នៅដោយមាន ទំនុកចិត្ត ភាពរឹងមាំផ្លូវចិត្ត ភាពពេញចិត្ត និងគោលដៅច្បាស់លាស់ក្នុងជីវិត។"
+      },
+      "servicesSection": {
+        "title": "សេវាកម្មស្នូលទាំង ៥ របស់ HDC",
+        "intro": "ដើម្បីបម្លែងទស្សនវិស័យទៅជាការគាំទ្រជាក់ស្តែង HDC បានអភិវឌ្ឍសេវាកម្មស្នូលចំនួន ៥ ដែលមានទំនាក់ទំនង និងគាំទ្រគ្នាទៅវិញទៅមក៖",
+        "services": [
+          {
+            "number": "01",
+            "titleEng": "Coaching & Counselling",
+            "titleKhmer": "ការណែនាំ និងការប្រឹក្សា",
+            "lead": "ផ្តល់ការណែនាំ និងការគាំទ្រប្រកបដោយវិជ្ជាជីវៈ តាមរយៈ៖",
+            "items": [
+              "ការណែនាំ និងអភិវឌ្ឍបុគ្គល",
+              "ការប្រឹក្សាគូស្នេហ៍",
+              "ការប្រឹក្សាមុនរៀបការ",
+              "ការគាំទ្រជីវិតគូស្វាមីភរិយា",
+              "ការប្រឹក្សាគ្រួសារ",
+              "ការណែនាំសម្រាប់ការអភិវឌ្ឍខ្លួន"
+            ]
+          },
+          {
+            "number": "02",
+            "titleEng": "Capacity Building & Education",
+            "titleKhmer": "ការអភិវឌ្ឍសមត្ថភាព និងការអប់រំ",
+            "lead": "ជួយពង្រឹងចំណេះដឹង ជំនាញ និងផ្នត់គំនិត តាមរយៈ៖",
+            "items": [
+              "ការបណ្តុះបណ្តាលជំនាញជីវិត",
+              "ការអភិវឌ្ឍផ្នត់គំនិត",
+              "ការអប់រំអំពីទំនាក់ទំនង",
+              "ការត្រៀមខ្លួនសម្រាប់អាពាហ៍ពិពាហ៍ប្រកបដោយការទទួលខុសត្រូវ",
+              "ការអប់រំអំពីការចិញ្ចឹមបីបាច់កូន",
+              "ការអភិវឌ្ឍអាជីព",
+              "ការអភិវឌ្ឍវិជ្ជាជីវៈ"
+            ]
+          },
+          {
+            "number": "03",
+            "titleEng": "Matchmaking & Relationship Preparation",
+            "titleKhmer": "ការផ្គូផ្គងគូសមស្រប និងការត្រៀមខ្លួនសម្រាប់ទំនាក់ទំនង",
+            "lead": "ជួយបុគ្គលក្នុងការកសាងទំនាក់ទំនងប្រកបដោយការទទួលខុសត្រូវ និងមានគុណតម្លៃ តាមរយៈ៖",
+            "items": [
+              "ការផ្គូផ្គងដៃគូប្រកបដោយក្រមសីលធម៌",
+              "ការវាយតម្លៃភាពសមស្រប",
+              "ការវាយតម្លៃភាពត្រៀមខ្លួនសម្រាប់ទំនាក់ទំនង",
+              "ការសម្របសម្រួលលើគុណតម្លៃ និងគោលដៅជីវិត",
+              "ការណែនាំ និងត្រៀមខ្លួនសម្រាប់ការស្គាល់គ្នា និងសាងទំនាក់ទំនង"
+            ]
+          },
+          {
+            "number": "04",
+            "titleEng": "Recruitment & Talent Development",
+            "titleKhmer": "ការជ្រើសរើសបុគ្គលិក និងការអភិវឌ្ឍទេពកោសល្យ",
+            "lead": "ជួយភ្ជាប់មនុស្សជាមួយឱកាសការងារ និងការរីកចម្រើនក្នុងអាជីព តាមរយៈ៖",
+            "items": [
+              "ការស្វែងរក និងកំណត់ទេពកោសល្យ",
+              "ការវាយតម្លៃសមត្ថភាព និងទិសដៅអាជីព",
+              "ការផ្គូផ្គងការងារ",
+              "ការត្រៀមខ្លួនសម្រាប់វិជ្ជាជីវៈ និងការងារ",
+              "ការអភិវឌ្ឍធនធានមនុស្ស",
+              "ការភ្ជាប់និយោជក និងបេក្ខជន"
+            ]
+          },
+          {
+            "number": "05",
+            "titleEng": "Networking & Events",
+            "titleKhmer": "ការតភ្ជាប់បណ្តាញ និងការរៀបចំព្រឹត្តិការណ៍",
+            "lead": "បង្កើតឱកាសសម្រាប់ការជួបជុំ ការសិក្សា ការចែករំលែក ការសហការ និងការអបអរសាទរ តាមរយៈ៖",
+            "items": [
+              "ពិធីមង្គលការ និងព្រឹត្តិការណ៍ពាក់ព័ន្ធនឹងអាពាហ៍ពិពាហ៍",
+              "កម្មវិធីជួបជុំសហគមន៍",
+              "សកម្មភាពសម្រាប់គូស្នេហ៍ និងគ្រួសារ",
+              "សិក្ខាសាលា និងវគ្គបណ្តុះបណ្តាល",
+              "សន្និសីទ និងវេទិកាចែករំលែក",
+              "ការតភ្ជាប់បណ្តាញអាជីវកម្ម",
+              "ព្រឹត្តិការណ៍គ្រួសារ",
+              "កម្មវិធីសរសើរ និងទទួលស្គាល់សមិទ្ធផល"
+            ]
+          }
+        ]
+      },
+      "locations": [
+        {
+          "name": "ទីតាំងទី ១: កោះស្លាកែត (Koh Slaket Studios)",
+          "tag": "មជ្ឈមណ្ឌលផលិតមាតិកា និងសកម្មភាពបណ្តុះបណ្តាល",
+          "desc": "កោះស្លាកែត ស្ទូឌីយោ សាលប្រជុំធំ និងទីធ្លាធម្មជាតិសម្រាប់រៀបចំកម្មវិធី"
+        },
+        {
+          "name": "ទីតាំងទី ២: ផ្ទះល្វែងច័ន្ទ (Chann Flats & Living)",
+          "tag": "បន្ទប់ប្រឹក្សាយោបល់ និងកន្លែងស្នាក់នៅ",
+          "desc": "ផ្ទះល្វែងច័ន្ទ បន្ទប់ពិគ្រោះយោបល់ផ្ទាល់ខ្លួន និងកន្លែងស្នាក់នៅប្រកបដោយផាសុកភាព"
+        },
+        {
+          "name": "ទីតាំងទី ៣: អាងហែលទឹក និងក្លឹបហាត់ប្រាណ (Pool & Gym)",
+          "tag": "សុខុមាលភាព និងកាយសម្បទា",
+          "desc": "បរិក្ខារសុខភាព កីឡាហែលទឹក និងលម្ហែផ្លូវកាយផ្លូវចិត្ត"
+        }
+      ]
     },
     "structure": {
       "title": "រចនាសម្ព័ន្ធដឹកនាំ",
@@ -144,11 +285,22 @@ export const overviewData = {
       "subtitle": "ឧត្តមភាពប្រកួតប្រជែង និងហេតុផលដែលធ្វើឱ្យ HDC ក្លាយជាជម្រើសដ៏ទុកចិត្តបំផុត",
       "reasons": [
         {
-          "title": "",
-          "desc": "ជីវិតមនុស្សម្នាក់ មិនមែនត្រូវការតែ “មនុស្សម្នាក់” ដើម្បីរស់នៅជាមួយនោះទេ។ យើងត្រូវការមនុស្សដែល យល់ចិត្ត យល់ពីគ្នា មានគោលដៅស្របគ្នា និងអាចរីកចម្រើនជាមួយគ្នា។ ប៉ុន្តែការស្វែងរកទំនាក់ទំនងល្អ ការរក្សាជីវិតគូឱ្យរឹងមាំ ការគ្រប់គ្រងគ្រួសារ និងការរក្សាឱ្យអាជីពរីកចម្រើនក្នុងពេលតែមួយ មិនមែនជារឿងងាយស្រួលឡើយ។មជ្ឈមណ្ឌលគូព្រេងព្រឹទ្ធ (Kou PrenGPret Harmony Development Center) ត្រូវបានបង្កើតឡើង ដើម្បីជួយអ្នកមិនត្រឹមតែ “រកគូ” ប៉ុន្តែ រៀបចំខ្លួនឱ្យត្រៀមសម្រាប់ជីវិតដែលអ្នកចង់បាន។យើងចាប់ផ្តើមពីការយល់ពី ខ្លួនឯង មុននឹងយល់ពីអ្នកដទៃ។ យើងជួយអ្នកស្គាល់បុគ្គលិកលក្ខណៈ គុណតម្លៃ តម្រូវការ គោលដៅ និងភាពត្រៀមខ្លួនរបស់ខ្លួន ដើម្បីធ្វើការសម្រេចចិត្តលើទំនាក់ទំនង និងជីវិតដោយមានការយល់ដឹង។ប្រសិនបើអ្នកកំពុងស្វែងរកដៃគូ យើងជួយអ្នកស្វែងរក និងផ្គូផ្គងដោយផ្អែកលើ ភាពសមស្រប គុណតម្លៃ គោលដៅជីវិត និងភាពត្រៀមខ្លួន មិនមែនត្រឹមតែរូបរាង ឬអារម្មណ៍នៅពេលដំបូងឡើយ។ ព្រោះយើងជឿថា ការចាប់ផ្តើមល្អ គួរមានមូលដ្ឋានល្អ។ប្រសិនបើអ្នកកំពុងប្រឈមនឹងបញ្ហាក្នុងជីវិតគូ ឬគ្រួសារ យើងផ្តល់ការណែនាំ និងការប្រឹក្សា ដើម្បីជួយឱ្យអ្នកស្តាប់គ្នាបានល្អជាងមុន យល់ពីបញ្ហាឱ្យបានច្បាស់ និងស្វែងរកវិធីដោះស្រាយដែលសមស្របសម្រាប់ទំនាក់ទំនងរបស់អ្នក។ប្រសិនបើអ្នកមានអារម្មណ៍ថា អាជីពរបស់អ្នកមិនទាន់ទៅដល់កន្លែងដែលអ្នកចង់បាន យើងក៏ជួយស្វែងរកសក្តានុពល វាយតម្លៃទិសដៅអាជីព អភិវឌ្ឍសមត្ថភាព និងភ្ជាប់អ្នកទៅនឹងឱកាសការងារដែលសមស្រប។យើងក៏បង្កើតកម្មវិធី សិក្ខាសាលា សកម្មភាពសម្រាប់គូ ក្រុមគ្រួសារ និងបណ្តាញសហគមន៍ ដើម្បីឱ្យអ្នក មិនត្រឹមតែរៀនអំពីជីវិត ប៉ុន្តែមានឱកាសអនុវត្ត និងរីកចម្រើនជាមួយមនុស្សដែលមានគោលតម្លៃស្រដៀងគ្នា។អ្វីដែលធ្វើឱ្យ Kou PrenGPret មានអត្ថន័យ គឺយើងមើលជីវិតអ្នកជារូបភាពមួយទាំងមូល៖Couple • Career • Family ព្រោះយើងជឿថា ជីវិតដែលមានសុភមង្គល មិនអាចពឹងផ្អែកលើផ្នែកណាមួយតែឯងបានទេ។ ទំនាក់ទំនងល្អត្រូវការមនុស្សដែលមានការយល់ដឹង។ គ្រួសារល្អត្រូវការការយល់ចិត្ត និងការទទួលខុសត្រូវ។ អាជីពល្អត្រូវការទិសដៅ និងសមត្ថភាព។ ហើយជីវិតដែលពេញលេញ ត្រូវការឱ្យផ្នែកទាំងនេះ រីកចម្រើនដោយមានភាពសុខដុមរមនា។Kou PrenGPret មិនសន្យាថានឹងធ្វើឱ្យជីវិតអ្នកល្អឥតខ្ចោះទេ។ ប៉ុន្តែយើងនៅទីនេះ ដើម្បីជួយអ្នកយល់ពីខ្លួនឯង យល់ពីអ្នកដទៃ រៀបចំខ្លួនសម្រាប់អនាគត និងកសាងទំនាក់ទំនងដែលមានន័យ។ជ្រើសរើស Kou PrenGPret នៅពេលដែលអ្នកមិនចង់រស់នៅដោយ “សំណាង” តែប៉ុណ្ណោះ — ប៉ុន្តែចង់រៀបចំជីវិតដោយការយល់ដឹង។Harmony in Life — ភាពសុខដុមរមនាក្នុងជីវិត Building Harmony. Transforming Lives.កសាងភាពសុខដុមរមនា ផ្លាស់ប្តូរជីវិតឱ្យកាន់តែប្រសើរ"
+          "title": "ការកសាងជីវិតដោយការយល់ដឹង និងសុខដុមរមនា",
+          "desc": "ជីវិតមនុស្សម្នាក់ មិនមែនត្រូវការតែ “មនុស្សម្នាក់” ដើម្បីរស់នៅជាមួយនោះទេ។ យើងត្រូវការមនុស្សដែល យល់ចិត្ត យល់ពីគ្នា មានគោលដៅស្របគ្នា និងអាចរីកចម្រើនជាមួយគ្នា។ ប៉ុន្តែការស្វែងរកទំនាក់ទំនងល្អ ការរក្សាជីវិតគូឱ្យរឹងមាំ ការគ្រប់គ្រងគ្រួសារ និងការរក្សាឱ្យអាជីពរីកចម្រើនក្នុងពេលតែមួយ មិនមែនជារឿងងាយស្រួលឡើយ។\n\nមជ្ឈមណ្ឌលគូព្រេងព្រឹទ្ធ (Kou PrenGPret Harmony Development Center) ត្រូវបានបង្កើតឡើង ដើម្បីជួយអ្នកមិនត្រឹមតែ “រកគូ” ប៉ុន្តែ រៀបចំខ្លួនឱ្យត្រៀមសម្រាប់ជីវិតដែលអ្នកចង់បាន។\n\nយើងចាប់ផ្តើមពីការយល់ពី ខ្លួនឯង មុននឹងយល់ពីអ្នកដទៃ។ យើងជួយអ្នកស្គាល់បុគ្គលិកលក្ខណៈ គុណតម្លៃ តម្រូវការ គោលដៅ និងភាពត្រៀមខ្លួនរបស់ខ្លួន ដើម្បីធ្វើការសម្រេចចិត្តលើទំនាក់ទំនង និងជីវិតដោយមានការយល់ដឹង។\n\nប្រសិនបើអ្នកកំពុងស្វែងរកដៃគូ យើងជួយអ្នកស្វែងរក និងផ្គូផ្គងដោយផ្អែកលើ ភាពសមស្រប គុណតម្លៃ គោលដៅជីវិត និងភាពត្រៀមខ្លួន មិនមែនត្រឹមតែរូបរាង ឬអារម្មណ៍នៅពេលដំបូងឡើយ។ ព្រោះយើងជឿថា ការចាប់ផ្តើមល្អ គួរមានមូលដ្ឋានល្អ។\n\nប្រសិនបើអ្នកកំពុងប្រឈមនឹងបញ្ហាក្នុងជីវិតគូ ឬគ្រួសារ យើងផ្តល់ការណែនាំ និងការប្រឹក្សា ដើម្បីជួយឱ្យអ្នកស្តាប់គ្នាបានល្អជាងមុន យល់ពីបញ្ហាឱ្យបានច្បាស់ និងស្វែងរកវិធីដោះស្រាយដែលសមស្របសម្រាប់ទំនាក់ទំនងរបស់អ្នក។\n\nប្រសិនបើអ្នកមានអារម្មណ៍ថា អាជីពរបស់អ្នកមិនទាន់ទៅដល់កន្លែងដែលអ្នកចង់បាន យើងក៏ជួយស្វែងរកសក្តានុពល វាយតម្លៃទិសដៅអាជីព អភិវឌ្ឍសមត្ថភាព និងភ្ជាប់អ្នកទៅនឹងឱកាសការងារដែលសមស្រប។\n\nយើងក៏បង្កើតកម្មវិធី សិក្ខាសាលា សកម្មភាពសម្រាប់គូ ក្រុមគ្រួសារ និងបណ្តាញសហគមន៍ ដើម្បីឱ្យអ្នក មិនត្រឹមតែរៀនអំពីជីវិត ប៉ុន្តែមានឱកាសអនុវត្ត និងរីកចម្រើនជាមួយមនុស្សដែលមានគោលតម្លៃស្រដៀងគ្នា។\n\nអ្វីដែលធ្វើឱ្យ Kou PrenGPret មានអត្ថន័យ គឺយើងមើលជីវិតអ្នកជារូបភាពមួយទាំងមូល៖ Couple • Career • Family ព្រោះយើងជឿថា ជីវិតដែលមានសុភមង្គល មិនអាចពឹងផ្អែកលើផ្នែកណាមួយតែឯងបានទេ។ ទំនាក់ទំនងល្អត្រូវការមនុស្សដែលមានការយល់ដឹង។ គ្រួសារល្អត្រូវការការយល់ចិត្ត និងការទទួលខុសត្រូវ។ អាជីពល្អត្រូវការទិសដៅ និងសមត្ថភាព។ ហើយជីវិតដែលពេញលេញ ត្រូវការឱ្យផ្នែកទាំងនេះ រីកចម្រើនដោយមានភាពសុខដុមរមនា។\n\nKou PrenGPret មិនសន្យាថានឹងធ្វើឱ្យជីវិតអ្នកល្អឥតខ្ចោះទេ។ ប៉ុន្តែយើងនៅទីនេះ ដើម្បីជួយអ្នកយល់ពីខ្លួនឯង យល់ពីអ្នកដទៃ រៀបចំខ្លួនសម្រាប់អនាគត និងកសាងទំនាក់ទំនងដែលមានន័យ។\n\nជ្រើសរើស Kou PrenGPret នៅពេលដែលអ្នកមិនចង់រស់នៅដោយ “សំណាង” តែប៉ុណ្ណោះ — ប៉ុន្តែចង់រៀបចំជីវិតដោយការយល់ដឹង។\n\n« Harmony in Life — ភាពសុខដុមរមនាក្នុងជីវិត »\nBuilding Harmony. Transforming Lives.\nកសាងភាពសុខដុមរមនា ផ្លាស់ប្តូរជីវិតឱ្យកាន់តែប្រសើរ",
+          "paragraphs": [
+            "ជីវិតមនុស្សម្នាក់ មិនមែនត្រូវការតែ “មនុស្សម្នាក់” ដើម្បីរស់នៅជាមួយនោះទេ។ យើងត្រូវការមនុស្សដែល យល់ចិត្ត យល់ពីគ្នា មានគោលដៅស្របគ្នា និងអាចរីកចម្រើនជាមួយគ្នា។ ប៉ុន្តែការស្វែងរកទំនាក់ទំនងល្អ ការរក្សាជីវិតគូឱ្យរឹងមាំ ការគ្រប់គ្រងគ្រួសារ និងការរក្សាឱ្យអាជីពរីកចម្រើនក្នុងពេលតែមួយ មិនមែនជារឿងងាយស្រួលឡើយ។",
+            "មជ្ឈមណ្ឌលគូព្រេងព្រឹទ្ធ (Kou PrenGPret Harmony Development Center) ត្រូវបានបង្កើតឡើង ដើម្បីជួយអ្នកមិនត្រឹមតែ “រកគូ” ប៉ុន្តែ រៀបចំខ្លួនឱ្យត្រៀមសម្រាប់ជីវិតដែលអ្នកចង់បាន។",
+            "យើងចាប់ផ្តើមពីការយល់ពី ខ្លួនឯង មុននឹងយល់ពីអ្នកដទៃ។ យើងជួយអ្នកស្គាល់បុគ្គលិកលក្ខណៈ គុណតម្លៃ តម្រូវការ គោលដៅ និងភាពត្រៀមខ្លួនរបស់ខ្លួន ដើម្បីធ្វើការសម្រេចចិត្តលើទំនាក់ទំនង និងជីវិតដោយមានការយល់ដឹង។",
+            "ប្រសិនបើអ្នកកំពុងស្វែងរកដៃគូ យើងជួយអ្នកស្វែងរក និងផ្គូផ្គងដោយផ្អែកលើ ភាពសមស្រប គុណតម្លៃ គោលដៅជីវិត និងភាពត្រៀមខ្លួន មិនមែនត្រឹមតែរូបរាង ឬអារម្មណ៍នៅពេលដំបូងឡើយ។ ព្រោះយើងជឿថា ការចាប់ផ្តើមល្អ គួរមានមូលដ្ឋានល្អ។",
+            "ប្រសិនបើអ្នកកំពុងប្រឈមនឹងបញ្ហាក្នុងជីវិតគូ ឬគ្រួសារ យើងផ្តល់ការណែនាំ និងការប្រឹក្សា ដើម្បីជួយឱ្យអ្នកស្តាប់គ្នាបានល្អជាងមុន យល់ពីបញ្ហាឱ្យបានច្បាស់ និងស្វែងរកវិធីដោះស្រាយដែលសមស្របសម្រាប់ទំនាក់ទំនងរបស់អ្នក។",
+            "ប្រសិនបើអ្នកមានអារម្មណ៍ថា អាជីពរបស់អ្នកមិនទាន់ទៅដល់កន្លែងដែលអ្នកចង់បាន យើងក៏ជួយស្វែងរកសក្តានុពល វាយតម្លៃទិសដៅអាជីព អភិវឌ្ឍសមត្ថភាព និងភ្ជាប់អ្នកទៅនឹងឱកាសការងារដែលសមស្រប។",
+            "យើងក៏បង្កើតកម្មវិធី សិក្ខាសាលា សកម្មភាពសម្រាប់គូ ក្រុមគ្រួសារ និងបណ្តាញសហគមន៍ ដើម្បីឱ្យអ្នក មិនត្រឹមតែរៀនអំពីជីវិត ប៉ុន្តែមានឱកាសអនុវត្ត និងរីកចម្រើនជាមួយមនុស្សដែលមានគោលតម្លៃស្រដៀងគ្នា។",
+            "អ្វីដែលធ្វើឱ្យ Kou PrenGPret មានអត្ថន័យ គឺយើងមើលជីវិតអ្នកជារូបភាពមួយទាំងមូល៖ Couple • Career • Family ព្រោះយើងជឿថា ជីវិតដែលមានសុភមង្គល មិនអាចពឹងផ្អែកលើផ្នែកណាមួយតែឯងបានទេ។ ទំនាក់ទំនងល្អត្រូវការមនុស្សដែលមានការយល់ដឹង។ គ្រួសារល្អត្រូវការការយល់ចិត្ត និងការទទួលខុសត្រូវ។ អាជីពល្អត្រូវការទិសដៅ និងសមត្ថភាព។ ហើយជីវិតដែលពេញលេញ ត្រូវការឱ្យផ្នែកទាំងនេះ រីកចម្រើនដោយមានភាពសុខដុមរមនា។",
+            "Kou PrenGPret មិនសន្យាថានឹងធ្វើឱ្យជីវិតអ្នកល្អឥតខ្ចោះទេ។ ប៉ុន្តែយើងនៅទីនេះ ដើម្បីជួយអ្នកយល់ពីខ្លួនឯង យល់ពីអ្នកដទៃ រៀបចំខ្លួនសម្រាប់អនាគត និងកសាងទំនាក់ទំនងដែលមានន័យ។",
+            "ជ្រើសរើស Kou PrenGPret នៅពេលដែលអ្នកមិនចង់រស់នៅដោយ “សំណាង” តែប៉ុណ្ណោះ — ប៉ុន្តែចង់រៀបចំជីវិតដោយការយល់ដឹង។",
+            "« Harmony in Life — ភាពសុខដុមរមនាក្នុងជីវិត »\nBuilding Harmony. Transforming Lives.\nកសាងភាពសុខដុមរមនា ផ្លាស់ប្តូរជីវិតឱ្យកាន់តែប្រសើរ"
+          ]
         }
-        
-        
       ]
     },
     "whyHDC": {
@@ -183,8 +335,9 @@ export const overviewData = {
     }
   },
   "en": {
-    "title": "HDC Overview",
+    "title": "Overview of Kou PrenGPret Harmony Development Center",
     "subtitle": "Kou Prengpret Harmony Development Center is a center dedicated to fostering life harmony; it helps individuals, relationships, families, and communities grow together based on understanding, values, and harmony.",
+    "definition": "Kou Prengpret Harmony Development Center is a center dedicated to fostering life harmony; it helps individuals, relationships, families, and communities grow together based on understanding, values, and harmony.",
     "presidentMessage": {
       "title": "Welcome Message from the President of Harmony Development Center",
       "welcome": "Welcome to Harmony Development Center!",
@@ -213,51 +366,64 @@ export const overviewData = {
       "avatar": "/images/president.jpg"
     },
     "purpose": {
-      "title": "Purpose of the Harmony Development Center (HDC)",
-      "intro": "The Harmony Development Center, operating under the “Kou PrenGPret” (Soulmate) brand, was founded by the founders of Koh Slaket Studios and other “Kou PrenGPret” members. Our mission is to contribute to building strong couples, happy families, and harmonious communities.",
-      "points": [
-        "Provide education and counseling for couples and married life.",
-        "Support the development of job skills, leadership, and entrepreneurship.",
-        "Promote children's education, health, and overall family well-being."
-      ],
-      "pillars": [
+      "title": "OUR PURPOSE",
+      "subtitle": "Why Kou PrenGPret HDC Exists",
+      "intro1": "Kou PrenGPret Harmony Development Center (HDC) exists to help people live better, love with greater understanding, reach their potential, and build harmonious families.",
+      "intro2": "We believe that a fulfilling and meaningful life cannot be achieved through success in only one area. It is created through balanced growth across self, relationships, career, and family.",
+      "intro3": "That is why HDC creates a supportive, caring, and empowering environment where individuals, couples, and families can learn, understand, develop, transform, and thrive together.",
+      "objectivesTitle": "We exist to:",
+      "objectives": [
         {
-          "id": "couples",
-          "num": "01",
-          "title": "Couples",
-          "tag": "Marital Strength & Harmony",
-          "points": [
-            "Provide education and counseling for couples and married life.",
-            "Strengthen love, respect, empathy, and responsibility within relationships.",
-            "Help prevent and reduce family conflict, separation, and divorce.",
-            "Organize pre-marital preparation courses and relationship development programs."
-          ]
+          "number": "01",
+          "title": "1. Empower Individuals",
+          "desc": "Help people understand themselves, discover their values and potential, develop their mindset, capabilities, and confidence, and live with greater purpose and balance."
         },
         {
-          "id": "career",
-          "num": "02",
-          "title": "Career & Livelihood",
-          "tag": "Entrepreneurship & Career",
-          "points": [
-            "Support the development of job skills, leadership, and entrepreneurship.",
-            "Share knowledge about business, career building, and family financial management.",
-            "Create employment opportunities and collaboration networks among members.",
-            "Encourage couples to support each other in career and business development."
-          ]
+          "number": "02",
+          "title": "2. Strengthen Relationships",
+          "desc": "Help people develop healthier ways of listening, communicating, understanding, and respecting one another, building relationships grounded in trust, care, and mutual support."
         },
         {
-          "id": "family",
-          "num": "03",
-          "title": "Family & Community",
-          "tag": "Values & Community Solidarity",
-          "points": [
-            "Promote children's education, health, and overall family well-being.",
-            "Organize charitable programs and community support activities.",
-            "Promote Khmer family values, morality, and a culture of sharing."
-          ]
+          "number": "03",
+          "title": "3. Strengthen Couples & Families",
+          "desc": "Equip couples and families with the knowledge, skills, and understanding to navigate differences, nurture meaningful relationships, and create loving and harmonious homes."
+        },
+        {
+          "number": "04",
+          "title": "4. Support Meaningful Career & Life Development",
+          "desc": "Help individuals discover their direction, develop their capabilities, and pursue meaningful success without losing balance between career, personal well-being, relationships, and family."
+        },
+        {
+          "number": "05",
+          "title": "5. Create Meaningful & Sustainable Transformation",
+          "desc": "Go beyond addressing immediate challenges by helping people develop the knowledge, skills, mindset, and life practices that support lasting positive change."
+        },
+        {
+          "number": "06",
+          "title": "6. Contribute to a More Harmonious Society",
+          "desc": "We believe that strong individuals create healthier relationships; healthier relationships strengthen families; strong families strengthen communities; and harmonious communities contribute to a more harmonious society."
         }
       ],
-      "slogan": "Strong couples, thriving careers, prosperous families, and harmonious communities."
+      "belief": {
+        "title": "OUR BELIEF",
+        "ripplePoints": [
+          "When people find harmony within themselves, they can create harmony in their relationships.",
+          "When relationships become stronger, families become stronger.",
+          "When families become stronger, communities and society can thrive."
+        ],
+        "holistic1": "For this reason, Kou PrenGPret HDC does not view personal development as separate pieces of life. We see each person as a whole — with interconnected needs across Couple • Career • Family.",
+        "holistic2": "Our approach brings these dimensions together to help people build greater balance, well-being, purpose, and harmony in life."
+      },
+      "closing": {
+        "title": "OUR PURPOSE",
+        "statementLines": [
+          "To create harmony in people's lives,",
+          "strengthen relationships and families,",
+          "and contribute to positive and lasting transformation."
+        ],
+        "badge": "Harmony in Life",
+        "slogan": "Building Harmony. Transforming Lives."
+      }
     },
     "vmg": {
       "title": "Vision, Mission, and Goals (VMG)",
@@ -287,8 +453,135 @@ export const overviewData = {
       ]
     },
     "history": {
-      "title": "History of HDC and Location",
-      "content": "HDC was established through the synthesis of leading psychologists, human resource veterans, and renowned social entrepreneurs. Strategically located across Koh Slaket and Chann Flats in Phnom Penh, our green, serene campuses provide an optimal setting for deep reflection, executive learning, and discreet consulting."
+      "title": "History of Kou PrenGPret Harmony Development Center (HDC)",
+      "subtitle": "From Grassroots Experience to a Transformative National Institution",
+      "origin": {
+        "title": "Establishment & Strategic Vision",
+        "p1": "Kou PrenGPret Harmony Development Center (HDC) was established based on the fundamental belief and vision that harmony is the essential foundation for a happy, meaningful, and sustainably thriving life.",
+        "p2": "Through extensive observation, research, and dedicated collaboration with individuals, couples, families, professionals, and communities, HDC recognized that many of life's challenges do not arise solely from a lack of knowledge, skill, or opportunity. Rather, they often stem from an imbalance and lack of coordination among personal relationships, career pursuits, self-development, and family life.",
+        "p3": "This insight became the catalyst for creating a specialized Center where individuals can access professional education, guidance, counseling, capacity building, relationship support, career opportunities, and meaningful connections to cultivate a balanced, purposeful, and harmonious life."
+      },
+      "evolution": {
+        "title": "From Real-World Experience to an Institution",
+        "p1": "HDC evolved from practical ideas, hands-on experience, and real-world initiatives developed through Koh Slaket Studio and diverse programs focusing on family happiness, human relationships, personal growth, and community engagement.",
+        "p2": "Through direct engagement with individuals and families, these grassroots initiatives expanded into a larger, systemic vision: creating the Harmony Development Center to deliver services with broader reach, high professionalism, and structured methodology.",
+        "p3": "Consequently, Kou PrenGPret Harmony Development Center (HDC) was instituted as an organization dedicated to helping people understand themselves, strengthen relationships, build capacities, discover opportunities, and create lives of lasting harmony and wellbeing."
+      },
+      "pillarsSection": {
+        "title": "Our Core Bedrock: Couple • Career • Family",
+        "subtitle": "Life Partners • Thriving Careers • Prosperous Families",
+        "belief": "We believe that these three dimensions are profoundly interconnected and mutually reinforcing.",
+        "pillars": [
+          {
+            "name": "Couple",
+            "desc": "Healthy couple relationships foster emotional well-being and life satisfaction."
+          },
+          {
+            "name": "Career",
+            "desc": "Career development creates pathways for advancement, purpose, financial independence, and professional achievement."
+          },
+          {
+            "name": "Family",
+            "desc": "A harmonious family serves as the solid bedrock for individual growth, loving relationships, and career success."
+          }
+        ],
+        "conclusion": "When these areas are balanced and aligned, individuals navigate life with confidence, psychological resilience, fulfillment, and clear purpose."
+      },
+      "servicesSection": {
+        "title": "HDC's 5 Core Services",
+        "intro": "To translate our vision into tangible support, HDC has developed 5 interrelated and mutually reinforcing core services:",
+        "services": [
+          {
+            "number": "01",
+            "titleEng": "Coaching & Counselling",
+            "titleKhmer": "Guidance & Consultation",
+            "lead": "Providing professional advisory and personal guidance through:",
+            "items": [
+              "Individual Guidance & Development",
+              "Couple Counselling",
+              "Pre-marital Counselling",
+              "Marital Life Support",
+              "Family Counselling",
+              "Personal Growth Advisory"
+            ]
+          },
+          {
+            "number": "02",
+            "titleEng": "Capacity Building & Education",
+            "titleKhmer": "Skills & Knowledge Empowerment",
+            "lead": "Enhancing competencies, knowledge, and mindsets through:",
+            "items": [
+              "Life Skills Training",
+              "Mindset Development",
+              "Relationship Education",
+              "Responsible Marriage Preparation",
+              "Parenting Education",
+              "Career Development",
+              "Professional Capacity Building"
+            ]
+          },
+          {
+            "number": "03",
+            "titleEng": "Matchmaking & Relationship Preparation",
+            "titleKhmer": "Ethical Matchmaking & Preparation",
+            "lead": "Assisting individuals in building value-driven, lasting partnerships through:",
+            "items": [
+              "Ethical Partner Matchmaking",
+              "Compatibility Assessment",
+              "Relationship Readiness Evaluation",
+              "Value & Life-Goal Alignment",
+              "Dating & Courtship Guidance"
+            ]
+          },
+          {
+            "number": "04",
+            "titleEng": "Recruitment & Talent Development",
+            "titleKhmer": "Career Placement & Human Capital",
+            "lead": "Connecting individuals with career growth and organizational success through:",
+            "items": [
+              "Talent Sourcing & Identification",
+              "Competency & Career Path Evaluation",
+              "Job Matching",
+              "Workplace & Professional Readiness",
+              "Human Resource Development",
+              "Employer-Candidate Facilitation"
+            ]
+          },
+          {
+            "number": "05",
+            "titleEng": "Networking & Events",
+            "titleKhmer": "Community & Transformative Gatherings",
+            "lead": "Creating opportunities for gathering, learning, sharing, and celebrating through:",
+            "items": [
+              "Weddings & Marital Milestones",
+              "Community Gatherings",
+              "Couple & Family Retreats",
+              "Workshops & Masterclasses",
+              "Conferences & Knowledge Forums",
+              "Business Networking",
+              "Family Celebrations",
+              "Achievement & Recognition Galas"
+            ]
+          }
+        ]
+      },
+      "locations": [
+        {
+          "name": "Location 1: Koh Slaket Studios",
+          "tag": "Media, Production & Masterclass Campus",
+          "desc": "Grand meeting hall, media production facility, and expansive natural outdoor spaces."
+        },
+        {
+          "name": "Location 2: Chann Flats Living",
+          "tag": "Consultation & Residential Suites",
+          "desc": "Private confidential counselling suites, hospitality flats, and serene reflection zones."
+        },
+        {
+          "name": "Location 3: Pool & Wellness Gym",
+          "tag": "Wellness & Physical Fitness",
+          "desc": "Comprehensive wellness facilities, swimming pool, and mental-physical rejuvenation."
+        }
+      ]
     },
     "structure": {
       "title": "Organizational Structure",
@@ -325,14 +618,22 @@ export const overviewData = {
       "subtitle": "Key competitive advantages and reasons to trust HDC for your life journey",
       "reasons": [
         {
-          "title": "",
-          "desc": "A fulfilling life requires more than just having someone by your side. We need a partner who truly understands us—someone with whom we share aligned goals and the potential for mutual growth. However, finding a healthy relationship, maintaining a strong partnership, managing a family, and advancing one’s career all at once is no easy task.Kou PrenGPret Harmony Development Center was established not only to help you find a partner but also to help you prepare for the life you envision.We begin by fostering self-awareness before looking outward to others. We help you understand your own personality, values, needs, goals, and level of readiness, empowering you to make informed decisions about your relationships and your life.If you are seeking a partner, we assist in finding and matching you with someone based on compatibility, shared values, life goals, and readiness—going far beyond mere physical appearance or initial attraction. We believe that a great beginning requires a solid foundation. If you are facing challenges in your relationship or family life, we offer guidance and counseling to help you listen to one another better, gain a clear understanding of the issues, and find solutions tailored to your relationship.If you feel your career isn't where you want it to be, we help you discover your potential, assess your career path, develop your skills, and connect with suitable job opportunities.We also organize programs, workshops, and activities for couples, families, and community networks, giving you the chance not only to learn about life but also to put that knowledge into practice and grow alongside people who share similar values.What makes Kou PrenGPret meaningful is that we view your life holistically:Couple • Career • Family We believe that a happy life cannot rely on just one aspect alone. A healthy relationship requires mutual understanding. A strong family requires empathy and responsibility. A successful career requires direction and competence. And a fulfilling life requires all these areas to grow in harmony.Kou PrenGPret doesn't promise a perfect life. However, we are here to help you understand yourself and others, prepare for the future, and build meaningful relationships. Choose Kou PrenGPret when you do not want to live relying solely on “luck”—but instead wish to shape your life with understanding.Harmony in Life Building Harmony. Transforming Lives."
-        },
-        
-        
-        
-        
-       
+          "title": "Building a Life of Understanding & Harmony",
+          "desc": "A fulfilling life requires more than just having someone by your side. We need a partner who truly understands us—someone with whom we share aligned goals and the potential for mutual growth. However, finding a healthy relationship, maintaining a strong partnership, managing a family, and advancing one’s career all at once is no easy task.\n\nKou PrenGPret Harmony Development Center was established not only to help you find a partner, but also to help you prepare for the life you envision.\n\nWe begin by fostering self-awareness before looking outward to others. We help you understand your own personality, values, needs, goals, and level of readiness, empowering you to make informed decisions about your relationships and your life.\n\nIf you are seeking a partner, we assist in finding and matching you with someone based on compatibility, shared values, life goals, and readiness—going far beyond mere physical appearance or initial attraction. We believe that a great beginning requires a solid foundation.\n\nIf you are facing challenges in your relationship or family life, we offer guidance and counseling to help you listen to one another better, gain a clear understanding of the issues, and find solutions tailored to your relationship.\n\nIf you feel your career isn't where you want it to be, we help you discover your potential, assess your career path, develop your skills, and connect with suitable job opportunities.\n\nWe also organize programs, workshops, and activities for couples, families, and community networks, giving you the chance not only to learn about life but also to put that knowledge into practice and grow alongside people who share similar values.\n\nWhat makes Kou PrenGPret meaningful is that we view your life holistically: Couple • Career • Family. We believe that a happy life cannot rely on just one aspect alone. A healthy relationship requires mutual understanding. A strong family requires empathy and responsibility. A successful career requires direction and competence. And a fulfilling life requires all these areas to grow in harmony.\n\nKou PrenGPret doesn't promise a perfect life. However, we are here to help you understand yourself and others, prepare for the future, and build meaningful relationships.\n\nChoose Kou PrenGPret when you do not want to live relying solely on “luck”—but instead wish to shape your life with understanding.\n\n« Harmony in Life »\nBuilding Harmony. Transforming Lives.",
+          "paragraphs": [
+            "A fulfilling life requires more than just having someone by your side. We need a partner who truly understands us—someone with whom we share aligned goals and the potential for mutual growth. However, finding a healthy relationship, maintaining a strong partnership, managing a family, and advancing one’s career all at once is no easy task.",
+            "Kou PrenGPret Harmony Development Center was established not only to help you find a partner, but also to help you prepare for the life you envision.",
+            "We begin by fostering self-awareness before looking outward to others. We help you understand your own personality, values, needs, goals, and level of readiness, empowering you to make informed decisions about your relationships and your life.",
+            "If you are seeking a partner, we assist in finding and matching you with someone based on compatibility, shared values, life goals, and readiness—going far beyond mere physical appearance or initial attraction. We believe that a great beginning requires a solid foundation.",
+            "If you are facing challenges in your relationship or family life, we offer guidance and counseling to help you listen to one another better, gain a clear understanding of the issues, and find solutions tailored to your relationship.",
+            "If you feel your career isn't where you want it to be, we help you discover your potential, assess your career path, develop your skills, and connect with suitable job opportunities.",
+            "We also organize programs, workshops, and activities for couples, families, and community networks, giving you the chance not only to learn about life but also to put that knowledge into practice and grow alongside people who share similar values.",
+            "What makes Kou PrenGPret meaningful is that we view your life holistically: Couple • Career • Family. We believe that a happy life cannot rely on just one aspect alone. A healthy relationship requires mutual understanding. A strong family requires empathy and responsibility. A successful career requires direction and competence. And a fulfilling life requires all these areas to grow in harmony.",
+            "Kou PrenGPret doesn't promise a perfect life. However, we are here to help you understand yourself and others, prepare for the future, and build meaningful relationships.",
+            "Choose Kou PrenGPret when you do not want to live relying solely on “luck”—but instead wish to shape your life with understanding.",
+            "« Harmony in Life »\nBuilding Harmony. Transforming Lives."
+          ]
+        }
       ]
     },
     "whyHDC": {

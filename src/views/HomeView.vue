@@ -8,10 +8,23 @@
 
         <!-- Center Main Content -->
         <main class="main-center-content">
+          <!-- HDC Overview Statement Spotlight -->
+          <section class="content-box hdc-overview-definition-card">
+            <div class="overview-def-inner">
+              <div class="overview-def-badge">
+                <Sparkles size="14" />
+                <span>{{ lang === 'km' ? 'សេចក្តីសង្ខេបអំពី HDC' : 'OVERVIEW OF HDC' }}</span>
+              </div>
+              <p class="overview-def-text">
+                “{{ t.overview.definition }}”
+              </p>
+            </div>
+          </section>
+
           <!-- 1. President Welcome Spotlight -->
           <section class="content-box president-welcome-card">
             <div class="president-welcome-flex">
-              <img :src="t.overview.presidentMessage.avatar" alt="President" class="pres-welcome-img" />
+              
               <div class="pres-welcome-text">
                 <span class="section-tag">{{ lang === 'km' ? 'សារស្វាគមន៍ពី អគ្គនាយិកា' : "President's Message" }}</span>
                 <h3 class="pres-welcome-title">{{ t.overview.presidentMessage.title }}</h3>
@@ -38,7 +51,7 @@
               >
                 <!-- Image with subtle overlay and number badge -->
                 <div class="pillar-showcase-media">
-                  <img :src="pillar.image" :alt="pillar.titleKhmer" class="pillar-showcase-img" />
+                  <img :src="getPillarImage(pillar.id)" :alt="pillar.titleKhmer" class="pillar-showcase-img" />
                   <div class="pillar-showcase-badge">
                     <span class="badge-num">{{ pillar.number }}</span>
                   </div>
@@ -63,12 +76,12 @@
                     </router-link>
                   </div>
 
-                  <p class="pillar-summary-text">{{ pillar.desc }}</p>
+                  <p class="pillar-summary-text">{{ pillar.tagline || pillar.philosophy }}</p>
 
                   <!-- Highlights Grid -->
                   <div class="pillar-features-box">
                     <div class="features-grid-items">
-                      <div v-for="(feat, idx) in pillar.features.slice(0, 2)" :key="idx" class="feature-bullet-item">
+                      <div v-for="(feat, idx) in (pillar.supportItems || pillar.targetAudience || []).slice(0, 2)" :key="idx" class="feature-bullet-item">
                         <CheckCircle2 size="15" class="bullet-check-ico" />
                         <span class="feature-text">{{ feat }}</span>
                       </div>
@@ -208,9 +221,47 @@ const getPillarIcon = (id) => {
   if (id === 'families') return HomeIcon;
   return Sparkles;
 };
+
+const getPillarImage = (id) => {
+  if (id === 'couples') return '/images/image1.jpg';
+  if (id === 'careers') return '/images/image2.jpg';
+  if (id === 'families') return '/images/image3.jpg';
+  return '/images/image1.jpg';
+};
 </script>
 
 <style scoped>
+/* HDC Overview Definition Card */
+.hdc-overview-definition-card {
+  background: #f8fafc;
+  border-radius: 12px;
+  border: none;
+  padding: 18px 22px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  margin-bottom: 16px;
+}
+.overview-def-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #e0edfa;
+  color: var(--primary-blue);
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border: none;
+}
+.overview-def-text {
+  font-family: var(--font-khmer-title);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--primary-blue);
+  line-height: 1.75;
+  margin: 10px 0 0 0;
+}
+
 /* President Welcome Card */
 .president-welcome-card {
   border-left: none;
