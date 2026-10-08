@@ -23,19 +23,6 @@
               <img :src="item.image" :alt="item.name" class="merch-full-img" />
               <span class="merch-tag-cat">{{ item.category }}</span>
             </div>
-            <div class="merch-card-body">
-              <div class="merch-pricing-row">
-                <span class="merch-price-text">{{ item.price }}</span>
-                <span class="merch-stock-badge">{{ lang === 'km' ? 'មានក្នុងស្តុក' : 'In Stock' }}</span>
-              </div>
-              <h4>{{ item.name }}</h4>
-              <p>{{ item.desc }}</p>
-
-              <button @click="openInquiryModal({ title: item.name + ' (' + item.price + ')', type: 'merchandise' })" class="btn-order-full">
-                <ShoppingBag size="16" />
-                <span>{{ lang === 'km' ? 'កុម្ម៉ង់ទិញឥឡូវនេះ' : 'Order This Item' }}</span>
-              </button>
-            </div>
           </div>
         </div>
       </div>
@@ -85,33 +72,39 @@ const { t, lang, openInquiryModal } = useLanguage();
 }
 .merch-store-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
 }
 .merch-item-card {
   background: #ffffff;
-  border: none;
+  border: 1px solid rgba(0, 0, 0, 0.06);
   border-radius: var(--radius-sm);
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
   transition: all var(--transition-fast);
 }
 .merch-item-card:hover {
   border-color: var(--accent-gold);
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
 }
 .merch-img-box {
   position: relative;
-  height: 180px;
+  aspect-ratio: 1 / 1;
+  width: 100%;
   overflow: hidden;
-  background: #f1f5f9;
+  background: #f8fafc;
 }
 .merch-full-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.merch-item-card:hover .merch-full-img {
+  transform: scale(1.03);
 }
 .merch-tag-cat {
   position: absolute;
@@ -124,62 +117,7 @@ const { t, lang, openInquiryModal } = useLanguage();
   padding: 3px 8px;
   border-radius: 4px;
 }
-.merch-card-body {
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-.merch-pricing-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
-}
-.merch-price-text {
-  font-size: 1.1rem;
-  font-weight: 800;
-  color: var(--accent-red);
-}
-.merch-stock-badge {
-  font-size: 0.72rem;
-  background: #dcfce7;
-  color: #16a34a;
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-weight: 600;
-}
-.merch-card-body h4 {
-  font-size: 0.95rem;
-  color: var(--primary-blue);
-  margin-bottom: 6px;
-}
-.merch-card-body p {
-  font-size: 0.82rem;
-  color: var(--text-secondary);
-  line-height: 1.5;
-  margin-bottom: 16px;
-  flex: 1;
-}
-.btn-order-full {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  padding: 9px;
-  background: var(--primary-blue);
-  color: #fff;
-  border: none;
-  border-radius: var(--radius-sm);
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all var(--transition-fast);
-}
-.btn-order-full:hover {
-  background: var(--accent-gold);
-}
+
 .store-policy-box {
   display: flex;
   align-items: center;
@@ -201,9 +139,10 @@ const { t, lang, openInquiryModal } = useLanguage();
   margin: 0;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 640px) {
   .merch-store-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
   }
 }
 </style>

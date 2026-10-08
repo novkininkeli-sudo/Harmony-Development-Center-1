@@ -168,15 +168,7 @@
             <div class="merch-showcase-grid">
               <div v-for="item in t.merchandise.items" :key="item.id" class="merch-card">
                 <img :src="item.image" :alt="item.name" class="merch-img" />
-                <div class="merch-info">
-                  <span class="merch-cat">{{ item.category }}</span>
-                  <h5>{{ item.name }}</h5>
-                  <span class="merch-price">{{ item.price }}</span>
-                  <button @click="openInquiryModal({ title: item.name, type: 'merchandise' })" class="merch-order-btn">
-                    <ShoppingBag size="13" />
-                    <span>{{ lang === 'km' ? 'បញ្ជាទិញ' : 'Order' }}</span>
-                  </button>
-                </div>
+                <span class="merch-cat-badge">{{ item.category }}</span>
               </div>
             </div>
           </section>
@@ -707,67 +699,31 @@ const getPillarImage = (id) => {
 }
 
 .merch-card {
+  position: relative;
   border: none;
   border-radius: var(--radius-sm);
   overflow: hidden;
   background: #fff;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
-  display: flex;
-  flex-direction: column;
 }
 
 .merch-img {
   height: 110px;
   width: 100%;
   object-fit: cover;
+  display: block;
 }
 
-.merch-info {
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.merch-cat {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-}
-
-.merch-info h5 {
-  font-size: 0.88rem;
-  color: var(--primary-blue);
-  margin: 3px 0 5px;
-  line-height: 1.3;
-  flex: 1;
-}
-
-.merch-price {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--accent-red);
-  margin-bottom: 6px;
-}
-
-.merch-order-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  background: #f1f5f9;
-  color: var(--primary-blue);
-  font-size: 0.82rem;
+.merch-cat-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: var(--primary-blue);
+  color: #fff;
+  font-size: 0.65rem;
   font-weight: 600;
-  padding: 6px;
+  padding: 2px 6px;
   border-radius: 3px;
-  border: none;
-  transition: all 0.2s ease;
-}
-
-.merch-order-btn:hover {
-  background: var(--accent-gold);
-  color: var(--primary-dark);
 }
 
 @media (max-width: 768px) {
