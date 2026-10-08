@@ -213,13 +213,28 @@
             <span class="group-title-text">G. {{ lang === 'km' ? 'សកម្មភាពគូព្រេងព្រឹទ្ធ' : 'Kou PrenGPret Activities' }}</span>
           </router-link>
           <div class="drawer-group-sublinks">
-            <router-link to="/kou-prengpret/activities#membership" class="drawer-sub-link" @click="onNavClick">
+            <router-link 
+              to="/kou-prengpret/activities#membership" 
+              :class="['drawer-sub-link', { active: isHashActive('/kou-prengpret/activities', '#membership') }]" 
+              exact-active-class=""
+              @click="onNavClick"
+            >
               <span>{{ lang === 'km' ? '១. ការចុះឈ្មោះសមាជិកថ្មី' : '1. New membership of Kou PrenGPret' }}</span>
             </router-link>
-            <router-link to="/kou-prengpret/activities#workshops" class="drawer-sub-link" @click="onNavClick">
+            <router-link 
+              to="/kou-prengpret/activities#workshops" 
+              :class="['drawer-sub-link', { active: isHashActive('/kou-prengpret/activities', '#workshops') }]" 
+              exact-active-class=""
+              @click="onNavClick"
+            >
               <span>{{ lang === 'km' ? '២. សិក្ខាសាលា និងការបណ្តុះបណ្តាល' : '2. Workshops' }}</span>
             </router-link>
-            <router-link to="/kou-prengpret/activities#deva-mission" class="drawer-sub-link" @click="onNavClick">
+            <router-link 
+              to="/kou-prengpret/activities#deva-mission" 
+              :class="['drawer-sub-link', { active: isHashActive('/kou-prengpret/activities', '#deva-mission') }]" 
+              exact-active-class=""
+              @click="onNavClick"
+            >
               <span>{{ lang === 'km' ? '៣. បេសកកម្មទេវតា' : '3. Deva Mission' }}</span>
             </router-link>
           </div>
@@ -232,10 +247,20 @@
             <span class="group-title-text">H. {{ lang === 'km' ? 'បញ្ជីរាយនាមគូព្រេងព្រឹទ្ធ' : 'List of Kou PrenGPret' }}</span>
           </router-link>
           <div class="drawer-group-sublinks">
-            <router-link to="/kou-prengpret/members#senior" class="drawer-sub-link" @click="onNavClick">
+            <router-link 
+              to="/kou-prengpret/members#senior" 
+              :class="['drawer-sub-link', { active: isHashActive('/kou-prengpret/members', '#senior') }]" 
+              exact-active-class=""
+              @click="onNavClick"
+            >
               <span>{{ lang === 'km' ? '១. គូព្រេងព្រឹទ្ធ រៀមច្បង' : '1. Senior Kou PrenGPret' }}</span>
             </router-link>
-            <router-link to="/kou-prengpret/members#junior" class="drawer-sub-link" @click="onNavClick">
+            <router-link 
+              to="/kou-prengpret/members#junior" 
+              :class="['drawer-sub-link', { active: isHashActive('/kou-prengpret/members', '#junior') }]" 
+              exact-active-class=""
+              @click="onNavClick"
+            >
               <span>{{ lang === 'km' ? '២. គូព្រេងព្រឹទ្ធ យុវវ័យ' : '2. Junior Kou PrenGPret' }}</span>
             </router-link>
           </div>
@@ -286,6 +311,7 @@
 
 <script setup>
 import { ref } from 'vue';
+import { useRoute } from 'vue-router';
 import { useLanguage } from '../../composables/useLanguage';
 import { useMobileNav } from '../../composables/useMobileNav';
 import {
@@ -310,8 +336,17 @@ import {
 
 const { t, lang, setLanguage, openInquiryModal } = useLanguage();
 const { isDrawerOpen, closeDrawer } = useMobileNav();
+const route = useRoute();
 
 const searchFilter = ref('');
+
+const isHashActive = (path, hash) => {
+  if (route.path !== path) return false;
+  if (!route.hash) {
+    return hash === '#senior' || hash === '#membership';
+  }
+  return route.hash === hash;
+};
 
 const onNavClick = () => {
   closeDrawer();
@@ -627,14 +662,16 @@ const matchesSection = (section) => {
 }
 
 .drawer-sub-link:active,
-.drawer-sub-link.router-link-exact-active {
+.drawer-sub-link.active,
+.drawer-sub-link.router-link-exact-active:not([href*="#"]) {
   background: #f1f5f9;
   color: var(--accent-red);
   font-weight: 700;
   padding-left: 14px;
 }
 
-.drawer-sub-link.router-link-exact-active::before {
+.drawer-sub-link.active::before,
+.drawer-sub-link.router-link-exact-active:not([href*="#"])::before {
   color: var(--accent-red);
 }
 

@@ -159,13 +159,25 @@
               <span>G. {{ lang === 'km' ? 'សកម្មភាពគូព្រេងព្រឹទ្ធ' : 'Kou PrenGPret Activities' }}</span>
             </router-link>
             <div class="nav-group-items">
-              <router-link to="/kou-prengpret/activities#membership" class="acc-sub-link">
+              <router-link 
+                to="/kou-prengpret/activities#membership" 
+                :class="['acc-sub-link', { active: isHashActive('/kou-prengpret/activities', '#membership') }]"
+                exact-active-class=""
+              >
                 <span>{{ lang === 'km' ? '១. ការចុះឈ្មោះសមាជិកថ្មី' : '1. New membership of Kou PrenGPret' }}</span>
               </router-link>
-              <router-link to="/kou-prengpret/activities#workshops" class="acc-sub-link">
+              <router-link 
+                to="/kou-prengpret/activities#workshops" 
+                :class="['acc-sub-link', { active: isHashActive('/kou-prengpret/activities', '#workshops') }]"
+                exact-active-class=""
+              >
                 <span>{{ lang === 'km' ? '២. សិក្ខាសាលា និងការបណ្តុះបណ្តាល' : '2. Workshops' }}</span>
               </router-link>
-              <router-link to="/kou-prengpret/activities#deva-mission" class="acc-sub-link">
+              <router-link 
+                to="/kou-prengpret/activities#deva-mission" 
+                :class="['acc-sub-link', { active: isHashActive('/kou-prengpret/activities', '#deva-mission') }]"
+                exact-active-class=""
+              >
                 <span>{{ lang === 'km' ? '៣. បេសកកម្មទេវតា' : '3. Deva Mission' }}</span>
               </router-link>
             </div>
@@ -178,10 +190,18 @@
               <span>H. {{ lang === 'km' ? 'បញ្ជីរាយនាមគូព្រេងព្រឹទ្ធ' : 'List of Kou PrenGPret' }}</span>
             </router-link>
             <div class="nav-group-items">
-              <router-link to="/kou-prengpret/members#senior" class="acc-sub-link">
+              <router-link 
+                to="/kou-prengpret/members#senior" 
+                :class="['acc-sub-link', { active: isHashActive('/kou-prengpret/members', '#senior') }]"
+                exact-active-class=""
+              >
                 <span>{{ lang === 'km' ? '១. គូព្រេងព្រឹទ្ធ រៀមច្បង' : '1. Senior Kou PrenGPret' }}</span>
               </router-link>
-              <router-link to="/kou-prengpret/members#junior" class="acc-sub-link">
+              <router-link 
+                to="/kou-prengpret/members#junior" 
+                :class="['acc-sub-link', { active: isHashActive('/kou-prengpret/members', '#junior') }]"
+                exact-active-class=""
+              >
                 <span>{{ lang === 'km' ? '២. គូព្រេងព្រឹទ្ធ យុវវ័យ' : '2. Junior Kou PrenGPret' }}</span>
               </router-link>
             </div>
@@ -253,6 +273,7 @@
 </template>
 
 <script setup>
+import { useRoute } from 'vue-router';
 import { useLanguage } from '../../composables/useLanguage';
 import { 
   Menu,
@@ -275,6 +296,15 @@ import {
 } from 'lucide-vue-next';
 
 const { t, lang, openInquiryModal } = useLanguage();
+const route = useRoute();
+
+const isHashActive = (path, hash) => {
+  if (route.path !== path) return false;
+  if (!route.hash) {
+    return hash === '#senior' || hash === '#membership';
+  }
+  return route.hash === hash;
+};
 </script>
 
 <style scoped>
@@ -402,14 +432,16 @@ const { t, lang, openInquiryModal } = useLanguage();
 }
 
 .acc-sub-link:hover,
-.acc-sub-link.router-link-exact-active {
+.acc-sub-link.active,
+.acc-sub-link.router-link-exact-active:not([href*="#"]) {
   color: var(--accent-red);
   font-weight: 600;
   padding-left: 20px;
   background: #f1f5f9;
 }
 
-.acc-sub-link.router-link-exact-active::before {
+.acc-sub-link.active::before,
+.acc-sub-link.router-link-exact-active:not([href*="#"])::before {
   color: var(--accent-red);
 }
 
