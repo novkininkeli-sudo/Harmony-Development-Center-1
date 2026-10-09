@@ -1,3 +1,5 @@
+import microWeddingThumb from '../assets/images/Khmer Traditional Costume/DSC08769 copy.jpg';
+
 export const packagesData = {
   "km": {
     "title": "កញ្ចប់ផលិតផល និងសេវាកម្ម (Package Product)",
@@ -9,7 +11,7 @@ export const packagesData = {
         "name": "Micro Wedding (អាពាហ៍ពិពាហ៍ខ្នាតតូច)",
         "price": "$2,999 - $5,999",
         "desc": "កញ្ចប់រៀបចំពិធីមង្គលការបែបឯកជន កក់ក្តៅ សន្សំសំចៃខ្ពស់ និងមានអត្ថន័យជ្រាលជ្រៅបំផុត។",
-        "image": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80",
+        "image": microWeddingThumb,
         "features": [
           "ទីតាំងរៀបចំពិធីនៅកោះស្លាកែត ឬសាល HDC",
           "ការតុបតែងបែបប្រណីត និងសាមញ្ញ (Minimalist Luxury)",
@@ -58,7 +60,7 @@ export const packagesData = {
         "name": "Micro Wedding",
         "price": "$2,999 - $5,999",
         "desc": "An intimate, deeply meaningful, and aesthetically curated wedding ceremony without unnecessary extravagance.",
-        "image": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80",
+        "image": microWeddingThumb,
         "features": [
           "Exclusive venue rental at Koh Slaket or HDC Hall",
           "Luxury Minimalist Floral Styling & Decor",

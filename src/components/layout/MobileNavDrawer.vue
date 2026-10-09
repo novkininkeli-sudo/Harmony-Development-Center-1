@@ -253,15 +253,7 @@
               exact-active-class=""
               @click="onNavClick"
             >
-              <span>{{ lang === 'km' ? '១. គូព្រេងព្រឹទ្ធ រៀមច្បង' : '1. Senior Kou PrenGPret' }}</span>
-            </router-link>
-            <router-link 
-              to="/kou-prengpret/members#junior" 
-              :class="['drawer-sub-link', { active: isHashActive('/kou-prengpret/members', '#junior') }]" 
-              exact-active-class=""
-              @click="onNavClick"
-            >
-              <span>{{ lang === 'km' ? '២. គូព្រេងព្រឹទ្ធ យុវវ័យ' : '2. Junior Kou PrenGPret' }}</span>
+              <span>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធ រៀមច្បង' : 'Senior Kou PrenGPret' }}</span>
             </router-link>
           </div>
         </div>
