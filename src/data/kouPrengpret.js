@@ -312,8 +312,8 @@ export const kouPrengpretData = {
         "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
         "image": seniorCouple32,
         "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយភាពរុងរឿង សុខដុមរមនា និងក្តីស្រឡាញ់យូរអង្វែង"
-      }
-{
+      },
+      {
         "id": 33,
         "husband": "លោក លោក សាន់ ដារិទ្ធិ ",
         "wife": "លោកស្រី ទី សុខលាភ",

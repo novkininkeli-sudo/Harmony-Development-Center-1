@@ -81,7 +81,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, computed, watch } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import { X, CheckCircle2, Send } from 'lucide-vue-next';
 
@@ -94,6 +94,12 @@ const formData = ref({
   email: '',
   program: 'counselling',
   message: '',
+});
+
+watch(selectedItemForModal, (newItem) => {
+  if (newItem?.type) {
+    formData.value.program = newItem.type;
+  }
 });
 
 const getCategoryLabel = computed(() => {
