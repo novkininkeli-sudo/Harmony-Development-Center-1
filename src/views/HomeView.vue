@@ -166,10 +166,24 @@
               <p class="section-sub-title">{{ t.merchandise.subtitle }}</p>
             </div>
             <div class="merch-showcase-grid">
-              <div v-for="item in t.merchandise.items" :key="item.id" class="merch-card">
-                <img :src="item.image" :alt="item.name" class="merch-img" />
-                <span class="merch-cat-badge">{{ item.category }}</span>
-              </div>
+              <router-link 
+                v-for="item in t.merchandise.items" 
+                :key="item.id" 
+                to="/merchandise"
+                class="merch-card"
+                :title="item.name"
+              >
+                <div class="merch-card-img-wrap">
+                  <img :src="item.image" :alt="item.name" class="merch-img" loading="lazy" />
+                  <span class="merch-name-tag">{{ item.name }}</span>
+                </div>
+              </router-link>
+            </div>
+            <div style="text-align: center; margin-top: 18px;">
+              <router-link to="/merchandise" class="btn-view-all-fac">
+                <span>{{ lang === 'km' ? 'ទស្សនាទំនិញ និងសម្ភារ HDC ទាំងអស់ (' + t.merchandise.items.length + ' មុខ)' : 'View All HDC Merchandise (' + t.merchandise.items.length + ' items)' }}</span>
+                <ArrowRight size="14" />
+              </router-link>
             </div>
           </section>
         </main>
@@ -694,36 +708,68 @@ const getPillarImage = (id) => {
 /* Merchandise Showcase */
 .merch-showcase-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
 }
 
 .merch-card {
   position: relative;
-  border: none;
+  border: 1px solid #e2e8f0;
   border-radius: var(--radius-sm);
   overflow: hidden;
   background: #fff;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 10px rgba(0, 45, 92, 0.04);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  transition: all var(--transition-fast);
+}
+
+.merch-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-gold);
+  box-shadow: 0 8px 20px rgba(8, 59, 102, 0.1);
+}
+
+.merch-card-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #f8fafc;
 }
 
 .merch-img {
-  height: 110px;
   width: 100%;
+  height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.4s ease;
 }
 
-.merch-cat-badge {
+.merch-card:hover .merch-img {
+  transform: scale(1.05);
+}
+
+.merch-name-tag {
   position: absolute;
   top: 8px;
   left: 8px;
-  background: var(--primary-blue);
-  color: #fff;
+  max-width: calc(100% - 16px);
+  background: rgba(8, 59, 102, 0.88);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  color: #ffffff;
   font-size: 0.65rem;
   font-weight: 600;
-  padding: 2px 6px;
-  border-radius: 3px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  z-index: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
 }
 
 @media (max-width: 768px) {
