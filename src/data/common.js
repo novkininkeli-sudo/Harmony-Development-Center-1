@@ -2,7 +2,7 @@ export const commonData = {
   "km": {
     "brand": {
       "nameKhmer": "មជ្ឈមណ្ឌលអភិវឌ្ឍន៍មនុស្សជាតិ HDC",
-      "nameEng": "HUMAN DEVELOPMENT CENTER (HDC)",
+      "nameEng": "HARMONY DEVELOPMENT CENTER (HDC)",
       "sloganKhmer": "«គូជីវិតរឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា»",
       "sloganEng": "\"Strong life couples, thriving careers, prosperous families, and harmonious Communities\"",
       "hotline": "+855 12 406 896 / +855 15 516 365",
@@ -63,7 +63,7 @@ export const commonData = {
   "en": {
     "brand": {
       "nameKhmer": "មជ្ឈមណ្ឌលអភិវឌ្ឍន៍មនុស្សជាតិ HDC",
-      "nameEng": "HUMAN DEVELOPMENT CENTER (HDC)",
+      "nameEng": "HARMONY DEVELOPMENT CENTER (HDC)",
       "sloganKhmer": "«គូជីវិតរឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា»",
       "sloganEng": "\"Strong life couples, thriving careers, prosperous families, and harmonious Communities\"",
       "hotline": "+855 12 406 896 / 015 516 365",
@@ -110,7 +110,7 @@ export const commonData = {
       }
     ],
     "footer": {
-      "aboutText": "Human Development Center (HDC) is committed to building high-caliber human resources, enduring couples, and thriving families through world-class education and clinical consulting.",
+      "aboutText": "Harmony Development Center (HDC) is committed to building high-caliber human resources, enduring couples, and thriving families through world-class education and clinical consulting.",
       "quickLinks": "Quick Links",
       "locationsTitle": "Campuses & Facilities",
       "locations": [
@@ -118,7 +118,7 @@ export const commonData = {
         "Branch 2: Chann Flats HDC Living",
         "Recreation & Media: Koh Slaket Studios & Pool"
       ],
-      "copyright": "All Rights Reserved © 2026 Human Development Center (HDC). Inspired by standard academic portal excellence."
+      "copyright": "All Rights Reserved © 2026 Harmony Development Center (HDC). Inspired by standard academic portal excellence."
     }
   }
 };
