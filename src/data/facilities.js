@@ -21,10 +21,10 @@ export const facilitiesData = {
       },
       {
         "id": 2,
-        "name": "Swimming Pool & Gym",
-        "nameKh": "អាងហែលទឹក និងក្លឹបហាត់ប្រាណ",
+        "name": "Wellness Center",
+        "nameKh": "មជ្ឈមណ្ឌលសុខុមាលភាព (Wellness)",
         "image": poolThumb,
-        "desc": "អាងហែលទឹកខ្យល់អាកាសបរិសុទ្ធ និងបន្ទប់ហាត់ប្រាណបំពាក់ម៉ាស៊ីនទំនើបសម្រាប់សុខភាព។"
+        "desc": "មជ្ឈមណ្ឌលថែទាំសុខភាព និងសុខុមាលភាព រួមមានអាងហែលទឹក ក្លឹបហាត់ប្រាណ និងកម្មវិធីស្តារថាមពលជីវិត។"
       },
       {
         "id": 3,
@@ -83,10 +83,10 @@ export const facilitiesData = {
       },
       {
         "id": 2,
-        "name": "Swimming Pool & Gym",
-        "nameKh": "Swimming Pool & Gym",
+        "name": "Wellness Center",
+        "nameKh": "Wellness Center",
         "image": poolThumb,
-        "desc": "Olympic-spec outdoor swimming pool and cutting-edge cardiovascular fitness center."
+        "desc": "Comprehensive health and wellness facilities including swimming pool, fitness gym, and restorative programs."
       },
       {
         "id": 3,

@@ -183,7 +183,41 @@
           </router-link>
           <div class="drawer-group-sublinks">
             <router-link to="/facilities/koh-slaket" class="drawer-sub-link" @click="onNavClick"><span>{{ lang === 'km' ? 'កោះស្លាកែត ស្ទូឌីយោ' : 'Koh Slaket Studios' }}</span></router-link>
-            <router-link to="/facilities/pool-gym" class="drawer-sub-link" @click="onNavClick"><span>{{ lang === 'km' ? 'អាងហែលទឹក & Gym' : 'Swimming Pool & Gym' }}</span></router-link>
+            
+            <!-- Wellness (Parent) -->
+            <div class="drawer-sub-group">
+              <router-link 
+                to="/facilities/wellness" 
+                :class="['drawer-sub-link', 'drawer-sub-parent', { active: $route.path.startsWith('/facilities/wellness') || $route.path === '/facilities/pool-gym' }]" 
+                @click="onNavClick"
+              >
+                <span>{{ lang === 'km' ? 'សុខុមាលភាព (Wellness)' : 'Wellness' }}</span>
+              </router-link>
+              <div class="drawer-nested-items">
+                <router-link 
+                  to="/facilities/wellness/swimming-pool" 
+                  :class="['drawer-sub-link', 'nested-link', { active: $route.path === '/facilities/wellness/swimming-pool' || $route.path === '/facilities/wellness/pool-gym' || $route.path === '/facilities/pool-gym' }]" 
+                  @click="onNavClick"
+                >
+                  <span>{{ lang === 'km' ? 'អាងហែលទឹក (Swimming Pool)' : 'Swimming Pool' }}</span>
+                </router-link>
+                <router-link 
+                  to="/facilities/wellness/gym" 
+                  :class="['drawer-sub-link', 'nested-link', { active: $route.path === '/facilities/wellness/gym' }]" 
+                  @click="onNavClick"
+                >
+                  <span>{{ lang === 'km' ? 'ក្លឹបហាត់ប្រាណ (Gym)' : 'Gym' }}</span>
+                </router-link>
+                <router-link 
+                  to="/facilities/wellness/massage" 
+                  :class="['drawer-sub-link', 'nested-link', { active: $route.path === '/facilities/wellness/massage' }]" 
+                  @click="onNavClick"
+                >
+                  <span>{{ lang === 'km' ? 'ម៉ាស្សា (Massage)' : 'Massage' }}</span>
+                </router-link>
+              </div>
+            </div>
+
             <router-link to="/facilities/restaurant" class="drawer-sub-link" @click="onNavClick"><span>{{ lang === 'km' ? 'ភោជនីយដ្ឋាន' : 'Restaurant' }}</span></router-link>
             <router-link to="/facilities/meeting-hall" class="drawer-sub-link" @click="onNavClick"><span>{{ lang === 'km' ? 'សាលប្រជុំ' : 'Meeting Hall' }}</span></router-link>
             <router-link to="/facilities/cafe" class="drawer-sub-link" @click="onNavClick"><span>{{ lang === 'km' ? 'ហាងកាហ្វេ' : 'Café' }}</span></router-link>
@@ -665,6 +699,35 @@ const matchesSection = (section) => {
 .drawer-sub-link.active::before,
 .drawer-sub-link.router-link-exact-active:not([href*="#"])::before {
   color: var(--accent-red);
+}
+
+.drawer-sub-group {
+  margin: 1px 0;
+}
+
+.drawer-sub-parent {
+  font-weight: 600;
+}
+
+.drawer-nested-items {
+  padding-left: 6px;
+  margin-left: 10px;
+  border-left: 1.5px solid #e2e8f0;
+  margin-top: 1px;
+  margin-bottom: 2px;
+}
+
+.drawer-nested-items .nested-link {
+  font-size: 0.72rem;
+  padding: 4px 6px 4px 10px;
+  color: #64748b;
+}
+
+.drawer-nested-items .nested-link::before {
+  content: "–";
+  left: 2px;
+  font-size: 0.7rem;
+  color: #94a3b8;
 }
 
 /* Single Links (Home, Merchandise, Contact) */

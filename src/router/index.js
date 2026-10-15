@@ -149,9 +149,25 @@ const routes = [
     component: () => import("../views/facilities/KohSlaketView.vue"),
   },
   {
-    path: "/facilities/pool-gym",
-    name: "FacilityPoolGym",
-    component: () => import("../views/facilities/PoolGymView.vue"),
+    path: "/facilities/wellness",
+    name: "FacilityWellness",
+    component: () => import("../views/facilities/WellnessView.vue"),
+  },
+  {
+    path: "/facilities/wellness/swimming-pool",
+    alias: ["/facilities/wellness/pool-gym", "/facilities/pool-gym"],
+    name: "FacilitySwimmingPool",
+    component: () => import("../views/facilities/SwimmingPoolView.vue"),
+  },
+  {
+    path: "/facilities/wellness/gym",
+    name: "FacilityGym",
+    component: () => import("../views/facilities/GymView.vue"),
+  },
+  {
+    path: "/facilities/wellness/massage",
+    name: "FacilityMassage",
+    component: () => import("../views/facilities/MassageView.vue"),
   },
   {
     path: "/facilities/restaurant",
