@@ -1,8 +1,8 @@
 export const overviewData = {
   "km": {
     "title": "សេចក្តីសង្ខេបអំពី HDC (Overview of Kou PrenGPret HDC)",
-    "subtitle": "Overview of Kou PrenGPret Harmony Development Center គឺជាមជ្ឈមណ្ឌលអភិវឌ្ឍភាពសុខដុមរមនាក្នុងជីវិត ដែលជួយអភិវឌ្ឍមនុស្ស ទំនាក់ទំនង គ្រួសារ និងសហគមន៍ ឱ្យរីកចម្រើនជាមួយគ្នាប្រកបដោយភាពយល់ដឹង គុណតម្លៃ និងសុខដុមរមនា។",
-    "definition": "Overview of Kou PrenGPret Harmony Development Center គឺជាមជ្ឈមណ្ឌលអភិវឌ្ឍភាពសុខដុមរមនាក្នុងជីវិត ដែលជួយអភិវឌ្ឍមនុស្ស ទំនាក់ទំនង គ្រួសារ និងសហគមន៍ ឱ្យរីកចម្រើនជាមួយគ្នាប្រកបដោយភាពយល់ដឹង គុណតម្លៃ និងសុខដុមរមនា។",
+    "subtitle": "Overview of KouPrenGPret Harmony Development Center គឺជាមជ្ឈមណ្ឌលអភិវឌ្ឍភាពសុខដុមរមនាក្នុងជីវិត ដែលជួយអភិវឌ្ឍមនុស្ស ទំនាក់ទំនង គ្រួសារ និងសហគមន៍ ឱ្យរីកចម្រើនជាមួយគ្នាប្រកបដោយភាពយល់ដឹង គុណតម្លៃ និងសុខដុមរមនា។",
+    "definition": "Overview of KouPrenGPret Harmony Development Center គឺជាមជ្ឈមណ្ឌលអភិវឌ្ឍភាពសុខដុមរមនាក្នុងជីវិត ដែលជួយអភិវឌ្ឍមនុស្ស ទំនាក់ទំនង គ្រួសារ និងសហគមន៍ ឱ្យរីកចម្រើនជាមួយគ្នាប្រកបដោយភាពយល់ដឹង គុណតម្លៃ និងសុខដុមរមនា។",
     "presidentMessage": {
       "title": "សារស្វាគមន៍ពី អគ្គនាយិកា មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា",
       "welcome": "សូមស្វាគមន៍មកកាន់ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា !",
@@ -35,7 +35,7 @@ export const overviewData = {
     "purpose": {
       "title": "គោលបំណងរបស់យើង",
       "subtitle": "ហេតុអ្វីបានជា HDC ត្រូវបានបង្កើតឡើង?",
-      "intro1": "Kou PrenGPret Harmony Development Center (HDC) ត្រូវបានបង្កើតឡើង ដោយមានគោលបំណងជួយមនុស្សឱ្យ រស់នៅបានល្អ ស្រឡាញ់បានយល់គ្នា រីកចម្រើនបានពេញសក្តានុពល និងកសាងគ្រួសារដែលមានភាពសុខដុមរមនា។",
+      "intro1": "KouPrenGPret Harmony Development Center (HDC) ត្រូវបានបង្កើតឡើង ដោយមានគោលបំណងជួយមនុស្សឱ្យ រស់នៅបានល្អ ស្រឡាញ់បានយល់គ្នា រីកចម្រើនបានពេញសក្តានុពល និងកសាងគ្រួសារដែលមានភាពសុខដុមរមនា។",
       "intro2": "យើងជឿថា ជីវិតដែលមានសុភមង្គល និងមានអត្ថន័យ មិនអាចកើតឡើងពីភាពជោគជ័យតែផ្នែកណាមួយឡើយ។ វាកើតឡើងពីការរីកចម្រើនដែលមានតុល្យភាពរវាង ខ្លួនឯង • ទំនាក់ទំនង • អាជីព • និងគ្រួសារ។",
       "intro3": "ដូច្នេះ HDC បង្កើតជាបរិយាកាសដែលមានភាពកក់ក្តៅ សុវត្ថិភាព និងគាំទ្រ ដើម្បីឱ្យបុគ្គល គូស្នេហ៍ និងគ្រួសារ អាច រៀន ស្វែងយល់ អភិវឌ្ឍ កែប្រែ និងរីកចម្រើនជាមួយគ្នា។",
       "objectivesTitle": "យើងមានគោលបំណងដើម្បី៖",
@@ -124,7 +124,7 @@ export const overviewData = {
       "subtitle": "ពីបទពិសោធន៍ជាក់ស្តែង ទៅជាស្ថាប័នអភិវឌ្ឍន៍សុខដុមរមនាជាតិ",
       "origin": {
         "title": "ប្រវត្តិ និងចំណុចចាប់ផ្តើម",
-        "p1": "Kou PrenGPret Harmony Development Center (HDC) ត្រូវបានបង្កើតឡើងដោយផ្អែកលើគំនិត និងចក្ខុវិស័យមួយដែលជឿជាក់ថា ភាពសុខដុមរមនា គឺជាមូលដ្ឋានដ៏សំខាន់សម្រាប់ជីវិតដែលមានសុភមង្គល មានន័យ និងរីកចម្រើនប្រកបដោយចីរភាព។",
+        "p1": "KouPrenGPret Harmony Development Center (HDC) ត្រូវបានបង្កើតឡើងដោយផ្អែកលើគំនិត និងចក្ខុវិស័យមួយដែលជឿជាក់ថា ភាពសុខដុមរមនា គឺជាមូលដ្ឋានដ៏សំខាន់សម្រាប់ជីវិតដែលមានសុភមង្គល មានន័យ និងរីកចម្រើនប្រកបដោយចីរភាព។",
         "p2": "តាមរយៈបទពិសោធន៍នៃការសង្កេត សិក្សា និងធ្វើការជាមួយបុគ្គល គូស្នេហ៍ គ្រួសារ អ្នកជំនាញ និងសហគមន៍ HDC បានមើលឃើញថា បញ្ហាជាច្រើនក្នុងជីវិត មិនមែនកើតឡើងដោយសារកង្វះចំណេះដឹង សមត្ថភាព ឬឱកាសតែមួយមុខនោះទេ។ បញ្ហាទាំងនោះជាច្រើនកើតចេញពី ការខ្វះតុល្យភាព និងការមិនសម្របសម្រួលរវាងទំនាក់ទំនង ជីវិតការងារ ការអភិវឌ្ឍខ្លួន និងគ្រួសារ។",
         "p3": "ការយល់ឃើញនេះ បានក្លាយជាចំណុចចាប់ផ្តើមនៃការបង្កើតមជ្ឈមណ្ឌលមួយ ដែលមនុស្សអាចទទួលបានការអប់រំ ការណែនាំ ការប្រឹក្សា ការអភិវឌ្ឍសមត្ថភាព ការគាំទ្រផ្នែកទំនាក់ទំនង ឱកាសការងារ និងការតភ្ជាប់ដែលមានន័យ ដើម្បីជួយពួកគេកសាងជីវិតដែលមានតុល្យភាព មានគោលដៅ និងមានភាពសុខដុមរមនា។"
       },
@@ -132,7 +132,7 @@ export const overviewData = {
         "title": "ពីបទពិសោធន៍ ទៅជាស្ថាប័ន",
         "p1": "HDC បានវិវត្តចេញពីគំនិត បទពិសោធន៍ និងការអនុវត្តជាក់ស្តែង ដែលបានអភិវឌ្ឍតាមរយៈ Koh Slaket Studio និងកម្មវិធីនានាដែលផ្តោតលើ សុភមង្គលគ្រួសារ ទំនាក់ទំនងរបស់មនុស្ស ការអភិវឌ្ឍខ្លួន និងការចូលរួមក្នុងសហគមន៍។",
         "p2": "តាមរយៈការធ្វើការជាមួយបុគ្គល និងគ្រួសារដោយផ្ទាល់ គំនិត និងបទពិសោធន៍ទាំងនេះបានពង្រីកទៅជាចក្ខុវិស័យធំជាងមុន គឺការបង្កើត Harmony Development Center ដែលអាចផ្តល់សេវាដល់មនុស្សបានកាន់តែទូលំទូលាយ មានវិជ្ជាជីវៈ និងមានប្រព័ន្ធ។",
-        "p3": "ដោយហេតុនេះ Kou PrenGPret Harmony Development Center (HDC) ត្រូវបានបង្កើតឡើងជាស្ថាប័នដែលមានគោលបំណងជួយមនុស្ស យល់ពីខ្លួនឯង ពង្រឹងទំនាក់ទំនង អភិវឌ្ឍសមត្ថភាព ស្វែងរកឱកាស និងកសាងជីវិតដែលមានភាពសុខដុមរមនា និងសុខុមាលភាព។"
+        "p3": "ដោយហេតុនេះ KouPrenGPret Harmony Development Center (HDC) ត្រូវបានបង្កើតឡើងជាស្ថាប័នដែលមានគោលបំណងជួយមនុស្ស យល់ពីខ្លួនឯង ពង្រឹងទំនាក់ទំនង អភិវឌ្ឍសមត្ថភាព ស្វែងរកឱកាស និងកសាងជីវិតដែលមានភាពសុខដុមរមនា និងសុខុមាលភាព។"
       },
       "pillarsSection": {
         "title": "គ្រឹះស្នូលរបស់យើង៖ Couple • Career • Family",
@@ -335,7 +335,7 @@ export const overviewData = {
     }
   },
   "en": {
-    "title": "Overview of Kou PrenGPret Harmony Development Center",
+    "title": "Overview of KouPrenGPret Harmony Development Center",
     "subtitle": "Kou Prengpret Harmony Development Center is a center dedicated to fostering life harmony; it helps individuals, relationships, families, and communities grow together based on understanding, values, and harmony.",
     "definition": "Kou Prengpret Harmony Development Center is a center dedicated to fostering life harmony; it helps individuals, relationships, families, and communities grow together based on understanding, values, and harmony.",
     "presidentMessage": {
@@ -368,7 +368,7 @@ export const overviewData = {
     "purpose": {
       "title": "OUR PURPOSE",
       "subtitle": "Why Kou PrenGPret HDC Exists",
-      "intro1": "Kou PrenGPret Harmony Development Center (HDC) exists to help people live better, love with greater understanding, reach their potential, and build harmonious families.",
+      "intro1": "KouPrenGPret Harmony Development Center (HDC) exists to help people live better, love with greater understanding, reach their potential, and build harmonious families.",
       "intro2": "We believe that a fulfilling and meaningful life cannot be achieved through success in only one area. It is created through balanced growth across self, relationships, career, and family.",
       "intro3": "That is why HDC creates a supportive, caring, and empowering environment where individuals, couples, and families can learn, understand, develop, transform, and thrive together.",
       "objectivesTitle": "We exist to:",
@@ -457,7 +457,7 @@ export const overviewData = {
       "subtitle": "From Grassroots Experience to a Transformative National Institution",
       "origin": {
         "title": "Establishment & Strategic Vision",
-        "p1": "Kou PrenGPret Harmony Development Center (HDC) was established based on the fundamental belief and vision that harmony is the essential foundation for a happy, meaningful, and sustainably thriving life.",
+        "p1": "KouPrenGPret Harmony Development Center (HDC) was established based on the fundamental belief and vision that harmony is the essential foundation for a happy, meaningful, and sustainably thriving life.",
         "p2": "Through extensive observation, research, and dedicated collaboration with individuals, couples, families, professionals, and communities, HDC recognized that many of life's challenges do not arise solely from a lack of knowledge, skill, or opportunity. Rather, they often stem from an imbalance and lack of coordination among personal relationships, career pursuits, self-development, and family life.",
         "p3": "This insight became the catalyst for creating a specialized Center where individuals can access professional education, guidance, counseling, capacity building, relationship support, career opportunities, and meaningful connections to cultivate a balanced, purposeful, and harmonious life."
       },
@@ -465,7 +465,7 @@ export const overviewData = {
         "title": "From Real-World Experience to an Institution",
         "p1": "HDC evolved from practical ideas, hands-on experience, and real-world initiatives developed through Koh Slaket Studio and diverse programs focusing on family happiness, human relationships, personal growth, and community engagement.",
         "p2": "Through direct engagement with individuals and families, these grassroots initiatives expanded into a larger, systemic vision: creating the Harmony Development Center to deliver services with broader reach, high professionalism, and structured methodology.",
-        "p3": "Consequently, Kou PrenGPret Harmony Development Center (HDC) was instituted as an organization dedicated to helping people understand themselves, strengthen relationships, build capacities, discover opportunities, and create lives of lasting harmony and wellbeing."
+        "p3": "Consequently, KouPrenGPret Harmony Development Center (HDC) was instituted as an organization dedicated to helping people understand themselves, strengthen relationships, build capacities, discover opportunities, and create lives of lasting harmony and wellbeing."
       },
       "pillarsSection": {
         "title": "Our Core Bedrock: Couple • Career • Family",
