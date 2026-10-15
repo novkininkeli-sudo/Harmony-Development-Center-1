@@ -10,16 +10,18 @@
           <span class="crumb-sep">/</span>
           <router-link to="/facilities">{{ t.facilities.title }}</router-link>
           <span class="crumb-sep">/</span>
-          <span class="active-crumb">{{ lang === 'km' ? '២. អាងហែលទឹក និងក្លឹបហាត់ប្រាណ' : '2. Swimming Pool & Gym' }}</span>
+          <router-link to="/facilities/wellness">{{ lang === 'km' ? 'សុខុមាលភាព (Wellness)' : 'Wellness' }}</router-link>
+          <span class="crumb-sep">/</span>
+          <span class="active-crumb">{{ lang === 'km' ? 'អាងហែលទឹក និងក្លឹបហាត់ប្រាណ' : 'Swimming Pool & Gym' }}</span>
         </nav>
 
         <!-- 2. Header Section -->
         <header class="facility-header-section">
           <div class="header-badge">
             <Building2 size="14" />
-            <span>{{ lang === 'km' ? 'ហេដ្ឋារចនាសម្ព័ន្ធ និងបរិក្ខារ' : 'FACILITY & WELLNESS' }}</span>
+            <span>{{ lang === 'km' ? 'ហេដ្ឋារចនាសម្ព័ន្ធ និងសុខុមាលភាព' : 'FACILITY & WELLNESS' }}</span>
           </div>
-          <h1 class="facility-title">{{ lang === 'km' ? '២. អាងហែលទឹក និងក្លឹបហាត់ប្រាណ (Swimming Pool & Gym)' : '2. Swimming Pool & Gym' }}</h1>
+          <h1 class="facility-title">{{ lang === 'km' ? 'អាងហែលទឹក និងក្លឹបហាត់ប្រាណ (Swimming Pool & Gym)' : 'Swimming Pool & Gym' }}</h1>
           <p class="facility-subtitle">{{ lang === 'km' ? 'អាងហែលទឹកស្អាតបរិសុទ្ធ និងមជ្ឈមណ្ឌលហាត់ប្រាណដើម្បីសុខភាពផ្លូវកាយ និងផ្លូវចិត្ត' : 'Clean Open-Air Pool & Full Wellness Gym Center' }}</p>
           <div class="gold-divider"></div>
         </header>

@@ -129,7 +129,37 @@
             </router-link>
             <div class="nav-group-items">
               <router-link to="/facilities/koh-slaket" class="acc-sub-link"><span>{{ lang === 'km' ? 'កោះស្លាកែត ស្ទូឌីយោ' : 'Koh Slaket Studios' }}</span></router-link>
-              <router-link to="/facilities/pool-gym" class="acc-sub-link"><span>{{ lang === 'km' ? 'អាងហែលទឹក & Gym' : 'Swimming Pool & Gym' }}</span></router-link>
+              
+              <!-- Wellness (Parent) -->
+              <div class="acc-sub-group">
+                <router-link 
+                  to="/facilities/wellness" 
+                  :class="['acc-sub-link', 'acc-sub-parent', { active: $route.path.startsWith('/facilities/wellness') || $route.path === '/facilities/pool-gym' }]"
+                >
+                  <span>{{ lang === 'km' ? 'សុខុមាលភាព (Wellness)' : 'Wellness' }}</span>
+                </router-link>
+                <div class="acc-nested-items">
+                  <router-link 
+                    to="/facilities/wellness/swimming-pool" 
+                    :class="['acc-sub-link', 'nested-link', { active: $route.path === '/facilities/wellness/swimming-pool' || $route.path === '/facilities/wellness/pool-gym' || $route.path === '/facilities/pool-gym' }]"
+                  >
+                    <span>{{ lang === 'km' ? 'អាងហែលទឹក (Swimming Pool)' : 'Swimming Pool' }}</span>
+                  </router-link>
+                  <router-link 
+                    to="/facilities/wellness/gym" 
+                    :class="['acc-sub-link', 'nested-link', { active: $route.path === '/facilities/wellness/gym' }]"
+                  >
+                    <span>{{ lang === 'km' ? 'ក្លឹបហាត់ប្រាណ (Gym)' : 'Gym' }}</span>
+                  </router-link>
+                  <router-link 
+                    to="/facilities/wellness/massage" 
+                    :class="['acc-sub-link', 'nested-link', { active: $route.path === '/facilities/wellness/massage' }]"
+                  >
+                    <span>{{ lang === 'km' ? 'ម៉ាស្សា (Massage)' : 'Massage' }}</span>
+                  </router-link>
+                </div>
+              </div>
+
               <router-link to="/facilities/restaurant" class="acc-sub-link"><span>{{ lang === 'km' ? 'ភោជនីយដ្ឋាន' : 'Restaurant' }}</span></router-link>
               <router-link to="/facilities/meeting-hall" class="acc-sub-link"><span>{{ lang === 'km' ? 'សាលប្រជុំ' : 'Meeting Hall' }}</span></router-link>
               <router-link to="/facilities/cafe" class="acc-sub-link"><span>{{ lang === 'km' ? 'ហាងកាហ្វេ' : 'Café' }}</span></router-link>
@@ -436,6 +466,35 @@ const isHashActive = (path, hash) => {
 .acc-sub-link.active::before,
 .acc-sub-link.router-link-exact-active:not([href*="#"])::before {
   color: var(--accent-red);
+}
+
+.acc-sub-group {
+  margin: 1px 0;
+}
+
+.acc-sub-parent {
+  font-weight: 600;
+}
+
+.acc-nested-items {
+  padding-left: 8px;
+  margin-left: 14px;
+  border-left: 1.5px solid #e2e8f0;
+  margin-top: 1px;
+  margin-bottom: 3px;
+}
+
+.nested-link {
+  font-size: 0.82rem;
+  padding: 5px 8px 5px 14px;
+  color: #64748b;
+}
+
+.nested-link::before {
+  content: "–";
+  left: 4px;
+  font-size: 0.8rem;
+  color: #94a3b8;
 }
 
 .sidebar-apply-btn {

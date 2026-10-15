@@ -135,7 +135,7 @@
           </router-link>
           <ul class="dropdown-menu">
             <li><router-link to="/facilities/koh-slaket" class="dropdown-item" @click="closeMobile"><span>1. Koh Slaket Studios</span><ChevronRight size="12" /></router-link></li>
-            <li><router-link to="/facilities/pool-gym" class="dropdown-item" @click="closeMobile"><span>2. Swimming Pool & Gym</span><ChevronRight size="12" /></router-link></li>
+            <li><router-link to="/facilities/wellness" class="dropdown-item" @click="closeMobile"><span>2. Wellness</span><ChevronRight size="12" /></router-link></li>
             <li><router-link to="/facilities/restaurant" class="dropdown-item" @click="closeMobile"><span>3. Restaurant</span><ChevronRight size="12" /></router-link></li>
             <li><router-link to="/facilities/meeting-hall" class="dropdown-item" @click="closeMobile"><span>4. Meeting Hall</span><ChevronRight size="12" /></router-link></li>
             <li><router-link to="/facilities/cafe" class="dropdown-item" @click="closeMobile"><span>5. Café</span><ChevronRight size="12" /></router-link></li>

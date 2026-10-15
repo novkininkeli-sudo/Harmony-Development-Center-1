@@ -25,11 +25,11 @@
               <small>{{ lang === 'km' ? 'កោះស្លាកែត ស្ទូឌីយោ' : 'Eco Campus & Retreat' }}</small>
             </div>
           </router-link>
-          <router-link to="/facilities/pool-gym" class="sub-nav-card">
+          <router-link to="/facilities/wellness" class="sub-nav-card">
             <Activity size="18" class="card-ico" />
             <div class="card-info">
-              <strong>2. Pool & Gym</strong>
-              <small>{{ lang === 'km' ? 'អាងហែលទឹក និងក្លឹប' : 'Fitness & Swimming Pool' }}</small>
+              <strong>2. Wellness</strong>
+              <small>{{ lang === 'km' ? 'សុខុមាលភាព & Gym' : 'Wellness & Pool' }}</small>
             </div>
           </router-link>
           <router-link to="/facilities/restaurant" class="sub-nav-card">
@@ -118,7 +118,7 @@ const { t, lang, openInquiryModal } = useLanguage();
 const getFacilityRoute = (id) => {
   const routes = {
     1: '/facilities/koh-slaket',
-    2: '/facilities/pool-gym',
+    2: '/facilities/wellness',
     3: '/facilities/restaurant',
     4: '/facilities/meeting-hall',
     5: '/facilities/cafe',
