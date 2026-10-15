@@ -9,7 +9,7 @@ export const pillarsData = {
       "នៅពេលអាជីពមានសម្ពាធ វាអាចប៉ះពាល់ដល់ទំនាក់ទំនង និងគ្រួសារ។",
       "នៅពេលគ្រួសារខ្វះការយល់ចិត្ត វាអាចប៉ះពាល់ដល់សុខុមាលភាព និងភាពជោគជ័យរបស់បុគ្គល។"
     ],
-    "introMission": "Kou PrenGPret Harmony Development Center (HDC) បង្កើតឡើងដើម្បីជួយមនុស្សមើលឃើញជីវិតទាំងមូល មិនមែនដោះស្រាយបញ្ហាតែមួយផ្នែកទេ។ តាមរយៈ Couple • Career • Family យើងជួយអ្នកអភិវឌ្ឍខ្លួន ពង្រឹងទំនាក់ទំនង និងបង្កើតជីវិតដែលមាន ភាពសុខដុមរមនា តុល្យភាព និងអត្ថន័យ។",
+    "introMission": "KouPrenGPret Harmony Development Center (HDC) បង្កើតឡើងដើម្បីជួយមនុស្សមើលឃើញជីវិតទាំងមូល មិនមែនដោះស្រាយបញ្ហាតែមួយផ្នែកទេ។ តាមរយៈ Couple • Career • Family យើងជួយអ្នកអភិវឌ្ឍខ្លួន ពង្រឹងទំនាក់ទំនង និងបង្កើតជីវិតដែលមាន ភាពសុខដុមរមនា តុល្យភាព និងអត្ថន័យ។",
     "list": [
       {
         "id": "couples",
@@ -133,7 +133,7 @@ export const pillarsData = {
       "When careers face pressure, it impacts relationships and family.",
       "When families lack understanding, it impacts personal wellbeing and success."
     ],
-    "introMission": "Kou PrenGPret Harmony Development Center (HDC) was founded to help individuals see life as a whole, rather than solving issues in isolation. Through Couple • Career • Family, we empower personal growth, strengthen bonds, and cultivate a life of harmony, balance, and purpose.",
+    "introMission": "KouPrenGPret Harmony Development Center (HDC) was founded to help individuals see life as a whole, rather than solving issues in isolation. Through Couple • Career • Family, we empower personal growth, strengthen bonds, and cultivate a life of harmony, balance, and purpose.",
     "list": [
       {
         "id": "couples",
