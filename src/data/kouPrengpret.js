@@ -51,7 +51,7 @@ export const kouPrengpretData = {
       },
       {
         "id": 3,
-        "title": "៣. បេសកកម្មទេវតា (Angel Mission)",
+        "title": "៣. បេសកកម្មទេវតា (What we have done)",
         "desc": "សកម្មភាពមនុស្សធម៌ និងសង្គម ដែលដឹកនាំដោយសមាជិកគូព្រេងព្រឹទ្ធ ដើម្បីជួយដល់កុមារកំព្រា និងស្ត្រីងាយរងគ្រោះ។",
         "icon": "HeartHandshake"
       }
@@ -355,7 +355,7 @@ export const kouPrengpretData = {
       },
       {
         "id": 3,
-        "title": "3. Angel Mission",
+        "title": "3. What we have done",
         "desc": "Compassionate social initiatives and philanthropic outreach led by Kou PrenGPret members supporting vulnerable communities.",
         "icon": "HeartHandshake"
       }

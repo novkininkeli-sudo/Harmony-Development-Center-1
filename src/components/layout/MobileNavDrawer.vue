@@ -251,7 +251,7 @@
               exact-active-class=""
               @click="onNavClick"
             >
-              <span>{{ lang === 'km' ? 'បេសកកម្មទេវតា' : 'Deva Mission' }}</span>
+              <span>{{ lang === 'km' ? 'បេសកកម្មទេវតា' : 'What we have done' }}</span>
             </router-link>
           </div>
         </div>
