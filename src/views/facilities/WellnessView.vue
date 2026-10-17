@@ -187,9 +187,9 @@ import {
   Clock, ArrowRight 
 } from 'lucide-vue-next';
 
-import poolThumb from '../../assets/images/swimm/select Swimming pool1.jpg';
-import gymThumb from '../../assets/images/wellness/gym.jpg';
-import massageThumb from '../../assets/images/wellness/massage.jpg';
+import poolThumb from '../../assets/images/swimm/select Swimming pool1.webp';
+import gymThumb from '../../assets/images/wellness/gym.webp';
+import massageThumb from '../../assets/images/wellness/massage.webp';
 
 const { t, lang, openInquiryModal } = useLanguage();
 </script>

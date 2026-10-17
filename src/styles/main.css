@@ -421,6 +421,13 @@
   width: 100%;
 }
 
+/* Skip rendering off-screen content boxes until they scroll near — big speed win on long pages */
+.main-center-content .content-box + .content-box {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 380px;
+}
+
+
 /* Sidebars (Full height display, natural page scrolling) */
 .sidebar-panel {
   display: flex;

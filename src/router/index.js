@@ -317,4 +317,63 @@ const router = createRouter({
   },
 });
 
+// Per-route page title
+const routeTitles = {
+  Home: 'HDC | Harmony Development Center',
+  Overview: 'Overview | HDC',
+  OverviewPresident: "President's Message | HDC",
+  OverviewPurpose: 'Purpose | HDC',
+  OverviewVMG: 'Vision, Mission & Goals | HDC',
+  OverviewCoreValues: 'Core Values | HDC',
+  OverviewHistoryLocation: 'History & Location | HDC',
+  OverviewStructure: 'Organizational Structure | HDC',
+  OverviewWhyHDC: 'Why HDC | HDC',
+  Pillars: '3 Main Pillars | HDC',
+  PillarsCouples: 'Priceless Couples | HDC',
+  PillarsCareers: 'Great Careers | HDC',
+  PillarsFamilies: 'Wonderful Families | HDC',
+  Services: 'Core Services | HDC',
+  ServiceCoachingCounselling: 'Coaching & Counselling | HDC',
+  ServiceCapacityBuilding: 'Capacity Building | HDC',
+  ServiceMatchmaking: 'Matchmaking | HDC',
+  ServiceRecruitment: 'Recruitment | HDC',
+  ServiceNetworkingEvents: 'Networking Events | HDC',
+  Merchandise: 'Merchandise | HDC',
+  Recognition: 'Recognition | HDC',
+  RecognitionNational: 'National Collaborations | HDC',
+  RecognitionInternational: 'International Collaborations | HDC',
+  Facilities: 'Facilities | HDC',
+  FacilityKohSlaket: 'Koh Slaket Studios | HDC',
+  FacilityWellness: 'Wellness Center | HDC',
+  FacilitySwimmingPool: 'Swimming Pool | HDC',
+  FacilityGym: 'Fitness Gym | HDC',
+  FacilityMassage: 'Massage & Spa | HDC',
+  FacilityRestaurant: 'Restaurant | HDC',
+  FacilityMeetingHall: 'Meeting Hall | HDC',
+  FacilityCafe: 'Café | HDC',
+  FacilityRecordingStudios: 'Recording Studios | HDC',
+  FacilityLvengChanHouse: 'Lveng Chan House | HDC',
+  FacilityAccommodation: 'Accommodation | HDC',
+  Packages: 'Package Products | HDC',
+  PackageAPhearPiPhea: 'A Phear Pi Phea | HDC',
+  PackageMacroWedding: 'Macro Wedding | HDC',
+  PackageMicroWedding: 'Micro Wedding | HDC',
+  PackageLargeWedding: 'Large Wedding | HDC',
+  PackageTransformingLives: 'Transforming Lives | HDC',
+  PackageMeanSambok: 'Mean Sambok | HDC',
+  PackageRomdohKhluon: 'Romdoh Khluon | HDC',
+  PackageParenting: 'Parenting | HDC',
+  KouPrenGPret: 'Kou PrenGPret | HDC',
+  KouPrenGPretActivities: 'Activities | Kou PrenGPret | HDC',
+  KouPrenGPretMembers: 'Members | Kou PrenGPret | HDC',
+  Events: 'Events & News | HDC',
+  EventsUpcoming: 'Upcoming Events | HDC',
+  EventsAnnouncements: 'Announcements | HDC',
+  Contact: 'Contact Us | HDC',
+};
+
+router.afterEach((to) => {
+  document.title = routeTitles[to.name] || 'HDC | Harmony Development Center';
+});
+
 export default router;

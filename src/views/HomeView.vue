@@ -229,10 +229,10 @@ const getPillarIcon = (id) => {
 };
 
 const getPillarImage = (id) => {
-  if (id === 'couples') return '/images/image1.jpg';
-  if (id === 'careers') return '/images/image2.jpg';
-  if (id === 'families') return '/images/image3.jpg';
-  return '/images/image1.jpg';
+  if (id === 'couples') return '/images/image1.webp';
+  if (id === 'careers') return '/images/image2.webp';
+  if (id === 'families') return '/images/image3.webp';
+  return '/images/image1.webp';
 };
 </script>
 

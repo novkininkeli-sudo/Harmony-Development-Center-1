@@ -365,7 +365,7 @@
       </div>
       <div class="sidebar-card-body president-widget">
         <img 
-          src="/images/president.jpg" 
+          src="/images/president.webp" 
           alt="Dr. Chea Sereyroth" 
           class="president-avatar"
           loading="lazy"
@@ -386,16 +386,19 @@
 
     <!-- Quick Consultation Card -->
     <div class="sidebar-card help-card">
-      <div class="sidebar-card-inner">
-        <HelpCircle size="28" class="help-icon" />
-        <h5>{{ lang === 'km' ? 'ត្រូវការការប្រឹក្សា?' : 'Need Guidance?' }}</h5>
-        <p>{{ lang === 'km' ? 'ក្រុមអ្នកជំនាញរបស់យើងរង់ចាំជួយលោកអ្នករៀងរាល់ថ្ងៃធ្វើការ' : 'Our expert team is here to support your journey every weekday' }}</p>
+      <div class="help-card-inner">
+        <div class="help-icon-badge">
+          <HelpCircle size="24" class="help-icon" />
+        </div>
+        <h5 class="help-title">{{ lang === 'km' ? 'ត្រូវការការប្រឹក្សា?' : 'Need Guidance?' }}</h5>
+        <p class="help-desc">{{ lang === 'km' ? 'ក្រុមអ្នកជំនាញរបស់យើងរង់ចាំជួយលោកអ្នករៀងរាល់ថ្ងៃធ្វើការ' : 'Our expert team is here to support your journey every weekday' }}</p>
         <button 
           type="button"
           @click="openInquiryModal" 
           class="sidebar-action-btn"
         >
-          {{ lang === 'km' ? 'ទំនាក់ទំនងឥឡូវនេះ' : 'Contact Now' }}
+          <Send size="14" class="btn-send-icon" />
+          <span>{{ lang === 'km' ? 'ទំនាក់ទំនងឥឡូវនេះ' : 'Contact Now' }}</span>
         </button>
       </div>
     </div>
@@ -772,48 +775,121 @@ const isHashActive = (path, hash) => {
 }
 
 .help-card {
-  background: linear-gradient(135deg, #0a4073 0%, #052647 100%);
+  background: radial-gradient(circle at 50% 12%, #143e69 0%, #08213d 100%);
   color: #fff;
-  border-color: var(--accent-gold);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-top: 3px solid var(--accent-gold);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgba(6, 26, 49, 0.22);
+  overflow: hidden;
+  position: relative;
+  margin-top: 4px;
+}
+
+.help-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background: radial-gradient(ellipse at top, rgba(212, 175, 55, 0.18), transparent 75%);
+  pointer-events: none;
 }
 
 .help-card-inner {
-  padding: 16px;
+  padding: 22px 18px 20px;
   text-align: center;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.help-icon-badge {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.22) 0%, rgba(212, 175, 55, 0.06) 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.6);
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+
+.help-card:hover .help-icon-badge {
+  transform: scale(1.08) rotate(6deg);
+  box-shadow: 0 0 24px rgba(212, 175, 55, 0.5);
 }
 
 .help-icon {
-  color: var(--accent-gold);
-  margin-bottom: 8px;
+  color: #f7d57f;
 }
 
-.help-card-inner h5 {
-  color: var(--text-gold);
+.help-title {
+  color: #f7d57f;
   font-size: 1.05rem;
-  margin-bottom: 6px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  letter-spacing: 0.2px;
+  line-height: 1.4;
+  text-align: center;
 }
 
-.help-card-inner p {
+html[lang="km"] .help-title {
+  font-family: var(--font-khmer-title);
+  font-size: 1.08rem;
+}
+
+html[lang="en"] .help-title {
+  font-family: var(--font-eng-title);
+}
+
+.help-desc {
   font-size: 0.84rem;
-  color: #cbd5e1;
-  line-height: 1.5;
-  margin-bottom: 12px;
+  color: #e2e8f0;
+  line-height: 1.6;
+  margin-bottom: 16px;
+  text-align: center;
+  padding: 0 4px;
 }
 
 .sidebar-action-btn {
-  background: var(--accent-gold);
-  color: var(--primary-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #e5be4f 0%, #b8860b 100%);
+  color: #071e36;
   font-weight: 700;
   font-size: 0.88rem;
-  padding: 9px 14px;
-  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  border-radius: 8px;
   width: 100%;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.3);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+  letter-spacing: 0.2px;
 }
 
 .sidebar-action-btn:hover {
   background: #ffffff;
+  color: #071e36;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.35);
+  border-color: #ffffff;
+}
+
+.btn-send-icon {
+  transition: transform 0.2s ease;
+}
+
+.sidebar-action-btn:hover .btn-send-icon {
+  transform: translateX(2px) translateY(-1px);
 }
 </style>

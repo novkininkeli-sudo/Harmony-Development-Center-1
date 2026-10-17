@@ -128,10 +128,10 @@ import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { Award, ZoomIn, X, ChevronLeft, ChevronRight } from 'lucide-vue-next';
 
-import img6544 from '../../assets/images/d/IMG_6544.jpg';
-import img7089 from '../../assets/images/d/IMG_7089.jpg';
-import img7154 from '../../assets/images/d/IMG_7154.jpg';
-import img7170 from '../../assets/images/d/IMG_7170.jpg';
+import img6544 from '../../assets/images/d/IMG_6544.webp';
+import img7089 from '../../assets/images/d/IMG_7089.webp';
+import img7154 from '../../assets/images/d/IMG_7154.webp';
+import img7170 from '../../assets/images/d/IMG_7170.webp';
 
 const { t, lang } = useLanguage();
 

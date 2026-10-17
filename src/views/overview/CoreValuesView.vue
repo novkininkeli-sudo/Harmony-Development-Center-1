@@ -360,15 +360,15 @@ import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { HeartHandshake, ZoomIn, X } from 'lucide-vue-next';
-import coreImg from '../../assets/images/core.jpg';
-import sokadomImg from '../../assets/images/sokadom.jpg';
-import royalImg from '../../assets/images/royal.jpg';
-import virtueImg from '../../assets/images/virtue.jpg';
-import integrityImg from '../../assets/images/integrity.jpg';
-import sochiImg from '../../assets/images/sochi.jpg';
-import professionalismImg from '../../assets/images/professionalism.jpg';
-import balanceImg from '../../assets/images/balance.jpg';
-import wellBeingImg from '../../assets/images/well-begin.jpg';
+import coreImg from '../../assets/images/core.webp';
+import sokadomImg from '../../assets/images/sokadom.webp';
+import royalImg from '../../assets/images/royal.webp';
+import virtueImg from '../../assets/images/virtue.webp';
+import integrityImg from '../../assets/images/integrity.webp';
+import sochiImg from '../../assets/images/sochi.webp';
+import professionalismImg from '../../assets/images/professionalism.webp';
+import balanceImg from '../../assets/images/balance.webp';
+import wellBeingImg from '../../assets/images/well-begin.webp';
 
 const { t, lang } = useLanguage();
 

@@ -130,10 +130,10 @@ import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { Building2, ZoomIn, X, ChevronLeft, ChevronRight } from 'lucide-vue-next';
 
-import img1277 from '../../assets/images/hall/IMG_1277.jpg';
-import img217 from '../../assets/images/hall/217.jpg';
-import img4716 from '../../assets/images/hall/IMG_4716.JPG';
-import imgOld from '../../assets/images/hall/photo_2022-03-03_18-21-10.jpg';
+import img1277 from '../../assets/images/hall/IMG_1277.webp';
+import img217 from '../../assets/images/hall/217.webp';
+import img4716 from '../../assets/images/hall/IMG_4716.webp';
+import imgOld from '../../assets/images/hall/photo_2022-03-03_18-21-10.webp';
 
 const { t, lang } = useLanguage();
 

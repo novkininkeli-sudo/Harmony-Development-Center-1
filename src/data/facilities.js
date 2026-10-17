@@ -1,11 +1,11 @@
-import kohSlaketThumb from '../assets/images/korsala/DJI_0048.jpg';
-import poolThumb from '../assets/images/swimm/select Swimming pool1.jpg';
-import hallThumb from '../assets/images/hall/IMG_1277.jpg';
-import cafeThumb from '../assets/images/cafe/Select.jpg';
-import studioThumb from '../assets/images/studio/studio1.jpg';
-import lvengChanThumb from '../assets/images/lvengchan/DSC09604 copy.jpg';
-import accommodationThumb from '../assets/images/8-Accoommendation/Khmer House/82.jpg';
-import restaurantThumb from '../assets/images/resturant/DJI_0538.jpg';
+import kohSlaketThumb from '../assets/images/korsala/DJI_0048.webp';
+import poolThumb from '../assets/images/swimm/select Swimming pool1.webp';
+import hallThumb from '../assets/images/hall/IMG_1277.webp';
+import cafeThumb from '../assets/images/cafe/Select.webp';
+import studioThumb from '../assets/images/studio/studio1.webp';
+import lvengChanThumb from '../assets/images/lvengchan/DSC09604 copy.webp';
+import accommodationThumb from '../assets/images/8-Accoommendation/Khmer House/82.webp';
+import restaurantThumb from '../assets/images/resturant/DJI_0538.webp';
 
 export const facilitiesData = {
   "km": {

@@ -171,8 +171,8 @@ import {
   Sparkles, Clock, Activity 
 } from 'lucide-vue-next';
 
-import gymImg from '../../assets/images/wellness/gym.jpg';
-import poolViewImg from '../../assets/images/swimm/select2.jpg';
+import gymImg from '../../assets/images/wellness/gym.webp';
+import poolViewImg from '../../assets/images/swimm/select2.webp';
 
 const { t, lang, openInquiryModal } = useLanguage();
 

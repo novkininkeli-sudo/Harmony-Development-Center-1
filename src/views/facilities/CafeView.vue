@@ -130,11 +130,11 @@ import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { Coffee, ZoomIn, X, ChevronLeft, ChevronRight } from 'lucide-vue-next';
 
-import imgSelect from '../../assets/images/cafe/Select.jpg';
-import imgSelect1 from '../../assets/images/cafe/select1.jpg';
-import imgSelect4 from '../../assets/images/cafe/select4.jpg';
-import img3293 from '../../assets/images/cafe/IMG_3293.JPG';
-import img20 from '../../assets/images/cafe/20.jpg';
+import imgSelect from '../../assets/images/cafe/Select.webp';
+import imgSelect1 from '../../assets/images/cafe/select1.webp';
+import imgSelect4 from '../../assets/images/cafe/select4.webp';
+import img3293 from '../../assets/images/cafe/IMG_3293.webp';
+import img20 from '../../assets/images/cafe/20.webp';
 
 const { t, lang } = useLanguage();
 

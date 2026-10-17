@@ -130,11 +130,11 @@ import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { Building2, ZoomIn, X, ChevronLeft, ChevronRight } from 'lucide-vue-next';
 
-import imgDSC07397 from '../../assets/images/cor-nation/DSC07397.jpg';
-import imgDSC07403 from '../../assets/images/cor-nation/DSC07403.jpg';
-import imgIMG2990 from '../../assets/images/cor-nation/IMG_2990.jpg';
-import imgIMG3204 from '../../assets/images/cor-nation/IMG_3204.jpg';
-import imgIMG3239 from '../../assets/images/cor-nation/IMG_3239.jpg';
+import imgDSC07397 from '../../assets/images/cor-nation/DSC07397.webp';
+import imgDSC07403 from '../../assets/images/cor-nation/DSC07403.webp';
+import imgIMG2990 from '../../assets/images/cor-nation/IMG_2990.webp';
+import imgIMG3204 from '../../assets/images/cor-nation/IMG_3204.webp';
+import imgIMG3239 from '../../assets/images/cor-nation/IMG_3239.webp';
 
 const { t, lang } = useLanguage();
 
