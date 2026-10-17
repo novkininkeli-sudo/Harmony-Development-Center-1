@@ -166,6 +166,39 @@
         </div>
       </section>
 
+      <!-- Junior Kou PrenGPret Section -->
+      <section id="junior" class="content-box roster-section" style="margin-top: 24px;">
+        <div class="roster-header-card">
+          <div class="roster-title-area">
+            <div class="roster-icon-wrap" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+              <Sparkles size="22" class="award-icon" style="color: #ffffff;" />
+            </div>
+            <div>
+              <h2 class="roster-heading">
+                Junior Kou PrenGPret
+                <span class="roster-heading-km">(គូព្រេងព្រឹទ្ធ យុវវ័យ)</span>
+              </h2>
+              <p class="roster-sub-desc">
+                {{ lang === 'km' ? 'បញ្ជីរាយនាមយុវជនឆ្នើម និងគូយុវវ័យដែលកំពុងទទួលការបណ្តុះបណ្តាលត្រៀមខ្លួនសម្រាប់អាជីព និងគ្រួសារ' : 'Junior cohorts preparing for personal leadership, thriving careers, and harmonious family foundation' }}
+              </p>
+            </div>
+          </div>
+          <div class="roster-badge-count">
+            <span class="count-pill">{{ lang === 'km' ? 'ជំនាន់យុវវ័យ' : 'Junior Cohorts' }}</span>
+          </div>
+        </div>
+
+        <div class="junior-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 18px;">
+          <div v-for="(jnr, jIdx) in t.kouPrenGPret.junior" :key="jIdx" class="junior-card" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px; border-left: 4px solid #10b981;">
+            <h4 style="font-size: 1rem; color: #063158; margin-bottom: 6px; font-weight: 700;">{{ jnr.name }}</h4>
+            <div v-if="jnr.count" style="display: inline-block; background: #e6fcf5; color: #059669; font-size: 0.82rem; font-weight: 700; padding: 2px 10px; border-radius: 20px; margin-bottom: 10px;">
+              {{ jnr.count }}
+            </div>
+            <p style="font-size: 0.88rem; color: #475569; line-height: 1.5; margin: 0;">{{ jnr.highlight }}</p>
+          </div>
+        </div>
+      </section>
+
       <!-- Lightbox Modal for Fullscreen Gallery -->
       <Teleport to="body">
         <Transition name="fade">

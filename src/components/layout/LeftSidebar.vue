@@ -14,12 +14,9 @@
           <span>{{ t.nav.home }}</span>
         </router-link>
 
-
-
-
         <!-- Navigation Directory (Collapsible Accordion) -->
         <div class="sidebar-accordion">
-          <!-- Overview (1-7) -->
+          <!-- 1. Overview -->
           <div class="nav-group-section">
             <button 
               type="button" 
@@ -30,15 +27,12 @@
             >
               <div class="header-left">
                 <Award size="15" class="acc-icon" />
-                <span class="group-title-text">{{ lang === 'km' ? 'អំពី HDC (Overview)' : 'Overview' }}</span>
+                <span class="group-title-text">{{ lang === 'km' ? 'ទិដ្ឋភាពទូទៅ' : 'Overview' }}</span>
               </div>
               <ChevronDown size="14" class="acc-chevron" :class="{ 'rotated': openSections.overview }" />
             </button>
             <transition name="accordion">
               <div v-show="openSections.overview" class="nav-group-items">
-                <router-link to="/overview" :class="['acc-sub-link', { active: $route.path === '/overview' }]">
-                  <span>{{ lang === 'km' ? 'ទិដ្ឋភាពទូទៅនៃ HDC' : 'Overview Summary' }}</span>
-                </router-link>
                 <router-link to="/overview/president" class="acc-sub-link">
                   <span>{{ lang === 'km' ? 'សារពីអគ្គនាយិកា' : "President’s Message" }}</span>
                 </router-link>
@@ -49,7 +43,7 @@
                   <span>{{ lang === 'km' ? 'VMG' : 'VMG' }}</span>
                 </router-link>
                 <router-link to="/overview/core-values" class="acc-sub-link">
-                  <span>{{ lang === 'km' ? 'គុណតម្លៃស្នូល' : 'Core Value' }}</span>
+                  <span>{{ lang === 'km' ? 'គុណតម្លៃស្នូល' : 'Core Values' }}</span>
                 </router-link>
                 <router-link to="/overview/history-location" class="acc-sub-link">
                   <span>{{ lang === 'km' ? 'ប្រវត្តិ និងទីតាំង' : 'History & Location' }}</span>
@@ -58,13 +52,13 @@
                   <span>{{ lang === 'km' ? 'រចនាសម្ព័ន្ធដឹកនាំ' : 'Organizational Structure' }}</span>
                 </router-link>
                 <router-link to="/overview/why-hdc" class="acc-sub-link">
-                  <span>{{ lang === 'km' ? 'ហេតុអ្វីជ្រើសរើស HDC?' : 'Why choose HDC?' }}</span>
+                  <span>{{ lang === 'km' ? 'ហេតុអ្វីជ្រើសរើស HDC?' : 'Why Choose HDC?' }}</span>
                 </router-link>
               </div>
             </transition>
           </div>
 
-          <!-- 3 Main Pillars -->
+          <!-- 2. 3 Main Pillars -->
           <div class="nav-group-section">
             <button 
               type="button" 
@@ -75,29 +69,26 @@
             >
               <div class="header-left">
                 <Columns size="15" class="acc-icon" />
-                <span class="group-title-text">{{ lang === 'km' ? 'សសរស្តម្ភទាំង ៣' : '3 Main Pillars' }}</span>
+                <span class="group-title-text">{{ lang === 'km' ? 'សរសរស្ដម្ភទាំង ៣' : '3 Main Pillars' }}</span>
               </div>
               <ChevronDown size="14" class="acc-chevron" :class="{ 'rotated': openSections.pillars }" />
             </button>
             <transition name="accordion">
               <div v-show="openSections.pillars" class="nav-group-items">
-                <router-link to="/pillars" :class="['acc-sub-link', { active: $route.path === '/pillars' }]">
-                  <span>{{ lang === 'km' ? 'ទិដ្ឋភាពទូទៅនៃសសរស្តម្ភ' : 'Overview of 3 Pillars' }}</span>
-                </router-link>
                 <router-link to="/pillars/priceless-couples" class="acc-sub-link">
-                  <span>{{ lang === 'km' ? 'គូជីវិត (Couples)' : 'Couples' }}</span>
+                  <span>{{ lang === 'km' ? 'គូជីវិត' : 'Couples' }}</span>
                 </router-link>
                 <router-link to="/pillars/great-careers" class="acc-sub-link">
-                  <span>{{ lang === 'km' ? 'អាជីព (Careers)' : 'Careers' }}</span>
+                  <span>{{ lang === 'km' ? 'អាជីព' : 'Careers' }}</span>
                 </router-link>
                 <router-link to="/pillars/wonderful-families" class="acc-sub-link">
-                  <span>{{ lang === 'km' ? 'គ្រួសារ (Families)' : 'Families' }}</span>
+                  <span>{{ lang === 'km' ? 'គ្រួសារ' : 'Families' }}</span>
                 </router-link>
               </div>
             </transition>
           </div>
 
-          <!-- 5 Main Core Services -->
+          <!-- 3. Core Service Areas -->
           <div class="nav-group-section">
             <button 
               type="button" 
@@ -108,43 +99,32 @@
             >
               <div class="header-left">
                 <Sparkles size="15" class="acc-icon" />
-                <span class="group-title-text">{{ lang === 'km' ? 'សេវាកម្មស្នូលទាំង ៥' : '5 Main Core Services' }}</span>
+                <span class="group-title-text">{{ lang === 'km' ? 'វិសាលភាពសេវាកម្មស្នូល' : 'Core Service Areas' }}</span>
               </div>
               <ChevronDown size="14" class="acc-chevron" :class="{ 'rotated': openSections.services }" />
             </button>
             <transition name="accordion">
               <div v-show="openSections.services" class="nav-group-items">
-                <router-link to="/services" :class="['acc-sub-link', { active: $route.path === '/services' || $route.path.startsWith('/revenue') }]">
-                  <span>{{ lang === 'km' ? 'សេវាកម្មស្នូលទាំងអស់' : 'All Core Services' }}</span>
-                </router-link>
                 <router-link to="/services/coaching-counselling" class="acc-sub-link">
-                  <span>{{ lang === 'km' ? 'ការណែនាំ និងការប្រឹក្សា' : 'Coaching & Counselling' }}</span>
+                  <span>{{ lang === 'km' ? 'ការណែនាំ និងការប្រឹក្សា' : 'Guidance & Counselling' }}</span>
                 </router-link>
                 <router-link to="/services/capacity-building" class="acc-sub-link">
                   <span>{{ lang === 'km' ? 'ការកសាងសមត្ថភាព និងការអប់រំ' : 'Capacity Building & Education' }}</span>
                 </router-link>
-                <router-link to="/services/matchmaking" class="acc-sub-link">
-                  <span>{{ lang === 'km' ? 'ការផ្គូផ្គងគូ និងការរៀបចំខ្លួន' : 'Matchmaking & Relationship Preparation' }}</span>
-                </router-link>
                 <router-link to="/services/recruitment" class="acc-sub-link">
                   <span>{{ lang === 'km' ? 'ការជ្រើសរើសបុគ្គលិក និងអភិវឌ្ឍ' : 'Recruitment & Talent Development' }}</span>
                 </router-link>
+                <router-link to="/services/matchmaking" class="acc-sub-link">
+                  <span>{{ lang === 'km' ? 'ការផ្គូផ្គង និងការរៀបចំខ្លួន' : 'Matchmaking & Relationship Preparation' }}</span>
+                </router-link>
                 <router-link to="/services/networking-events" class="acc-sub-link">
-                  <span>{{ lang === 'km' ? 'បណ្តាញទំនាក់ទំនង និងព្រឹត្តិការណ៍' : 'Networking & Events' }}</span>
+                  <span>{{ lang === 'km' ? 'បណ្ដាញទំនាក់ទំនង និងព្រឹត្តិការណ៍' : 'Networking & Events' }}</span>
                 </router-link>
               </div>
             </transition>
           </div>
 
-          <!-- HDC Merchandise -->
-          <div class="nav-group-section">
-            <router-link to="/merchandise" :class="['sidebar-primary-link', { active: $route.path.startsWith('/merchandise') }]">
-              <ShoppingBag size="15" class="link-icon" />
-              <span>{{ lang === 'km' ? 'ទំនិញ HDC' : 'HDC Merchandise' }}</span>
-            </router-link>
-          </div>
-
-          <!-- Recognition -->
+          <!-- 4. Recognition -->
           <div class="nav-group-section">
             <button 
               type="button" 
@@ -162,7 +142,7 @@
             <transition name="accordion">
               <div v-show="openSections.recognition" class="nav-group-items">
                 <router-link to="/recognition" :class="['acc-sub-link', { active: $route.path === '/recognition' }]">
-                  <span>{{ lang === 'km' ? 'ការទទួលស្គាល់ទូទៅ' : 'Recognition' }}</span>
+                  <span>{{ lang === 'km' ? 'ការទទួលស្គាល់' : 'Recognition' }}</span>
                 </router-link>
                 <router-link to="/recognition/national" class="acc-sub-link">
                   <span>{{ lang === 'km' ? 'កិច្ចសហការថ្នាក់ជាតិ' : 'National Collaborations' }}</span>
@@ -174,7 +154,7 @@
             </transition>
           </div>
 
-          <!-- Facilities -->
+          <!-- 5. Facilities -->
           <div class="nav-group-section">
             <button 
               type="button" 
@@ -191,52 +171,37 @@
             </button>
             <transition name="accordion">
               <div v-show="openSections.facilities" class="nav-group-items">
-                <router-link to="/facilities" :class="['acc-sub-link', { active: $route.path === '/facilities' }]">
-                  <span>{{ lang === 'km' ? 'ហេដ្ឋារចនាសម្ព័ន្ធទាំងអស់' : 'All Facilities' }}</span>
+                <router-link to="/facilities/koh-slaket" class="acc-sub-link">
+                  <span>{{ lang === 'km' ? 'កោះស្លាកែត សូឌីយ៉ា' : 'Koh Slaket Sodia' }}</span>
                 </router-link>
-                <router-link to="/facilities/koh-slaket" class="acc-sub-link"><span>{{ lang === 'km' ? 'កោះស្លាកែត ស្ទូឌីយោ' : 'Koh Slaket Studios' }}</span></router-link>
-                
-                <!-- Wellness (Parent) -->
-                <div class="acc-sub-group">
-                  <router-link 
-                    to="/facilities/wellness" 
-                    :class="['acc-sub-link', 'acc-sub-parent', { active: $route.path.startsWith('/facilities/wellness') || $route.path === '/facilities/pool-gym' }]"
-                  >
-                    <span>{{ lang === 'km' ? 'សុខុមាលភាព (Wellness)' : 'Wellness' }}</span>
-                  </router-link>
-                  <div class="acc-nested-items">
-                    <router-link 
-                      to="/facilities/wellness/swimming-pool" 
-                      :class="['acc-sub-link', 'nested-link', { active: $route.path === '/facilities/wellness/swimming-pool' || $route.path === '/facilities/wellness/pool-gym' || $route.path === '/facilities/pool-gym' }]"
-                    >
-                      <span>{{ lang === 'km' ? 'អាងហែលទឹក (Swimming Pool)' : 'Swimming Pool' }}</span>
-                    </router-link>
-                    <router-link 
-                      to="/facilities/wellness/gym" 
-                      :class="['acc-sub-link', 'nested-link', { active: $route.path === '/facilities/wellness/gym' }]"
-                    >
-                      <span>{{ lang === 'km' ? 'ក្លឹបហាត់ប្រាណ (Gym)' : 'Gym' }}</span>
-                    </router-link>
-                    <router-link 
-                      to="/facilities/wellness/massage" 
-                      :class="['acc-sub-link', 'nested-link', { active: $route.path === '/facilities/wellness/massage' }]"
-                    >
-                      <span>{{ lang === 'km' ? 'ម៉ាស្សា (Massage)' : 'Massage' }}</span>
-                    </router-link>
-                  </div>
-                </div>
-
-                <router-link to="/facilities/restaurant" class="acc-sub-link"><span>{{ lang === 'km' ? 'ភោជនីយដ្ឋាន' : 'Restaurant' }}</span></router-link>
-                <router-link to="/facilities/meeting-hall" class="acc-sub-link"><span>{{ lang === 'km' ? 'សាលប្រជុំ' : 'Meeting Hall' }}</span></router-link>
-                <router-link to="/facilities/cafe" class="acc-sub-link"><span>{{ lang === 'km' ? 'ហាងកាហ្វេ' : 'Café' }}</span></router-link>
-                <router-link to="/facilities/recording-studios" class="acc-sub-link"><span>{{ lang === 'km' ? 'ស្ទូឌីយោថតសំឡេង' : 'Recording Studios' }}</span></router-link>
-                <router-link to="/facilities/lveng-chan-house" class="acc-sub-link"><span>{{ lang === 'km' ? 'ផ្ទះល្វែងច័ន្ទ' : 'Lveng Chan House' }}</span></router-link>
-                <router-link to="/facilities/accommodation" class="acc-sub-link"><span>{{ lang === 'km' ? 'កន្លែងស្នាក់នៅ' : 'Accommodation' }}</span></router-link>
+                <router-link to="/facilities/wellness/swimming-pool" class="acc-sub-link">
+                  <span>{{ lang === 'km' ? 'អាងហែលទឹក និងក្លឹបហាត់ប្រាណ' : 'Swimming Pool & Gym' }}</span>
+                </router-link>
+                <router-link to="/facilities/restaurant" class="acc-sub-link">
+                  <span>{{ lang === 'km' ? 'ភោជនីយដ្ឋាន' : 'Restaurant' }}</span>
+                </router-link>
+                <router-link to="/facilities/meeting-hall" class="acc-sub-link">
+                  <span>{{ lang === 'km' ? 'សាលប្រជុំ' : 'Meeting Hall' }}</span>
+                </router-link>
+                <router-link to="/facilities/recording-studios" class="acc-sub-link">
+                  <span>{{ lang === 'km' ? 'រោងភាពយន្ត' : 'Cinema' }}</span>
+                </router-link>
               </div>
             </transition>
           </div>
 
-          <!-- Package Product -->
+          <!-- 6. Lveng Chan House -->
+          <div class="nav-group-section">
+            <router-link 
+              to="/facilities/lveng-chan-house" 
+              :class="['sidebar-primary-link', { active: $route.path === '/facilities/lveng-chan-house' }]"
+            >
+              <Home size="15" class="link-icon" />
+              <span>{{ lang === 'km' ? 'ផ្ទះល្វែងចន្ទ' : 'Lveng Chan House' }}</span>
+            </router-link>
+          </div>
+
+          <!-- 7. Package Products -->
           <div class="nav-group-section">
             <button 
               type="button" 
@@ -247,23 +212,32 @@
             >
               <div class="header-left">
                 <Package size="15" class="acc-icon" />
-                <span class="group-title-text">{{ lang === 'km' ? 'កញ្ចប់សេវាកម្ម' : 'Package Product' }}</span>
+                <span class="group-title-text">{{ lang === 'km' ? 'កញ្ចប់ផលិតផល' : 'Package Products' }}</span>
               </div>
               <ChevronDown size="14" class="acc-chevron" :class="{ 'rotated': openSections.packages }" />
             </button>
             <transition name="accordion">
               <div v-show="openSections.packages" class="nav-group-items">
-                <router-link to="/packages" :class="['acc-sub-link', { active: $route.path === '/packages' }]">
-                  <span>{{ lang === 'km' ? 'កញ្ចប់សេវាកម្មទាំងអស់' : 'All Packages' }}</span>
+                <router-link to="/packages/micro-wedding" class="acc-sub-link">
+                  <span>{{ lang === 'km' ? 'អាពាហ៍ពិពាហ៍បែបសន្សំសំចៃ' : 'Micro Wedding' }}</span>
                 </router-link>
-                <router-link to="/packages/micro-wedding" class="acc-sub-link"><span>{{ lang === 'km' ? 'អាពាហ៍ពិពាហ៍ខ្នាតតូច' : 'Micro Wedding' }}</span></router-link>
-                <router-link to="/packages/transforming-lives" class="acc-sub-link"><span>{{ lang === 'km' ? 'កែប្រែជីវិត' : 'Transforming Lives' }}</span></router-link>
-                <router-link to="/packages/parenting" class="acc-sub-link"><span>{{ lang === 'km' ? 'ភាពជាឪពុកម្តាយ' : 'Parenting' }}</span></router-link>
+                <router-link to="/packages/large-wedding" class="acc-sub-link">
+                  <span>{{ lang === 'km' ? 'អាពាហ៍ពិពាហ៍ធំ' : 'Large Wedding' }}</span>
+                </router-link>
+                <router-link to="/packages/macro-wedding" class="acc-sub-link">
+                  <span>{{ lang === 'km' ? 'អាពាហ៍ពិពាហ៍ខ្នាតយក្ស' : 'Macro Wedding' }}</span>
+                </router-link>
+                <router-link to="/packages/mean-sambok-tae-rongiea" class="acc-sub-link">
+                  <span>{{ lang === 'km' ? 'មានសម្បុកតែរងា' : 'Warm Nest Package' }}</span>
+                </router-link>
+                <router-link to="/packages/romdoh-khluon" class="acc-sub-link">
+                  <span>{{ lang === 'km' ? 'រំដោះខ្លួន' : 'Liberation Package' }}</span>
+                </router-link>
               </div>
             </transition>
           </div>
 
-          <!-- Kou PrenGPret Activities -->
+          <!-- 8. Kou PrenGPret Activities -->
           <div class="nav-group-section">
             <button 
               type="button" 
@@ -280,27 +254,21 @@
             </button>
             <transition name="accordion">
               <div v-show="openSections.kouActivities" class="nav-group-items">
-                <router-link to="/kou-prengpret/activities" :class="['acc-sub-link', { active: $route.path === '/kou-prengpret/activities' && !$route.hash }]">
-                  <span>{{ lang === 'km' ? 'សកម្មភាពទាំងអស់' : 'All Activities' }}</span>
-                </router-link>
                 <router-link 
                   to="/kou-prengpret/activities#membership" 
                   :class="['acc-sub-link', { active: isHashActive('/kou-prengpret/activities', '#membership') }]"
-                  exact-active-class=""
                 >
-                  <span>{{ lang === 'km' ? 'ការចុះឈ្មោះសមាជិកថ្មី' : 'New membership of Kou PrenGPret' }}</span>
+                  <span>{{ lang === 'km' ? 'ការចុះឈ្មោះសមាជិកថ្មី' : 'New Membership' }}</span>
                 </router-link>
                 <router-link 
                   to="/kou-prengpret/activities#workshops" 
                   :class="['acc-sub-link', { active: isHashActive('/kou-prengpret/activities', '#workshops') }]"
-                  exact-active-class=""
                 >
-                  <span>{{ lang === 'km' ? 'សិក្ខាសាលា និងការបណ្តុះបណ្តាល' : 'Workshops' }}</span>
+                  <span>{{ lang === 'km' ? 'សិក្ខាសាលា និងការបណ្តុះបណ្តាល' : 'Workshops & Training' }}</span>
                 </router-link>
                 <router-link 
                   to="/kou-prengpret/activities#deva-mission" 
                   :class="['acc-sub-link', { active: isHashActive('/kou-prengpret/activities', '#deva-mission') }]"
-                  exact-active-class=""
                 >
                   <span>{{ lang === 'km' ? 'បេសកកម្មទេវតា' : 'Deva Mission' }}</span>
                 </router-link>
@@ -308,7 +276,7 @@
             </transition>
           </div>
 
-          <!-- List of Kou PrenGPret -->
+          <!-- 9. List of Kou PrenGPret -->
           <div class="nav-group-section">
             <button 
               type="button" 
@@ -325,21 +293,31 @@
             </button>
             <transition name="accordion">
               <div v-show="openSections.kouMembers" class="nav-group-items">
-                <router-link to="/kou-prengpret/members" :class="['acc-sub-link', { active: $route.path === '/kou-prengpret/members' && !$route.hash }]">
-                  <span>{{ lang === 'km' ? 'បញ្ជីរាយនាមទាំងអស់' : 'All Members' }}</span>
-                </router-link>
                 <router-link 
                   to="/kou-prengpret/members#senior" 
                   :class="['acc-sub-link', { active: isHashActive('/kou-prengpret/members', '#senior') }]"
-                  exact-active-class=""
                 >
                   <span>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធ រៀមច្បង' : 'Senior Kou PrenGPret' }}</span>
+                </router-link>
+                <router-link 
+                  to="/kou-prengpret/members#junior" 
+                  :class="['acc-sub-link', { active: isHashActive('/kou-prengpret/members', '#junior') }]"
+                >
+                  <span>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធ យុវវ័យ' : 'Junior Kou PrenGPret' }}</span>
                 </router-link>
               </div>
             </transition>
           </div>
 
-          <!-- Main Event -->
+          <!-- 10. HDC Merchandise -->
+          <div class="nav-group-section">
+            <router-link to="/merchandise" :class="['sidebar-primary-link', { active: $route.path.startsWith('/merchandise') }]">
+              <ShoppingBag size="15" class="link-icon" />
+              <span>{{ lang === 'km' ? 'ទំនិញអនុស្សាវរីយ៍ HDC' : 'HDC Merchandise' }}</span>
+            </router-link>
+          </div>
+
+          <!-- 11. Main Events -->
           <div class="nav-group-section">
             <button 
               type="button" 
@@ -350,15 +328,12 @@
             >
               <div class="header-left">
                 <Calendar size="15" class="acc-icon" />
-                <span class="group-title-text">{{ lang === 'km' ? 'កម្មវិធីធំៗ' : 'Main Event' }}</span>
+                <span class="group-title-text">{{ lang === 'km' ? 'កម្មវិធីធំៗ' : 'Main Events' }}</span>
               </div>
               <ChevronDown size="14" class="acc-chevron" :class="{ 'rotated': openSections.events }" />
             </button>
             <transition name="accordion">
               <div v-show="openSections.events" class="nav-group-items">
-                <router-link to="/events" :class="['acc-sub-link', { active: $route.path === '/events' }]">
-                  <span>{{ lang === 'km' ? 'កម្មវិធីទាំងអស់' : 'All Events' }}</span>
-                </router-link>
                 <router-link to="/events/upcoming-events" class="acc-sub-link">
                   <span>{{ lang === 'km' ? 'កម្មវិធីខាងមុខ' : 'Upcoming Events' }}</span>
                 </router-link>
@@ -368,50 +343,59 @@
               </div>
             </transition>
           </div>
-
-          <!-- Contact Us -->
-          <div class="nav-group-section">
-            <router-link to="/contact" :class="['sidebar-primary-link', { active: $route.path === '/contact' }]">
-              <PhoneCall size="15" class="link-icon" />
-              <span>{{ t.nav.contact }}</span>
-            </router-link>
-          </div>
         </div>
 
-        <!-- Apply CTA button -->
-        <button @click="openInquiryModal({ title: t.nav.applyNow, type: 'general' })" class="sidebar-apply-btn">
-          <Send size="14" />
-          <span>{{ t.nav.applyNow }}</span>
+        <!-- Consultation Application Call to Action Button -->
+        <button 
+          type="button"
+          @click="openInquiryModal" 
+          class="sidebar-apply-btn"
+        >
+          <Send size="15" />
+          <span>{{ lang === 'km' ? 'ដាក់ពាក្យស្នើសុំប្រឹក្សាឥឡូវនេះ' : 'Apply for Consultation' }}</span>
         </button>
       </div>
     </div>
 
-    <!-- President's Message Widget -->
+    <!-- Institutional President Info Box -->
     <div class="sidebar-card">
       <div class="sidebar-card-header">
-        <UserCheck size="16" />
-        <h4>{{ lang === 'km' ? 'សារពីអគ្គនាយិកា' : "President's Message" }}</h4>
+        <UserCheck size="16" style="flex-shrink: 0;" />
+        <h4>{{ lang === 'km' ? 'ស្ថាបនិក និងអគ្គនាយិកា' : 'Founder & President' }}</h4>
       </div>
       <div class="sidebar-card-body president-widget">
-        <img :src="t.overview.presidentMessage.avatar" alt="President HDC" class="president-avatar" />
-        <h5 class="president-name">{{ t.overview.presidentMessage.speaker }}</h5>
-        <p class="president-title">{{ lang === 'km' ? 'អគ្គនាយិកា មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' : 'President of HDC' }}</p>
-        <p class="president-quote">{{ t.overview.presidentMessage.quote }}</p>
+        <img 
+          src="/images/president.jpg" 
+          alt="Dr. Chea Sereyroth" 
+          class="president-avatar"
+          loading="lazy"
+        />
+        <h5 class="president-name">{{ lang === 'km' ? 'លោកជំទាវបណ្ឌិត ជា សិរីរ័ត្ន' : 'H.E. Dr. Chea Sereyroth' }}</h5>
+        <p class="president-title">{{ lang === 'km' ? 'អគ្គនាយិកា នៃមជ្ឈមណ្ឌលអភិវឌ្ឍន៍ សុខដុមរមនា (HDC)' : 'President of Harmony Development Center (HDC)' }}</p>
+        <p class="president-quote">
+          "{{ lang === 'km' 
+            ? 'សុភមង្គលពិតប្រាកដ ចាប់ផ្តើមពីការយល់ដឹងពីខ្លួនឯង ការជ្រើសរើសដៃគូត្រូវ និងការកសាងគ្រួសាររឹងមាំ។' 
+            : 'True happiness begins with self-awareness, choosing the right partner, and building a strong family.' }}"
+        </p>
         <router-link to="/overview/president" class="read-more-link">
-          <span>{{ lang === 'km' ? 'អានសារពេញលេញ' : 'Read Full Message' }}</span>
-          <ArrowRight size="12" />
+          <span>{{ lang === 'km' ? 'អានសារស្វាគមន៍ទាំងស្រុង' : "Read President's Full Message" }}</span>
+          <ArrowRight size="13" />
         </router-link>
       </div>
     </div>
 
-    <!-- Quick Consultation Box -->
+    <!-- Quick Consultation Card -->
     <div class="sidebar-card help-card">
-      <div class="help-card-inner">
-        <Headphones size="28" class="help-icon" />
-        <h5>{{ lang === 'km' ? 'ត្រូវការការប្រឹក្សា?' : 'Need Consultation?' }}</h5>
-        <p>{{ lang === 'km' ? 'ក្រុមការងារជំនាញ HDC ត្រៀមឆ្លើយតប និងជួយលោកអ្នកជានិច្ច' : 'Our clinical consultants are ready to assist you discreetly.' }}</p>
-        <button @click="openInquiryModal({ title: lang === 'km' ? 'កក់ការប្រឹក្សាផ្ទាល់ខ្លួន' : 'Book Confidential Session', type: 'counselling' })" class="sidebar-action-btn">
-          {{ lang === 'km' ? 'ទាក់ទងប្រឹក្សាឥឡូវនេះ' : 'Consult Now' }}
+      <div class="sidebar-card-inner">
+        <HelpCircle size="28" class="help-icon" />
+        <h5>{{ lang === 'km' ? 'ត្រូវការការប្រឹក្សា?' : 'Need Guidance?' }}</h5>
+        <p>{{ lang === 'km' ? 'ក្រុមអ្នកជំនាញរបស់យើងរង់ចាំជួយលោកអ្នករៀងរាល់ថ្ងៃធ្វើការ' : 'Our expert team is here to support your journey every weekday' }}</p>
+        <button 
+          type="button"
+          @click="openInquiryModal" 
+          class="sidebar-action-btn"
+        >
+          {{ lang === 'km' ? 'ទំនាក់ទំនងឥឡូវនេះ' : 'Contact Now' }}
         </button>
       </div>
     </div>
@@ -424,44 +408,26 @@ import { useRoute } from 'vue-router';
 import { useLanguage } from '../../composables/useLanguage';
 import { 
   Menu,
-  Home,
-  Award,
-  Columns,
-  Sparkles,
-  ShoppingBag,
-  Globe,
-  Building,
-  Package,
-  Activity,
-  HeartHandshake,
+  Home, 
+  Award, 
+  Columns, 
+  Sparkles, 
+  Globe, 
+  Building, 
+  Package, 
+  Activity, 
+  HeartHandshake, 
+  ShoppingBag, 
   Calendar,
-  PhoneCall,
-  UserCheck, 
-  ArrowRight, 
-  Headphones,
-  Send,
-  ChevronDown
+  ChevronDown,
+  UserCheck,
+  ArrowRight,
+  HelpCircle,
+  Send
 } from 'lucide-vue-next';
 
 const { t, lang, openInquiryModal } = useLanguage();
 const route = useRoute();
-
-// Accordion collapse state for each group (hidden by default)
-const openSections = ref({
-  overview: false,
-  pillars: false,
-  services: false,
-  recognition: false,
-  facilities: false,
-  packages: false,
-  kouActivities: false,
-  kouMembers: false,
-  events: false,
-});
-
-const toggleSection = (sectionKey) => {
-  openSections.value[sectionKey] = !openSections.value[sectionKey];
-};
 
 const isSectionActive = (sectionKey) => {
   const path = route.path;
@@ -489,7 +455,22 @@ const isSectionActive = (sectionKey) => {
   }
 };
 
-// Auto-expand section if currently visiting a page under that section
+const openSections = ref({
+  overview: isSectionActive('overview'),
+  pillars: isSectionActive('pillars'),
+  services: isSectionActive('services'),
+  recognition: isSectionActive('recognition'),
+  facilities: isSectionActive('facilities'),
+  packages: isSectionActive('packages'),
+  kouActivities: isSectionActive('kouActivities'),
+  kouMembers: isSectionActive('kouMembers'),
+  events: isSectionActive('events'),
+});
+
+const toggleSection = (sectionKey) => {
+  openSections.value[sectionKey] = !openSections.value[sectionKey];
+};
+
 const updateActiveSectionFromRoute = () => {
   const path = route.path;
   if (path.startsWith('/overview')) openSections.value.overview = true;
@@ -548,6 +529,7 @@ const isHashActive = (path, hash) => {
   background: #ffffff;
   box-shadow: 0 1px 3px rgba(0, 45, 92, 0.04);
   transition: all 0.2s ease;
+  text-decoration: none;
 }
 
 .home-sidebar-link {
@@ -690,6 +672,7 @@ const isHashActive = (path, hash) => {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  text-decoration: none;
 }
 
 .acc-sub-link::before {
@@ -716,35 +699,6 @@ const isHashActive = (path, hash) => {
   color: var(--accent-red);
 }
 
-.acc-sub-group {
-  margin: 1px 0;
-}
-
-.acc-sub-parent {
-  font-weight: 600;
-}
-
-.acc-nested-items {
-  padding-left: 8px;
-  margin-left: 14px;
-  border-left: 1.5px solid #e2e8f0;
-  margin-top: 1px;
-  margin-bottom: 3px;
-}
-
-.nested-link {
-  font-size: 0.82rem;
-  padding: 5px 8px 5px 14px;
-  color: #64748b;
-}
-
-.nested-link::before {
-  content: "–";
-  left: 4px;
-  font-size: 0.8rem;
-  color: #94a3b8;
-}
-
 .sidebar-apply-btn {
   margin: 12px 14px 6px;
   background: var(--accent-red);
@@ -760,6 +714,8 @@ const isHashActive = (path, hash) => {
   width: calc(100% - 28px);
   box-shadow: 0 2px 6px rgba(163, 29, 29, 0.4);
   transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
 }
 
 .sidebar-apply-btn:hover {
@@ -767,12 +723,49 @@ const isHashActive = (path, hash) => {
   transform: translateY(-1px);
 }
 
+.president-widget {
+  text-align: center;
+  padding: 16px 14px;
+}
+
+.president-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 10px;
+  border: 3px solid var(--accent-gold);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.president-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #063158;
+  margin-bottom: 2px;
+}
+
+.president-title {
+  font-size: 0.78rem;
+  color: #64748b;
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+
+.president-quote {
+  font-size: 0.82rem;
+  font-style: italic;
+  color: #334155;
+  line-height: 1.45;
+  margin-bottom: 8px;
+}
+
 .read-more-link {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  margin-top: 10px;
-  font-size: 0.86rem;
+  margin-top: 6px;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--primary-blue);
   text-decoration: underline;
@@ -801,7 +794,7 @@ const isHashActive = (path, hash) => {
 }
 
 .help-card-inner p {
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   color: #cbd5e1;
   line-height: 1.5;
   margin-bottom: 12px;
@@ -815,6 +808,8 @@ const isHashActive = (path, hash) => {
   padding: 9px 14px;
   border-radius: var(--radius-sm);
   width: 100%;
+  border: none;
+  cursor: pointer;
   transition: all 0.2s ease;
 }
 
