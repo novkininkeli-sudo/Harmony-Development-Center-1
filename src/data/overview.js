@@ -6,7 +6,7 @@ export const overviewData = {
     "presidentMessage": {
       "title": "សារស្វាគមន៍ពី អគ្គនាយិកា មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា",
       "welcome": "សូមស្វាគមន៍មកកាន់ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា !",
-      "speaker": "អ្នកស្រី ចាន់ ដាវី",
+      "speaker": "អ្នកស្រី ច័ន្ទ ដាវី",
       "position": "អគ្គនាយិកា",
       "organization": "មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា",
       "signoffRole": "អគ្គនាយិកា មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា",
@@ -263,7 +263,6 @@ export const overviewData = {
           "position": "អគ្គលេខាធិការ",
           "image": "/images/team/member6.jpg"
         },
-
         {
           "name": "លោកជំទាវ ឌី រដ្ឋា",
           "position": "អគ្គនាយកប្រតិបត្តិ",
