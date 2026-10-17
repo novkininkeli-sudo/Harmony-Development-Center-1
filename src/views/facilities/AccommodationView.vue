@@ -155,59 +155,59 @@ import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { BedDouble, ZoomIn, X, ChevronLeft, ChevronRight } from 'lucide-vue-next';
 
 // Khmer House
-import khmer001 from '../../assets/images/8-Accoommendation/Khmer House/06.03.22.H.M 02.00_09_06_07.Still001.jpg';
-import khmer002 from '../../assets/images/8-Accoommendation/Khmer House/06.03.22.H.M 02.00_09_07_16.Still002.jpg';
-import khmer79 from '../../assets/images/8-Accoommendation/Khmer House/79 (2).jpg';
-import khmer82 from '../../assets/images/8-Accoommendation/Khmer House/82.jpg';
-import khmer85 from '../../assets/images/8-Accoommendation/Khmer House/85 (2).jpg';
+import khmer001 from '../../assets/images/8-Accoommendation/Khmer House/06.03.22.H.M 02.00_09_06_07.Still001.webp';
+import khmer002 from '../../assets/images/8-Accoommendation/Khmer House/06.03.22.H.M 02.00_09_07_16.Still002.webp';
+import khmer79 from '../../assets/images/8-Accoommendation/Khmer House/79 (2).webp';
+import khmer82 from '../../assets/images/8-Accoommendation/Khmer House/82.webp';
+import khmer85 from '../../assets/images/8-Accoommendation/Khmer House/85 (2).webp';
 
 // Lung Vek House
-import lungvek003 from '../../assets/images/8-Accoommendation/Lung Vek House/06.03.22.H.M 02.00_09_15_01.Still003.jpg';
-import lungvek004 from '../../assets/images/8-Accoommendation/Lung Vek House/06.03.22.H.M 02.00_09_16_03.Still004.jpg';
-import lungvek005 from '../../assets/images/8-Accoommendation/Lung Vek House/06.03.22.H.M 02.00_09_20_18.Still005.jpg';
-import lungvek006 from '../../assets/images/8-Accoommendation/Lung Vek House/06.03.22.H.M 02.00_09_22_14.Still006.jpg';
-import lungvek007 from '../../assets/images/8-Accoommendation/Lung Vek House/06.03.22.H.M 02.00_09_30_01.Still007.jpg';
-import lungvek88 from '../../assets/images/8-Accoommendation/Lung Vek House/88 (2).jpg';
-import lungvek97 from '../../assets/images/8-Accoommendation/Lung Vek House/97 (2).jpg';
-import lungvek98 from '../../assets/images/8-Accoommendation/Lung Vek House/98 (2).jpg';
+import lungvek003 from '../../assets/images/8-Accoommendation/Lung Vek House/06.03.22.H.M 02.00_09_15_01.Still003.webp';
+import lungvek004 from '../../assets/images/8-Accoommendation/Lung Vek House/06.03.22.H.M 02.00_09_16_03.Still004.webp';
+import lungvek005 from '../../assets/images/8-Accoommendation/Lung Vek House/06.03.22.H.M 02.00_09_20_18.Still005.webp';
+import lungvek006 from '../../assets/images/8-Accoommendation/Lung Vek House/06.03.22.H.M 02.00_09_22_14.Still006.webp';
+import lungvek007 from '../../assets/images/8-Accoommendation/Lung Vek House/06.03.22.H.M 02.00_09_30_01.Still007.webp';
+import lungvek88 from '../../assets/images/8-Accoommendation/Lung Vek House/88 (2).webp';
+import lungvek97 from '../../assets/images/8-Accoommendation/Lung Vek House/97 (2).webp';
+import lungvek98 from '../../assets/images/8-Accoommendation/Lung Vek House/98 (2).webp';
 
 // French House & Villa
-import french014 from '../../assets/images/8-Accoommendation/French House/06.03.22.H.M 02.00_07_53_16.Still014.jpg';
-import french015 from '../../assets/images/8-Accoommendation/French House/06.03.22.H.M 02.00_08_54_17.Still015.jpg';
-import french11 from '../../assets/images/8-Accoommendation/French House/11_1.jpg';
-import french19 from '../../assets/images/8-Accoommendation/French House/19 (2).jpg';
-import french23 from '../../assets/images/8-Accoommendation/French House/23 (2).jpg';
-import french297 from '../../assets/images/8-Accoommendation/French House/297116061_441249757922380_7967866097368597052_n.jpg';
-import frenchVilla78 from '../../assets/images/8-Accoommendation/Fench Vill/78 (2).jpg';
+import french014 from '../../assets/images/8-Accoommendation/French House/06.03.22.H.M 02.00_07_53_16.Still014.webp';
+import french015 from '../../assets/images/8-Accoommendation/French House/06.03.22.H.M 02.00_08_54_17.Still015.webp';
+import french11 from '../../assets/images/8-Accoommendation/French House/11_1.webp';
+import french19 from '../../assets/images/8-Accoommendation/French House/19 (2).webp';
+import french23 from '../../assets/images/8-Accoommendation/French House/23 (2).webp';
+import french297 from '../../assets/images/8-Accoommendation/French House/297116061_441249757922380_7967866097368597052_n.webp';
+import frenchVilla78 from '../../assets/images/8-Accoommendation/Fench Vill/78 (2).webp';
 
 // Japanese House
-import japan008 from '../../assets/images/8-Accoommendation/Japanese house/06.03.22.H.M 02.00_09_32_19.Still008.jpg';
-import japan009 from '../../assets/images/8-Accoommendation/Japanese house/06.03.22.H.M 02.00_09_34_24.Still009.jpg';
-import japan010 from '../../assets/images/8-Accoommendation/Japanese house/06.03.22.H.M 02.00_09_38_12.Still010.jpg';
-import japan32 from '../../assets/images/8-Accoommendation/Japanese house/32 (2).jpg';
-import japan35 from '../../assets/images/8-Accoommendation/Japanese house/35 (2).jpg';
-import japan39 from '../../assets/images/8-Accoommendation/Japanese house/39_1.jpg';
-import japan44 from '../../assets/images/8-Accoommendation/Japanese house/44 (2).jpg';
-import japan53 from '../../assets/images/8-Accoommendation/Japanese house/53 (2).jpg';
+import japan008 from '../../assets/images/8-Accoommendation/Japanese house/06.03.22.H.M 02.00_09_32_19.Still008.webp';
+import japan009 from '../../assets/images/8-Accoommendation/Japanese house/06.03.22.H.M 02.00_09_34_24.Still009.webp';
+import japan010 from '../../assets/images/8-Accoommendation/Japanese house/06.03.22.H.M 02.00_09_38_12.Still010.webp';
+import japan32 from '../../assets/images/8-Accoommendation/Japanese house/32 (2).webp';
+import japan35 from '../../assets/images/8-Accoommendation/Japanese house/35 (2).webp';
+import japan39 from '../../assets/images/8-Accoommendation/Japanese house/39_1.webp';
+import japan44 from '../../assets/images/8-Accoommendation/Japanese house/44 (2).webp';
+import japan53 from '../../assets/images/8-Accoommendation/Japanese house/53 (2).webp';
 
 // Chic House
-import chic011 from '../../assets/images/8-Accoommendation/Chic House/06.03.22.H.M 02.00_09_54_01.Still011.jpg';
-import chic012 from '../../assets/images/8-Accoommendation/Chic House/06.03.22.H.M 02.00_09_59_15.Still012.jpg';
-import chic48 from '../../assets/images/8-Accoommendation/Chic House/48 (2).jpg';
+import chic011 from '../../assets/images/8-Accoommendation/Chic House/06.03.22.H.M 02.00_09_54_01.Still011.webp';
+import chic012 from '../../assets/images/8-Accoommendation/Chic House/06.03.22.H.M 02.00_09_59_15.Still012.webp';
+import chic48 from '../../assets/images/8-Accoommendation/Chic House/48 (2).webp';
 
 // Outdoor
-import out016 from '../../assets/images/8-Accoommendation/Outdoor/06.03.22.H.M 02.00_09_39_22.Still016.jpg';
-import out119c from '../../assets/images/8-Accoommendation/Outdoor/119-color.jpg';
-import out120c from '../../assets/images/8-Accoommendation/Outdoor/120-color.jpg';
-import out124c from '../../assets/images/8-Accoommendation/Outdoor/124-color.jpg';
-import out131c from '../../assets/images/8-Accoommendation/Outdoor/131-color.jpg';
-import out118 from '../../assets/images/8-Accoommendation/Outdoor/118.jpg';
-import out121 from '../../assets/images/8-Accoommendation/Outdoor/121.jpg';
-import out122 from '../../assets/images/8-Accoommendation/Outdoor/122.jpg';
-import out125 from '../../assets/images/8-Accoommendation/Outdoor/125.jpg';
-import out127 from '../../assets/images/8-Accoommendation/Outdoor/127.jpg';
-import out128 from '../../assets/images/8-Accoommendation/Outdoor/128.jpg';
-import out130 from '../../assets/images/8-Accoommendation/Outdoor/130.jpg';
+import out016 from '../../assets/images/8-Accoommendation/Outdoor/06.03.22.H.M 02.00_09_39_22.Still016.webp';
+import out119c from '../../assets/images/8-Accoommendation/Outdoor/119-color.webp';
+import out120c from '../../assets/images/8-Accoommendation/Outdoor/120-color.webp';
+import out124c from '../../assets/images/8-Accoommendation/Outdoor/124-color.webp';
+import out131c from '../../assets/images/8-Accoommendation/Outdoor/131-color.webp';
+import out118 from '../../assets/images/8-Accoommendation/Outdoor/118.webp';
+import out121 from '../../assets/images/8-Accoommendation/Outdoor/121.webp';
+import out122 from '../../assets/images/8-Accoommendation/Outdoor/122.webp';
+import out125 from '../../assets/images/8-Accoommendation/Outdoor/125.webp';
+import out127 from '../../assets/images/8-Accoommendation/Outdoor/127.webp';
+import out128 from '../../assets/images/8-Accoommendation/Outdoor/128.webp';
+import out130 from '../../assets/images/8-Accoommendation/Outdoor/130.webp';
 
 const { t, lang } = useLanguage();
 

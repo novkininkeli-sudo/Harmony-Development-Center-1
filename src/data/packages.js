@@ -1,4 +1,4 @@
-import microWeddingThumb from '../assets/images/Khmer Traditional Costume/DSC08769 copy.jpg';
+import microWeddingThumb from '../assets/images/Khmer Traditional Costume/DSC08769 copy.webp';
 
 export const packagesData = {
   "km": {

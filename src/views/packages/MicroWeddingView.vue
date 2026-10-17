@@ -386,10 +386,10 @@ import {
   ChevronRight 
 } from 'lucide-vue-next';
 
-import costumeDsc from '../../assets/images/Khmer Traditional Costume/DSC08769 copy.jpg';
-import costumeRetouch from '../../assets/images/Khmer Traditional Costume/IMG_1476-Retouch.jpg';
-import costume2115 from '../../assets/images/Khmer Traditional Costume/IMG_2115.JPG';
-import costume7294 from '../../assets/images/Khmer Traditional Costume/IMG_7294.JPG';
+import costumeDsc from '../../assets/images/Khmer Traditional Costume/DSC08769 copy.webp';
+import costumeRetouch from '../../assets/images/Khmer Traditional Costume/IMG_1476-Retouch.webp';
+import costume2115 from '../../assets/images/Khmer Traditional Costume/IMG_2115.webp';
+import costume7294 from '../../assets/images/Khmer Traditional Costume/IMG_7294.webp';
 
 const { t, lang, openInquiryModal } = useLanguage();
 

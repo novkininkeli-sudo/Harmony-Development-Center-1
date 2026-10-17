@@ -130,12 +130,12 @@ import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { Building2, ZoomIn, X, ChevronLeft, ChevronRight } from 'lucide-vue-next';
 
-import imgDJI0048 from '../../assets/images/korsala/DJI_0048.jpg';
-import imgDJI0096 from '../../assets/images/korsala/DJI_0096.jpg';
-import imgCapture1 from '../../assets/images/korsala/capture_1772950001974.png';
-import imgCapture2 from '../../assets/images/korsala/capture_1772950058522.png';
-import img0321 from '../../assets/images/korsala/IMG_0321.JPG';
-import img0323 from '../../assets/images/korsala/IMG_0323.JPG';
+import imgDJI0048 from '../../assets/images/korsala/DJI_0048.webp';
+import imgDJI0096 from '../../assets/images/korsala/DJI_0096.webp';
+import imgCapture1 from '../../assets/images/korsala/capture_1772950001974.webp';
+import imgCapture2 from '../../assets/images/korsala/capture_1772950058522.webp';
+import img0321 from '../../assets/images/korsala/IMG_0321.webp';
+import img0323 from '../../assets/images/korsala/IMG_0323.webp';
 
 const { t, lang } = useLanguage();
 

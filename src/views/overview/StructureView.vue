@@ -87,11 +87,11 @@ import RightSidebar from '../../components/layout/RightSidebar.vue';
 import LeaderPhotoModal from '../../components/common/LeaderPhotoModal.vue';
 import { Eye } from 'lucide-vue-next';
 
-import member1Img from '../../assets/members/1.jpg';
-import member2Img from '../../assets/members/2.png';
-import member3Img from '../../assets/members/3.jpg';
-import member4Img from '../../assets/members/4.jpg';
-import member5Img from '../../assets/members/5.jpg';
+import member1Img from '../../assets/members/1.webp';
+import member2Img from '../../assets/members/2.webp';
+import member3Img from '../../assets/members/3.webp';
+import member4Img from '../../assets/members/4.webp';
+import member5Img from '../../assets/members/5.webp';
 
 const memberImages = [member1Img, member2Img, member3Img, member4Img, member5Img];
 

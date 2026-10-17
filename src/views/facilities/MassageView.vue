@@ -171,7 +171,7 @@ import {
   Sparkles, Clock, Smile 
 } from 'lucide-vue-next';
 
-import massageImg from '../../assets/images/wellness/massage.jpg';
+import massageImg from '../../assets/images/wellness/massage.webp';
 
 const { t, lang, openInquiryModal } = useLanguage();
 

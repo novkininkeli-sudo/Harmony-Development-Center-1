@@ -1,14 +1,14 @@
-import logoPinImg from '../assets/images/products/logopin.jpg';
-import penImg from '../assets/images/products/pen.jpg';
-import mugsImg from '../assets/images/products/KouPrenGPret (Couple & family mugs).jpg';
-import braceletsImg from '../assets/images/products/KouPrenGPret (Couple bracelets).jpg';
-import keychainImg from '../assets/images/products/KouPrenGPret (Keychain).jpg';
-import notebookImg from '../assets/images/products/KouPrenGPret (Notebook).png';
-import phoneCaseImg from '../assets/images/products/KouPrenGPret (Phone case).png';
-import toteBagImg from '../assets/images/products/KouPrenGPret (Tote bag).png';
-import waterbottleImg from '../assets/images/products/KouPrenGPret (Waterbottle).png';
-import scarfImg from "../assets/images/products/KouPrenGPret (Women's scarf).jpg";
-import tshirtsImg from '../assets/images/products/KouPrenGPret T-shirts).png';
+import logoPinImg from '../assets/images/products/logopin.webp';
+import penImg from '../assets/images/products/pen.webp';
+import mugsImg from '../assets/images/products/KouPrenGPret (Couple & family mugs).webp';
+import braceletsImg from '../assets/images/products/KouPrenGPret (Couple bracelets).webp';
+import keychainImg from '../assets/images/products/KouPrenGPret (Keychain).webp';
+import notebookImg from '../assets/images/products/KouPrenGPret (Notebook).webp';
+import phoneCaseImg from '../assets/images/products/KouPrenGPret (Phone case).webp';
+import toteBagImg from '../assets/images/products/KouPrenGPret (Tote bag).webp';
+import waterbottleImg from '../assets/images/products/KouPrenGPret (Waterbottle).webp';
+import scarfImg from "../assets/images/products/KouPrenGPret (Women's scarf).webp";
+import tshirtsImg from '../assets/images/products/KouPrenGPret T-shirts).webp';
 
 export const merchandiseData = {
   km: {

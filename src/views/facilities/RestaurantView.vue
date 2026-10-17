@@ -130,10 +130,10 @@ import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { Utensils, ZoomIn, X, ChevronLeft, ChevronRight } from 'lucide-vue-next';
 
-import imgDji from '../../assets/images/resturant/DJI_0538.jpg';
-import img45 from '../../assets/images/resturant/45.jpg';
-import img0213 from '../../assets/images/resturant/IMG_0213.JPG';
-import img2023 from '../../assets/images/resturant/20230827_155630.jpg';
+import imgDji from '../../assets/images/resturant/DJI_0538.webp';
+import img45 from '../../assets/images/resturant/45.webp';
+import img0213 from '../../assets/images/resturant/IMG_0213.webp';
+import img2023 from '../../assets/images/resturant/20230827_155630.webp';
 
 const { t, lang } = useLanguage();
 

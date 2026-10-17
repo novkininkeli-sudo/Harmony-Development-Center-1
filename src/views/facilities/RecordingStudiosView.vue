@@ -130,11 +130,11 @@ import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { Mic, ZoomIn, X, ChevronLeft, ChevronRight } from 'lucide-vue-next';
 
-import imgStudio1 from '../../assets/images/studio/studio1.jpg';
-import imgStudio2 from '../../assets/images/studio/studio2.jpg';
-import imgStudio5 from '../../assets/images/studio/studio5.jpg';
-import imgStudio9 from '../../assets/images/studio/studio9.jpg';
-import imgStudioOriginal from '../../assets/images/studio/20210915_191558(0).jpg';
+import imgStudio1 from '../../assets/images/studio/studio1.webp';
+import imgStudio2 from '../../assets/images/studio/studio2.webp';
+import imgStudio5 from '../../assets/images/studio/studio5.webp';
+import imgStudio9 from '../../assets/images/studio/studio9.webp';
+import imgStudioOriginal from '../../assets/images/studio/20210915_191558(0).webp';
 
 const { t, lang } = useLanguage();
 

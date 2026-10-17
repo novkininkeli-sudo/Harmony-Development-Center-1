@@ -130,10 +130,10 @@ import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { Home, ZoomIn, X, ChevronLeft, ChevronRight } from 'lucide-vue-next';
 
-import imgDji from '../../assets/images/lvengchan/DJI_0927.jpg';
-import imgDsc from '../../assets/images/lvengchan/DSC09604 copy.jpg';
-import img0368 from '../../assets/images/lvengchan/20240406081936_IMG_0368.JPG';
-import imgPlan from '../../assets/images/lvengchan/LevengChan-1.png';
+import imgDji from '../../assets/images/lvengchan/DJI_0927.webp';
+import imgDsc from '../../assets/images/lvengchan/DSC09604 copy.webp';
+import img0368 from '../../assets/images/lvengchan/20240406081936_IMG_0368.webp';
+import imgPlan from '../../assets/images/lvengchan/LevengChan-1.webp';
 
 const { t, lang } = useLanguage();
 

@@ -171,10 +171,10 @@ import {
   Sparkles, Clock, ShieldCheck 
 } from 'lucide-vue-next';
 
-import imgPool1 from '../../assets/images/swimm/select Swimming pool1.jpg';
-import imgPool2 from '../../assets/images/swimm/select2.jpg';
-import imgIMG1413 from '../../assets/images/swimm/IMG_1413.JPG';
-import imgSnap from '../../assets/images/swimm/vlcsnap-2024-11-02-10h10m01s758.png';
+import imgPool1 from '../../assets/images/swimm/select Swimming pool1.webp';
+import imgPool2 from '../../assets/images/swimm/select2.webp';
+import imgIMG1413 from '../../assets/images/swimm/IMG_1413.webp';
+import imgSnap from '../../assets/images/swimm/vlcsnap-2024-11-02-10h10m01s758.webp';
 
 const { t, lang, openInquiryModal } = useLanguage();
 
