@@ -259,15 +259,11 @@ export const overviewData = {
           "image": "/images/team/member1.jpg"
         },
         {
-          "name": "លោកស្រី មេធាវី សារី បុត្រចរិយា",
-          "position": "ទីប្រឹក្សាច្បាប់",
-          "image": "/images/team/member6.jpg"
-        },
-        {
           "name": "លោកស្រី ឌុច លីនដា",
           "position": "អគ្គលេខាធិការ",
-          "image": "/images/team/member2.jpg"
+          "image": "/images/team/member6.jpg"
         },
+
         {
           "name": "លោកជំទាវ ឌី រដ្ឋា",
           "position": "អគ្គនាយកប្រតិបត្តិ",
