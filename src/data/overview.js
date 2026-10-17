@@ -259,6 +259,11 @@ export const overviewData = {
           "image": "/images/team/member1.jpg"
         },
         {
+          "name": "លោកស្រី មេធាវី សារី បុត្រចរិយា",
+          "position": "ទីប្រឹក្សាច្បាប់",
+          "image": "/images/team/member6.jpg"
+        },
+        {
           "name": "លោកស្រី ឌុច លីនដា",
           "position": "អគ្គលេខាធិការ",
           "image": "/images/team/member2.jpg"
@@ -590,6 +595,11 @@ export const overviewData = {
           "name": "Mrs. CHAN DAVY",
           "position": "Founder & President",
           "image": "/images/team/member1.jpg"
+        },
+        {
+          "name": "Mrs. Sary Bothchakrya",
+          "position": "Harmony Development Center: Legal Advisor",
+          "image": "/images/team/member6.jpg"
         },
         {
           "name": "Mrs. DUCH LINDA",
