@@ -366,11 +366,11 @@
       <div class="sidebar-card-body president-widget">
         <img 
           src="/images/president.webp" 
-          alt="Dr. Chea Sereyroth" 
+          alt="Mrs. Chan Davy" 
           class="president-avatar"
           loading="lazy"
         />
-        <h5 class="president-name">{{ lang === 'km' ? 'លោកជំទាវបណ្ឌិត ជា សិរីរ័ត្ន' : 'H.E. Dr. Chea Sereyroth' }}</h5>
+        <h5 class="president-name">{{ lang === 'km' ? 'អគ្គនាយិកា ច័ន្ទ ដាវី' : 'Mrs. Chan Davy' }}</h5>
         <p class="president-title">{{ lang === 'km' ? 'អគ្គនាយិកា នៃមជ្ឈមណ្ឌលអភិវឌ្ឍន៍ សុខដុមរមនា (HDC)' : 'President of Harmony Development Center (HDC)' }}</p>
         <p class="president-quote">
           "{{ lang === 'km' 
