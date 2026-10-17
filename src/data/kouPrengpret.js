@@ -60,7 +60,7 @@ export const kouPrengpretData = {
       {
         "id": 1,
         "husband": "លោក ពេជ្រ ចិត្រា",
-        "wife": "លោកស្រី ចន្ទ ដាវី",
+        "wife": "លោកស្រី ច័ន្ទ ដាវី",
         "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple1,
         "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយសុភមង្គល ការយល់ចិត្ត និងសាមគ្គីភាពរឹងមាំក្នុងគ្រួសារ"
