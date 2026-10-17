@@ -33,9 +33,9 @@ import seniorCouple32 from "../assets/images/senior/san_darith_ty_sokleap.webp";
 
 export const kouPrengpretData = {
   "km": {
-    "title": "គូព្រេងព្រឹទ្ធ (Kou PrenGPret)",
-    "activitiesTitle": "សកម្មភាពគូព្រេងព្រឹទ្ធ (Kou PrenGPret Activities)",
-    "listTitle": "បញ្ជីរាយនាមគូព្រេងព្រឹទ្ធ (List of Kou PrenGPret)",
+    "title": "គូព្រេងព្រឹទ្ធ (KouPrenGPret)",
+    "activitiesTitle": "សកម្មភាពគូព្រេងព្រឹទ្ធ (KouPrenGPret Activities)",
+    "listTitle": "បញ្ជីរាយនាមគូព្រេងព្រឹទ្ធ (List of KouPrenGPret)",
     "activities": [
       {
         "id": 1,
@@ -61,7 +61,7 @@ export const kouPrengpretData = {
         "id": 1,
         "husband": "លោក ពេជ្រ ចិត្រា",
         "wife": "លោកស្រី ចន្ទ ដាវី",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple1,
         "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយសុភមង្គល ការយល់ចិត្ត និងសាមគ្គីភាពរឹងមាំក្នុងគ្រួសារ"
       },
@@ -69,7 +69,7 @@ export const kouPrengpretData = {
         "id": 2,
         "husband": "លោក គៀន សាងកុសល",
         "wife": "លោកស្រី ឌុច លីនដា",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple2,
         "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយភាពផ្អែមល្ហែម សុភមង្គល និងការយល់ចិត្តគ្នាទៅវិញទៅមក"
       },
@@ -77,7 +77,7 @@ export const kouPrengpretData = {
         "id": 3,
         "husband": "លោក ម៉ុង បូរ៉ា",
         "wife": "លោកស្រី ពុធ មរកត",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple3,
         "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយភាពថ្លៃថ្នូរ ស្រឡាញ់ទំនៀមទម្លាប់ប្រពៃណីជាតិ និងសុភមង្គលពេញលេញ"
       },
@@ -85,7 +85,7 @@ export const kouPrengpretData = {
         "id": 4,
         "husband": "ឧត្តមសេនីយត្រី ខៀវ វីរៈ",
         "wife": "លោកស្រី ស៊ុំ ស៊ីណែត",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple4,
         "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយកិត្តិយស ភាពជោគជ័យ និងការរួមចំណែកដ៏ថ្លៃថ្លាដល់សង្គម"
       },
@@ -93,7 +93,7 @@ export const kouPrengpretData = {
         "id": 5,
         "husband": "ឯកឧត្តមបណ្ឌិត រស់ ប៉ារ៉ាឌី",
         "wife": "លោកជំទាវ ឌី រដ្ឋា",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple5,
         "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយភាពរុងរឿង សុខដុមរមនា និងក្តីស្រឡាញ់ដ៏រឹងមាំយូរអង្វែង"
       },
@@ -101,7 +101,7 @@ export const kouPrengpretData = {
         "id": 6,
         "husband": "លោក អ៊ុង សេងហួត",
         "wife": "លោកស្រី តាំង សុខលី",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple6,
         "highlight": "គូស្វាមីភរិយាគំរូអន្តរជាតិប្រកបដោយការយោគយល់ សុភមង្គល និងក្តីស្រឡាញ់ឆ្លងវប្បធម៌"
       },
@@ -109,7 +109,7 @@ export const kouPrengpretData = {
         "id": 7,
         "husband": "លោក Anthony George Blignaut (Tony)",
         "wife": "លោកស្រី Irada Bama-Blignaut",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple7,
         "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយភាពកក់ក្តៅ ការគោរពគ្នា និងសុភមង្គលដ៏យូរអង្វែង"
       },
@@ -117,7 +117,7 @@ export const kouPrengpretData = {
         "id": 8,
         "husband": "លោក សាវិន ហ្វីលីព",
         "wife": "លោកស្រី សែម ឆវី",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple8,
         "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយសេចក្តីស្រឡាញ់ដ៏បរិសុទ្ធ និងភាពសុខដុមរមនាក្នុងគ្រួសារ"
       },
@@ -125,7 +125,7 @@ export const kouPrengpretData = {
         "id": 9,
         "husband": "លោក អន សុធារី",
         "wife": "លោកស្រី ជា សុធី",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple9,
         "highlight": "គូស្វាមីភរិយាគំរូវ័យវៃ ជោគជ័យក្នុងអាជីពវិជ្ជាជីវៈ និងការកសាងសុភមង្គលគ្រួសារ"
       },
@@ -133,7 +133,7 @@ export const kouPrengpretData = {
         "id": 10,
         "husband": "លោក ឃុត​ ចាន់រិទ្ធ",
         "wife": "លោកស្រី លី សុផា",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple10,
         "highlight": "គូស្វាមីភរិយាគំរូដែលលះបង់ដើម្បីការងារសង្គម មនុស្សធម៌ និងភាពសុខដុមក្នុងជីវិតគូ"
       },
@@ -141,7 +141,7 @@ export const kouPrengpretData = {
         "id": 11,
         "husband": "លោក ជុយ សំអុល",
         "wife": "លោកស្រី ឌីផន ភិរម្យ",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple11,
         "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយភាពស្មោះត្រង់ ភាពផ្អែមល្ហែម និងការមើលថែគ្នាទៅវិញទៅមក"
       },
@@ -149,7 +149,7 @@ export const kouPrengpretData = {
         "id": 12,
         "husband": "លោក សយ ទិនទិវា",
         "wife": "លោកស្រីវេជ្ជបណ្ឌិត កុសល កណិការ",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple12,
         "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយសេចក្តីស្រឡាញ់ដ៏ជ្រាលជ្រៅ និងការគោរពវប្បធម៌គ្នាទៅវិញទៅមក"
       },
@@ -157,7 +157,7 @@ export const kouPrengpretData = {
         "id": 13,
         "husband": "លោក WALTER BOCK",
         "wife": "លោកស្រី KONG SALY",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple13,
         "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយមនោសញ្ចេតនាជ្រាលជ្រៅ សិល្បៈតន្ត្រី និងសេចក្តីសុខក្នុងជីវិត"
       },
@@ -165,7 +165,7 @@ export const kouPrengpretData = {
         "id": 14,
         "husband": "លោក ផាត់ បញ្ញាសុជាតក៍",
         "wife": "លោកស្រី រស់ កុលកេសី",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple14,
         "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយបញ្ញាញាណ ចិត្តសប្បុរស និងគ្រួសារដ៏កក់ក្តៅ"
       },
@@ -173,7 +173,7 @@ export const kouPrengpretData = {
         "id": 15,
         "husband": "លោកវេជ្ជបណ្ឌិត ខេង គឹមស្រ៊ុន",
         "wife": "លោកស្រី ជូ នៅសោភា",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple15,
         "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយភាពផ្អែមល្ហែម ក្តីស្រឡាញ់ជ្រាលជ្រៅ និងកិត្តិយសថ្លៃថ្នូរ"
       },
@@ -181,7 +181,7 @@ export const kouPrengpretData = {
         "id": 16,
         "husband": "លោកវេជ្ជបណ្ឌិត យឹម សុបុត្រា",
         "wife": "លោកជំទាវ សេងតេង ច័ន្ទមាលី",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple16,
         "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយភាពម៉ឺងម៉ាត់ ក្តីស្រឡាញ់ និងការកសាងគ្រួសាររឹងមាំ"
       },
@@ -189,7 +189,7 @@ export const kouPrengpretData = {
         "id": 17,
         "husband": "លោកបណ្ឌិត ភីតថឺ លី",
         "wife": "លោកស្រី ឆាយ លីណា",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple17,
         "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយភាពស៊ីចង្វាក់គ្នា ក្តីស្រឡាញ់បរិសុទ្ធ និងសុភមង្គលដ៏ស្រស់បំព្រង"
       },
@@ -197,7 +197,7 @@ export const kouPrengpretData = {
         "id": 18,
         "husband": "លោក Hamelet Valery",
         "wife": "លោកស្រី Rath Sreyna",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple18,
         "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយភាពកក់ក្តៅ សាមគ្គីភាព និងការយល់ចិត្តគ្នាគ្រប់កាលៈទេសៈ"
       },
@@ -205,7 +205,7 @@ export const kouPrengpretData = {
         "id": 19,
         "husband": "លោក មាស វុធ",
         "wife": "លោកស្រី ប៉ែន ពេជ្រចិន្តា",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple19,
         "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយភាពថ្លៃថ្នូរ ស្រឡាញ់ទំនៀមទម្លាប់ និងការរួមសុខរួមទុក្ខ"
       },
@@ -213,7 +213,7 @@ export const kouPrengpretData = {
         "id": 20,
         "husband": "លោក ជួប សំណាង",
         "wife": "លោកស្រី សី សុភី",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple20,
         "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយភាពរុងរឿង សុភមង្គលពេញបរិបូរណ៍ និងសេចក្តីស្រឡាញ់យូរអង្វែង"
       },
@@ -221,7 +221,7 @@ export const kouPrengpretData = {
         "id": 21,
         "husband": "លោក ឃុត សោភ័ណ្ឌ",
         "wife": "លោកស្រី ដួងចន្ទ បូណ៌មី",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple21,
         "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយភាពស្រស់បំព្រង សុខដុមរមនា និងក្តីស្រឡាញ់ដ៏រឹងមាំ"
       },
@@ -229,7 +229,7 @@ export const kouPrengpretData = {
         "id": 22,
         "husband": "លោក ហែន ចាន់ណាវុធ",
         "wife": "លោកស្រី យ៉ាវ កន្និកា",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple22,
         "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយភាពជាអ្នកដឹកនាំ កិត្តិយស និងសុភមង្គលគ្រួសារដ៏ខ្ពង់ខ្ពស់"
       },
@@ -237,7 +237,7 @@ export const kouPrengpretData = {
         "id": 23,
         "husband": "ឯកឧត្តម យឹម ស៊ីណន ",
         "wife": "លោកជំទាវ សុផាត មករា",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple23,
         "highlight": "គូស្វាមីភរិយាគំរូជោគជ័យក្នុងធុរកិច្ច និងការកសាងគ្រួសារគំរូប្រកបដោយភាពរុងរឿង"
       },
@@ -245,7 +245,7 @@ export const kouPrengpretData = {
         "id": 24,
         "husband": "ឧកញ៉ាបណ្ឌិត គីម ហ៊ាង",
         "wife": "លោកជំទាវឧកញ៉ា គង់ សំណាង",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple24,
         "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយភាពថ្លៃថ្នូរ សេចក្តីស្រឡាញ់ និងការលះបង់ដើម្បីគ្រួសារ"
       },
@@ -253,7 +253,7 @@ export const kouPrengpretData = {
         "id": 25,
         "husband": "ឧត្តមសេនីយ៍ទោ ប្រាក់ សុផាត",
         "wife": "លោកស្រី ប៉ុន ធនាវឌ្ឍន៍",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple25,
         "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយភាពកក់ក្តៅ និងការរួមដំណើរជីវិតប្រកបដោយក្តីសុខ"
       },
@@ -261,7 +261,7 @@ export const kouPrengpretData = {
         "id": 26,
         "husband": "លោក ជាន ករុណា",
         "wife": "លោកស្រី កង ស្រីម៉ុន",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple26,
         "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយភាពសុខដុមរមនា និងសេចក្តីស្រឡាញ់ដ៏ស្មោះស្ម័គ្រ"
       },
@@ -269,7 +269,7 @@ export const kouPrengpretData = {
         "id": 27,
         "husband": "លោក ឡុច វណ្ណ",
         "wife": "លោកស្រី កាដូរ សុគន្ធារី",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple27,
         "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយភាពថ្លៃថ្នូរ កិត្តិយស និងការកសាងគ្រួសារពោរពេញដោយសុភមង្គល"
       },
@@ -277,7 +277,7 @@ export const kouPrengpretData = {
         "id": 28,
         "husband": "ឯកឧត្តម ឌីម ស៊ីឌាត",
         "wife": "លោកជំទាវ ថោង សុខដាភារ៉ា",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple28,
         "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយភាពទន់ភ្លន់ ការយោគយល់ និងសេចក្តីសុខក្នុងជីវិតគូ"
       },
@@ -285,7 +285,7 @@ export const kouPrengpretData = {
         "id": 29,
         "husband": "លោក ប៉ែន សាវ៉ាត",
         "wife": "លោកស្រី ឡា ស្រស់",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple29,
         "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយភាពក្លៀវក្លា សាមគ្គីភាព និងក្តីស្រឡាញ់ដ៏ជ្រាលជ្រៅ"
       },
@@ -293,7 +293,7 @@ export const kouPrengpretData = {
         "id": 30,
         "husband": "លោកឧត្តមសេនីយ៍ត្រី ហង្ស មេត្តា",
         "wife": "លោកស្រី លឹម ធីតា",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple30,
         "highlight": "គូស្វាមីភរិយាគំរូបញ្ញវន្ត ប្រកបដោយភាពជាអ្នកដឹកនាំ និងសុភមង្គលគ្រួសារដ៏រឹងមាំ"
       },
@@ -301,7 +301,7 @@ export const kouPrengpretData = {
         "id": 31,
         "husband": "ឯកឧត្តមបណ្ឌិត អោម សេងបូរ៉ា",
         "wife": "លោកជំទាវ សូ សេរីវឌ្ឍនា",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple31,
         "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយភាពស្រស់ថ្លា សេចក្តីស្រឡាញ់ និងការថែរក្សាប្រពៃណីខ្មែរ"
       },
@@ -309,7 +309,7 @@ export const kouPrengpretData = {
         "id": 32,
         "husband": "លោក អួង ភារ",
         "wife": "លោកស្រី អឿន សុភាព",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple32,
         "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយភាពរុងរឿង សុខដុមរមនា និងក្តីស្រឡាញ់យូរអង្វែង"
       },
@@ -317,7 +317,7 @@ export const kouPrengpretData = {
         "id": 33,
         "husband": "លោក លោក សាន់ ដារិទ្ធិ ",
         "wife": "លោកស្រី ទី សុខលាភ",
-        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior Kou PrenGPret)",
+        "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
         "image": seniorCouple32,
         "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយភាពរុងរឿង សុខដុមរមនា និងក្តីស្រឡាញ់យូរអង្វែង"
       }
@@ -363,9 +363,9 @@ export const kouPrengpretData = {
     "senior": [
       {
         "id": 1,
-        "husband": "Brigadier General Khiev Virak",
+        "husband": "Mr. Pich Chetra",
         "wife": "Mrs. Sum Sineth",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple1,
         "highlight": "Exemplary couple embodying enduring love, mutual respect, and harmonious leadership."
       },
@@ -373,7 +373,7 @@ export const kouPrengpretData = {
         "id": 2,
         "husband": "Mr. Kien Sangkosal",
         "wife": "Mrs. Duch Linda",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple2,
         "highlight": "Exemplary couple celebrated for enduring devotion, mutual understanding, and family harmony."
       },
@@ -381,23 +381,23 @@ export const kouPrengpretData = {
         "id": 3,
         "husband": "Mr. Mong Bora",
         "wife": "Mrs. Puth Morokot",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple3,
         "highlight": "Exemplary couple celebrated for cultural grace, timeless devotion, and joyful family warmth."
       },
       {
         "id": 4,
-        "husband": "H.E. Dr. Ros Parady",
-        "wife": "Lok Chumteav Dy Rotha",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "husband": "Mr. Kheav Vireak",
+        "wife": "Mrs. Syneth Soum",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple4,
         "highlight": "Distinguished couple embodying leadership, mutual honor, and enduring family devotion."
       },
       {
         "id": 5,
-        "husband": "Mr. Ung Senghout",
-        "wife": "Mrs. Tang Sokhly",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "husband": "H.E. Dr. Paradise Ros",
+        "wife": "H.E.  DY Ratha",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple5,
         "highlight": "Exemplary couple celebrated for lifelong harmony, prosperity, and inspiring togetherness."
       },
@@ -405,7 +405,7 @@ export const kouPrengpretData = {
         "id": 6,
         "husband": "Mr. Anthony George Blignaut (Tony)",
         "wife": "Mrs. Irada Bama-Blignaut",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple6,
         "highlight": "Distinguished cross-cultural couple embodying mutual devotion, respect, and marital vitality."
       },
@@ -413,7 +413,7 @@ export const kouPrengpretData = {
         "id": 7,
         "husband": "Mr. Khut Chanrith",
         "wife": "Mrs. Ly Sopha",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple7,
         "highlight": "Exemplary couple celebrating lifelong partnership, family warmth, and enduring love."
       },
@@ -421,7 +421,7 @@ export const kouPrengpretData = {
         "id": 8,
         "husband": "Mr. Chhuy Samol",
         "wife": "Mrs. Dyphon Phirom",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple8,
         "highlight": "Exemplary couple embodying serene companionship, shared values, and joyful harmony."
       },
@@ -429,7 +429,7 @@ export const kouPrengpretData = {
         "id": 9,
         "husband": "Mr. Soy Tintiva",
         "wife": "Dr. Kosal Kanika",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple9,
         "highlight": "Inspiring professional couple demonstrating executive excellence and marital harmony."
       },
@@ -437,7 +437,7 @@ export const kouPrengpretData = {
         "id": 10,
         "husband": "Mr. Savin Phillip",
         "wife": "Mrs. Sem Chhavy",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple10,
         "highlight": "Celebrated philanthropic couple devoted to community impact and family happiness."
       },
@@ -445,7 +445,7 @@ export const kouPrengpretData = {
         "id": 11,
         "husband": "Mr. On Sotheary",
         "wife": "Mrs. Chea Sothy",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple11,
         "highlight": "Exemplary couple known for mutual tenderness, loyalty, and peaceful family bonds."
       },
@@ -453,7 +453,7 @@ export const kouPrengpretData = {
         "id": 12,
         "husband": "Mr. Walter Bock",
         "wife": "Mrs. Kong Saly",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple12,
         "highlight": "Beloved international couple celebrated for intercultural harmony and deep mutual respect."
       },
@@ -461,7 +461,7 @@ export const kouPrengpretData = {
         "id": 13,
         "husband": "Mr. Phat Panhasocheatak",
         "wife": "Mrs. Ros Kolkesey",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple13,
         "highlight": "Artistic and warm-hearted couple sharing joyful rhythm and lifelong companionship."
       },
@@ -469,7 +469,7 @@ export const kouPrengpretData = {
         "id": 14,
         "husband": "Dr. Kheng Kimsrun",
         "wife": "Mrs. Chou Neousophea",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple14,
         "highlight": "Respected healthcare couple committed to compassionate service and household harmony."
       },
@@ -477,7 +477,7 @@ export const kouPrengpretData = {
         "id": 15,
         "husband": "Dr. Yim Sobotra",
         "wife": "Lok Chumteav Sengteng Chanmaly",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple15,
         "highlight": "Distinguished couple embodying deep romantic affection, honor, and social grace."
       },
@@ -485,7 +485,7 @@ export const kouPrengpretData = {
         "id": 16,
         "husband": "Major Peter Ly",
         "wife": "Mrs. Chhay Lina",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple16,
         "highlight": "Exemplary couple noted for disciplined leadership, resilience, and faithful love."
       },
@@ -493,7 +493,7 @@ export const kouPrengpretData = {
         "id": 17,
         "husband": "Mr. Hamelet Valery",
         "wife": "Mrs. Rath Sreyna",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple17,
         "highlight": "Charming international couple celebrating cultural elegance and harmonious unity."
       },
@@ -501,7 +501,7 @@ export const kouPrengpretData = {
         "id": 18,
         "husband": "Mr. Meas Vuth",
         "wife": "Mrs. Pen Pichchinda",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple18,
         "highlight": "Exemplary couple recognized for enduring togetherness, warmth, and mutual understanding."
       },
@@ -509,7 +509,7 @@ export const kouPrengpretData = {
         "id": 19,
         "husband": "Mr. Chuob Samnang",
         "wife": "Mrs. Sey Sophy",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple19,
         "highlight": "Dignified couple embodying traditional heritage, loyalty, and lasting family peace."
       },
@@ -517,7 +517,7 @@ export const kouPrengpretData = {
         "id": 20,
         "husband": "Mr. Khut Sophorn",
         "wife": "Mrs. Doungchan Boremy",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple20,
         "highlight": "Exemplary couple celebrated for flourishing partnership, prosperity, and devotion."
       },
@@ -525,7 +525,7 @@ export const kouPrengpretData = {
         "id": 21,
         "husband": "Mr. Hen Channavuth",
         "wife": "Mrs. Yav Kannika",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple21,
         "highlight": "Radiant couple recognized for genuine joy, steadfast affection, and family harmony."
       },
@@ -533,7 +533,7 @@ export const kouPrengpretData = {
         "id": 22,
         "husband": "H.E. Yim Sinorn",
         "wife": "Lok Chumteav Sophat Makara",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple22,
         "highlight": "Distinguished leadership couple representing exemplary dignity and enduring unity."
       },
@@ -541,7 +541,7 @@ export const kouPrengpretData = {
         "id": 23,
         "husband": "Oknha Dr. Kim Heang",
         "wife": "Lok Chumteav Oknha Kong Samnang",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple23,
         "highlight": "Prominent visionary business leaders creating lasting family harmony and community prosperity."
       },
@@ -549,7 +549,7 @@ export const kouPrengpretData = {
         "id": 24,
         "husband": "Major General Prak Sophat",
         "wife": "Mrs. Pon Thanavath",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple24,
         "highlight": "Honored military and civic leaders dedicated to family strength, honor, and loyalty."
       },
@@ -557,7 +557,7 @@ export const kouPrengpretData = {
         "id": 25,
         "husband": "Mr. Chean Karona",
         "wife": "Mrs. Kang Sreymon",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple25,
         "highlight": "Exemplary couple celebrated for heartwarming companionship and faithful devotion."
       },
@@ -565,7 +565,7 @@ export const kouPrengpretData = {
         "id": 26,
         "husband": "Mr. Loch Vannak",
         "wife": "Mrs. Kado Sokuntheary",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple26,
         "highlight": "Exemplary couple demonstrating sincere affection, mutual encouragement, and peace."
       },
@@ -573,7 +573,7 @@ export const kouPrengpretData = {
         "id": 27,
         "husband": "H.E. Dim Sidat",
         "wife": "Lok Chumteav Thong Sokdapheara",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple27,
         "highlight": "Distinguished couple embodying public service, noble character, and marital grace."
       },
@@ -581,7 +581,7 @@ export const kouPrengpretData = {
         "id": 28,
         "husband": "Mr. Pen Savath",
         "wife": "Mrs. La Sros",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple28,
         "highlight": "Gentle and compassionate couple radiating genuine understanding and marital peace."
       },
@@ -589,7 +589,7 @@ export const kouPrengpretData = {
         "id": 29,
         "husband": "Brigadier General Hang Metta",
         "wife": "Mrs. Lim Thida",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple29,
         "highlight": "Valiant and devoted couple celebrated for deep unity, integrity, and warmth."
       },
@@ -597,7 +597,7 @@ export const kouPrengpretData = {
         "id": 30,
         "husband": "H.E. Dr. Aom Sengbora",
         "wife": "Lok Chumteav So Sereyvathana",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple30,
         "highlight": "Eminent intellectual and leadership couple dedicated to human development and family values."
       },
@@ -605,7 +605,7 @@ export const kouPrengpretData = {
         "id": 31,
         "husband": "Mr. Ouong Phearak",
         "wife": "Mrs. Oeun Sopheap",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple31,
         "highlight": "Exemplary couple committed to preserving Khmer cultural heritage and family love."
       },
@@ -613,7 +613,7 @@ export const kouPrengpretData = {
         "id": 32,
         "husband": "Mr. San Darith",
         "wife": "Mrs. Ty Sokleap",
-        "role": "Senior Kou PrenGPret Exemplary Couple",
+        "role": "Senior KouPrenGPret Exemplary Couple",
         "image": seniorCouple32,
         "highlight": "Exemplary couple celebrated for steady devotion, harmonious growth, and family prosperity."
       }
