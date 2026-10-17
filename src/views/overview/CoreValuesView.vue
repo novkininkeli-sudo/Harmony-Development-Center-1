@@ -28,14 +28,14 @@
         <div class="core-image-wrapper">
           <div 
             class="core-image-frame"
-            @click="openModal(coreImg, coreCaption)"
+            @click="openModal(currentCoreImg, coreCaption)"
             :title="lang === 'km' ? 'ចុចដើម្បីមើលរូបភាពធំ' : 'Click to view full image'"
             role="button"
             tabindex="0"
-            @keydown.enter="openModal(coreImg, coreCaption)"
-            @keydown.space.prevent="openModal(coreImg, coreCaption)"
+            @keydown.enter="openModal(currentCoreImg, coreCaption)"
+            @keydown.space.prevent="openModal(currentCoreImg, coreCaption)"
           >
-            <img :src="coreImg" alt="HDC Core Values" class="core-showcase-img" />
+            <img :src="currentCoreImg" alt="HDC Core Values" class="core-showcase-img" />
             
             <div class="image-hover-action">
               <ZoomIn size="18" />
@@ -330,7 +330,7 @@
               >
                 <X size="22" />
               </button>
-              <img :src="activeModalImg" alt="Full Image" class="modal-full-img" />
+              <img :src="isCoreModalActive ? currentCoreImg : activeModalImg" alt="Full Image" class="modal-full-img" />
               <div v-if="activeCaption" class="modal-caption-text">
                 <template v-if="lang === 'km'">
                   <template v-if="Array.isArray(activeCaption.km)">
@@ -355,12 +355,13 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { HeartHandshake, ZoomIn, X } from 'lucide-vue-next';
 import coreImg from '../../assets/images/core.webp';
+import coreEnImg from '../../assets/images/cor-en.jpg';
 import sokadomImg from '../../assets/images/sokadom.webp';
 import royalImg from '../../assets/images/royal.webp';
 import virtueImg from '../../assets/images/virtue.webp';
@@ -372,9 +373,15 @@ import wellBeingImg from '../../assets/images/well-begin.webp';
 
 const { t, lang } = useLanguage();
 
+const currentCoreImg = computed(() => (lang.value === 'en' ? coreEnImg : coreImg));
+
 const isModalOpen = ref(false);
 const activeModalImg = ref(coreImg);
 const activeCaption = ref(null);
+
+const isCoreModalActive = computed(() => {
+  return activeModalImg.value === coreImg || activeModalImg.value === coreEnImg;
+});
 
 const coreCaption = {
   km: 'គុណតម្លៃស្នូលទាំង ៩ ខាងលើនេះ នឹងប្រើជាមូលដ្ឋានសម្រាប់ការអប់រំ បណ្តុះបណ្តាល និងអភិវឌ្ឍបុគ្គល គូស្វាមីភរិយា គ្រួសារ និងសង្គម ឱ្យមានសុភមង្គល ភាពជោគជ័យ និងការរស់នៅប្រកបដោយគុណតម្លៃ ។',

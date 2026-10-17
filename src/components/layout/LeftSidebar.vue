@@ -270,7 +270,7 @@
                   to="/kou-prengpret/activities#deva-mission" 
                   :class="['acc-sub-link', { active: isHashActive('/kou-prengpret/activities', '#deva-mission') }]"
                 >
-                  <span>{{ lang === 'km' ? 'បេសកកម្មទេវតា' : 'Deva Mission' }}</span>
+                  <span>{{ lang === 'km' ? 'អ្វីដែលយើងបានធ្វើ' : 'What We Have Done' }}</span>
                 </router-link>
               </div>
             </transition>
