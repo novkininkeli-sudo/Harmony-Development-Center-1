@@ -597,15 +597,11 @@ export const overviewData = {
           "image": "/images/team/member1.jpg"
         },
         {
-          "name": "Mrs. Sary Bothchakrya",
-          "position": "Harmony Development Center: Legal Advisor",
-          "image": "/images/team/member6.jpg"
-        },
-        {
           "name": "Mrs. DUCH LINDA",
           "position": "Secretary General",
-          "image": "/images/team/member2.jpg"
+          "image": "/images/team/member6.jpg"
         },
+
         {
           "name": "H.E. DY RATHA",
           "position": "CEO",
