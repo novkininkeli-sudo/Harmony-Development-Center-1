@@ -208,14 +208,43 @@ const routes = [
     component: () => import("../views/packages/index.vue"),
   },
   {
+    path: "/packages/a-phear-pi-phea",
+    alias: ["/packages/a-phear-pi-phea-kou-prengpret"],
+    name: "PackageAPhearPiPhea",
+    component: () => import("../views/packages/MicroWeddingView.vue"),
+  },
+  {
+    path: "/packages/macro-wedding",
+    alias: ["/packages/macro-weeding"],
+    name: "PackageMacroWedding",
+    component: () => import("../views/packages/MicroWeddingView.vue"),
+  },
+  {
     path: "/packages/micro-wedding",
     name: "PackageMicroWedding",
+    component: () => import("../views/packages/MicroWeddingView.vue"),
+  },
+  {
+    path: "/packages/large-wedding",
+    alias: ["/packages/large-weeding"],
+    name: "PackageLargeWedding",
     component: () => import("../views/packages/MicroWeddingView.vue"),
   },
   {
     path: "/packages/transforming-lives",
     alias: ["/packages/transforming-life"],
     name: "PackageTransformingLives",
+    component: () => import("../views/packages/TransformingLivesView.vue"),
+  },
+  {
+    path: "/packages/mean-sambok-tae-rongiea",
+    alias: ["/packages/mean-sambok"],
+    name: "PackageMeanSambok",
+    component: () => import("../views/packages/TransformingLivesView.vue"),
+  },
+  {
+    path: "/packages/romdoh-khluon",
+    name: "PackageRomdohKhluon",
     component: () => import("../views/packages/TransformingLivesView.vue"),
   },
   {
@@ -283,10 +312,7 @@ const router = createRouter({
     if (to.hash) {
       return { el: to.hash, behavior: "smooth" };
     }
-    // For mobile devices (<= 991px), always scroll to the top of the page on navigation
-    if (typeof window !== 'undefined' && window.innerWidth <= 991) {
-      return { top: 0, left: 0, behavior: "smooth" };
-    }
+    // Keep viewport position, do not jump to top or backward
     return false;
   },
 });
