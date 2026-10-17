@@ -88,13 +88,12 @@ import LeaderPhotoModal from '../../components/common/LeaderPhotoModal.vue';
 import { Eye } from 'lucide-vue-next';
 
 import member1Img from '../../assets/members/1.webp';
-import member2Img from '../../assets/members/2.webp';
 import member3Img from '../../assets/members/3.webp';
 import member4Img from '../../assets/members/4.webp';
 import member5Img from '../../assets/members/5.webp';
 import member6Img from '../../assets/members/6.webp';
 
-const memberImages = [member1Img, member6Img, member2Img, member3Img, member4Img, member5Img];
+const memberImages = [member1Img, member6Img, member3Img, member4Img, member5Img];
 
 const getMemberImage = (idx, fallback) => {
   return memberImages[idx] || fallback;
