@@ -98,6 +98,110 @@ export const overviewData = {
       "mission": "ផ្តល់នូវកម្មវិធីអភិវឌ្ឍន៍ ការបណ្តុះបណ្តាល ការប្រឹក្សាយោបល់ ការស្រាវជ្រាវ និងកិច្ចសហប្រតិបត្តិការយុទ្ធសាស្រ្តប្រកបដោយវិជ្ជាជីវៈ ដើម្បីលើកកំពស់ភាពសុខដុមរមនា ភាពជាអ្នកដឹកនាំ សុខុមាលភាព និងការអភិវឌ្ឍប្រកបដោយចីរភាព សំរាប់បុគ្គល គ្រួសារ សហគមន៍ សង្គម និងរួមចំណែកដល់ការរីកចំរើនរបស់ប្រទេសជាតិ។",
       "goal": "កសាងគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា អោយក្លាយជាមជ្ឈមណ្ឌលសំរាប់ការអភិវឌ្ឍជីវិតប្រកបដោយគុណភាព និងទំនាក់ទំនងដែលបង្កើតឥទ្ធិពលវិជ្ជមានយូរអង្វែងដល់បុគ្គល គ្រួសារ និងសង្គមព្រមទាំងពង្រីកការទទួលស្គាល់ទៅកាន់តំបន់ និងពិភពលោក។"
     },
+    "csr": {
+      "title": "ទំនួលខុសត្រូវសង្គម (CSR)",
+      "badge": "សកម្មភាពសង្គម និងការអភិវឌ្ឍប្រកបដោយចីរភាព",
+      "subtitle": "ការប្តេជ្ញាចិត្តរបស់ HDC ក្នុងការលើកកម្ពស់សុខុមាលភាពសហគមន៍ ការអប់រំ និងការអភិវឌ្ឍប្រកបដោយចីរភាព",
+      "introTitle": "ទស្សនវិជ្ជា និងគោលការណ៍គ្រឹះនៃការទទួលខុសត្រូវសង្គម",
+      "introParagraphs": [
+        "នៅ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC) យើងមិនចាត់ទុកការទទួលខុសត្រូវសង្គម (Corporate Social Responsibility - CSR) ត្រឹមតែជាកាតព្វកិច្ចបន្ថែម ការធ្វើសប្បុរសធម៌ម្តងម្កាល ឬជាយុទ្ធនាការផ្សព្វផ្សាយសាធារណៈនោះឡើយ។ ផ្ទុយទៅវិញ CSR ត្រូវបានចាត់ទុកជា «បេះដូង និងអត្តសញ្ញាណស្នូល» ដែលផ្សារភ្ជាប់យ៉ាងស៊ីជម្រៅនៅក្នុងគ្រប់សកម្មភាព ផែនការយុទ្ធសាស្ត្រ និងការបម្រើសេវាកម្មប្រចាំថ្ងៃរបស់យើងខ្ញុំ។",
+        "យើងជឿជាក់យ៉ាងមុតមាំថា ការអភិវឌ្ឍសង្គមដែលពិតប្រាកដ និងមាននិរន្តរភាព ត្រូវតែចាប់ផ្តើមចេញពីមនុស្សម្នាក់ៗ។ នៅពេលដែលបុគ្គលម្នាក់ៗមានសុខភាពផ្លូវចិត្តរឹងមាំ គូស្វាមីភរិយាមានទំនាក់ទំនងប្រកបដោយការយោគយល់ និងការគោរពគ្នា ហើយគ្រួសាររស់នៅដោយភាពកក់ក្តៅ នោះសហគមន៍ទាំងមូលនឹងក្លាយជាគ្រឹះដ៏រឹងមាំសម្រាប់ទ្រទ្រង់ស្ថិរភាព និងភាពរីកចម្រើននៃសង្គមជាតិទាំងមូល។",
+        "ដូច្នេះ HDC បានប្តេជ្ញាចិត្តបង្វែរធនធាន ជំនាញវិជ្ជាជីវៈផ្នែកចិត្តវិទ្យា និងបទពិសោធន៍ជាក់ស្តែង ទៅជាសកម្មភាពសង្គមដែលមានអត្ថន័យ ដើម្បីជួយជ្រោមជ្រែងដល់អ្នកដែលត្រូវការជំនួយពិតប្រាកដ ដោយបង្កើតឱ្យមានការផ្លាស់ប្តូរវិជ្ជមានដែលយូរអង្វែងពីជំនាន់មួយទៅជំនាន់មួយ។"
+      ],
+      "pledge": "យើងជឿជាក់យ៉ាងមុតមាំថា ការរីកចម្រើនពិតប្រាកដរបស់ស្ថាប័ន ត្រូវតែដើរទន្ទឹមគ្នាជាមួយនឹងការរីកចម្រើនរបស់សហគមន៍ និងសង្គមជាតិទាំងមូល។ HDC ផ្តោតសំខាន់លើការចូលរួមចំណែកក្នុងសង្គមតាមរយៈសកម្មភាពជាក់ស្តែង និងប្រកបដោយនិរន្តរភាព។",
+      "quote": "«ភាពសុខដុមរមនាក្នុងសង្គម ចាប់ផ្តើមពីការចែករំលែក ការគាំទ្រគ្នា និងការទទួលខុសត្រូវរួមគ្នា»",
+      "quoteAuthor": "ទស្សនវិស័យទំនួលខុសត្រូវសង្គម • មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)",
+      "pillarsTitle": "វិសាលភាពនៃការទទួលខុសត្រូវសង្គមទាំង ៤ របស់ HDC",
+      "pillarsIntro": "ដើម្បីធានាថាការចូលរួមចំណែកក្នុងសង្គមប្រព្រឹត្តទៅចំគោលដៅ មានប្រសិទ្ធភាពខ្ពស់ និងផ្តល់លទ្ធផលជាក់ស្តែង HDC បានកំណត់វិសាលភាពការងារ CSR ជា ៤ សរសរស្តម្ភយុទ្ធសាស្ត្រស្នូល៖",
+      "initiatives": [
+        {
+          "number": "01",
+          "title": "១. ការគាំទ្រគ្រួសារ និងសហគមន៍ងាយរងគ្រោះ",
+          "tag": "សុខុមាលភាពគ្រួសារ",
+          "desc": "ផ្តល់ការប្រឹក្សាផ្លូវចិត្ត និងសិក្ខាសាលាដោយឥតគិតថ្លៃជូនដល់គ្រួសារខ្វះខាត និងងាយរងគ្រោះ ដើម្បីជួយដោះស្រាយបញ្ហាទំនាក់ទំនង និងកសាងបរិយាកាសគ្រួសារកក់ក្តៅ។",
+          "lead": "ការស្តារឡើងវិញនូវភាពកក់ក្តៅ និងការផ្សះផ្សាទំនាក់ទំនងគ្រួសារសម្រាប់សហគមន៍ខ្វះខាត",
+          "paragraphs": [
+            "គ្រួសារ គឺជាកោសិកាមូលដ្ឋានដ៏សំខាន់បំផុតនៃសង្គមជាតិ។ នៅពេលដែលគ្រួសារមួយជួបប្រទះវិបត្តិ ឬជម្លោះរ៉ាំរ៉ៃ ផលប៉ះពាល់មិនត្រឹមតែកើតឡើងចំពោះប្តីប្រពន្ធប៉ុណ្ណោះទេ ប៉ុន្តែថែមទាំងជះឥទ្ធិពលយ៉ាងធ្ងន់ធ្ងរដល់ការលូតលាស់ផ្លូវចិត្ត និងអនាគតរបស់កូនៗផងដែរ។ ជាពិសេស គ្រួសារដែលមានជីវភាពខ្វះខាត និងងាយរងគ្រោះ តែងតែជួបការលំបាកទ្វេដង ដោយសារកង្វះលទ្ធភាពទទួលបានការប្រឹក្សា និងការគាំទ្រពីអ្នកជំនាញ។",
+            "ឆ្លើយតបនឹងបញ្ហានេះ HDC បានបង្កើតកម្មវិធីប្រឹក្សាផ្លូវចិត្តដោយឥតគិតថ្លៃ (Pro Bono Psychological Counseling) និងរៀបចំសិក្ខាសាលាសហគមន៍ស្តីពីការដោះស្រាយវិវាទគ្រួសារ ការយល់ដឹងពីចិត្តគំនិតដៃគូ និងវិធីសាស្ត្រចិញ្ចឹមបីបាច់កូនប្រកបដោយវិជ្ជាជីវៈ។ កម្មវិធីនេះជួយឱ្យគ្រួសាររាប់រយអាចស្វែងរកដំណោះស្រាយដោយសន្តិវិធី និងកសាងសុភមង្គលឡើងវិញ។"
+          ],
+          "highlightsTitle": "សកម្មភាព និងការអនុវត្តជាក់ស្តែងរួមមាន៖",
+          "highlights": [
+            "វគ្គប្រឹក្សាផ្លូវចិត្ត និងដោះស្រាយវិបត្តិគ្រួសារដោយឥតគិតថ្លៃ (Pro Bono Counseling)",
+            "សិក្ខាសាលាសហគមន៍ស្តីពីការកសាងសុភមង្គល និងការទំនាក់ទំនងយោគយល់ក្នុងគ្រួសារ",
+            "ការគាំទ្រផ្លូវចិត្ត និងការជួយសង្គ្រោះបន្ទាន់សម្រាប់ស្ត្រី និងកុមាររងផលប៉ះពាល់ផ្លូវចិត្ត"
+          ]
+        },
+        {
+          "number": "02",
+          "title": "២. អាហារូបករណ៍ និងការបណ្តុះបណ្តាលភាពជាអ្នកដឹកនាំយុវជន",
+          "tag": "ការអភិវឌ្ឍយុវជន",
+          "desc": "ផ្តល់អាហារូបករណ៍វគ្គបណ្តុះបណ្តាលភាពជាអ្នកដឹកនាំ ជំនាញទំនាក់ទំនង និងការត្រៀមខ្លួនសម្រាប់អាជីពដល់យុវជនកម្ពុជា ដើម្បីកសាងធនធានមនុស្សប្រកបដោយគុណធម៌។",
+          "lead": "ការបណ្តុះបណ្តាលធនធានមនុស្សជំនាន់ក្រោយប្រកបដោយចំណេះដឹង គុណធម៌ និងភាពវៃឆ្លាតខាងអារម្មណ៍",
+          "paragraphs": [
+            "យុវជន គឺជាសសរទ្រូង និងជាកម្លាំងចលករដ៏ចម្បងក្នុងការកសាងអនាគតរបស់ប្រទេសកម្ពុជា។ នៅក្នុងយុគសម័យដែលមានការវិវត្តយ៉ាងឆាប់រហ័ស យុវជនមិនត្រឹមតែត្រូវការចំណេះដឹងផ្នែកបច្ចេកទេស និងជំនាញរឹងប៉ុណ្ណោះទេ ប៉ុន្តែពួកគេត្រូវការជាចាំបាច់នូវភាពចាស់ទុំខាងអារម្មណ៍ សីលធម៌នៃការរស់នៅ ជំនាញទំនាក់ទំនងអន្តរបុគ្គល និងការយល់ដឹងអំពីគុណតម្លៃនៃជីវិត។",
+            "HDC ផ្តល់អាហារូបករណ៍ពេញលេញ និងផ្នែកខ្លះសម្រាប់យុវជន សិស្ស-និស្សិតឆ្នើមដែលមានជីវភាពលំបាក ដើម្បីចូលរួមក្នុងវគ្គបណ្តុះបណ្តាលភាពជាអ្នកដឹកនាំជីវិត (Life Leadership Academy) ភាពវៃឆ្លាតខាងអារម្មណ៍ (Emotional Intelligence - EQ) និងការត្រៀមលក្ខណៈសម្រាប់អាជីព។ កម្មវិធីនេះជួយបណ្តុះស្មារតីយុវជនឱ្យក្លាយជាពលរដ្ឋគំរូ និងជាអ្នកដឹកនាំដែលមានមេត្តាធម៌ក្នុងសង្គម។"
+          ],
+          "highlightsTitle": "សកម្មភាព និងការអនុវត្តជាក់ស្តែងរួមមាន៖",
+          "highlights": [
+            "អាហារូបករណ៍វគ្គបណ្តុះបណ្តាលភាពជាអ្នកដឹកនាំយុវជន និងភាពវៃឆ្លាតខាងអារម្មណ៍ (EQ)",
+            "កម្មវិធីណែនាំអាជីព ការរៀបចំផែនការជីវិត និងការអភិវឌ្ឍសមត្ថភាពផ្ទាល់ខ្លួន",
+            "វគ្គបណ្តុះបណ្តាលជំនាញទំនាក់ទំនងវិជ្ជាជីវៈ និងការដោះស្រាយបញ្ហាដោយសន្តិវិធី"
+          ]
+        },
+        {
+          "number": "03",
+          "title": "៣. យុទ្ធនាការលើកកម្ពស់ការយល់ដឹងអំពីសុខភាពផ្លូវចិត្ត",
+          "tag": "សុខភាពផ្លូវចិត្ត",
+          "desc": "រៀបចំយុទ្ធនាការសាធារណៈ ការចែករំលែកចំណេះដឹងឌីជីថល និងវេទិកាពិភាក្សា ដើម្បីលើកកម្ពស់ការយល់ដឹងអំពីសុខភាពផ្លូវចិត្ត និងការគ្រប់គ្រងអារម្មណ៍ក្នុងសង្គម។",
+          "lead": "ការលុបបំបាត់ការរើសអើង និងការបើកចំហកន្លែងសុវត្ថិភាពសម្រាប់ការថែទាំចិត្តក្នុងសង្គម",
+          "paragraphs": [
+            "សុខភាពផ្លូវចិត្ត គឺជាមូលដ្ឋានគ្រឹះនៃសុខុមាលភាពទាំងមូលរបស់មនុស្ស។ ក៏ប៉ុន្តែ នៅក្នុងសង្គមបច្ចុប្បន្ន មនុស្សជាច្រើននៅតែប្រឈមមុខនឹងភាពស្ងៀមស្ងាត់ ការលាក់បាំង និងការរើសអើង នៅពេលជួបប្រទះវិបត្តិផ្លូវចិត្ត ភាពតានតឹងក្នុងការងារ ឬជំងឺថប់បារម្ភ និងបាក់ទឹកចិត្ត។ ការយល់ច្រឡំ និងកង្វះព័ត៌មានត្រឹមត្រូវ ធ្វើឱ្យបុគ្គលជាច្រើនមិនហ៊ានស្វែងរកជំនួយទាន់ពេលវេលា។",
+            "HDC ប្តេជ្ញាចិត្តដឹកនាំយុទ្ធនាការលើកកម្ពស់សុខភាពផ្លូវចិត្តជាសាធារណៈ តាមរយៈការរៀបចំវេទិកាពិភាក្សា ការបោះពុម្ពផ្សាយអត្ថបទអប់រំ និងការផលិតវីដេអូចែករំលែកចំណេះដឹងតាមបណ្តាញឌីជីថល។ យើងបង្កើតជា «កន្លែងសុវត្ថិភាព» (Safe Space) ដើម្បីឱ្យមនុស្សគ្រប់រូបអាចនិយាយអំពីបញ្ហាផ្លូវចិត្តដោយគ្មានការភ័យខ្លាច និងទទួលបានការណែនាំពីអ្នកជំនាញចិត្តវិទ្យា។"
+          ],
+          "highlightsTitle": "សកម្មភាព និងការអនុវត្តជាក់ស្តែងរួមមាន៖",
+          "highlights": [
+            "យុទ្ធនាការអប់រំ និងចែករំលែកចំណេះដឹងស្តីពីសុខភាពផ្លូវចិត្តតាមប្រព័ន្ធឌីជីថល",
+            "វេទិកាសាធារណៈ និងសិក្ខាសាលាបើកចំហស្តីពីការគ្រប់គ្រងអារម្មណ៍ និងការកាត់បន្ថយស្រ្តេស",
+            "ការផ្តល់ការពិគ្រោះយោបល់បឋម និងការផ្សព្វផ្សាយសារលុបបំបាត់ការមាក់ងាយលើបញ្ហាផ្លូវចិត្ត"
+          ]
+        },
+        {
+          "number": "04",
+          "title": "៤. បរិស្ថានបៃតង និងការអភិវឌ្ឍប្រកបដោយចីរភាព",
+          "tag": "បរិស្ថាន និងនិរន្តរភាព",
+          "desc": "លើកកម្ពស់ការអនុវត្តបរិវេណបៃតង ការកាត់បន្ថយកាកសំណល់ប្លាស្ទិក និងការដាំដើមឈើដើម្បីថែរក្សាធម្មជាតិនៅតំបន់កោះស្លាកែត និងសហគមន៍ជុំវិញ។",
+          "lead": "ការរស់នៅសុខដុមជាមួយធម្មជាតិ និងការការពារបរិស្ថានសម្រាប់មនុស្សជំនាន់ក្រោយ",
+          "paragraphs": [
+            "ភាពសុខដុមរមនាមិនត្រឹមតែកើតឡើងរវាងមនុស្សនិងមនុស្សប៉ុណ្ណោះទេ ប៉ុន្តែក៏ជាភាពសុខដុមរវាងមនុស្សជាតិ និងបរិស្ថានធម្មជាតិជុំវិញខ្លួនផងដែរ។ ការបំផ្លាញធម្មជាតិ និងការបំពុលបរិស្ថានមិនត្រឹមតែបំផ្លាញធនធានផែនដីប៉ុណ្ណោះទេ ប៉ុន្តែថែមទាំងប៉ះពាល់ដោយផ្ទាល់ដល់សុខភាពផ្លូវកាយ និងផ្លូវចិត្តរបស់មនុស្សជាតិទៀតផង។",
+            "នៅគ្រប់បរិវេណស្ថាប័នរបស់ HDC ជាពិសេសនៅមជ្ឈមណ្ឌលកោះស្លាកែត យើងបានអនុវត្តយ៉ាងម៉ឺងម៉ាត់នូវគោលការណ៍ «បរិវេណបៃតងគ្មានកាកសំណល់ប្លាស្ទិក» (Zero Single-Use Plastic Policy) និងការសន្សំសំចៃថាមពល។ ទន្ទឹមនឹងនេះ យើងរៀបចំកម្មវិធីដាំដើមឈើជាប្រចាំ និងយុទ្ធនាការលើកទឹកចិត្តឱ្យសហគមន៍កាត់បន្ថយប្លាស្ទិក ស្រឡាញ់ធម្មជាតិ និងរួមគ្នាកសាងភពផែនដីឱ្យស្រស់បំព្រង។"
+          ],
+          "highlightsTitle": "សកម្មភាព និងការអនុវត្តជាក់ស្តែងរួមមាន៖",
+          "highlights": [
+            "ការអនុវត្តគោលការណ៍បរិវេណស្ថាប័នបៃតង និងគ្មានកាកសំណល់ប្លាស្ទិក (Zero Plastic)",
+            "យុទ្ធនាការដាំដើមឈើ និងការថែរក្សាប្រព័ន្ធអេកូឡូស៊ីនៅតំបន់កោះស្លាកែត និងសហគមន៍",
+            "ការរួមបញ្ចូលកម្មវិធីអប់រំអំពីការរស់នៅដោយគោរពធម្មជាតិ និងការអភិវឌ្ឍប្រកបដោយចីរភាព"
+          ]
+        }
+      ],
+      "impactTitle": "សមិទ្ធផល និងឥទ្ធិពលជាក់ស្តែងចំពោះសង្គម",
+      "impactIntro": "តាមរយៈការប្តេជ្ញាចិត្តឥតងាករេ និងការចូលរួមយ៉ាងសកម្មពីសំណាក់ក្រុមការងារ សប្បុរសជន និងដៃគូយុទ្ធសាស្ត្រ HDC សម្រេចបាននូវសមិទ្ធផលជាក់ស្តែងជាច្រើន ដែលបាននិងកំពុងផ្លាស់ប្តូរជីវិតរបស់ប្រជាពលរដ្ឋកម្ពុជាយ៉ាងពិតប្រាកដ៖",
+      "stats": [
+        { "value": "៥០០+", "label": "គ្រួសារទទួលបានការប្រឹក្សា និងគាំទ្រផ្លូវចិត្តដោយឥតគិតថ្លៃ" },
+        { "value": "១,២០០+", "label": "យុវជនបានទទួលអាហារូបករណ៍ និងការបណ្តុះបណ្តាល" },
+        { "value": "២០+", "label": "កម្មវិធីសប្បុរសធម៌ និងយុទ្ធនាការលើកកម្ពស់សង្គម" },
+        { "value": "១០០%", "label": "ការប្តេជ្ញាចិត្តលើបរិស្ថានបៃតង និងការអភិវឌ្ឍប្រកបដោយចីរភាព" }
+      ],
+      "conclusionTitle": "ការប្តេជ្ញាចិត្ត និងការកសាងភាពជាដៃគូដើម្បីសង្គមសុខដុមរមនា",
+      "conclusionParagraphs": [
+        "ការកសាងសង្គមមួយដែលមានភាពសុខដុមរមនា រីកចម្រើន និងប្រកបដោយនិរន្តរភាព គឺជាដំណើរដ៏វែងឆ្ងាយ និងជាកាតព្វកិច្ចរួមរបស់យើងទាំងអស់គ្នា។ គ្មានស្ថាប័នណាមួយអាចសម្រេចគោលដៅដ៏ធំធេងនេះដោយឯកឯងបានឡើយ។",
+        "HDC ស្វាគមន៍យ៉ាងកក់ក្តៅចំពោះកិច្ចសហការ និងភាពជាដៃគូយុទ្ធសាស្ត្រជាមួយក្រសួង ស្ថាប័នរដ្ឋ ដៃគូអភិវឌ្ឍន៍ជាតិ និងអន្តរជាតិ អង្គការសង្គមស៊ីវិល វិស័យឯកជន ព្រមទាំងសប្បុរសជនគ្រប់មជ្ឈដ្ឋាន។ រួមគ្នា យើងអាចបង្កើតឥទ្ធិពលជាវិជ្ជមានកាន់តែទូលំទូលាយ ជួយសង្គ្រោះគ្រួសារកាន់តែច្រើន លើកកម្ពស់យុវជនកាន់តែប្រសើរ និងកសាងអនាគតដ៏ភ្លឺស្វាងសម្រាប់កម្ពុជា។"
+      ],
+      "cta": {
+        "title": "ចូលរួមចំណែកជាមួយ HDC ក្នុងការកសាងសង្គមសុខដុមរមនា",
+        "desc": "យើងស្វាគមន៍កិច្ចសហការជាមួយអង្គការ ស្ថាប័នរដ្ឋ ឯកជន និងសប្បុរសជននានា ដើម្បីបុព្វហេតុសង្គមជាតិ",
+        "btnText": "ទាក់ទងសហការ CSR"
+      }
+    },
     "coreValues": {
       "title": "គុណតម្លៃស្នូល (Core Values)",
       "values": [
@@ -430,6 +534,110 @@ export const overviewData = {
       "vision": "To become Cambodia’s first and leading Harmony Development Center, dedicated to advancing harmony for humanity.",
       "mission": "To serve as a leading professional platform for development, training, advisory services, research, and strategic collaboration, dedicated to advancing harmony, leadership, wellbeing, and sustainable development for individuals, families, communities, and society, while contributing to the sustainable progress and prosperity of Cambodia.",
       "goal": "To establish Kou PrenGPret Harmony Development Center as a leading center for quality-of-life enhancement and meaningful relationships, generating a lasting positive impact on individuals, families, and society while achieving regional and global recognition."
+    },
+    "csr": {
+      "title": "Corporate Social Responsibility (CSR)",
+      "badge": "COMMUNITY WELFARE & SUSTAINABILITY",
+      "subtitle": "HDC’s commitment to advancing community wellbeing, youth empowerment, and sustainable harmony across Cambodia",
+      "introTitle": "Philosophy & Foundational Principles of Social Responsibility",
+      "introParagraphs": [
+        "At KouPrenGPret Harmony Development Center (HDC), Corporate Social Responsibility (CSR) is neither regarded as an auxiliary obligation, an occasional philanthropic exercise, nor a public relations instrument. Rather, social responsibility represents the beating heart and core institutional identity woven into every strategic decision, program design, and everyday service we deliver.",
+        "We firmly believe that genuine and sustainable societal development must originate from the individual. When each person is grounded with mental and emotional resilience, when couples communicate with mutual understanding and empathy, and when families live in warmth and harmony, communities naturally evolve into robust bedrocks that sustain the stability and lasting prosperity of the nation.",
+        "Accordingly, HDC is passionately dedicated to channeling our institutional resources, psychological expertise, and hands-on guidance into meaningful social action—directly supporting those in greatest need and catalyzing positive, generational transformation throughout Cambodia."
+      ],
+      "pledge": "We firmly believe that genuine institutional success must go hand-in-hand with the upliftment, resilience, and wellbeing of our broader society. HDC is dedicated to creating positive, lasting social impact through tangible and sustainable initiatives.",
+      "quote": "“Social harmony begins with genuine sharing, compassionate support, and collective responsibility.”",
+      "quoteAuthor": "CSR Philosophy • KouPrenGPret Harmony Development Center (HDC)",
+      "pillarsTitle": "Four Strategic Dimensions of HDC’s Social Responsibility",
+      "pillarsIntro": "To ensure our social contributions are targeted, impactful, and yield sustainable results, HDC has established four primary strategic pillars of CSR action:",
+      "initiatives": [
+        {
+          "number": "01",
+          "title": "1. Family & Vulnerable Community Support",
+          "tag": "Family Welfare",
+          "desc": "Providing pro bono psychological counseling and relationship guidance workshops for underprivileged families to overcome hardship and restore home harmony.",
+          "lead": "Restoring domestic harmony, emotional healing, and reconciliation for vulnerable families",
+          "paragraphs": [
+            "The family is the foundational building block of human society. When a family experiences chronic dysfunction, relationship breakdown, or distress caused by severe economic and social hardships, the consequences extend far beyond the couple, deeply affecting the emotional development, psychological health, and future of children. Underprivileged and vulnerable families are often doubly affected due to lack of access to professional mental health care.",
+            "In direct response, HDC established pro bono psychological counseling initiatives and community workshops focusing on conflict resolution, empathetic communication, and positive parenting practices. Through these dedicated efforts, hundreds of struggling families receive the professional guidance necessary to reconcile, heal wounds, and rebuild a warm, stable home environment."
+          ],
+          "highlightsTitle": "Key Initiatives & Strategic Actions Include:",
+          "highlights": [
+            "Pro bono confidential psychological counseling & family crisis mediation",
+            "Community workshops on empathetic communication and healthy family dynamics",
+            "Emotional first aid and psychosocial support for vulnerable women and children"
+          ]
+        },
+        {
+          "number": "02",
+          "title": "2. Youth Empowerment & Leadership Scholarships",
+          "tag": "Youth Development",
+          "desc": "Delivering youth leadership fellowships, soft-skill academies, and career readiness mentorship for promising Cambodian students and young professionals.",
+          "lead": "Nurturing the next generation of Cambodian talent with wisdom, virtue, and emotional intelligence",
+          "paragraphs": [
+            "Youth represent the primary architects and driving force of Cambodia’s future. In an era characterized by rapid socioeconomic transformation and technological acceleration, young people require far more than technical expertise and formal credentials—they urgently need emotional maturity, ethical grounding, interpersonal acumen, and a deep appreciation for the true purpose of life.",
+            "HDC awards comprehensive and partial life-skills scholarships to promising students and young professionals from underprivileged backgrounds. Through our Life Leadership Academy and Emotional Intelligence (EQ) masterclasses, we cultivate compassionate, responsible citizens and values-driven leaders prepared to contribute meaningfully to their communities and workplaces."
+          ],
+          "highlightsTitle": "Key Initiatives & Strategic Actions Include:",
+          "highlights": [
+            "Youth leadership fellowships and emotional intelligence (EQ) masterclasses",
+            "Career mentorship, life planning, and professional ethics academies",
+            "Soft-skill development, constructive dialogue, and peaceful conflict resolution training"
+          ]
+        },
+        {
+          "number": "03",
+          "title": "3. Mental Health & Wellbeing Advocacy",
+          "tag": "Mental Health",
+          "desc": "Spearheading public awareness campaigns, educational digital media, and open forums to destigmatize mental health challenges and nurture emotional resilience.",
+          "lead": "Eradicating social stigma and establishing safe spaces for emotional wellbeing across society",
+          "paragraphs": [
+            "Mental health is the essential bedrock of overall human health, happiness, and social productivity. However, many individuals in contemporary society continue to suffer in silence, burdened by societal stigma, misunderstanding, and prejudice surrounding emotional distress, occupational burnout, anxiety, and depression. Misconceptions frequently prevent people from seeking professional guidance when they need it most.",
+            "HDC is committed to leading public mental health advocacy campaigns through open community dialogues, educational publications, and digital psychoeducational media. We strive to cultivate safe, supportive spaces where individuals can openly discuss mental wellbeing without shame or fear, connecting them with expert psychological insights and empathetic care."
+          ],
+          "highlightsTitle": "Key Initiatives & Strategic Actions Include:",
+          "highlights": [
+            "Digital mental health educational outreach and emotional wellness campaigns",
+            "Public seminars and open forums on stress management and psychological resilience",
+            "Stigma eradication initiatives and confidential preliminary mental wellbeing guidance"
+          ]
+        },
+        {
+          "number": "04",
+          "title": "4. Environmental Sustainability & Green Living",
+          "tag": "Green Sustainability",
+          "desc": "Pioneering eco-friendly campus practices, eliminating single-use plastics, and leading community tree-planting initiatives around Koh Slaket and local regions.",
+          "lead": "Living in harmonious coexistence with nature and stewarding our planet for future generations",
+          "paragraphs": [
+            "True harmony cannot be confined to human relationships alone; it fundamentally encompasses humanity’s relationship with the natural environment. Environmental degradation, pollution, and irresponsible resource consumption not only jeopardize the planet’s ecosystems, but also directly degrade human physical and psychological well-being.",
+            "Across all HDC premises, particularly our Koh Slaket campus, we rigorously enforce a Zero Single-Use Plastic Policy and promote clean energy usage. Concurrently, we organize regular community tree-planting drives and green living awareness programs, instilling an enduring culture of environmental stewardship, conservation, and mindful living in communion with nature."
+          ],
+          "highlightsTitle": "Key Initiatives & Strategic Actions Include:",
+          "highlights": [
+            "Zero single-use plastic policy and responsible eco-waste management across all campuses",
+            "Community tree-planting and biodiversity conservation around Koh Slaket and local areas",
+            "Educational programs on ecological harmony, sustainable living, and environmental ethics"
+          ]
+        }
+      ],
+      "impactTitle": "Measurable Social Impact & Real-World Outcomes",
+      "impactIntro": "Through steadfast commitment, professional integrity, and the invaluable support of community partners and benefactors, HDC has achieved demonstrable milestones that continue to improve the lives of individuals and families throughout Cambodia:",
+      "stats": [
+        { "value": "500+", "label": "Families Provided Pro Bono Guidance & Crisis Support" },
+        { "value": "1,200+", "label": "Youth Awarded Leadership & EQ Training Scholarships" },
+        { "value": "20+", "label": "Charity & Community Outreach Campaigns Conducted" },
+        { "value": "100%", "label": "Commitment to Eco-Conscious, Single-Use Plastic-Free Campuses" }
+      ],
+      "conclusionTitle": "Institutional Commitment & Strategic Community Partnerships",
+      "conclusionParagraphs": [
+        "Building a harmonious, resilient, and thriving society is an enduring journey and a collective responsibility. No single institution can accomplish this noble aspiration in isolation.",
+        "HDC warmly invites strategic collaboration with government ministries, national and international development agencies, civil society organizations, private sector enterprises, and philanthropic partners. Together, we can amplify our positive impact, support more vulnerable families, empower our youth, and forge a prosperous, harmonious future for Cambodia."
+      ],
+      "cta": {
+        "title": "Partner with HDC to Build Lasting Social Harmony",
+        "desc": "We welcome collaborations with organizations, public institutions, and benefactors dedicated to community welfare",
+        "btnText": "Contact for CSR Collaboration"
+      }
     },
     "coreValues": {
       "title": "Core Values",
