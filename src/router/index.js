@@ -295,10 +295,12 @@ const routes = [
     component: () => import("../views/contact/index.vue"),
   },
 
-  // Catch-all
+  // Catch-all 404 (Standalone)
   {
     path: "/:pathMatch(.*)*",
-    redirect: "/",
+    name: "NotFound",
+    component: () => import("../views/NotFoundView.vue"),
+    meta: { standalone: true },
   },
 ];
 
@@ -370,6 +372,7 @@ const routeTitles = {
   EventsUpcoming: 'Upcoming Events | HDC',
   EventsAnnouncements: 'Announcements | HDC',
   Contact: 'Contact Us | HDC',
+  NotFound: '404 - រកមិនឃើញទំព័រ | Page Not Found | HDC',
 };
 
 router.afterEach((to) => {
