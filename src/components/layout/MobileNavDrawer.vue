@@ -86,6 +86,9 @@
             <router-link to="/overview/vmg" class="drawer-sub-link" @click="onNavClick">
               <span>{{ lang === 'km' ? 'VMG' : 'VMG' }}</span>
             </router-link>
+            <router-link to="/overview/csr" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? 'CSR' : 'CSR' }}</span>
+            </router-link>
             <router-link to="/overview/core-values" class="drawer-sub-link" @click="onNavClick">
               <span>{{ lang === 'km' ? 'គុណតម្លៃស្នូល' : 'Core Values' }}</span>
             </router-link>

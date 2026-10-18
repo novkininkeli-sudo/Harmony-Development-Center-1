@@ -30,6 +30,11 @@ const routes = [
     component: () => import("../views/overview/VmgView.vue"),
   },
   {
+    path: "/overview/csr",
+    name: "OverviewCSR",
+    component: () => import("../views/overview/CsrView.vue"),
+  },
+  {
     path: "/overview/core-values",
     name: "OverviewCoreValues",
     component: () => import("../views/overview/CoreValuesView.vue"),

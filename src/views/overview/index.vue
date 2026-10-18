@@ -40,6 +40,13 @@
               <small>{{ lang === 'km' ? 'ចក្ខុវិស័យ បេសកកម្ម គោលដៅ' : 'Vision, Mission, Goal' }}</small>
             </div>
           </router-link>
+          <router-link to="/overview/csr" class="sub-nav-card">
+            <HeartHandshake size="20" class="card-ico" />
+            <div class="card-info">
+              <strong>{{ lang === 'km' ? 'CSR (ទំនួលខុសត្រូវសង្គម)' : 'CSR (Social Responsibility)' }}</strong>
+              <small>{{ lang === 'km' ? 'សកម្មភាពសង្គម និងការអភិវឌ្ឍសហគមន៍' : 'Social impact & community welfare' }}</small>
+            </div>
+          </router-link>
           <router-link to="/overview/core-values" class="sub-nav-card">
             <ShieldCheck size="20" class="card-ico" />
             <div class="card-info">
@@ -266,7 +273,7 @@ import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import LeaderPhotoModal from '../../components/common/LeaderPhotoModal.vue';
-import { Award, Target, Compass, ShieldCheck, MapPin, GitFork, CheckCircle2, Quote, Eye, Rocket, Flag, Maximize2 } from 'lucide-vue-next';
+import { Award, Target, Compass, ShieldCheck, MapPin, GitFork, CheckCircle2, Quote, Eye, Rocket, Flag, Maximize2, HeartHandshake } from 'lucide-vue-next';
 
 const { t, lang } = useLanguage();
 

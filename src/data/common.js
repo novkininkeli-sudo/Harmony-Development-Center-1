@@ -54,7 +54,6 @@ export const commonData = {
       "locationsTitle": "សាខា និងទីតាំង",
       "locations": [
         "ទីស្នាក់ការកណ្តាល៖ កោះស្លាកែត រាជធានីភ្នំពេញ",
-        "សាខាទី ២៖ ផ្ទះល្វែងច័ន្ទ HDC",
         "ស្ទូឌីយោ និងកន្លែងកម្សាន្ត៖ Koh Slaket Studios & Pool"
       ],
       "copyright": "រក្សាសិទ្ធិគ្រប់យ៉ាង © ២០២៦ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍មនុស្សជាតិ HDC (Human Development Center)។ យកលំនាំតាមរចនាបថស្ថាប័នស្តង់ដារ។"
@@ -115,7 +114,6 @@ export const commonData = {
       "locationsTitle": "Campuses & Facilities",
       "locations": [
         "Headquarters: Koh Slaket, Phnom Penh, Cambodia",
-        "Branch 2: Chann Flats HDC Living",
         "Recreation & Media: Koh Slaket Studios & Pool"
       ],
       "copyright": "All Rights Reserved © 2026 Harmony Development Center (HDC). Inspired by standard academic portal excellence."
