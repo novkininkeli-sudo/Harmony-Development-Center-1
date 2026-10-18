@@ -1,5 +1,11 @@
 <template>
-  <div id="hdc-app-root">
+  <!-- Standalone Mode (e.g. 404 Page Not Found) -->
+  <div v-if="isStandalone" id="hdc-standalone-root">
+    <router-view />
+  </div>
+
+  <!-- Standard Institutional Full Layout Mode -->
+  <div v-else id="hdc-app-root">
     <!-- Mobile Sticky Top Bar (Accessible Navigation & Quick Language Switcher) -->
     <MobileTopBar />
 
@@ -27,6 +33,8 @@
 </template>
 
 <script setup>
+import { computed } from 'vue';
+import { useRoute } from 'vue-router';
 import Header from './components/layout/Header.vue';
 import MobileTopBar from './components/layout/MobileTopBar.vue';
 import MobileNavDrawer from './components/layout/MobileNavDrawer.vue';
@@ -34,9 +42,19 @@ import BackToTop from './components/common/BackToTop.vue';
 import NewsTicker from './components/common/NewsTicker.vue';
 import Footer from './components/layout/Footer.vue';
 import InquiryModal from './components/common/InquiryModal.vue';
+
+const route = useRoute();
+const isStandalone = computed(() => !!route.meta.standalone);
 </script>
 
 <style>
+#hdc-standalone-root {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
 #hdc-app-root {
   min-height: 100vh;
   display: flex;
