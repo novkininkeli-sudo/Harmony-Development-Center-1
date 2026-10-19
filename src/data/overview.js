@@ -177,7 +177,7 @@ export const overviewData = {
           ],
           "highlightsTitle": "សកម្មភាព និងការអនុវត្តជាក់ស្តែងរួមមាន៖",
           "highlights": [
-            "ការអនុវត្តគោលការណ៍បរិវេណស្ថាប័នបៃតង និងគ្មានកាកសំណល់ប្លាស្ទិក (Zero Plastic)",
+            "ការអនុវត្តសហគមន៍បៃតង ជាមួយនឹងគោលការណ៍ «Green for all, All for Green Policy»",
             "យុទ្ធនាការដាំដើមឈើ និងការថែរក្សាប្រព័ន្ធអេកូឡូស៊ីនៅតំបន់កោះស្លាកែត និងសហគមន៍",
             "ការរួមបញ្ចូលកម្មវិធីអប់រំអំពីការរស់នៅដោយគោរពធម្មជាតិ និងការអភិវឌ្ឍប្រកបដោយចីរភាព"
           ]
@@ -614,7 +614,7 @@ export const overviewData = {
           ],
           "highlightsTitle": "Key Initiatives & Strategic Actions Include:",
           "highlights": [
-            "Zero single-use plastic policy and responsible eco-waste management across all campuses",
+            "Implementing the Green Community with “Green for all, All for Green Policy”",
             "Community tree-planting and biodiversity conservation around Koh Slaket and local areas",
             "Educational programs on ecological harmony, sustainable living, and environmental ethics"
           ]
