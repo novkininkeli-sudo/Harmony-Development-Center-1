@@ -95,13 +95,13 @@ import { HeartHandshake, Sparkles, Users, Check, Send } from 'lucide-vue-next';
 const { t, lang, openInquiryModal } = useLanguage();
 
 const getPackageRoute = (id) => {
-  if (id === 'a-phear-pi-phea') return '/packages/a-phear-pi-phea';
+  if (id === 'a-phear-pi-phea' || id === 'a-phear-pi-phea-kou-pren-pret') return '/packages/a-phear-pi-phea-kou-pren-pret';
   if (id === 'macro-wedding') return '/packages/macro-wedding';
   if (id === 'micro-wedding') return '/packages/micro-wedding';
   if (id === 'large-wedding') return '/packages/large-wedding';
   if (id === 'transforming-life' || id === 'transforming-lives') return '/packages/transforming-lives';
+  if (id === 'liberation-package' || id === 'romdoh-khluon') return '/packages/liberation-package';
   if (id === 'mean-sambok-tae-rongiea') return '/packages/mean-sambok-tae-rongiea';
-  if (id === 'romdoh-khluon') return '/packages/romdoh-khluon';
   if (id === 'parenting') return '/packages/parenting';
   return '/packages';
 };

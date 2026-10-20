@@ -221,20 +221,24 @@
             </button>
             <transition name="accordion">
               <div v-show="openSections.packages" class="nav-group-items">
+                <router-link to="/packages/a-phear-pi-phea-kou-pren-pret" class="acc-sub-link">
+                  <span>{{ lang === 'km' ? 'អាពាហ៍ពិពាហ៍គូព្រេងព្រឹទ្ធ' : 'A Phear PI Phea KouPrenGPret' }}</span>
+                </router-link>
+                <router-link to="/packages/macro-wedding" class="acc-sub-link">
+                  <span>{{ lang === 'km' ? 'អាពាហ៍ពិពាហ៍ខ្នាតយក្ស' : 'Macro Wedding' }}</span>
+                </router-link>
                 <router-link to="/packages/micro-wedding" class="acc-sub-link">
                   <span>{{ lang === 'km' ? 'អាពាហ៍ពិពាហ៍បែបសន្សំសំចៃ' : 'Micro Wedding' }}</span>
                 </router-link>
                 <router-link to="/packages/large-wedding" class="acc-sub-link">
                   <span>{{ lang === 'km' ? 'អាពាហ៍ពិពាហ៍ធំ' : 'Large Wedding' }}</span>
                 </router-link>
-                <router-link to="/packages/macro-wedding" class="acc-sub-link">
-                  <span>{{ lang === 'km' ? 'អាពាហ៍ពិពាហ៍ខ្នាតយក្ស' : 'Macro Wedding' }}</span>
+               
+                <router-link to="/packages/transforming-lives" class="acc-sub-link">
+                  <span>{{ lang === 'km' ? 'ផ្លាស់ប្ដូរជីវភាព' : 'Tranforming Lives' }}</span>
                 </router-link>
-                <router-link to="/packages/mean-sambok-tae-rongiea" class="acc-sub-link">
-                  <span>{{ lang === 'km' ? 'មានសម្បុកតែរងា' : 'Warm Nest Package' }}</span>
-                </router-link>
-                <router-link to="/packages/romdoh-khluon" class="acc-sub-link">
-                  <span>{{ lang === 'km' ? 'រំដោះខ្លួន' : 'Liberation Package' }}</span>
+                <router-link to="/packages/liberation-package" class="acc-sub-link">
+                  <span>{{ lang === 'km' ? 'រំដោះខ្លួនចេញពីភាពកំសាក' : 'Liberation Package' }}</span>
                 </router-link>
               </div>
             </transition>

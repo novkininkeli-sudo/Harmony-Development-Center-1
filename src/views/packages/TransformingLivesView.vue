@@ -9,10 +9,10 @@
           <span>/</span>
           <router-link to="/packages">{{ t.packages.title }}</router-link>
           <span>/</span>
-          <span class="active-crumb">2. Transforming Life</span>
+          <span class="active-crumb">{{ lang === 'km' ? 'ផ្លាស់ប្ដូរជីវភាព' : 'Transforming Lives' }}</span>
         </div>
         <div class="section-title-box" style="margin-top: 10px;">
-          <h1 class="section-main-title">2. {{ pkg.name }}</h1>
+          <h1 class="section-main-title">{{ pkg.name }}</h1>
           <p class="section-sub-title">{{ lang === 'km' ? 'វគ្គបណ្តុះបណ្តាលដកស្រង់ពិសោធន៍ជាក់ស្តែង ជួយរំដោះសក្តានុពល និងលុបបំបាត់របួសផ្លូវចិត្ត' : 'Intensive Personal Growth & Life-Transforming Experience' }}</p>
         </div>
       </div>
@@ -68,7 +68,7 @@ import { Sparkles, Send } from 'lucide-vue-next';
 const { t, lang, openInquiryModal } = useLanguage();
 
 const pkg = computed(() => {
-  return t.value.packages.list.find(p => p.id === 'transforming-life') || t.value.packages.list[1];
+  return t.value.packages.list.find(p => p.id === 'transforming-lives' || p.id === 'transforming-life') || t.value.packages.list[4] || t.value.packages.list[0];
 });
 </script>
 

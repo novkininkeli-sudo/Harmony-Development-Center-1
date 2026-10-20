@@ -213,16 +213,16 @@ const routes = [
     component: () => import("../views/packages/index.vue"),
   },
   {
-    path: "/packages/a-phear-pi-phea",
-    alias: ["/packages/a-phear-pi-phea-kou-prengpret"],
+    path: "/packages/a-phear-pi-phea-kou-pren-pret",
+    alias: ["/packages/a-phear-pi-phea", "/packages/a-phear-pi-phea-kou-prengpret"],
     name: "PackageAPhearPiPhea",
-    component: () => import("../views/packages/MicroWeddingView.vue"),
+    component: () => import("../views/packages/APhearPiPheaView.vue"),
   },
   {
     path: "/packages/macro-wedding",
     alias: ["/packages/macro-weeding"],
     name: "PackageMacroWedding",
-    component: () => import("../views/packages/MicroWeddingView.vue"),
+    component: () => import("../views/packages/MacroWeddingView.vue"),
   },
   {
     path: "/packages/micro-wedding",
@@ -233,7 +233,7 @@ const routes = [
     path: "/packages/large-wedding",
     alias: ["/packages/large-weeding"],
     name: "PackageLargeWedding",
-    component: () => import("../views/packages/MicroWeddingView.vue"),
+    component: () => import("../views/packages/LargeWeddingView.vue"),
   },
   {
     path: "/packages/transforming-lives",
@@ -242,14 +242,15 @@ const routes = [
     component: () => import("../views/packages/TransformingLivesView.vue"),
   },
   {
+    path: "/packages/liberation-package",
+    alias: ["/packages/romdoh-khluon", "/packages/liberation"],
+    name: "PackageLiberation",
+    component: () => import("../views/packages/LiberationPackageView.vue"),
+  },
+  {
     path: "/packages/mean-sambok-tae-rongiea",
     alias: ["/packages/mean-sambok"],
     name: "PackageMeanSambok",
-    component: () => import("../views/packages/TransformingLivesView.vue"),
-  },
-  {
-    path: "/packages/romdoh-khluon",
-    name: "PackageRomdohKhluon",
     component: () => import("../views/packages/TransformingLivesView.vue"),
   },
   {
