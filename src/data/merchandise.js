@@ -1,14 +1,14 @@
-import logoPinImg from '../assets/images/products/logopin.webp';
-import penImg from '../assets/images/products/pen.webp';
+import logoPinImg from '../assets/images/products/KouPrenGPret (logopin).webp';
+import penImg from '../assets/images/products/KouPrenGPret (Pen).webp';
 import mugsImg from '../assets/images/products/KouPrenGPret (Couple & family mugs).webp';
 import braceletsImg from '../assets/images/products/KouPrenGPret (Couple bracelets).webp';
 import keychainImg from '../assets/images/products/KouPrenGPret (Keychain).webp';
-import notebookImg from '../assets/images/products/KouPrenGPret (Notebook).webp';
+import notebookImg from '../assets/images/products/KouPrenGPret (book).webp';
 import phoneCaseImg from '../assets/images/products/KouPrenGPret (Phone case).webp';
 import toteBagImg from '../assets/images/products/KouPrenGPret (Tote bag).webp';
 import waterbottleImg from '../assets/images/products/KouPrenGPret (Waterbottle).webp';
 import scarfImg from "../assets/images/products/KouPrenGPret (Women's scarf).webp";
-import tshirtsImg from '../assets/images/products/KouPrenGPret T-shirts).webp';
+import tshirtsImg from '../assets/images/products/KouPrenGPret (T-shirt).webp';
 
 export const merchandiseData = {
   km: {
