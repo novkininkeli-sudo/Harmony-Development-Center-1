@@ -207,20 +207,23 @@
             <span class="group-title-text">{{ lang === 'km' ? 'កញ្ចប់ផលិតផល' : 'Package Products' }}</span>
           </router-link>
           <div class="drawer-group-sublinks">
+            <router-link to="/packages/a-phear-pi-phea-kou-pren-pret" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? 'អាពាហ៍ពិពាហ៍គូព្រេងព្រឹទ្ធ' : 'A Phear PI Phea KouPrenGPret' }}</span>
+            </router-link>
+            <router-link to="/packages/macro-wedding" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? 'អាពាហ៍ពិពាហ៍ខ្នាតយក្ស' : 'Macro Wedding' }}</span>
+            </router-link>
             <router-link to="/packages/micro-wedding" class="drawer-sub-link" @click="onNavClick">
               <span>{{ lang === 'km' ? 'អាពាហ៍ពិពាហ៍បែបសន្សំសំចៃ' : 'Micro Wedding' }}</span>
             </router-link>
             <router-link to="/packages/large-wedding" class="drawer-sub-link" @click="onNavClick">
               <span>{{ lang === 'km' ? 'អាពាហ៍ពិពាហ៍ធំ' : 'Large Wedding' }}</span>
             </router-link>
-            <router-link to="/packages/macro-wedding" class="drawer-sub-link" @click="onNavClick">
-              <span>{{ lang === 'km' ? 'អាពាហ៍ពិពាហ៍ខ្នាតយក្ស' : 'Macro Wedding' }}</span>
+            <router-link to="/packages/transforming-lives" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? 'ផ្លាស់ប្ដូរជីវភាព' : 'Tranforming Lives' }}</span>
             </router-link>
-            <router-link to="/packages/mean-sambok-tae-rongiea" class="drawer-sub-link" @click="onNavClick">
-              <span>{{ lang === 'km' ? 'មានសម្បុកតែរងា' : 'Warm Nest Package' }}</span>
-            </router-link>
-            <router-link to="/packages/romdoh-khluon" class="drawer-sub-link" @click="onNavClick">
-              <span>{{ lang === 'km' ? 'រំដោះខ្លួន' : 'Liberation Package' }}</span>
+            <router-link to="/packages/liberation-package" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? 'រំដោះខ្លួនចេញពីភាពកំសាក' : 'Liberation Package' }}</span>
             </router-link>
           </div>
         </div>

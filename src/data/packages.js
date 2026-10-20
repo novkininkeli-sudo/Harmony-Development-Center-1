@@ -8,7 +8,7 @@ export const packagesData = {
       {
         "id": "a-phear-pi-phea",
         "number": "01",
-        "name": "A Phear PI Phea Kou PrenGPret (អាពាហ៍ពិពាហ៍ គូព្រេងព្រឹទ្ធ)",
+        "name": "A Phear PI Phea KouPrenGPret (អាពាហ៍ពិពាហ៍គូព្រេងព្រឹទ្ធ)",
         "price": "$3,500 - $7,500",
         "desc": "កញ្ចប់អាពាហ៍ពិពាហ៍ប្រពៃណីខ្មែរ រៀបចំតាមក្បួនខ្នាតគូព្រេងព្រឹទ្ធ ប្រកបដោយភាពថ្លៃថ្នូរ និងកក់ក្តៅ។",
         "image": microWeddingThumb,
@@ -23,7 +23,7 @@ export const packagesData = {
       {
         "id": "macro-wedding",
         "number": "02",
-        "name": "Macro Weeding (អាពាហ៍ពិពាហ៍ខ្នាតធំ)",
+        "name": "Macro Wedding (អាពាហ៍ពិពាហ៍ខ្នាតយក្ស)",
         "price": "$5,000 - $12,000",
         "desc": "កញ្ចប់មង្គលការខ្នាតធំទូលាយ សមស្របសម្រាប់ភ្ញៀវកិត្តិយសច្រើនកុះករ និងកម្មវិធីពេញទំហឹង។",
         "image": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80",
@@ -37,7 +37,7 @@ export const packagesData = {
       {
         "id": "micro-wedding",
         "number": "03",
-        "name": "Micro Wedding (អាពាហ៍ពិពាហ៍ខ្នាតតូច)",
+        "name": "Micro Wedding (អាពាហ៍ពិពាហ៍បែបសន្សំសំចៃ)",
         "price": "$2,999 - $5,999",
         "desc": "កញ្ចប់រៀបចំពិធីមង្គលការបែបឯកជន កក់ក្តៅ សន្សំសំចៃខ្ពស់ និងមានអត្ថន័យជ្រាលជ្រៅបំផុត។",
         "image": microWeddingThumb,
@@ -52,7 +52,7 @@ export const packagesData = {
       {
         "id": "large-wedding",
         "number": "04",
-        "name": "Large Weeding (អាពាហ៍ពិពាហ៍ទ្រង់ទ្រាយធំ)",
+        "name": "Large Wedding (អាពាហ៍ពិពាហ៍ធំ)",
         "price": "$8,000 - $20,000",
         "desc": "កញ្ចប់អាពាហ៍ពិពាហ៍ទ្រង់ទ្រាយធំពិសេស បែបអភិជន និងសេវាកម្មពេញលេញគ្រប់ជំហាន។",
         "image": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80",
@@ -64,9 +64,9 @@ export const packagesData = {
         ]
       },
       {
-        "id": "transforming-life",
+        "id": "transforming-lives",
         "number": "05",
-        "name": "Transforming Lives (ការផ្លាស់ប្តូរជីវិត)",
+        "name": "Transforming Lives (ផ្លាស់ប្ដូរជីវភាព)",
         "price": "$990 / វគ្គ",
         "desc": "វគ្គបណ្តុះបណ្តាលដកស្រង់ពិសោធន៍ជាក់ស្តែង ជួយរំដោះសក្តានុពល និងលុបបំបាត់របួសផ្លូវចិត្ត។",
         "image": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80",
@@ -78,8 +78,22 @@ export const packagesData = {
         ]
       },
       {
-        "id": "mean-sambok-tae-rongiea",
+        "id": "liberation-package",
         "number": "06",
+        "name": "Liberation Package (រំដោះខ្លួនចេញពីភាពកំសាក)",
+        "price": "$550 / វគ្គ",
+        "desc": "វគ្គព្យាបាលចិត្តសាស្ត្រ និងការរំដោះខ្លួនចេញពីទុក្ខព្រួយ ភាពកំសាក និងការឈឺចាប់ក្នុងអតីតកាល ដើម្បីស្វែងរកភាពក្លាហាន និងសេរីភាពពិតប្រាកដ។",
+        "image": "https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=600&q=80",
+        "features": [
+          "ការស្តាប់ដោយយកចិត្តទុកដាក់ និងមិនវិនិច្ឆ័យ (១ ទល់នឹង ១)",
+          "បច្ចេកទេសបំបែកភាពភ័យខ្លាច ការថប់បារម្ភ និងភាពកំសាក",
+          "ការកសាងទំនុកចិត្តលើខ្លួនឯង និងភាពឯករាជ្យផ្លូវចិត្ត",
+          "ផែនទីផ្លូវជីវិតថ្មី និងការតាមដានសុខភាពផ្លូវចិត្តជាប្រចាំ"
+        ]
+      },
+      {
+        "id": "mean-sambok-tae-rongiea",
+        "number": "07",
         "name": "មានសំបុកតែរងារ",
         "price": "$650 / វគ្គ",
         "desc": "វគ្គប្រឹក្សា និងស្តារភាពកក់ក្តៅក្នុងគ្រួសារ ជួយឱ្យប្តីប្រពន្ធរកឃើញស្នាមញញឹម និងការយល់ចិត្តគ្នាឡើងវិញ។",
@@ -89,20 +103,6 @@ export const packagesData = {
           "ការដោះស្រាយជម្លោះ និងការយល់ដឹងពីតម្រូវការអារម្មណ៍",
           "លំហាត់ស្តារទំនុកចិត្ត និងភាពស្និទ្ធស្នាលឡើងវិញ",
           "ផែនការកសាងសុភមង្គលយូរអង្វែង"
-        ]
-      },
-      {
-        "id": "romdoh-khluon",
-        "number": "07",
-        "name": "រំដោះខ្លួនចេញពីភាពកំសត់",
-        "price": "$550 / វគ្គ",
-        "desc": "វគ្គព្យាបាលចិត្តសាស្ត្រ និងការរំដោះខ្លួនចេញពីទុក្ខព្រួយ ភាពឯកោ និងការឈឺចាប់ក្នុងអតីតកាល។",
-        "image": "https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=600&q=80",
-        "features": [
-          "ការស្តាប់ដោយយកចិត្តទុកដាក់ និងមិនវិនិច្ឆ័យ",
-          "បច្ចេកទេសគ្រប់គ្រងស្ត្រេស និងការថប់បារម្ភ",
-          "ការបង្កើតទស្សនវិស័យជីវិតថ្មី និងភាពឯករាជ្យផ្លូវចិត្ត",
-          "ការតាមដានសុខភាពផ្លូវចិត្តជាប្រចាំ"
         ]
       },
       {
@@ -128,7 +128,7 @@ export const packagesData = {
       {
         "id": "a-phear-pi-phea",
         "number": "01",
-        "name": "A Phear PI Phea Kou PrenGPret",
+        "name": "A Phear PI Phea KouPrenGPret",
         "price": "$3,500 - $7,500",
         "desc": "Traditional Cambodian wedding curated under Kou PrenGPret cultural heritage guidelines.",
         "image": microWeddingThumb,
@@ -143,7 +143,7 @@ export const packagesData = {
       {
         "id": "macro-wedding",
         "number": "02",
-        "name": "Macro Weeding",
+        "name": "Macro Wedding",
         "price": "$5,000 - $12,000",
         "desc": "Expansive wedding celebration package for larger guest counts and comprehensive festivities.",
         "image": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80",
@@ -172,7 +172,7 @@ export const packagesData = {
       {
         "id": "large-wedding",
         "number": "04",
-        "name": "Large Weeding",
+        "name": "Large Wedding",
         "price": "$8,000 - $20,000",
         "desc": "Large-scale grand wedding package with comprehensive full-service event orchestration.",
         "image": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80",
@@ -184,7 +184,7 @@ export const packagesData = {
         ]
       },
       {
-        "id": "transforming-life",
+        "id": "transforming-lives",
         "number": "05",
         "name": "Transforming Lives",
         "price": "$990 / Course",
@@ -198,8 +198,22 @@ export const packagesData = {
         ]
       },
       {
-        "id": "mean-sambok-tae-rongiea",
+        "id": "liberation-package",
         "number": "06",
+        "name": "Liberation Package (Liberating Oneself from Fear)",
+        "price": "$550 / Course",
+        "desc": "Empowerment and psychological healing course to overcome fear, past scars, self-doubt, and despair.",
+        "image": "https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=600&q=80",
+        "features": [
+          "Empathetic, confidential 1-on-1 counseling sessions",
+          "Techniques for overcoming fear, anxiety, and timidity",
+          "Cultivating unwavering self-confidence and emotional independence",
+          "Ongoing psychological well-being check-ins and life design"
+        ]
+      },
+      {
+        "id": "mean-sambok-tae-rongiea",
+        "number": "07",
         "name": "មានសំបុកតែរងារ (Having a Nest but Feeling Cold)",
         "price": "$650 / Course",
         "desc": "Marital intimacy restoration and emotional reconnecting course to bring warmth back into the home.",
@@ -209,20 +223,6 @@ export const packagesData = {
           "Conflict resolution and understanding emotional languages",
           "Practical intimacy and trust rejuvenation exercises",
           "Long-term relationship harmony maintenance roadmap"
-        ]
-      },
-      {
-        "id": "romdoh-khluon",
-        "number": "07",
-        "name": "រំដោះខ្លួនចេញពីភាពកំសត់ (Liberating Oneself from Sorrow)",
-        "price": "$550 / Course",
-        "desc": "Empowerment and psychological healing course to overcome past heartbreak, loneliness, and despair.",
-        "image": "https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=600&q=80",
-        "features": [
-          "Empathetic, confidential counseling sessions",
-          "Stress, grief, and anxiety management techniques",
-          "Cultivating a positive mindset and emotional independence",
-          "Ongoing psychological well-being check-ins"
         ]
       },
       {

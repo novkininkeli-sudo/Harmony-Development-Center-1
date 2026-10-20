@@ -368,6 +368,11 @@ export const overviewData = {
           "image": "/images/team/member6.jpg"
         },
         {
+          "name": "លោកស្រី សារីបុត្រ ចរិយា",
+          "position": "ទីប្រឹក្សាច្បាប់",
+          "image": "/images/team/2.jpg"
+        },
+        {
           "name": "លោកជំទាវ ឌី រដ្ឋា",
           "position": "អគ្គនាយកប្រតិបត្តិ",
           "image": "/images/team/member3.jpg"
@@ -804,7 +809,11 @@ export const overviewData = {
           "position": "Secretary General",
           "image": "/images/team/member6.jpg"
         },
-
+        {
+          "name": "Mrs. SARYBOT CHAKRYA",
+          "position": "Legal Advisor",
+          "image": "/images/team/2.jpg"
+        },
         {
           "name": "H.E. DY RATHA",
           "position": "CEO",
