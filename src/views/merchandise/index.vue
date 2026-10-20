@@ -204,8 +204,8 @@ onUnmounted(() => {
 
 .merch-store-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  grid-template-columns: 1fr;
+  gap: 24px;
 }
 
 .merch-item-card {
@@ -226,22 +226,23 @@ onUnmounted(() => {
 
 .merch-img-box {
   position: relative;
-  aspect-ratio: 1 / 1;
   width: 100%;
   overflow: hidden;
   background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .merch-full-img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
   display: block;
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .merch-item-card:hover .merch-full-img {
-  transform: scale(1.04);
+  transform: scale(1.02);
 }
 
 .merch-name-tag {
@@ -455,15 +456,15 @@ onUnmounted(() => {
 
 @media (max-width: 900px) {
   .merch-store-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
 }
 
 @media (max-width: 600px) {
   .merch-store-grid {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 16px;
   }
   .close-btn {
     top: 8px;
