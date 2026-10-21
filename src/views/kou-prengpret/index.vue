@@ -17,19 +17,12 @@
 
       <!-- Quick Sub-navigation Cards -->
       <div class="content-box">
-        <div class="sub-nav-grid">
+        <div class="sub-nav-grid" style="grid-template-columns: 1fr;">
           <router-link to="/kou-prengpret/activities" class="sub-nav-card">
             <Activity size="22" class="card-ico" />
             <div class="card-info">
               <strong>H. សកម្មភាពគូព្រេងព្រឹទ្ធ</strong>
               <small>Kou PrenGPret Activities</small>
-            </div>
-          </router-link>
-          <router-link to="/kou-prengpret/members" class="sub-nav-card">
-            <Users size="22" class="card-ico" />
-            <div class="card-info">
-              <strong>I. បញ្ជីរាយនាម Senior/Junior</strong>
-              <small>Member Roster</small>
             </div>
           </router-link>
         </div>
@@ -58,69 +51,6 @@
               <span>{{ lang === 'km' ? 'ចូលរួមសកម្មភាព' : 'Join Activity' }}</span>
               <ArrowRight size="12" />
             </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section I: List of Kou PrenGPret (Senior and Junior) -->
-      <section id="members" class="content-box">
-        <div class="detail-header">
-          <Users size="20" class="header-icon" />
-          <h3>I. {{ t.kouPrenGPret.listTitle }}</h3>
-          <router-link to="/kou-prengpret/members" class="view-detail-link">
-            <span>{{ lang === 'km' ? 'មើលទំព័រដាច់ដោយឡែក' : 'View Page' }} &rarr;</span>
-          </router-link>
-        </div>
-
-        <!-- 1. Senior Kou PrenGPret -->
-        <div class="roster-sub-section">
-          <div class="roster-badge-title">
-            <Award size="16" />
-            <h4>1. Senior Kou PrenGPret (គូព្រេងព្រឹទ្ធ ជំនាន់រៀមច្បង)</h4>
-          </div>
-          <div class="roster-table-wrap">
-            <table class="roster-table">
-              <thead>
-                <tr>
-                  <th>{{ lang === 'km' ? 'ជំនាន់' : 'Cohort' }}</th>
-                  <th>{{ lang === 'km' ? 'ចំនួនសមាជិក' : 'Members' }}</th>
-                  <th>{{ lang === 'km' ? 'លក្ខណៈពិសេស' : 'Highlights' }}</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="(sen, idx) in t.kouPrenGPret.senior" :key="idx">
-                  <td class="cohort-name"><strong>{{ sen.name }}</strong></td>
-                  <td><span class="count-tag">{{ sen.count }}</span></td>
-                  <td class="highlight-cell">{{ sen.highlight }}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- 2. Junior Kou PrenGPret -->
-        <div class="roster-sub-section" style="margin-top: 24px;">
-          <div class="roster-badge-title junior-badge">
-            <Sparkles size="16" />
-            <h4>2. Junior Kou PrenGPret (គូព្រេងព្រឹទ្ធ យុវវ័យ)</h4>
-          </div>
-          <div class="roster-table-wrap">
-            <table class="roster-table">
-              <thead>
-                <tr>
-                  <th>{{ lang === 'km' ? 'ជំនាន់' : 'Cohort' }}</th>
-                  <th>{{ lang === 'km' ? 'ចំនួនសមាជិក' : 'Members' }}</th>
-                  <th>{{ lang === 'km' ? 'លក្ខណៈពិសេស' : 'Highlights' }}</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="(jun, idx) in t.kouPrenGPret.junior" :key="idx">
-                  <td class="cohort-name"><strong>{{ jun.name }}</strong></td>
-                  <td><span class="count-tag junior-tag">{{ jun.count }}</span></td>
-                  <td class="highlight-cell">{{ jun.highlight }}</td>
-                </tr>
-              </tbody>
-            </table>
           </div>
         </div>
       </section>

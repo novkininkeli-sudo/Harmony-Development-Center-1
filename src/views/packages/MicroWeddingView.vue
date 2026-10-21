@@ -20,10 +20,13 @@
             <span>{{ lang === 'km' ? 'កញ្ចប់អាពាហ៍ពិពាហ៍ និងការរៀបចំជីវិតគូ' : 'MARRIAGE ADVENTURE & WEDDING' }}</span>
           </div>
           <h1 class="package-title">
-            {{ lang === 'km' ? '១. អាពាហ៍ពិពាហ៍បែបផ្សងព្រេង (Micro Wedding & Marriage Adventure)' : '1. Micro Wedding & Marriage Adventure Course' }}
+            {{ lang === 'km' ? 'មង្គលការខ្នាតតូចបំផុត (Micro Wedding)' : 'Micro Wedding' }}
           </h1>
           <p class="package-subtitle">
-            {{ lang === 'km' ? 'កញ្ចប់អាពាហ៍ពិពាហ៍ខ្នាតតូចបែបឯកជន កក់ក្តៅ សន្សំសំចៃ រួមជាមួយវគ្គបណ្តុះបណ្តាលត្រៀមជីវិតគូប្រកបដោយចីរភាព' : 'An intimate, deeply meaningful wedding ceremony coupled with comprehensive marital life preparation' }}
+            {{ lang === 'km' 
+              ? 'មង្គលការខ្នាតតូចបំផុត (Micro Wedding): ពិធីមង្គលការដែលមានទំហំតូចខ្លាំង ជាទូទៅមានភ្ញៀវចូលរួមប្រហែលពី ១០ ទៅ ៥០ នាក់ ដោយអាស្រ័យលើចំណង់ចំណូលចិត្ត និងការសម្រេចចិត្តរបស់គូស្វាមីភរិយា។' 
+              : 'Micro Wedding: A very small wedding, often with around 10–50 guests, depending on the couple’s preferences.' 
+            }}
           </p>
           <div class="gold-divider"></div>
         </header>

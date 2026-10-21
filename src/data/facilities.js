@@ -1,9 +1,7 @@
 import kohSlaketThumb from '../assets/images/korsala/DJI_0048.webp';
 import poolThumb from '../assets/images/swimm/select Swimming pool1.webp';
 import hallThumb from '../assets/images/hall/IMG_1277.webp';
-import cafeThumb from '../assets/images/cafe/Select.webp';
 import studioThumb from '../assets/images/studio/studio1.webp';
-import lvengChanThumb from '../assets/images/lvengchan/DSC09604 copy.webp';
 import accommodationThumb from '../assets/images/8-Accoommendation/Khmer House/82.webp';
 import restaurantThumb from '../assets/images/resturant/DJI_0538.webp';
 
@@ -17,118 +15,102 @@ export const facilitiesData = {
         "name": "Koh Slaket Studios",
         "nameKh": "កោះស្លាកែត ស្ទូឌីយោ",
         "image": kohSlaketThumb,
+        "route": "/facilities/koh-slaket",
         "desc": "ស្ទូឌីយោផលិតមាតិកា វីដេអូបង្រៀន និងកម្មវិធីផ្សាយផ្ទាល់បំពាក់ឧបករណ៍ស្តង់ដារ 4K។"
       },
       {
         "id": 2,
-        "name": "Wellness Center",
-        "nameKh": "មជ្ឈមណ្ឌលសុខុមាលភាព (Wellness)",
+        "name": "Swimming Pool & Gym",
+        "nameKh": "អាងហែលទឹក និងក្លឹបហាត់ប្រាណ",
         "image": poolThumb,
-        "desc": "មជ្ឈមណ្ឌលថែទាំសុខភាព និងសុខុមាលភាព រួមមានអាងហែលទឹក ក្លឹបហាត់ប្រាណ និងកម្មវិធីស្តារថាមពលជីវិត។"
+        "route": "/facilities/wellness/swimming-pool",
+        "desc": "មជ្ឈមណ្ឌលថែទាំសុខភាព រួមមានអាងហែលទឹក ក្លឹបហាត់ប្រាណ និងកម្មវិធីស្តារថាមពលជីវិត។"
       },
       {
         "id": 3,
-        "name": "Restaurant",
-        "nameKh": "ភោជនីយដ្ឋាន HDC",
+        "name": "Restaurant & Café",
+        "nameKh": "ភោជនីយដ្ឋាន និងហាងកាហ្វេ",
         "image": restaurantThumb,
-        "desc": "បម្រើអាហារសុខភាព ម្ហូបខ្មែរ និងអន្តរជាតិរៀបចំដោយចុងភៅជំនាញ។"
+        "route": "/facilities/restaurant-cafe",
+        "desc": "ហាងកាហ្វេឌឺហ្សរ ភោជនីយដ្ឋានស្រះឈូក កំពីងពួយលើ-ក្រោម ទីលានបុកល័ក្ខ និងម៉ាត C&C។"
       },
       {
         "id": 4,
         "name": "Meeting Hall",
         "nameKh": "សាលប្រជុំ និងសិក្ខាសាលា",
         "image": hallThumb,
+        "route": "/facilities/meeting-hall",
         "desc": "សាលសន្និសីទចំណុះពី ៥០ ដល់ ៣០០ នាក់ បំពាក់ប្រព័ន្ធសំឡេង និងអេក្រង់ LED ទំនើប។"
       },
       {
         "id": 5,
-        "name": "Café",
-        "nameKh": "ហាងកាហ្វេ HDC Lounge",
-        "image": cafeThumb,
-        "desc": "កន្លែងជួបជជែក កម្សាន្ត ពិសាកាហ្វេ និងអានសៀវភៅក្នុងបរិយាកាសស្រស់ស្រាយ។"
-      },
-      {
-        "id": 6,
         "name": "Recording Studios",
-        "nameKh": "ស្ទូឌីយោថតសំឡេង និងផតខាស់",
+        "nameKh": "បន្ទប់ថតសម្លេង",
         "image": studioThumb,
+        "route": "/facilities/recording-studios",
         "desc": "បន្ទប់បិទសំឡេងស្តង់ដារសម្រាប់ថតសំឡេង ផតខាស់ និងស្ប៉តពាណិជ្ជកម្ម។"
       },
       {
-        "id": 7,
-        "name": "ផ្ទះល្វែងច័ន្ទ (Lveng Chan House)",
-        "nameKh": "ផ្ទះល្វែងច័ន្ទ វីឡាសហគមន៍",
-        "image": lvengChanThumb,
-        "desc": "កន្លែងរស់នៅ និងស្នាក់នៅរួមបែបគ្រួសារសម្រាប់សមាជិកចូលរួមវគ្គបណ្តុះបណ្តាលស្នាក់នៅ។"
-      },
-      {
-        "id": 8,
+        "id": 6,
         "name": "Accommodation",
-        "nameKh": "បន្ទប់ស្នាក់នៅលំដាប់ VIP",
+        "nameKh": "ការស្នាក់នៅ (Accommodation)",
         "image": accommodationThumb,
-        "desc": "បន្ទប់ស្នាក់នៅប្រណីត បំពាក់គ្រឿងសង្ហារិមពេញលេញ សម្រាប់វាគ្មិន និងសិក្ខាកាមឆ្ងាយ។"
+        "route": "/accommodation",
+        "desc": "វីឡាប្រណីតចម្រុះរចនាបថ៖ ផ្ទះខ្មែរ ផ្ទះលង្វែក ផ្ទះឈីក ផ្ទះជប៉ុន និងផ្ទះបារាំង។"
       }
     ]
   },
   "en": {
     "title": "HDC Facilities",
-    "subtitle": "A world-class sanctuary equipped for learning, creation, relaxation, and retreat.",
+    "subtitle": "A world-class sanctuary equipped for learning, creation, dining, and retreat.",
     "list": [
       {
         "id": 1,
         "name": "Koh Slaket Studios",
-        "nameKh": "Koh Slaket Studios",
+        "nameKh": "កោះស្លាកែត ស្ទូឌីយោ",
         "image": kohSlaketThumb,
+        "route": "/facilities/koh-slaket",
         "desc": "4K ultra-high definition broadcast and content creation studio with full lighting rigs."
       },
       {
         "id": 2,
-        "name": "Wellness Center",
-        "nameKh": "Wellness Center",
+        "name": "Swimming Pool & Gym",
+        "nameKh": "អាងហែលទឹក និងក្លឹបហាត់ប្រាណ",
         "image": poolThumb,
-        "desc": "Comprehensive health and wellness facilities including swimming pool, fitness gym, and restorative programs."
+        "route": "/facilities/wellness/swimming-pool",
+        "desc": "Comprehensive wellness facilities including swimming pool, fitness gym, and restorative programs."
       },
       {
         "id": 3,
-        "name": "Restaurant",
-        "nameKh": "HDC Fine Dining Restaurant",
+        "name": "Restaurant & Café",
+        "nameKh": "ភោជនីយដ្ឋាន និងហាងកាហ្វេ",
         "image": restaurantThumb,
-        "desc": "Nutritious gourmet cuisine offering authentic Khmer and continental menus."
+        "route": "/facilities/restaurant-cafe",
+        "desc": "The Shore Café, The Lotus Pond, Komping Pouy pavilions, Tilean Bokleak, and C&C Mart."
       },
       {
         "id": 4,
         "name": "Meeting Hall",
-        "nameKh": "Auditorium & Meeting Hall",
+        "nameKh": "សាលប្រជុំ",
         "image": hallThumb,
+        "route": "/facilities/meeting-hall",
         "desc": "Versatile 50 to 300-seat conference halls with acoustic engineering and LED video walls."
       },
       {
         "id": 5,
-        "name": "Café",
-        "nameKh": "HDC Executive Café",
-        "image": cafeThumb,
-        "desc": "Artisanal coffee, peaceful reading nooks, and informal conversation lounges."
+        "name": "Recording Studios",
+        "nameKh": "បន្ទប់ថតសម្លេង",
+        "image": studioThumb,
+        "route": "/facilities/recording-studios",
+        "desc": "Soundproofed vocal booths and podcast recording suites for professional audio production."
       },
       {
         "id": 6,
-        "name": "Recording Studios",
-        "nameKh": "Audio & Podcast Studios",
-        "image": studioThumb,
-        "desc": "Soundproofed vocal booths and podcast recording suites for multimedia production."
-      },
-      {
-        "id": 7,
-        "name": "Lveng Chan House",
-        "nameKh": "ផ្ទះល្វែងច័ន្ទ (Lveng Chan House)",
-        "image": lvengChanThumb,
-        "desc": "Comfortable residential townhouses designed for cohort retreats and community living."
-      },
-      {
-        "id": 8,
         "name": "Accommodation",
-        "nameKh": "VIP Executive Suites",
+        "nameKh": "ការស្នាក់នៅ",
         "image": accommodationThumb,
-        "desc": "Fully-appointed guest suites for visiting international faculty, guests, and retreat participants."
+        "route": "/accommodation",
+        "desc": "Boutique villas: The Khmer House, Longvek House, Chic House, Japanese House, and French House."
       }
     ]
   }

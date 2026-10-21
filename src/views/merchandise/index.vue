@@ -53,8 +53,8 @@
           <h5>{{ lang === 'km' ? 'សេវាដឹកជញ្ជូន និងការទទួលទំនិញ' : 'Delivery & Pickup Information' }}</h5>
           <p>
             {{ lang === 'km'
-              ? 'HDC ផ្តល់សេវាដឹកជញ្ជូនរហ័សទូទាំង ២៥ រាជធានី-ខេត្ត ឬអាចមកទទួលផ្ទាល់នៅទីស្នាក់ការកោះស្លាកែត និងផ្ទះល្វែងច័ន្ទ។'
-              : 'Express delivery nationwide across Cambodia, or pick up directly at HDC Koh Slaket & Chann Flats campuses.'
+              ? 'HDC ផ្តល់សេវាដឹកជញ្ជូនរហ័សទូទាំង ២៥ រាជធានី-ខេត្ត ឬអាចមកទទួលផ្ទាល់នៅទីស្នាក់ការកោះស្លាកែត និងការស្នាក់នៅ HDC Accommodation។'
+              : 'Express delivery nationwide across Cambodia, or pick up directly at HDC Koh Slaket & HDC Accommodation campuses.'
             }}
           </p>
         </div>

@@ -20,12 +20,12 @@
             <span>{{ lang === 'km' ? 'កញ្ចប់អាពាហ៍ពិពាហ៍ប្រពៃណីខ្មែរពិតប្រាកដ' : 'TRADITIONAL KHMER HERITAGE WEDDING' }}</span>
           </div>
           <h1 class="package-title">
-            {{ lang === 'km' ? 'អាពាហ៍ពិពាហ៍ គូព្រេងព្រឹទ្ធ (A Phear PI Phea KouPrenGPret)' : 'A Phear PI Phea KouPrenGPret Wedding Package' }}
+            {{ lang === 'km' ? 'មង្គលការខ្នាតតូចគូព្រេងព្រឹទ្ធ (Small Wedding)' : 'Small Wedding (Kou PrenGPret)' }}
           </h1>
           <p class="package-subtitle">
             {{ lang === 'km' 
-              ? 'កញ្ចប់រៀបចំពិធីមង្គលការប្រពៃណីខ្មែរពេញលេញ ថែរក្សាកេរដំណែលវប្បធម៌ដូនតាប្រកបដោយភាពថ្លៃថ្នូរ និងកក់ក្តៅ រួមជាមួយការប្រឹក្សាត្រៀមជីវិតគូ' 
-              : 'Authentic traditional Cambodian wedding celebration curated under Kou PrenGPret cultural heritage guidelines, blending sacred customs with pre-marital mentorship.' 
+              ? 'មង្គលការខ្នាតតូច (Small Wedding): ពិធីមង្គលការដែលមានចំនួនភ្ញៀវចូលរួមមានកម្រិត ឬតិចជាងពិធីមង្គលការធម្មតា។ រៀបចំតាមក្បួនខ្នាតគូព្រេងព្រឹទ្ធ ប្រកបដោយភាពថ្លៃថ្នូរ និងកក់ក្តៅ។' 
+              : 'Small Wedding: A wedding with a limited number of guests. Curated under traditional Kou PrenGPret cultural heritage guidelines.' 
             }}
           </p>
           <div class="gold-divider"></div>

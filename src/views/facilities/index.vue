@@ -22,21 +22,21 @@
             <Building size="18" class="card-ico" />
             <div class="card-info">
               <strong>1. Koh Slaket</strong>
-              <small>{{ lang === 'km' ? 'កោះស្លាកែត ស្ទូឌីយោ' : 'Eco Campus & Retreat' }}</small>
+              <small>{{ lang === 'km' ? 'កោះស្លាកែត ស្ទូឌីយោ' : 'Koh Slaket Studios' }}</small>
             </div>
           </router-link>
-          <router-link to="/facilities/wellness" class="sub-nav-card">
+          <router-link to="/facilities/wellness/swimming-pool" class="sub-nav-card">
             <Activity size="18" class="card-ico" />
             <div class="card-info">
-              <strong>2. Wellness</strong>
-              <small>{{ lang === 'km' ? 'សុខុមាលភាព & Gym' : 'Wellness & Pool' }}</small>
+              <strong>2. Pool & Gym</strong>
+              <small>{{ lang === 'km' ? 'អាងហែលទឹក & Gym' : 'Swimming Pool & Gym' }}</small>
             </div>
           </router-link>
-          <router-link to="/facilities/restaurant" class="sub-nav-card">
+          <router-link to="/facilities/restaurant-cafe" class="sub-nav-card">
             <Utensils size="18" class="card-ico" />
             <div class="card-info">
-              <strong>3. Restaurant</strong>
-              <small>{{ lang === 'km' ? 'ភោជនីយដ្ឋាន HDC' : 'Fine Dining & Banquet' }}</small>
+              <strong>3. Restaurant & Café</strong>
+              <small>{{ lang === 'km' ? 'ភោជនីយដ្ឋាន & កាហ្វេ' : 'Dining & Cafés' }}</small>
             </div>
           </router-link>
           <router-link to="/facilities/meeting-hall" class="sub-nav-card">
@@ -46,38 +46,24 @@
               <small>{{ lang === 'km' ? 'សាលប្រជុំធំ' : 'Grand Conference Halls' }}</small>
             </div>
           </router-link>
-          <router-link to="/facilities/cafe" class="sub-nav-card">
-            <Coffee size="18" class="card-ico" />
-            <div class="card-info">
-              <strong>5. Café</strong>
-              <small>{{ lang === 'km' ? 'កាហ្វេ HDC' : 'Garden Coffee & Lounge' }}</small>
-            </div>
-          </router-link>
           <router-link to="/facilities/recording-studios" class="sub-nav-card">
             <Mic size="18" class="card-ico" />
             <div class="card-info">
-              <strong>6. Studios</strong>
-              <small>{{ lang === 'km' ? 'ស្ទូឌីយោថតសំឡេង' : 'Media & Podcast Studios' }}</small>
+              <strong>5. Recording Studios</strong>
+              <small>{{ lang === 'km' ? 'បន្ទប់ថតសម្លេង' : 'Recording & Media Studios' }}</small>
             </div>
           </router-link>
-          <router-link to="/facilities/chann-flats" class="sub-nav-card">
-            <HomeIcon size="18" class="card-ico" />
-            <div class="card-info">
-              <strong>7. Chann Flats</strong>
-              <small>{{ lang === 'km' ? 'ផ្ទះល្វែងច័ន្ទ' : 'Modern Living Spaces' }}</small>
-            </div>
-          </router-link>
-          <router-link to="/facilities/accommodation" class="sub-nav-card">
+          <router-link to="/accommodation" class="sub-nav-card">
             <BedDouble size="18" class="card-ico" />
             <div class="card-info">
-              <strong>8. Accommodation</strong>
-              <small>កន្លែងស្នាក់នៅ VIP</small>
+              <strong>6. Accommodation</strong>
+              <small>{{ lang === 'km' ? 'ការស្នាក់នៅ VIP' : 'Retreat Villas & Suites' }}</small>
             </div>
           </router-link>
         </div>
       </div>
 
-      <!-- Facilities 8-Card Grid -->
+      <!-- Facilities Card Grid -->
       <div class="content-box">
         <div class="facilities-grid">
           <div v-for="facility in t.facilities.list" :key="facility.id" class="facility-card">
@@ -90,7 +76,7 @@
               <h3 class="fac-en-title">{{ facility.name }}</h3>
               <p class="fac-desc">{{ facility.desc }}</p>
               <div class="fac-actions">
-                <router-link :to="getFacilityRoute(facility.id)" class="fac-detail-link">
+                <router-link :to="getFacilityRoute(facility)" class="fac-detail-link">
                   {{ lang === 'km' ? 'ព័ត៌មានលម្អិត' : 'Details' }} &rarr;
                 </router-link>
                 <button @click="openInquiryModal({ title: facility.name + ' (' + facility.nameKh + ')', type: 'facilities' })" class="fac-book-btn">
@@ -111,22 +97,21 @@
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { Building, Activity, Utensils, Users, Coffee, Mic, Home as HomeIcon, BedDouble } from 'lucide-vue-next';
+import { Building, Activity, Utensils, Users, Coffee, Mic, BedDouble } from 'lucide-vue-next';
 
 const { t, lang, openInquiryModal } = useLanguage();
 
-const getFacilityRoute = (id) => {
+const getFacilityRoute = (facility) => {
+  if (facility.route) return facility.route;
   const routes = {
     1: '/facilities/koh-slaket',
-    2: '/facilities/wellness',
-    3: '/facilities/restaurant',
+    2: '/facilities/wellness/swimming-pool',
+    3: '/facilities/restaurant-cafe',
     4: '/facilities/meeting-hall',
-    5: '/facilities/cafe',
-    6: '/facilities/recording-studios',
-    7: '/facilities/chann-flats',
-    8: '/facilities/accommodation',
+    5: '/facilities/recording-studios',
+    6: '/accommodation',
   };
-  return routes[id] || '/facilities';
+  return routes[facility.id] || '/facilities';
 };
 </script>
 

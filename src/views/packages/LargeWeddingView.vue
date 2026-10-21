@@ -20,12 +20,12 @@
             <span>{{ lang === 'km' ? 'មង្គលការបែបអភិជន និងប្រណីតភាព' : 'PRESTIGE & LUXURY GRAND WEDDING' }}</span>
           </div>
           <h1 class="package-title">
-            {{ lang === 'km' ? 'អាពាហ៍ពិពាហ៍ធំ (Large Wedding Prestige Package)' : 'Large Wedding Prestige Package' }}
+            {{ lang === 'km' ? 'មង្គលការខ្នាតធំ (Large-scale Wedding)' : 'Large-scale Wedding' }}
           </h1>
           <p class="package-subtitle">
             {{ lang === 'km' 
-              ? 'កញ្ចប់អាពាហ៍ពិពាហ៍ទ្រង់ទ្រាយធំពិសេស បែបអភិជន និងសេវាកម្មពេញលេញគ្រប់ជំហាន ទាំងពេលព្រឹក និងពេលល្ងាច រៀបចំឡើងសម្រាប់គ្រួសារដែលផ្តល់តម្លៃខ្ពស់លើភាពល្អឥតខ្ចោះ' 
-              : 'An aristocratic, luxury full-service wedding celebration curated for distinguished families with bespoke styling, gourmet dining, and master protocol management.' 
+              ? 'មង្គលការខ្នាតធំ គឺជាពិធីមង្គលការដែលរៀបចំឡើងក្នុងទ្រង់ទ្រាយធំ ដោយមានភ្ញៀវចូលរួមច្រើន និងតម្រូវឱ្យមានការរៀបចំ ការសម្របសម្រួល និងការចំណាយថវិកាច្រើន។ ពិធីនេះអាចរួមមានពិធីប្រពៃណីខ្មែរជាច្រើន ដូចជា ការរៀបតែងលម្អដ៏ស្រស់ស្អាត ការប្រគំតន្ត្រី ការកម្សាន្ត និងពិធីទទួលភ្ញៀវជាដើម។' 
+              : 'A Large-Scale Wedding is a wedding ceremony organized on a grand scale, usually involving a large number of guests, extensive arrangements, and a substantial budget. It may include multiple traditional ceremonies, elaborate decorations, entertainment, and a large reception.' 
             }}
           </p>
           <div class="gold-divider"></div>

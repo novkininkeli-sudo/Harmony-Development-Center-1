@@ -84,10 +84,10 @@
               <span>{{ lang === 'km' ? 'គោលបំណង' : 'Purpose' }}</span>
             </router-link>
             <router-link to="/overview/vmg" class="drawer-sub-link" @click="onNavClick">
-              <span>{{ lang === 'km' ? 'VMG' : 'VMG' }}</span>
+              <span>{{ lang === 'km' ? 'ចក្ខុវិស័យ បេសកកម្ម គោលដៅ' : 'VMG' }}</span>
             </router-link>
             <router-link to="/overview/csr" class="drawer-sub-link" @click="onNavClick">
-              <span>{{ lang === 'km' ? 'CSR' : 'CSR' }}</span>
+              <span>{{ lang === 'km' ? 'ទំនួលខុសត្រូវសង្គមរបស់អាជីវកម្ម' : 'CSR' }}</span>
             </router-link>
             <router-link to="/overview/core-values" class="drawer-sub-link" @click="onNavClick">
               <span>{{ lang === 'km' ? 'គុណតម្លៃស្នូល' : 'Core Values' }}</span>
@@ -131,7 +131,7 @@
           </router-link>
           <div class="drawer-group-sublinks">
             <router-link to="/services/coaching-counselling" class="drawer-sub-link" @click="onNavClick">
-              <span>{{ lang === 'km' ? 'ការណែនាំ និងការប្រឹក្សា' : 'Guidance & Counselling' }}</span>
+              <span>{{ lang === 'km' ? 'ការបណ្តុះបណ្តាល និងការប្រឹក្សា' : 'Coaching & Counselling' }}</span>
             </router-link>
             <router-link to="/services/capacity-building" class="drawer-sub-link" @click="onNavClick">
               <span>{{ lang === 'km' ? 'ការកសាងសមត្ថភាព និងការអប់រំ' : 'Capacity Building & Education' }}</span>
@@ -140,7 +140,7 @@
               <span>{{ lang === 'km' ? 'ការជ្រើសរើសបុគ្គលិក និងអភិវឌ្ឍ' : 'Recruitment & Talent Development' }}</span>
             </router-link>
             <router-link to="/services/matchmaking" class="drawer-sub-link" @click="onNavClick">
-              <span>{{ lang === 'km' ? 'ការផ្គូផ្គង និងការរៀបចំខ្លួន' : 'Matchmaking & Relationship Preparation' }}</span>
+              <span>{{ lang === 'km' ? 'ការត្រៀមខ្លួនសម្រាប់ការទំនាក់ទំនង' : 'Matchmaking & Relationship Preparation ' }}</span>
             </router-link>
             <router-link to="/services/networking-events" class="drawer-sub-link" @click="onNavClick">
               <span>{{ lang === 'km' ? 'បណ្ដាញទំនាក់ទំនង និងព្រឹត្តិការណ៍' : 'Networking & Events' }}</span>
@@ -175,29 +175,61 @@
           </router-link>
           <div class="drawer-group-sublinks">
             <router-link to="/facilities/koh-slaket" class="drawer-sub-link" @click="onNavClick">
-              <span>{{ lang === 'km' ? 'កោះស្លាកែត សូឌីយ៉ា' : 'Koh Slaket Sodia' }}</span>
+              <span>{{ lang === 'km' ? 'កោះស្លាកែត ស្ទូឌីយោ' : 'Koh Slaket Studios' }}</span>
             </router-link>
             <router-link to="/facilities/wellness/swimming-pool" class="drawer-sub-link" @click="onNavClick">
               <span>{{ lang === 'km' ? 'អាងហែលទឹក និងក្លឹបហាត់ប្រាណ' : 'Swimming Pool & Gym' }}</span>
             </router-link>
-            <router-link to="/facilities/restaurant" class="drawer-sub-link" @click="onNavClick">
-              <span>{{ lang === 'km' ? 'ភោជនីយដ្ឋាន' : 'Restaurant' }}</span>
+            <router-link to="/facilities/restaurant-cafe/the-shore-cafe" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? '. The Shore Café ហាងកាហ្វេឌឺហ្សរ' : '. The Shore Café' }}</span>
+            </router-link>
+            <router-link to="/facilities/restaurant-cafe/lotus-pond" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? '. The Lotus Pond ភោជនីយដ្ឋានស្រះឈូក' : '. The Lotus Pond Restaurant' }}</span>
+            </router-link>
+            <router-link to="/facilities/restaurant-cafe/komping-pouy-ler" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? '. Komping Pouy Ler ភោជនីយដ្ឋានកំពីងពួយលើ' : '. Komping Pouy Ler' }}</span>
+            </router-link>
+            <router-link to="/facilities/restaurant-cafe/komping-pouy-krom" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? '. Komping Pouy Krom ភោជនីយដ្ឋានកំពីងពួយក្រោម' : '. Komping Pouy Krom' }}</span>
+            </router-link>
+            <router-link to="/facilities/restaurant-cafe/tilean-bokleak" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? '. Tilean Bokleak ទីលានបុកល័ក្ខ' : '. Tilean Bokleak' }}</span>
+            </router-link>
+            <router-link to="/facilities/restaurant-cafe/cc-mart" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? '. C&C Mart ម៉ាត C&C' : '. C&C Mart' }}</span>
             </router-link>
             <router-link to="/facilities/meeting-hall" class="drawer-sub-link" @click="onNavClick">
               <span>{{ lang === 'km' ? 'សាលប្រជុំ' : 'Meeting Hall' }}</span>
             </router-link>
             <router-link to="/facilities/recording-studios" class="drawer-sub-link" @click="onNavClick">
-              <span>{{ lang === 'km' ? 'រោងភាពយន្ត' : 'Cinema' }}</span>
+              <span>{{ lang === 'km' ? 'បន្ទប់ថតសម្លេង' : 'Recording Studios' }}</span>
             </router-link>
           </div>
         </div>
 
-        <!-- 6. Lveng Chan House -->
-        <div v-show="matchesSection('facilities') || matchesSection('lveng-chan')" class="drawer-direct-group">
-          <router-link to="/facilities/lveng-chan-house" class="drawer-group-head" @click="onNavClick">
-            <Home size="15" class="item-icon gold" />
-            <span class="group-title-text">{{ lang === 'km' ? 'ផ្ទះល្វែងចន្ទ' : 'Lveng Chan House' }}</span>
+        <!-- 6. Accommodation (Replacing Lveng Chan House) -->
+        <div v-show="matchesSection('accommodation') || matchesSection('facilities')" class="drawer-direct-group">
+          <router-link to="/accommodation" class="drawer-group-head" @click="onNavClick">
+            <BedDouble size="15" class="item-icon gold" />
+            <span class="group-title-text">{{ lang === 'km' ? 'ការស្នាក់នៅ' : 'Accommodation' }}</span>
           </router-link>
+          <div class="drawer-group-sublinks">
+            <router-link to="/accommodation/khmer-house" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? '.  ផ្ទះខ្មែរ' : '. The Khmer House' }}</span>
+            </router-link>
+            <router-link to="/accommodation/longvek-house" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? '. ផ្ទះលង្វែក' : '. The Longvek House' }}</span>
+            </router-link>
+            <router-link to="/accommodation/chic-house" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? '. ផ្ទះឈីក' : '. The Chic House' }}</span>
+            </router-link>
+            <router-link to="/accommodation/japanese-house" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? '. ផ្ទះជប៉ុន' : '. The Japanese House' }}</span>
+            </router-link>
+            <router-link to="/accommodation/french-house" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? '. ផ្ទះបារាំង' : '. The French House' }}</span>
+            </router-link>
+          </div>
         </div>
 
         <!-- 7. Package Product -->
@@ -207,23 +239,23 @@
             <span class="group-title-text">{{ lang === 'km' ? 'កញ្ចប់ផលិតផល' : 'Package Products' }}</span>
           </router-link>
           <div class="drawer-group-sublinks">
-            <router-link to="/packages/a-phear-pi-phea-kou-pren-pret" class="drawer-sub-link" @click="onNavClick">
-              <span>{{ lang === 'km' ? 'អាពាហ៍ពិពាហ៍គូព្រេងព្រឹទ្ធ' : 'A Phear PI Phea KouPrenGPret' }}</span>
-            </router-link>
-            <router-link to="/packages/macro-wedding" class="drawer-sub-link" @click="onNavClick">
-              <span>{{ lang === 'km' ? 'អាពាហ៍ពិពាហ៍ខ្នាតយក្ស' : 'Macro Wedding' }}</span>
-            </router-link>
             <router-link to="/packages/micro-wedding" class="drawer-sub-link" @click="onNavClick">
-              <span>{{ lang === 'km' ? 'អាពាហ៍ពិពាហ៍បែបសន្សំសំចៃ' : 'Micro Wedding' }}</span>
+              <span>{{ lang === 'km' ? 'មង្គលការខ្នាតតូចបំផុត' : 'Micro Wedding' }}</span>
+            </router-link>
+            <router-link to="/packages/a-phear-pi-phea-kou-pren-pret" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? 'មង្គលការខ្នាតតូចគូព្រេងព្រឹទ្ធ' : 'Small Wedding' }}</span>
             </router-link>
             <router-link to="/packages/large-wedding" class="drawer-sub-link" @click="onNavClick">
-              <span>{{ lang === 'km' ? 'អាពាហ៍ពិពាហ៍ធំ' : 'Large Wedding' }}</span>
+              <span>{{ lang === 'km' ? 'មង្គលការខ្នាតធំ' : 'Large-scale Wedding' }}</span>
             </router-link>
-            <router-link to="/packages/transforming-lives" class="drawer-sub-link" @click="onNavClick">
-              <span>{{ lang === 'km' ? 'ផ្លាស់ប្ដូរជីវភាព' : 'Tranforming Lives' }}</span>
+            <router-link to="/packages/macro-wedding" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? 'មង្គលការអធិកអធមគូព្រេងព្រឹទ្ធ' : 'Grand Wedding' }}</span>
+            </router-link>
+            <router-link to="/packages/mean-sambok-tae-rongiea" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? 'មានសំបុកតែរងារ' : 'Having a nest, but feeling cold.' }}</span>
             </router-link>
             <router-link to="/packages/liberation-package" class="drawer-sub-link" @click="onNavClick">
-              <span>{{ lang === 'km' ? 'រំដោះខ្លួនចេញពីភាពកំសាក' : 'Liberation Package' }}</span>
+              <span>{{ lang === 'km' ? 'រំដោះខ្លួនចេញពីភាពកំសាក' : 'Free yourself from cowardice' }}</span>
             </router-link>
           </div>
         </div>
@@ -232,16 +264,24 @@
         <div v-show="matchesSection('kouprengpret') || matchesSection('activities')" class="drawer-direct-group">
           <router-link to="/kou-prengpret/activities" class="drawer-group-head" @click="onNavClick">
             <Activity size="15" class="item-icon gold" />
-            <span class="group-title-text">{{ lang === 'km' ? 'សកម្មភាពគូព្រេងព្រឹទ្ធ' : 'Kou PrenGPret Activities' }}</span>
+            <span class="group-title-text">{{ lang === 'km' ? 'សកម្មភាពគូព្រេងព្រឹទ្ធ' : 'KouPrenGPret Activities' }}</span>
           </router-link>
           <div class="drawer-group-sublinks">
             <router-link 
-              to="/kou-prengpret/activities#membership" 
-              :class="['drawer-sub-link', { active: isHashActive('/kou-prengpret/activities', '#membership') }]" 
+              to="/kou-prengpret/activities#role-models" 
+              :class="['drawer-sub-link', { active: isHashActive('/kou-prengpret/activities', '#role-models') }]" 
               exact-active-class=""
               @click="onNavClick"
             >
-              <span>{{ lang === 'km' ? 'ការចុះឈ្មោះសមាជិកថ្មី' : 'New Membership' }}</span>
+              <span>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធតម្រូ' : 'Role Models of KouPrenGPret' }}</span>
+            </router-link>
+            <router-link 
+              to="/kou-prengpret/activities#new-couples" 
+              :class="['drawer-sub-link', { active: isHashActive('/kou-prengpret/activities', '#new-couples') }]" 
+              exact-active-class=""
+              @click="onNavClick"
+            >
+              <span>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធថ្មីៗ' : 'New couples of KouPrenGPret' }}</span>
             </router-link>
             <router-link 
               to="/kou-prengpret/activities#workshops" 
@@ -250,40 +290,6 @@
               @click="onNavClick"
             >
               <span>{{ lang === 'km' ? 'សិក្ខាសាលា និងការបណ្តុះបណ្តាល' : 'Workshops & Training' }}</span>
-            </router-link>
-            <router-link 
-              to="/kou-prengpret/activities#deva-mission" 
-              :class="['drawer-sub-link', { active: isHashActive('/kou-prengpret/activities', '#deva-mission') }]" 
-              exact-active-class=""
-              @click="onNavClick"
-            >
-              <span>{{ lang === 'km' ? 'បេសកកម្មទេវតា' : 'What we have done' }}</span>
-            </router-link>
-          </div>
-        </div>
-
-        <!-- 9. Kou PrenGPret -->
-        <div v-show="matchesSection('kouprengpret') || matchesSection('members')" class="drawer-direct-group">
-          <router-link to="/kou-prengpret/members" class="drawer-group-head" @click="onNavClick">
-            <HeartHandshake size="15" class="item-icon gold" />
-            <span class="group-title-text">{{ lang === 'km' ? 'បញ្ជីរាយនាមគូព្រេងព្រឹទ្ធ' : 'List of Kou PrenGPret' }}</span>
-          </router-link>
-          <div class="drawer-group-sublinks">
-            <router-link 
-              to="/kou-prengpret/members#senior" 
-              :class="['drawer-sub-link', { active: isHashActive('/kou-prengpret/members', '#senior') }]" 
-              exact-active-class=""
-              @click="onNavClick"
-            >
-              <span>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធ រៀមច្បង' : 'Senior Kou PrenGPret' }}</span>
-            </router-link>
-            <router-link 
-              to="/kou-prengpret/members#junior" 
-              :class="['drawer-sub-link', { active: isHashActive('/kou-prengpret/members', '#junior') }]" 
-              exact-active-class=""
-              @click="onNavClick"
-            >
-              <span>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធ យុវវ័យ' : 'Junior Kou PrenGPret' }}</span>
             </router-link>
           </div>
         </div>
@@ -364,7 +370,8 @@ import {
   PhoneCall,
   Phone,
   ChevronRight,
-  Send
+  Send,
+  BedDouble
 } from 'lucide-vue-next';
 
 const { t, lang, setLanguage, openInquiryModal } = useLanguage();
@@ -400,7 +407,8 @@ const matchesSection = (section) => {
     revenue: 'services revenue សេវាកម្ម ចំណូល counselling coaching ប្រឹក្សា networking recruitment capacity building matchmaking ផ្គូផ្គង',
     merchandise: 'merchandise ទំនិញ អាវ សៀវភៅ mug book shirt store shop',
     recognition: 'recognition ទទួលស្គាល់ national international កិច្ចសហការ ជាតិ អន្តរជាតិ',
-    facilities: 'facilities ហេដ្ឋារចនាសម្ព័ន្ធ កោះស្លាកែត pool gym restaurant សាលប្រជុំ cafe ស្ទូឌីយោ ផ្ទះល្វែងច័ន្ទ accommodation lveng chan',
+    facilities: 'facilities ហេដ្ឋារចនាសម្ព័ន្ធ កោះស្លាកែត pool gym restaurant សាលប្រជុំ cafe ស្ទូឌីយោ shore lotus pond komping pouy bokleak cc mart',
+    accommodation: 'accommodation ការស្នាក់នៅ ផ្ទះខ្មែរ ផ្ទះលង្វែក ផ្ទះឈីក ផ្ទះជប៉ុន ផ្ទះបារាំង khmer longvek chic japanese french villa room suite',
     packages: 'packages កញ្ចប់ wedding transforming lives parenting អាពាហ៍ពិពាហ៍ កែប្រែជីវិត ឪពុកម្តាយ',
     kouprengpret: 'kou prengpret គូព្រេងព្រឹទ្ធ សកម្មភាព members បញ្ជីរាយនាម roster activities',
     events: 'events ដំណឹង កម្មវិធី summits announcements សេចក្តីជូនដំណឹង',
