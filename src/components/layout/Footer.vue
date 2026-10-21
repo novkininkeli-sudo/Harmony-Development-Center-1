@@ -167,8 +167,7 @@
             <ul class="footer-links">
               <li><router-link to="/packages">G. {{ lang === 'km' ? 'កញ្ចប់សេវាកម្ម' : 'Package Product' }}</router-link></li>
               <li><router-link to="/kou-prengpret/activities">H. {{ lang === 'km' ? 'សកម្មភាពគូព្រេងព្រឹទ្ធ' : 'Kou PrenGPret Activities' }}</router-link></li>
-              <li><router-link to="/kou-prengpret/members">I. {{ lang === 'km' ? 'បញ្ជីគូព្រេងព្រឹទ្ធ' : 'List of Members' }}</router-link></li>
-              <li><router-link to="/events">J. {{ lang === 'km' ? 'កម្មវិធីធំៗ និងដំណឹង' : 'Main Events & News' }}</router-link></li>
+              <li><router-link to="/events">I. {{ lang === 'km' ? 'កម្មវិធីធំៗ និងដំណឹង' : 'Main Events & News' }}</router-link></li>
               <li><router-link to="/contact">{{ lang === 'km' ? 'ទំនាក់ទំនង' : 'Contact Us' }}</router-link></li>
             </ul>
           </div>

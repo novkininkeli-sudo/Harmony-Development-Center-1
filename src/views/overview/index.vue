@@ -180,8 +180,8 @@
             <span>{{ lang === 'km' ? 'កោះស្លាកែត ស្ទូឌីយោ និងសាលប្រជុំ' : 'Koh Slaket Studios & Meeting Hall' }}</span>
           </div>
           <div class="loc-badge">
-            <strong>{{ lang === 'km' ? '📍 ទីតាំង ២ (Chann Flats):' : '📍 Location 2 (Chann Flats):' }}</strong>
-            <span>{{ lang === 'km' ? 'ផ្ទះល្វែងច័ន្ទ កន្លែងស្នាក់នៅ និងកន្លែងពិគ្រោះយោបល់' : 'Chann Flats & Accommodation' }}</span>
+            <strong>{{ lang === 'km' ? '📍 ទីតាំង ២ (Accommodation):' : '📍 Location 2 (Accommodation):' }}</strong>
+            <span>{{ lang === 'km' ? 'ការស្នាក់នៅ HDC (វីឡា និងផ្ទះស្នាក់)' : 'HDC Accommodation & Guest Villas' }}</span>
           </div>
         </div>
       </section>

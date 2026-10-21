@@ -20,12 +20,12 @@
             <span>{{ lang === 'km' ? 'មង្គលការខ្នាតធំពេញទំហឹង' : 'GRAND CELEBRATION & EXPANSIVE WEDDING' }}</span>
           </div>
           <h1 class="package-title">
-            {{ lang === 'km' ? 'អាពាហ៍ពិពាហ៍ខ្នាតយក្ស (Macro Wedding Package)' : 'Macro Wedding Grand Celebration Package' }}
+            {{ lang === 'km' ? 'មង្គលការអធិកអធមគូព្រេងព្រឹទ្ធ (Grand Wedding)' : 'Grand Wedding' }}
           </h1>
           <p class="package-subtitle">
             {{ lang === 'km' 
-              ? 'កញ្ចប់មង្គលការខ្នាតធំទូលាយ សមស្របសម្រាប់ភ្ញៀវកិត្តិយសច្រើនកុះករ និងកម្មវិធីពេញទំហឹង ជាមួយសាលមហោស្រព សំឡេងពន្លឺកម្រិតស្តង់ដារ និងការបដិសណ្ឋារកិច្ចលំដាប់ខ្ពស់' 
-              : 'Expansive wedding celebration package tailored for large guest gatherings with state-of-the-art concert audio-visuals, grand hall settings, and flawless event logistics.' 
+              ? 'មង្គលការអធិកអធមគូព្រេងព្រឹទ្ធ (Grand Wedding) គឺជាពិធីមង្គលការដែលប្រារព្ធឡើងក្នុងទម្រង់ដ៏ប្រណីត អស្ចារ្យ និងលេចធ្លោ។ ជាទូទៅមានការតុបតែងលម្អបែបអភិជន ទីតាំងស្រស់ស្អាត ភ្ញៀវចូលរួមច្រើន ពិធីប្រពៃណីពេញលេញ ការកម្សាន្ត និងការរៀបចំយ៉ាងផ្ចិតផ្ចង់បំផុត ដើម្បីបង្កើតការចងចាំដ៏អស្ចារ្យ។' 
+              : 'A Grand Wedding is a wedding ceremony celebrated in a magnificent, elegant, and impressive style. It often features luxurious decorations, a beautiful venue, many guests, elaborate traditional ceremonies, entertainment, and detailed arrangements to create a memorable celebration.' 
             }}
           </p>
           <div class="gold-divider"></div>

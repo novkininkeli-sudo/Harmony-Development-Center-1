@@ -343,9 +343,9 @@ export const overviewData = {
           "desc": "កោះស្លាកែត ស្ទូឌីយោ សាលប្រជុំធំ និងទីធ្លាធម្មជាតិសម្រាប់រៀបចំកម្មវិធី"
         },
         {
-          "name": "ទីតាំងទី ២: ផ្ទះល្វែងច័ន្ទ (Chann Flats & Living)",
-          "tag": "បន្ទប់ប្រឹក្សាយោបល់ និងកន្លែងស្នាក់នៅ",
-          "desc": "ផ្ទះល្វែងច័ន្ទ បន្ទប់ពិគ្រោះយោបល់ផ្ទាល់ខ្លួន និងកន្លែងស្នាក់នៅប្រកបដោយផាសុកភាព"
+          "name": "ទីតាំងទី ២: ការស្នាក់នៅ (HDC Accommodation)",
+          "tag": "បន្ទប់ប្រឹក្សាយោបល់ និងវីឡាស្នាក់នៅប្រណីត",
+          "desc": "វីឡាស្នាក់នៅចម្រុះរចនាបថ ផ្ទះខ្មែរ ផ្ទះលង្វែក ផ្ទះឈីក ផ្ទះជប៉ុន និងផ្ទះបារាំង"
         },
         {
           "name": "ទីតាំងទី ៣: អាងហែលទឹក និងក្លឹបហាត់ប្រាណ (Pool & Gym)",
@@ -785,9 +785,9 @@ export const overviewData = {
           "desc": "Grand meeting hall, media production facility, and expansive natural outdoor spaces."
         },
         {
-          "name": "Location 2: Chann Flats Living",
-          "tag": "Consultation & Residential Suites",
-          "desc": "Private confidential counselling suites, hospitality flats, and serene reflection zones."
+          "name": "Location 2: HDC Accommodation",
+          "tag": "Villas & Hospitality Suites",
+          "desc": "Traditional & modern guest villas (Khmer, Longvek, Chic, Japanese, French House) and serene reflection zones."
         },
         {
           "name": "Location 3: Pool & Wellness Gym",

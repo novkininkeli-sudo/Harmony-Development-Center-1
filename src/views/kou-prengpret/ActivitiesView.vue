@@ -24,11 +24,11 @@
         </div>
 
         <div class="activities-detailed-list">
-          <div v-for="act in t.kouPrenGPret.activities" :key="act.id" :id="act.id === 1 ? 'membership' : act.id === 2 ? 'workshops' : 'deva-mission'" class="activity-detail-card">
+          <div v-for="act in t.kouPrenGPret.activities" :key="act.id" :id="act.key || (act.id === 1 ? 'role-models' : act.id === 2 ? 'new-couples' : 'workshops')" class="activity-detail-card">
             <div class="act-badge-icon">
-              <UserPlus v-if="act.id === 1" size="26" />
-              <BookOpenCheck v-else-if="act.id === 2" size="26" />
-              <HeartHandshake v-else size="26" />
+              <Award v-if="act.id === 1" size="26" />
+              <UserPlus v-else-if="act.id === 2" size="26" />
+              <BookOpenCheck v-else size="26" />
             </div>
             <div class="act-card-body">
               <h4>{{ act.title }}</h4>
@@ -51,7 +51,7 @@
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { Activity, UserPlus, BookOpenCheck, HeartHandshake, Send } from 'lucide-vue-next';
+import { Activity, Award, UserPlus, BookOpenCheck, Send } from 'lucide-vue-next';
 
 const { t, lang, openInquiryModal } = useLanguage();
 </script>
@@ -85,6 +85,7 @@ const { t, lang, openInquiryModal } = useLanguage();
   background: #f8fafc;
   border-radius: var(--radius-sm);
   border: none;
+  scroll-margin-top: 80px;
   transition: all var(--transition-fast);
 }
 .activity-detail-card:hover {

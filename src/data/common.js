@@ -34,11 +34,11 @@ export const commonData = {
         "desc": "មជ្ឈមណ្ឌលផលិតមាតិកា និងសកម្មភាពបណ្តុះបណ្តាលលំដាប់ខ្ពស់"
       },
       {
-        "id": "chann-flats",
-        "name": "ផ្ទះល្វែងច័ន្ទ HDC",
-        "tag": "Chann Flats & Living",
+        "id": "accommodation",
+        "name": "ការស្នាក់នៅ HDC (Accommodation)",
+        "tag": "HDC Accommodation Villas",
         "image": "/images/image2.jpg",
-        "desc": "កន្លែងស្នាក់នៅ និងបន្ទប់ប្រឹក្សាយោបល់ប្រកបដោយផាសុកភាព"
+        "desc": "វីឡាប្រណីតចម្រុះរចនាបថ ផ្ទះខ្មែរ ផ្ទះលង្វែក ផ្ទះឈីក ផ្ទះជប៉ុន និងផ្ទះបារាំង"
       },
       {
         "id": "pool-gym",
@@ -94,11 +94,11 @@ export const commonData = {
         "desc": "Premium production, retreat, and high-impact training campus."
       },
       {
-        "id": "chann-flats",
-        "name": "Chann Flats Living",
-        "tag": "Residential & Counselling Hub",
+        "id": "accommodation",
+        "name": "HDC Accommodation",
+        "tag": "Retreat Villas & Suites",
         "image": "/images/image2.jpg",
-        "desc": "Comfortable residential apartments and confidential consulting suites."
+        "desc": "Luxury themed suites and villas: Khmer, Longvek, Chic, Japanese, and French Colonial."
       },
       {
         "id": "pool-gym",
