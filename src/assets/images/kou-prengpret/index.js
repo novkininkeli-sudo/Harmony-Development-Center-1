@@ -1,0 +1,23 @@
+// Dynamic image helper for KouPrenGPret Senior Couples
+const images = import.meta.glob('./*.webp', { eager: true, import: 'default' });
+
+export function getCouplePrimaryImage(number) {
+  const numStr = String(number).padStart(2, '0');
+  const path = `./couple-${numStr}.webp`;
+  return images[path] || '';
+}
+
+export function getCoupleGalleryImages(number) {
+  const numStr = String(number).padStart(2, '0');
+  const list = [];
+  const primary = images[`./couple-${numStr}.webp`];
+  if (primary) list.push(primary);
+
+  for (let i = 2; i <= 10; i++) {
+    const sub = images[`./couple-${numStr}-${i}.webp`];
+    if (sub) list.push(sub);
+  }
+  return list;
+}
+
+export default images;

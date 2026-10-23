@@ -273,7 +273,7 @@
               exact-active-class=""
               @click="onNavClick"
             >
-              <span>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធតម្រូ' : 'Role Models of KouPrenGPret' }}</span>
+              <span>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធគំរូ' : 'Role Models of KouPrenGPret' }}</span>
             </router-link>
             <router-link 
               to="/kou-prengpret/activities#new-couples" 
