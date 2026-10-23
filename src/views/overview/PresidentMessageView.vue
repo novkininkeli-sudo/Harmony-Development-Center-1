@@ -213,8 +213,10 @@ const { t, lang } = useLanguage();
   margin: 0;
   color: var(--text-main);
   font-size: 0.98rem;
-  line-height: 1.85;
-  text-align: left;
+  line-height: 1.88;
+  text-align: justify;
+  text-justify: inter-cluster;
+  text-indent: 1.8rem;
   font-family: var(--font-body);
   font-weight: 400;
   overflow-wrap: break-word;
@@ -356,21 +358,21 @@ const { t, lang } = useLanguage();
 
 @media (max-width: 800px) {
   .president-article-card {
-    padding: 16px 14px 24px;
+    padding: 20px 14px 28px;
   }
   .pres-main-heading {
-    font-size: 1.18rem;
+    font-size: 1.25rem;
     line-height: 1.35;
   }
   .pres-sub-heading {
-    font-size: 0.78rem;
-    margin-bottom: 10px;
+    font-size: 0.82rem;
+    margin-bottom: 12px;
   }
   .pres-profile-row {
     flex-direction: column;
     text-align: center;
     align-items: center;
-    padding: 18px 12px;
+    padding: 20px 14px;
     gap: 14px;
   }
   .pres-photo-frame {
@@ -382,19 +384,28 @@ const { t, lang } = useLanguage();
   }
   .pres-position-tag {
     margin: 0 auto;
-    font-size: 0.76rem;
+    font-size: 0.78rem;
+    padding: 3px 12px;
   }
   .pres-org-name {
-    font-size: 0.88rem;
+    font-size: 0.98rem;
+    color: var(--primary-blue);
+    font-weight: 700;
+    line-height: 1.45;
   }
   .pres-welcome-quote {
     justify-content: center;
-    font-size: 0.85rem;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: #475569;
   }
   .pres-body-para {
-    font-size: 0.92rem;
-    line-height: 1.78;
-    text-align: left;
+    font-size: 0.95rem;
+    line-height: 1.88;
+    text-align: justify;
+    text-justify: inter-cluster;
+    text-indent: 1.8rem;
+    margin-bottom: 14px;
   }
   .pillars-grid {
     grid-template-columns: 1fr;
