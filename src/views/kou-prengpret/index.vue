@@ -7,7 +7,7 @@
         <div class="breadcrumb-trail">
           <router-link to="/">{{ t.nav.home }}</router-link>
           <span>/</span>
-          <span class="active-crumb">H & I. {{ t.kouPrenGPret.title }}</span>
+          <span class="active-crumb">G. {{ t.kouPrenGPret.title }}</span>
         </div>
         <div class="section-title-box" style="margin-top: 10px;">
           <h1 class="section-main-title">{{ t.kouPrenGPret.title }}</h1>
@@ -21,37 +21,93 @@
           <router-link to="/kou-prengpret/activities" class="sub-nav-card">
             <Activity size="22" class="card-ico" />
             <div class="card-info">
-              <strong>H. សកម្មភាពគូព្រេងព្រឹទ្ធ</strong>
-              <small>Kou PrenGPret Activities</small>
+              <strong>G. សកម្មភាពគូព្រេងព្រឹទ្ធ (Kou PrenGPret Activities)</strong>
+              <small>{{ lang === 'km' ? 'រួមបញ្ចូល៖ គូព្រេងព្រឹទ្ធគំរូ ទាំង ៣២ គូ, គូថ្មីៗ, និងសិក្ខាសាលា' : 'Featuring: 32 Role Model Couples, New Couples, and Workshops' }}</small>
             </div>
+            <ArrowRight size="16" class="sub-nav-arr" />
           </router-link>
         </div>
       </div>
 
-      <!-- Section H: Kou PrenGPret Activities -->
+      <!-- Section: Kou PrenGPret Activities 3 Pillars -->
       <section id="activities" class="content-box">
         <div class="detail-header">
           <Activity size="20" class="header-icon" />
-          <h3>H. {{ t.kouPrenGPret.activitiesTitle }}</h3>
+          <h3>{{ t.kouPrenGPret.activitiesTitle }}</h3>
           <router-link to="/kou-prengpret/activities" class="view-detail-link">
-            <span>{{ lang === 'km' ? 'មើលទំព័រដាច់ដោយឡែក' : 'View Page' }} &rarr;</span>
+            <span>{{ lang === 'km' ? 'មើលទំព័រលម្អិត' : 'View Full Page' }} &rarr;</span>
           </router-link>
         </div>
 
         <div class="activities-grid-cards">
           <div v-for="act in t.kouPrenGPret.activities" :key="act.id" class="activity-card">
             <div class="act-icon-header">
-              <UserPlus v-if="act.id === 1" size="24" />
-              <BookOpenCheck v-else-if="act.id === 2" size="24" />
-              <HeartHandshake v-else size="24" />
+              <Award v-if="act.id === 1" size="24" />
+              <UserPlus v-else-if="act.id === 2" size="24" />
+              <BookOpenCheck v-else size="24" />
             </div>
             <h4>{{ act.title }}</h4>
             <p>{{ act.desc }}</p>
-            <button @click="openInquiryModal({ title: act.title, type: 'kou-prengpret' })" class="btn-act-join">
-              <span>{{ lang === 'km' ? 'ចូលរួមសកម្មភាព' : 'Join Activity' }}</span>
-              <ArrowRight size="12" />
-            </button>
+            <div class="act-card-actions">
+              <router-link 
+                :to="'/kou-prengpret/activities#' + (act.key || (act.id === 1 ? 'role-models' : act.id === 2 ? 'new-couples' : 'workshops'))" 
+                class="btn-act-join"
+              >
+                <span>{{ act.id === 1 ? (lang === 'km' ? 'មើលរូបទាំង ៣២ គូ' : 'View 32 Couples') : (lang === 'km' ? 'ស្វែងយល់បន្ថែម' : 'Learn More') }}</span>
+                <ArrowRight size="12" />
+              </router-link>
+            </div>
           </div>
+        </div>
+      </section>
+
+      <!-- Section: Preview of 32 Senior Role Model Couples -->
+      <section class="content-box">
+        <div class="detail-header">
+          <Award size="20" class="header-icon gold-ico" />
+          <h3>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធគំរូផ្លូវការ (Official Role Models)' : 'Official Role Model Couples' }}</h3>
+          <router-link to="/kou-prengpret/activities#role-models" class="view-detail-link">
+            <span>{{ lang === 'km' ? 'មើលទាំងអស់ ៣២ គូ' : 'View All 32 Couples' }} &rarr;</span>
+          </router-link>
+        </div>
+
+        <p class="section-lead-p">
+          {{ lang === 'km' 
+            ? 'បណ្តាញគូស្វាមីភរិយាគំរូ ទាំង ៣២ គូ ដែលទទួលបានការទទួលស្គាល់ និងផ្តល់ផ្លាកសញ្ញាកិត្តិយសផ្លូវការពីមជ្ឈមណ្ឌល HDC Center' 
+            : '32 distinguished exemplary couples officially recognized and awarded honors by HDC Center' 
+          }}
+        </p>
+
+        <!-- Preview Grid of First 6 Couples -->
+        <div class="couples-preview-grid">
+          <div 
+            v-for="c in previewCouples" 
+            :key="c.id" 
+            class="couple-preview-card"
+          >
+            <div class="preview-img-wrap">
+              <img 
+                :src="getCouplePrimaryImage(c.number)" 
+                :alt="c.husband"
+                loading="lazy"
+                class="preview-img"
+              />
+              <span class="preview-num-badge">{{ c.orderLabel }}</span>
+              <span v-if="c.hasPin" class="preview-pin-badge">✔ Pin</span>
+            </div>
+            <div class="preview-info">
+              <strong class="prev-name">{{ c.husband }} &amp; {{ c.wife }}</strong>
+              <small class="prev-date">{{ c.date }}</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-bottom-cta">
+          <router-link to="/kou-prengpret/activities#role-models" class="btn-full-roster">
+            <Award size="16" />
+            <span>{{ lang === 'km' ? 'ចូលមើលបញ្ជីរាយនាម និងរូបភាពទាំង ៣២ គូ' : 'Browse Full Gallery & Roster (32 Couples)' }}</span>
+            <ArrowRight size="14" />
+          </router-link>
         </div>
       </section>
     </main>
@@ -61,12 +117,19 @@
 </template>
 
 <script setup>
+import { computed } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { Activity, Users, UserPlus, BookOpenCheck, HeartHandshake, Award, Sparkles, ArrowRight } from 'lucide-vue-next';
+import { getCouplePrimaryImage } from '../../assets/images/kou-prengpret/index.js';
+import { Activity, Award, UserPlus, BookOpenCheck, ArrowRight } from 'lucide-vue-next';
 
-const { t, lang, openInquiryModal } = useLanguage();
+const { t, lang } = useLanguage();
+
+const previewCouples = computed(() => {
+  const list = t.value?.kouPrenGPret?.senior || [];
+  return list.filter(c => !c.isFounder && c.number >= 1 && c.number <= 6);
+});
 </script>
 
 <style scoped>
@@ -86,22 +149,20 @@ const { t, lang, openInquiryModal } = useLanguage();
 }
 .sub-nav-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
   gap: 14px;
 }
 .sub-nav-card {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
+  gap: 14px;
+  padding: 16px 20px;
   background: #f8fafc;
-  border: none;
   border-radius: var(--radius-sm);
+  text-decoration: none;
   transition: all var(--transition-fast);
 }
 .sub-nav-card:hover {
   background: #ffffff;
-  border-color: var(--accent-gold);
   transform: translateY(-2px);
   box-shadow: var(--shadow-sm);
 }
@@ -110,12 +171,18 @@ const { t, lang, openInquiryModal } = useLanguage();
   flex-shrink: 0;
 }
 .sub-nav-card .card-info strong {
-  font-size: 0.88rem;
+  display: block;
+  font-size: 0.95rem;
   color: var(--primary-blue);
+  margin-bottom: 2px;
 }
 .sub-nav-card .card-info small {
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   color: var(--text-muted);
+}
+.sub-nav-arr {
+  margin-left: auto;
+  color: var(--accent-gold);
 }
 .view-detail-link {
   margin-left: auto;
@@ -128,18 +195,33 @@ const { t, lang, openInquiryModal } = useLanguage();
   text-decoration: underline;
   color: var(--primary-blue);
 }
+.gold-ico {
+  color: #d97706;
+}
+.section-lead-p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin-top: 6px;
+  margin-bottom: 16px;
+}
 .activities-grid-cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
+  margin-top: 14px;
 }
 .activity-card {
   padding: 20px;
   background: #f8fafc;
   border-radius: var(--radius-sm);
-  border: none;
   display: flex;
   flex-direction: column;
+  transition: all var(--transition-fast);
+}
+.activity-card:hover {
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
 }
 .act-icon-header {
   color: var(--accent-gold);
@@ -157,75 +239,115 @@ const { t, lang, openInquiryModal } = useLanguage();
   margin-bottom: 16px;
   flex: 1;
 }
+.act-card-actions {
+  margin-top: auto;
+}
 .btn-act-join {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: none;
-  border: none;
-  color: var(--accent-gold);
+  color: var(--primary-blue);
   font-weight: 700;
-  font-size: 0.8rem;
-  cursor: pointer;
-  padding: 0;
+  font-size: 0.82rem;
+  text-decoration: none;
+  transition: color var(--transition-fast);
 }
-.roster-badge-title {
-  display: flex;
+.btn-act-join:hover {
+  color: var(--accent-red);
+}
+
+/* Couples Preview Grid */
+.couples-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.couple-preview-card {
+  background: #f8fafc;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  transition: all var(--transition-fast);
+}
+.couple-preview-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+.preview-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #0f172a;
+}
+.preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.preview-num-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 8px;
+  background: rgba(15, 23, 42, 0.8);
+  color: #fff;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.preview-pin-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 6px;
+  background: #d97706;
+  color: #fff;
+  border-radius: 6px;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+.preview-info {
+  padding: 10px 12px;
+}
+.prev-name {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--primary-blue);
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.prev-date {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.preview-bottom-cta {
+  text-align: center;
+  padding-top: 10px;
+}
+.btn-full-roster {
+  display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 12px;
-  color: var(--primary-blue);
-}
-.roster-badge-title h4 {
-  font-size: 0.95rem;
-  margin: 0;
-}
-.junior-badge {
-  color: #0284c7;
-}
-.roster-table-wrap {
-  overflow-x: auto;
-}
-.roster-table {
-  width: 100%;
-  border-collapse: collapse;
+  padding: 10px 24px;
+  background: var(--primary-blue);
+  color: #fff;
+  border-radius: 8px;
   font-size: 0.88rem;
-}
-.roster-table th {
-  background: #f1f5f9;
-  color: var(--primary-blue);
   font-weight: 700;
-  text-align: left;
-  padding: 10px 14px;
-  border: none;
+  text-decoration: none;
+  transition: all var(--transition-fast);
 }
-.roster-table td {
-  padding: 10px 14px;
-  border: none;
-  color: var(--text-secondary);
-}
-.cohort-name {
-  color: var(--primary-blue);
-}
-.count-tag {
-  background: #e0f2fe;
-  color: #0369a1;
-  padding: 3px 8px;
-  border-radius: 4px;
-  font-weight: 700;
-  font-size: 0.8rem;
-}
-.junior-tag {
-  background: #fef3c7;
-  color: #b45309;
-}
-.highlight-cell {
-  font-size: 0.82rem;
+.btn-full-roster:hover {
+  background: var(--accent-red);
+  transform: translateY(-1px);
 }
 
 @media (max-width: 900px) {
-  .sub-nav-grid,
-  .activities-grid-cards {
+  .activities-grid-cards,
+  .couples-preview-grid {
     grid-template-columns: 1fr;
   }
 }
