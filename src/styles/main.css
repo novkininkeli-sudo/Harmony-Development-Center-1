@@ -874,19 +874,31 @@ html[lang="en"] .content-box p {
   .right-sidebar {
     display: none !important;
   }
-  .content-box {
-    padding: 16px 14px;
+  .content-box,
+  .facility-main-card,
+  .why-main-card,
+  .service-main-card,
+  .structure-main-card,
+  .history-main-card,
+  .vmg-main-card,
+  .core-main-card,
+  .purpose-main-card,
+  .csr-reading-card,
+  .president-article-card {
+    padding: 18px 14px !important;
     border-radius: 10px;
     margin-bottom: 14px;
   }
   .content-box p,
   .pres-body-para,
   .president-welcome-card p,
-  p {
-    font-size: 0.94rem !important;
-    line-height: 1.8 !important;
-    text-align: left !important;
-    text-indent: 0 !important;
+  .why-body-para,
+  .reading-body-para {
+    font-size: 0.95rem !important;
+    line-height: 1.88 !important;
+    text-align: justify !important;
+    text-justify: inter-cluster;
+    text-indent: 1.8rem;
     letter-spacing: normal !important;
     overflow-wrap: break-word;
     word-break: normal;
@@ -1002,10 +1014,26 @@ html[lang="en"] .content-box p {
     font-size: 15px;
   }
   .container {
-    padding: 0 10px;
+    padding: 0 8px !important;
   }
-  .content-box {
-    padding: 16px 12px;
+  .content-box,
+  .facility-main-card,
+  .why-main-card,
+  .service-main-card,
+  .structure-main-card,
+  .history-main-card,
+  .vmg-main-card,
+  .core-main-card,
+  .purpose-main-card,
+  .csr-reading-card,
+  .president-article-card {
+    padding: 14px 10px !important;
+  }
+  .why-detail-card,
+  .card-inner,
+  .villa-highlights-grid,
+  .venue-highlights-grid {
+    padding: 12px 10px !important;
   }
   .merch-showcase-grid,
   .merch-grid {

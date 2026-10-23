@@ -258,8 +258,97 @@ const getReasonParagraphs = (reason) => {
 }
 
 @media (max-width: 768px) {
+  .why-main-card {
+    padding: 20px 14px 28px;
+    border-radius: 10px;
+  }
+
   .why-cards-grid {
     grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .why-detail-card,
+  .why-cards-grid.is-single-card .why-detail-card {
+    padding: 18px 14px;
+    border-radius: 10px;
+  }
+
+  .why-main-heading {
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+
+  .why-sub-heading {
+    font-size: 0.88rem;
+    margin-bottom: 12px;
+  }
+
+  .why-detail-card h4 {
+    font-size: 1.08rem;
+    margin-bottom: 12px;
+  }
+
+  .why-body-para {
+    font-size: 0.96rem;
+    line-height: 1.78;
+  }
+
+  .why-body-para.lead-para {
+    font-size: 1.02rem;
+    line-height: 1.82;
+  }
+
+  .why-body-para.pillar-para {
+    padding: 12px 14px;
+    font-size: 0.92rem;
+  }
+
+  .why-body-para.slogan-para {
+    padding: 14px 16px;
+    font-size: 0.95rem;
+  }
+
+  .why-cta-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 18px;
+    gap: 14px;
+  }
+
+  .why-cta-button {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .why-main-card {
+    padding: 16px 8px 24px;
+    border-radius: 8px;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .why-detail-card,
+  .why-cards-grid.is-single-card .why-detail-card {
+    padding: 16px 10px;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  }
+
+  .why-main-heading {
+    font-size: 1.15rem;
+  }
+
+  .why-sub-heading {
+    font-size: 0.82rem;
+  }
+
+  .why-body-para {
+    font-size: 0.94rem;
+    line-height: 1.75;
   }
 }
 </style>
