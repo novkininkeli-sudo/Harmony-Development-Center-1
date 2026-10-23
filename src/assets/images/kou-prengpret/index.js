@@ -13,7 +13,7 @@ export function getCoupleGalleryImages(number) {
   const primary = images[`./couple-${numStr}.webp`];
   if (primary) list.push(primary);
 
-  for (let i = 2; i <= 10; i++) {
+  for (let i = 2; i <= 15; i++) {
     const sub = images[`./couple-${numStr}-${i}.webp`];
     if (sub) list.push(sub);
   }

@@ -22,7 +22,7 @@
             <Activity size="22" class="card-ico" />
             <div class="card-info">
               <strong>G. សកម្មភាពគូព្រេងព្រឹទ្ធ (Kou PrenGPret Activities)</strong>
-              <small>{{ lang === 'km' ? 'រួមបញ្ចូល៖ គូព្រេងព្រឹទ្ធគំរូ ទាំង ៣២ គូ, គូថ្មីៗ, និងសិក្ខាសាលា' : 'Featuring: 32 Role Model Couples, New Couples, and Workshops' }}</small>
+              <small>{{ lang === 'km' ? 'រួមបញ្ចូល៖ គូព្រេងព្រឹទ្ធគំរូ ទាំង ៣៨ គូ, គូថ្មីៗ, និងសិក្ខាសាលា' : 'Featuring: 38 Role Model Couples, New Couples, and Workshops' }}</small>
             </div>
             <ArrowRight size="16" class="sub-nav-arr" />
           </router-link>
@@ -53,7 +53,7 @@
                 :to="'/kou-prengpret/activities#' + (act.key || (act.id === 1 ? 'role-models' : act.id === 2 ? 'new-couples' : 'workshops'))" 
                 class="btn-act-join"
               >
-                <span>{{ act.id === 1 ? (lang === 'km' ? 'មើលរូបទាំង ៣២ គូ' : 'View 32 Couples') : (lang === 'km' ? 'ស្វែងយល់បន្ថែម' : 'Learn More') }}</span>
+                <span>{{ act.id === 1 ? (lang === 'km' ? 'មើលរូបទាំង ៣៨ គូ' : 'View 38 Couples') : (lang === 'km' ? 'ស្វែងយល់បន្ថែម' : 'Learn More') }}</span>
                 <ArrowRight size="12" />
               </router-link>
             </div>
@@ -61,20 +61,20 @@
         </div>
       </section>
 
-      <!-- Section: Preview of 32 Senior Role Model Couples -->
+      <!-- Section: Preview of 38 Senior Role Model Couples -->
       <section class="content-box">
         <div class="detail-header">
           <Award size="20" class="header-icon gold-ico" />
           <h3>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធគំរូផ្លូវការ (Official Role Models)' : 'Official Role Model Couples' }}</h3>
           <router-link to="/kou-prengpret/activities#role-models" class="view-detail-link">
-            <span>{{ lang === 'km' ? 'មើលទាំងអស់ ៣២ គូ' : 'View All 32 Couples' }} &rarr;</span>
+            <span>{{ lang === 'km' ? 'មើលទាំងអស់ ៣៨ គូ' : 'View All 38 Couples' }} &rarr;</span>
           </router-link>
         </div>
 
         <p class="section-lead-p">
           {{ lang === 'km' 
-            ? 'បណ្តាញគូស្វាមីភរិយាគំរូ ទាំង ៣២ គូ ដែលទទួលបានការទទួលស្គាល់ និងផ្តល់ផ្លាកសញ្ញាកិត្តិយសផ្លូវការពីមជ្ឈមណ្ឌល HDC Center' 
-            : '32 distinguished exemplary couples officially recognized and awarded honors by HDC Center' 
+            ? 'បណ្តាញគូស្វាមីភរិយាគំរូ ទាំង ៣៨ គូ ដែលទទួលបានការទទួលស្គាល់ និងផ្តល់ផ្លាកសញ្ញាកិត្តិយសផ្លូវការពីមជ្ឈមណ្ឌល HDC Center' 
+            : '38 distinguished exemplary couples officially recognized and awarded honors by HDC Center' 
           }}
         </p>
 
@@ -105,7 +105,7 @@
         <div class="preview-bottom-cta">
           <router-link to="/kou-prengpret/activities#role-models" class="btn-full-roster">
             <Award size="16" />
-            <span>{{ lang === 'km' ? 'ចូលមើលបញ្ជីរាយនាម និងរូបភាពទាំង ៣២ គូ' : 'Browse Full Gallery & Roster (32 Couples)' }}</span>
+            <span>{{ lang === 'km' ? 'ចូលមើលបញ្ជីរាយនាម និងរូបភាពទាំង ៣៨ គូ' : 'Browse Full Gallery & Roster (38 Couples)' }}</span>
             <ArrowRight size="14" />
           </router-link>
         </div>
