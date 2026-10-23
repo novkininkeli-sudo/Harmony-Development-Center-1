@@ -34,6 +34,11 @@
   <FilesMatch "\.(ico|jpe?g|png|webp|svg|woff2?|ttf|css|js)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
+  <FilesMatch "(sw\.js|manifest\.json)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    ExpiresActive Off
+  </FilesMatch>
 </IfModule>
 
 # Gzip Compression
