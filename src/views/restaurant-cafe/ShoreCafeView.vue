@@ -66,7 +66,9 @@
                 :src="img.src" 
                 :alt="`The Shore Cafe Photo ${idx + 1}`" 
                 class="gallery-photo-img" 
-                loading="lazy"
+                :loading="idx < 2 ? 'eager' : 'lazy'"
+                :fetchpriority="idx === 0 ? 'high' : 'auto'"
+                decoding="async"
               />
               <div class="photo-hover-pill">
                 <ZoomIn size="18" />

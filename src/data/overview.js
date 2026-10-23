@@ -360,32 +360,32 @@ export const overviewData = {
         {
           "name": "អ្នកស្រី ចាន់ ដាវី",
           "position": "ស្ថាបនិក និងប្រធាន",
-          "image": "/images/team/member1.jpg"
+          "image": "/images/team/member1.webp"
         },
         {
           "name": "លោកស្រី ឌុច លីនដា",
           "position": "អគ្គលេខាធិការ",
-          "image": "/images/team/member6.jpg"
+          "image": "/images/team/member6.webp"
         },
         {
           "name": "លោកស្រី សារីបុត្រ ចរិយា",
           "position": "ទីប្រឹក្សាច្បាប់",
-          "image": "/images/team/2.jpg"
+          "image": "/images/team/member2.webp"
         },
         {
           "name": "លោកជំទាវ ឌី រដ្ឋា",
           "position": "អគ្គនាយកប្រតិបត្តិ",
-          "image": "/images/team/member3.jpg"
+          "image": "/images/team/member3.webp"
         },
         {
           "name": "លោកស្រី ស៊ីណេត ស៊ុម",
           "position": "ទីប្រឹក្សាធុរកិច្ចជាន់ខ្ពស់",
-          "image": "/images/team/member4.jpg"
+          "image": "/images/team/member4.webp"
         },
         {
           "name": "លោកស្រី ពុធ មរកត",
           "position": "ប្រធានផ្នែកអភិវឌ្ឍន៍សហគមន៍",
-          "image": "/images/team/member5.jpg"
+          "image": "/images/team/member5.webp"
         }
       ]
     },
@@ -802,32 +802,32 @@ export const overviewData = {
         {
           "name": "Mrs. CHAN DAVY",
           "position": "Founder & President",
-          "image": "/images/team/member1.jpg"
+          "image": "/images/team/member1.webp"
         },
         {
           "name": "Mrs. DUCH LINDA",
           "position": "Secretary General",
-          "image": "/images/team/member6.jpg"
+          "image": "/images/team/member6.webp"
         },
         {
           "name": "Mrs. SARYBOT CHAKRYA",
           "position": "Legal Advisor",
-          "image": "/images/team/2.jpg"
+          "image": "/images/team/member2.webp"
         },
         {
           "name": "H.E. DY RATHA",
           "position": "CEO",
-          "image": "/images/team/member3.jpg"
+          "image": "/images/team/member3.webp"
         },
         {
           "name": "Mrs. SYNETH SOUM",
           "position": "Senior Business Advisor",
-          "image": "/images/team/member4.jpg"
+          "image": "/images/team/member4.webp"
         },
         {
           "name": "Mrs. PUTH MORKOTH",
           "position": "Director of Community Development",
-          "image": "/images/team/member5.jpg"
+          "image": "/images/team/member5.webp"
         }
       ]
     },
