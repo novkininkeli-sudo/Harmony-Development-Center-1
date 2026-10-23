@@ -450,19 +450,20 @@ const matchesSection = (section) => {
   visibility: visible;
 }
 
-/* Slide-out Drawer Panel */
+/* Slide-out Drawer Panel (From Right Side) */
 .mobile-drawer-panel {
   position: fixed;
   top: 0;
-  left: 0;
+  right: 0;
+  left: auto;
   bottom: 0;
-  width: 285px;
-  max-width: 80vw;
+  width: 290px;
+  max-width: 82vw;
   background: #ffffff;
   z-index: 2120;
-  transform: translateX(-100%);
+  transform: translateX(100%);
   transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 3px 0 20px rgba(0, 0, 0, 0.25);
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.3);
   display: flex;
   flex-direction: column;
 }
