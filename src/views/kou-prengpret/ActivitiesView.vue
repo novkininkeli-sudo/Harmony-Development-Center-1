@@ -30,8 +30,8 @@
             </div>
             <p class="showcase-sub-heading">
               {{ lang === 'km' 
-                ? 'គំរូភាពនៃសុភមង្គល ការយល់ចិត្ត និងសាមគ្គីភាពក្នុងជីវិតគ្រួសាររឹងមាំយូរអង្វែង ពី គូស្វាមីភរិយាស្ថាបនិក រហូតដល់ គូទី ៣២' 
-                : 'Exemplary couples of enduring love, mutual respect, and family harmony from Founders to Couple 32' 
+                ? 'គំរូភាពនៃសុភមង្គល ការយល់ចិត្ត និងសាមគ្គីភាពក្នុងជីវិតគ្រួសាររឹងមាំយូរអង្វែង ពី គូស្វាមីភរិយាស្ថាបនិក រហូតដល់ គូទី ៣៨' 
+                : 'Exemplary couples of enduring love, mutual respect, and family harmony from Founders to Couple 38' 
               }}
             </p>
             <div class="structure-header-line"></div>
@@ -114,7 +114,7 @@
               <span class="showcase-divider-line"></span>
               <span class="showcase-divider-badge">
                 <Award size="15" class="gold-ico" />
-                <span>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធគំរូទាំង ៣២ គូ' : 'Official 32 Role Model Couples' }}</span>
+                <span>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធគំរូទាំង ៣៨ គូ' : 'Official 38 Role Model Couples' }}</span>
               </span>
               <span class="showcase-divider-line"></span>
             </div>
@@ -302,10 +302,10 @@ const founderCouple = computed(() => {
   return seniorList.find(c => c.isFounder || c.id === 0) || null;
 });
 
-// 32 Numbered Couples (id 1..32)
+// Numbered Couples (id 1..38+)
 const numberedCouples = computed(() => {
   const seniorList = t.value?.kouPrenGPret?.senior || [];
-  return seniorList.filter(c => !c.isFounder && c.number >= 1 && c.number <= 32);
+  return seniorList.filter(c => !c.isFounder && c.number >= 1);
 });
 
 // Combined list for seamless modal browsing starting with President
