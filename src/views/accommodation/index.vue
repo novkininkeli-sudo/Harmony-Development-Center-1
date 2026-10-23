@@ -225,6 +225,9 @@ import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { BedDouble, ZoomIn, X, ChevronLeft, ChevronRight, Send } from 'lucide-vue-next';
 
 // Khmer House
+import khmerImg11 from '../../assets/images/8-Accoommendation/Khmer House/khmer-house-image-11.webp';
+import khmerH1 from '../../assets/images/8-Accoommendation/Khmer House/khmer-house-1.webp';
+import khmerH2 from '../../assets/images/8-Accoommendation/Khmer House/khmer-house-2.webp';
 import khmer001 from '../../assets/images/8-Accoommendation/Khmer House/06.03.22.H.M 02.00_09_06_07.Still001.webp';
 import khmer002 from '../../assets/images/8-Accoommendation/Khmer House/06.03.22.H.M 02.00_09_07_16.Still002.webp';
 import khmer79 from '../../assets/images/8-Accoommendation/Khmer House/79 (2).webp';
@@ -232,6 +235,12 @@ import khmer82 from '../../assets/images/8-Accoommendation/Khmer House/82.webp';
 import khmer85 from '../../assets/images/8-Accoommendation/Khmer House/85 (2).webp';
 
 // Lung Vek House
+import lungvek1 from '../../assets/images/8-Accoommendation/Lung Vek House/thai-house-1.webp';
+import lungvek2 from '../../assets/images/8-Accoommendation/Lung Vek House/thai-house-2.webp';
+import lungvek3 from '../../assets/images/8-Accoommendation/Lung Vek House/thai-house-3.webp';
+import lungvek4 from '../../assets/images/8-Accoommendation/Lung Vek House/thai-house-4.webp';
+import lungvek5 from '../../assets/images/8-Accoommendation/Lung Vek House/thai-house-5.webp';
+import lungvek6 from '../../assets/images/8-Accoommendation/Lung Vek House/thai-house-6.webp';
 import lungvek003 from '../../assets/images/8-Accoommendation/Lung Vek House/06.03.22.H.M 02.00_09_15_01.Still003.webp';
 import lungvek004 from '../../assets/images/8-Accoommendation/Lung Vek House/06.03.22.H.M 02.00_09_16_03.Still004.webp';
 import lungvek005 from '../../assets/images/8-Accoommendation/Lung Vek House/06.03.22.H.M 02.00_09_20_18.Still005.webp';
@@ -242,6 +251,13 @@ import lungvek97 from '../../assets/images/8-Accoommendation/Lung Vek House/97 (
 import lungvek98 from '../../assets/images/8-Accoommendation/Lung Vek House/98 (2).webp';
 
 // French House & Villa
+import frenchCottage from '../../assets/images/8-Accoommendation/French House/french-cottage.webp';
+import french5 from '../../assets/images/8-Accoommendation/French House/french-house-5.webp';
+import french1 from '../../assets/images/8-Accoommendation/French House/french-house-1.webp';
+import french2 from '../../assets/images/8-Accoommendation/French House/french-house-2.webp';
+import french3 from '../../assets/images/8-Accoommendation/French House/french-house-3.webp';
+import french4 from '../../assets/images/8-Accoommendation/French House/french-house-4.webp';
+import french6 from '../../assets/images/8-Accoommendation/French House/french-house-6.webp';
 import french014 from '../../assets/images/8-Accoommendation/French House/06.03.22.H.M 02.00_07_53_16.Still014.webp';
 import french015 from '../../assets/images/8-Accoommendation/French House/06.03.22.H.M 02.00_08_54_17.Still015.webp';
 import french11 from '../../assets/images/8-Accoommendation/French House/11_1.webp';
@@ -251,6 +267,12 @@ import french297 from '../../assets/images/8-Accoommendation/French House/297116
 import frenchVilla78 from '../../assets/images/8-Accoommendation/Fench Vill/78 (2).webp';
 
 // Japanese House
+import japan1 from '../../assets/images/8-Accoommendation/Japanese house/japanese-house-1.webp';
+import japan2 from '../../assets/images/8-Accoommendation/Japanese house/japanese-house-2.webp';
+import japan3 from '../../assets/images/8-Accoommendation/Japanese house/japanese-house-3.webp';
+import japan4 from '../../assets/images/8-Accoommendation/Japanese house/japanese-house-4.webp';
+import japan5 from '../../assets/images/8-Accoommendation/Japanese house/japanese-house-5.webp';
+import japan6 from '../../assets/images/8-Accoommendation/Japanese house/japanese-house-6.webp';
 import japan008 from '../../assets/images/8-Accoommendation/Japanese house/06.03.22.H.M 02.00_09_32_19.Still008.webp';
 import japan009 from '../../assets/images/8-Accoommendation/Japanese house/06.03.22.H.M 02.00_09_34_24.Still009.webp';
 import japan010 from '../../assets/images/8-Accoommendation/Japanese house/06.03.22.H.M 02.00_09_38_12.Still010.webp';
@@ -261,6 +283,12 @@ import japan44 from '../../assets/images/8-Accoommendation/Japanese house/44 (2)
 import japan53 from '../../assets/images/8-Accoommendation/Japanese house/53 (2).webp';
 
 // Chic House
+import chic2 from '../../assets/images/8-Accoommendation/Chic House/chic-house-2.webp';
+import chic1 from '../../assets/images/8-Accoommendation/Chic House/chic-house-1.webp';
+import chic3 from '../../assets/images/8-Accoommendation/Chic House/chic-house-3.webp';
+import chic4 from '../../assets/images/8-Accoommendation/Chic House/chic-house-4.webp';
+import chic5 from '../../assets/images/8-Accoommendation/Chic House/chic-house-5.webp';
+import chic6 from '../../assets/images/8-Accoommendation/Chic House/chic-house-6.webp';
 import chic011 from '../../assets/images/8-Accoommendation/Chic House/06.03.22.H.M 02.00_09_54_01.Still011.webp';
 import chic012 from '../../assets/images/8-Accoommendation/Chic House/06.03.22.H.M 02.00_09_59_15.Still012.webp';
 import chic48 from '../../assets/images/8-Accoommendation/Chic House/48 (2).webp';
@@ -279,11 +307,11 @@ import out127 from '../../assets/images/8-Accoommendation/Outdoor/127.webp';
 import out128 from '../../assets/images/8-Accoommendation/Outdoor/128.webp';
 import out130 from '../../assets/images/8-Accoommendation/Outdoor/130.webp';
 
-const khmerThumb = khmer82;
-const longvekThumb = lungvek88;
-const chicThumb = chic48;
-const japanThumb = japan32;
-const frenchThumb = french11;
+const khmerThumb = khmerImg11;
+const longvekThumb = lungvek1;
+const chicThumb = chic2;
+const japanThumb = japan1;
+const frenchThumb = frenchCottage;
 
 const { t, lang, openInquiryModal } = useLanguage();
 
@@ -299,45 +327,73 @@ const categories = [
 
 const allGalleryImages = [
   // Khmer House
-  { id: 'k1', src: khmer82, catId: 'khmer', categoryKm: 'ផ្ទះខ្មែរបុរាណ', categoryEn: 'Khmer House' },
-  { id: 'k2', src: khmer85, catId: 'khmer', categoryKm: 'ផ្ទះខ្មែរបុរាណ', categoryEn: 'Khmer House' },
-  { id: 'k3', src: khmer79, catId: 'khmer', categoryKm: 'ផ្ទះខ្មែរបុរាណ', categoryEn: 'Khmer House' },
-  { id: 'k4', src: khmer001, catId: 'khmer', categoryKm: 'ផ្ទះខ្មែរបុរាណ', categoryEn: 'Khmer House' },
-  { id: 'k5', src: khmer002, catId: 'khmer', categoryKm: 'ផ្ទះខ្មែរបុរាណ', categoryEn: 'Khmer House' },
+  { id: 'k1', src: khmerImg11, catId: 'khmer', categoryKm: 'ផ្ទះខ្មែរបុរាណ', categoryEn: 'Khmer House' },
+  { id: 'k2', src: khmerH1, catId: 'khmer', categoryKm: 'ផ្ទះខ្មែរបុរាណ', categoryEn: 'Khmer House' },
+  { id: 'k3', src: khmerH2, catId: 'khmer', categoryKm: 'ផ្ទះខ្មែរបុរាណ', categoryEn: 'Khmer House' },
+  { id: 'k4', src: khmer82, catId: 'khmer', categoryKm: 'ផ្ទះខ្មែរបុរាណ', categoryEn: 'Khmer House' },
+  { id: 'k5', src: khmer85, catId: 'khmer', categoryKm: 'ផ្ទះខ្មែរបុរាណ', categoryEn: 'Khmer House' },
+  { id: 'k6', src: khmer79, catId: 'khmer', categoryKm: 'ផ្ទះខ្មែរបុរាណ', categoryEn: 'Khmer House' },
+  { id: 'k7', src: khmer001, catId: 'khmer', categoryKm: 'ផ្ទះខ្មែរបុរាណ', categoryEn: 'Khmer House' },
+  { id: 'k8', src: khmer002, catId: 'khmer', categoryKm: 'ផ្ទះខ្មែរបុរាណ', categoryEn: 'Khmer House' },
 
   // Lung Vek House
-  { id: 'lv1', src: lungvek88, catId: 'lungvek', categoryKm: 'ផ្ទះលង្វែក', categoryEn: 'Longvek House' },
-  { id: 'lv2', src: lungvek97, catId: 'lungvek', categoryKm: 'ផ្ទះលង្វែក', categoryEn: 'Longvek House' },
-  { id: 'lv3', src: lungvek98, catId: 'lungvek', categoryKm: 'ផ្ទះលង្វែក', categoryEn: 'Longvek House' },
-  { id: 'lv4', src: lungvek003, catId: 'lungvek', categoryKm: 'ផ្ទះលង្វែក', categoryEn: 'Longvek House' },
-  { id: 'lv5', src: lungvek004, catId: 'lungvek', categoryKm: 'ផ្ទះលង្វែក', categoryEn: 'Longvek House' },
-  { id: 'lv6', src: lungvek005, catId: 'lungvek', categoryKm: 'ផ្ទះលង្វែក', categoryEn: 'Longvek House' },
-  { id: 'lv7', src: lungvek006, catId: 'lungvek', categoryKm: 'ផ្ទះលង្វែក', categoryEn: 'Longvek House' },
-  { id: 'lv8', src: lungvek007, catId: 'lungvek', categoryKm: 'ផ្ទះលង្វែក', categoryEn: 'Longvek House' },
+  { id: 'lv1', src: lungvek1, catId: 'lungvek', categoryKm: 'ផ្ទះលង្វែក', categoryEn: 'Longvek House' },
+  { id: 'lv2', src: lungvek3, catId: 'lungvek', categoryKm: 'ផ្ទះលង្វែក', categoryEn: 'Longvek House' },
+  { id: 'lv3', src: lungvek2, catId: 'lungvek', categoryKm: 'ផ្ទះលង្វែក', categoryEn: 'Longvek House' },
+  { id: 'lv4', src: lungvek4, catId: 'lungvek', categoryKm: 'ផ្ទះលង្វែក', categoryEn: 'Longvek House' },
+  { id: 'lv5', src: lungvek5, catId: 'lungvek', categoryKm: 'ផ្ទះលង្វែក', categoryEn: 'Longvek House' },
+  { id: 'lv6', src: lungvek6, catId: 'lungvek', categoryKm: 'ផ្ទះលង្វែក', categoryEn: 'Longvek House' },
+  { id: 'lv7', src: lungvek88, catId: 'lungvek', categoryKm: 'ផ្ទះលង្វែក', categoryEn: 'Longvek House' },
+  { id: 'lv8', src: lungvek97, catId: 'lungvek', categoryKm: 'ផ្ទះលង្វែក', categoryEn: 'Longvek House' },
+  { id: 'lv9', src: lungvek98, catId: 'lungvek', categoryKm: 'ផ្ទះលង្វែក', categoryEn: 'Longvek House' },
+  { id: 'lv10', src: lungvek003, catId: 'lungvek', categoryKm: 'ផ្ទះលង្វែក', categoryEn: 'Longvek House' },
+  { id: 'lv11', src: lungvek004, catId: 'lungvek', categoryKm: 'ផ្ទះលង្វែក', categoryEn: 'Longvek House' },
+  { id: 'lv12', src: lungvek005, catId: 'lungvek', categoryKm: 'ផ្ទះលង្វែក', categoryEn: 'Longvek House' },
+  { id: 'lv13', src: lungvek006, catId: 'lungvek', categoryKm: 'ផ្ទះលង្វែក', categoryEn: 'Longvek House' },
+  { id: 'lv14', src: lungvek007, catId: 'lungvek', categoryKm: 'ផ្ទះលង្វែក', categoryEn: 'Longvek House' },
 
   // Chic House
-  { id: 'c1', src: chic48, catId: 'chic', categoryKm: 'ផ្ទះឈីក', categoryEn: 'Chic House' },
-  { id: 'c2', src: chic011, catId: 'chic', categoryKm: 'ផ្ទះឈីក', categoryEn: 'Chic House' },
-  { id: 'c3', src: chic012, catId: 'chic', categoryKm: 'ផ្ទះឈីក', categoryEn: 'Chic House' },
+  { id: 'c1', src: chic2, catId: 'chic', categoryKm: 'ផ្ទះឈីក', categoryEn: 'Chic House' },
+  { id: 'c2', src: chic1, catId: 'chic', categoryKm: 'ផ្ទះឈីក', categoryEn: 'Chic House' },
+  { id: 'c3', src: chic3, catId: 'chic', categoryKm: 'ផ្ទះឈីក', categoryEn: 'Chic House' },
+  { id: 'c4', src: chic4, catId: 'chic', categoryKm: 'ផ្ទះឈីក', categoryEn: 'Chic House' },
+  { id: 'c5', src: chic5, catId: 'chic', categoryKm: 'ផ្ទះឈីក', categoryEn: 'Chic House' },
+  { id: 'c6', src: chic6, catId: 'chic', categoryKm: 'ផ្ទះឈីក', categoryEn: 'Chic House' },
+  { id: 'c7', src: chic48, catId: 'chic', categoryKm: 'ផ្ទះឈីក', categoryEn: 'Chic House' },
+  { id: 'c8', src: chic011, catId: 'chic', categoryKm: 'ផ្ទះឈីក', categoryEn: 'Chic House' },
+  { id: 'c9', src: chic012, catId: 'chic', categoryKm: 'ផ្ទះឈីក', categoryEn: 'Chic House' },
 
   // Japanese House
-  { id: 'j1', src: japan32, catId: 'japanese', categoryKm: 'ផ្ទះជប៉ុន', categoryEn: 'Japanese House' },
-  { id: 'j2', src: japan35, catId: 'japanese', categoryKm: 'ផ្ទះជប៉ុន', categoryEn: 'Japanese House' },
-  { id: 'j3', src: japan39, catId: 'japanese', categoryKm: 'ផ្ទះជប៉ុន', categoryEn: 'Japanese House' },
-  { id: 'j4', src: japan44, catId: 'japanese', categoryKm: 'ផ្ទះជប៉ុន', categoryEn: 'Japanese House' },
-  { id: 'j5', src: japan53, catId: 'japanese', categoryKm: 'ផ្ទះជប៉ុន', categoryEn: 'Japanese House' },
-  { id: 'j6', src: japan008, catId: 'japanese', categoryKm: 'ផ្ទះជប៉ុន', categoryEn: 'Japanese House' },
-  { id: 'j7', src: japan009, catId: 'japanese', categoryKm: 'ផ្ទះជប៉ុន', categoryEn: 'Japanese House' },
-  { id: 'j8', src: japan010, catId: 'japanese', categoryKm: 'ផ្ទះជប៉ុន', categoryEn: 'Japanese House' },
+  { id: 'j1', src: japan1, catId: 'japanese', categoryKm: 'ផ្ទះជប៉ុន', categoryEn: 'Japanese House' },
+  { id: 'j2', src: japan2, catId: 'japanese', categoryKm: 'ផ្ទះជប៉ុន', categoryEn: 'Japanese House' },
+  { id: 'j3', src: japan3, catId: 'japanese', categoryKm: 'ផ្ទះជប៉ុន', categoryEn: 'Japanese House' },
+  { id: 'j4', src: japan4, catId: 'japanese', categoryKm: 'ផ្ទះជប៉ុន', categoryEn: 'Japanese House' },
+  { id: 'j5', src: japan5, catId: 'japanese', categoryKm: 'ផ្ទះជប៉ុន', categoryEn: 'Japanese House' },
+  { id: 'j6', src: japan6, catId: 'japanese', categoryKm: 'ផ្ទះជប៉ុន', categoryEn: 'Japanese House' },
+  { id: 'j7', src: japan32, catId: 'japanese', categoryKm: 'ផ្ទះជប៉ុន', categoryEn: 'Japanese House' },
+  { id: 'j8', src: japan35, catId: 'japanese', categoryKm: 'ផ្ទះជប៉ុន', categoryEn: 'Japanese House' },
+  { id: 'j9', src: japan39, catId: 'japanese', categoryKm: 'ផ្ទះជប៉ុន', categoryEn: 'Japanese House' },
+  { id: 'j10', src: japan44, catId: 'japanese', categoryKm: 'ផ្ទះជប៉ុន', categoryEn: 'Japanese House' },
+  { id: 'j11', src: japan53, catId: 'japanese', categoryKm: 'ផ្ទះជប៉ុន', categoryEn: 'Japanese House' },
+  { id: 'j12', src: japan008, catId: 'japanese', categoryKm: 'ផ្ទះជប៉ុន', categoryEn: 'Japanese House' },
+  { id: 'j13', src: japan009, catId: 'japanese', categoryKm: 'ផ្ទះជប៉ុន', categoryEn: 'Japanese House' },
+  { id: 'j14', src: japan010, catId: 'japanese', categoryKm: 'ផ្ទះជប៉ុន', categoryEn: 'Japanese House' },
 
   // French House
-  { id: 'f1', src: french11, catId: 'french', categoryKm: 'ផ្ទះបារាំង & វីឡា', categoryEn: 'French House & Villa' },
-  { id: 'f2', src: french19, catId: 'french', categoryKm: 'ផ្ទះបារាំង & វីឡា', categoryEn: 'French House & Villa' },
-  { id: 'f3', src: french23, catId: 'french', categoryKm: 'ផ្ទះបារាំង & វីឡា', categoryEn: 'French House & Villa' },
-  { id: 'f4', src: frenchVilla78, catId: 'french', categoryKm: 'ផ្ទះបារាំង & វីឡា', categoryEn: 'French House & Villa' },
-  { id: 'f5', src: french014, catId: 'french', categoryKm: 'ផ្ទះបារាំង & វីឡា', categoryEn: 'French House & Villa' },
-  { id: 'f6', src: french015, catId: 'french', categoryKm: 'ផ្ទះបារាំង & វីឡា', categoryEn: 'French House & Villa' },
-  { id: 'f7', src: french297, catId: 'french', categoryKm: 'ផ្ទះបារាំង & វីឡា', categoryEn: 'French House & Villa' },
+  { id: 'f1', src: frenchCottage, catId: 'french', categoryKm: 'ផ្ទះបារាំង & វីឡា', categoryEn: 'French House & Villa' },
+  { id: 'f2', src: french5, catId: 'french', categoryKm: 'ផ្ទះបារាំង & វីឡា', categoryEn: 'French House & Villa' },
+  { id: 'f3', src: french1, catId: 'french', categoryKm: 'ផ្ទះបារាំង & វីឡា', categoryEn: 'French House & Villa' },
+  { id: 'f4', src: french2, catId: 'french', categoryKm: 'ផ្ទះបារាំង & វីឡា', categoryEn: 'French House & Villa' },
+  { id: 'f5', src: french3, catId: 'french', categoryKm: 'ផ្ទះបារាំង & វីឡា', categoryEn: 'French House & Villa' },
+  { id: 'f6', src: french4, catId: 'french', categoryKm: 'ផ្ទះបារាំង & វីឡា', categoryEn: 'French House & Villa' },
+  { id: 'f7', src: french6, catId: 'french', categoryKm: 'ផ្ទះបារាំង & វីឡា', categoryEn: 'French House & Villa' },
+  { id: 'f8', src: french11, catId: 'french', categoryKm: 'ផ្ទះបារាំង & វីឡា', categoryEn: 'French House & Villa' },
+  { id: 'f9', src: french19, catId: 'french', categoryKm: 'ផ្ទះបារាំង & វីឡា', categoryEn: 'French House & Villa' },
+  { id: 'f10', src: french23, catId: 'french', categoryKm: 'ផ្ទះបារាំង & វីឡា', categoryEn: 'French House & Villa' },
+  { id: 'f11', src: frenchVilla78, catId: 'french', categoryKm: 'ផ្ទះបារាំង & វីឡា', categoryEn: 'French House & Villa' },
+  { id: 'f12', src: french014, catId: 'french', categoryKm: 'ផ្ទះបារាំង & វីឡា', categoryEn: 'French House & Villa' },
+  { id: 'f13', src: french015, catId: 'french', categoryKm: 'ផ្ទះបារាំង & វីឡា', categoryEn: 'French House & Villa' },
+  { id: 'f14', src: french297, catId: 'french', categoryKm: 'ផ្ទះបារាំង & វីឡា', categoryEn: 'French House & Villa' },
 
   // Outdoor
   { id: 'o1', src: out119c, catId: 'outdoor', categoryKm: 'ទេសភាពជុំវិញ', categoryEn: 'Outdoor & Grounds' },

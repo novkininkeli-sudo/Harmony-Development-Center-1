@@ -20,7 +20,7 @@
             <span>{{ lang === 'km' ? 'ការស្នាក់នៅ និងវីឡាបារាំងបុរាណ' : 'ACCOMMODATION & FRENCH COLONIAL VILLA' }}</span>
           </div>
           <h1 class="facility-title">{{ lang === 'km' ? 'ផ្ទះបារាំង (The French House)' : 'The French House (French Colonial Villa)' }}</h1>
-          <p class="facility-subtitle">{{ lang === 'km' ? 'ស្ថាបត្យកម្មបែបអាណានិគមបារាំងដ៏ល្អប្រណីត បង្កប់នូវភាពថ្លៃថ្នូរ ប្លែកភ្នែក យ៉រធំទូលាយ និងបរិយាកាសធម្មជាតិដ៏ស្រស់បំព្រងជុំវិញ' : 'Indulge in French colonial elegance, characterized by classic colonial arches, stately high ceilings, graceful verandas, and luxury comfort enveloped by peaceful tropical greens.' }}</p>
+          <p class="facility-subtitle">{{ lang === 'km' ? 'ផ្ទះបារាំង ត្រូវបានរចនាឡើងជាមួយនឹងគំនិតនៃរចនាបថបែបសម័យទំនើប Modern Cottage រួមផ្សំជាមួយការលម្អផ្កា វត្ថុធាតុសរីរាង្គ និងគ្រឿងលម្អបែបប្រពៃណីដ៏ល្អឯក បង្កើតបានជាបរិយាកាសកក់ក្តៅ ថ្លៃថ្នូរ និងផាសុកភាពខ្ពស់។' : 'Experience a charming, modern cottage-style retreat where elegance meets comfort. With floral patterns, organic textures, and weathered finishes, each detail brings cozy warmth and rustic sophistication, creating the perfect serene escape.' }}</p>
           <div class="gold-divider"></div>
         </header>
 
@@ -28,19 +28,19 @@
         <div class="villa-highlights-grid">
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'រចនាបថស្ថាបត្យកម្ម French Colonial ប្រណីត' : 'Classic French Colonial Villa Architecture' }}</span>
+            <span>{{ lang === 'km' ? 'រចនាបថ Modern Cottage រួមបញ្ចូលជាមួយភាពថ្លៃថ្នូរ' : 'Charming Modern Cottage-Style Architecture' }}</span>
           </div>
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'បន្ទប់ធំទូលាយ ពន្លឺធម្មជាតិ និងគ្រឿងសង្ហារិមថ្លៃថ្នូរ' : 'High Ceilings, Elegant Suites & Fine Furnishings' }}</span>
+            <span>{{ lang === 'km' ? 'ការលម្អផ្កា វត្ថុធាតុសរីរាង្គ និងក្បាច់រចនាប្រណីត' : 'Floral Motifs, Organic Textures & Weathered Finishes' }}</span>
           </div>
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'យ៉រគយគន់ទេសភាព បន្ទប់ទឹកទំនើប និងម៉ាស៊ីនត្រជាក់' : 'Scenic Balcony, Contemporary Bath & Climate Control' }}</span>
+            <span>{{ lang === 'km' ? 'បន្ទប់គេងកក់ក្តៅ ផាសុកភាព និងពោរពេញដោយពន្លឺធម្មជាតិ' : 'Cozy Warmth, Rustic Sophistication & Natural Daylight' }}</span>
           </div>
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'សន្តិសុខ ២៤ម៉ោង និងសេវាកម្មបដិសណ្ឋារកិច្ចកក់ក្តៅ' : '24/7 Security & Attentive Hospitality Service' }}</span>
+            <span>{{ lang === 'km' ? 'យ៉រគយគន់ទេសភាព សួនច្បារស្រស់បំព្រង និង Wi-Fi ល្បឿនលឿន' : 'Serene Garden Escape & Modern Amenities' }}</span>
           </div>
         </div>
 
@@ -158,6 +158,13 @@ import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { BedDouble, ZoomIn, X, ChevronLeft, ChevronRight, CheckCircle2, Send } from 'lucide-vue-next';
 
+import frenchCottage from '../../assets/images/8-Accoommendation/French House/french-cottage.webp';
+import french5 from '../../assets/images/8-Accoommendation/French House/french-house-5.webp';
+import french1 from '../../assets/images/8-Accoommendation/French House/french-house-1.webp';
+import french2 from '../../assets/images/8-Accoommendation/French House/french-house-2.webp';
+import french3 from '../../assets/images/8-Accoommendation/French House/french-house-3.webp';
+import french4 from '../../assets/images/8-Accoommendation/French House/french-house-4.webp';
+import french6 from '../../assets/images/8-Accoommendation/French House/french-house-6.webp';
 import french11 from '../../assets/images/8-Accoommendation/French House/11_1.webp';
 import french19 from '../../assets/images/8-Accoommendation/French House/19 (2).webp';
 import french23 from '../../assets/images/8-Accoommendation/French House/23 (2).webp';
@@ -169,6 +176,13 @@ import french297 from '../../assets/images/8-Accoommendation/French House/297116
 const { t, lang, openInquiryModal } = useLanguage();
 
 const galleryImages = [
+  { src: frenchCottage },
+  { src: french5 },
+  { src: french1 },
+  { src: french2 },
+  { src: french3 },
+  { src: french4 },
+  { src: french6 },
   { src: french11 },
   { src: french19 },
   { src: french23 },

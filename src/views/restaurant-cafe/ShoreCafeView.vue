@@ -22,7 +22,7 @@
             <span>{{ lang === 'km' ? 'ភោជនីយដ្ឋាន និងហាងកាហ្វេ HDC' : 'RESTAURANT & ARTISANAL CAFÉ' }}</span>
           </div>
           <h1 class="facility-title">{{ lang === 'km' ? 'The Shore Café ហាងកាហ្វេឌឺហ្សរ' : 'The Shore Café (Waterfront Coffee Lounge)' }}</h1>
-          <p class="facility-subtitle">{{ lang === 'km' ? 'ហាងកាហ្វេមាត់ទឹកប្រណីត បម្រើកាហ្វេឈ្ងុយឆ្ងាញ់ ភេសជ្ជៈសុខភាព និងនំស្រស់ ក្នុងបរិយាកាសធម្មជាតិដ៏ស្រស់ស្រាយ ស័ក្តិសមសម្រាប់ការអានសៀវភៅ ជួបជជែក និងធ្វើការងារ' : 'A serene waterfront artisanal café serving specialty roasted coffees, fresh herbal infusions, gourmet pastries, and panoramic lakeside views for work and peaceful conversations.' }}</p>
+          <p class="facility-subtitle">{{ lang === 'km' ? 'រាល់ប្រភេទនៃភេសជ្ជៈទាំងអស់របស់ហាងកាហ្វេឌឺហ្សរ គឺសុទ្ធតែបានឆុងជូនអតិថិជនដោយការយកចិត្តទុកដាក់បំផុត។ នៅហាងកាហ្វេឌឺហ្សរ លោកអ្នកអាចភ្លក់នូវកាហ្វេ និងភេសជ្ជៈដែលមានរសជាតិដិតជាប់ក្នុងអារម្មណ៍ អមដោយទេសភាពហាងដែលរចនាឡើងក្នុងបែបបទទំនើប និងទាន់សម័យ។' : 'Experience the essence of coffee culture at The Shore Café, where every cup captures the heart of our passion for premium brews. Nestled within a chic and inviting atmosphere, dedicated to delivering both classic and innovative beverage choices.' }}</p>
           <div class="gold-divider"></div>
         </header>
 
@@ -160,6 +160,11 @@ import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { Coffee, ZoomIn, X, ChevronLeft, ChevronRight, CheckCircle2, Send } from 'lucide-vue-next';
 
+import shore1 from '../../assets/images/restaurant-cafe/shore-cafe/slide-1.webp';
+import shore2 from '../../assets/images/restaurant-cafe/shore-cafe/slide-2.webp';
+import shore3 from '../../assets/images/restaurant-cafe/shore-cafe/slide-3.webp';
+import shore4 from '../../assets/images/restaurant-cafe/shore-cafe/slide-4.webp';
+import shore5 from '../../assets/images/restaurant-cafe/shore-cafe/slide-5.webp';
 import select4 from '../../assets/images/cafe/select4.webp';
 import selectMain from '../../assets/images/cafe/Select.webp';
 import select1 from '../../assets/images/cafe/select1.webp';
@@ -169,6 +174,11 @@ import cafe3293 from '../../assets/images/cafe/IMG_3293.webp';
 const { t, lang, openInquiryModal } = useLanguage();
 
 const galleryImages = [
+  { src: shore1 },
+  { src: shore2 },
+  { src: shore3 },
+  { src: shore4 },
+  { src: shore5 },
   { src: select4 },
   { src: selectMain },
   { src: select1 },

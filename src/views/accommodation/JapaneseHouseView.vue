@@ -20,7 +20,7 @@
             <span>{{ lang === 'km' ? 'ការស្នាក់នៅ និងវីឡាបែបជប៉ុន' : 'ACCOMMODATION & ZEN RETREAT' }}</span>
           </div>
           <h1 class="facility-title">{{ lang === 'km' ? 'ផ្ទះជប៉ុន (The Japanese House)' : 'The Japanese House (Zen Architectural Villa)' }}</h1>
-          <p class="facility-subtitle">{{ lang === 'km' ? 'រចនាបថស្ថាបត្យកម្មបែបជប៉ុន Zen ភាពសាមញ្ញតែប្រណីត បរិយាកាសស្ងប់ស្ងាត់ ផ្តល់នូវអារម្មណ៍ជ្រះថ្លា សម្រាកលំហែកាយ និងសុខុមាលភាពផ្លូវចិត្តយ៉ាងពិតប្រាកដ' : 'Immerse in authentic Japanese Zen architecture. Crafted with clean lines, natural cedar hues, serene minimalist aesthetic, and garden harmony designed for mindfulness and rejuvenating rest.' }}</p>
+          <p class="facility-subtitle">{{ lang === 'km' ? 'ផ្ទះជប៉ុន ត្រូវបានរចនាតាមបែបប្រពៃណី Ryokans របស់ជប៉ុនដែលមានគ្រឿងសង្ហារឹមឈើល្អប្រណិតជាមួយវត្ថុធាតុដើមពីធម្មជាតិ ស័ក្តសមសម្រាប់លោកអ្នកដែលចង់ស្នាក់នៅដើម្បីទទួលយកបទពិសោធន៍តាមបែបប្រពៃណីជប៉ុន ភាពស្ងប់ស្ងាត់ និងសោភ័ណភាព Zen ដ៏ជ្រះថ្លា។' : 'Discover the refined tranquility of our Ryokan-inspired house, where traditional Japanese craftsmanship blends with modern comfort. Wooden elements and natural textures converge in a space designed for peace and introspection, offering subtle luxury and enduring elegance.' }}</p>
           <div class="gold-divider"></div>
         </header>
 
@@ -28,19 +28,19 @@
         <div class="villa-highlights-grid">
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'ស្ថាបត្យកម្មជប៉ុន Zen និងគ្រឿងសង្ហារិមឈើប្រណីត' : 'Zen Minimalism & Organic Timber Accents' }}</span>
+            <span>{{ lang === 'km' ? 'រចនាបថបែបប្រពៃណី Ryokans របស់ជប៉ុន' : 'Authentic Japanese Ryokan-Inspired Design' }}</span>
           </div>
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'កន្លែងសម្រាកសមាធិ ផឹកតែ និងអានសៀវភៅ' : 'Dedicated Tea Ceremony & Meditative Nook' }}</span>
+            <span>{{ lang === 'km' ? 'គ្រឿងសង្ហារឹមឈើល្អប្រណិតជាមួយវត្ថុធាតុដើមធម្មជាតិ' : 'Refined Wooden Craftsmanship & Natural Textures' }}</span>
           </div>
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'បន្ទប់គេងស្ងប់ស្ងាត់ ម៉ាស៊ីនត្រជាក់ និងបន្ទប់ទឹកទំនើប' : 'Tranquil Master Suite with Modern Amenities' }}</span>
+            <span>{{ lang === 'km' ? 'បរិយាកាសស្ងប់ស្ងាត់ និងសោភ័ណភាព Zen ដ៏ជ្រះថ្លា' : 'Zen Tranquility Designed for Peace & Mindfulness' }}</span>
           </div>
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'សួនរុក្ខជាតិបៃតងជុំវិញ និងខ្យល់អាកាសបរិសុទ្ធ' : 'Zen Courtyard & Pure Sanctuary Atmosphere' }}</span>
+            <span>{{ lang === 'km' ? 'បន្ទប់គេងផាសុកភាពខ្ពស់ បំពាក់គ្រឿងបរិក្ខារទំនើប' : 'Modern Comfort Blended with Subtle Luxury' }}</span>
           </div>
         </div>
 
@@ -158,6 +158,12 @@ import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { BedDouble, ZoomIn, X, ChevronLeft, ChevronRight, CheckCircle2, Send } from 'lucide-vue-next';
 
+import japan1 from '../../assets/images/8-Accoommendation/Japanese house/japanese-house-1.webp';
+import japan2 from '../../assets/images/8-Accoommendation/Japanese house/japanese-house-2.webp';
+import japan3 from '../../assets/images/8-Accoommendation/Japanese house/japanese-house-3.webp';
+import japan4 from '../../assets/images/8-Accoommendation/Japanese house/japanese-house-4.webp';
+import japan5 from '../../assets/images/8-Accoommendation/Japanese house/japanese-house-5.webp';
+import japan6 from '../../assets/images/8-Accoommendation/Japanese house/japanese-house-6.webp';
 import japan32 from '../../assets/images/8-Accoommendation/Japanese house/32 (2).webp';
 import japan35 from '../../assets/images/8-Accoommendation/Japanese house/35 (2).webp';
 import japan39 from '../../assets/images/8-Accoommendation/Japanese house/39_1.webp';
@@ -170,6 +176,12 @@ import japan010 from '../../assets/images/8-Accoommendation/Japanese house/06.03
 const { t, lang, openInquiryModal } = useLanguage();
 
 const galleryImages = [
+  { src: japan1 },
+  { src: japan2 },
+  { src: japan3 },
+  { src: japan4 },
+  { src: japan5 },
+  { src: japan6 },
   { src: japan32 },
   { src: japan35 },
   { src: japan39 },

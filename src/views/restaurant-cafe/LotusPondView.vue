@@ -22,7 +22,7 @@
             <span>{{ lang === 'km' ? 'ភោជនីយដ្ឋាន និងអាហារដ្ឋានប្រណីត' : 'RESTAURANT & FINE DINING' }}</span>
           </div>
           <h1 class="facility-title">{{ lang === 'km' ? 'The Lotus Pond Restaurant ភោជនីយដ្ឋានស្រះឈូក' : 'The Lotus Pond Restaurant (Pavilion Dining)' }}</h1>
-          <p class="facility-subtitle">{{ lang === 'km' ? 'ភោជនីយដ្ឋានប្រណីតកណ្តាលស្រះឈូក បម្រើម្ហូបខ្មែរប្រពៃណីឈ្ងុយឆ្ងាញ់ អាហារសរីរាង្គសុខភាព និងម្ហូបអន្តរជាតិ រៀបចំយ៉ាងផ្ចិតផ្ចង់ដោយមេចុងភៅជំនាញ ក្នុងបរិយាកាសធម្មជាតិដ៏ស្រស់ស្អាតលើសលប់' : 'A signature open-air pavilion restaurant suspended above serene blooming lotus ponds, offering authentic Khmer cuisine, organic gastronomy, and world-class hospitality in nature.' }}</p>
+          <p class="facility-subtitle">{{ lang === 'km' ? 'ភោជនីយដ្ឋានស្រះឈូក ជាភោជនីយដ្ឋានប្រណិត ដែលត្រូវបានរចនា និងរៀបចំឡើងដោយយកចិត្តទុកដាក់ខ្ពស់លើការផ្តល់ជូនអតិថិជននូវបទពិសោធន៍ដែលមិនអាចបំភ្លេចបានក្នុងពេលទទួលទានអាហារ។ ស្របពេលលោកអ្នកកំពុងទទួលទានអាហារ លោកអ្នកក៏អាចគយគន់មើលនូវទេសភាពធម្មជាតិជុំវិញស្រះឈូក និងរីករាយជាមួយម្ហូបខ្មែរ និងម្ហូបអាស៊ីដ៏មានឱជារស។' : 'The Lotus Pond Restaurant is an exclusive dining enclave surrounded by stunning glass walls showcasing a serene lotus pond. Offering a tranquil setting and a rich selection of gourmet Asian and authentic Khmer cuisines, making every gathering uniquely memorable.' }}</p>
           <div class="gold-divider"></div>
         </header>
 
@@ -160,6 +160,10 @@ import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { Utensils, ZoomIn, X, ChevronLeft, ChevronRight, CheckCircle2, Send } from 'lucide-vue-next';
 
+import lotus1 from '../../assets/images/restaurant-cafe/lotus-pond/slide-1.webp';
+import lotus2 from '../../assets/images/restaurant-cafe/lotus-pond/slide-2.webp';
+import lotus3 from '../../assets/images/restaurant-cafe/lotus-pond/slide-3.webp';
+import lotus4 from '../../assets/images/restaurant-cafe/lotus-pond/slide-4.webp';
 import resDji from '../../assets/images/resturant/DJI_0538.webp';
 import res45 from '../../assets/images/resturant/45.webp';
 import res0213 from '../../assets/images/resturant/IMG_0213.webp';
@@ -168,6 +172,10 @@ import resAug from '../../assets/images/resturant/20230827_155630.webp';
 const { t, lang, openInquiryModal } = useLanguage();
 
 const galleryImages = [
+  { src: lotus1 },
+  { src: lotus2 },
+  { src: lotus3 },
+  { src: lotus4 },
   { src: resDji },
   { src: res45 },
   { src: res0213 },

@@ -22,7 +22,7 @@
             <span>{{ lang === 'km' ? 'ភោជនីយដ្ឋានមាត់ទឹកក្រោម' : 'LOWER RIVERSIDE RESTAURANT' }}</span>
           </div>
           <h1 class="facility-title">{{ lang === 'km' ? 'Komping Pouy Krom ភោជនីយដ្ឋានកំពីងពួយក្រោម' : 'Komping Pouy Krom Restaurant (Lower Riverfront)' }}</h1>
-          <p class="facility-subtitle">{{ lang === 'km' ? 'កន្លែងពិសារអាហារមាត់ទឹកបែបស្ងប់ស្ងាត់ មានខ្ចុះលំហែកាយ និងរានហាលឈើជាប់ផ្ទៃទឹក ផ្តល់នូវបរិយាកាសស្និទ្ធស្នាល ឯកជនភាព និងរសជាតិម្ហូបស្រុកស្រែដ៏ឈ្ងុយឆ្ងាញ់' : 'Intimate lower waterside dining pavilions and wooden huts set close to the flowing river currents, ideal for relaxing family lunches, evening gatherings, and tranquil riverside moments.' }}</p>
+          <p class="facility-subtitle">{{ lang === 'km' ? 'ភោជនីយដ្ឋានកំពីងពួយក្រោម ជាភោជនីយដ្ឋានបណ្តែតទឹក ដែលប្រកបដោយបរិយាកាសបែបធម្មជាតិស្រស់ស្រាយ។ លោកអ្នកអាចកក់ទុកនូវកញ្ចុះជាលក្ខណៈឯកជនសម្រាប់ការជួបជុំជាមួយក្រុមគ្រួសារ ឬមិត្តភក្តិ ឋិតនៅលើអូរលោកយាយសត្វពង ដោយព័ទ្ធជុំវិញដោយទេសភាពបៃតង។' : 'Escape to a serene oasis where nature meets Khmer culinary traditions at our floating huts. Nestled on a picturesque pond surrounded by lush greenery, these unique dining spaces offer an unforgettable waterside experience.' }}</p>
           <div class="gold-divider"></div>
         </header>
 
@@ -30,19 +30,19 @@
         <div class="venue-highlights-grid">
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'ខ្ចុះឈើមាត់ទឹក និងរានហាលអង្គុយជិតផ្ទៃទឹកត្រជាក់ស្រួល' : 'Private Riverside Wooden Huts & Decks' }}</span>
+            <span>{{ lang === 'km' ? 'បទពិសោធន៍នៃការទទួលទានអាហារលើកញ្ចុះបណ្តែតទឹក' : 'Unique Dine-on-the-Water Floating Huts Experience' }}</span>
           </div>
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'ម្ហូបកុម្ម៉ង់ស្រស់ៗ ម្ហូបអាំង ម្ហូបឆា និងសម្លប្រពៃណីខ្មែរ' : 'Fresh Grilled Catch & Traditional Khmer Soups' }}</span>
+            <span>{{ lang === 'km' ? 'ស្រូបយកនូវខ្យល់អាកាសបរិសុទ្ធរបស់អូរលោកយាយសត្វពង' : 'Crisp Pure Air & Serene River Breeze' }}</span>
           </div>
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'បរិយាកាសស្និទ្ធស្នាល ឯកជនភាពខ្ពស់សម្រាប់គូស្នេហ៍ និងក្រុមគ្រួសារ' : 'Intimate Private Setting for Couples & Families' }}</span>
+            <span>{{ lang === 'km' ? 'ម្ហូបខ្មែរឈ្ងុយឆ្ងាញ់ចម្អិនដោយចុងភៅចំណានរបស់កោះស្លាកែត' : 'Authentic Khmer Dishes by Master Chefs' }}</span>
           </div>
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'សេវាកម្មរាក់ទាក់ និងទីតាំងធំទូលាយក្បែរសួនធម្មជាតិ' : 'Warm Country Hospitality & Garden Greens' }}</span>
+            <span>{{ lang === 'km' ? 'កញ្ចុះឯកជនសម្រាប់ការជួបជុំគ្រួសារ ឬមិត្តភក្តិ' : 'Private Huts for Family & Friends Gatherings' }}</span>
           </div>
         </div>
 
@@ -160,20 +160,22 @@ import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { Utensils, ZoomIn, X, ChevronLeft, ChevronRight, CheckCircle2, Send } from 'lucide-vue-next';
 
+import kpk1 from '../../assets/images/restaurant-cafe/komping-pouy-krom/slide-1.webp';
+import kpk2 from '../../assets/images/restaurant-cafe/komping-pouy-krom/slide-2.webp';
+import kpk3 from '../../assets/images/restaurant-cafe/komping-pouy-krom/slide-3.webp';
+import kpk4 from '../../assets/images/restaurant-cafe/komping-pouy-krom/slide-4.webp';
 import imgAug from '../../assets/images/resturant/20230827_155630.webp';
 import img0213 from '../../assets/images/resturant/IMG_0213.webp';
-import out131 from '../../assets/images/8-Accoommendation/Outdoor/131-color.webp';
-import out125 from '../../assets/images/8-Accoommendation/Outdoor/125.webp';
-import out127 from '../../assets/images/8-Accoommendation/Outdoor/127.webp';
 
 const { t, lang, openInquiryModal } = useLanguage();
 
 const galleryImages = [
+  { src: kpk1 },
+  { src: kpk2 },
+  { src: kpk3 },
+  { src: kpk4 },
   { src: imgAug },
-  { src: img0213 },
-  { src: out131 },
-  { src: out125 },
-  { src: out127 }
+  { src: img0213 }
 ];
 
 const isModalOpen = ref(false);

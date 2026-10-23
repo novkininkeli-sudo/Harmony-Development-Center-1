@@ -22,7 +22,7 @@
             <span>{{ lang === 'km' ? 'ទីលានកម្សាន្ត និងវប្បធម៌' : 'HERITAGE COURTYARD & GROUNDS' }}</span>
           </div>
           <h1 class="facility-title">{{ lang === 'km' ? 'Tilean Bokleak ទីលានបុកល័ក្ខ' : 'Tilean Bokleak (Traditional Activity Grounds)' }}</h1>
-          <p class="facility-subtitle">{{ lang === 'km' ? 'ទីលានវាលស្មៅធំទូលាយកណ្តាលធម្មជាតិ សម្រាប់លេងល្បែងប្រជាប្រិយខ្មែរ រៀបចំកម្មវិធីកម្សាន្តក្រៅផ្ទះ សកម្មភាព Team Building ពិធីជប់លៀងក្រោមពន្លឺព្រះច័ន្ទ និងការកម្សាន្តបែបវប្បធម៌' : 'An open-air heritage courtyard and expansive lush lawn dedicated to traditional Khmer folk games, outdoor celebrations, team-building sessions, and moonlight banquet gatherings.' }}</p>
+          <p class="facility-subtitle">{{ lang === 'km' ? 'ទីលានបុកល័ក្ខ មានបម្រើជូននូវអាហារសម្រន់បែបខ្មែរ ដែលចម្អិនដោយផ្ទាល់ដោយចុងភៅចំណានរបស់កោះស្លាកែតស្ទូឌីយោ។ ស្របពេលទទួលទានអាហារសម្រន់ លោកអ្នកក៏អាចគយគន់នូវទេសភាពក្រោមដើមរំដេញ និងទេសភាពនៃស្រះឈូកដ៏ស្រស់ស្អាត។' : 'Tilean Bokleak is your destination for traditional Cambodian snacks, freshly prepared right before your eyes. Experience the rich flavors of our heritage beneath scenic shaded groves overlooking the serene lotus pond.' }}</p>
           <div class="gold-divider"></div>
         </header>
 
@@ -30,19 +30,19 @@
         <div class="venue-highlights-grid">
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'ទីធ្លាវាលស្មៅធម្មជាតិធំទូលាយ អមដោយដើមឈើម្លប់ត្រជាក់' : 'Expansive Shaded Natural Grass Courtyard' }}</span>
+            <span>{{ lang === 'km' ? 'អាហារសម្រន់បែបខ្មែរចម្អិនផ្ទាល់ក្តៅៗដោយចុងភៅជំនាញ' : 'Freshly Prepared Traditional Khmer Street Snacks' }}</span>
           </div>
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'រៀបចំល្បែងប្រជាប្រិយខ្មែរ (បោះអង្គញ់ ចោលឈូង ទាញព្រ័ត្រ)' : 'Traditional Khmer Games & Folk Activities' }}</span>
+            <span>{{ lang === 'km' ? 'គយគន់ទេសភាពក្រោមដើមរំដេញ និងស្រះឈូកស្រស់បំព្រង' : 'Scenic Shaded Grove & Lotus Pond Views' }}</span>
           </div>
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'ស័ក្តិសមសម្រាប់ Team Building របស់ស្ថាប័ន និងក្រុមហ៊ុន' : 'Corporate Team Building & Cohort Ice-breakers' }}</span>
+            <span>{{ lang === 'km' ? 'បរិយាកាសធម្មជាតិ និងលំហែកាយជាមួយគ្រួសារ' : 'Tranquil Open-Air Atmosphere for Relaxation' }}</span>
           </div>
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'ទទួលរៀបចំពិធីជប់លៀង BBQ ក្រៅផ្ទះ និងអាហារប៊ូហ្វេ' : 'Open-Sky BBQ Nights & Custom Outdoor Buffets' }}</span>
+            <span>{{ lang === 'km' ? 'តម្លៃសមរម្យ និងសេវាកម្មរាក់ទាក់រហ័សរហួន' : 'Exceptional Value & Warm Khmer Hospitality' }}</span>
           </div>
         </div>
 
@@ -160,20 +160,20 @@ import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { Compass, ZoomIn, X, ChevronLeft, ChevronRight, CheckCircle2, Send } from 'lucide-vue-next';
 
+import tb1 from '../../assets/images/restaurant-cafe/tilean-bokleak/slide-1.webp';
+import tb2 from '../../assets/images/restaurant-cafe/tilean-bokleak/slide-2.webp';
+import tb3 from '../../assets/images/restaurant-cafe/tilean-bokleak/slide-3.webp';
 import out118 from '../../assets/images/8-Accoommendation/Outdoor/118.webp';
 import out121 from '../../assets/images/8-Accoommendation/Outdoor/121.webp';
-import out122 from '../../assets/images/8-Accoommendation/Outdoor/122.webp';
-import out128 from '../../assets/images/8-Accoommendation/Outdoor/128.webp';
-import out130 from '../../assets/images/8-Accoommendation/Outdoor/130.webp';
 
 const { t, lang, openInquiryModal } = useLanguage();
 
 const galleryImages = [
+  { src: tb1 },
+  { src: tb2 },
+  { src: tb3 },
   { src: out118 },
-  { src: out121 },
-  { src: out122 },
-  { src: out128 },
-  { src: out130 }
+  { src: out121 }
 ];
 
 const isModalOpen = ref(false);
