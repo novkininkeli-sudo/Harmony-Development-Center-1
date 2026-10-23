@@ -225,17 +225,13 @@ const coupleBadge = computed(() => {
   if (!c) return '';
   if (c.isFounder) {
     return lang.value === 'km' 
-      ? 'ស្ថាបនិក និងប្រធាន • ✔ ផ្លាកសញ្ញាផ្លូវការ' 
-      : 'President & Founder • ✔ Official Pin';
+      ? 'ស្ថាបនិក និងប្រធាន' 
+      : 'President & Founder';
   }
   const hasFounder = props.couples.some(cp => cp.isFounder);
   const actualIndex = hasFounder ? currentIndex.value : currentIndex.value + 1;
   const actualTotal = hasFounder ? totalCouples.value - 1 : totalCouples.value;
-  const counter = `${actualIndex} / ${actualTotal}`;
-  if (c.hasPin) {
-    return `${counter} • ${lang.value === 'km' ? '✔ ផ្លាកសញ្ញាផ្លូវការ' : '✔ Official Pin'}`;
-  }
-  return counter;
+  return `${actualIndex} / ${actualTotal}`;
 });
 
 const handleClose = () => {

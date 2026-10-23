@@ -41,15 +41,11 @@
           <div v-if="founderCouple" class="founder-showcase-wrapper">
             <div class="founder-card-container">
               <div class="couple-profile-card founder-profile-card">
-                <!-- Card Header Badge (No sequence number, only Founder & Official Pin badges) -->
+                <!-- Card Header Badge (No sequence number, only Founder badge) -->
                 <div class="card-top-bar founder-card-top-bar">
                   <span class="founder-badge-label">
                     <Sparkles size="13" class="gold-sparkle" />
                     <span>{{ lang === 'km' ? 'ស្ថាបនិក និងប្រធាន' : 'President & Founder' }}</span>
-                  </span>
-                  <span v-if="founderCouple.hasPin" class="pin-badge gold-pin-badge" :title="lang === 'km' ? 'ទទួលបានផ្លាកសញ្ញាផ្លូវការ' : 'Official Pin Received'">
-                    <CheckCircle2 size="13" />
-                    <span>{{ lang === 'km' ? 'ផ្លាកសញ្ញាផ្លូវការ' : 'Official Pin' }}</span>
                   </span>
                 </div>
 
@@ -134,10 +130,6 @@
               <!-- Card Header Badge -->
               <div class="card-top-bar">
                 <span class="couple-number-badge">{{ couple.orderLabel }}</span>
-                <span v-if="couple.hasPin" class="pin-badge" :title="lang === 'km' ? 'ទទួលបានផ្លាកសញ្ញាផ្លូវការ' : 'Official Pin Received'">
-                  <CheckCircle2 size="13" />
-                  <span>{{ lang === 'km' ? 'ផ្លាកសញ្ញាផ្លូវការ' : 'Official Pin' }}</span>
-                </span>
               </div>
 
               <!-- Compressed WebP Image Wrapper -->
