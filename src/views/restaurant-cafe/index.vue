@@ -133,12 +133,12 @@ import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { Utensils, Send } from 'lucide-vue-next';
 
-import shoreThumb from '../../assets/images/cafe/Select.webp';
-import lotusThumb from '../../assets/images/resturant/DJI_0538.webp';
-import pouyLerThumb from '../../assets/images/resturant/45.webp';
-import pouyKromThumb from '../../assets/images/resturant/20230827_155630.webp';
-import bokleakThumb from '../../assets/images/8-Accoommendation/Outdoor/118.webp';
-import ccMartThumb from '../../assets/images/cafe/select1.webp';
+import shoreThumb from '../../assets/images/restaurant-cafe/shore-cafe/slide-1.webp';
+import lotusThumb from '../../assets/images/restaurant-cafe/lotus-pond/slide-1.webp';
+import pouyLerThumb from '../../assets/images/restaurant-cafe/komping-pouy-ler/slide-1.webp';
+import pouyKromThumb from '../../assets/images/restaurant-cafe/komping-pouy-krom/slide-1.webp';
+import bokleakThumb from '../../assets/images/restaurant-cafe/tilean-bokleak/slide-1.webp';
+import ccMartThumb from '../../assets/images/restaurant-cafe/cc-mart/slide-1.webp';
 
 const { t, lang, openInquiryModal } = useLanguage();
 </script>

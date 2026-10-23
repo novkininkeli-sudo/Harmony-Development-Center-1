@@ -20,7 +20,7 @@
             <span>{{ lang === 'km' ? 'ការស្នាក់នៅ និងវីឡាប្រវត្តិសាស្ត្រ' : 'ACCOMMODATION & HISTORIC SUITE' }}</span>
           </div>
           <h1 class="facility-title">{{ lang === 'km' ? 'ផ្ទះលង្វែក (The Longvek House)' : 'The Longvek House (Historic Heritage Residence)' }}</h1>
-          <p class="facility-subtitle">{{ lang === 'km' ? 'រចនាបថឈើប្រណីតរំលឹកដល់សម័យកាលលង្វែកដ៏រុងរឿង រៀបចំយ៉ាងល្អប្រណីត បំពាក់បរិក្ខារទំនើប និងផ្តល់ភាពកក់ក្តៅយ៉ាងជ្រាលជ្រៅដល់ការស្នាក់នៅ' : 'Inspired by the historic Longvek era, crafted with solid architectural timber, expansive verandas, regal interior motifs, and peaceful surrounding nature.' }}</p>
+          <p class="facility-subtitle">{{ lang === 'km' ? 'ផ្ទះលង្វែក ត្រូវបានរចនាឡើងយ៉ាងផ្ចិតផ្ចង់តាមបែបសម័យទំនើប សមស្របសម្រាប់ការរស់នៅប្រកបដោយផាសុកភាព ដែលសម្របខ្លួនទៅនឹងការរស់នៅក្នុងបរិស្ថាន និងអាកាសធាតុនៃតំបន់ត្រូពិច ផ្តល់ជូននូវភាពកក់ក្តៅ ផាសុកភាព និងភាពស្ងប់ស្ងាត់បែបធម្មជាតិ។' : 'Experience contemporary design in our Longvek house, where modern aesthetics meet functionality in a serene and luxurious setting. Crafted to enhance comfort in a tropical environment, offering a tranquil retreat that embodies warm hospitality and lush surroundings.' }}</p>
           <div class="gold-divider"></div>
         </header>
 
@@ -28,19 +28,19 @@
         <div class="villa-highlights-grid">
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'ស្ថាបត្យកម្មឈើប្រណីតរចនាបថលង្វែកដ៏កម្រ' : 'Historic Longvek Period Wooden Architecture' }}</span>
+            <span>{{ lang === 'km' ? 'រចនាបថសម័យទំនើប និងស្ថាបត្យកម្មលង្វែកដ៏រុងរឿង' : 'Contemporary Aesthetics & Historic Longvek Heritage' }}</span>
           </div>
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'ទីធ្លាទទួលភ្ញៀវធំទូលាយ និងបន្ទប់គេងផាសុកភាព' : 'Spacious Heritage Living Lounge & Bedroom' }}</span>
+            <span>{{ lang === 'km' ? 'សម្របខ្លួនយ៉ាងល្អឥតខ្ចោះជាមួយបរិស្ថានតំបន់ត្រូពិច' : 'Harmonious Tropical Living & Cool Natural Breeze' }}</span>
           </div>
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'គ្រឿងបរិក្ខារទំនើប ម៉ាស៊ីនត្រជាក់ និងបន្ទប់ទឹកស្អាត' : 'Modern Climate Control & Luxury Bath' }}</span>
+            <span>{{ lang === 'km' ? 'ទីធ្លាទទួលភ្ញៀវធំទូលាយ និងបន្ទប់គេងផាសុកភាពខ្ពស់' : 'Spacious Living Lounge, Suites & Modern Amenities' }}</span>
           </div>
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'ខ្យល់អាកាសបរិសុទ្ធ ទេសភាពធម្មជាតិ និងភាពស្ងប់ស្ងាត់' : 'Pure River Breeze & Tranquil Natural Surroundings' }}</span>
+            <span>{{ lang === 'km' ? 'បរិយាកាសស្ងប់ស្ងាត់ សួនធម្មជាតិ និងសុវត្ថិភាពខ្ពស់' : 'Tranquil Retreat with Lush Gardens & 24/7 Security' }}</span>
           </div>
         </div>
 
@@ -158,6 +158,12 @@ import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { BedDouble, ZoomIn, X, ChevronLeft, ChevronRight, CheckCircle2, Send } from 'lucide-vue-next';
 
+import lungvek1 from '../../assets/images/8-Accoommendation/Lung Vek House/thai-house-1.webp';
+import lungvek2 from '../../assets/images/8-Accoommendation/Lung Vek House/thai-house-2.webp';
+import lungvek3 from '../../assets/images/8-Accoommendation/Lung Vek House/thai-house-3.webp';
+import lungvek4 from '../../assets/images/8-Accoommendation/Lung Vek House/thai-house-4.webp';
+import lungvek5 from '../../assets/images/8-Accoommendation/Lung Vek House/thai-house-5.webp';
+import lungvek6 from '../../assets/images/8-Accoommendation/Lung Vek House/thai-house-6.webp';
 import lungvek88 from '../../assets/images/8-Accoommendation/Lung Vek House/88 (2).webp';
 import lungvek97 from '../../assets/images/8-Accoommendation/Lung Vek House/97 (2).webp';
 import lungvek98 from '../../assets/images/8-Accoommendation/Lung Vek House/98 (2).webp';
@@ -170,6 +176,12 @@ import lungvek007 from '../../assets/images/8-Accoommendation/Lung Vek House/06.
 const { t, lang, openInquiryModal } = useLanguage();
 
 const galleryImages = [
+  { src: lungvek1 },
+  { src: lungvek3 },
+  { src: lungvek2 },
+  { src: lungvek4 },
+  { src: lungvek5 },
+  { src: lungvek6 },
   { src: lungvek88 },
   { src: lungvek97 },
   { src: lungvek98 },

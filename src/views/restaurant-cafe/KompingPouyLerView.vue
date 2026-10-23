@@ -22,7 +22,7 @@
             <span>{{ lang === 'km' ? 'ភោជនីយដ្ឋានលើមាត់ទឹក' : 'UPPER LAKESIDE RESTAURANT' }}</span>
           </div>
           <h1 class="facility-title">{{ lang === 'km' ? 'Komping Pouy Ler ភោជនីយដ្ឋានកំពីងពួយលើ' : 'Komping Pouy Ler Restaurant (Upper Pavilion)' }}</h1>
-          <p class="facility-subtitle">{{ lang === 'km' ? 'ភោជនីយដ្ឋានលើរានហាលខ្ពស់ បែរមុខទៅកាន់ផ្ទៃទឹកដ៏ធំល្វឹងល្វើយ បម្រើអាហារបែបស្រុកស្រែដ៏ឈ្ងុយឆ្ងាញ់ ត្រីស្រស់ៗ និងម្ហូបខ្មែរគ្រប់មុខ ក្នុងបរិយាកាសធម្មជាតិដ៏ស្រស់ត្រកាល' : 'Elevated waterfront dining pavilion overlooking vast scenic waters. Savor authentic regional Khmer delicacies, fresh catches, and wholesome family feasts with refreshing river breezes.' }}</p>
+          <p class="facility-subtitle">{{ lang === 'km' ? 'ភោជនីយដ្ឋានកំពីងពួយលើ ជាភោជនីយដ្ឋានបែបកញ្ចុះវែង ដែលមានទីតាំងតាមបណ្តោយស្រះឈូក ជាទីតាំងសម្រាប់ការទទួលទានអាហារបែបខ្មែរ គយគន់មើលទេសភាពស្រះឈូក និងស្រូបយកនូវខ្យល់បរិសុទ្ធបែបធម្មជាតិ។' : 'Immerse yourself in authentic Khmer cuisine at our charming long wooden hut beside a tranquil pond. Escape the city, breathe in crisp fresh air, and savor exquisite dishes in a setting cherished by locals.' }}</p>
           <div class="gold-divider"></div>
         </header>
 
@@ -30,19 +30,19 @@
         <div class="venue-highlights-grid">
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'រានហាលលើទឹកខ្ពស់ គយគន់ទេសភាពផ្ទៃទឹកយ៉ាងស្រស់បំព្រង' : 'Elevated Open-Air Waterfront Terrace' }}</span>
+            <span>{{ lang === 'km' ? 'ទេសភាពស្រស់ស្អាតបែបធម្មជាតិ អមដោយស្រះទឹក និងរុក្ខជាតិបៃតង' : 'Breathtaking Natural Scenery with Ponds & Greenery' }}</span>
           </div>
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'ម្ហូបបែបស្រុកស្រែរសជាតិដើម ត្រីធម្មជាតិស្រស់ និងបន្លែសរីរាង្គ' : 'Authentic Khmer Country Cuisine & Fresh Fish' }}</span>
+            <span>{{ lang === 'km' ? 'ខ្យល់អាកាសបរិសុទ្ធ និងជំនោរត្រជាក់ពីស្រះឈូក' : 'Fresh Air & Cool Breezes by the Pond' }}</span>
           </div>
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'តុអាហារធំទូលាយសម្រាប់គ្រួសារ និងគណៈប្រតិភូ' : 'Spacious Family & Executive Banquet Seating' }}</span>
+            <span>{{ lang === 'km' ? 'ការទទួលទានអាហារបែបខ្មែរលើកញ្ចុះក្បែរមាត់ទឹក' : 'Authentic Khmer Cuisine on Waterside Long Hut' }}</span>
           </div>
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'បរិយាកាសស្ងប់ស្ងាត់ មានផាសុកភាព និងសេវាកម្មរហ័សរហួន' : 'Peaceful Countryside Retreat & Attentive Staff' }}</span>
+            <span>{{ lang === 'km' ? 'ស័ក្តិសមសម្រាប់ការជួបជុំគ្រួសារ មិត្តភក្តិ និងក្រុមការងារ' : 'Ideal for Family Gatherings, Retreats & Groups' }}</span>
           </div>
         </div>
 
@@ -160,20 +160,22 @@ import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { Utensils, ZoomIn, X, ChevronLeft, ChevronRight, CheckCircle2, Send } from 'lucide-vue-next';
 
+import kpl1 from '../../assets/images/restaurant-cafe/komping-pouy-ler/slide-1.webp';
+import kpl2 from '../../assets/images/restaurant-cafe/komping-pouy-ler/slide-2.webp';
+import kpl3 from '../../assets/images/restaurant-cafe/komping-pouy-ler/slide-3.webp';
+import kpl4 from '../../assets/images/restaurant-cafe/komping-pouy-ler/slide-4.webp';
 import img45 from '../../assets/images/resturant/45.webp';
 import imgDji from '../../assets/images/resturant/DJI_0538.webp';
-import out119 from '../../assets/images/8-Accoommendation/Outdoor/119-color.webp';
-import out120 from '../../assets/images/8-Accoommendation/Outdoor/120-color.webp';
-import out124 from '../../assets/images/8-Accoommendation/Outdoor/124-color.webp';
 
 const { t, lang, openInquiryModal } = useLanguage();
 
 const galleryImages = [
+  { src: kpl1 },
+  { src: kpl2 },
+  { src: kpl3 },
+  { src: kpl4 },
   { src: img45 },
-  { src: imgDji },
-  { src: out119 },
-  { src: out120 },
-  { src: out124 }
+  { src: imgDji }
 ];
 
 const isModalOpen = ref(false);

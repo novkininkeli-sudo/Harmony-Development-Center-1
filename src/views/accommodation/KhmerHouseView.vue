@@ -20,7 +20,7 @@
             <span>{{ lang === 'km' ? 'ការស្នាក់នៅ និងវីឡាបុរាណ' : 'ACCOMMODATION & HERITAGE VILLA' }}</span>
           </div>
           <h1 class="facility-title">{{ lang === 'km' ? 'ផ្ទះខ្មែរ (The Khmer House)' : 'The Khmer House (Traditional Wooden Villa)' }}</h1>
-          <p class="facility-subtitle">{{ lang === 'km' ? 'ផ្ទះបុរាណខ្មែរស្ថាបត្យកម្មឈើប្រណីត បែបខ្មែរពិតៗ លើកកម្ពស់វប្បធម៌ និងការរស់នៅប្រកបដោយផាសុកភាព ភាពស្ងប់ស្ងាត់ និងធម្មជាតិស្រស់បំព្រង' : 'Authentic Khmer traditional wooden architecture, featuring handcrafted hardwood craftsmanship, elevated stilt design, cool natural breeze, and tropical garden tranquility.' }}</p>
+          <p class="facility-subtitle">{{ lang === 'km' ? 'ផ្ទះខ្មែរ ជាប្រភេទផ្ទះដែលត្រូវបានរចនាឡើងដោយជាងចំណាននិងមានបទពិសោធន៍ខ្ពស់។ ផ្នែកខាងក្នុងនៃផ្ទះនេះត្រូវបានតុបតែងឡើងដោយផ្អែកលើការបូកបញ្ចូលគ្នារវាងគំនិតច្នៃប្រឌិតបែបទំនើប និងគំនិតនៃការតុបតែងជារចនាបថខ្មែរដ៏ល្អឥតខ្ចោះពីសម័យដើម បង្កើតបានជាផ្ទះខ្មែរបែបទំនើបប្រកបដោយផាសុកភាព និងមន្តស្នេហ៍វប្បធម៌ខ្មែរពិតៗ។' : 'Explore our Khmer House, a perfect blend of modern design and traditional Khmer style, creating a luxurious yet culturally rich atmosphere. Ideal for those seeking comfort and a deep connection to Cambodian heritage.' }}</p>
           <div class="gold-divider"></div>
         </header>
 
@@ -28,19 +28,19 @@
         <div class="villa-highlights-grid">
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'ស្ថាបត្យកម្មឈើខ្មែរពិតៗ និងគ្រឿងសង្ហារិមបុរាណ' : 'Authentic Khmer Timber Architecture' }}</span>
+            <span>{{ lang === 'km' ? 'រចនាបថបូកបញ្ចូលគ្នារវាងបែបបុរាណ និងបែបសម័យទំនើប' : 'Blend of Modern Design & Traditional Khmer Style' }}</span>
           </div>
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'គ្រែដេកប្រណីត ម៉ាស៊ីនត្រជាក់ និងបន្ទប់ទឹកទំនើប' : 'Air-Conditioned Master Suite & Modern Bath' }}</span>
+            <span>{{ lang === 'km' ? 'ស្ថាបត្យកម្មឈើប្រណីតដោយជាងចំណានមានបទពិសោធន៍ខ្ពស់' : 'Handcrafted Timber Architecture by Master Artisans' }}</span>
           </div>
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'យ៉រធំទូលាយគយគន់ទេសភាពសួន និងស្រះឈូក' : 'Spacious Veranda Overlooking Gardens' }}</span>
+            <span>{{ lang === 'km' ? 'ភ្ជាប់ទំនាក់ទំនងយ៉ាងជិតស្និទ្ធជាមួយកេរដំណែលវប្បធម៌ខ្មែរ' : 'Connection to Authentic Cambodian Heritage' }}</span>
           </div>
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'បរិយាកាសស្ងប់ស្ងាត់ ឯកជនភាព និងសុវត្ថិភាព ២៤ម៉ោង' : 'High Privacy & 24/7 Campus Security' }}</span>
+            <span>{{ lang === 'km' ? 'បន្ទប់គេងប្រណីត ផាសុកភាពខ្ពស់ និងបរិយាកាសស្ងប់ស្ងាត់' : 'Luxurious Comfort, Master Suite & Peaceful Retreat' }}</span>
           </div>
         </div>
 
@@ -158,6 +158,9 @@ import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { BedDouble, ZoomIn, X, ChevronLeft, ChevronRight, CheckCircle2, Send } from 'lucide-vue-next';
 
+import khmerImg11 from '../../assets/images/8-Accoommendation/Khmer House/khmer-house-image-11.webp';
+import khmerH1 from '../../assets/images/8-Accoommendation/Khmer House/khmer-house-1.webp';
+import khmerH2 from '../../assets/images/8-Accoommendation/Khmer House/khmer-house-2.webp';
 import khmer82 from '../../assets/images/8-Accoommendation/Khmer House/82.webp';
 import khmer85 from '../../assets/images/8-Accoommendation/Khmer House/85 (2).webp';
 import khmer79 from '../../assets/images/8-Accoommendation/Khmer House/79 (2).webp';
@@ -167,6 +170,9 @@ import khmer002 from '../../assets/images/8-Accoommendation/Khmer House/06.03.22
 const { t, lang, openInquiryModal } = useLanguage();
 
 const galleryImages = [
+  { src: khmerImg11 },
+  { src: khmerH1 },
+  { src: khmerH2 },
   { src: khmer82 },
   { src: khmer85 },
   { src: khmer79 },

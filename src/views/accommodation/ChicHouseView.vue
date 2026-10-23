@@ -20,7 +20,7 @@
             <span>{{ lang === 'km' ? 'ការស្នាក់នៅ និងវីឡាទាន់សម័យ' : 'ACCOMMODATION & CHIC RETREAT' }}</span>
           </div>
           <h1 class="facility-title">{{ lang === 'km' ? 'ផ្ទះឈីក (The Chic House)' : 'The Chic House (Contemporary Minimalist Villa)' }}</h1>
-          <p class="facility-subtitle">{{ lang === 'km' ? 'ការរចនាបែបទំនើប ទាន់សម័យ ងាយស្រួល រំលេចនូវភាពថ្លៃថ្នូរ ផាសុកភាពខ្ពស់ និងភាពរស់រវើកសមស្របសម្រាប់ការស្នាក់នៅ និងបង្កើតគំនិតច្នៃប្រឌិត' : 'A contemporary chic retreat marrying sleek modern minimalism with tranquil resort living. Designed for optimal daylight, privacy, creative inspiration, and serene comfort.' }}</p>
+          <p class="facility-subtitle">{{ lang === 'km' ? 'ផ្ទះឈីកបានរចនាឡើងដោយប្រើប្រាស់គំនិតរចនាបែប Minimalist នៃស្ថាបត្យកម្មរបស់វិមានតូចៗនៅ Marrakech ប្រទេសម៉ូរ៉ុកកូ រួមបញ្ចូលជាមួយពណ៌ដ៏ល្អប្រណិតមើលទៅមិនស៊ាំភ្នែក អមដោយ mosaics និងការតុបតែងជញ្ជាំងយ៉ាងផ្ចិតផ្ចង់ ផ្តល់ជូននូវបរិយាកាសស្ងប់ស្ងាត់ ផាសុកភាព និងទាន់សម័យបំផុត។' : 'Our wooden chic house is where minimalist elegance meets Moroccan grandeur. Inspired by Marrakech palaces, the simple yet sophisticated interior captures the essence of Morocco, providing a serene and stylish ambiance.' }}</p>
           <div class="gold-divider"></div>
         </header>
 
@@ -28,19 +28,19 @@
         <div class="villa-highlights-grid">
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'រចនាបថ Chic Contemporary ទំនើបទាន់សម័យ' : 'Modern Chic Aesthetic & Bright Interiors' }}</span>
+            <span>{{ lang === 'km' ? 'រចនាបថ Minimalist Elegance រួមបញ្ចូលជាមួយ Moroccan Grandeur' : 'Minimalist Elegance Meets Moroccan Grandeur' }}</span>
           </div>
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'បន្ទប់គេងលំដាប់ខ្ពស់ និងពូកគេងផាសុកភាពពិសេស' : 'Luxury Plush Bedding & Executive Workspace' }}</span>
+            <span>{{ lang === 'km' ? 'ការរចនាបែបវិមាន Marrakech ប្រទេសម៉ូរ៉ុកកូ' : 'Inspired by Historic Marrakech Palaces' }}</span>
           </div>
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'ប្រព័ន្ធពន្លឺធម្មជាតិ និងបន្ទប់ទឹកស្អាតប្រណីត' : 'Natural Light Windows & Contemporary Bath' }}</span>
+            <span>{{ lang === 'km' ? 'ផ្ទៃខាងក្នុងសាមញ្ញតែទាន់សម័យ ផាសុកភាព និងស្ងប់ស្ងាត់' : 'Sophisticated Interior with Serene & Stylish Ambiance' }}</span>
           </div>
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'ទីតាំងស្ងប់ស្ងាត់ មានសួនច្បារជុំវិញ និង Wi-Fi ល្បឿនលឿន' : 'Lush Garden Backdrop & High-Speed Wi-Fi' }}</span>
+            <span>{{ lang === 'km' ? 'បរិយាកាសធម្មជាតិ សួនច្បារស្រស់បំព្រង និង Wi-Fi ល្បឿនលឿន' : 'Tranquil Garden Setting & Modern Amenities' }}</span>
           </div>
         </div>
 
@@ -158,6 +158,12 @@ import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { BedDouble, ZoomIn, X, ChevronLeft, ChevronRight, CheckCircle2, Send } from 'lucide-vue-next';
 
+import chic2 from '../../assets/images/8-Accoommendation/Chic House/chic-house-2.webp';
+import chic1 from '../../assets/images/8-Accoommendation/Chic House/chic-house-1.webp';
+import chic3 from '../../assets/images/8-Accoommendation/Chic House/chic-house-3.webp';
+import chic4 from '../../assets/images/8-Accoommendation/Chic House/chic-house-4.webp';
+import chic5 from '../../assets/images/8-Accoommendation/Chic House/chic-house-5.webp';
+import chic6 from '../../assets/images/8-Accoommendation/Chic House/chic-house-6.webp';
 import chic48 from '../../assets/images/8-Accoommendation/Chic House/48 (2).webp';
 import chic011 from '../../assets/images/8-Accoommendation/Chic House/06.03.22.H.M 02.00_09_54_01.Still011.webp';
 import chic012 from '../../assets/images/8-Accoommendation/Chic House/06.03.22.H.M 02.00_09_59_15.Still012.webp';
@@ -165,6 +171,12 @@ import chic012 from '../../assets/images/8-Accoommendation/Chic House/06.03.22.H
 const { t, lang, openInquiryModal } = useLanguage();
 
 const galleryImages = [
+  { src: chic2 },
+  { src: chic1 },
+  { src: chic3 },
+  { src: chic4 },
+  { src: chic5 },
+  { src: chic6 },
   { src: chic48 },
   { src: chic011 },
   { src: chic012 }

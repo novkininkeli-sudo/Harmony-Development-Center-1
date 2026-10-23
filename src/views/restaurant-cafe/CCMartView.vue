@@ -22,7 +22,7 @@
             <span>{{ lang === 'km' ? 'ម៉ាត និងទំនិញអនុស្សាវរីយ៍' : 'CAMPUS MART & CONVENIENCE' }}</span>
           </div>
           <h1 class="facility-title">{{ lang === 'km' ? 'C&C Mart ម៉ាត C&C' : 'C&C Mart (Convenience & Souvenir Store)' }}</h1>
-          <p class="facility-subtitle">{{ lang === 'km' ? 'ម៉ាតទំនិញងាយស្រួលប្រចាំមជ្ឈមណ្ឌល HDC ផ្តល់ជូននូវភេសជ្ជៈ អាហារសម្រន់ របស់របរប្រើប្រាស់ប្រចាំថ្ងៃ ផលិតផលសរីរាង្គក្នុងស្រុក និងទំនិញអនុស្សាវរីយ៍ផ្តាច់មុខរបស់ Kou PrenGPret' : 'A convenient campus mart offering refreshments, gourmet snacks, retreat travel essentials, locally made organic items, and authentic Kou PrenGPret brand merchandise.' }}</p>
+          <p class="facility-subtitle">{{ lang === 'km' ? 'រីករាយជាមួយការសម្រាកដ៏រីករាយនៅ ម៉ាត C&C ដែលជាកន្លែងផ្តល់ជូននូវអាហារសម្រន់ ភេសជ្ជៈស្រស់ស្រាយ និងសម្ភារៈចាំបាច់ប្រចាំថ្ងៃ។ ស្ថិតនៅក្នុងទីតាំងដ៏សមស្របសម្រាប់ឈប់សម្រាក និងផ្តល់ថាមពលឡើងវិញបន្ទាប់ពីការដើរកម្សាន្ត។' : 'Indulge in a delightful break at C&C Mart, where you\'ll find an array of tempting snacks and refreshing beverages. Perfectly situated for a leisurely stop, it\'s the ideal place to satisfy your cravings and rejuvenate after a sunny day’s exploration.' }}</p>
           <div class="gold-divider"></div>
         </header>
 
@@ -30,15 +30,15 @@
         <div class="venue-highlights-grid">
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'ភេសជ្ជៈត្រជាក់ៗ ទឹកបរិសុទ្ធ អាហារសម្រន់ និងនំចំណីចម្រុះ' : 'Cold Beverages, Refreshments & Gourmet Snacks' }}</span>
+            <span>{{ lang === 'km' ? 'អាហារសម្រន់ឆ្ងាញ់ៗ និងភេសជ្ជៈត្រជាក់ស្រស់ស្រាយ' : 'Tempting Snacks & Refreshing Cold Beverages' }}</span>
           </div>
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'របស់របរប្រើប្រាស់ផ្ទាល់ខ្លួន និងបរិក្ខារសម្រាប់អ្នកស្នាក់នៅ' : 'Personal Care & Retreat Stay Essentials' }}</span>
+            <span>{{ lang === 'km' ? 'ទីតាំងងាយស្រួល ឈប់សម្រាកបន្ធូរអារម្មណ៍' : 'Perfect Stop for Relaxation & Rejuvenation' }}</span>
           </div>
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'ទំនិញអនុស្សាវរីយ៍គូព្រេងព្រឹទ្ធ (កែវ អាវយឺត កន្សែង កាបូប)' : 'Exclusive Kou PrenGPret Souvenirs & Gifts' }}</span>
+            <span>{{ lang === 'km' ? 'ទំនិញអនុស្សាវរីយ៍គូព្រេងព្រឹទ្ធ និងរបស់របរប្រើប្រាស់' : 'Exclusive Kou PrenGPret Souvenirs & Campus Essentials' }}</span>
           </div>
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
@@ -156,6 +156,8 @@ import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { ShoppingBag, ZoomIn, X, ChevronLeft, ChevronRight, CheckCircle2 } from 'lucide-vue-next';
 
+import cc1 from '../../assets/images/restaurant-cafe/cc-mart/slide-1.webp';
+import cc2 from '../../assets/images/restaurant-cafe/cc-mart/slide-2.webp';
 import cafeSelect1 from '../../assets/images/cafe/select1.webp';
 import cafeSelect from '../../assets/images/cafe/Select.webp';
 import mugPic from '../../assets/images/products/KouPrenGPret (Couple & family mugs).webp';
@@ -165,6 +167,8 @@ import bagPic from '../../assets/images/products/KouPrenGPret (Ecobag).webp';
 const { t, lang, openInquiryModal } = useLanguage();
 
 const galleryImages = [
+  { src: cc1 },
+  { src: cc2 },
   { src: cafeSelect1 },
   { src: cafeSelect },
   { src: mugPic },
