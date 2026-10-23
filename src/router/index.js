@@ -443,4 +443,62 @@ router.afterEach((to) => {
   document.title = routeTitles[to.name] || 'HDC | Harmony Development Center';
 });
 
+// Automatic Hover & Touch Prefetching for Instant Navigation
+export function setupRoutePrefetch(routerInstance) {
+  if (typeof window === 'undefined') return;
+
+  const prefetched = new Set();
+
+  function prefetchRoute(to) {
+    if (!to || prefetched.has(to) || to.startsWith('http') || to.startsWith('#') || to.startsWith('mailto:') || to.startsWith('tel:')) return;
+    try {
+      const resolved = routerInstance.resolve(to);
+      if (resolved && resolved.matched.length > 0) {
+        prefetched.add(to);
+        resolved.matched.forEach((record) => {
+          const component = record.components?.default;
+          if (typeof component === 'function') {
+            component();
+          }
+        });
+      }
+    } catch {
+      // Ignore resolution errors
+    }
+  }
+
+  // Preload on mouse hover
+  document.addEventListener(
+    'mouseover',
+    (e) => {
+      const link = e.target?.closest('a[href]');
+      if (!link) return;
+      const href = link.getAttribute('href');
+      if (href && href.startsWith('/')) {
+        prefetchRoute(href);
+      }
+    },
+    { passive: true }
+  );
+
+  // Preload on touchstart for mobile
+  document.addEventListener(
+    'touchstart',
+    (e) => {
+      const link = e.target?.closest('a[href]');
+      if (!link) return;
+      const href = link.getAttribute('href');
+      if (href && href.startsWith('/')) {
+        prefetchRoute(href);
+      }
+    },
+    { passive: true }
+  );
+}
+
+if (typeof window !== 'undefined') {
+  setupRoutePrefetch(router);
+}
+
 export default router;
+

@@ -1165,4 +1165,15 @@ html[lang="en"] .f-loc-item {
   font-size: 0.88rem;
 }
 
+/* Image Performance, Shimmer & Smooth Loading */
+.photo-frame {
+  min-height: 240px;
+  background-color: #f1f5f9;
+  position: relative;
+}
+
+.gallery-photo-img {
+  content-visibility: auto;
+}
+
 
