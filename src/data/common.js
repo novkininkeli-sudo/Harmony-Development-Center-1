@@ -21,6 +21,8 @@ export const commonData = {
       "activities": "សកម្មភាពគូព្រេងព្រឹទ្ធ",
       "members": "បញ្ជីគូព្រេងព្រឹទ្ធ",
       "events": "កម្មវិធីធំៗ និងដំណឹង",
+      "training": "បណ្តុះបណ្តាលសាធារណជន",
+      "coreGoals": "គោលដៅសំខាន់ៗទាំង ៥",
       "contact": "ទំនាក់ទំនង",
       "applyNow": "ចុះឈ្មោះឥឡូវនេះ",
       "searchPlaceholder": "ស្វែងរកព័ត៌មាន ឬសេវាកម្ម..."
@@ -81,6 +83,8 @@ export const commonData = {
       "activities": "Kou PrenGPret Activities",
       "members": "List of Kou PrenGPret",
       "events": "Main Events & News",
+      "training": "Public Training & Resources",
+      "coreGoals": "5 Core Goals",
       "contact": "Contact Us",
       "applyNow": "Apply / Register",
       "searchPlaceholder": "Search programs, facilities or news..."

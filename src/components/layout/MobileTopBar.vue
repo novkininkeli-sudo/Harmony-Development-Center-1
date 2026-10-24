@@ -1,6 +1,6 @@
 <template>
   <div class="mobile-floating-menu-wrapper">
-    <!-- Mobile Menu Button on Right Side of Header Image -->
+    <!-- Mobile Menu Button on Left Side of Header Image -->
     <button 
       @click="toggleDrawer" 
       class="mobile-floating-menu-btn"
@@ -28,12 +28,13 @@ const { isDrawerOpen, toggleDrawer } = useMobileNav();
   display: none;
   position: fixed;
   top: 10px;
-  right: 12px;
+  left: 12px;
+  right: auto;
   z-index: 1050;
   pointer-events: auto;
 }
 
-/* Floating Menu Button On Top Right of Header */
+/* Floating Menu Button On Top Left of Header */
 .mobile-floating-menu-btn {
   display: flex;
   align-items: center;

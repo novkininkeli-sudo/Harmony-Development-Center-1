@@ -24,7 +24,6 @@
           <!-- 1. President Welcome Spotlight -->
           <section class="content-box president-welcome-card">
             <div class="president-welcome-flex">
-              
               <div class="pres-welcome-text">
                 <span class="section-tag">{{ lang === 'km' ? 'សារស្វាគមន៍ពី អគ្គនាយិកា' : "President's Message" }}</span>
                 <h3 class="pres-welcome-title">{{ t.overview.presidentMessage.title }}</h3>
@@ -36,7 +35,76 @@
             </div>
           </section>
 
-          <!-- 2. Section B: 3 Main Pillars -->
+          <!-- 2. HDC 5 Core Goals & Public Trust Spotlight (គោលដៅសំខាន់ៗទាំង ៥ របស់ HDC) -->
+          <section class="content-box goals-spotlight-box">
+            <div class="section-title-box">
+              <div class="goals-badge-pill">
+                <Sparkles size="14" />
+                <span>{{ lang === 'km' ? 'បេសកកម្ម និងគោលដៅស្នូលទាំង ៥' : '5 CORE STRATEGIC GOALS' }}</span>
+              </div>
+              <h2 class="section-main-title">{{ t.publicTraining.coreGoals.title }}</h2>
+              <p class="section-sub-title">{{ t.publicTraining.coreGoals.subtitle }}</p>
+            </div>
+
+            <!-- 5 Goals Cards Grid -->
+            <div class="core-goals-cards-grid">
+              <router-link 
+                v-for="goal in t.publicTraining.coreGoals.list" 
+                :key="goal.id"
+                :to="goal.route"
+                class="core-goal-card"
+                :class="`goal-card-${goal.id}`"
+              >
+                <div class="goal-card-header">
+                  <span class="goal-num-badge" :style="{ background: goal.color }">{{ goal.number }}</span>
+                  <span class="goal-badge-tag">{{ goal.badge }}</span>
+                </div>
+                <h3 class="goal-card-name">{{ goal.title }}</h3>
+                <span class="goal-card-eng" v-if="lang === 'km'">{{ goal.englishTitle }}</span>
+                <p class="goal-card-desc">{{ goal.desc }}</p>
+                
+                <div class="goal-highlights-list">
+                  <span v-for="(hl, hIdx) in goal.highlights" :key="hIdx" class="goal-hl-chip">
+                    ✦ {{ hl }}
+                  </span>
+                </div>
+
+                <div class="goal-card-action">
+                  <span>{{ lang === 'km' ? 'ស្វែងយល់បន្ថែម' : 'Learn More' }}</span>
+                  <ArrowRight size="13" />
+                </div>
+              </router-link>
+            </div>
+
+            <!-- Measurable Positive Impact Counter Strip (ផលប៉ះពាល់វិជ្ជមានដែលអាចវាស់វែងបាន) -->
+            <div class="measurable-impact-container">
+              <div class="impact-header-strip">
+                <div class="impact-badge">
+                  <ShieldCheck size="15" />
+                  <span>{{ t.publicTraining.measurableImpact.badge }}</span>
+                </div>
+                <h3 class="impact-main-heading">{{ t.publicTraining.measurableImpact.title }}</h3>
+                <p class="impact-sub-heading">{{ t.publicTraining.measurableImpact.subtitle }}</p>
+              </div>
+
+              <div class="impact-stats-grid">
+                <div 
+                  v-for="(stat, sIdx) in t.publicTraining.measurableImpact.stats" 
+                  :key="sIdx" 
+                  class="impact-stat-card"
+                >
+                  <div class="impact-icon-circle">
+                    <component :is="getStatIcon(stat.icon)" size="22" />
+                  </div>
+                  <span class="impact-big-number">{{ stat.number }}</span>
+                  <strong class="impact-stat-title">{{ stat.label }}</strong>
+                  <span class="impact-stat-sub">{{ stat.sub }}</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. Section B: 3 Main Pillars with 3 Sub-Pillars -->
           <section class="content-box">
             <div class="section-title-box">
               <h2 class="section-main-title">{{ t.pillars.title }}</h2>
@@ -78,12 +146,17 @@
 
                   <p class="pillar-summary-text">{{ pillar.tagline || pillar.philosophy }}</p>
 
-                  <!-- Highlights Grid -->
+                  <!-- 3 Core Focuses per Pillar -->
                   <div class="pillar-features-box">
                     <div class="features-grid-items">
-                      <div v-for="(feat, idx) in (pillar.supportItems || pillar.targetAudience || []).slice(0, 2)" :key="idx" class="feature-bullet-item">
+                      <div 
+                        v-for="(sub, idx) in (pillar.coreSubPillars || [])" 
+                        :key="idx" 
+                        class="feature-bullet-item"
+                        :title="sub.desc"
+                      >
                         <CheckCircle2 size="15" class="bullet-check-ico" />
-                        <span class="feature-text">{{ feat }}</span>
+                        <span class="feature-text"><strong>{{ sub.title }}</strong>: {{ sub.desc }}</span>
                       </div>
                     </div>
                   </div>
@@ -92,7 +165,88 @@
             </div>
           </section>
 
-          <!-- 3. Section C: 5 Main Revenue Streams -->
+          <!-- 4. Section C: Public Training & Learning Materials Spotlight (Goal 4) -->
+          <section class="content-box public-training-showcase-box">
+            <div class="section-title-box">
+              <div class="goals-badge-pill gold-style">
+                <GraduationCap size="14" />
+                <span>{{ lang === 'km' ? 'បណ្តុះបណ្តាលសាធារណជន' : 'PUBLIC EDUCATION & WORKSHOPS' }}</span>
+              </div>
+              <h2 class="section-main-title">{{ t.publicTraining.workshops.title }}</h2>
+              <p class="section-sub-title">{{ t.publicTraining.workshops.subtitle }}</p>
+            </div>
+
+            <!-- Workshop Calendar Preview Grid -->
+            <div class="home-workshops-grid">
+              <div 
+                v-for="ws in t.publicTraining.workshops.list.slice(0, 2)" 
+                :key="ws.id" 
+                class="home-ws-card"
+              >
+                <div class="home-ws-top">
+                  <span class="home-ws-cat" :class="`cat-${ws.category}`">
+                    {{ ws.category === 'couples' ? (lang === 'km' ? 'ជីវិតគូ' : 'Couples') : ws.category === 'careers' ? (lang === 'km' ? 'អាជីព' : 'Careers') : (lang === 'km' ? 'គ្រួសារ' : 'Families') }}
+                  </span>
+                  <span class="home-ws-seats"><UserCheck size="12" /> {{ ws.seats }}</span>
+                </div>
+                <h4 class="home-ws-title">{{ ws.title }}</h4>
+                <div class="home-ws-meta">
+                  <span>📅 {{ ws.date }}</span>
+                  <span>📍 {{ ws.location }}</span>
+                </div>
+                <div class="home-ws-bottom">
+                  <span class="home-ws-fee">{{ ws.fee }}</span>
+                  <button 
+                    type="button" 
+                    @click="openInquiryModal({ title: ws.title, type: 'workshop' })"
+                    class="home-ws-reg-btn"
+                  >
+                    <Send size="13" />
+                    <span>{{ lang === 'km' ? 'ចុះឈ្មោះ' : 'Register' }}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Free Learning Resources & Checklists Strip -->
+            <div class="home-resources-strip">
+              <div class="resources-strip-header">
+                <div class="res-head-title">
+                  <BookOpen size="18" style="color: var(--hdc-crimson);" />
+                  <h4>{{ lang === 'km' ? 'ឯកសារ និងធនធានរៀនសូត្រឥតគិតថ្លៃ (Free Resources)' : 'Free Downloadable Handbooks & Toolkits' }}</h4>
+                </div>
+                <router-link to="/training" class="view-all-res-link">
+                  <span>{{ lang === 'km' ? 'មើលធនធានទាំងអស់' : 'View All Resources' }}</span>
+                  <ArrowRight size="13" />
+                </router-link>
+              </div>
+
+              <div class="home-materials-grid">
+                <div 
+                  v-for="mat in t.publicTraining.learningMaterials.items.slice(0, 2)" 
+                  :key="mat.id" 
+                  class="home-mat-item"
+                >
+                  <FileText size="20" :style="{ color: mat.badgeColor }" class="mat-item-ico" />
+                  <div class="home-mat-info">
+                    <h5>{{ mat.title }}</h5>
+                    <small>{{ mat.format }} • {{ mat.size }}</small>
+                  </div>
+                  <button 
+                    type="button" 
+                    @click="downloadResource(mat)" 
+                    class="home-mat-dl-btn"
+                    :title="lang === 'km' ? 'ទាញយកឯកសារ' : 'Download'"
+                  >
+                    <Download size="14" />
+                    <span>{{ lang === 'km' ? 'ទាញយក' : 'Download' }}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. Section D: 5 Main Revenue Streams -->
           <section class="content-box">
             <div class="section-title-box">
               <h2 class="section-main-title">{{ t.revenue.title }}</h2>
@@ -115,7 +269,7 @@
             </div>
           </section>
 
-          <!-- 4. Section G: Package Products Highlight -->
+          <!-- 6. Section G: Package Products Highlight -->
           <section class="content-box">
             <div class="section-title-box">
               <h2 class="section-main-title">{{ t.packages.title }}</h2>
@@ -136,7 +290,7 @@
             </div>
           </section>
 
-          <!-- 5. Section F: Facilities Preview -->
+          <!-- 7. Section F: Facilities Preview -->
           <section class="content-box">
             <div class="section-title-box">
               <h2 class="section-main-title">{{ t.facilities.title }}</h2>
@@ -159,7 +313,7 @@
             </div>
           </section>
 
-          <!-- 6. Section D: HDC Merchandise Store Showcase -->
+          <!-- 8. Section D: HDC Merchandise Store Showcase -->
           <section class="content-box">
             <div class="section-title-box">
               <h2 class="section-main-title">{{ t.merchandise.title }}</h2>
@@ -209,7 +363,15 @@ import {
   ShoppingBag,
   HeartHandshake,
   Briefcase,
-  Home as HomeIcon
+  Home as HomeIcon,
+  GraduationCap,
+  ShieldCheck,
+  Users,
+  FileText,
+  Download,
+  BookOpen,
+  UserCheck,
+  Send
 } from 'lucide-vue-next';
 
 const { t, lang, openInquiryModal } = useLanguage();
@@ -233,6 +395,21 @@ const getPillarImage = (id) => {
   if (id === 'careers') return '/images/image2.webp';
   if (id === 'families') return '/images/image3.webp';
   return '/images/image1.webp';
+};
+
+const getStatIcon = (iconName) => {
+  if (iconName === 'Users') return Users;
+  if (iconName === 'HeartHandshake') return HeartHandshake;
+  if (iconName === 'CalendarCheck') return CalendarCheck;
+  if (iconName === 'ShieldCheck') return ShieldCheck;
+  return Award;
+};
+
+const downloadResource = (mat) => {
+  alert(lang.value === 'km' 
+    ? `ឯកសារ «${mat.title}» ត្រូវបានទាញយកដោយជោគជ័យ! សូមអរគុណដែលបានប្រើប្រាស់ធនធាន HDC។` 
+    : `Resource "${mat.title}" download initiated successfully! Thank you for using HDC resources.`
+  );
 };
 </script>
 
@@ -770,6 +947,496 @@ const getPillarImage = (id) => {
   overflow: hidden;
   text-overflow: ellipsis;
   pointer-events: none;
+}
+
+/* =========================================================
+   HDC 5 Core Goals Spotlight & Brand Identity Styling
+   ========================================================= */
+.goals-spotlight-box {
+  background: #ffffff;
+  border-radius: var(--radius-lg, 14px);
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(22, 38, 70, 0.05);
+  margin-bottom: 20px;
+}
+
+.goals-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(189, 147, 80, 0.12);
+  color: var(--hdc-gold);
+  border: 1px solid rgba(189, 147, 80, 0.35);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 9999px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.goals-badge-pill.gold-style {
+  background: rgba(18, 85, 53, 0.08);
+  color: var(--hdc-green);
+  border-color: rgba(18, 85, 53, 0.3);
+}
+
+.core-goals-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 18px;
+}
+
+@media (max-width: 900px) {
+  .core-goals-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .core-goals-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.core-goal-card {
+  background: #ffffff;
+  border: 1px solid #e8e2d8;
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.25s ease;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(22, 38, 70, 0.04);
+}
+
+.core-goal-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(22, 38, 70, 0.1);
+  border-color: var(--hdc-gold);
+}
+
+.goal-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.goal-num-badge {
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+.goal-badge-tag {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.goal-card-name {
+  font-family: var(--font-khmer-title);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--hdc-navy);
+  margin-bottom: 3px;
+  line-height: 1.35;
+}
+
+.goal-card-eng {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-bottom: 8px;
+}
+
+.goal-card-desc {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin-bottom: 12px;
+  flex: 1;
+}
+
+.goal-highlights-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 14px;
+  background: #fbf9f5;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.goal-hl-chip {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--hdc-navy);
+}
+
+.goal-card-action {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--hdc-navy);
+  transition: color 0.2s ease;
+}
+
+.core-goal-card:hover .goal-card-action {
+  color: var(--hdc-gold);
+}
+
+/* Measurable Impact Container */
+.measurable-impact-container {
+  background: linear-gradient(135deg, var(--hdc-navy) 0%, #0e192f 100%);
+  border-radius: 14px;
+  padding: 24px;
+  margin-top: 24px;
+  color: #ffffff;
+  border: 1px solid rgba(189, 147, 80, 0.4);
+}
+
+.impact-header-strip {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.impact-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(189, 147, 80, 0.2);
+  color: var(--hdc-gold);
+  border: 1px solid rgba(189, 147, 80, 0.5);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 9999px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.impact-main-heading {
+  font-family: var(--font-khmer-title);
+  font-size: 1.4rem;
+  color: #ffffff;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.impact-sub-heading {
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.impact-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 900px) {
+  .impact-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .impact-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.impact-stat-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 16px 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+.impact-stat-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--hdc-gold);
+  transform: translateY(-2px);
+}
+
+.impact-icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(189, 147, 80, 0.15);
+  color: var(--hdc-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.impact-big-number {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--hdc-gold);
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.impact-stat-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.impact-stat-sub {
+  font-size: 0.74rem;
+  color: #94a3b8;
+  line-height: 1.35;
+}
+
+/* Public Training Spotlight on Home */
+.public-training-showcase-box {
+  background: #ffffff;
+  border-radius: var(--radius-lg, 14px);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.home-workshops-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+@media (max-width: 768px) {
+  .home-workshops-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.home-ws-card {
+  background: #ffffff;
+  border: 1px solid #e8e2d8;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(22, 38, 70, 0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.home-ws-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.home-ws-cat {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.cat-couples {
+  background: rgba(129, 24, 47, 0.1);
+  color: var(--hdc-crimson);
+}
+
+.cat-careers {
+  background: rgba(22, 38, 70, 0.1);
+  color: var(--hdc-navy);
+}
+
+.cat-families {
+  background: rgba(18, 85, 53, 0.1);
+  color: var(--hdc-green);
+}
+
+.home-ws-seats {
+  font-size: 0.76rem;
+  color: var(--hdc-gold);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.home-ws-title {
+  font-family: var(--font-khmer-title);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--hdc-navy);
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+
+.home-ws-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  background: #fbf9f5;
+  padding: 8px 10px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.home-ws-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.home-ws-fee {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--hdc-green);
+}
+
+.home-ws-reg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--hdc-crimson);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.home-ws-reg-btn:hover {
+  background: #9e1f3a;
+}
+
+/* Home Resources Strip */
+.home-resources-strip {
+  background: var(--hdc-rice-paper, #F7F3EC);
+  border: 1px solid rgba(189, 147, 80, 0.25);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.resources-strip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.res-head-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.res-head-title h4 {
+  font-family: var(--font-khmer-title);
+  font-size: 0.98rem;
+  color: var(--hdc-navy);
+}
+
+.view-all-res-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--hdc-gold);
+  text-decoration: none;
+}
+
+.view-all-res-link:hover {
+  color: var(--hdc-navy);
+}
+
+.home-materials-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 650px) {
+  .home-materials-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.home-mat-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid #ede7dc;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.mat-item-ico {
+  flex-shrink: 0;
+}
+
+.home-mat-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.home-mat-info h5 {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--hdc-navy);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.home-mat-info small {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.home-mat-dl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--hdc-rice-paper, #F7F3EC);
+  border: 1px solid rgba(189, 147, 80, 0.4);
+  color: var(--hdc-navy);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.home-mat-dl-btn:hover {
+  background: var(--hdc-gold);
+  color: #ffffff;
 }
 
 @media (max-width: 768px) {

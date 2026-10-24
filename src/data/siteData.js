@@ -8,6 +8,7 @@ import { facilitiesData } from './facilities.js';
 import { eventsData } from './events.js';
 import { revenueData } from './revenue.js';
 import { merchandiseData } from './merchandise.js';
+import { publicTrainingData } from './publicTraining.js';
 
 export const siteData = {
   km: {
@@ -24,6 +25,7 @@ export const siteData = {
     packages: packagesData.km,
     kouPrenGPret: kouPrengpretData.km,
     events: eventsData.km,
+    publicTraining: publicTrainingData.km,
   },
   en: {
     brand: commonData.en.brand,
@@ -39,5 +41,6 @@ export const siteData = {
     packages: packagesData.en,
     kouPrenGPret: kouPrengpretData.en,
     events: eventsData.en,
+    publicTraining: publicTrainingData.en,
   }
 };
