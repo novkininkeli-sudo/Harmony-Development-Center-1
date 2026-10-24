@@ -894,12 +894,16 @@ html[lang="en"] .content-box p {
   .president-welcome-card p,
   .why-body-para,
   .reading-body-para {
-    font-size: 0.95rem !important;
-    line-height: 1.88 !important;
+    font-size: 0.92rem !important;
+    line-height: 1.76 !important;
     text-align: justify !important;
-    text-justify: inter-cluster;
-    text-indent: 1.8rem;
-    letter-spacing: normal !important;
+    text-align-last: left !important;
+    text-justify: inter-word !important;
+    text-indent: 1rem !important;
+    letter-spacing: -0.015em !important;
+    word-spacing: normal !important;
+    hyphens: none !important;
+    -webkit-hyphens: none !important;
     overflow-wrap: break-word;
     word-break: normal;
   }
@@ -1043,9 +1047,16 @@ html[lang="en"] .content-box p {
     grid-template-columns: 1fr;
   }
   .pres-body-para {
-    text-indent: 1.2rem;
-    font-size: 0.98rem;
-    line-height: 1.85;
+    text-indent: 1rem !important;
+    font-size: 0.92rem !important;
+    line-height: 1.76 !important;
+    text-align: justify !important;
+    text-align-last: left !important;
+    text-justify: inter-word !important;
+    letter-spacing: -0.015em !important;
+    word-spacing: normal !important;
+    hyphens: none !important;
+    -webkit-hyphens: none !important;
   }
   .beltei-card-frame {
     height: 160px;

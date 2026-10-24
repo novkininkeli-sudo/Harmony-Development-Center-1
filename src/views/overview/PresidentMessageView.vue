@@ -20,11 +20,13 @@
           </div>
           
           <div class="pres-profile-info">
-            <div class="pres-position-tag">{{ t.overview.presidentMessage.position || (lang === 'km' ? 'អគ្គនាយិកា' : 'President') }}</div>
-            <h2 class="pres-org-name">{{ t.overview.presidentMessage.speaker }} - {{ t.overview.presidentMessage.organization }}</h2>
-            <p class="pres-welcome-quote">
+            <span class="pres-position-tag">{{ t.overview.presidentMessage.position || (lang === 'km' ? 'អគ្គនាយិកា' : 'President') }}</span>
+            <h2 class="pres-speaker-name">{{ t.overview.presidentMessage.speaker }}</h2>
+            <p class="pres-org-name">{{ t.overview.presidentMessage.organization }}</p>
+            <div class="pres-welcome-quote">
+               <Quote size="15" class="quote-mini-icon" />
                <span>{{ t.overview.presidentMessage.welcome }}</span>
-            </p>
+            </div>
           </div>
         </div>
 
@@ -165,61 +167,81 @@ const { t, lang } = useLanguage();
 
 .pres-position-tag {
   display: inline-block;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--primary-blue);
   background: #e0edfa;
-  padding: 3px 10px;
-  border-radius: 4px;
-  width: fit-content;
+  border: 1px solid rgba(8, 59, 102, 0.1);
+  padding: 3px 12px;
+  border-radius: 20px;
+}
+
+.pres-speaker-name {
+  font-family: var(--font-khmer-title);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin: 2px 0 0 0;
+  line-height: 1.35;
+  text-align: center;
 }
 
 .pres-org-name {
-  font-size: 0.96rem;
-  font-weight: 600;
-  color: #334155;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #64748b;
   margin: 0;
   text-align: center;
 }
 
 .pres-welcome-quote {
-  display: flex;
-  align-items: flex-start;
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
   gap: 8px;
-  margin: 6px 0 0 0;
-  font-size: 0.92rem;
+  margin-top: 8px;
+  padding: 8px 18px;
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  font-size: 0.94rem;
+  font-weight: 500;
   color: #0f3d6c;
   line-height: 1.5;
-  font-style: italic;
   text-align: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
 }
 
 .quote-mini-icon {
   color: #d4af37;
   flex-shrink: 0;
-  margin-top: 3px;
 }
 
 /* 3. Clean Reading Paragraphs */
 .pres-text-content {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-bottom: 24px;
+  gap: 16px;
+  margin-bottom: 28px;
 }
 
 .pres-body-para {
   margin: 0;
-  color: var(--text-main);
-  font-size: 0.98rem;
-  line-height: 1.88;
+  color: #1e293b;
+  font-size: 1rem;
+  line-height: 1.82;
   text-align: justify;
-  text-justify: inter-cluster;
-  text-indent: 1.8rem;
+  text-align-last: left;
+  text-justify: inter-word;
+  letter-spacing: -0.01em;
+  word-spacing: normal;
+  text-indent: 1.25rem;
   font-family: var(--font-body);
   font-weight: 400;
   overflow-wrap: break-word;
+  word-break: normal;
 }
 
 /* 4. Four Pillars (Light & Modern Cards) */
@@ -298,10 +320,16 @@ const { t, lang } = useLanguage();
 .conclusion-text {
   margin: 0;
   color: #1e3a5f;
-  font-size: 0.96rem;
-  line-height: 1.9;
-  font-style: italic;
-  text-align: left;
+  font-size: 0.95rem;
+  line-height: 1.76;
+  font-style: normal;
+  text-align: justify;
+  text-align-last: left;
+  text-justify: inter-word;
+  letter-spacing: -0.015em;
+  word-spacing: normal;
+  hyphens: none;
+  -webkit-hyphens: none;
 }
 
 /* 6. Formal Sign-off (Matching Cambodian Official Protocol) */
@@ -358,7 +386,7 @@ const { t, lang } = useLanguage();
 
 @media (max-width: 800px) {
   .president-article-card {
-    padding: 20px 14px 28px;
+    padding: 20px 12px 28px;
   }
   .pres-main-heading {
     font-size: 1.25rem;
@@ -383,29 +411,31 @@ const { t, lang } = useLanguage();
     max-height: 420px;
   }
   .pres-position-tag {
-    margin: 0 auto;
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     padding: 3px 12px;
   }
+  .pres-speaker-name {
+    font-size: 1.15rem;
+  }
   .pres-org-name {
-    font-size: 0.98rem;
-    color: var(--primary-blue);
-    font-weight: 700;
-    line-height: 1.45;
+    font-size: 0.86rem;
   }
   .pres-welcome-quote {
-    justify-content: center;
-    font-size: 0.88rem;
-    line-height: 1.6;
-    color: #475569;
+    font-size: 0.86rem;
+    padding: 6px 14px;
   }
   .pres-body-para {
-    font-size: 0.95rem;
-    line-height: 1.88;
+    font-size: 0.92rem;
+    line-height: 1.76;
     text-align: justify;
-    text-justify: inter-cluster;
-    text-indent: 1.8rem;
-    margin-bottom: 14px;
+    text-align-last: left;
+    text-justify: inter-word;
+    letter-spacing: -0.015em;
+    word-spacing: normal;
+    text-indent: 1rem;
+    hyphens: none;
+    -webkit-hyphens: none;
+    margin-bottom: 0;
   }
   .pillars-grid {
     grid-template-columns: 1fr;
