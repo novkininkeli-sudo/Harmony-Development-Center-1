@@ -39,7 +39,27 @@ export const pillarsData = {
           "Conflict Management"
         ],
         "purpose": "ជួយអ្នកកសាងទំនាក់ទំនងដែលមានការយល់ចិត្ត ការគោរព ការជឿទុកចិត្ត និងភាពជាដៃគូដែលអាចរីកចម្រើនជាមួយគ្នាបាន។",
-        "quote": "Your relationship deserves to grow — not just survive."
+        "quote": "Your relationship deserves to grow — not just survive.",
+        "coreSubPillars": [
+          {
+            "id": "premarital",
+            "title": "ការត្រៀមលក្ខណៈមុនរៀបការ",
+            "desc": "ការវាយតម្លៃភាពស៊ីសង្វាក់គ្នា គោលដៅជីវិត និងការត្រៀមចិត្តសម្រាប់ដំណើរជីវិតអាពាហ៍ពិពាហ៍យូរអង្វែង។",
+            "icon": "HeartHandshake"
+          },
+          {
+            "id": "communication",
+            "title": "ការទំនាក់ទំនងប្រកបដោយការយល់ចិត្ត",
+            "desc": "បណ្តុះបណ្តាលសិល្បៈស្តាប់ដោយយកចិត្តទុកដាក់ និងការចែករំលែកអារម្មណ៍ដោយសុវត្ថិភាព និងការគោរពគ្នា។",
+            "icon": "MessageCircle"
+          },
+          {
+            "id": "conflict-resolution",
+            "title": "ការដោះស្រាយបញ្ហា និងវិវាទ",
+            "desc": "វិធីសាស្ត្រដោះស្រាយទំនាស់ដោយសន្តិវិធី បង្កើតការយោគយល់ និងបង្វែរជម្លោះឱ្យក្លាយជាឱកាសពង្រឹងចំណងស្នេហ៍។",
+            "icon": "ShieldCheck"
+          }
+        ]
       },
       {
         "id": "careers",
@@ -71,7 +91,27 @@ export const pillarsData = {
           "Mindset Development"
         ],
         "purpose": "ជួយអ្នកស្គាល់សមត្ថភាពរបស់ខ្លួន អភិវឌ្ឍសក្តានុពល និងបង្កើតផ្លូវអាជីពដែលមានគោលបំណង និងចីរភាព។",
-        "quote": "Your career should support the life you want to build."
+        "quote": "Your career should support the life you want to build.",
+        "coreSubPillars": [
+          {
+            "id": "leadership",
+            "title": "ភាពជាអ្នកដឹកនាំ",
+            "desc": "កសាងសមត្ថភាពដឹកនាំប្រកបដោយចក្ខុវិស័យ ឥទ្ធិពលវិជ្ជមាន និងការបំផុសគំនិតក្រុមការងារឱ្យឈានទៅរកឧត្តមភាព។",
+            "icon": "Compass"
+          },
+          {
+            "id": "ethics",
+            "title": "ក្រមសីលធម៌ និងសុចរិតភាព",
+            "desc": "បណ្តុះស្មារតីវិជ្ជាជីវៈ ក្រមសីលធម៌ខ្ពស់ និងភាពស្មោះត្រង់ក្នុងការបំពេញការងារ និងការគ្រប់គ្រងអាជីវកម្ម។",
+            "icon": "Award"
+          },
+          {
+            "id": "skills-training",
+            "title": "ការបណ្តុះបណ្តាលជំនាញ",
+            "desc": "ពង្រឹងជំនាញបច្ចេកទេស និងជំនាញទន់ (Soft Skills) តាមតម្រូវការទីផ្សារការងារសម័យទំនើប ដើម្បីភាពជោគជ័យយូរអង្វែង។",
+            "icon": "TrendingUp"
+          }
+        ]
       },
       {
         "id": "families",
@@ -95,12 +135,33 @@ export const pillarsData = {
           "Family Coaching",
           "Family Counselling",
           "Parenting Education",
+          "Family Financial Management",
           "Communication Development",
           "Family Well-being",
           "Intergenerational Understanding"
         ],
         "purpose": "ជួយគ្រួសារបង្កើតទំនាក់ទំនងដែលរឹងមាំ បរិយាកាសដែលមានសុវត្ថិភាព និងផ្ទះដែលមនុស្សគ្រប់រូបអាចរីកចម្រើនបាន។",
-        "quote": "A harmonious family is the foundation of a meaningful life."
+        "quote": "A harmonious family is the foundation of a meaningful life.",
+        "coreSubPillars": [
+          {
+            "id": "child-education",
+            "title": "ការអប់រំកូនចៅដោយវិជ្ជមាន",
+            "desc": "យុទ្ធសាស្ត្រចិញ្ចឹមបីបាច់ និងអប់រំកូនៗឱ្យមានវិន័យ ភាពវៃឆ្លាតខាងអារម្មណ៍ និងទំនុកចិត្តលើខ្លួនឯង។",
+            "icon": "Smile"
+          },
+          {
+            "id": "family-relations",
+            "title": "ទំនាក់ទំនងក្នុងគ្រួសារ",
+            "desc": "កសាងចំណងមេត្រីភាពរវាងជំនាន់ បង្កើតភាពកក់ក្តៅ និងបរិយាកាសគ្រួសារដែលពោរពេញដោយក្តីស្រឡាញ់។",
+            "icon": "Users"
+          },
+          {
+            "id": "financial-management",
+            "title": "ការគ្រប់គ្រងហិរញ្ញវត្ថុគ្រួសារ",
+            "desc": "ការរៀបចំផែនការហិរញ្ញវត្ថុ ថវិកាគ្រួសារ និងការវិនិយោគប្រកបដោយនិរន្តរភាពសម្រាប់ស្ថិរភាពយូរអង្វែង។",
+            "icon": "Coins"
+          }
+        ]
       }
     ],
     "synthesis": {
@@ -163,7 +224,27 @@ export const pillarsData = {
           "Conflict Management"
         ],
         "purpose": "To help you build relationships founded on deep empathy, mutual respect, unshakeable trust, and partnership that grows together.",
-        "quote": "Your relationship deserves to grow — not just survive."
+        "quote": "Your relationship deserves to grow — not just survive.",
+        "coreSubPillars": [
+          {
+            "id": "premarital",
+            "title": "Premarital Preparation",
+            "desc": "Compatibility assessment, shared life values, and foundational readiness for lifelong marriage.",
+            "icon": "HeartHandshake"
+          },
+          {
+            "id": "communication",
+            "title": "Empathetic Communication",
+            "desc": "Mastering active listening, non-violent expression, emotional safety, and respectful transparency.",
+            "icon": "MessageCircle"
+          },
+          {
+            "id": "conflict-resolution",
+            "title": "Conflict Resolution & Problem Solving",
+            "desc": "Constructive dispute management, emotional de-escalation, and transforming friction into intimacy.",
+            "icon": "ShieldCheck"
+          }
+        ]
       },
       {
         "id": "careers",
@@ -195,7 +276,27 @@ export const pillarsData = {
           "Mindset Development"
         ],
         "purpose": "To help you discover your capabilities, develop your potential, and design a purposeful, sustainable career path.",
-        "quote": "Your career should support the life you want to build."
+        "quote": "Your career should support the life you want to build.",
+        "coreSubPillars": [
+          {
+            "id": "leadership",
+            "title": "Ethical Leadership",
+            "desc": "Cultivating visionary leadership, authentic influence, emotional intelligence, and inspirational team guidance.",
+            "icon": "Compass"
+          },
+          {
+            "id": "ethics",
+            "title": "Professional Ethics & Integrity",
+            "desc": "Instilling high moral standards, trust-building, accountability, and ethical business decision-making.",
+            "icon": "Award"
+          },
+          {
+            "id": "skills-training",
+            "title": "Skills Mastery & Training",
+            "desc": "Sharpening modern in-demand technical and essential soft skills for long-term career resilience.",
+            "icon": "TrendingUp"
+          }
+        ]
       },
       {
         "id": "families",
@@ -219,12 +320,33 @@ export const pillarsData = {
           "Family Coaching",
           "Family Counselling",
           "Parenting Education",
+          "Family Financial Management",
           "Communication Development",
           "Family Well-being",
           "Intergenerational Understanding"
         ],
         "purpose": "To help families build resilient bonds, safe emotional sanctuaries, and homes where every member thrives.",
-        "quote": "A harmonious family is the foundation of a meaningful life."
+        "quote": "A harmonious family is the foundation of a meaningful life.",
+        "coreSubPillars": [
+          {
+            "id": "child-education",
+            "title": "Positive Parenting & Child Education",
+            "desc": "Evidence-based child upbringing strategies, emotional intelligence fostering, and positive character building.",
+            "icon": "Smile"
+          },
+          {
+            "id": "family-relations",
+            "title": "Harmonious Family Relationships",
+            "desc": "Deepening generational connections, fostering peaceful home dynamics, and building affectionate memories.",
+            "icon": "Users"
+          },
+          {
+            "id": "financial-management",
+            "title": "Family Financial Management",
+            "desc": "Strategic family budgeting, financial transparency between spouses, and sustainable long-term economic peace.",
+            "icon": "Coins"
+          }
+        ]
       }
     ],
     "synthesis": {

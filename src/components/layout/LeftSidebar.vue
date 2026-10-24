@@ -369,6 +369,14 @@
             </router-link>
           </div>
 
+          <!-- 10. Public Training & Education (Goal 4 & Goal 5) -->
+          <div class="nav-group-section">
+            <router-link to="/training" :class="['sidebar-primary-link', { active: $route.path.startsWith('/training') }]">
+              <GraduationCap size="15" class="link-icon" />
+              <span>{{ lang === 'km' ? 'បណ្តុះបណ្តាលសាធារណជន' : 'Public Training' }}</span>
+            </router-link>
+          </div>
+
           <!-- 11. Main Events -->
           <div class="nav-group-section">
             <button 
@@ -480,7 +488,8 @@ import {
   HelpCircle,
   Send,
   BedDouble,
-  Utensils
+  Utensils,
+  GraduationCap
 } from 'lucide-vue-next';
 
 const { t, lang, openInquiryModal } = useLanguage();
@@ -620,7 +629,7 @@ const isHashActive = (path, hash) => {
 
 .sidebar-primary-link:hover,
 .sidebar-primary-link.active {
-  background: #083b66;
+  background: var(--primary-blue);
   color: #ffffff;
   padding-left: 18px;
 }

@@ -343,6 +343,14 @@ const routes = [
     component: () => import("../views/events/AnnouncementsView.vue"),
   },
 
+  // Public Training & Learning Resources (Goal 4 & Goal 5)
+  {
+    path: "/training",
+    alias: ["/workshops", "/public-training", "/learning-materials"],
+    name: "PublicTraining",
+    component: () => import("../views/training/PublicTrainingView.vue"),
+  },
+
   // Contact
   {
     path: "/contact",
@@ -435,6 +443,7 @@ const routeTitles = {
   Events: 'Events & News | HDC',
   EventsUpcoming: 'Upcoming Events | HDC',
   EventsAnnouncements: 'Announcements | HDC',
+  PublicTraining: 'Public Training & Resources | HDC',
   Contact: 'Contact Us | HDC',
   NotFound: '404 - រកមិនឃើញទំព័រ | Page Not Found | HDC',
 };

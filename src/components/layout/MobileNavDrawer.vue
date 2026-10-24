@@ -321,6 +321,17 @@
           </div>
         </div>
 
+        <!-- 12. Public Training & Education (Goal 4 & Goal 5) -->
+        <div v-show="matchesSection('training') || matchesSection('workshops')" class="drawer-direct-group single-link-group">
+          <router-link to="/training" class="drawer-direct-link" @click="onNavClick">
+            <div class="item-left">
+              <GraduationCap size="15" class="item-icon gold" />
+              <span class="item-title">{{ lang === 'km' ? 'បណ្តុះបណ្តាលសាធារណជន' : 'Public Training & Resources' }}</span>
+            </div>
+            <ChevronRight size="13" class="arrow-icon" />
+          </router-link>
+        </div>
+
         <!-- Contact Link -->
         <div v-show="matchesSection('contact')" class="drawer-direct-group single-link-group">
           <router-link to="/contact" class="drawer-direct-link" @click="onNavClick">
@@ -371,7 +382,8 @@ import {
   Phone,
   ChevronRight,
   Send,
-  BedDouble
+  BedDouble,
+  GraduationCap
 } from 'lucide-vue-next';
 
 const { t, lang, setLanguage, openInquiryModal } = useLanguage();
@@ -412,6 +424,8 @@ const matchesSection = (section) => {
     packages: 'packages កញ្ចប់ wedding transforming lives parenting អាពាហ៍ពិពាហ៍ កែប្រែជីវិត ឪពុកម្តាយ',
     kouprengpret: 'kou prengpret គូព្រេងព្រឹទ្ធ សកម្មភាព members បញ្ជីរាយនាម roster activities',
     events: 'events ដំណឹង កម្មវិធី summits announcements សេចក្តីជូនដំណឹង',
+    training: 'training workshops បណ្តុះបណ្តាល សិក្ខាសាលា ឯកសារ រៀនសូត្រ resources materials public',
+    workshops: 'training workshops បណ្តុះបណ្តាល សិក្ខាសាលា ឯកសារ រៀនសូត្រ resources materials public',
     contact: 'contact ទំនាក់ទំនង hotline ទូរស័ព្ទ អាសយដ្ឋាន'
   };
   return sectionKeywords[section]?.includes(q) || false;
@@ -450,20 +464,20 @@ const matchesSection = (section) => {
   visibility: visible;
 }
 
-/* Slide-out Drawer Panel (From Right Side) */
+/* Slide-out Drawer Panel (From Left Side) */
 .mobile-drawer-panel {
   position: fixed;
   top: 0;
-  right: 0;
-  left: auto;
+  left: 0;
+  right: auto;
   bottom: 0;
   width: 290px;
   max-width: 82vw;
   background: #ffffff;
   z-index: 2120;
-  transform: translateX(100%);
+  transform: translateX(-100%);
   transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.3);
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.3);
   display: flex;
   flex-direction: column;
 }
@@ -501,7 +515,7 @@ const matchesSection = (section) => {
 }
 
 .drawer-brand-info h4 {
-  font-family: 'Kantumruy Pro', 'Khmer Sangam MN', 'Noto Sans Khmer', sans-serif;
+  font-family: var(--font-khmer-title);
   color: #ffea79;
   font-size: 0.88rem;
   font-weight: 700;
@@ -514,7 +528,7 @@ const matchesSection = (section) => {
 }
 
 .drawer-brand-info span {
-  font-family: 'Kantumruy Pro', 'Khmer Sangam MN', sans-serif;
+  font-family: var(--font-eng-title);
   font-size: 0.7rem;
   color: #cbd5e1;
   line-height: 1.25;

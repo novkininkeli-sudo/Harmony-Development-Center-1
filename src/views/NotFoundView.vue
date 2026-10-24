@@ -341,7 +341,7 @@ const quickLinks = [
   font-size: clamp(5.2rem, 11vw, 8.2rem);
   font-weight: 900;
   letter-spacing: -4px;
-  font-family: var(--font-eng-title, 'Plus Jakarta Sans', sans-serif);
+  font-family: var(--font-eng-title, 'Fraunces', serif);
   background: linear-gradient(180deg, #ffffff 0%, #d4e4f7 45%, rgba(229, 169, 27, 0.9) 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -388,13 +388,13 @@ const quickLinks = [
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  background: radial-gradient(circle, #083b66 0%, #03182e 100%);
-  border: 2px solid #e5a91b;
-  box-shadow: 0 0 20px rgba(229, 169, 27, 0.6), inset 0 0 12px rgba(229, 169, 27, 0.3);
+  background: radial-gradient(circle, var(--hdc-navy, #162646) 0%, #0e192f 100%);
+  border: 2px solid var(--hdc-gold, #BD9350);
+  box-shadow: 0 0 20px rgba(189, 147, 80, 0.6), inset 0 0 12px rgba(189, 147, 80, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #f8c028;
+  color: var(--hdc-gold, #BD9350);
 }
 
 .core-compass-icon {
@@ -439,7 +439,7 @@ const quickLinks = [
 
 /* Titles */
 .hero-title {
-  font-family: var(--font-khmer-title, 'Kantumruy Pro', sans-serif);
+  font-family: var(--font-khmer-title, 'Noto Serif Khmer', serif);
   font-size: clamp(1.45rem, 2.8vw, 2.1rem);
   font-weight: 700;
   color: #ffffff;

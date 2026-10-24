@@ -44,6 +44,29 @@
           </ul>
         </section>
 
+        <!-- 4.5. Strategic Core Sub-Pillars (Leadership, Professional Ethics, Skills Training) -->
+        <section v-if="item.coreSubPillars?.length" class="detail-section-block">
+          <div class="section-title-wrap">
+            <Layers size="18" class="title-ico" />
+            <h3 class="section-title">{{ lang === 'km' ? 'វិសាលភាពផ្តោតសំខាន់ទាំង ៣ យ៉ាងជាក់លាក់' : '3 Strategic Core Focus Areas' }}</h3>
+          </div>
+          <div class="subpillars-grid">
+            <div v-for="(sub, sIdx) in item.coreSubPillars" :key="sIdx" class="subpillar-card">
+              <div class="subpillar-header">
+                <span class="subpillar-badge">0{{ sIdx + 1 }}</span>
+                <h4 class="subpillar-title">{{ sub.title }}</h4>
+              </div>
+              <p class="subpillar-desc">{{ sub.desc }}</p>
+              <ul class="subpillar-points">
+                <li v-for="(pt, pIdx) in sub.items" :key="pIdx">
+                  <CheckCircle2 size="13" class="pt-check" />
+                  <span>{{ pt }}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
         <!-- 5. OUR SUPPORT Programs -->
         <section class="detail-section-block">
           <div class="section-title-wrap">
@@ -96,7 +119,7 @@ import { computed } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { Briefcase, CheckCircle2, UserCheck, Sparkles, Send, Quote } from 'lucide-vue-next';
+import { Briefcase, CheckCircle2, UserCheck, Sparkles, Send, Quote, Layers } from 'lucide-vue-next';
 
 const { t, lang, openInquiryModal } = useLanguage();
 
@@ -362,9 +385,82 @@ const item = computed(() => {
   color: var(--accent-gold);
 }
 
+.subpillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.subpillar-card {
+  background: #ffffff;
+  border: 1px solid rgba(22, 38, 70, 0.08);
+  border-top: 3px solid var(--hdc-navy);
+  border-radius: var(--radius-sm);
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+}
+.subpillar-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.subpillar-badge {
+  font-family: var(--font-en-title);
+  font-weight: 700;
+  font-size: 0.75rem;
+  background: var(--hdc-rice-paper);
+  color: var(--hdc-navy);
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid rgba(22, 38, 70, 0.15);
+  flex-shrink: 0;
+}
+.subpillar-title {
+  font-family: var(--font-khmer-title);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--hdc-navy);
+  margin: 0;
+  line-height: 1.4;
+}
+.subpillar-desc {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+.subpillar-points {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px dashed rgba(22, 38, 70, 0.08);
+  padding-top: 10px;
+}
+.subpillar-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 0.83rem;
+  color: #334155;
+  line-height: 1.45;
+}
+.pt-check {
+  color: var(--hdc-navy);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
 @media (max-width: 768px) {
   .pillar-detail-page-card {
     padding: 20px 16px 30px;
+  }
+  .subpillars-grid {
+    grid-template-columns: 1fr;
   }
   .audience-grid,
   .support-chips-grid {

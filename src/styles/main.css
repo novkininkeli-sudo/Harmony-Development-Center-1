@@ -74,8 +74,8 @@
   border-bottom: none;
   padding: 18px 0;
   background-image: 
-    radial-gradient(circle at 10% 20%, rgba(229, 169, 27, 0.15) 0%, transparent 40%),
-    radial-gradient(circle at 90% 80%, rgba(13, 86, 150, 0.3) 0%, transparent 50%);
+    radial-gradient(circle at 10% 20%, rgba(189, 147, 80, 0.18) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(22, 38, 70, 0.4) 0%, transparent 50%);
 }
 
 .banner-content-grid {

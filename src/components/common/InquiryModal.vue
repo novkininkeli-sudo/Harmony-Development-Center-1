@@ -48,21 +48,47 @@
             <div class="form-group">
               <label>{{ lang === 'km' ? 'សេវាកម្ម / កម្មវិធីដែលចាប់អារម្មណ៍' : 'Interested Program' }} *</label>
               <select v-model="formData.program" required>
-                <option value="counselling">{{ lang === 'km' ? 'ការប្រឹក្សាយោបល់ (Counselling)' : 'Counselling' }}</option>
-                <option value="matchmaking">{{ lang === 'km' ? 'ការផ្គូផ្គងដៃគូ (Matchmaking)' : 'Matchmaking' }}</option>
-                <option value="kou-prengpret">{{ lang === 'km' ? 'សមាជិកគូព្រេងព្រឹទ្ធ (Kou PrenGPret)' : 'Kou PrenGPret Membership' }}</option>
-                <option value="micro-wedding">{{ lang === 'km' ? 'កញ្ចប់ Micro Wedding' : 'Micro Wedding Package' }}</option>
-                <option value="transforming-life">{{ lang === 'km' ? 'កញ្ចប់ Transforming Life' : 'Transforming Life' }}</option>
-                <option value="parenting">{{ lang === 'km' ? 'កញ្ចប់ Parenting (ភាពជាឪពុកម្តាយ)' : 'Parenting Program' }}</option>
-                <option value="recruitment">{{ lang === 'km' ? 'ការជ្រើសរើសបុគ្គលិក (Recruitment)' : 'Recruitment Services' }}</option>
-                <option value="merchandise">{{ lang === 'km' ? 'ទិញសម្ភារ HDC Merchandise' : 'HDC Merchandise Order' }}</option>
+                <!-- 1. Couples & Marriage -->
+                <optgroup :label="lang === 'km' ? '១. ពង្រឹងទំនាក់ទំនងគូស្នេហ៍' : '1. Couple & Marriage Programs'">
+                  <option value="premarital">{{ lang === 'km' ? 'ការត្រៀមលក្ខណៈមុនរៀបការ (Pre-marital Preparation)' : 'Pre-marital Preparation' }}</option>
+                  <option value="counselling">{{ lang === 'km' ? 'ការប្រឹក្សាយោបល់ & ដោះស្រាយបញ្ហាគូស្នេហ៍' : 'Couple Counselling & Conflict Resolution' }}</option>
+                  <option value="matchmaking">{{ lang === 'km' ? 'ការផ្គូផ្គងដៃគូ (Matchmaking)' : 'Matchmaking' }}</option>
+                  <option value="kou-prengpret">{{ lang === 'km' ? 'សមាជិកគូព្រេងព្រឹទ្ធ (Kou PrenGPret)' : 'Kou PrenGPret Membership' }}</option>
+                  <option value="micro-wedding">{{ lang === 'km' ? 'កញ្ចប់ Micro Wedding' : 'Micro Wedding Package' }}</option>
+                </optgroup>
+
+                <!-- 2. Career Development -->
+                <optgroup :label="lang === 'km' ? '២. អភិវឌ្ឍអាជីពការងារ' : '2. Career Development'">
+                  <option value="leadership-ethics">{{ lang === 'km' ? 'ភាពជាអ្នកដឹកនាំ & ក្រមសីលធម៌វិជ្ជាជីវៈ' : 'Leadership & Professional Ethics' }}</option>
+                  <option value="career-skills">{{ lang === 'km' ? 'ការបណ្តុះបណ្តាលជំនាញ & ផលិតភាព' : 'Skills Training & Productivity' }}</option>
+                  <option value="recruitment">{{ lang === 'km' ? 'ការជ្រើសរើសបុគ្គលិក (Recruitment)' : 'Recruitment Services' }}</option>
+                </optgroup>
+
+                <!-- 3. Family Life -->
+                <optgroup :label="lang === 'km' ? '៣. កសាងគ្រួសារល្អប្រសើរ' : '3. Building Better Families'">
+                  <option value="parenting">{{ lang === 'km' ? 'ការអប់រំ និងចិញ្ចឹមកូនចៅ (Parenting)' : 'Mindful Parenting Program' }}</option>
+                  <option value="family-finance">{{ lang === 'km' ? 'ការគ្រប់គ្រងហិរញ្ញវត្ថុគ្រួសារ (Family Finance)' : 'Family Financial Management' }}</option>
+                  <option value="transforming-life">{{ lang === 'km' ? 'កញ្ចប់ Transforming Life' : 'Transforming Life Package' }}</option>
+                </optgroup>
+
+                <!-- 4. Public Training & Workshops -->
+                <optgroup :label="lang === 'km' ? '៤. បណ្តុះបណ្តាលសាធារណជន' : '4. Public Training & Workshops'">
+                  <option value="workshop">{{ lang === 'km' ? 'ចុះឈ្មោះចូលរួមសិក្ខាសាលាសាធារណៈ' : 'Public Workshop Registration' }}</option>
+                  <option value="custom-training">{{ lang === 'km' ? 'វគ្គបណ្តុះបណ្តាលសម្រាប់ស្ថាប័ន / ក្រុមហ៊ុន' : 'Custom Corporate / Institutional Training' }}</option>
+                </optgroup>
+
+                <!-- 5. Other -->
+                <optgroup :label="lang === 'km' ? 'ផ្សេងៗ' : 'Others'">
+                  <option value="merchandise">{{ lang === 'km' ? 'ទិញសម្ភារ HDC Merchandise' : 'HDC Merchandise Order' }}</option>
+                  <option value="partnership">{{ lang === 'km' ? 'កិច្ចសហប្រតិបត្តិការដៃគូយុទ្ធសាស្ត្រ' : 'Strategic Partnership Inquiry' }}</option>
+                </optgroup>
               </select>
             </div>
           </div>
 
           <div class="form-group">
             <label>{{ lang === 'km' ? 'សារ ឬសំណូមពរបន្ថែម' : 'Additional Message / Notes' }}</label>
-            <textarea rows="3" v-model="formData.message" :placeholder="lang === 'km' ? 'សូមបញ្ជាក់ពីតម្រូវការ ឬពេលវេលាដែលលោកអ្នកងាយស្រួល...' : 'Please specify your needs or preferred consultation time...'"></textarea>
+            <textarea rows="3" v-model="formData.message" :placeholder="lang === 'km' ? 'សូមបញ្ជាក់ពីតម្រូវការ កាលបរិច្ឆេទ ឬប្រធានបទដែលលោកអ្នកចង់បាន...' : 'Please specify your requirements, preferred date, or topics...'"></textarea>
           </div>
 
           <div class="form-actions">
@@ -92,7 +118,7 @@ const formData = ref({
   fullName: '',
   phone: '',
   email: '',
-  program: 'counselling',
+  program: 'workshop',
   message: '',
 });
 
@@ -100,13 +126,24 @@ watch(selectedItemForModal, (newItem) => {
   if (newItem?.type) {
     formData.value.program = newItem.type;
   }
+  if (newItem?.title) {
+    formData.value.message = `${lang.value === 'km' ? 'ខ្ញុំមានបំណងចុះឈ្មោះចូលរួម៖ ' : 'Interested in: '}${newItem.title}`;
+  }
 });
 
 const getCategoryLabel = computed(() => {
-  if (selectedItemForModal.value?.type === 'counselling') return 'Counselling';
-  if (selectedItemForModal.value?.type === 'matchmaking') return 'Matchmaking';
-  if (selectedItemForModal.value?.type === 'kou-prengpret') return 'Kou PrenGPret';
-  if (selectedItemForModal.value?.type === 'merchandise') return 'Merchandise';
+  const type = selectedItemForModal.value?.type;
+  if (type === 'workshop') return 'Workshop';
+  if (type === 'training') return 'Public Training';
+  if (type === 'premarital') return 'Pre-Marital';
+  if (type === 'counselling') return 'Counselling';
+  if (type === 'matchmaking') return 'Matchmaking';
+  if (type === 'couples') return 'Couples Pillar';
+  if (type === 'careers') return 'Careers Pillar';
+  if (type === 'families') return 'Families Pillar';
+  if (type === 'kou-prengpret') return 'Kou PrenGPret';
+  if (type === 'merchandise') return 'Merchandise';
+  if (type === 'partnership') return 'Partnership';
   return 'Official Inquiry';
 });
 

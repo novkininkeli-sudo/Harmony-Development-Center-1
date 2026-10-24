@@ -381,7 +381,7 @@ const formatEventDate = (dateStr) => {
 }
 
 .kou-badge-card {
-  background: radial-gradient(circle at top right, #e5a91b 0%, #083b66 80%);
+  background: radial-gradient(circle at top right, var(--hdc-gold, #BD9350) 0%, var(--hdc-navy, #162646) 85%);
   color: #fff;
   border: none;
 }

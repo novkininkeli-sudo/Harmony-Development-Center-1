@@ -1,66 +1,98 @@
-:root {
-  /* Brand Palette (BELTEI Institutional Academic Style) */
-  --primary-blue: #083b66;
-  --primary-dark: #042442;
-  --primary-light: #0d5696;
-  --accent-gold: #e5a91b;
-  --accent-gold-dark: #b8860b;
-  --accent-gold-light: #fbe69d;
-  --accent-red: #a31d1d;
-  --accent-red-hover: #c42626;
+@import './fonts.css';
 
-  --bg-page: #d8e8f8; /* Elegant Institutional Light Blue outer background */
+:root {
+  /* Official HDC Brand Palette */
+  --hdc-navy: #162646;       /* ខៀវទឹកសមុទ្រ (Navy) */
+  --hdc-crimson: #81182F;    /* ក្រហមក្រម៉ៅ (Crimson) */
+  --hdc-green: #125535;      /* បៃតង (Green) */
+  --hdc-gold: #BD9350;       /* មាស (Gold) */
+  --hdc-rice-paper: #F7F3EC; /* ក្រដាសអង្ករ (Rice Paper) */
+
+  /* Semantic Theme Mappings */
+  --primary-blue: var(--hdc-navy);
+  --primary-dark: #0e192f;
+  --primary-light: #223864;
+  
+  --accent-gold: var(--hdc-gold);
+  --accent-gold-dark: #997538;
+  --accent-gold-light: #f3ebd8;
+
+  --accent-red: var(--hdc-crimson);
+  --accent-red-hover: #9c1f3a;
+  --accent-red-light: #faedf0;
+
+  --accent-green: var(--hdc-green);
+  --accent-green-hover: #196f46;
+  --accent-green-light: #ebf5f0;
+
+  /* Backgrounds: Warm & Authentic Rice Paper Texture */
+  --bg-page: var(--hdc-rice-paper); /* #F7F3EC */
+  --bg-rice-paper: var(--hdc-rice-paper);
   --bg-container: #ffffff;
   --bg-card: #ffffff;
-  --bg-sidebar-card: #edf4fc; /* Distinct soft blue-grey sidebar background */
-  --bg-sidebar-item: #ffffff;
-  --bg-banner: linear-gradient(135deg, #052647 0%, #0a4073 60%, #06315b 100%);
-  --bg-header-top: #031c33;
-  --bg-nav: linear-gradient(180deg, #0a4275 0%, #062e54 100%);
-  --bg-nav-hover: #d39e00;
+  --bg-sidebar-card: #ffffff;
+  --bg-sidebar-item: #fcfbf9;
+  --bg-banner: linear-gradient(135deg, #0e192f 0%, #162646 60%, #1f3661 100%);
+  --bg-header-top: #0a1322;
+  --bg-nav: linear-gradient(180deg, #162646 0%, #0e192f 100%);
+  --bg-nav-hover: var(--hdc-gold);
   --bg-surface: #ffffff;
-  --border-color: #e2e8f0;
+  --border-color: #e6dfd5;
   --transition-fast: 0.2s ease;
 
-  /* Typography */
-  --font-khmer-title: 'Kantumruy Pro', 'Khmer Sangam MN', 'Noto Sans Khmer', sans-serif;
-  --font-khmer-display: 'Moul', 'Moulpali', 'Khmer Sangam MN', cursive, serif;
-  --font-khmer-sub: 'Moulpali', 'Kantumruy Pro', 'Khmer Sangam MN', serif;
-  --font-body: 'Kantumruy Pro', 'Khmer Sangam MN', 'Noto Sans Khmer', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-eng-title: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-eng-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* HDC Typography: Fraunces & Noto Serif Khmer for Headings, Kantumruy Pro for Body */
+  --font-heading: 'Fraunces', 'Noto Serif Khmer', serif;
+  --font-khmer-title: 'Noto Serif Khmer', 'Fraunces', serif;
+  --font-khmer-display: 'Noto Serif Khmer', 'Fraunces', serif;
+  --font-khmer-sub: 'Noto Serif Khmer', 'Fraunces', serif;
+  --font-eng-title: 'Fraunces', 'Noto Serif Khmer', serif;
+  --font-body: 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-eng-body: 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Text colors - Higher contrast for effortless reading */
-  --text-main: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #64748b;
+  /* Text colors */
+  --text-main: #162646;
+  --text-secondary: #3b4658;
+  --text-muted: #6b778d;
   --text-light: #ffffff;
-  --text-gold: #f8c028;
+  --text-gold: var(--hdc-gold);
+  --text-crimson: var(--hdc-crimson);
+  --text-green: var(--hdc-green);
 
   /* Borders & Shadows */
-  --border-gold: none;
-  --border-light: none;
-  --border-subtle: none;
-  --border-color: transparent;
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 4px 16px rgba(8, 59, 102, 0.06);
-  --shadow-lg: 0 10px 30px rgba(8, 59, 102, 0.1);
-  --shadow-gold: 0 4px 15px rgba(229, 169, 27, 0.25);
+  --border-gold: 1px solid rgba(189, 147, 80, 0.35);
+  --border-light: 1px solid #ede7dc;
+  --border-subtle: 1px solid #f0ebe2;
+  --shadow-sm: 0 2px 8px rgba(22, 38, 70, 0.05);
+  --shadow-md: 0 4px 16px rgba(22, 38, 70, 0.08);
+  --shadow-lg: 0 10px 30px rgba(22, 38, 70, 0.12);
+  --shadow-gold: 0 4px 15px rgba(189, 147, 80, 0.25);
 
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
   --radius-full: 9999px;
   --container-max: 1280px;
 }
 
 /* English Typography Overrides */
 html[lang="en"] {
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-khmer-title: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-khmer-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-khmer-sub: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-eng-title: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-eng-body: 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-khmer-title: 'Fraunces', 'Noto Serif Khmer', serif;
+  --font-khmer-display: 'Fraunces', 'Noto Serif Khmer', serif;
+  --font-khmer-sub: 'Fraunces', 'Noto Serif Khmer', serif;
+  --font-eng-title: 'Fraunces', 'Noto Serif Khmer', serif;
+}
+
+/* Khmer Typography Explicit Settings */
+html[lang="km"] {
+  font-size: 16px;
+  --font-body: 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-eng-body: 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-khmer-title: 'Noto Serif Khmer', 'Fraunces', serif;
+  --font-khmer-display: 'Noto Serif Khmer', 'Fraunces', serif;
+  --font-khmer-sub: 'Noto Serif Khmer', 'Fraunces', serif;
+  --font-eng-title: 'Fraunces', 'Noto Serif Khmer', serif;
 }
 
 * {
@@ -104,6 +136,22 @@ html[lang="km"] body {
 html[lang="en"] body {
   line-height: 1.65;
   letter-spacing: -0.01em;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-khmer-title);
+  font-weight: 700;
+}
+
+html[lang="en"] h1,
+html[lang="en"] h2,
+html[lang="en"] h3,
+html[lang="en"] h4,
+html[lang="en"] h5,
+html[lang="en"] h6 {
+  font-family: var(--font-eng-title);
+  letter-spacing: -0.01em;
+  font-weight: 700;
 }
 
 a {

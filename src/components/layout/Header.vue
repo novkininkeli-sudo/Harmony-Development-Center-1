@@ -62,7 +62,7 @@ const campusCards = [
   width: 100%;
   padding: 0;
   margin: 0;
-  background: #063158;
+  background: var(--hdc-navy, #162646);
   border-bottom: none;
   display: block;
   overflow: hidden;
@@ -113,10 +113,10 @@ const campusCards = [
   width: 100%;
   height: 220px;
   background: #ffffff;
-  border: 1.5px solid var(--accent-gold, #e5a91b);
+  border: 1.5px solid var(--accent-gold, #BD9350);
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 4px 16px rgba(0, 45, 92, 0.12);
+  box-shadow: 0 4px 16px rgba(22, 38, 70, 0.1);
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   display: block;
   text-decoration: none;
@@ -125,8 +125,8 @@ const campusCards = [
 
 .beltei-card-frame:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(229, 169, 27, 0.25);
-  border-color: #f59e0b;
+  box-shadow: 0 8px 24px rgba(189, 147, 80, 0.25);
+  border-color: var(--accent-gold);
 }
 
 .card-building-img {
