@@ -5,6 +5,8 @@ export const commonData = {
       "nameEng": "HARMONY DEVELOPMENT CENTER (HDC)",
       "sloganKhmer": "«គូជីវិតរឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា»",
       "sloganEng": "\"Strong life couples, thriving careers, prosperous families, and harmonious Communities\"",
+      "mottoKhmer": "«រៀនជាមួយគ្នា រីកចម្រើនជាមួយគ្នា ដឹកនាំជាមួយគ្នា» និង «រីកចម្រើនជាមួយគ្នាប្រកបដោយភាពសុខដុមរមនា»",
+      "mottoEng": "\"Let us learn together. Let us grow together. Let us lead together\" and \"Grow together in harmony\"",
       "hotline": "+855 12 406 896 / +855 15 516 365",
       "email": "ceo@kouprengpret.com",
       "address": "ភូមិដីឥដ្ឋកោះផុស ឃុំដីឥដ្ឋ ស្រុកកៀនស្វាយ ខេត្តកណ្តាល"
@@ -67,6 +69,8 @@ export const commonData = {
       "nameEng": "HARMONY DEVELOPMENT CENTER (HDC)",
       "sloganKhmer": "«គូជីវិតរឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា»",
       "sloganEng": "\"Strong life couples, thriving careers, prosperous families, and harmonious Communities\"",
+      "mottoKhmer": "«រៀនជាមួយគ្នា រីកចម្រើនជាមួយគ្នា ដឹកនាំជាមួយគ្នា» និង «រីកចម្រើនជាមួយគ្នាប្រកបដោយភាពសុខដុមរមនា»",
+      "mottoEng": "\"Let us learn together. Let us grow together. Let us lead together\" and \"Grow together in harmony\"",
       "hotline": "+855 12 406 896 / 015 516 365",
       "email": "ceo@kouprengpret.com",
       "address": "Dei Eth Koh Phos Village, Dei Eth Commune, Kien Svay District, Kandal Province."

@@ -21,6 +21,82 @@
             </div>
           </section>
 
+          <!-- HDC Strategic Foundation: Vision & Institutional Motto Spotlight -->
+          <section class="content-box hdc-vision-motto-spotlight">
+            <div class="vm-spotlight-inner">
+              <!-- Top Bar Badge & Quick Link -->
+              <div class="vm-top-bar">
+                <div class="vm-badge-group">
+                  <div class="vm-header-badge">
+                    <Compass size="14" />
+                    <span>{{ lang === 'km' ? 'ទស្សនវិស័យ & បាវចនាស្ថាប័ន' : 'VISION & INSTITUTIONAL MOTTOS' }}</span>
+                  </div>
+                  <span class="vm-status-pill">HDC STRATEGIC HORIZON</span>
+                </div>
+                <router-link to="/overview/vmg" class="vm-header-link">
+                  <span>{{ lang === 'km' ? 'ស្វែងយល់លម្អិតអំពី VMG' : 'Explore VMG' }}</span>
+                  <ArrowRight size="13" />
+                </router-link>
+              </div>
+
+              <!-- Content Grid: 1. Vision Spotlight Box, 2. Mottos Dual Cards -->
+              <div class="vm-content-grid">
+                <!-- 1. Vision Box -->
+                <div class="vm-vision-card">
+                  <div class="vm-card-subhead">
+                    <div class="vm-icon-bubble">
+                      <Eye size="16" />
+                    </div>
+                    <h4>{{ lang === 'km' ? 'ទស្សនវិស័យ (Vision)' : 'Our Vision' }}</h4>
+                  </div>
+                  <blockquote class="vm-vision-quote">
+                    “{{ t.overview?.vmg?.vision || (lang === 'km' ? 'ក្លាយជាមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនាដំបូងគេ និងឈានមុខគេនៅប្រទេសកម្ពុជា ដែលឧទ្ទិសដល់ការលើកកម្ពស់ភាពសុខដុមរមនាសម្រាប់មនុស្សជាតិ។' : 'To become the first and leading Harmony Development Center in Cambodia, dedicated to promoting harmony for humanity.') }}”
+                  </blockquote>
+                  <div class="vm-vision-chips">
+                    <span class="vm-chip">
+                      <CheckCircle2 size="13" class="vm-chip-ico" />
+                      <span>{{ lang === 'km' ? 'មជ្ឈមណ្ឌលដំបូងគេ និងឈានមុខគេនៅកម្ពុជា' : 'First & Leading Center in Cambodia' }}</span>
+                    </span>
+                    <span class="vm-chip">
+                      <CheckCircle2 size="13" class="vm-chip-ico" />
+                      <span>{{ lang === 'km' ? 'ឧទ្ទិសដល់ការលើកកម្ពស់ភាពសុខដុមរមនាសម្រាប់មនុស្សជាតិ' : 'Dedicated to Promoting Harmony for Humanity' }}</span>
+                    </span>
+                  </div>
+                </div>
+
+                <!-- 2. Mottos Dual Cards -->
+                <div class="vm-mottos-card">
+                  <div class="vm-card-subhead">
+                    <div class="vm-icon-bubble gold-bubble">
+                      <Award size="16" />
+                    </div>
+                    <h4>{{ lang === 'km' ? 'បាវចនាស្ថាប័ន (Institutional Mottos)' : 'Institutional Mottos' }}</h4>
+                  </div>
+                  
+                  <div class="vm-motto-cards-wrap">
+                    <!-- Motto 01 -->
+                    <div class="vm-single-motto-pill">
+                      <span class="vm-motto-index">០១</span>
+                      <div class="vm-motto-details">
+                        <strong class="vm-motto-kh">«រៀនជាមួយគ្នា រីកចម្រើនជាមួយគ្នា ដឹកនាំជាមួយគ្នា»</strong>
+                        <span class="vm-motto-en">Let us learn together. Let us grow together. Let us lead together</span>
+                      </div>
+                    </div>
+
+                    <!-- Motto 02 -->
+                    <div class="vm-single-motto-pill">
+                      <span class="vm-motto-index">០២</span>
+                      <div class="vm-motto-details">
+                        <strong class="vm-motto-kh">«រីកចម្រើនជាមួយគ្នាប្រកបដោយភាពសុខដុមរមនា»</strong>
+                        <span class="vm-motto-en">Grow together in harmony</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
           <!-- 1. President Welcome Spotlight -->
           <section class="content-box president-welcome-card">
             <div class="president-welcome-flex">
@@ -371,7 +447,9 @@ import {
   Download,
   BookOpen,
   UserCheck,
-  Send
+  Send,
+  Compass,
+  Eye
 } from 'lucide-vue-next';
 
 const { t, lang, openInquiryModal } = useLanguage();
@@ -443,6 +521,228 @@ const downloadResource = (mat) => {
   color: var(--primary-blue);
   line-height: 1.75;
   margin: 10px 0 0 0;
+}
+
+/* HDC Strategic Foundation: Vision & Institutional Motto Spotlight */
+.hdc-vision-motto-spotlight {
+  background: linear-gradient(135deg, #f8fafc 0%, #f0f7ff 100%);
+  border-radius: 12px;
+  border: 1px solid rgba(2, 132, 199, 0.15);
+  padding: 20px 22px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 18px rgba(0, 45, 92, 0.04);
+  transition: all var(--transition-fast);
+}
+
+.hdc-vision-motto-spotlight:hover {
+  box-shadow: 0 8px 24px rgba(0, 45, 92, 0.08);
+}
+
+.vm-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(2, 132, 199, 0.2);
+}
+
+.vm-badge-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vm-header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--primary-blue);
+  color: #ffd700;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.vm-status-pill {
+  font-size: 0.72rem;
+  color: #64748b;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  background: #ffffff;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid #e2e8f0;
+}
+
+.vm-header-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--primary-blue);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.vm-header-link:hover {
+  color: var(--accent-red);
+  transform: translateX(2px);
+}
+
+.vm-content-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 16px;
+}
+
+.vm-vision-card,
+.vm-mottos-card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 16px 18px;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.vm-card-subhead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.vm-icon-bubble {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #e0f2fe;
+  color: #0284c7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vm-icon-bubble.gold-bubble {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.vm-card-subhead h4 {
+  font-family: var(--font-khmer-title);
+  color: var(--primary-blue);
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.vm-vision-quote {
+  font-family: var(--font-khmer-title);
+  color: #1e293b;
+  font-size: 0.96rem;
+  line-height: 1.7;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+  padding-left: 10px;
+  border-left: 3px solid var(--accent-gold);
+}
+
+.vm-vision-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.vm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: #475569;
+  background: #f8fafc;
+  padding: 4px 8px;
+  border-radius: 5px;
+  border: 1px solid #edf2f7;
+}
+
+.vm-chip-ico {
+  color: #0284c7;
+  flex-shrink: 0;
+}
+
+.vm-motto-cards-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.vm-single-motto-pill {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #f8fafc;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  transition: all var(--transition-fast);
+}
+
+.vm-single-motto-pill:hover {
+  background: #f0fdf4;
+  border-color: #86efac;
+  transform: translateX(2px);
+}
+
+.vm-motto-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  color: var(--primary-blue);
+  font-size: 0.72rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.vm-motto-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vm-motto-kh {
+  font-family: var(--font-khmer-title);
+  color: var(--primary-blue);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.vm-motto-en {
+  font-family: var(--font-eng-title);
+  color: #64748b;
+  font-size: 0.76rem;
+  font-style: italic;
+  line-height: 1.35;
+}
+
+@media (max-width: 900px) {
+  .vm-content-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* President Welcome Card */

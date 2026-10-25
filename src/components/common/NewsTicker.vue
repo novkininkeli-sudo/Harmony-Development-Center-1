@@ -74,6 +74,16 @@ const tickerItems = computed(() => {
       text: sloganEn,
       class: 'slogan-en-item'
     },
+    {
+      badge: lang.value === 'km' ? 'បាវចនា' : 'MOTTO',
+      text: lang.value === 'km' ? '«រៀនជាមួយគ្នា រីកចម្រើនជាមួយគ្នា ដឹកនាំជាមួយគ្នា»' : 'Let us learn together. Let us grow together. Let us lead together.',
+      class: 'motto-item'
+    },
+    {
+      badge: lang.value === 'km' ? 'បាវចនា' : 'MOTTO',
+      text: lang.value === 'km' ? '«រីកចម្រើនជាមួយគ្នាប្រកបដោយភាពសុខដុមរមនា»' : 'Grow together in harmony.',
+      class: 'motto-item'
+    },
     ...announcements.map(title => ({
       badge: lang.value === 'km' ? 'សេចក្តីជូនដំណឹង' : 'NOTICE',
       text: title,
@@ -230,6 +240,20 @@ const tickerItems = computed(() => {
   font-weight: 700;
   font-size: 0.92rem;
   letter-spacing: 0.2px;
+}
+
+/* Motto Item Style */
+.motto-item .item-pill {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.motto-item .item-text {
+  font-family: var(--font-khmer-title);
+  color: #0369a1;
+  font-weight: 700;
+  font-size: 0.94rem;
 }
 
 /* Other Items Style */
