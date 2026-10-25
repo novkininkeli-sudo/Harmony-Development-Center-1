@@ -144,6 +144,25 @@
             <p>{{ t.overview.vmg.goal }}</p>
           </div>
         </div>
+
+        <!-- Mottos Strip -->
+        <div v-if="t.overview.vmg?.mottos" class="vmg-motto-overview-strip">
+          <div class="motto-overview-top">
+            <div class="motto-overview-tag">
+              <Award size="15" />
+              <span>{{ lang === 'km' ? 'បាវចនាស្ថាប័ន' : 'INSTITUTIONAL MOTTOS' }}</span>
+            </div>
+          </div>
+          <div class="motto-overview-grid">
+            <div v-for="(m, mIdx) in t.overview.vmg.mottos" :key="mIdx" class="motto-overview-item">
+              <span class="motto-overview-num">0{{ mIdx + 1 }}</span>
+              <div class="motto-overview-text">
+                <strong class="motto-overview-khmer">{{ m.khmer }}</strong>
+                <span class="motto-overview-eng">{{ m.english }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- 4. Core Value -->
@@ -483,6 +502,77 @@ const getReasonParagraphs = (reason) => {
 .v-card .vmg-icon { background: #e0f2fe; color: #0284c7; }
 .m-card .vmg-icon { background: #fef3c7; color: #d97706; }
 .g-card .vmg-icon { background: #dcfce7; color: #16a34a; }
+
+/* Motto Overview Strip */
+.vmg-motto-overview-strip {
+  margin-top: 18px;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 100%);
+  border-radius: 12px;
+  border: 1px solid rgba(2, 132, 199, 0.15);
+}
+.motto-overview-top {
+  margin-bottom: 12px;
+}
+.motto-overview-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #e0edfa;
+  color: var(--primary-blue);
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.motto-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+.motto-overview-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #ffffff;
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+}
+.motto-overview-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background: var(--accent-gold);
+  color: var(--primary-blue);
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 0.78rem;
+  flex-shrink: 0;
+}
+.motto-overview-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.motto-overview-khmer {
+  font-family: var(--font-khmer-title);
+  color: var(--primary-blue);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+.motto-overview-eng {
+  font-family: var(--font-eng-title);
+  color: #64748b;
+  font-size: 0.82rem;
+  font-style: italic;
+  line-height: 1.35;
+}
+
 .core-values-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

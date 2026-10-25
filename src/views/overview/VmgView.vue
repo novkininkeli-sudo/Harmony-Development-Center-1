@@ -19,14 +19,14 @@
             <Compass size="14" />
             <span>{{ lang === 'km' ? 'ទិសដៅយុទ្ធសាស្ត្រស្ថាប័ន' : 'STRATEGIC FOUNDATION' }}</span>
           </div>
-          <h1 class="vmg-title">{{ lang === 'km' ? '៣. ចក្ខុវិស័យ បេសកកម្ម និងគោលដៅ' : '3. Vision, Mission & Goals (VMG)' }}</h1>
-          <p class="vmg-subtitle">{{ lang === 'km' ? 'គោលការណ៍គ្រឹះដឹកនាំ និងទស្សនវិស័យយុទ្ធសាស្ត្រក្នុងការលើកកម្ពស់ភាពសុខដុមរមនា' : 'Core guiding principles and strategic horizon driving harmony across all dimensions' }}</p>
+          <h1 class="vmg-title">{{ lang === 'km' ? '៣. ចក្ខុវិស័យ បេសកកម្ម គោលដៅ និងបាវចនា' : '3. Vision, Mission, Goals & Motto (VMG)' }}</h1>
+          <p class="vmg-subtitle">{{ lang === 'km' ? 'គោលការណ៍គ្រឹះដឹកនាំ ទស្សនវិស័យយុទ្ធសាស្ត្រ និងបាវចនាក្នុងការលើកកម្ពស់ភាពសុខដុមរមនា' : 'Core guiding principles, strategic horizon, and institutional mottos driving harmony' }}</p>
           <div class="gold-divider"></div>
         </header>
 
-        <!-- 3. The 3 VMG Cards (Signature "Why HDC" Style) -->
+        <!-- 3. The 4 VMG Cards (Signature "Why HDC" Style) -->
         <div class="vmg-cards-list">
-          <div v-for="item in vmgItems" :key="item.id" class="why-detail-card vmg-detail-card">
+          <div v-for="item in vmgItems" :key="item.id" class="why-detail-card vmg-detail-card" :class="`card-type-${item.id}`">
             <!-- Top Row: Gold Index & Soft Blue Squircle Icon Wrap -->
             <div class="why-card-top">
               <span class="why-index">{{ item.number }}</span>
@@ -43,6 +43,18 @@
 
             <!-- Statement Quote / Text -->
             <p class="vmg-statement-text">“{{ item.statement }}”</p>
+
+            <!-- Special Dual Mottos Layout if item is motto -->
+            <div v-if="item.mottosList" class="vmg-motto-cards-list">
+              <div v-for="(m, mIdx) in item.mottosList" :key="mIdx" class="vmg-motto-sub-item">
+                <div class="motto-item-header">
+                  <span class="motto-num-badge">{{ m.num }}</span>
+                  <span class="motto-label-badge">{{ lang === 'km' ? 'បាវចនាទី ' + (mIdx + 1) : 'Motto ' + (mIdx + 1) }}</span>
+                </div>
+                <h4 class="motto-kh-text">{{ m.khmer }}</h4>
+                <p class="motto-en-text">{{ m.english }}</p>
+              </div>
+            </div>
 
             <!-- Key Strategic Highlights Chips -->
             <div class="vmg-chips-row">
@@ -77,7 +89,7 @@ import { computed } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { Eye, Target, Flag, Compass, CheckCircle2 } from 'lucide-vue-next';
+import { Eye, Target, Flag, Compass, CheckCircle2, Award } from 'lucide-vue-next';
 
 const { t, lang } = useLanguage();
 
@@ -90,10 +102,10 @@ const vmgItems = computed(() => {
         title: 'ចក្ខុវិស័យ (Vision)',
         subtitle: 'ទិសដៅវែងឆ្ងាយ',
         icon: Eye,
-        statement: t.value.overview?.vmg?.vision || 'ក្លាយជាមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនាដំបូង និង ឈានមុខគេនៅក្នុងប្រទេសកម្ពុជា ដើម្បីលើកកំពស់ភាពសុខដុមរមនាសំរាប់មនុស្សជាតិ។',
+        statement: t.value.overview?.vmg?.vision || 'ក្លាយជាមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនាដំបូងគេ និងឈានមុខគេនៅប្រទេសកម្ពុជា ដែលឧទ្ទិសដល់ការលើកកម្ពស់ភាពសុខដុមរមនាសម្រាប់មនុស្សជាតិ។',
         tags: [
-          'មជ្ឈមណ្ឌលដំបូង និងឈានមុខគេនៅកម្ពុជា',
-          'លើកកម្ពស់ភាពសុខដុមរមនាសំរាប់មនុស្សជាតិ'
+          'មជ្ឈមណ្ឌលដំបូងគេ និងឈានមុខគេនៅកម្ពុជា',
+          'លើកកម្ពស់ភាពសុខដុមរមនាសម្រាប់មនុស្សជាតិ'
         ]
       },
       {
@@ -122,6 +134,30 @@ const vmgItems = computed(() => {
           'បង្កើតឥទ្ធិពលវិជ្ជមានយូរអង្វែង',
           'ពង្រីកការទទួលស្គាល់កម្រិតតំបន់ & សកលលោក'
         ]
+      },
+      {
+        id: 'motto',
+        number: '04',
+        title: 'បាវចនាស្ថាប័ន (Institutional Mottos)',
+        subtitle: 'ពាក្យស្លោកដឹកនាំ និងទស្សនវិជ្ជាជីវិត',
+        icon: Award,
+        statement: '«រៀនជាមួយគ្នា រីកចម្រើនជាមួយគ្នា ដឹកនាំជាមួយគ្នា» និង «រីកចម្រើនជាមួយគ្នាប្រកបដោយភាពសុខដុមរមនា»',
+        mottosList: [
+          {
+            num: '០១',
+            khmer: '«រៀនជាមួយគ្នា រីកចម្រើនជាមួយគ្នា ដឹកនាំជាមួយគ្នា»',
+            english: 'Let us learn together. Let us grow together. Let us lead together.'
+          },
+          {
+            num: '០២',
+            khmer: '«រីកចម្រើនជាមួយគ្នាប្រកបដោយភាពសុខដុមរមនា»',
+            english: 'Grow together in harmony.'
+          }
+        ],
+        tags: [
+          'រៀនជាមួយគ្នា • រីកចម្រើនជាមួយគ្នា • ដឹកនាំជាមួយគ្នា',
+          'រីកចម្រើនជាមួយគ្នាប្រកបដោយភាពសុខដុមរមនា'
+        ]
       }
     ];
   } else {
@@ -132,10 +168,10 @@ const vmgItems = computed(() => {
         title: 'Our Vision',
         subtitle: 'Strategic Horizon',
         icon: Eye,
-        statement: t.value.overview?.vmg?.vision || 'To become Cambodia’s first and leading Harmony Development Center, dedicated to advancing harmony for humanity.',
+        statement: t.value.overview?.vmg?.vision || 'To become the first and leading Harmony Development Center in Cambodia, dedicated to promoting harmony for humanity.',
         tags: [
-          'Cambodia’s First & Leading Center',
-          'Advancing Harmony for Humanity'
+          'First & Leading Center in Cambodia',
+          'Promoting Harmony for Humanity'
         ]
       },
       {
@@ -163,6 +199,30 @@ const vmgItems = computed(() => {
           'Quality of Life & Relationship Excellence',
           'Enduring Long-Term Positive Impact',
           'Regional & International Recognition'
+        ]
+      },
+      {
+        id: 'motto',
+        number: '04',
+        title: 'Institutional Mottos',
+        subtitle: 'Core Guiding Creeds',
+        icon: Award,
+        statement: '"Let us learn together. Let us grow together. Let us lead together" and "Grow together in harmony"',
+        mottosList: [
+          {
+            num: '01',
+            khmer: '«រៀនជាមួយគ្នា រីកចម្រើនជាមួយគ្នា ដឹកនាំជាមួយគ្នា»',
+            english: 'Let us learn together. Let us grow together. Let us lead together.'
+          },
+          {
+            num: '02',
+            khmer: '«រីកចម្រើនជាមួយគ្នាប្រកបដោយភាពសុខដុមរមនា»',
+            english: 'Grow together in harmony.'
+          }
+        ],
+        tags: [
+          'Learn Together • Grow Together • Lead Together',
+          'Grow Together in Harmony'
         ]
       }
     ];
@@ -371,6 +431,82 @@ const vmgItems = computed(() => {
   background: #ffffff;
   color: var(--primary-blue);
   box-shadow: 0 2px 6px rgba(8, 59, 102, 0.08);
+}
+
+/* Motto Card Special Styling */
+.card-type-motto {
+  background: linear-gradient(180deg, #f0f7ff 0%, #ffffff 100%) !important;
+  border: 1px solid rgba(2, 132, 199, 0.15) !important;
+}
+
+.vmg-motto-cards-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  margin: 6px 0 16px 0;
+}
+
+.vmg-motto-sub-item {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 16px 18px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(0, 45, 92, 0.04);
+  transition: all var(--transition-fast);
+  display: flex;
+  flex-direction: column;
+}
+
+.vmg-motto-sub-item:hover {
+  border-color: #0284c7;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.1);
+}
+
+.motto-item-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.motto-num-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  color: var(--primary-blue);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.motto-label-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #0284c7;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.motto-kh-text {
+  font-family: var(--font-khmer-title);
+  color: var(--primary-blue);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0 0 4px 0;
+}
+
+.motto-en-text {
+  font-family: var(--font-eng-title);
+  color: #64748b;
+  font-size: 0.85rem;
+  font-style: italic;
+  line-height: 1.4;
+  margin: 0;
 }
 
 /* CTA Banner (Matching Why HDC Style) */

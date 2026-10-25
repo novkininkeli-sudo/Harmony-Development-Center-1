@@ -93,10 +93,21 @@ export const overviewData = {
       }
     },
     "vmg": {
-      "title": "ចក្ខុវិស័យ បេសកកម្ម និងគោលដៅ (VMG)",
-      "vision": "ក្លាយជាមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនាដំបូង និង ឈានមុខគេនៅក្នុងប្រទេសកម្ពុជា ដើម្បីលើកកំពស់ភាពសុខដុមរមនាសំរាប់មនុស្សជាតិ។",
+      "title": "ចក្ខុវិស័យ បេសកកម្ម គោលដៅ និងបាវចនា (VMG & Motto)",
+      "vision": "ក្លាយជាមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនាដំបូងគេ និងឈានមុខគេនៅប្រទេសកម្ពុជា ដែលឧទ្ទិសដល់ការលើកកម្ពស់ភាពសុខដុមរមនាសម្រាប់មនុស្សជាតិ។",
       "mission": "ផ្តល់នូវកម្មវិធីអភិវឌ្ឍន៍ ការបណ្តុះបណ្តាល ការប្រឹក្សាយោបល់ ការស្រាវជ្រាវ និងកិច្ចសហប្រតិបត្តិការយុទ្ធសាស្រ្តប្រកបដោយវិជ្ជាជីវៈ ដើម្បីលើកកំពស់ភាពសុខដុមរមនា ភាពជាអ្នកដឹកនាំ សុខុមាលភាព និងការអភិវឌ្ឍប្រកបដោយចីរភាព សំរាប់បុគ្គល គ្រួសារ សហគមន៍ សង្គម និងរួមចំណែកដល់ការរីកចំរើនរបស់ប្រទេសជាតិ។",
-      "goal": "កសាងគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា អោយក្លាយជាមជ្ឈមណ្ឌលសំរាប់ការអភិវឌ្ឍជីវិតប្រកបដោយគុណភាព និងទំនាក់ទំនងដែលបង្កើតឥទ្ធិពលវិជ្ជមានយូរអង្វែងដល់បុគ្គល គ្រួសារ និងសង្គមព្រមទាំងពង្រីកការទទួលស្គាល់ទៅកាន់តំបន់ និងពិភពលោក។"
+      "goal": "កសាងគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា អោយក្លាយជាមជ្ឈមណ្ឌលសំរាប់ការអភិវឌ្ឍជីវិតប្រកបដោយគុណភាព និងទំនាក់ទំនងដែលបង្កើតឥទ្ធិពលវិជ្ជមានយូរអង្វែងដល់បុគ្គល គ្រួសារ និងសង្គមព្រមទាំងពង្រីកការទទួលស្គាល់ទៅកាន់តំបន់ និងពិភពលោក។",
+      "mottoTitle": "បាវចនាស្ថាប័ន (Institutional Mottos)",
+      "mottos": [
+        {
+          "khmer": "«រៀនជាមួយគ្នា រីកចម្រើនជាមួយគ្នា ដឹកនាំជាមួយគ្នា»",
+          "english": "Let us learn together. Let us grow together. Let us lead together."
+        },
+        {
+          "khmer": "«រីកចម្រើនជាមួយគ្នាប្រកបដោយភាពសុខដុមរមនា»",
+          "english": "Grow together in harmony."
+        }
+      ]
     },
     "csr": {
       "title": "ទំនួលខុសត្រូវសង្គម (CSR)",
@@ -535,10 +546,21 @@ export const overviewData = {
       }
     },
     "vmg": {
-      "title": "Vision, Mission, and Goals (VMG)",
-      "vision": "To become Cambodia’s first and leading Harmony Development Center, dedicated to advancing harmony for humanity.",
+      "title": "Vision, Mission, Goals & Motto (VMG & Motto)",
+      "vision": "To become the first and leading Harmony Development Center in Cambodia, dedicated to promoting harmony for humanity.",
       "mission": "To serve as a leading professional platform for development, training, advisory services, research, and strategic collaboration, dedicated to advancing harmony, leadership, wellbeing, and sustainable development for individuals, families, communities, and society, while contributing to the sustainable progress and prosperity of Cambodia.",
-      "goal": "To establish KouPrenGPret Harmony Development Center as a leading center for quality-of-life enhancement and meaningful relationships, generating a lasting positive impact on individuals, families, and society while achieving regional and global recognition."
+      "goal": "To establish KouPrenGPret Harmony Development Center as a leading center for quality-of-life enhancement and meaningful relationships, generating a lasting positive impact on individuals, families, and society while achieving regional and global recognition.",
+      "mottoTitle": "Institutional Mottos",
+      "mottos": [
+        {
+          "khmer": "«រៀនជាមួយគ្នា រីកចម្រើនជាមួយគ្នា ដឹកនាំជាមួយគ្នា»",
+          "english": "Let us learn together. Let us grow together. Let us lead together."
+        },
+        {
+          "khmer": "«រីកចម្រើនជាមួយគ្នាប្រកបដោយភាពសុខដុមរមនា»",
+          "english": "Grow together in harmony."
+        }
+      ]
     },
     "csr": {
       "title": "Corporate Social Responsibility (CSR)",
