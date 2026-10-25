@@ -1,4 +1,3 @@
-import bagImg from '../assets/images/products/KouPrenGPret (Ecobag).webp';
 import calendarImg from '../assets/images/products/KoruPrenGPret (calendar).webp';
 import waterbottleImg from '../assets/images/products/KouPrenGPret (Waterbottle).webp';
 import mugsImg from '../assets/images/products/KouPrenGPret (Couple & family mugs).webp';
@@ -29,15 +28,6 @@ export const merchandiseData = {
       },
       {
         id: 2,
-        name: "កាតាបយួរក្រណាត់អេកូឡូស៊ី «គូព្រេងព្រឹទ្ធ» (Official KouPrengPret Eco Bag)",
-        category: "កាបូប និងសម្ភារប្រើប្រាស់",
-        categoryKey: "lifestyle",
-        price: "$6.00",
-        image: bagImg,
-        desc: "កាតាបយួរក្រណាត់បរិស្ថានអេកូឡូស៊ី សាច់ក្រណាត់ក្រាស់ស្វិត ធន់រឹងមាំ រចនារូបសញ្ញា «គូព្រេងព្រឹទ្ធ» ងាយស្រួលប្រើប្រាស់ប្រចាំថ្ងៃ។"
-      },
-      {
-        id: 3,
         name: "ប្រតិទិនតាំងតុផ្លូវការ «គូព្រេងព្រឹទ្ធ» (Official KouPrengPret Desk Calendar)",
         category: "សម្ភារការិយាល័យ",
         categoryKey: "stationery",
@@ -46,7 +36,7 @@ export const merchandiseData = {
         desc: "ប្រតិទិនតាំងតុប្រណីត «គូព្រេងព្រឹទ្ធ» រចនាយ៉ាងស្រស់ស្អាត បង្ហាញកាលបរិច្ឆេទសំខាន់ៗ និងកម្មវិធីផ្សេងៗរបស់មជ្ឈមណ្ឌល HDC ប្រចាំឆ្នាំ។"
       },
       {
-        id: 4,
+        id: 3,
         name: "ដបទឹក និងកែវរក្សាកម្តៅ «គូព្រេងព្រឹទ្ធ» (Official KouPrengPret Thermal Bottle & Tumbler)",
         category: "កែវទឹក និងដបទឹក",
         categoryKey: "drinkware",
@@ -55,7 +45,7 @@ export const merchandiseData = {
         desc: "ដបទឹកដែកអ៊ីណុក និងកែវទឹកកម្តៅ-ត្រជាក់គុណភាពខ្ពស់ ស្រោបពណ៌ខៀវម៉ាត់និងគែមមាស រក្សាសីតុណ្ហភាពបាន ២៤ ម៉ោង និមិត្តសញ្ញា «គូព្រេងព្រឹទ្ធ»។"
       },
       {
-        id: 5,
+        id: 4,
         name: "កែវទឹកសេរ៉ាមិចគូស្នេហ៍ និងគ្រួសារ «គូព្រេងព្រឹទ្ធ» (Couple & Family Ceramic Mugs)",
         category: "កែវទឹក និងដបទឹក",
         categoryKey: "drinkware",
@@ -64,7 +54,7 @@ export const merchandiseData = {
         desc: "ឈុតកែវទឹកសេរ៉ាមិចពណ៌ខៀវរលោងស្រោបគែមនិងដៃកាន់ពណ៌មាស រំលេចឡូហ្គោ «គូព្រេងព្រឹទ្ធ» រចនាឡើងសម្រាប់គូស្នេហ៍ និងបរិយាកាសគ្រួសារដ៏កក់ក្តៅ។"
       },
       {
-        id: 6,
+        id: 5,
         name: "បន្តោងសោផ្លូវការ «គូព្រេងព្រឹទ្ធ» (Official KouPrengPret Signature Keychain)",
         category: "វត្ថុអនុស្សាវរីយ៍",
         categoryKey: "insignia",
@@ -73,7 +63,7 @@ export const merchandiseData = {
         desc: "បន្តោងសោរាងមូលស្រោបលោហៈក្រូមរលោង ផ្ទៃកញ្ចក់គ្រីស្តាល់រំលេចឡូហ្គោ «គូព្រេងព្រឹទ្ធ» យ៉ាងស្រស់ស្អាត ធន់រឹងមាំ និងងាយស្រួលដាក់តាមខ្លួន។"
       },
       {
-        id: 7,
+        id: 6,
         name: "ប៊ិចផ្លូវការ «គូព្រេងព្រឹទ្ធ» (Official KouPrengPret Luxury Pen)",
         category: "សម្ភារការិយាល័យ",
         categoryKey: "stationery",
@@ -82,7 +72,7 @@ export const merchandiseData = {
         desc: "ប៊ិចផ្លូវការប្រណីត «គូព្រេងព្រឹទ្ធ» ពីមជ្ឈមណ្ឌល HDC រចនាឡើងយ៉ាងស្រស់ស្អាត ស័ក្តិសមសម្រាប់ការប្រើប្រាស់ប្រចាំថ្ងៃ និងជាវត្ថុអនុស្សាវរីយ៍ដ៏មានតម្លៃ។"
       },
       {
-        id: 8,
+        id: 7,
         name: "សៀវភៅកត់ត្រា «Better People, Brighter Future» (Official KouPrengPret Spiral Notebook)",
         category: "សម្ភារការិយាល័យ",
         categoryKey: "stationery",
@@ -91,7 +81,7 @@ export const merchandiseData = {
         desc: "សៀវភៅកំណត់ត្រាគម្របក្រាស់ស្វិត រចនាបថប្រណីតរំលេចឡូហ្គោ «គូព្រេងព្រឹទ្ធ» ជាមួយពាក្យស្លោក «Better People, Brighter Future» សម្រាប់កត់ត្រាផែនការជីវិត និងការងារ។"
       },
       {
-        id: 9,
+        id: 8,
         name: "ក្រមាព្រែសូត្រនារី «Together Always» (Official KouPrengPret Silk Scarf)",
         category: "សម្លៀកបំពាក់ និងម៉ូដ",
         categoryKey: "apparel",
@@ -100,7 +90,7 @@ export const merchandiseData = {
         desc: "ក្រមាព្រែសូត្រសាច់រលោងទន់ប្រណីត លំនាំពណ៌និងនិមិត្តសញ្ញា «គូព្រេងព្រឹទ្ធ» អាចចងបូរ-ក ចងសក់ ឬតុបតែងបន្ថែមលើកាតាបយ៉ាងទាក់ទាញ។"
       },
       {
-        id: 10,
+        id: 9,
         name: "កាតាបយួរក្រណាត់កាតុង «គូព្រេងព្រឹទ្ធ» (Official KouPrengPret Canvas Tote Bag)",
         category: "កាបូប និងសម្ភារប្រើប្រាស់",
         categoryKey: "lifestyle",
@@ -109,7 +99,7 @@ export const merchandiseData = {
         desc: "កាតាបយួរក្រណាត់កាតុងធម្មជាតិ សាច់ក្រណាត់ក្រាស់ស្វិតជាប់ធន់ មានជម្រើសពណ៌ខៀវ និងពណ៌សក្រែម ជាមួយហោប៉ៅក្នុងងាយស្រួលដាក់សម្ភារ។"
       },
       {
-        id: 11,
+        id: 10,
         name: "អាវយឺតគ្រួសារ និងគូស្នេហ៍ «គូព្រេងព្រឹទ្ធ» (Official KouPrengPret Family & Couple T-Shirts)",
         category: "សម្លៀកបំពាក់ និងម៉ូដ",
         categoryKey: "apparel",
@@ -118,7 +108,7 @@ export const merchandiseData = {
         desc: "អាវយឺតសាច់ក្រណាត់កាតុងសុទ្ធ ១០០% ទន់ត្រជាក់ស្រួលពាក់ ពណ៌ខៀវក្រមៅរំលេចឡូហ្គោ «គូព្រេងព្រឹទ្ធ» មានគ្រប់ទំហំសម្រាប់ប៉ាម៉ាក់ និងកូនៗ។"
       },
       {
-        id: 12,
+        id: 11,
         name: "ស្រោមទូរស័ព្ទដៃប្រណីត «គូព្រេងព្រឹទ្ធ» (Official KouPrengPret Premium Phone Case)",
         category: "សម្ភារបច្ចេកវិទ្យា",
         categoryKey: "lifestyle",
@@ -127,7 +117,7 @@ export const merchandiseData = {
         desc: "ស្រោមទូរស័ព្ទស្បែករលោងការពារជ្រាបនិងធ្លាក់ (Shockproof Protection) មានជម្រើសពណ៌ខៀវ ខ្មៅ និងសក្រែម រចនារូបសញ្ញា «គូព្រេងព្រឹទ្ធ» យ៉ាងទាន់សម័យ។"
       },
       {
-        id: 13,
+        id: 12,
         name: "ខ្សែដៃគូស្នេហ៍ «Together Always» (Official KouPrengPret Couple Bracelets)",
         category: "គ្រឿងអលង្ការអនុស្សាវរីយ៍",
         categoryKey: "insignia",
@@ -136,7 +126,7 @@ export const merchandiseData = {
         desc: "ខ្សែដៃស្បែកក្រងប្រណីតមួយគូ (ពណ៌ខ្មៅ និងពណ៌ផ្កាឈូកមាស) ស្រោបបន្ទះឡូហ្គោ «គូព្រេងព្រឹទ្ធ» ជានិមិត្តរូបនៃសេចក្តីស្រឡាញ់រឹងមាំ និងចំណងអាពាហ៍ពិពាហ៍យូរអង្វែង។"
       },
       {
-        id: 14,
+        id: 13,
         name: "ក្រមាខ្ទាស់ក «គូព្រេងព្រឹទ្ធ» (Official KouPrengPret Neck Scarf)",
         category: "សម្លៀកបំពាក់ និងម៉ូដ",
         categoryKey: "apparel",
@@ -161,15 +151,6 @@ export const merchandiseData = {
       },
       {
         id: 2,
-        name: "Official KouPrengPret Eco Bag",
-        category: "Bags & Lifestyle",
-        categoryKey: "lifestyle",
-        price: "$6.00",
-        image: bagImg,
-        desc: "Eco-friendly reusable canvas bag featuring official KouPrengPret emblem, stylish, durable, and practical for daily essentials."
-      },
-      {
-        id: 3,
         name: "Official KouPrengPret Desk Calendar",
         category: "Office & Stationery",
         categoryKey: "stationery",
@@ -178,7 +159,7 @@ export const merchandiseData = {
         desc: "Official KouPrengPret luxury desk calendar from HDC Center, featuring full yearly planning schedules, elegant typography, and signature motifs."
       },
       {
-        id: 4,
+        id: 3,
         name: "Official KouPrengPret Thermal Bottle & Tumbler",
         category: "Drinkware & Tumblers",
         categoryKey: "drinkware",
@@ -187,7 +168,7 @@ export const merchandiseData = {
         desc: "Double-walled vacuum insulated stainless steel water bottle and tumbler in matte navy with brushed gold trim, keeping drinks cold or hot for 24 hours."
       },
       {
-        id: 5,
+        id: 4,
         name: "Official KouPrengPret Couple & Family Ceramic Mugs",
         category: "Drinkware & Mugs",
         categoryKey: "drinkware",
@@ -196,7 +177,7 @@ export const merchandiseData = {
         desc: "Set of premium navy ceramic mugs with electroplated gold rims and handles, celebrating eternal unity and family happiness."
       },
       {
-        id: 6,
+        id: 5,
         name: "Official KouPrengPret Signature Keychain",
         category: "Souvenirs & Keepsakes",
         categoryKey: "insignia",
@@ -205,7 +186,7 @@ export const merchandiseData = {
         desc: "Polished silver-finish round enamel keychain featuring the KouPrengPret emblem under crystal dome glass, durable and elegant."
       },
       {
-        id: 7,
+        id: 6,
         name: "Official KouPrengPret Luxury Pen",
         category: "Office & Stationery",
         categoryKey: "stationery",
@@ -214,7 +195,7 @@ export const merchandiseData = {
         desc: "Official luxury KouPrengPret pen from HDC Center, elegantly crafted for daily writing and signature keepsake."
       },
       {
-        id: 8,
+        id: 7,
         name: "Official KouPrengPret Spiral Notebook",
         category: "Office & Stationery",
         categoryKey: "stationery",
@@ -223,7 +204,7 @@ export const merchandiseData = {
         desc: "Hardcover wire-bound executive notebook featuring the iconic KouPrengPret crest and 'Better People, Brighter Future' motto."
       },
       {
-        id: 9,
+        id: 8,
         name: "Official KouPrengPret Silk Scarf",
         category: "Apparel & Fashion",
         categoryKey: "apparel",
@@ -232,7 +213,7 @@ export const merchandiseData = {
         desc: "Luxury silk satin square scarf featuring the refined KouPrengPret ribbon palette, versatile for neckwear, hair accessories, or bag styling."
       },
       {
-        id: 10,
+        id: 9,
         name: "Official KouPrengPret Canvas Tote Bag",
         category: "Bags & Lifestyle",
         categoryKey: "lifestyle",
@@ -241,7 +222,7 @@ export const merchandiseData = {
         desc: "Eco-friendly heavy-duty canvas tote bags in Navy Blue and Cream with inner organizer pocket and durable woven KouPrengPret tags."
       },
       {
-        id: 11,
+        id: 10,
         name: "Official KouPrengPret Family & Couple T-Shirts",
         category: "Apparel & Fashion",
         categoryKey: "apparel",
@@ -250,7 +231,7 @@ export const merchandiseData = {
         desc: "100% premium combed cotton t-shirts in deep navy with iconic KouPrengPret crest, available in coordinated adult and children family sizes."
       },
       {
-        id: 12,
+        id: 11,
         name: "Official KouPrengPret Premium Phone Case",
         category: "Tech Accessories",
         categoryKey: "lifestyle",
@@ -259,7 +240,7 @@ export const merchandiseData = {
         desc: "Shockproof, slim, and lightweight designer smartphone cases available in Navy Blue, Matte Black, and Cream with signature KouPrengPret branding."
       },
       {
-        id: 13,
+        id: 12,
         name: "Official KouPrengPret 'Together Always' Couple Bracelets",
         category: "Jewelry & Keepsakes",
         categoryKey: "insignia",
@@ -268,7 +249,7 @@ export const merchandiseData = {
         desc: "Luxury braided leather couple bracelets (Midnight Black & Rose Gold Blush) with engraved stainless KouPrengPret emblem plates, symbolizing eternal devotion."
       },
       {
-        id: 14,
+        id: 13,
         name: "Official KouPrengPret Neck Scarf",
         category: "Apparel & Fashion",
         categoryKey: "apparel",
