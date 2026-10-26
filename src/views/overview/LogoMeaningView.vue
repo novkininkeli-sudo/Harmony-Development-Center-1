@@ -503,6 +503,7 @@ const { t, lang } = useLanguage();
 .header-badge-row {
   display: flex;
   align-items: center;
+  flex-wrap: nowrap;
   gap: 12px;
   margin-bottom: 12px;
 }
@@ -518,15 +519,20 @@ const { t, lang } = useLanguage();
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .gold-sparkle {
   color: #BD9350;
+  flex-shrink: 0;
 }
 .slogan-micro-tag {
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 1.5px;
   color: #81182F;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .logo-main-title {
   font-family: var(--font-khmer-title);
@@ -1548,6 +1554,33 @@ const { t, lang } = useLanguage();
 }
 
 @media (max-width: 640px) {
+  .logo-meaning-article {
+    padding: 20px 16px 32px;
+  }
+  .header-badge-row {
+    gap: 8px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .header-badge-row::-webkit-scrollbar {
+    display: none;
+  }
+  .royal-tag {
+    padding: 4px 10px;
+    font-size: 0.68rem;
+    gap: 4px;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .slogan-micro-tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
   .logo-main-title {
     font-size: 1.55rem;
   }
