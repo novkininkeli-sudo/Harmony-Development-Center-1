@@ -77,6 +77,9 @@
             <span class="group-title-text">{{ lang === 'km' ? 'ទិដ្ឋភាពទូទៅ' : 'Overview' }}</span>
           </router-link>
           <div class="drawer-group-sublinks">
+            <router-link to="/overview/logo" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? 'អត្ថន័យនៃនិមិត្តសញ្ញា' : "Logo & Symbol Meaning" }}</span>
+            </router-link>
             <router-link to="/overview/president" class="drawer-sub-link" @click="onNavClick">
               <span>{{ lang === 'km' ? 'សារពីអគ្គនាយិកា' : "President’s Message" }}</span>
             </router-link>

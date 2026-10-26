@@ -2,7 +2,83 @@ export const overviewData = {
   "km": {
     "title": "សេចក្តីសង្ខេបអំពី HDC (Overview of Kou PrenGPret HDC)",
     "subtitle": "Overview of KouPrenGPret Harmony Development Center គឺជាមជ្ឈមណ្ឌលអភិវឌ្ឍភាពសុខដុមរមនាក្នុងជីវិត ដែលជួយអភិវឌ្ឍមនុស្ស ទំនាក់ទំនង គ្រួសារ និងសហគមន៍ ឱ្យរីកចម្រើនជាមួយគ្នាប្រកបដោយភាពយល់ដឹង គុណតម្លៃ និងសុខដុមរមនា។",
-    "definition": "Overview of KouPrenGPret Harmony Development Center គឺជាមជ្ឈមណ្ឌលអភិវឌ្ឍភាពសុខដុមរមនាក្នុងជីវិត ដែលជួយអភិវឌ្ឍមនុស្ស ទំនាក់ទំនង គ្រួសារ និងសហគមន៍ ឱ្យរីកចម្រើនជាមួយគ្នាប្រកបដោយភាពយល់ដឹង គុណតម្លៃ និងសុខដុមរមនា។",
+    "logo": {
+      "title": "អត្ថន័យនៃនិមិត្តសញ្ញា KouPrenGPret",
+      "subtitle": "និមិត្តរូបនៃភាពសុខដុមរមនា៖ ស្វាមីភរិយា • អាជីព • គ្រួសារ (Couple • Career • Family)",
+      "badge": "អត្តសញ្ញាណស្ថាប័ន",
+      "logoImage": "/images/logo.png",
+      "inspirationTitle": "ការបំផុសគំនិត និងទស្សនវិស័យ",
+      "inspirationIntro": "និមិត្តសញ្ញា KouPrenGPret (គូព្រេងព្រឹទ្ធ) ត្រូវបានបង្កើតឡើងដោយទទួលការបំផុសគំនិតពីស្លឹកឈើ មានឈ្មោះថាស្លឹកសត្តបណ្ណ ដែលតំណាងឱ្យជីវិត ការលូតលាស់ និងភាពរីកចម្រើន។ ស្លឹកទាំងបីត្រូវបានរៀបចំឱ្យភ្ជាប់គ្នានៅគល់តែមួយ និងព័ទ្ធជុំវិញដោយរង្វង់ពណ៌មាស បង្ហាញពីការរួបរួម ការគាំទ្រគ្នា និងភាពសុខដុមរមនាក្នុងជីវិត។",
+      "visionStatement": "និមិត្តសញ្ញានេះឆ្លុះបញ្ចាំងពីទស្សនវិស័យរបស់ KouPrenGPret មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (Harmony Development Center) ក្នុងការអភិវឌ្ឍបុគ្គល ពង្រឹងទំនាក់ទំនងស្វាមីភរិយា គាំទ្រការរីកចម្រើនផ្នែកអាជីព និងកសាងគ្រួសារប្រកបដោយសុភមង្គល។",
+      "pillarsTagline": "Couple • Career • Family",
+      "pillarsTitle": "១. ស្លឹកទាំងបី៖ សសរស្តម្ភសំខាន់នៃជីវិត",
+      "pillarsIntro": "ស្លឹកទាំងបីតំណាងឱ្យផ្នែកសំខាន់ៗនៃជីវិត ដែលមានទំនាក់ទំនង និងជួយគាំទ្រគ្នាទៅវិញទៅមក៖",
+      "pillars": [
+        {
+          "id": "couple",
+          "color": "crimson",
+          "colorName": "ស្លឹកពណ៌ក្រហមចាស់",
+          "name": "ស្វាមីភរិយា (Couple)",
+          "tag": "សេចក្តីស្រឡាញ់ & ភាពស្មោះត្រង់",
+          "desc": "តំណាងឱ្យសេចក្តីស្រឡាញ់ ភាពកក់ក្តៅ ភាពស្មោះត្រង់ និងការប្តេជ្ញាចិត្តក្នុងការកសាងទំនាក់ទំនងរឹងមាំ។"
+        },
+        {
+          "id": "career",
+          "color": "navy",
+          "colorName": "ស្លឹកពណ៌ខៀវចាស់",
+          "name": "អាជីព (Career)",
+          "tag": "វិជ្ជាជីវៈ & ការរីកចម្រើន",
+          "desc": "តំណាងឱ្យចំណេះដឹង វិជ្ជាជីវៈ ទំនួលខុសត្រូវ និងការរីកចម្រើនក្នុងការងារ និងអាជីវកម្ម។"
+        },
+        {
+          "id": "family",
+          "color": "green",
+          "colorName": "ស្លឹកពណ៌បៃតង",
+          "name": "គ្រួសារ (Family)",
+          "tag": "ជីវិត & ការថែទាំ",
+          "desc": "តំណាងឱ្យជីវិត ក្តីសង្ឃឹម ការថែទាំ និងការលូតលាស់របស់សមាជិកគ្រួសារ។"
+        }
+      ],
+      "pillarsConclusion": "ការរីកចម្រើនប្រកបដោយតុល្យភាពក្នុងផ្នែកទាំងបី ជាមូលដ្ឋានសម្រាប់ជីវិតដែលមានអត្ថន័យ ស្ថិរភាព និងសុភមង្គល។",
+      "points": [
+        {
+          "number": "01",
+          "title": "១. ស្លឹកទាំងបី៖ សសរស្តម្ភសំខាន់នៃជីវិត",
+          "subTitle": "Couple • Career • Family",
+          "content": "ស្លឹកទាំងបីតំណាងឱ្យផ្នែកសំខាន់ៗនៃជីវិត ដែលមានទំនាក់ទំនង និងជួយគាំទ្រគ្នាទៅវិញទៅមក។ ការរីកចម្រើនប្រកបដោយតុល្យភាពក្នុងផ្នែកទាំងបី ជាមូលដ្ឋានសម្រាប់ជីវិតដែលមានអត្ថន័យ ស្ថិរភាព និងសុភមង្គល។"
+        },
+        {
+          "number": "02",
+          "title": "២. គល់តែមួយ៖ ការរួបរួម និងការគាំទ្រគ្នា",
+          "subTitle": "Unity & Mutual Support",
+          "content": "ទោះបីស្លឹកនីមួយៗមានពណ៌ និងទិសដៅខុសគ្នាក៏ដោយ ស្លឹកទាំងបីភ្ជាប់គ្នានៅគល់តែមួយ។ នេះបង្ហាញថា ស្វាមីភរិយា អាជីព និងគ្រួសារ មានមូលដ្ឋានរួម និងមិនអាចមើលរំលងឥទ្ធិពលរបស់គ្នាបានឡើយ។ ទំនាក់ទំនងស្វាមីភរិយាដែលរឹងមាំ អាចផ្តល់កម្លាំងចិត្តដល់ការងារ។ អាជីពដែលមានស្ថិរភាព អាចគាំទ្រជីវភាពគ្រួសារ។ គ្រួសារដែលមានភាពកក់ក្តៅ ក៏ជាប្រភពកម្លាំងសម្រាប់ការរីកចម្រើនរបស់បុគ្គលម្នាក់ៗផងដែរ។"
+        },
+        {
+          "number": "03",
+          "title": "៣. ចំណេះដឹង ការណែនាំ និងការប្រឹក្សា",
+          "subTitle": "Wisdom & Guidance",
+          "content": "ស្លឹកឈើផ្សារភ្ជាប់នឹងធម្មជាតិ និងការរីកលូតលាស់ ហើយក៏អាចរំឭកដល់ប្រពៃណីនៃការកត់ត្រាចំណេះដឹងលើស្លឹករឹតផងដែរ។ ក្នុងន័យនេះ និមិត្តសញ្ញាបង្ហាញពីតម្លៃនៃការសិក្សា ការឆ្លុះបញ្ចាំង និងការទទួលបានការណែនាំត្រឹមត្រូវ។ អត្ថន័យនេះស្របនឹងតួនាទីរបស់ មជ្ឈមណ្ឌល គូព្រេងព្រឹទ្ធ Harmony Development Center ក្នុងការផ្តល់ការអប់រំ ការបង្វឹក និងការប្រឹក្សា ដើម្បីជួយឱ្យបុគ្គល និងគូស្វាមីភរិយាយល់ដឹងពីខ្លួនឯង ដោះស្រាយបញ្ហា និងធ្វើសេចក្តីសម្រេចចិត្តដោយមានទំនួលខុសត្រូវ។"
+        },
+        {
+          "number": "04",
+          "title": "៤. ការលូតលាស់ និងភាពរឹងមាំ",
+          "subTitle": "Growth & Strength",
+          "content": "ស្លឹកដែលលូតលាស់ទៅលើ និងបែកចេញទៅសងខាង បង្ហាញពីការអភិវឌ្ឍឥតឈប់ឈរ ការបើកចិត្តទទួលយកចំណេះដឹងថ្មី និងការរីកចម្រើនប្រកបដោយតុល្យភាព។ ដូចរុក្ខជាតិដែលត្រូវការឫសរឹងមាំ និងការថែទាំជាប្រចាំ ជីវិតស្វាមីភរិយា អាជីព និងគ្រួសារ ក៏ត្រូវការការយកចិត្តទុកដាក់ ការអត់ធ្មត់ និងការខិតខំប្រឹងប្រែងរួមគ្នាដែរ។"
+        },
+        {
+          "number": "05",
+          "title": "៥. រង្វង់ពណ៌មាស៖ ឯកភាព និងភាពសុខដុមរមនា",
+          "subTitle": "Unity & Harmony (Golden Ring)",
+          "content": "រង្វង់ដែលព័ទ្ធជុំវិញស្លឹកទាំងបី តំណាងឱ្យការរួបរួម ការគាំទ្រ និងទំនាក់ទំនងដែលបន្តជាប់លាប់។ ពណ៌មាសបង្ហាញពីគុណតម្លៃ សេចក្តីថ្លៃថ្នូរ និងការឱ្យតម្លៃចំពោះចំណងស្វាមីភរិយា អាជីព និងគ្រួសារ។ រចនាបថសាមញ្ញ និងស្អាតរបស់និមិត្តសញ្ញា បង្ហាញពីភាពទំនើប អត្តសញ្ញាណច្បាស់លាស់ និងភាពសមស្របសម្រាប់ការប្រើប្រាស់យូរអង្វែង។"
+        }
+      ],
+      "summary": {
+        "title": "អត្ថន័យរួម",
+        "content": "និមិត្តសញ្ញា KouPrenGPret បង្ហាញពីការប្តេជ្ញាចិត្តក្នុងការតភ្ជាប់ និងអភិវឌ្ឍ សសរស្តម្ភទាំងបីនៃជីវិត៖ ស្វាមីភរិយា អាជីព និងគ្រួសារ ដោយផ្អែកលើសេចក្តីស្រឡាញ់ ចំណេះដឹង ទំនួលខុសត្រូវ និងការគាំទ្រគ្នាទៅវិញទៅមក។",
+        "motto": "«ស្វាមីភរិយារឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា»",
+        "pillars": "Couple • Career • Family"
+      }
+    },
     "presidentMessage": {
       "title": "សារស្វាគមន៍ពី អគ្គនាយិកា មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា",
       "welcome": "សូមស្វាគមន៍មកកាន់ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា !",
@@ -369,6 +445,11 @@ export const overviewData = {
       "title": "រចនាសម្ព័ន្ធដឹកនាំ",
       "levels": [
         {
+          "name": "លោក ពេជ្រ ចិត្រា",
+          "position": "ស្ថាបនិក និងសមាជិកក្រុមប្រឹក្សាភិបាល",
+          "image": "/images/team/member7.webp"
+        },
+        {
           "name": "អ្នកស្រី ចាន់ ដាវី",
           "position": "ស្ថាបនិក និងប្រធាន",
           "image": "/images/team/member1.webp"
@@ -458,6 +539,83 @@ export const overviewData = {
     "title": "Overview of KouPrenGPret Harmony Development Center",
     "subtitle": "KouPrenGPret Harmony Development Center is a center dedicated to fostering life harmony; it helps individuals, relationships, families, and communities grow together based on understanding, values, and harmony.",
     "definition": "KouPrengpret Harmony Development Center is a center dedicated to fostering life harmony; it helps individuals, relationships, families, and communities grow together based on understanding, values, and harmony.",
+    "logo": {
+      "title": "Meaning of the KouPrenGPret Symbol",
+      "subtitle": "Emblem of Life Harmony: Couple • Career • Family",
+      "badge": "INSTITUTIONAL EMBLEM",
+      "logoImage": "/images/logo.png",
+      "inspirationTitle": "Inspiration & Strategic Vision",
+      "inspirationIntro": "The KouPrenGPret (គូព្រេងព្រឹទ្ធ) emblem is inspired by the sacred Sattapanna tree leaves (Alstonia scholaris), symbolizing life, growth, and flourishing. The three leaves are united at a single stem and encircled by a radiant golden ring, expressing unity, mutual support, and life harmony.",
+      "visionStatement": "This symbol reflects the overarching vision of KouPrenGPret Harmony Development Center (HDC) in personal empowerment, strengthening marital bonds, advancing career fulfillment, and building joyful, thriving families.",
+      "pillarsTagline": "Couple • Career • Family",
+      "pillarsTitle": "1. The Three Leaves: Core Pillars of Life",
+      "pillarsIntro": "The three leaves represent crucial dimensions of life that are deeply interconnected and mutually supportive:",
+      "pillars": [
+        {
+          "id": "couple",
+          "color": "crimson",
+          "colorName": "Deep Maroon Leaf",
+          "name": "Couple (ស្វាមីភរិយា)",
+          "tag": "Love & Faithfulness",
+          "desc": "Represents love, warmth, mutual loyalty, and unwavering commitment to nurturing an enduring relationship."
+        },
+        {
+          "id": "career",
+          "color": "navy",
+          "colorName": "Deep Navy Blue Leaf",
+          "name": "Career (អាជីព)",
+          "tag": "Knowledge & Advancement",
+          "desc": "Represents knowledge, professional ethics, responsibility, and excellence in career and entrepreneurship."
+        },
+        {
+          "id": "family",
+          "color": "green",
+          "colorName": "Vibrant Emerald Green Leaf",
+          "name": "Family (គ្រួសារ)",
+          "tag": "Life & Nurturing",
+          "desc": "Represents life, hope, nurturing care, and the flourishing well-being of all family members."
+        }
+      ],
+      "pillarsConclusion": "Balanced flourishing across these three dimensions forms the bedrock for a purposeful, resilient, and joyful life.",
+      "points": [
+        {
+          "number": "01",
+          "title": "1. The Three Leaves: Core Pillars of Life",
+          "subTitle": "Couple • Career • Family",
+          "content": "The three leaves symbolize vital dimensions of human life that are deeply interconnected and mutually reinforcing. Balanced progress across these areas provides the foundation for sustainable happiness and stability."
+        },
+        {
+          "number": "02",
+          "title": "2. One Shared Stem: Unity & Mutual Reinforcement",
+          "subTitle": "Unity & Interconnected Support",
+          "content": "Though each leaf has its own distinctive hue and trajectory, all three converge at a single stem. This signifies that marriage, career, and family share a common foundation. A strong marital bond provides psychological courage for work; a stable career sustains the household; and a loving family revitalizes individual aspiration."
+        },
+        {
+          "number": "03",
+          "title": "3. Knowledge, Guidance & Counseling",
+          "subTitle": "Wisdom & Guidance",
+          "content": "Leaves evoke nature and growth, while paying homage to the Cambodian heritage of preserving sacred wisdom on palm leaves (ស្លឹករឹត). In this context, the symbol underscores continuous reflection, learning, and trusted counsel, directly reflecting HDC's coaching and counseling mission."
+        },
+        {
+          "number": "04",
+          "title": "4. Growth & Resilience",
+          "subTitle": "Growth & Strength",
+          "content": "The leaves branching upward and extending outward portray unceasing evolution, receptive learning, and balanced expansion. Much like plants that need deep roots and ongoing care, couples, careers, and families require constant care, patience, and concerted devotion."
+        },
+        {
+          "number": "05",
+          "title": "5. The Golden Circle: Unity & Harmony",
+          "subTitle": "Unity & Harmony (Golden Ring)",
+          "content": "The unbroken circle enclosing the three leaves symbolizes enduring cohesion, mutual uplift, and continuous connection. The golden hue reflects timeless dignity, honour, and noble value. Its crisp, elegant aesthetic projects modern clarity and long-lasting legacy."
+        }
+      ],
+      "summary": {
+        "title": "Comprehensive Synthesis",
+        "content": "The KouPrenGPret emblem signifies our heartfelt commitment to uniting and cultivating life's three quintessential pillars: Couple, Career, and Family—rooted in love, knowledge, accountability, and harmony.",
+        "motto": "\"Strong life couples, thriving careers, prosperous families, and harmonious communities\"",
+        "pillars": "Couple • Career • Family"
+      }
+    },
     "presidentMessage": {
       "title": "Welcome Message from the President of Harmony Development Center",
       "welcome": "Welcome to Harmony Development Center!",
@@ -822,8 +980,13 @@ export const overviewData = {
       "title": "Organizational Structure",
       "levels": [
         {
+          "name": "Mr. PICH CHETRA",
+          "position": "Founder & Board of Director",
+          "image": "/images/team/member7.webp"
+        },
+        {
           "name": "Mrs. CHAN DAVY",
-          "position": "Founder & President",
+          "position": "Co-Founder & President",
           "image": "/images/team/member1.webp"
         },
         {

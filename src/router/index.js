@@ -15,6 +15,19 @@ const routes = [
     component: () => import("../views/overview/index.vue"),
   },
   {
+    path: "/overview/logo",
+    name: "OverviewLogo",
+    component: () => import("../views/overview/LogoMeaningView.vue"),
+  },
+  {
+    path: "/overview/symbol",
+    redirect: "/overview/logo",
+  },
+  {
+    path: "/overview/logo-meaning",
+    redirect: "/overview/logo",
+  },
+  {
     path: "/overview/president",
     name: "OverviewPresident",
     component: () => import("../views/overview/PresidentMessageView.vue"),
@@ -386,6 +399,7 @@ const router = createRouter({
 const routeTitles = {
   Home: 'HDC | Harmony Development Center',
   Overview: 'Overview | HDC',
+  OverviewLogo: 'KouPrenGPret Symbol Meaning | HDC',
   OverviewPresident: "President's Message | HDC",
   OverviewPurpose: 'Purpose | HDC',
   OverviewVMG: 'Vision, Mission & Goals | HDC',
