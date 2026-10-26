@@ -19,6 +19,13 @@
       <!-- Overview Quick Navigation Sub-grid -->
       <div class="content-box sub-nav-grid-box">
         <div class="sub-nav-grid">
+          <router-link to="/overview/logo" class="sub-nav-card">
+            <Sparkles size="20" class="card-ico" />
+            <div class="card-info">
+              <strong>{{ lang === 'km' ? 'និមិត្តសញ្ញា KouPrenGPret' : 'KouPrenGPret Symbol' }}</strong>
+              <small>{{ lang === 'km' ? 'អត្ថន័យនៃនិមិត្តសញ្ញា' : 'Meaning of Logo' }}</small>
+            </div>
+          </router-link>
           <router-link to="/overview/president" class="sub-nav-card">
             <Award size="20" class="card-ico" />
             <div class="card-info">
@@ -77,6 +84,37 @@
           </router-link>
         </div>
       </div>
+
+      <!-- Official KouPrenGPret Symbol Section (Placed Above President's Message) -->
+      <section id="symbol-meaning" class="content-box section-anchor">
+        <div class="detail-header">
+          <Sparkles size="20" class="header-icon" />
+          <h3>{{ t.overview.logo?.title || (lang === 'km' ? 'អត្ថន័យនៃនិមិត្តសញ្ញា KouPrenGPret' : 'Meaning of KouPrenGPret Symbol') }}</h3>
+          <router-link to="/overview/logo" class="view-detail-link">
+            <span>{{ lang === 'km' ? 'មើលទំព័រដាច់ដោយឡែក' : 'View Full Page' }} &rarr;</span>
+          </router-link>
+        </div>
+        <div class="overview-symbol-spotlight">
+          <div class="overview-symbol-media">
+            <img 
+              src="/images/logo.png" 
+              alt="KouPrenGPret Symbol" 
+              class="overview-symbol-img"
+            />
+          </div>
+          <div class="overview-symbol-body">
+            <p class="overview-symbol-lead">{{ t.overview.logo?.inspirationIntro }}</p>
+            <div class="overview-symbol-chips">
+              <span class="symbol-pill-tag red-tag">Couple • ស្វាមីភរិយា</span>
+              <span class="symbol-pill-tag blue-tag">Career • អាជីព</span>
+              <span class="symbol-pill-tag green-tag">Family • គ្រួសារ</span>
+            </div>
+            <blockquote class="overview-symbol-motto">
+              {{ t.overview.logo?.summary?.motto }}
+            </blockquote>
+          </div>
+        </div>
+      </section>
 
       <!-- 1. Messages from President -->
       <section id="president" class="content-box section-anchor">
@@ -292,7 +330,7 @@ import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import LeaderPhotoModal from '../../components/common/LeaderPhotoModal.vue';
-import { Award, Target, Compass, ShieldCheck, MapPin, GitFork, CheckCircle2, Quote, Eye, Rocket, Flag, Maximize2, HeartHandshake } from 'lucide-vue-next';
+import { Award, Target, Compass, ShieldCheck, MapPin, GitFork, CheckCircle2, Quote, Eye, Rocket, Flag, Maximize2, HeartHandshake, Sparkles } from 'lucide-vue-next';
 
 const { t, lang } = useLanguage();
 
@@ -829,6 +867,97 @@ const getReasonParagraphs = (reason) => {
   .location-visual-row,
   .why-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Overview Symbol Spotlight */
+.overview-symbol-spotlight {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: linear-gradient(135deg, #fdfbf7 0%, #f7f2e7 100%);
+  border: 1px solid #ebdcc4;
+  border-radius: var(--radius-sm);
+  padding: 20px 24px;
+}
+.overview-symbol-media {
+  flex-shrink: 0;
+  width: 110px;
+  height: 110px;
+  background: #ffffff;
+  border-radius: 50%;
+  border: 2px solid #e2d2b5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  box-shadow: 0 4px 14px rgba(189, 147, 80, 0.12);
+}
+.overview-symbol-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.overview-symbol-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.overview-symbol-lead {
+  font-size: 0.95rem;
+  color: var(--text-main);
+  line-height: 1.75;
+  margin: 0;
+}
+.overview-symbol-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.symbol-pill-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+.symbol-pill-tag.red-tag {
+  background: #faedf0;
+  color: var(--hdc-crimson);
+  border: 1px solid #f1c0cb;
+}
+.symbol-pill-tag.blue-tag {
+  background: #edf2fa;
+  color: var(--hdc-navy);
+  border: 1px solid #bfd3ee;
+}
+.symbol-pill-tag.green-tag {
+  background: #ebf5f0;
+  color: var(--hdc-green);
+  border: 1px solid #bce1ce;
+}
+.overview-symbol-motto {
+  font-family: var(--font-khmer-title);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--hdc-navy);
+  margin: 0;
+  border-left: 3px solid var(--accent-gold);
+  padding-left: 10px;
+}
+@media (max-width: 640px) {
+  .overview-symbol-spotlight {
+    flex-direction: column;
+    text-align: center;
+  }
+  .overview-symbol-motto {
+    border-left: none;
+    border-top: 2px solid var(--accent-gold);
+    padding-top: 8px;
+    padding-left: 0;
+  }
+  .overview-symbol-chips {
+    justify-content: center;
   }
 }
 </style>

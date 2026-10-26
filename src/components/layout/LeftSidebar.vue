@@ -33,6 +33,9 @@
             </button>
             <transition name="accordion">
               <div v-show="openSections.overview" class="nav-group-items">
+                <router-link to="/overview/logo" class="acc-sub-link">
+                  <span>{{ lang === 'km' ? 'អត្ថន័យនៃនិមិត្តសញ្ញា' : "Logo & Symbol Meaning" }}</span>
+                </router-link>
                 <router-link to="/overview/president" class="acc-sub-link">
                   <span>{{ lang === 'km' ? 'សារពីអគ្គនាយិកា' : "President’s Message" }}</span>
                 </router-link>
@@ -416,6 +419,7 @@
         </button>
       </div>
     </div>
+
 
     <!-- Institutional President Info Box -->
     <div class="sidebar-card">
@@ -1120,5 +1124,74 @@ html[lang="en"] .help-title {
 
 .sidebar-action-btn:hover .btn-send-icon {
   transform: translateX(2px) translateY(-1px);
+}
+
+/* Symbol Widget in Sidebar */
+.symbol-widget {
+  text-align: center;
+  padding: 16px 14px 18px;
+}
+.symbol-widget-img-frame {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 12px;
+  background: radial-gradient(circle, #ffffff 40%, #fbf7ee 100%);
+  border: 2px solid #e8dbbe;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  box-shadow: 0 4px 12px rgba(189, 147, 80, 0.15);
+  transition: transform 0.25s ease;
+}
+.symbol-widget:hover .symbol-widget-img-frame {
+  transform: scale(1.06);
+}
+.symbol-widget-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.symbol-widget-pillars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+.symbol-chip {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 12px;
+}
+.chip-couple {
+  background: #faedf0;
+  color: var(--hdc-crimson);
+  border: 1px solid #f1c0cb;
+}
+.chip-career {
+  background: #edf2fa;
+  color: var(--hdc-navy);
+  border: 1px solid #bfd3ee;
+}
+.chip-family {
+  background: #ebf5f0;
+  color: var(--hdc-green);
+  border: 1px solid #bce1ce;
+}
+.symbol-widget-heading {
+  font-family: var(--font-khmer-title);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #063158;
+  margin-bottom: 6px;
+}
+.symbol-widget-text {
+  font-size: 0.82rem;
+  color: #475569;
+  line-height: 1.5;
+  margin-bottom: 12px;
 }
 </style>
