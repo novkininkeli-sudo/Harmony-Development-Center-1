@@ -131,22 +131,49 @@
               </p>
             </div>
 
-            <!-- Name Etymology: គូព្រេង + ព្រឹទ្ធ (Balanced 3-Column Grid) -->
+            <!-- Name Etymology: គូព្រេង + ព្រឹទ្ធ ➔ គូព្រេងព្រឹទ្ធ (Synthesis Formula) -->
             <div v-if="t.overview.logo?.history?.nameOrigin" class="name-etymology-box">
               <div class="etymology-header">
                 <Bookmark size="16" class="etymology-icon" />
-                <h4>{{ t.overview.logo?.history?.nameOrigin?.title }}</h4>
+                <h4 class="etymology-title-text">{{ t.overview.logo?.history?.nameOrigin?.title }}</h4>
               </div>
-              <div class="etymology-grid">
-                <div 
-                  v-for="(elem, eIdx) in t.overview.logo?.history?.nameOrigin?.elements" 
-                  :key="eIdx" 
-                  class="etymology-card"
-                  :class="{ 'featured-etymology': eIdx === 2 }"
-                >
-                  <span class="etymology-word">{{ elem.word }}</span>
-                  <p class="etymology-meaning">{{ elem.meaning }}</p>
+
+              <!-- Two Root Elements Side-by-Side (Comfortable Breathing Room) -->
+              <div class="etymology-roots-row">
+                <!-- Root 1: គូព្រេង -->
+                <div class="etymology-card root-couple-card">
+                  <div class="etymology-word-row">
+                    <span class="etymology-badge-dot dot-crimson"></span>
+                    <strong class="etymology-word-title">{{ t.overview.logo?.history?.nameOrigin?.elements[0]?.word }}</strong>
+                  </div>
+                  <p class="etymology-desc">{{ t.overview.logo?.history?.nameOrigin?.elements[0]?.meaning }}</p>
                 </div>
+
+                <!-- Plus Connector -->
+                <div class="etymology-plus-sign" aria-hidden="true">+</div>
+
+                <!-- Root 2: ព្រឹទ្ធ -->
+                <div class="etymology-card root-wisdom-card">
+                  <div class="etymology-word-row">
+                    <span class="etymology-badge-dot dot-navy"></span>
+                    <strong class="etymology-word-title">{{ t.overview.logo?.history?.nameOrigin?.elements[1]?.word }}</strong>
+                  </div>
+                  <p class="etymology-desc">{{ t.overview.logo?.history?.nameOrigin?.elements[1]?.meaning }}</p>
+                </div>
+              </div>
+
+              <!-- Grand Synthesis Card (Full Width, Royal Gold Accent) -->
+              <div class="etymology-synthesis-card">
+                <div class="synthesis-badge-row">
+                  <span class="synthesis-pill">
+                    <Sparkles size="13" class="gold-sparkle" />
+                    <span>{{ lang === 'km' ? 'ការរួមបញ្ចូលគ្នានៃអត្តសញ្ញាណ' : 'Brand Synthesis' }}</span>
+                  </span>
+                  <span class="synthesis-title-word">{{ t.overview.logo?.history?.nameOrigin?.elements[2]?.word }}</span>
+                </div>
+                <blockquote class="synthesis-meaning-quote">
+                  «{{ t.overview.logo?.history?.nameOrigin?.elements[2]?.meaning }}»
+                </blockquote>
               </div>
             </div>
           </div>
@@ -1191,65 +1218,150 @@ const { t, lang } = useLanguage();
   margin-bottom: 0;
 }
 
-/* Name Etymology: 3 Balanced Horizontal Columns */
+/* Name Etymology: Synthesis Formula Layout (Roots + Culmination) */
 .name-etymology-box {
-  background: #f8fafc;
-  border-radius: var(--radius-md);
-  padding: 24px 28px;
-  border-left: 4px solid #BD9350;
-  border-top: 1px solid #f1f5f9;
-  border-right: 1px solid #f1f5f9;
-  border-bottom: 1px solid #f1f5f9;
-  margin-top: 28px;
+  background: #FAF8F5;
+  border-radius: 14px;
+  padding: 24px 26px;
+  border: 1px solid rgba(189, 147, 80, 0.28);
+  box-shadow: 0 4px 18px rgba(0, 45, 92, 0.04);
+  margin-top: 26px;
 }
 .etymology-header {
   display: flex;
   align-items: center;
-  gap: 8px;
-  color: var(--hdc-navy);
+  gap: 10px;
+  color: #002D5C;
   margin-bottom: 18px;
-  font-weight: 700;
-  font-size: 1rem;
 }
 .etymology-icon {
   color: #BD9350;
+  flex-shrink: 0;
 }
-.etymology-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+.etymology-title-text {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #002D5C;
+  margin: 0;
+  letter-spacing: 0.2px;
+}
+.etymology-roots-row {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  margin-bottom: 14px;
 }
 .etymology-card {
+  flex: 1;
+  min-width: 0;
   background: #ffffff;
   padding: 16px 18px;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  border: 1px solid #edf2f7;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 45, 92, 0.06);
   display: flex;
   flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .etymology-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 14px rgba(0, 45, 92, 0.08);
+  box-shadow: 0 6px 16px rgba(0, 45, 92, 0.08);
 }
-.etymology-card.featured-etymology {
-  background: #fffcf5;
-  border: 1px solid rgba(189, 147, 80, 0.35);
+.root-couple-card {
+  border-top: 3px solid #81182F;
 }
-.etymology-word {
-  display: block;
-  font-weight: 700;
-  color: #81182F;
+.root-wisdom-card {
+  border-top: 3px solid #002D5C;
+}
+.etymology-word-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.etymology-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot-crimson {
+  background: #81182F;
+  box-shadow: 0 0 0 3px rgba(129, 24, 47, 0.15);
+}
+.dot-navy {
+  background: #002D5C;
+  box-shadow: 0 0 0 3px rgba(0, 45, 92, 0.15);
+}
+.etymology-word-title {
   font-size: 0.95rem;
-  margin-bottom: 6px;
+  font-weight: 700;
+  color: #1e293b;
 }
-.etymology-meaning {
+.etymology-desc {
   font-size: 0.88rem;
+  line-height: 1.75;
   color: #475569;
   margin: 0;
-  line-height: 1.65;
   text-align: left;
+}
+.etymology-plus-sign {
+  align-self: center;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border-radius: 50%;
+  background: #EFE9DC;
+  color: #8C6D37;
+  font-weight: 800;
+  font-size: 1.1rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+.etymology-synthesis-card {
+  background: linear-gradient(135deg, #FFFDF9 0%, #FBF5E8 100%);
+  border: 1px solid rgba(189, 147, 80, 0.4);
+  border-left: 4px solid #BD9350;
+  border-radius: 10px;
+  padding: 18px 22px;
+  box-shadow: 0 3px 12px rgba(189, 147, 80, 0.08);
+}
+.synthesis-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.synthesis-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(189, 147, 80, 0.16);
+  color: #7C5A1E;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.2px;
+}
+.synthesis-title-word {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #81182F;
+}
+.synthesis-meaning-quote {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.82;
+  color: #1E293B;
+  font-style: normal;
+  text-align: left;
+  font-weight: 500;
 }
 
 /* 2. Historic Tree Milestone Banner (Royal Navy & Gold Plaque - Inspired by Official PDF Page 8) */
@@ -1444,6 +1556,21 @@ const { t, lang } = useLanguage();
   }
   .tm-para {
     text-align: left;
+  }
+  .name-etymology-box {
+    padding: 18px 16px;
+  }
+  .etymology-roots-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .etymology-plus-sign {
+    margin: 2px auto;
+  }
+  .synthesis-badge-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
   }
 }
 </style>
