@@ -192,7 +192,7 @@
             <div class="milestone-details-side">
               <div class="milestone-header-line">
                 <span class="milestone-gold-date">Monday, 26th October 2026</span>
-                <span class="milestone-time-badge">3:45 PM</span>
+               
               </div>
               
               <div class="milestone-inscription-card">
