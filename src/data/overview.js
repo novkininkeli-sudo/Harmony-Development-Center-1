@@ -986,7 +986,7 @@ export const overviewData = {
         },
         {
           "name": "Mrs. CHAN DAVY",
-          "position": "Founder & President",
+          "position": "Co-Founder & President",
           "image": "/images/team/member1.webp"
         },
         {
