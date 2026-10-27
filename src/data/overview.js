@@ -117,6 +117,66 @@ export const overviewData = {
         }
       }
     },
+    "foundingHistory": {
+      "badge": "ប្រវត្តិនៃការកកើត និងដំណើរការរចនា",
+      "badgeEn": "FOUNDING HISTORY & DESIGN JOURNEY",
+      "title": "ប្រវត្តិនៃការកកើត និងដំណើរការស្វែងរកគំនិតរចនាឡូហ្គោ",
+      "tagline": "Rooted in nature. Designed with purpose.",
+      "taglineKhmer": "ចាក់ឫសក្នុងធម្មជាតិ បង្កើតឡើងដោយគោលបំណងច្បាស់លាស់",
+      "subtitle": "ដំណើរការនៃការស្វែងរកគំនិត ការអភិវឌ្ឍ និងការរចនាឡូហ្គោចុងក្រោយរបស់ KouPrenGPret (Logo Development)",
+      "originStory": [
+        "ការកកើតនៃនិមិត្តសញ្ញា KouPrenGPret មិនមែនជាការគូសវាសបែបចៃដន្យនោះឡើយ ប៉ុន្តែវាបានប្រសូតចេញពីដំណើរការសិក្សាស្រាវជ្រាវ ស្វែងយល់យ៉ាងស៊ីជម្រៅអំពីធម្មជាតិ មរតកវប្បធម៌ខ្មែរ និងតម្រូវការជាក់ស្តែងនៃសេចក្តីសុខក្នុងជីវិតមនុស្ស។",
+        "ក្នុងដំណើរស្វែងរកអត្តសញ្ញាណ ស្ថាបនិកបានសង្កេតឃើញនូវ «ដើមសត្តបណ្ណៈ» (Sattapanna / Alstonia scholaris) ដែលជាដើមឈើតំណាងឱ្យអ្នកប្រាជ្ញ បញ្ញាញាណ ការលូតលាស់ និងការផ្តល់ម្លប់ត្រជាក់។ នៅក្នុងប្រពៃណីខ្មែរបុរាណ ស្លឹកឈើក៏បានរំឭកដល់ការចារមរតកចំណេះដឹងលើ «ស្លឹករឹត» ដែលជាគ្រឹះនៃបញ្ញា និងការទូន្មានប្រៀនប្រដៅ។",
+        "ពីស្លឹកធម្មជាតិ ៧ ជុំវិញទងមួយ ក្រុមការងារបានចម្រាញ់យក «ស្លឹក ៣ ស្នូល» មកធ្វើជាតំណាងឱ្យសសរស្តម្ភទាំងបីនៃជីវិត៖ ស្វាមីភរិយា (Couple), អាជីព (Career), និងគ្រួសារ (Family) ដែលដុះចេញពីគល់រួមតែមួយ និងព័ទ្ធជុំវិញដោយរង្វង់ពណ៌មាសនៃសាមគ្គីភាព និងភាពសុខដុមរមនា។"
+      ],
+      "highlights": [
+        {
+          "number": "01",
+          "title": "ធម្មជាតិ & មរតកខ្មែរ",
+          "titleEn": "Nature & Khmer Wisdom",
+          "desc": "ការសិក្សាស្រាវជ្រាវយ៉ាងល្អិតល្អន់ និងស៊ីជម្រៅអំពីធម្មជាតិ និងមរតកវប្បធម៌ដូនតាខ្មែរ ដើម្បីស្វែងរកឫសគល់នៃសេចក្តីសុខពិតប្រាកដក្នុងជីវិត។"
+        },
+        {
+          "number": "02",
+          "title": "ដើមសត្តបណ្ណៈ & ស្លឹករឹត",
+          "titleEn": "Sattapanna Tree & Sleuk Rith",
+          "desc": "ដើមឈើតំណាងឱ្យអ្នកប្រាជ្ញ បញ្ញាញាណ ការផ្តល់ម្លប់ត្រជាក់ និងការចារឹកកត់ត្រាចំណេះដឹង និងការទូន្មានប្រៀនប្រដៅលើស្លឹករឹតបុរាណ។"
+        },
+        {
+          "number": "03",
+          "title": "ស្លឹក ៣ ស្នូល & រង្វង់មាស",
+          "titleEn": "3 Core Leaves & Golden Halo",
+          "desc": "ការចម្រាញ់យកសសរស្តម្ភទាំង ៣ (ស្វាមីភរិយា • អាជីព • គ្រួសារ) ភ្ជាប់នៅគល់តែមួយ ព័ទ្ធដោយរង្វង់មាសនៃសាមគ្គីភាព និងភាពសុខដុមរមនា។"
+        }
+      ],
+      "treeMilestone": {
+        "title": "ព្រឹត្តិការណ៍ប្រវត្តិសាស្ត្រ៖ ការដាំដើមសត្តបណ្ណៈនៅមជ្ឈមណ្ឌល HDC",
+        "date": "Monday, 26th October 2026",
+        "time": "3:45 PM",
+        "dateEn": "Monday, 26th October 2026",
+        "quote": "ដើមសត្តបណ្ណៈបានដាំនៅមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា នៅថ្ងៃទី២៦ ខែតុលា ឆ្នាំ២០២៦ នៅវេលាម៉ោង 3:45PM",
+        "quoteEn": "The Sattapanna tree was planted at the Harmony Development Center on October 26, 2026, at 3:45 PM.",
+        "desc": "ដើមសត្តបណ្ណៈពិតប្រាកដត្រូវបានដាំចុះក្នុងដីនៃមជ្ឈមណ្ឌល HDC ដើម្បីចារឹកទុកជាសក្ខីភាពរស់ និងជាអនុស្សាវរីយ៍ប្រវត្តិសាស្ត្រនៃការកកើតនិមិត្តសញ្ញា KouPrenGPret។",
+        "image": "/images/sattapanna-tree.webp"
+      },
+      "nameOrigin": {
+        "title": "អត្ថន័យនៃឈ្មោះ «គូព្រេងព្រឹទ្ធ» (KouPrenGPret)",
+        "elements": [
+          {
+            "word": "គូព្រេង (Kou Preng)",
+            "meaning": "គូជីវិតដែលចារឹកដោយនិស្ស័យ សេចក្តីស្រឡាញ់ស្មោះត្រង់ និងការសាងវាសនារួមគ្នា។"
+          },
+          {
+            "word": "ព្រឹទ្ធ (Pret / Wise)",
+            "meaning": "ភាពចាស់ទុំខាងបញ្ញា គុណធម៌ ភាពថ្លៃថ្នូរ និងបទពិសោធន៍ជីវិតដ៏រឹងមាំ ដែលត្រូវបានឆ្លងកាត់ការសាកល្បងពេលវេលា។"
+          },
+          {
+            "word": "គូព្រេងព្រឹទ្ធ (KouPrenGPret)",
+            "meaning": "គូជីវិតគំរូដែលដឹកនាំជីវិតដោយបញ្ញា ស្រឡាញ់គ្នាដោយការយោគយល់ ជោគជ័យក្នុងអាជីព និងកសាងគ្រួសាររុងរឿងប្រកបដោយសុខដុមរមនា។"
+          }
+        ]
+      }
+    },
     "presidentMessage": {
       "title": "សារស្វាគមន៍ពី អគ្គនាយិកា មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា",
       "welcome": "សូមស្វាគមន៍មកកាន់ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា !",
@@ -130,11 +190,7 @@ export const overviewData = {
       "paragraphs": [
         "ជាកិត្តិយស និងសេចក្តីសោមនស្សរីករាយយ៉ាងក្រៃលែង ដែលខ្ញុំបានស្វាគមន៍ សម្តេច ឯកឧត្តម លោកឧកញ៉ា លោកជំទាវ មន្ត្រីរាជការ គូព្រេងព្រឹទ្ធ សាធារណជនជាតិ និងអន្តរជាតិ ទាំងអស់មកកាន់ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា ដែលជាមជ្ឈមណ្ឌលប្តេជ្ញាចិត្តក្នុងការលើកទឹកចិត្តមនុស្ស ពង្រឹងទំនាក់ទំនង អភិវឌ្ឍអាជីព និងកសាងគ្រួសារដ៏ប្រកបដោយសុភមង្គល។",
         "យើងជឿជាក់ថា ការអភិវឌ្ឍពិតប្រាកដ ចាប់ផ្តើមចេញពីមនុស្ស។ នៅពេលដែលមនុស្សម្នាក់ៗស្គាល់ និងអភិវឌ្ឍសក្តានុពលរបស់ខ្លួន គូស្វាមីភរិយាមានទំនាក់ទំនងរឹងមាំ និងប្រកបដោយការគោរព អ្នកប្រកបវិជ្ជាជីវៈមានឱកាសអភិវឌ្ឍអាជីពប្រកបដោយអត្ថន័យ ហើយគ្រួសាររស់នៅដោយសេចក្តីស្រឡាញ់ និងការយោគយល់គ្នា នោះសហគមន៍នឹងកាន់តែរឹងមាំ ហើយសង្គមនឹងរីកចម្រើនទៅមុខ។",
-        "នៅ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា យើងខិតខំបង្កើតឱកាសសម្រាប់ការសិក្សា ភាពជាអ្នកដឹកនាំ ការអភិវឌ្ឍខ្លួនឯង ការអភិវឌ្ឍអាជីព ការកសាងទំនាក់ទំនង និងសុខុមាលភាពគ្រួសារ។ តាមរយៈការអប់រំ ការបណ្តុះបណ្តាល ការប្រឹក្សាយោបល់ កិច្ចសហប្រតិបត្តិការ និងការចូលរួមក្នុងសហគមន៍ យើងមានបំណងផ្តល់អំណាច និងលើកកម្ពស់សមត្ថភាពរបស់មនុស្សឱ្យក្លាយជាបុគ្គលដែលមានទំនុកចិត្ត មានការទទួលខុសត្រូវ មានមេត្តាករុណា និងទទួលបានជោគជ័យក្នុងសង្គម។",
-        "ក្នុងនាមជាអគ្គនាយិកា ខ្ញុំជឿជាក់ថា ភាពជាអ្នកដឹកនាំ មិនមែនមានត្រឹមតែការសម្រេចបាននូវភាពជោគជ័យប៉ុណ្ណោះទេ ប៉ុន្តែជាការបំផុសគំនិតអ្នកដទៃ ការបម្រើដោយសុចរិតភាព ការបង្កើតឱកាស និងការធ្វើឱ្យមានការផ្លាស់ប្តូរជាវិជ្ជមាន។",
-        "ដំណើររបស់យើងអាចមិនតែងតែងាយស្រួលឡើយ ប៉ុន្តែដោយមានចក្ខុវិស័យ ភាពក្លាហាន កិច្ចសហប្រតិបត្តិការ និងការប្តេជ្ញាចិត្ត យើងអាចរួមគ្នាបង្កើតការផ្លាស់ប្តូរដែលមានអត្ថន័យ និងមាននិរន្តរភាព។",
-        "ខ្ញុំសូមអញ្ជើញសម្តេច ឯកឧត្តម លោកឧកញ៉ា លោកជំទាវ មន្ត្រីរាជការ គូព្រេងព្រឹទ្ធ សាធារណជនជាតិ និងអន្តរជាតិ ចូលរួមជាមួយយើងក្នុងដំណើរដ៏មានសារៈសំខាន់នេះ។ រួមគ្នា យើងនឹងកសាងទំនាក់ទំនងឱ្យកាន់តែរឹងមាំ អាជីពឱ្យកាន់តែរីកចម្រើន គ្រួសារឱ្យកាន់តែមានសុភមង្គល និងសហគមន៍ឱ្យកាន់តែមានសុខដុមរមនា។",
-        "រួមគ្នា យើងរៀន។ រួមគ្នា យើងរីកចម្រើន។ រួមគ្នា យើងដឹកនាំ។ រួមគ្នា យើងកសាងអនាគតដ៏ប្រសើរជាមួយគ្នា។"
+        "ខ្ញុំសូមអញ្ជើញសម្តេច ឯកឧត្តម លោកឧកញ៉ា លោកជំទាវ មន្ត្រីរាជការ គូព្រេងព្រឹទ្ធ សាធារណជនជាតិ និងអន្តរជាតិ ចូលរួមជាមួយយើងក្នុងដំណើរដ៏មានសារៈសំខាន់នេះ។ រួមគ្នា យើងនឹងកសាងទំនាក់ទំនងឱ្យកាន់តែរឹងមាំ អាជីពឱ្យកាន់តែរីកចម្រើន គ្រួសារឱ្យកាន់តែមានសុភមង្គល និងសហគមន៍ឱ្យកាន់តែមានសុខដុមរមនា។ រួមគ្នា យើងរៀន។ រួមគ្នា យើងរីកចម្រើន។ រួមគ្នា យើងដឹកនាំ។ រួមគ្នា យើងកសាងអនាគតដ៏ប្រសើរជាមួយគ្នា។"
       ],
       "pillarsTitle": "សសរស្តម្ភសំខាន់ៗនៃជីវិតដ៏មានអត្ថន័យចំនួន ៣",
       "pillars": [
@@ -692,6 +748,66 @@ export const overviewData = {
         }
       }
     },
+    "foundingHistory": {
+      "badge": "History & Design Journey",
+      "badgeEn": "FOUNDING HISTORY & DESIGN JOURNEY",
+      "title": "History & Design Journey of the KouPrenGPret Logo",
+      "tagline": "Rooted in nature. Designed with purpose.",
+      "taglineKhmer": "ចាក់ឫសក្នុងធម្មជាតិ បង្កើតឡើងដោយគោលបំណងច្បាស់លាស់",
+      "subtitle": "The inspiration, development and final design of the KouPrenGPret brand logo (Logo Development)",
+      "originStory": [
+        "The creation of the KouPrenGPret emblem was not a random artistic exercise, but the result of thoughtful research, deep reflection on nature, Cambodian cultural wisdom, and the true essence of human fulfillment.",
+        "In searching for a timeless identity, the founders drew inspiration from the sacred Sattapanna tree (Alstonia scholaris) — traditionally venerated as the 'Scholar Tree' of wisdom, learning, shelter, and vitality. In ancient Cambodian heritage, tree leaves also honor the sacred tradition of recording timeless wisdom upon palm-leaf manuscripts (Sleuk Rith).",
+        "From nature's seven-leaf whorl, the design distilled three essential leaves representing life's core pillars: Couple, Career, and Family. United at a single base and encircled by a golden halo, they embody enduring unity and complete harmony."
+      ],
+      "highlights": [
+        {
+          "number": "01",
+          "title": "Nature & Cultural Wisdom",
+          "titleEn": "Nature & Khmer Wisdom",
+          "desc": "Deep study and reflection on nature and ancient Cambodian ancestral heritage to rediscover the enduring foundations of true human fulfillment."
+        },
+        {
+          "number": "02",
+          "title": "Sattapanna Tree & Sleuk Rith",
+          "titleEn": "Sattapanna Tree & Sleuk Rith",
+          "desc": "The venerated scholar tree of wisdom, calm shade, and lifelong vitality, echoed in the sacred preservation of knowledge upon historic palm-leaf manuscripts."
+        },
+        {
+          "number": "03",
+          "title": "3 Core Leaves & Golden Halo",
+          "titleEn": "3 Core Leaves & Golden Halo",
+          "desc": "Distilling the three essential pillars of life (Couple • Career • Family) rooted in one stem and encircled by a golden ring of enduring solidarity."
+        }
+      ],
+      "treeMilestone": {
+        "title": "Historic Milestone: Planting of the Sattapanna Tree at HDC",
+        "date": "Monday, 26th October 2026",
+        "time": "3:45 PM",
+        "dateEn": "Monday, 26th October 2026",
+        "quote": "ដើមសត្តបណ្ណៈបានដាំនៅមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា នៅថ្ងៃទី២៦ ខែតុលា ឆ្នាំ២០២៦ នៅវេលាម៉ោង 3:45PM",
+        "quoteEn": "The Sattapanna tree was planted at the Harmony Development Center on October 26, 2026, at 3:45 PM.",
+        "desc": "The actual Sattapanna tree was planted on the grounds of the Harmony Development Center (HDC) as a living monument and historical testament to the KouPrenGPret emblem.",
+        "image": "/images/sattapanna-tree.webp"
+      },
+      "nameOrigin": {
+        "title": "Origin & Meaning of the Name 'KouPrenGPret'",
+        "elements": [
+          {
+            "word": "Kou Preng (គូព្រេង)",
+            "meaning": "Soulmates connected by profound destiny, enduring love, and devotion."
+          },
+          {
+            "word": "Pret (ព្រឹទ្ធ)",
+            "meaning": "Wisdom, venerable maturity, nobility, and resilience proven across time."
+          },
+          {
+            "word": "KouPrenGPret (គូព្រេងព្រឹទ្ធ)",
+            "meaning": "Exemplary couples who lead with wisdom, cherish with compassion, excel in career, and foster flourishing families in harmony."
+          }
+        ]
+      }
+    },
     "presidentMessage": {
       "title": "Welcome Message from the President of Harmony Development Center",
       "welcome": "Welcome to Harmony Development Center!",
@@ -705,10 +821,7 @@ export const overviewData = {
       "paragraphs": [
         "It is my great pleasure and honor to welcome Samdach, Your Excellencies, Oknha, Lok Chumteav, civil servants, Kou PrenGPret, national and international publics, to Harmony Development Center, a Center committed to inspiring people, strengthening relationships, developing careers, and building wonderful families.",
         "We believe that true development begins with people. When individuals discover their potential, couples build strong and respectful relationships, professionals pursue meaningful careers, and families live with love and understanding, communities become stronger and society moves forward.",
-        "At Harmony Development Center, we seek to create opportunities for learning, leadership, personal growth, career development, relationship building, and family well-being. Through education, training, counseling, collaboration, and community engagement, we strive to empower people to become confident, responsible, compassionate, and successful members of society.",
-        "As President, I believe that leadership is not only about achieving success; it is about inspiring others, serving with integrity, creating opportunities, and making a positive difference. Our journey may not always be easy, but with vision, courage, cooperation, and commitment, we can create meaningful and lasting change.",
-        "I invite all individuals, families, professionals, institutions, and partners to join us in this important journey. Together, let us build stronger relationships, brighter careers, happier families, and a more harmonious community.",
-        "Let us learn together. Let us grow together. Let us lead together. Let us build a better future together."
+        "I invite all individuals, families, professionals, institutions, and partners to join us in this important journey. Together, let us build stronger relationships, brighter careers, happier families, and a more harmonious community. Let us learn together. Let us grow together. Let us lead together. Let us build a better future together."
       ],
       "pillarsTitle": "3 Main Pillars of a Meaningful Life",
       "pillars": [
@@ -1067,27 +1180,27 @@ export const overviewData = {
         },
         {
           "name": "Mrs. DUCH LINDA",
-          "position": "Secretary General",
+          "position": "Board & Secretary General & Spokesperson",
           "image": "/images/team/member6.webp"
         },
         {
           "name": "Mrs. SARYBOT CHAKRYA",
-          "position": "Legal Advisor",
+          "position": "Board & Legal Advisor",
           "image": "/images/team/member2.webp"
         },
         {
           "name": "H.E. DY RATHA",
-          "position": "CEO",
+          "position": "Board & CEO",
           "image": "/images/team/member3.webp"
         },
         {
           "name": "Mrs. SYNETH SOUM",
-          "position": "Senior Business Advisor",
+          "position": "Board & Senior Business Advisor",
           "image": "/images/team/member4.webp"
         },
         {
           "name": "Mrs. PUTH MORKOTH",
-          "position": "Director of Community Development",
+          "position": "Board & Director of Community Development",
           "image": "/images/team/member5.webp"
         }
       ]

@@ -36,6 +36,9 @@
                 <router-link to="/overview/logo" class="acc-sub-link">
                   <span>{{ lang === 'km' ? 'អត្ថន័យនៃនិមិត្តសញ្ញា' : "Our Logo & Its Meaning" }}</span>
                 </router-link>
+                <router-link to="/overview/history" class="acc-sub-link">
+                  <span>{{ lang === 'km' ? 'ប្រវត្តិនៃការកកើត' : "History & Inception" }}</span>
+                </router-link>
                 <router-link to="/overview/president" class="acc-sub-link">
                   <span>{{ lang === 'km' ? 'សារពីអគ្គនាយិកា' : "President’s Message" }}</span>
                 </router-link>

@@ -103,111 +103,27 @@
           </div>
         </section>
 
-        <!-- 3.5. Historic Logo Origin & Tree Milestone Section -->
-        <section v-if="t.overview.logo?.history" class="logo-history-section">
-          <!-- Section Title & Tagline -->
-          <div class="section-title-wrap">
-            <span class="section-pre-tag">
-              <History size="13" />
-              <span>{{ lang === 'km' ? 'ប្រវត្តិនៃការកកើត និងដំណើរការរចនា' : 'HISTORY & LOGO DEVELOPMENT' }}</span>
-            </span>
-            <h2 class="section-heading">{{ t.overview.logo?.history?.title }}</h2>
-            <div class="tagline-pill-row">
-              <span class="tagline-badge-en">"{{ t.overview.logo?.history?.tagline }}"</span>
-              <span class="tagline-badge-km">«{{ t.overview.logo?.history?.taglineKhmer }}»</span>
+        <!-- 3.5. Link to Dedicated History Page -->
+        <section class="history-banner-callout">
+          <div class="hbc-inner">
+            <div class="hbc-badge-icon">
+              <History size="22" class="hbc-ico" />
             </div>
-          </div>
-
-          <!-- 1. Origin Narrative (Full-width, clean typography, left-aligned) -->
-          <div class="history-story-flow-card">
-            <div class="history-lead-badge">
-              <Sparkles size="14" class="gold-sparkle" />
-              <span>{{ t.overview.logo?.history?.subtitle }}</span>
-            </div>
-
-            <div class="history-paragraphs">
-              <p v-for="(para, pIdx) in t.overview.logo?.history?.originStory" :key="pIdx" class="history-para">
-                {{ para }}
+            <div class="hbc-info">
+              <span class="hbc-meta">{{ lang === 'km' ? 'ប្រវត្តិនៃការកកើត និងដំណើរការរចនា' : 'FOUNDING HISTORY & JOURNEY' }}</span>
+              <h3 class="hbc-title">{{ lang === 'km' ? 'ប្រវត្តិនៃការកកើត និងដំណើរការស្វែងរកគំនិតរចនាឡូហ្គោ' : 'History & Design Journey of KouPrenGPret' }}</h3>
+              <p class="hbc-desc">
+                {{ lang === 'km'
+                  ? 'ស្វែងយល់លម្អិតអំពីដំណើរការសិក្សាស្រាវជ្រាវធម្មជាតិ ដើមសត្តបណ្ណៈ អត្ថន័យនៃឈ្មោះគូព្រេងព្រឹទ្ធ និងព្រឹត្តិការណ៍ដាំដើមឈើជាប្រវត្តិសាស្ត្រ។'
+                  : 'Explore the full journey into natural wisdom, the Sattapanna tree, the KouPrenGPret name synthesis, and the historic tree planting milestone.'
+                }}
               </p>
             </div>
-
-            <!-- Name Etymology: គូព្រេង + ព្រឹទ្ធ ➔ គូព្រេងព្រឹទ្ធ (Synthesis Formula) -->
-            <div v-if="t.overview.logo?.history?.nameOrigin" class="name-etymology-box">
-              <div class="etymology-header">
-                <Bookmark size="16" class="etymology-icon" />
-                <h4 class="etymology-title-text">{{ t.overview.logo?.history?.nameOrigin?.title }}</h4>
-              </div>
-
-              <!-- Two Root Elements Side-by-Side (Comfortable Breathing Room) -->
-              <div class="etymology-roots-row">
-                <!-- Root 1: គូព្រេង -->
-                <div class="etymology-card root-couple-card">
-                  <div class="etymology-word-row">
-                    <span class="etymology-badge-dot dot-crimson"></span>
-                    <strong class="etymology-word-title">{{ t.overview.logo?.history?.nameOrigin?.elements[0]?.word }}</strong>
-                  </div>
-                  <p class="etymology-desc">{{ t.overview.logo?.history?.nameOrigin?.elements[0]?.meaning }}</p>
-                </div>
-
-                <!-- Plus Connector -->
-                <div class="etymology-plus-sign" aria-hidden="true">+</div>
-
-                <!-- Root 2: ព្រឹទ្ធ -->
-                <div class="etymology-card root-wisdom-card">
-                  <div class="etymology-word-row">
-                    <span class="etymology-badge-dot dot-navy"></span>
-                    <strong class="etymology-word-title">{{ t.overview.logo?.history?.nameOrigin?.elements[1]?.word }}</strong>
-                  </div>
-                  <p class="etymology-desc">{{ t.overview.logo?.history?.nameOrigin?.elements[1]?.meaning }}</p>
-                </div>
-              </div>
-
-              <!-- Grand Synthesis Card (Full Width, Royal Gold Accent) -->
-              <div class="etymology-synthesis-card">
-                <div class="synthesis-badge-row">
-                  <span class="synthesis-pill">
-                    <Sparkles size="13" class="gold-sparkle" />
-                    <span>{{ lang === 'km' ? 'ការរួមបញ្ចូលគ្នានៃអត្តសញ្ញាណ' : 'Brand Synthesis' }}</span>
-                  </span>
-                  <span class="synthesis-title-word">{{ t.overview.logo?.history?.nameOrigin?.elements[2]?.word }}</span>
-                </div>
-                <blockquote class="synthesis-meaning-quote">
-                  «{{ t.overview.logo?.history?.nameOrigin?.elements[2]?.meaning }}»
-                </blockquote>
-              </div>
-            </div>
-          </div>
-
-          <!-- 2. Historic Milestone Showcase Card (Royal Commemorative Plaque - Inspired by Official PDF Page 8) -->
-          <div class="tree-milestone-banner">
-            <div class="milestone-photo-side">
-              <img 
-                :src="t.overview.logo?.history?.treeMilestone?.image || '/images/sattapanna-tree.webp'" 
-                alt="Sattapanna Tree planted at HDC" 
-                class="milestone-banner-img"
-                loading="lazy"
-              />
-            </div>
-
-            <div class="milestone-details-side">
-              <div class="milestone-header-line">
-                <span class="milestone-gold-date">Monday, 26th October 2026</span>
-               
-              </div>
-              
-              <div class="milestone-inscription-card">
-                <p class="milestone-km-quote">
-                  {{ t.overview.logo?.history?.treeMilestone?.quote || 'ដើមសត្តបណ្ណៈបានដាំនៅមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា នៅថ្ងៃទី២៦ ខែតុលា ឆ្នាំ២០២៦ នៅវេលាម៉ោង 3:45PM' }}
-                </p>
-                <p class="milestone-en-quote">
-                  {{ t.overview.logo?.history?.treeMilestone?.quoteEn || 'The Sattapanna tree was planted at the Harmony Development Center on October 26, 2026, at 3:45 PM.' }}
-                </p>
-              </div>
-
-              <div class="milestone-monument-note">
-                <Sparkles size="15" class="gold-sparkle" />
-                <span>{{ t.overview.logo?.history?.treeMilestone?.desc }}</span>
-              </div>
+            <div class="hbc-action">
+              <router-link to="/overview/history" class="hbc-link-btn">
+                <span>{{ lang === 'km' ? 'ស្វែងយល់ពីប្រវត្តិលម្អិត' : 'Explore Full History' }}</span>
+                <ArrowRight size="16" />
+              </router-link>
             </div>
           </div>
         </section>
@@ -1162,371 +1078,92 @@ const { t, lang } = useLanguage();
   color: #BD9350;
 }
 
-/* Logo History Section */
-.logo-history-section {
-  margin-bottom: 52px;
-  padding-top: 8px;
-}
-.tagline-pill-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 8px;
-  flex-wrap: wrap;
-}
-.tagline-badge-en {
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: #BD9350;
-  font-style: italic;
-  letter-spacing: 0.3px;
-}
-.tagline-badge-km {
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--hdc-navy);
-}
-
-/* 1. History Story Flow Card (Full-width, editorial reading layout) */
-.history-story-flow-card {
-  background: #ffffff;
-  border-radius: var(--radius-md);
-  padding: 30px 36px;
-  border: 1px solid #f1f5f9;
-  box-shadow: 0 4px 18px rgba(0, 45, 92, 0.04);
-  margin-top: 24px;
-}
-.history-lead-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  background: #fdf8ef;
-  border-radius: 6px;
-  color: #8c672b;
-  font-size: 0.88rem;
-  font-weight: 600;
-  margin-bottom: 20px;
-}
-.history-paragraphs {
-  margin-bottom: 28px;
-}
-.history-para {
-  font-size: 1.02rem;
-  line-height: 2.05;
-  color: #334155;
-  margin-bottom: 18px;
-  text-align: left !important;
-  word-break: normal;
-  letter-spacing: normal;
-}
-.history-para:last-child {
-  margin-bottom: 0;
-}
-
-/* Name Etymology: Synthesis Formula Layout (Roots + Culmination) */
-.name-etymology-box {
-  background: #FAF8F5;
+/* History Banner Callout */
+.history-banner-callout {
+  margin: 36px 0;
+  background: linear-gradient(135deg, #FAF8F5 0%, #F5EFE6 100%);
+  border: 1px solid rgba(189, 147, 80, 0.35);
   border-radius: 14px;
-  padding: 24px 26px;
-  border: 1px solid rgba(189, 147, 80, 0.28);
+  padding: 24px 28px;
   box-shadow: 0 4px 18px rgba(0, 45, 92, 0.04);
-  margin-top: 26px;
 }
-.etymology-header {
+.hbc-inner {
   display: flex;
   align-items: center;
-  gap: 10px;
-  color: #002D5C;
-  margin-bottom: 18px;
+  gap: 22px;
 }
-.etymology-icon {
-  color: #BD9350;
-  flex-shrink: 0;
-}
-.etymology-title-text {
-  font-size: 1.02rem;
-  font-weight: 700;
-  color: #002D5C;
-  margin: 0;
-  letter-spacing: 0.2px;
-}
-.etymology-roots-row {
+.hbc-badge-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: #002D5C;
+  color: #D4AF37;
   display: flex;
-  align-items: stretch;
-  gap: 12px;
-  margin-bottom: 14px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 45, 92, 0.15);
 }
-.etymology-card {
+.hbc-info {
   flex: 1;
   min-width: 0;
-  background: #ffffff;
-  padding: 16px 18px;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
-  border: 1px solid rgba(0, 45, 92, 0.06);
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.etymology-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 45, 92, 0.08);
+.hbc-meta {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #8c672b;
+  display: block;
+  margin-bottom: 3px;
 }
-.root-couple-card {
-  border-top: 3px solid #81182F;
+.hbc-title {
+  font-family: var(--font-khmer-title);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--hdc-navy);
+  margin: 0 0 6px 0;
 }
-.root-wisdom-card {
-  border-top: 3px solid #002D5C;
+.hbc-desc {
+  font-size: 0.88rem;
+  color: #475569;
+  line-height: 1.65;
+  margin: 0;
 }
-.etymology-word-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-.etymology-badge-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
+.hbc-action {
   flex-shrink: 0;
 }
-.dot-crimson {
-  background: #81182F;
-  box-shadow: 0 0 0 3px rgba(129, 24, 47, 0.15);
-}
-.dot-navy {
-  background: #002D5C;
-  box-shadow: 0 0 0 3px rgba(0, 45, 92, 0.15);
-}
-.etymology-word-title {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #1e293b;
-}
-.etymology-desc {
-  font-size: 0.88rem;
-  line-height: 1.75;
-  color: #475569;
-  margin: 0;
-  text-align: left;
-}
-.etymology-plus-sign {
-  align-self: center;
-  width: 28px;
-  height: 28px;
-  min-width: 28px;
-  border-radius: 50%;
-  background: #EFE9DC;
-  color: #8C6D37;
-  font-weight: 800;
-  font-size: 1.1rem;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
-}
-.etymology-synthesis-card {
-  background: linear-gradient(135deg, #FFFDF9 0%, #FBF5E8 100%);
-  border: 1px solid rgba(189, 147, 80, 0.4);
-  border-left: 4px solid #BD9350;
-  border-radius: 10px;
-  padding: 18px 22px;
-  box-shadow: 0 3px 12px rgba(189, 147, 80, 0.08);
-}
-.synthesis-badge-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 10px;
-}
-.synthesis-pill {
+.hbc-link-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  background: rgba(189, 147, 80, 0.16);
-  color: #7C5A1E;
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 3px 10px;
-  border-radius: 999px;
-  letter-spacing: 0.2px;
-}
-.synthesis-title-word {
-  font-size: 1.02rem;
-  font-weight: 800;
-  color: #81182F;
-}
-.synthesis-meaning-quote {
-  margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.82;
-  color: #1E293B;
-  font-style: normal;
-  text-align: left;
-  font-weight: 500;
-}
-
-/* 2. Historic Tree Milestone Banner (Royal Navy & Gold Plaque - Inspired by Official PDF Page 8) */
-.tree-milestone-banner {
-  display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: 28px;
-  background: linear-gradient(135deg, #07192f 0%, #002D5C 60%, #082142 100%);
-  border-radius: 16px;
-  padding: 26px 28px;
-  box-shadow: 0 10px 32px rgba(0, 45, 92, 0.22);
-  border: 1px solid rgba(212, 175, 55, 0.4);
-  align-items: center;
-  margin-top: 32px;
-  position: relative;
-  overflow: hidden;
-}
-.tree-milestone-banner::before {
-  content: '';
-  position: absolute;
-  top: -50px;
-  right: -50px;
-  width: 180px;
-  height: 180px;
-  background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
-  pointer-events: none;
-}
-.milestone-photo-side {
-  width: 240px;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  border: 2px solid rgba(212, 175, 55, 0.55);
-  flex-shrink: 0;
-  background: #00152e;
-}
-.milestone-banner-img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.4s ease;
-}
-.tree-milestone-banner:hover .milestone-banner-img {
-  transform: scale(1.02);
-}
-.milestone-details-side {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 14px;
-  min-width: 0;
-}
-.milestone-header-line {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.milestone-gold-date {
-  font-family: 'Outfit', sans-serif;
-  color: #D4AF37;
-  font-size: 1.2rem;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-}
-.milestone-time-badge {
-  background: rgba(212, 175, 55, 0.16);
-  color: #f7e7b4;
-  border: 1px solid rgba(212, 175, 55, 0.45);
-  padding: 3px 12px;
-  border-radius: 20px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-}
-.milestone-inscription-card {
-  background: rgba(255, 255, 255, 0.05);
-  border-left: 3px solid #D4AF37;
-  padding: 14px 18px;
-  border-radius: 0 10px 10px 0;
-  display: flex;
-  flex-direction: column;
   gap: 8px;
-}
-.milestone-km-quote {
-  font-family: var(--font-khmer-body);
-  font-size: 1.06rem;
-  line-height: 1.95;
+  background: #002D5C;
   color: #ffffff;
-  font-weight: 500;
-  margin: 0;
-  text-align: left !important;
-  word-break: normal;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  white-space: nowrap;
 }
-.milestone-en-quote {
-  font-family: 'Outfit', sans-serif;
-  font-size: 0.94rem;
-  line-height: 1.65;
-  color: #cbd5e1;
-  font-style: italic;
-  margin: 0;
-  text-align: left !important;
+.hbc-link-btn:hover {
+  background: #BD9350;
+  color: #002D5C;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(189, 147, 80, 0.35);
 }
-.milestone-monument-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  font-size: 0.88rem;
-  line-height: 1.7;
-  color: #94a3b8;
-  margin: 0;
-  text-align: left !important;
-}
-.milestone-monument-note .gold-sparkle {
-  color: #D4AF37;
-  flex-shrink: 0;
-  margin-top: 3px;
-}
-
-/* Responsive Breakpoints */
 @media (max-width: 991px) {
-  .history-story-flow-card {
-    padding: 22px 20px;
+  .hbc-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
   }
-  .etymology-grid {
-    grid-template-columns: 1fr;
-  }
-  .tree-milestone-banner {
-    grid-template-columns: 1fr;
-    gap: 20px;
-    padding: 22px 20px;
-    text-align: center;
-  }
-  .milestone-photo-side {
-    max-width: 260px;
+  .hbc-action {
     width: 100%;
-    margin: 0 auto;
   }
-  .milestone-header-line {
+  .hbc-link-btn {
+    width: 100%;
     justify-content: center;
-  }
-  .milestone-inscription-card {
-    border-left: none;
-    border-top: 3px solid #D4AF37;
-    border-radius: 0 0 10px 10px;
-    padding: 14px 16px;
-  }
-  .milestone-km-quote,
-  .milestone-en-quote {
-    text-align: center !important;
-  }
-  .milestone-monument-note {
-    justify-content: center;
-    text-align: center !important;
-  }
-  .milestone-details-side {
-    padding: 0;
   }
   .logo-meaning-article {
     padding: 24px 20px 36px;
