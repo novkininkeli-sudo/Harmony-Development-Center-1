@@ -28,6 +28,12 @@ const routes = [
     redirect: "/overview/logo",
   },
   {
+    path: "/overview/history",
+    alias: ["/overview/logo-history", "/overview/history-origin", "/overview/origin"],
+    name: "OverviewHistory",
+    component: () => import("../views/overview/HistoryView.vue"),
+  },
+  {
     path: "/overview/president",
     name: "OverviewPresident",
     component: () => import("../views/overview/PresidentMessageView.vue"),

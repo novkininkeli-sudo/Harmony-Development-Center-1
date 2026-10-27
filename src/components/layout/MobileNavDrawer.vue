@@ -80,6 +80,9 @@
             <router-link to="/overview/logo" class="drawer-sub-link" @click="onNavClick">
               <span>{{ lang === 'km' ? 'អត្ថន័យនៃនិមិត្តសញ្ញា' : "Logo & Symbol Meaning" }}</span>
             </router-link>
+            <router-link to="/overview/history" class="drawer-sub-link" @click="onNavClick">
+              <span>{{ lang === 'km' ? 'ប្រវត្តិនៃការកកើត' : "History & Inception" }}</span>
+            </router-link>
             <router-link to="/overview/president" class="drawer-sub-link" @click="onNavClick">
               <span>{{ lang === 'km' ? 'សារពីអគ្គនាយិកា' : "President’s Message" }}</span>
             </router-link>

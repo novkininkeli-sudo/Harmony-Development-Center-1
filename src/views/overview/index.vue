@@ -26,6 +26,13 @@
               <small>{{ lang === 'km' ? 'អត្ថន័យនៃនិមិត្តសញ្ញា' : 'Meaning of Logo' }}</small>
             </div>
           </router-link>
+          <router-link to="/overview/history" class="sub-nav-card">
+            <History size="20" class="card-ico" />
+            <div class="card-info">
+              <strong>{{ lang === 'km' ? 'ប្រវត្តិនៃនិមិត្តសញ្ញា' : 'Logo History & Origin' }}</strong>
+              <small>{{ lang === 'km' ? 'ដើមទងពីដើមសត្តបណ្ណៈ' : 'Origin from Sattapanna' }}</small>
+            </div>
+          </router-link>
           <router-link to="/overview/president" class="sub-nav-card">
             <Award size="20" class="card-ico" />
             <div class="card-info">
@@ -330,7 +337,7 @@ import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import LeaderPhotoModal from '../../components/common/LeaderPhotoModal.vue';
-import { Award, Target, Compass, ShieldCheck, MapPin, GitFork, CheckCircle2, Quote, Eye, Rocket, Flag, Maximize2, HeartHandshake, Sparkles } from 'lucide-vue-next';
+import { Award, Target, Compass, ShieldCheck, MapPin, GitFork, CheckCircle2, Quote, Eye, Rocket, Flag, Maximize2, HeartHandshake, Sparkles, History } from 'lucide-vue-next';
 
 const { t, lang } = useLanguage();
 
