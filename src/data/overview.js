@@ -77,6 +77,44 @@ export const overviewData = {
         "content": "និមិត្តសញ្ញា KouPrenGPret បង្ហាញពីការប្តេជ្ញាចិត្តក្នុងការតភ្ជាប់ និងអភិវឌ្ឍ សសរស្តម្ភទាំងបីនៃជីវិត៖ ស្វាមីភរិយា អាជីព និងគ្រួសារ ដោយផ្អែកលើសេចក្តីស្រឡាញ់ ចំណេះដឹង ទំនួលខុសត្រូវ និងការគាំទ្រគ្នាទៅវិញទៅមក។",
         "motto": "«ស្វាមីភរិយារឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា»",
         "pillars": "Couple • Career • Family"
+      },
+      "history": {
+        "title": "ប្រវត្តិនៃការកកើត និងដំណើរការស្វែងរកគំនិតរចនាឡូហ្គោ",
+        "tagline": "Rooted in nature. Designed with purpose.",
+        "taglineKhmer": "ចាក់ឫសក្នុងធម្មជាតិ បង្កើតឡើងដោយគោលបំណងច្បាស់លាស់",
+        "subtitle": "ដំណើរការនៃការស្វែងរកគំនិត ការអភិវឌ្ឍ និងការរចនាឡូហ្គោចុងក្រោយរបស់ KouPrenGPret (Logo Development)",
+        "originStory": [
+          "ការកកើតនៃនិមិត្តសញ្ញា KouPrenGPret មិនមែនជាការគូសវាសបែបចៃដន្យនោះឡើយ ប៉ុន្តែវាបានប្រសូតចេញពីដំណើរការសិក្សាស្រាវជ្រាវ ស្វែងយល់យ៉ាងស៊ីជម្រៅអំពីធម្មជាតិ មរតកវប្បធម៌ខ្មែរ និងតម្រូវការជាក់ស្តែងនៃសេចក្តីសុខក្នុងជីវិតមនុស្ស។",
+          "ក្នុងដំណើរស្វែងរកអត្តសញ្ញាណ ស្ថាបនិកបានសង្កេតឃើញនូវ «ដើមសត្តបណ្ណៈ» (Sattapanna / Alstonia scholaris) ដែលជាដើមឈើតំណាងឱ្យអ្នកប្រាជ្ញ បញ្ញាញាណ ការលូតលាស់ និងការផ្តល់ម្លប់ត្រជាក់។ នៅក្នុងប្រពៃណីខ្មែរបុរាណ ស្លឹកឈើក៏បានរំឭកដល់ការចារមរតកចំណេះដឹងលើ «ស្លឹករឹត» ដែលជាគ្រឹះនៃបញ្ញា និងការទូន្មានប្រៀនប្រដៅ។",
+          "ពីស្លឹកធម្មជាតិ ៧ ជុំវិញទងមួយ ក្រុមការងារបានចម្រាញ់យក «ស្លឹក ៣ ស្នូល» មកធ្វើជាតំណាងឱ្យសសរស្តម្ភទាំងបីនៃជីវិត៖ ស្វាមីភរិយា (Couple), អាជីព (Career), និងគ្រួសារ (Family) ដែលដុះចេញពីគល់រួមតែមួយ និងព័ទ្ធជុំវិញដោយរង្វង់ពណ៌មាសនៃសាមគ្គីភាព និងភាពសុខដុមរមនា។"
+        ],
+        "treeMilestone": {
+          "title": "ព្រឹត្តិការណ៍ប្រវត្តិសាស្ត្រ៖ ការដាំដើមសត្តបណ្ណៈនៅមជ្ឈមណ្ឌល HDC",
+          "date": "Monday, 26th October 2026",
+          "time": "3:45 PM",
+          "dateEn": "Monday, 26th October 2026",
+          "quote": "ដើមសត្តបណ្ណៈបានដាំនៅមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា នៅថ្ងៃទី២៦ ខែតុលា ឆ្នាំ២០២៦ នៅវេលាម៉ោង 3:45PM",
+          "quoteEn": "The Sattapanna tree was planted at the Harmony Development Center on October 26, 2026, at 3:45 PM.",
+          "desc": "ដើមសត្តបណ្ណៈពិតប្រាកដត្រូវបានដាំចុះក្នុងដីនៃមជ្ឈមណ្ឌល HDC ដើម្បីចារឹកទុកជាសក្ខីភាពរស់ និងជាអនុស្សាវរីយ៍ប្រវត្តិសាស្ត្រនៃការកកើតនិមិត្តសញ្ញា KouPrenGPret។",
+          "image": "/images/sattapanna-tree.webp"
+        },
+        "nameOrigin": {
+          "title": "អត្ថន័យនៃឈ្មោះ «គូព្រេងព្រឹទ្ធ» (KouPrenGPret)",
+          "elements": [
+            {
+              "word": "គូព្រេង (Kou Preng)",
+              "meaning": "គូជីវិតដែលចារឹកដោយនិស្ស័យ សេចក្តីស្រឡាញ់ស្មោះត្រង់ និងការសាងវាសនារួមគ្នា។"
+            },
+            {
+              "word": "ព្រឹទ្ធ (Pret / Wise)",
+              "meaning": "ភាពចាស់ទុំខាងបញ្ញា គុណធម៌ ភាពថ្លៃថ្នូរ និងបទពិសោធន៍ជីវិតដ៏រឹងមាំ ដែលត្រូវបានឆ្លងកាត់ការសាកល្បងពេលវេលា។"
+            },
+            {
+              "word": "គូព្រេងព្រឹទ្ធ (KouPrenGPret)",
+              "meaning": "គូជីវិតគំរូដែលដឹកនាំជីវិតដោយបញ្ញា ស្រឡាញ់គ្នាដោយការយោគយល់ ជោគជ័យក្នុងអាជីព និងកសាងគ្រួសាររុងរឿងប្រកបដោយសុខដុមរមនា។"
+            }
+          ]
+        }
       }
     },
     "presidentMessage": {
@@ -614,6 +652,44 @@ export const overviewData = {
         "content": "The KouPrenGPret emblem signifies our heartfelt commitment to uniting and cultivating life's three quintessential pillars: Couple, Career, and Family—rooted in love, knowledge, accountability, and harmony.",
         "motto": "\"Strong life couples, thriving careers, prosperous families, and harmonious communities\"",
         "pillars": "Couple • Career • Family"
+      },
+      "history": {
+        "title": "History & Design Journey of the KouPrenGPret Logo",
+        "tagline": "Rooted in nature. Designed with purpose.",
+        "taglineKhmer": "ចាក់ឫសក្នុងធម្មជាតិ បង្កើតឡើងដោយគោលបំណងច្បាស់លាស់",
+        "subtitle": "The inspiration, development and final design of the KouPrenGPret brand logo (Logo Development)",
+        "originStory": [
+          "The creation of the KouPrenGPret emblem was not a random artistic exercise, but the result of thoughtful research, deep reflection on nature, Cambodian cultural wisdom, and the true essence of human fulfillment.",
+          "In searching for a timeless identity, the founders drew inspiration from the sacred Sattapanna tree (Alstonia scholaris) — traditionally venerated as the 'Scholar Tree' of wisdom, learning, shelter, and vitality. In ancient Cambodian heritage, tree leaves also honor the sacred tradition of recording timeless wisdom upon palm-leaf manuscripts (Sleuk Rith).",
+          "From nature's seven-leaf whorl, the design distilled three essential leaves representing life's core pillars: Couple, Career, and Family. United at a single base and encircled by a golden halo, they embody enduring unity and complete harmony."
+        ],
+        "treeMilestone": {
+          "title": "Historic Milestone: Planting of the Sattapanna Tree at HDC",
+          "date": "Monday, 26th October 2026",
+          "time": "3:45 PM",
+          "dateEn": "Monday, 26th October 2026",
+          "quote": "ដើមសត្តបណ្ណៈបានដាំនៅមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា នៅថ្ងៃទី២៦ ខែតុលា ឆ្នាំ២០២៦ នៅវេលាម៉ោង 3:45PM",
+          "quoteEn": "The Sattapanna tree was planted at the Harmony Development Center on October 26, 2026, at 3:45 PM.",
+          "desc": "The actual Sattapanna tree was planted on the grounds of the Harmony Development Center (HDC) as a living monument and historical testament to the KouPrenGPret emblem.",
+          "image": "/images/sattapanna-tree.webp"
+        },
+        "nameOrigin": {
+          "title": "Origin & Meaning of the Name 'KouPrenGPret'",
+          "elements": [
+            {
+              "word": "Kou Preng (គូព្រេង)",
+              "meaning": "Soulmates connected by profound destiny, enduring love, and devotion."
+            },
+            {
+              "word": "Pret (ព្រឹទ្ធ)",
+              "meaning": "Wisdom, venerable maturity, nobility, and resilience proven across time."
+            },
+            {
+              "word": "KouPrenGPret (គូព្រេងព្រឹទ្ធ)",
+              "meaning": "Exemplary couples who lead with wisdom, cherish with compassion, excel in career, and foster flourishing families in harmony."
+            }
+          ]
+        }
       }
     },
     "presidentMessage": {
