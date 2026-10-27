@@ -34,31 +34,31 @@
             <transition name="accordion">
               <div v-show="openSections.overview" class="nav-group-items">
                 <router-link to="/overview/logo" class="acc-sub-link">
-                  <span>{{ lang === 'km' ? 'អត្ថន័យនៃនិមិត្តសញ្ញា' : "Logo & Symbol Meaning" }}</span>
+                  <span>{{ lang === 'km' ? 'អត្ថន័យនៃនិមិត្តសញ្ញា' : "Our Logo & Its Meaning" }}</span>
                 </router-link>
                 <router-link to="/overview/president" class="acc-sub-link">
                   <span>{{ lang === 'km' ? 'សារពីអគ្គនាយិកា' : "President’s Message" }}</span>
                 </router-link>
                 <router-link to="/overview/purpose" class="acc-sub-link">
-                  <span>{{ lang === 'km' ? 'គោលបំណង' : 'Purpose' }}</span>
+                  <span>{{ lang === 'km' ? 'គោលបំណង' : 'Our Purpose' }}</span>
                 </router-link>
                 <router-link to="/overview/vmg" class="acc-sub-link">
-                  <span>{{ lang === 'km' ? 'ចក្ខុវិស័យ បេសកកម្ម គោលដៅ' : 'VMG' }}</span>
+                  <span>{{ lang === 'km' ? 'ចក្ខុវិស័យ បេសកកម្ម គោលដៅ' : 'Vision, Mission & Goal' }}</span>
                 </router-link>
                 <router-link to="/overview/csr" class="acc-sub-link">
-                  <span>{{ lang === 'km' ? 'ទំនួលខុសត្រូវសង្គមរបស់អាជីវកម្ម' : 'CSR' }}</span>
+                  <span>{{ lang === 'km' ? 'ទំនួលខុសត្រូវសង្គមរបស់អាជីវកម្ម' : 'Corporate Social Responsibility (CSR)' }}</span>
                 </router-link>
                 <router-link to="/overview/core-values" class="acc-sub-link">
-                  <span>{{ lang === 'km' ? 'គុណតម្លៃស្នូល' : 'Core Values' }}</span>
+                  <span>{{ lang === 'km' ? 'គុណតម្លៃស្នូល' : 'Our Core Values' }}</span>
                 </router-link>
                 <router-link to="/overview/history-location" class="acc-sub-link">
-                  <span>{{ lang === 'km' ? 'ប្រវត្តិ និងទីតាំង' : 'History & Location' }}</span>
+                  <span>{{ lang === 'km' ? 'ប្រវត្តិ និងទីតាំង' : 'Our History & Location' }}</span>
                 </router-link>
                 <router-link to="/overview/structure" class="acc-sub-link">
                   <span>{{ lang === 'km' ? 'រចនាសម្ព័ន្ធដឹកនាំ' : 'Organizational Structure' }}</span>
                 </router-link>
                 <router-link to="/overview/why-hdc" class="acc-sub-link">
-                  <span>{{ lang === 'km' ? 'ហេតុអ្វីជ្រើសរើស HDC?' : 'Why Choose HDC?' }}</span>
+                  <span>{{ lang === 'km' ? 'ហេតុអ្វីជ្រើសរើស គូព្រេងព្រឹទ្ធ?' : 'Why Choose KouPrengGPret?' }}</span>
                 </router-link>
               </div>
             </transition>
@@ -75,20 +75,20 @@
             >
               <div class="header-left">
                 <Columns size="15" class="acc-icon" />
-                <span class="group-title-text">{{ lang === 'km' ? 'សរសរស្ដម្ភទាំង ៣' : '3 Main Pillars' }}</span>
+                <span class="group-title-text">{{ lang === 'km' ? 'សរសរស្ដម្ភទាំង ៣' : 'Our Three Main Pillars' }}</span>
               </div>
               <ChevronDown size="14" class="acc-chevron" :class="{ 'rotated': openSections.pillars }" />
             </button>
             <transition name="accordion">
               <div v-show="openSections.pillars" class="nav-group-items">
                 <router-link to="/pillars/priceless-couples" class="acc-sub-link">
-                  <span>{{ lang === 'km' ? 'គូជីវិត' : 'Couples' }}</span>
+                  <span>{{ lang === 'km' ? 'គូជីវិត' : 'Couple' }}</span>
                 </router-link>
                 <router-link to="/pillars/great-careers" class="acc-sub-link">
-                  <span>{{ lang === 'km' ? 'អាជីព' : 'Careers' }}</span>
+                  <span>{{ lang === 'km' ? 'អាជីព' : 'Career' }}</span>
                 </router-link>
                 <router-link to="/pillars/wonderful-families" class="acc-sub-link">
-                  <span>{{ lang === 'km' ? 'គ្រួសារ' : 'Families' }}</span>
+                  <span>{{ lang === 'km' ? 'គ្រួសារ' : 'Family' }}</span>
                 </router-link>
               </div>
             </transition>
