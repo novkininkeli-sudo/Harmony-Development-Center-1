@@ -22,7 +22,7 @@
             <Activity size="22" class="card-ico" />
             <div class="card-info">
               <strong>G. សកម្មភាពគូព្រេងព្រឹទ្ធ (Kou PrenGPret Activities)</strong>
-              <small>{{ lang === 'km' ? 'រួមបញ្ចូល៖ គូព្រេងព្រឹទ្ធគំរូ ទាំង ៣៨ គូ, គូថ្មីៗ, និងសិក្ខាសាលា' : 'Featuring: 38 Role Model Couples, New Couples, and Workshops' }}</small>
+              <small>{{ lang === 'km' ? 'រួមបញ្ចូល៖ គូព្រេងព្រឹទ្ធគំរូ ទាំង ៣៨ គូ' : 'Featuring: Official 38 Role Model Couples' }}</small>
             </div>
             <ArrowRight size="16" class="sub-nav-arr" />
           </router-link>
@@ -50,7 +50,7 @@
             <p>{{ act.desc }}</p>
             <div class="act-card-actions">
               <router-link 
-                :to="'/kou-prengpret/activities#' + (act.key || (act.id === 1 ? 'role-models' : act.id === 2 ? 'new-couples' : 'workshops'))" 
+                :to="act.id === 1 ? '/kou-prengpret/activities' : act.id === 2 ? '/kou-prengpret/new-couples' : '/kou-prengpret/workshops'" 
                 class="btn-act-join"
               >
                 <span>{{ act.id === 1 ? (lang === 'km' ? 'មើលរូបទាំង ៣៨ គូ' : 'View 38 Couples') : (lang === 'km' ? 'ស្វែងយល់បន្ថែម' : 'Learn More') }}</span>

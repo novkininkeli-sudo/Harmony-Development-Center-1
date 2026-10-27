@@ -7,8 +7,8 @@
         <!-- 1. Clean Page Header -->
         <header class="pres-page-header">
           <div class="pres-title-group">
-            <h1 class="pres-main-heading">{{ t.overview.presidentMessage.title }}</h1>
-            <p class="pres-sub-heading">{{ lang === 'km' ? "សារពី អគ្គនាយិកា • មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា" : 'Official Address from HDC Leadership' }}</p>
+            <h1 class="pres-main-heading">{{ lang === 'km' ? '០២. ' : '02. ' }}{{ t.overview.presidentMessage.title }}</h1>
+           
           </div>
           <div class="pres-header-line"></div>
         </header>
@@ -16,17 +16,19 @@
         <!-- 2. Clean Executive Profile Intro -->
         <div class="pres-profile-row">
           <div class="pres-photo-frame">
-            <img :src="t.overview.presidentMessage.avatar" alt="President of HDC" class="pres-photo-img" />
+            <img 
+              :src="presidentAvatarSrc" 
+              :alt="t.overview.presidentMessage.speaker || 'President of HDC'" 
+              class="pres-photo-img" 
+              @error="onPresidentImgError"
+            />
           </div>
           
           <div class="pres-profile-info">
-            <span class="pres-position-tag">{{ t.overview.presidentMessage.position || (lang === 'km' ? 'អគ្គនាយិកា' : 'President') }}</span>
+           
             <h2 class="pres-speaker-name">{{ t.overview.presidentMessage.speaker }}</h2>
             <p class="pres-org-name">{{ t.overview.presidentMessage.organization }}</p>
-            <div class="pres-welcome-quote">
-               <Quote size="15" class="quote-mini-icon" />
-               <span>{{ t.overview.presidentMessage.welcome }}</span>
-            </div>
+           
           </div>
         </div>
 
@@ -59,9 +61,7 @@
         <!-- 6. Formal Sign-off -->
         <footer class="pres-signoff-row">
           <div class="signoff-box">
-            <p v-if="t.overview.presidentMessage?.closing" class="signoff-closing">{{ t.overview.presidentMessage.closing }}</p>
-            <h5 class="signoff-role">{{ t.overview.presidentMessage.signoffRole || t.overview.presidentMessage.organization }}</h5>
-            <div class="signoff-signature-space"></div>
+           
             <h4 class="signoff-name">{{ t.overview.presidentMessage.speaker }}</h4>
           </div>
         </footer>
@@ -73,12 +73,22 @@
 </template>
 
 <script setup>
+import { computed } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { Award, Sparkles, CheckCircle2, Quote } from 'lucide-vue-next';
+import manPresidentImg from '../../assets/man-president.jpg';
 
 const { t, lang } = useLanguage();
+
+const presidentAvatarSrc = computed(() => {
+  return t.value?.overview?.presidentMessage?.avatar || manPresidentImg;
+});
+
+function onPresidentImgError(e) {
+  e.target.src = manPresidentImg;
+}
 </script>
 
 <style scoped>
@@ -105,12 +115,6 @@ const { t, lang } = useLanguage();
   margin: 0 0 4px 0;
 }
 
-.pres-sub-heading {
-  font-size: 0.88rem;
-  color: #64748b;
-  margin: 0 0 14px 0;
-  font-weight: 500;
-}
 
 .pres-header-line {
   height: 2px;
@@ -118,31 +122,32 @@ const { t, lang } = useLanguage();
   width: 100%;
 }
 
-/* 2. Clean Executive Profile Row (Vertical: Image Top, Text Below) */
+/* 2. Clean Executive Profile Row (Full White Frame, Clean & Modern) */
 .pres-profile-row {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
-  padding: 28px 22px 22px;
-  background: #f8fafc;
-  border: none;
-  border-radius: 12px;
-  margin-bottom: 24px;
+  gap: 18px;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 45, 92, 0.05);
+  margin-bottom: 28px;
   text-align: center;
 }
 
 .pres-photo-frame {
   width: 100%;
-  max-width: 100%;
-  aspect-ratio: 3 / 4;
-  max-height: 620px;
+  max-width: 520px;
+  aspect-ratio: 407 / 567;
+  max-height: 600px;
   height: auto;
   flex-shrink: 0;
-  border-radius: 16px;
+  border-radius: 14px;
   overflow: hidden;
-  border: none;
-  box-shadow: 0 8px 30px rgba(0, 45, 92, 0.12);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 6px 24px rgba(0, 45, 92, 0.08);
   background: #ffffff;
   display: flex;
   align-items: center;
@@ -152,8 +157,8 @@ const { t, lang } = useLanguage();
 .pres-photo-img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: center;
+  object-fit: cover;
+  object-position: center top;
   display: block;
 }
 
@@ -399,15 +404,15 @@ const { t, lang } = useLanguage();
     flex-direction: column;
     text-align: center;
     align-items: center;
-    padding: 20px 14px;
+    padding: 16px 14px 20px;
     gap: 14px;
   }
   .pres-photo-frame {
     width: 100%;
     max-width: 100%;
     height: auto;
-    aspect-ratio: 3 / 4;
-    max-height: 420px;
+    aspect-ratio: 407 / 567;
+    max-height: 480px;
   }
   .pres-position-tag {
     font-size: 0.75rem;

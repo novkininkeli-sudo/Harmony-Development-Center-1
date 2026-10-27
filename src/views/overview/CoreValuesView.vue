@@ -10,7 +10,7 @@
           <span class="crumb-sep">/</span>
           <router-link to="/overview">{{ t.overview.title }}</router-link>
           <span class="crumb-sep">/</span>
-          <span class="active-crumb">{{ lang === 'km' ? '៤. ' : '4. ' }}{{ t.overview.coreValues.title }}</span>
+          <span class="active-crumb">{{ lang === 'km' ? '០៦. ' : '06. ' }}{{ t.overview.coreValues.title }}</span>
         </nav>
 
         <!-- 2. Header Section -->
@@ -19,7 +19,7 @@
             <HeartHandshake size="14" />
             <span>{{ lang === 'km' ? 'គុណតម្លៃគ្រឹះស្ថាប័ន' : 'CORE INSTITUTIONAL VALUES' }}</span>
           </div>
-          <h1 class="core-title">{{ lang === 'km' ? '៤. គុណតម្លៃស្នូល' : '4. Core Values' }}</h1>
+          <h1 class="core-title">{{ lang === 'km' ? '០៦. គុណតម្លៃស្នូល' : '06. Core Values' }}</h1>
           <p class="core-subtitle">{{ lang === 'km' ? 'គុណតម្លៃគ្រឹះដែលដឹកនាំសកម្មភាព ក្រមសីលធម៌ និងសេវាកម្មទាំងអស់' : 'Core Values Guiding All Actions, Professional Ethics, and Services' }}</p>
           <div class="gold-divider"></div>
         </header>

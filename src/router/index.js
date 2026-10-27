@@ -70,8 +70,21 @@ const routes = [
   },
   {
     path: "/overview/why-hdc",
+    alias: ["/overview/why-kouprengpret", "/overview/why-choose"],
     name: "OverviewWhyHDC",
     component: () => import("../views/overview/WhyHdcView.vue"),
+  },
+  {
+    path: "/overview/why-exist",
+    alias: ["/overview/why-hdc-exist", "/overview/why-kouprengpret-exist"],
+    name: "OverviewWhyExist",
+    component: () => import("../views/overview/WhyHdcView.vue"),
+  },
+  {
+    path: "/overview/biography",
+    alias: ["/overview/board-biography", "/overview/founder-biography"],
+    name: "OverviewBiography",
+    component: () => import("../views/overview/BiographyView.vue"),
   },
 
   // A. 3 Main Pillars
@@ -137,10 +150,15 @@ const routes = [
     component: () => import("../views/services/NetworkingEventsView.vue"),
   },
 
-  // C. HDC Merchandise
+  // C. HDC Merchandise & Products
   {
     path: "/merchandise",
     name: "Merchandise",
+    component: () => import("../views/merchandise/index.vue"),
+  },
+  {
+    path: "/products",
+    name: "Products",
     component: () => import("../views/merchandise/index.vue"),
   },
 
@@ -238,8 +256,20 @@ const routes = [
   },
   {
     path: "/facilities/recording-studios",
+    alias: ["/facilities/sound-recording-studio", "/facilities/sound-recording-system-studio"],
     name: "FacilityRecordingStudios",
     component: () => import("../views/facilities/RecordingStudiosView.vue"),
+  },
+  {
+    path: "/facilities/khmer-wooden-house",
+    alias: ["/facilities/khmer-house"],
+    name: "FacilityKhmerWoodenHouse",
+    component: () => import("../views/accommodation/KhmerHouseView.vue"),
+  },
+  {
+    path: "/facilities/twin-columns",
+    name: "FacilityTwinColumns",
+    component: () => import("../views/facilities/TwinColumnsView.vue"),
   },
 
   // Accommodation (Replacing Lveng Chan House)
@@ -273,6 +303,18 @@ const routes = [
     path: "/accommodation/french-house",
     name: "AccommodationFrenchHouse",
     component: () => import("../views/accommodation/FrenchHouseView.vue"),
+  },
+  {
+    path: "/accommodation/grooms-house",
+    alias: ["/accommodation/groom-house"],
+    name: "AccommodationGroomsHouse",
+    component: () => import("../views/accommodation/GroomsHouseView.vue"),
+  },
+  {
+    path: "/accommodation/tens-room",
+    alias: ["/accommodation/tent-room", "/accommodation/ten-room", "/accommodation/tent"],
+    name: "AccommodationTensRoom",
+    component: () => import("../views/accommodation/TensRoomView.vue"),
   },
 
   // F. Package Product
@@ -312,15 +354,15 @@ const routes = [
   },
   {
     path: "/packages/liberation-package",
-    alias: ["/packages/romdoh-khluon", "/packages/liberation"],
+    alias: ["/packages/romdoh-khluon", "/packages/liberation", "/packages/free-yourself-from-cowardice"],
     name: "PackageLiberation",
     component: () => import("../views/packages/LiberationPackageView.vue"),
   },
   {
     path: "/packages/mean-sambok-tae-rongiea",
-    alias: ["/packages/mean-sambok"],
+    alias: ["/packages/mean-sambok", "/packages/having-a-nest-feeling-cold", "/packages/having-a-nest-but-feeling-cold"],
     name: "PackageMeanSambok",
-    component: () => import("../views/packages/TransformingLivesView.vue"),
+    component: () => import("../views/packages/MeanSambokView.vue"),
   },
   {
     path: "/packages/parenting",
@@ -336,8 +378,21 @@ const routes = [
   },
   {
     path: "/kou-prengpret/activities",
+    alias: ["/kou-prengpret/role-models", "/kou-prengpret/activities/role-models"],
     name: "KouPrenGPretActivities",
     component: () => import("../views/kou-prengpret/ActivitiesView.vue"),
+  },
+  {
+    path: "/kou-prengpret/new-couples",
+    alias: ["/kou-prengpret/activities/new-couples"],
+    name: "KouPrenGPretNewCouples",
+    component: () => import("../views/kou-prengpret/NewCouplesView.vue"),
+  },
+  {
+    path: "/kou-prengpret/workshops",
+    alias: ["/kou-prengpret/training", "/kou-prengpret/activities/workshops", "/kou-prengpret/activities/activity"],
+    name: "KouPrenGPretWorkshops",
+    component: () => import("../views/kou-prengpret/WorkshopsView.vue"),
   },
   {
     path: "/kou-prengpret/members",
@@ -367,6 +422,11 @@ const routes = [
     path: "/training",
     alias: ["/workshops", "/public-training", "/learning-materials"],
     name: "PublicTraining",
+    component: () => import("../views/training/PublicTrainingView.vue"),
+  },
+  {
+    path: "/resource-center",
+    name: "ResourceCenter",
     component: () => import("../views/training/PublicTrainingView.vue"),
   },
 
@@ -412,7 +472,9 @@ const routeTitles = {
   OverviewCoreValues: 'Core Values | HDC',
   OverviewHistoryLocation: 'History & Location | HDC',
   OverviewStructure: 'Organizational Structure | HDC',
-  OverviewWhyHDC: 'Why HDC | HDC',
+  OverviewWhyHDC: 'Why Choose KouPrenGPret? | HDC',
+  OverviewWhyExist: 'Why Do KouPrenGPret & HDC Exist? | HDC',
+  OverviewBiography: 'Biography of Founder & Board of Directors | HDC',
   Pillars: '3 Main Pillars | HDC',
   PillarsCouples: 'Priceless Couples | HDC',
   PillarsCareers: 'Great Careers | HDC',
@@ -464,6 +526,7 @@ const routeTitles = {
   EventsUpcoming: 'Upcoming Events | HDC',
   EventsAnnouncements: 'Announcements | HDC',
   PublicTraining: 'Public Training & Resources | HDC',
+  ResourceCenter: 'Public Training & Resources | HDC',
   Contact: 'Contact Us | HDC',
   NotFound: '404 - រកមិនឃើញទំព័រ | Page Not Found | HDC',
 };

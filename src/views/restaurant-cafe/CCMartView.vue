@@ -160,9 +160,8 @@ import cc1 from '../../assets/images/restaurant-cafe/cc-mart/slide-1.webp';
 import cc2 from '../../assets/images/restaurant-cafe/cc-mart/slide-2.webp';
 import cafeSelect1 from '../../assets/images/cafe/select1.webp';
 import cafeSelect from '../../assets/images/cafe/Select.webp';
-import mugPic from '../../assets/images/products/KouPrenGPret (Couple & family mugs).webp';
-import bottlePic from '../../assets/images/products/KouPrenGPret (Waterbottle).webp';
-import bagPic from '../../assets/images/products/KouPrenGPret (Ecobag).webp';
+
+
 
 const { t, lang, openInquiryModal } = useLanguage();
 
@@ -170,10 +169,7 @@ const galleryImages = [
   { src: cc1 },
   { src: cc2 },
   { src: cafeSelect1 },
-  { src: cafeSelect },
-  { src: mugPic },
-  { src: bottlePic },
-  { src: bagPic }
+  { src: cafeSelect }
 ];
 
 const isModalOpen = ref(false);

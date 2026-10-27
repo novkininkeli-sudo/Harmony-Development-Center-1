@@ -11,7 +11,7 @@
           <span class="crumb-sep">/</span>
           <router-link to="/overview">{{ t.overview.title }}</router-link>
           <span class="crumb-sep">/</span>
-          <span class="active-crumb">{{ t.overview.csr.title }}</span>
+          <span class="active-crumb">{{ lang === 'km' ? '០៥. ' : '05. ' }}{{ t.overview.csr.title }}</span>
         </nav>
 
         <!-- 2. Editorial Header Section -->
@@ -20,7 +20,7 @@
             <HeartHandshake size="15" class="badge-ico" />
             <span>{{ t.overview.csr.badge }}</span>
           </div>
-          <h1 class="csr-main-title">{{ t.overview.csr.title }}</h1>
+          <h1 class="csr-main-title">{{ lang === 'km' ? '០៥. ' : '05. ' }}{{ t.overview.csr.title }}</h1>
           <p class="csr-main-subtitle">{{ t.overview.csr.subtitle }}</p>
           <div class="gold-accent-rule"></div>
         </header>

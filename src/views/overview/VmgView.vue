@@ -10,7 +10,7 @@
           <span class="crumb-sep">/</span>
           <router-link to="/overview">{{ t.overview.title }}</router-link>
           <span class="crumb-sep">/</span>
-          <span class="active-crumb">{{ lang === 'km' ? '៣. ' : '3. ' }}{{ t.overview.vmg.title }}</span>
+          <span class="active-crumb">{{ lang === 'km' ? '០៤. ' : '04. ' }}{{ t.overview.vmg.title }}</span>
         </nav>
 
         <!-- 2. Header Section -->
@@ -19,7 +19,7 @@
             <Compass size="14" />
             <span>{{ lang === 'km' ? 'ទិសដៅយុទ្ធសាស្ត្រស្ថាប័ន' : 'STRATEGIC FOUNDATION' }}</span>
           </div>
-          <h1 class="vmg-title">{{ lang === 'km' ? '៣. ចក្ខុវិស័យ បេសកកម្ម គោលដៅ និងបាវចនា' : '3. Vision, Mission, Goals & Motto (VMG)' }}</h1>
+          <h1 class="vmg-title">{{ lang === 'km' ? '០៤. ចក្ខុវិស័យ បេសកកម្ម និងគោលដៅ' : '04. Vision, Mission & Goals' }}</h1>
           <p class="vmg-subtitle">{{ lang === 'km' ? 'គោលការណ៍គ្រឹះដឹកនាំ ទស្សនវិស័យយុទ្ធសាស្ត្រ និងបាវចនាក្នុងការលើកកម្ពស់ភាពសុខដុមរមនា' : 'Core guiding principles, strategic horizon, and institutional mottos driving harmony' }}</p>
           <div class="gold-divider"></div>
         </header>

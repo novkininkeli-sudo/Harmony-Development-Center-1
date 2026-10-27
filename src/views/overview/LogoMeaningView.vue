@@ -10,7 +10,7 @@
           <span class="crumb-sep">/</span>
           <router-link to="/overview">{{ t.overview.title }}</router-link>
           <span class="crumb-sep">/</span>
-          <span class="active-crumb">{{ t.overview.logo?.title || (lang === 'km' ? 'អត្ថន័យនៃនិមិត្តសញ្ញា' : 'Symbol Meaning') }}</span>
+          <span class="active-crumb">{{ lang === 'km' ? '០១. ' : '01. ' }}{{ t.overview.logo?.title || (lang === 'km' ? 'អត្ថន័យនៃនិមិត្តសញ្ញា' : 'Our Logo & Its Meaning') }}</span>
         </nav>
 
         <!-- 2. Header Section -->
@@ -23,7 +23,7 @@
             <span class="slogan-micro-tag">COUPLE • CAREER • FAMILY</span>
           </div>
           
-          <h1 class="logo-main-title">{{ t.overview.logo?.title }}</h1>
+          <h1 class="logo-main-title">{{ lang === 'km' ? '០១. ' : '01. ' }}{{ t.overview.logo?.title }}</h1>
           <p class="logo-main-subtitle">{{ t.overview.logo?.subtitle }}</p>
         </header>
 

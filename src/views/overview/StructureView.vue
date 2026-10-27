@@ -11,10 +11,10 @@
             <span class="crumb-sep">/</span>
             <router-link to="/overview">{{ t.overview.title }}</router-link>
             <span class="crumb-sep">/</span>
-            <span class="active-crumb">{{ lang === 'km' ? '៦. ' : '6. ' }}{{ t.overview.structure.title }}</span>
+            <span class="active-crumb">{{ pageNumber }}{{ pageTitle }}</span>
           </nav>
 
-          <h1 class="structure-main-heading">{{ lang === 'km' ? '៦. ' : '6. ' }}{{ t.overview.structure.title }}</h1>
+          <h1 class="structure-main-heading">{{ pageNumber }}{{ pageTitle }}</h1>
           <div class="structure-header-line"></div>
         </header>
 
@@ -80,7 +80,8 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
+import { useRoute } from 'vue-router';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
@@ -102,7 +103,25 @@ const getMemberImage = (idx, fallback) => {
   return memberImages[idx] || fallback;
 };
 
+const route = useRoute();
 const { t, lang } = useLanguage();
+
+const isBiographyRoute = computed(() => {
+  return route.path.includes('biography');
+});
+
+const pageNumber = computed(() => {
+  return isBiographyRoute.value ? (lang.value === 'km' ? '១១. ' : '11. ') : (lang.value === 'km' ? '០៨. ' : '08. ');
+});
+
+const pageTitle = computed(() => {
+  if (isBiographyRoute.value) {
+    return lang.value === 'km'
+      ? 'ជីវប្រវត្តិស្ថាបនិក និងក្រុមប្រឹក្សាភិបាល'
+      : 'Biography of Founder & Board of Directors';
+  }
+  return t.value.overview.structure.title;
+});
 
 const isModalOpen = ref(false);
 const selectedMemberIdx = ref(0);

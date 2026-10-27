@@ -4,7 +4,7 @@
     <div class="beltei-main-banner-graphic-strip">
       <router-link to="/" class="banner-graphic-link">
         <img 
-          src="/images/official-header-banner.png" 
+          src="/public/images/official-header-banner.png" 
           alt="KouPrenGPret - Harmony Development Center (HDC)" 
           class="full-graphic-banner-img"
         />

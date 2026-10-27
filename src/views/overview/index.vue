@@ -16,87 +16,94 @@
         </div>
       </div>
 
-      <!-- Overview Quick Navigation Sub-grid -->
+      <!-- Overview Quick Navigation Sub-grid (01 to 11) -->
       <div class="content-box sub-nav-grid-box">
         <div class="sub-nav-grid">
           <router-link to="/overview/logo" class="sub-nav-card">
             <Sparkles size="20" class="card-ico" />
             <div class="card-info">
-              <strong>{{ lang === 'km' ? 'និមិត្តសញ្ញា KouPrenGPret' : 'KouPrenGPret Symbol' }}</strong>
-              <small>{{ lang === 'km' ? 'អត្ថន័យនៃនិមិត្តសញ្ញា' : 'Meaning of Logo' }}</small>
-            </div>
-          </router-link>
-          <router-link to="/overview/history" class="sub-nav-card">
-            <History size="20" class="card-ico" />
-            <div class="card-info">
-              <strong>{{ lang === 'km' ? 'ប្រវត្តិនៃនិមិត្តសញ្ញា' : 'Logo History & Origin' }}</strong>
-              <small>{{ lang === 'km' ? 'ដើមទងពីដើមសត្តបណ្ណៈ' : 'Origin from Sattapanna' }}</small>
+              <strong>{{ lang === 'km' ? '០១. អត្ថន័យនៃនិមិត្តសញ្ញា' : '01 Our Logo & Its Meaning' }}</strong>
+              <small>{{ lang === 'km' ? 'និមិត្តសញ្ញា KouPrenGPret' : 'KouPrenGPret Symbol' }}</small>
             </div>
           </router-link>
           <router-link to="/overview/president" class="sub-nav-card">
             <Award size="20" class="card-ico" />
             <div class="card-info">
-              <strong>{{ lang === 'km' ? '១. សារពីអគ្គនាយិកា' : '1. President Message' }}</strong>
+              <strong>{{ lang === 'km' ? '០២. សារពីអគ្គនាយិកា' : "02 President’s Message" }}</strong>
               <small>{{ lang === 'km' ? 'សារស្វាគមន៍ពីអគ្គនាយិកា' : 'Welcome message' }}</small>
             </div>
           </router-link>
           <router-link to="/overview/purpose" class="sub-nav-card">
             <Target size="20" class="card-ico" />
             <div class="card-info">
-              <strong>{{ lang === 'km' ? '២. គោលបំណង' : '2. Purpose' }}</strong>
-              <small>{{ lang === 'km' ? 'គោលបំណងយុទ្ធសាស្ត្រ' : 'Strategic goals' }}</small>
+              <strong>{{ lang === 'km' ? '០៣. គោលបំណងរបស់យើង' : '03 Our Purposes' }}</strong>
+              <small>{{ lang === 'km' ? 'គោលបំណងយុទ្ធសាស្ត្រ' : 'Strategic purposes' }}</small>
             </div>
           </router-link>
           <router-link to="/overview/vmg" class="sub-nav-card">
             <Compass size="20" class="card-ico" />
             <div class="card-info">
-              <strong>{{ lang === 'km' ? '៣. ចក្ខុវិស័យ បេសកកម្ម និងគោលដៅ' : '3. Vision, Mission & Goals' }}</strong>
-              <small>{{ lang === 'km' ? 'ចក្ខុវិស័យ បេសកកម្ម គោលដៅ' : 'Vision, Mission, Goal' }}</small>
+              <strong>{{ lang === 'km' ? '០៤. ចក្ខុវិស័យ បេសកកម្ម និងគោលដៅ' : '04 Vision, Mission & Goals' }}</strong>
+              <small>{{ lang === 'km' ? 'ចក្ខុវិស័យ បេសកកម្ម គោលដៅ' : 'Vision, Mission, Goals' }}</small>
             </div>
           </router-link>
           <router-link to="/overview/csr" class="sub-nav-card">
             <HeartHandshake size="20" class="card-ico" />
             <div class="card-info">
-              <strong>{{ lang === 'km' ? 'CSR (ទំនួលខុសត្រូវសង្គម)' : 'CSR (Social Responsibility)' }}</strong>
+              <strong>{{ lang === 'km' ? '០៥. ទំនួលខុសត្រូវសង្គម (CSR)' : '05 CSR (Social Responsibility)' }}</strong>
               <small>{{ lang === 'km' ? 'សកម្មភាពសង្គម និងការអភិវឌ្ឍសហគមន៍' : 'Social impact & community welfare' }}</small>
             </div>
           </router-link>
           <router-link to="/overview/core-values" class="sub-nav-card">
             <ShieldCheck size="20" class="card-ico" />
             <div class="card-info">
-              <strong>{{ lang === 'km' ? '៤. គុណតម្លៃស្នូល' : '4. Core Values' }}</strong>
+              <strong>{{ lang === 'km' ? '០៦. គុណតម្លៃស្នូល' : '06 Our Core Values' }}</strong>
               <small>{{ lang === 'km' ? 'គុណតម្លៃទាំង ៤ យ៉ាង' : '4 Core institutional values' }}</small>
             </div>
           </router-link>
           <router-link to="/overview/history-location" class="sub-nav-card">
             <MapPin size="20" class="card-ico" />
             <div class="card-info">
-              <strong>{{ lang === 'km' ? '៥. ប្រវត្តិ និងទីតាំង' : '5. History & Location' }}</strong>
+              <strong>{{ lang === 'km' ? '០៧. ប្រវត្តិ និងទីតាំង' : '07 Our History & Location' }}</strong>
               <small>{{ lang === 'km' ? 'ប្រវត្តិបង្កើត និងទីតាំង' : 'Establishment & Address' }}</small>
             </div>
           </router-link>
           <router-link to="/overview/structure" class="sub-nav-card">
             <GitFork size="20" class="card-ico" />
             <div class="card-info">
-              <strong>{{ lang === 'km' ? '៦. រចនាសម្ព័ន្ធដឹកនាំ' : '6. Organization' }}</strong>
-              <small>{{ lang === 'km' ? 'ក្រុមប្រឹក្សាភិបាល' : 'Board & Management' }}</small>
+              <strong>{{ lang === 'km' ? '០៨. រចនាសម្ព័ន្ធដឹកនាំ' : '08 Organizational Structure' }}</strong>
+              <small>{{ lang === 'km' ? 'រចនាសម្ព័ន្ធស្ថាប័ន' : 'Institutional structure' }}</small>
             </div>
           </router-link>
           <router-link to="/overview/why-hdc" class="sub-nav-card">
             <CheckCircle2 size="20" class="card-ico" />
             <div class="card-info">
-              <strong>{{ lang === 'km' ? '៧. ហេតុអ្វីជ្រើសរើស HDC' : '7. Why HDC' }}</strong>
-              <small>{{ lang === 'km' ? 'ឧត្តមភាព និងអត្ថប្រយោជន៍' : 'Key advantages' }}</small>
+              <strong>{{ lang === 'km' ? '០៩. ហេតុអ្វីជ្រើសរើស គូព្រេងព្រឹទ្ធ?' : '09 Why Choose KouPrenGPret?' }}</strong>
+              <small>{{ lang === 'km' ? 'ឧត្តមភាព និងអត្ថប្រយោជន៍' : 'Key competitive advantages' }}</small>
+            </div>
+          </router-link>
+          <router-link to="/overview/why-exist" class="sub-nav-card">
+            <HelpCircle size="20" class="card-ico" />
+            <div class="card-info">
+              <strong>{{ lang === 'km' ? '១០. ហេតុអ្វី KouPrenGPret & HDC កកើតឡើង?' : '10 Why Do KouPrenGPret & HDC Exist?' }}</strong>
+              <small>{{ lang === 'km' ? 'ការកសាងជីវិតដោយការយល់ដឹង' : 'Building a Life in Harmony' }}</small>
+            </div>
+          </router-link>
+          <router-link to="/overview/biography" class="sub-nav-card">
+            <Users size="20" class="card-ico" />
+            <div class="card-info">
+              <strong>{{ lang === 'km' ? '១១. ជីវប្រវត្តិស្ថាបនិក និងក្រុមប្រឹក្សាភិបាល' : '11 Biography of Founder & Board' }}</strong>
+              <small>{{ lang === 'km' ? 'ក្រុមប្រឹក្សាភិបាល និងគណៈគ្រប់គ្រង' : 'Board of Directors & Founders' }}</small>
             </div>
           </router-link>
         </div>
       </div>
 
-      <!-- Official KouPrenGPret Symbol Section (Placed Above President's Message) -->
-      <section id="symbol-meaning" class="content-box section-anchor">
+      <!-- 01. Official KouPrenGPret Symbol Section (Our Logo & Its Meaning) -->
+      <section id="logo-meaning" class="content-box section-anchor">
         <div class="detail-header">
           <Sparkles size="20" class="header-icon" />
-          <h3>{{ t.overview.logo?.title || (lang === 'km' ? 'អត្ថន័យនៃនិមិត្តសញ្ញា KouPrenGPret' : 'Meaning of KouPrenGPret Symbol') }}</h3>
+          <h3>{{ lang === 'km' ? '០១. អត្ថន័យនៃនិមិត្តសញ្ញា KouPrenGPret' : '01. Our Logo & Its Meaning' }}</h3>
           <router-link to="/overview/logo" class="view-detail-link">
             <span>{{ lang === 'km' ? 'មើលទំព័រដាច់ដោយឡែក' : 'View Full Page' }} &rarr;</span>
           </router-link>
@@ -123,17 +130,23 @@
         </div>
       </section>
 
-      <!-- 1. Messages from President -->
+      <!-- 02. Messages from President -->
       <section id="president" class="content-box section-anchor">
         <div class="detail-header">
           <Award size="20" class="header-icon" />
-          <h3>1. {{ t.overview.presidentMessage.title }}</h3>
+          <h3>{{ lang === 'km' ? '០២. សារពីអគ្គនាយិកា' : "02. President’s Message" }}</h3>
           <router-link to="/overview/president" class="view-detail-link">
             <span>{{ lang === 'km' ? 'មើលទំព័រដាច់ដោយឡែក' : 'View Page' }} &rarr;</span>
           </router-link>
         </div>
         <div class="president-full-speech">
           <div class="speech-media">
+            <img 
+              :src="presidentAvatarSrc" 
+              :alt="t.overview.presidentMessage.speaker" 
+              class="pres-full-img" 
+              @error="onPresidentImgError"
+            />
             <div class="pres-speech-caption">
               <strong>{{ t.overview.presidentMessage.speaker }}</strong>
               <span>{{ lang === 'km' ? 'អគ្គនាយិកា មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' : 'President of HDC' }}</span>
@@ -146,11 +159,11 @@
         </div>
       </section>
 
-      <!-- 2. Purpose -->
+      <!-- 03. Purpose -->
       <section id="purpose" class="content-box section-anchor">
         <div class="detail-header">
           <Target size="20" class="header-icon" />
-          <h3>2. {{ t.overview.purpose.title }}</h3>
+          <h3>{{ lang === 'km' ? '០៣. គោលបំណងរបស់យើង' : '03. Our Purposes' }}</h3>
           <router-link to="/overview/purpose" class="view-detail-link">
             <span>{{ lang === 'km' ? 'មើលទំព័រដាច់ដោយឡែក' : 'View Page' }} &rarr;</span>
           </router-link>
@@ -163,11 +176,11 @@
         </ul>
       </section>
 
-      <!-- 3. Mission, Vision, and Goal (VMG) -->
+      <!-- 04. Mission, Vision, and Goal (VMG) -->
       <section id="vmg" class="content-box section-anchor">
         <div class="detail-header">
           <Compass size="20" class="header-icon" />
-          <h3>3. {{ t.overview.vmg.title }}</h3>
+          <h3>{{ lang === 'km' ? '០៤. ចក្ខុវិស័យ បេសកកម្ម និងគោលដៅ' : '04. Vision, Mission & Goals' }}</h3>
           <router-link to="/overview/vmg" class="view-detail-link">
             <span>{{ lang === 'km' ? 'មើលទំព័រដាច់ដោយឡែក' : 'View Page' }} &rarr;</span>
           </router-link>
@@ -210,11 +223,30 @@
         </div>
       </section>
 
-      <!-- 4. Core Value -->
+      <!-- 05. Corporate Social Responsibility (CSR) -->
+      <section id="csr" class="content-box section-anchor">
+        <div class="detail-header">
+          <HeartHandshake size="20" class="header-icon" />
+          <h3>{{ lang === 'km' ? '០៥. ទំនួលខុសត្រូវសង្គម (CSR)' : '05. Corporate Social Responsibility (CSR)' }}</h3>
+          <router-link to="/overview/csr" class="view-detail-link">
+            <span>{{ lang === 'km' ? 'មើលទំព័រដាច់ដោយឡែក' : 'View Page' }} &rarr;</span>
+          </router-link>
+        </div>
+        <p class="history-body">{{ t.overview.csr.subtitle }}</p>
+        <div class="vmg-cards-grid">
+          <div v-for="(item, cIdx) in (t.overview.csr.initiatives || []).slice(0, 3)" :key="cIdx" class="vmg-card v-card">
+            <div class="vmg-icon"><HeartHandshake size="24" /></div>
+            <h4>{{ item.title }}</h4>
+            <p>{{ item.desc }}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. Core Values -->
       <section id="core-values" class="content-box section-anchor">
         <div class="detail-header">
           <ShieldCheck size="20" class="header-icon" />
-          <h3>4. {{ t.overview.coreValues.title }}</h3>
+          <h3>{{ lang === 'km' ? '០៦. គុណតម្លៃស្នូល' : '06. Our Core Values' }}</h3>
           <router-link to="/overview/core-values" class="view-detail-link">
             <span>{{ lang === 'km' ? 'មើលទំព័រដាច់ដោយឡែក' : 'View Page' }} &rarr;</span>
           </router-link>
@@ -228,11 +260,11 @@
         </div>
       </section>
 
-      <!-- 5. History & Location -->
+      <!-- 07. History & Location -->
       <section id="history" class="content-box section-anchor">
         <div class="detail-header">
           <MapPin size="20" class="header-icon" />
-          <h3>5. {{ t.overview.history.title }}</h3>
+          <h3>{{ lang === 'km' ? '០៧. ប្រវត្តិ និងទីតាំង' : '07. Our History & Location' }}</h3>
           <router-link to="/overview/history-location" class="view-detail-link">
             <span>{{ lang === 'km' ? 'មើលទំព័រដាច់ដោយឡែក' : 'View Page' }} &rarr;</span>
           </router-link>
@@ -250,11 +282,11 @@
         </div>
       </section>
 
-      <!-- 6. Organizational Structure -->
+      <!-- 08. Organizational Structure -->
       <section id="structure" class="content-box section-anchor">
         <div class="detail-header">
           <GitFork size="20" class="header-icon" />
-          <h3>6. {{ t.overview.structure.title }}</h3>
+          <h3>{{ lang === 'km' ? '០៨. រចនាសម្ព័ន្ធដឹកនាំ' : '08. Organizational Structure' }}</h3>
           <router-link to="/overview/structure" class="view-detail-link">
             <span>{{ lang === 'km' ? 'មើលទំព័រដាច់ដោយឡែក' : 'View Page' }} &rarr;</span>
           </router-link>
@@ -286,19 +318,35 @@
         </div>
       </section>
 
-      <!-- 7. Why Choosing HDC -->
+      <!-- 09. Why Choose KouPrenGPret? -->
       <section id="why-hdc" class="content-box section-anchor">
         <div class="detail-header">
           <CheckCircle2 size="20" class="header-icon" />
-          <h3>7. {{ t.overview.whyHdc.title }}</h3>
+          <h3>{{ lang === 'km' ? '០៩. ហេតុអ្វីជ្រើសរើស គូព្រេងព្រឹទ្ធ?' : '09. Why Choose KouPrenGPret?' }}</h3>
           <router-link to="/overview/why-hdc" class="view-detail-link">
             <span>{{ lang === 'km' ? 'មើលទំព័រដាច់ដោយឡែក' : 'View Page' }} &rarr;</span>
           </router-link>
         </div>
-        <div class="why-grid" :class="{ 'single-item': (t.overview.whyHdc.reasons?.length || 0) <= 1 }">
-          <div v-for="(reason, idx) in t.overview.whyHdc.reasons" :key="idx" class="why-card">
-            <div v-if="(t.overview.whyHdc.reasons?.length || 0) > 1" class="why-num">0{{ idx + 1 }}</div>
+        <div class="why-grid">
+          <div v-for="(reason, idx) in (t.overview.whyHDC?.reasons || t.overview.whyHdc.reasons)" :key="idx" class="why-card">
+            <div class="why-num">0{{ idx + 1 }}</div>
             <h4 v-if="reason.title">{{ reason.title }}</h4>
+            <p v-if="reason.desc" class="why-desc-short">{{ reason.desc }}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. Why Do KouPrenGPret and Harmony Development Center Exist? -->
+      <section id="why-exist" class="content-box section-anchor">
+        <div class="detail-header">
+          <HelpCircle size="20" class="header-icon" />
+          <h3>{{ lang === 'km' ? '១០. ហេតុអ្វី KouPrenGPret និង Harmony Development Center កកើតឡើង?' : '10. Why Do KouPrenGPret & HDC Exist?' }}</h3>
+          <router-link to="/overview/why-exist" class="view-detail-link">
+            <span>{{ lang === 'km' ? 'មើលទំព័រដាច់ដោយឡែក' : 'View Page' }} &rarr;</span>
+          </router-link>
+        </div>
+        <div class="why-exist-narrative">
+          <div v-for="(reason, idx) in t.overview.whyHdc.reasons" :key="idx" class="why-exist-card">
             <div class="why-paragraphs-body">
               <p
                 v-for="(para, pIdx) in getReasonParagraphs(reason)"
@@ -312,6 +360,45 @@
               >
                 {{ para }}
               </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. Biography of Founder & Board of Directors -->
+      <section id="biography" class="content-box section-anchor">
+        <div class="detail-header">
+          <Users size="20" class="header-icon" />
+          <h3>{{ lang === 'km' ? '១១. ជីវប្រវត្តិស្ថាបនិក និងក្រុមប្រឹក្សាភិបាល' : '11. Biography of Founder & Board of Directors' }}</h3>
+          <router-link to="/overview/biography" class="view-detail-link">
+            <span>{{ lang === 'km' ? 'មើលទំព័រដាច់ដោយឡែក' : 'View Page' }} &rarr;</span>
+          </router-link>
+        </div>
+        <p class="history-body">
+          {{ lang === 'km' ? 'ស្គាល់ស្ថាបនិក និងថ្នាក់ដឹកនាំជាន់ខ្ពស់នៃ KouPrenGPret Harmony Development Center ដែលមានបទពិសោធន៍យូរអង្វែងក្នុងការកសាងភាពសុខដុមរមនាជូនសង្គមជាតិ។ ចុចលើរូបថតដើម្បីមើលព័ត៌មានលម្អិតពេញអេក្រង់។' : 'Meet the visionary founders and esteemed board of directors of KouPrenGPret Harmony Development Center. Click any portrait to view detailed biographies in full screen.' }}
+        </p>
+        <div class="structure-timeline">
+          <div v-for="(item, idx) in t.overview.structure.levels" :key="idx" class="structure-node">
+            <div 
+              class="node-photo-wrapper clickable-leader-photo" 
+              @click="openLeaderFullScreen(idx)"
+              :title="lang === 'km' ? 'ចុចដើម្បីមើលរូបភាពពេញអេក្រង់' : 'Click to view full screen'"
+              role="button"
+              tabindex="0"
+              @keydown.enter="openLeaderFullScreen(idx)"
+              @keydown.space.prevent="openLeaderFullScreen(idx)"
+            >
+              <img :src="item.image" :alt="item.name" class="node-member-photo" />
+              <div class="node-badge-mini">{{ idx + 1 }}</div>
+              <div class="node-photo-zoom-icon">
+                <Maximize2 size="11" />
+              </div>
+            </div>
+            <div class="node-info">
+              <div class="node-name-row">
+                <h4 class="node-member-name">{{ item.name }}</h4>
+                <span class="node-member-pos">{{ item.position }}</span>
+              </div>
             </div>
           </div>
         </div>
@@ -332,14 +419,23 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import LeaderPhotoModal from '../../components/common/LeaderPhotoModal.vue';
-import { Award, Target, Compass, ShieldCheck, MapPin, GitFork, CheckCircle2, Quote, Eye, Rocket, Flag, Maximize2, HeartHandshake, Sparkles, History } from 'lucide-vue-next';
+import { Award, Target, Compass, ShieldCheck, MapPin, GitFork, CheckCircle2, Quote, Eye, Rocket, Flag, Maximize2, HeartHandshake, Sparkles, History, HelpCircle, Users } from 'lucide-vue-next';
+import manPresidentImg from '../../assets/man-president.jpg';
 
 const { t, lang } = useLanguage();
+
+const presidentAvatarSrc = computed(() => {
+  return t.value?.overview?.presidentMessage?.avatar || manPresidentImg;
+});
+
+function onPresidentImgError(e) {
+  e.target.src = manPresidentImg;
+}
 
 const isLeaderModalOpen = ref(false);
 const activeLeaderIdx = ref(0);
@@ -951,6 +1047,56 @@ const getReasonParagraphs = (reason) => {
   margin: 0;
   border-left: 3px solid var(--accent-gold);
   padding-left: 10px;
+}
+.why-desc-short {
+  font-size: 0.85rem;
+  color: #64748b;
+  line-height: 1.6;
+  margin: 6px 0 0 0;
+}
+.why-exist-narrative {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.why-exist-card {
+  padding: 24px;
+  background: #f8fafc;
+  border-radius: var(--radius-sm);
+  border: 1px solid #e2e8f0;
+}
+.why-exist-card .why-paragraphs-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.why-exist-card .why-body-para {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: #334155;
+  margin: 0;
+}
+.why-exist-card .why-body-para.lead-para {
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: var(--primary-blue);
+}
+.why-exist-card .why-body-para.pillar-para {
+  background: #edf2f7;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  color: #0f172a;
+}
+.why-exist-card .why-body-para.slogan-para {
+  margin-top: 4px;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, rgba(8, 59, 102, 0.05), rgba(212, 175, 55, 0.12));
+  border-radius: 10px;
+  font-weight: 600;
+  color: var(--primary-blue);
+  white-space: pre-line;
+  line-height: 1.7;
 }
 @media (max-width: 640px) {
   .overview-symbol-spotlight {
