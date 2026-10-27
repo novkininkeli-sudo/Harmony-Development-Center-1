@@ -6,16 +6,24 @@
       <article class="content-box why-main-card">
         <!-- Page Header -->
         <header class="why-page-header">
+          <nav class="breadcrumb-trail" aria-label="Breadcrumb" style="display: flex; gap: 8px; font-size: 0.8rem; margin-bottom: 12px;">
+            <router-link to="/" style="color: var(--primary-blue); font-weight: 600;">{{ t.nav.home }}</router-link>
+            <span class="crumb-sep" style="color: var(--text-muted);">/</span>
+            <router-link to="/overview" style="color: var(--primary-blue); font-weight: 600;">{{ t.overview.title }}</router-link>
+            <span class="crumb-sep" style="color: var(--text-muted);">/</span>
+            <span class="active-crumb" style="color: var(--accent-red); font-weight: 600;">{{ pageNumber }}{{ pageTitle }}</span>
+          </nav>
+
           <div class="why-title-group">
-            <h1 class="why-main-heading">{{ lang === 'km' ? '៧. ' : '7. ' }}{{ t.overview.whyHdc.title }}</h1>
-            <p class="why-sub-heading">{{ lang === 'km' ? 'ឧត្តមភាព និងមូលហេតុដែលអ្នកគួរជ្រើសរើស HDC' : 'Competitive Advantages & Why You Should Choose HDC' }}</p>
+            <h1 class="why-main-heading">{{ pageNumber }}{{ pageTitle }}</h1>
+            <p class="why-sub-heading">{{ pageSubtitle }}</p>
           </div>
           <div class="why-header-line"></div>
         </header>
 
-        <div class="why-cards-grid" :class="{ 'is-single-card': (t.overview.whyHdc.reasons?.length || 0) <= 1 }">
-          <div v-for="(reason, idx) in t.overview.whyHdc.reasons" :key="idx" class="why-detail-card">
-            <div v-if="(t.overview.whyHdc.reasons?.length || 0) > 1" class="why-card-top">
+        <div class="why-cards-grid" :class="{ 'is-single-card': (reasonsList?.length || 0) <= 1 }">
+          <div v-for="(reason, idx) in reasonsList" :key="idx" class="why-detail-card">
+            <div v-if="(reasonsList?.length || 0) > 1" class="why-card-top">
               <span class="why-index">0{{ idx + 1 }}</span>
               <div class="why-icon-wrap">
                 <CheckCircle2 size="18" class="why-check" />
@@ -57,12 +65,52 @@
 </template>
 
 <script setup>
+import { computed } from 'vue';
+import { useRoute } from 'vue-router';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { CheckCircle2 } from 'lucide-vue-next';
+import { CheckCircle2, HelpCircle } from 'lucide-vue-next';
 
+const route = useRoute();
 const { t, lang } = useLanguage();
+
+const isWhyExistRoute = computed(() => {
+  return route.path.includes('why-exist');
+});
+
+const pageNumber = computed(() => {
+  return isWhyExistRoute.value ? (lang.value === 'km' ? '១០. ' : '10. ') : (lang.value === 'km' ? '០៩. ' : '09. ');
+});
+
+const pageTitle = computed(() => {
+  if (isWhyExistRoute.value) {
+    return lang.value === 'km' 
+      ? 'ហេតុអ្វីបានជា KouPrenGPret និង Harmony Development Center កកើតឡើង?' 
+      : 'Why Do KouPrenGPret and Harmony Development Center Exist?';
+  }
+  return lang.value === 'km'
+    ? 'ហេតុអ្វីជ្រើសរើស KouPrenGPret?'
+    : 'Why Choose KouPrenGPret?';
+});
+
+const pageSubtitle = computed(() => {
+  if (isWhyExistRoute.value) {
+    return lang.value === 'km'
+      ? 'ការកសាងជីវិតដោយការយល់ដឹង និងសុខដុមរមនា (Couple • Career • Family)'
+      : 'Building a Life of Understanding & Harmony across Couple • Career • Family';
+  }
+  return lang.value === 'km'
+    ? 'ឧត្តមភាពប្រកួតប្រជែង និងមូលហេតុដែលអ្នកគួរជ្រើសរើស គូព្រេងព្រឹទ្ធ'
+    : 'Competitive Advantages & Why You Should Choose KouPrenGPret';
+});
+
+const reasonsList = computed(() => {
+  if (isWhyExistRoute.value) {
+    return t.value.overview.whyHdc.reasons;
+  }
+  return (t.value.overview.whyHDC?.reasons || t.value.overview.whyHdc.reasons);
+});
 
 const getReasonParagraphs = (reason) => {
   if (reason?.paragraphs && Array.isArray(reason.paragraphs) && reason.paragraphs.length > 0) {

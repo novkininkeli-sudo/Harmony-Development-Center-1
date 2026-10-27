@@ -19,6 +19,24 @@
               <span class="modal-w-name">{{ currentCouple.wife }}</span>
             </h3>
             <span class="base-modal-badge">{{ coupleBadge }}</span>
+
+            <!-- Modal Header Audio Toggle -->
+            <button 
+              v-if="!currentCouple.noAudio && hasAudio(currentCouple.number)" 
+              type="button" 
+              class="modal-audio-btn" 
+              :class="{ 'is-playing': isCouplePlaying(currentCouple.number) }"
+              @click.stop="toggle(currentCouple)"
+              :title="isCouplePlaying(currentCouple.number) ? (lang === 'km' ? 'ផ្អាកសំឡេង' : 'Pause Audio') : (lang === 'km' ? 'ស្តាប់សំឡេង' : 'Play Audio')"
+            >
+              <Volume2 v-if="!isCouplePlaying(currentCouple.number)" :size="13" />
+              <span v-else class="modal-audio-bars">
+                <span class="bar bar1"></span>
+                <span class="bar bar2"></span>
+                <span class="bar bar3"></span>
+              </span>
+              <span>{{ isCouplePlaying(currentCouple.number) ? (lang === 'km' ? 'ផ្អាក' : 'Pause') : (lang === 'km' ? 'ស្តាប់សំឡេង' : 'Audio') }}</span>
+            </button>
           </div>
           <p class="base-modal-subtitle">{{ coupleSubtitle }}</p>
         </div>
@@ -92,6 +110,38 @@
           <img :src="imgSrc" alt="Thumbnail" />
         </button>
       </div>
+
+      <!-- Modal Voice Audio Player if this couple has audio -->
+      <div v-if="!currentCouple.noAudio && hasAudio(currentCouple.number)" class="modal-couple-audio-bar">
+        <button 
+          type="button" 
+          class="modal-audio-circle-play"
+          @click="toggle(currentCouple)"
+          :title="isCouplePlaying(currentCouple.number) ? (lang === 'km' ? 'ផ្អាកសំឡេង' : 'Pause') : (lang === 'km' ? 'ស្តាប់សំឡេង' : 'Play')"
+        >
+          <Pause v-if="isCouplePlaying(currentCouple.number)" :size="15" fill="currentColor" />
+          <Play v-else :size="15" fill="currentColor" />
+        </button>
+        
+        <div class="modal-audio-timeline">
+          <div class="modal-audio-top-label">
+            <span class="modal-audio-title">
+              <Volume2 :size="13" class="modal-audio-ico" />
+              <span>{{ lang === 'km' ? 'សំឡេងបទពិសោធន៍ជីវិតគូ' : 'Couple Story Audio' }}</span>
+            </span>
+            <span class="modal-audio-time">
+              {{ isCoupleActive(currentCouple.number) ? formattedCurrentTime : '00:00' }} / 
+              {{ isCoupleActive(currentCouple.number) ? formattedDuration : '--:--' }}
+            </span>
+          </div>
+          <div class="modal-scrubber-track" @click="handleModalScrubber">
+            <div 
+              class="modal-scrubber-fill" 
+              :style="{ width: isCoupleActive(currentCouple.number) ? progress + '%' : '0%' }"
+            ></div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- Modal Footer Controls (Identical to Structure LeaderPhotoModal) -->
@@ -135,9 +185,33 @@
 <script setup>
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
+import { useCoupleAudio } from '../../composables/useCoupleAudio';
 import BaseModal from './BaseModal.vue';
-import { ChevronLeft, ChevronRight, Heart, X } from 'lucide-vue-next';
+import { ChevronLeft, ChevronRight, Heart, X, Volume2, Play, Pause } from 'lucide-vue-next';
 import { getCouplePrimaryImage, getCoupleGalleryImages } from '../../assets/images/kou-prengpret/index.js';
+
+const {
+  hasAudio,
+  isPlaying,
+  userPaused,
+  isCouplePlaying,
+  isCoupleActive,
+  formattedCurrentTime,
+  formattedDuration,
+  progress,
+  updateActiveCouple,
+  play,
+  pause,
+  toggle,
+  seek
+} = useCoupleAudio();
+
+function handleModalScrubber(event) {
+  const rect = event.currentTarget.getBoundingClientRect();
+  const clickX = event.clientX - rect.left;
+  const percent = Math.max(0, Math.min(100, (clickX / rect.width) * 100));
+  seek(percent);
+}
 
 const props = defineProps({
   isOpen: {
@@ -151,6 +225,14 @@ const props = defineProps({
   couples: {
     type: Array,
     default: () => []
+  },
+  galleryResolver: {
+    type: Function,
+    default: null
+  },
+  primaryResolver: {
+    type: Function,
+    default: null
   }
 });
 
@@ -163,12 +245,18 @@ const photoIndex = ref(0);
 watch(() => props.initialIndex, (newIdx) => {
   currentIndex.value = newIdx;
   photoIndex.value = 0;
+  if (currentCouple.value && !currentCouple.value.noAudio) {
+    updateActiveCouple(currentCouple.value);
+  }
 });
 
 watch(() => props.isOpen, (open) => {
   if (open) {
     currentIndex.value = props.initialIndex;
     photoIndex.value = 0;
+    if (currentCouple.value && !currentCouple.value.noAudio) {
+      play(currentCouple.value);
+    }
     if (typeof window !== 'undefined') {
       window.addEventListener('keydown', handleKeyDown);
     }
@@ -184,21 +272,34 @@ const currentCouple = computed(() => props.couples[currentIndex.value] || {});
 
 // Current couple gallery photos
 const currentGallery = computed(() => {
-  if (!currentCouple.value || currentCouple.value.number === undefined || currentCouple.value.number === null) return [];
-  const gallery = getCoupleGalleryImages(currentCouple.value.number);
-  if (gallery && gallery.length > 0) return gallery;
-  const primary = getCouplePrimaryImage(currentCouple.value.number);
-  return primary ? [primary] : [];
+  if (!currentCouple.value) return [];
+  if (Array.isArray(currentCouple.value.gallery) && currentCouple.value.gallery.length > 0) {
+    return currentCouple.value.gallery;
+  }
+  if (typeof props.galleryResolver === 'function' && currentCouple.value.number !== undefined) {
+    const res = props.galleryResolver(currentCouple.value.number);
+    if (res && res.length > 0) return res;
+  }
+  if (currentCouple.value.number !== undefined && currentCouple.value.number !== null) {
+    const gallery = getCoupleGalleryImages(currentCouple.value.number);
+    if (gallery && gallery.length > 0) return gallery;
+    const primary = getCouplePrimaryImage(currentCouple.value.number);
+    return primary ? [primary] : [];
+  }
+  return currentCouple.value.image ? [currentCouple.value.image] : [];
 });
 
 const currentImageSrc = computed(() => {
   if (currentGallery.value.length > 0 && currentGallery.value[photoIndex.value]) {
     return currentGallery.value[photoIndex.value];
   }
+  if (typeof props.primaryResolver === 'function' && currentCouple.value?.number !== undefined) {
+    return props.primaryResolver(currentCouple.value.number);
+  }
   if (currentCouple.value && currentCouple.value.number !== undefined && currentCouple.value.number !== null) {
     return getCouplePrimaryImage(currentCouple.value.number);
   }
-  return '';
+  return currentCouple.value?.image || '';
 });
 
 // Title with ONLY Husband & Wife names
@@ -243,6 +344,13 @@ const goPrevCouple = () => {
   currentIndex.value = (currentIndex.value - 1 + totalCouples.value) % totalCouples.value;
   photoIndex.value = 0;
   emit('change', currentIndex.value);
+  if (currentCouple.value && !currentCouple.value.noAudio) {
+    if (isPlaying.value && !userPaused.value) {
+      play(currentCouple.value);
+    } else {
+      updateActiveCouple(currentCouple.value);
+    }
+  }
 };
 
 const goNextCouple = () => {
@@ -250,6 +358,13 @@ const goNextCouple = () => {
   currentIndex.value = (currentIndex.value + 1) % totalCouples.value;
   photoIndex.value = 0;
   emit('change', currentIndex.value);
+  if (currentCouple.value && !currentCouple.value.noAudio) {
+    if (isPlaying.value && !userPaused.value) {
+      play(currentCouple.value);
+    } else {
+      updateActiveCouple(currentCouple.value);
+    }
+  }
 };
 
 // Stage chevron navigation (cycles photos first if multiple photos exist, otherwise cycles couple)
@@ -396,6 +511,139 @@ onBeforeUnmount(() => {
 .base-modal-close-btn:hover {
   background: #fee2e2;
   color: #dc2626;
+}
+
+/* Modal Audio Button in Header */
+.modal-audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: var(--primary-blue);
+  border-radius: 14px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.modal-audio-btn:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+.modal-audio-btn.is-playing {
+  background: linear-gradient(135deg, #e0e7ff 0%, #ede9fe 100%);
+  border-color: #a5b4fc;
+  color: #4338ca;
+  box-shadow: 0 2px 6px rgba(99, 102, 241, 0.2);
+}
+.modal-audio-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+.modal-audio-bars .bar {
+  width: 2px;
+  background: currentColor;
+  border-radius: 1px;
+  animation: eqBounceModal 0.9s ease-in-out infinite alternate;
+}
+.modal-audio-bars .bar1 {
+  height: 35%;
+  animation-delay: 0.1s;
+}
+.modal-audio-bars .bar2 {
+  height: 100%;
+  animation-delay: 0.35s;
+}
+.modal-audio-bars .bar3 {
+  height: 60%;
+  animation-delay: 0.2s;
+}
+@keyframes eqBounceModal {
+  0% { height: 25%; }
+  100% { height: 100%; }
+}
+
+/* Modal Voice Audio Player Bar */
+.modal-couple-audio-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 4px 6px 4px;
+  padding: 8px 14px;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+.modal-audio-circle-play {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--primary-blue);
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+  box-shadow: 0 2px 6px rgba(0, 45, 92, 0.2);
+}
+.modal-audio-circle-play:hover {
+  background: #001f3f;
+  transform: scale(1.06);
+}
+.modal-audio-timeline {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.modal-audio-top-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.74rem;
+}
+.modal-audio-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  color: var(--primary-blue);
+}
+.modal-audio-ico {
+  color: #d4af37;
+}
+.modal-audio-time {
+  font-weight: 600;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.72rem;
+}
+.modal-scrubber-track {
+  width: 100%;
+  height: 6px;
+  background: #cbd5e1;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  transition: height 0.15s ease;
+}
+.modal-scrubber-track:hover {
+  height: 8px;
+}
+.modal-scrubber-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #d4af37 0%, #e11d48 100%);
+  border-radius: 6px;
+  transition: width 0.1s linear;
 }
 
 @keyframes subtleHeartbeat {

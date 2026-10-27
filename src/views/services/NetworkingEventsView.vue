@@ -3,57 +3,52 @@
     <LeftSidebar />
 
     <main class="main-content-pane">
-      <div class="content-box">
-        <div class="breadcrumb-trail">
+      <article class="content-box service-main-card">
+        <!-- 1. Breadcrumb Trail -->
+        <nav class="breadcrumb-trail" aria-label="Breadcrumb">
           <router-link to="/">{{ t.nav.home }}</router-link>
-          <span>/</span>
-          <router-link to="/revenue-streams">{{ t.revenue.title }}</router-link>
-          <span>/</span>
-          <span class="active-crumb">2. {{ currentStream.title }}</span>
-        </div>
-        <div class="section-title-box" style="margin-top: 10px;">
-          <h1 class="section-main-title">{{ currentStream.title }}</h1>
-          <p class="section-sub-title">{{ lang === 'km' ? 'វេទិកាភ្ជាប់ទំនាក់ទំនងធុរកិច្ច សហគ្រិន និងអ្នកដឹកនាំឆ្នើម' : 'Elite Business Networking, Entrepreneur Clubs & Leadership Summits' }}</p>
-        </div>
-      </div>
+          <span class="crumb-sep">/</span>
+          <router-link to="/services">{{ t.revenue.title }}</router-link>
+          <span class="crumb-sep">/</span>
+          <span class="active-crumb">{{ currentStream.title }}</span>
+        </nav>
 
-      <section class="content-box">
-        <div class="stream-detail-hero">
-          <div class="stream-detail-icon">
-            <Share2 size="36" />
+        <!-- 2. Header Section -->
+        <header class="service-header-section">
+          <div class="header-badge">
+            <Share2 size="14" />
+            <span>{{ lang === 'km' ? 'សេវាកម្មស្នូលទី ០៥' : 'CORE SERVICE 05' }}</span>
           </div>
-          <div class="stream-detail-text">
-            <h3>{{ currentStream.title }}</h3>
-            <p>{{ currentStream.desc }}</p>
-          </div>
-        </div>
+          <h1 class="service-title">{{ currentStream.title }}</h1>
+         
+          <div class="gold-divider"></div>
+        </header>
 
-        <div class="networking-perks-grid" style="margin-top: 24px;">
-          <div class="nperk-card">
-            <h4>{{ lang === 'km' ? '🤝 ក្លឹបសហគ្រិន និងអ្នកដឹកនាំ' : '🤝 Leaders & Entrepreneurs Club' }}</h4>
-            <p>{{ lang === 'km' ? 'ជួបជុំសមាជិកប្រចាំខែ ដើម្បីចែករំលែកបទពិសោធន៍ និងស្វែងរកឱកាសវិនិយោគរួមគ្នា។' : 'Monthly high-level executive roundtables for strategic collaborations.' }}</p>
+        <!-- 3. Scope Card -->
+        <div class="service-hero-scope">
+          <div class="scope-icon-wrap">
+            <Share2 size="26" />
           </div>
-          <div class="nperk-card">
-            <h4>{{ lang === 'km' ? '☕ Business Coffee & Gala Dinner' : '☕ Business Coffee & Gala' }}</h4>
-            <p>{{ lang === 'km' ? 'កម្មវិធីជួបជុំលក្ខណៈក្រៅផ្លូវការនៅ HDC Café និងកម្មវិធី Gala Dinner ប្រចាំឆ្នាំ។' : 'Informal networking mixers at HDC Café and prestigious annual gala dinners.' }}</p>
-          </div>
-          <div class="nperk-card">
-            <h4>{{ lang === 'km' ? '🌐 បណ្តាញតភ្ជាប់ជាតិ-អន្តរជាតិ' : '🌐 Global & Regional Connections' }}</h4>
-            <p>{{ lang === 'km' ? 'ឱកាសតភ្ជាប់ជាមួយវិនិយោគិន និងដៃគូពាណិជ្ជកម្មមកពីបណ្តាប្រទេសក្នុងតំបន់។' : 'Direct connections with international business delegations and investors.' }}</p>
+          <div class="scope-content">
+            <p class="scope-desc">{{ currentStream.desc }}</p>
           </div>
         </div>
 
-        <div class="stream-booking-cta">
-          <div class="cta-txt">
-            <h4>{{ lang === 'km' ? 'ចូលរួមជាសមាជិកបណ្តាញ HDC Network' : 'Join HDC Business Network' }}</h4>
-            <p>{{ lang === 'km' ? 'ទទួលបានសិទ្ធិចូលរួមព្រឹត្តិការណ៍ផ្តាច់មុខ និងការតភ្ជាប់ដៃគូពាណិជ្ជកម្ម' : 'Gain VIP access to exclusive events and executive roundtables' }}</p>
+        <!-- 4. Focus Items Grid (Only official items, no unlisted text) -->
+        <div class="service-cards-grid">
+          <div v-for="(item, idx) in currentStream.items" :key="idx" class="service-focus-card">
+            <div class="card-head">
+              <span class="card-num">0{{ idx + 1 }}</span>
+              <div class="card-icon-wrap">
+                <component :is="itemIcons[idx] || Sparkles" size="18" />
+              </div>
+            </div>
+            <h3 class="card-title">{{ item }}</h3>
           </div>
-          <button @click="openInquiryModal({ title: 'Networking (បណ្តាញទំនាក់ទំនង)', type: 'networking' })" class="booking-btn">
-            <Send size="16" />
-            <span>{{ currentStream.action }}</span>
-          </button>
         </div>
-      </section>
+
+        
+      </article>
     </main>
 
     <RightSidebar />
@@ -65,121 +60,275 @@ import { computed } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { Share2, Send } from 'lucide-vue-next';
+import { 
+  Share2, 
+  Send, 
+  HeartHandshake, 
+  Users, 
+  Heart, 
+  GraduationCap, 
+  Compass, 
+  Briefcase, 
+  Calendar, 
+  Award,
+  Sparkles
+} from 'lucide-vue-next';
 
 const { t, lang, openInquiryModal } = useLanguage();
 
 const currentStream = computed(() => {
-  return t.value.revenue.list.find(s => s.id === 'networking') || t.value.revenue.list[1];
+  return t.value.revenue?.list?.find(s => s.id === 'networking') || {
+    title: lang.value === 'km' ? '៥. បណ្តាញទំនាក់ទំនង និងការរៀបចំព្រឹត្តិការណ៍' : '5. Networking & Events',
+    desc: lang.value === 'km' 
+      ? 'បង្កើតឱកាសសម្រាប់ការជួបជុំ ការផ្លាស់ប្តូរចំណេះដឹង ការកសាងបណ្តាញ និងការលើកកម្ពស់ទំនាក់ទំនងក្នុងគ្រួសារ សង្គម និងវិជ្ជាជីវៈ រួមមាន៖'
+      : 'Creating opportunities for gatherings, knowledge exchange, networking, and enhancing relationships across family, social, and professional spheres, including:',
+    items: lang.value === 'km' ? [
+      'ការរៀបចំពិធីមង្គលការ និងព្រឹត្តិការណ៍ពាក់ព័ន្ធនឹងអាពាហ៍ពិពាហ៍',
+      'ការជួបជុំ និងសកម្មភាពសហគមន៍',
+      'សកម្មភាពសម្រាប់គូស្វាមីភរិយា និងគ្រួសារ',
+      'សិក្ខាសាលា និងវគ្គបណ្តុះបណ្តាល',
+      'សន្និសីទ និងវេទិកាចែករំលែកចំណេះដឹង',
+      'ការកសាងបណ្តាញអាជីវកម្ម និងវិជ្ជាជីវៈ',
+      'ព្រឹត្តិការណ៍គ្រួសារ និងសហគមន៍',
+      'កម្មវិធីទទួលស្គាល់ និងលើកទឹកចិត្តស្នាដៃ'
+    ] : [
+      'Weddings & Marriage-related Events',
+      'Community Gatherings & Social Activities',
+      'Activities for Couples & Families',
+      'Workshops & Training Seminars',
+      'Conferences & Knowledge-sharing Forums',
+      'Business & Professional Networking',
+      'Family & Community Events',
+      'Recognition & Appreciation Programs'
+    ],
+    action: lang.value === 'km' ? 'ចូលរួមបណ្តាញ' : 'Join Network'
+  };
 });
+
+const itemIcons = [HeartHandshake, Users, Heart, GraduationCap, Compass, Briefcase, Calendar, Award];
 </script>
 
 <style scoped>
+.service-main-card {
+  padding: 30px 34px 40px;
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  border: none;
+  box-shadow: 0 4px 20px rgba(0, 45, 92, 0.04);
+}
+
 .breadcrumb-trail {
   display: flex;
+  align-items: center;
   gap: 8px;
-  font-size: 0.8rem;
-  color: var(--text-muted);
+  font-size: 0.82rem;
+  color: #64748b;
+  margin-bottom: 18px;
 }
+
 .breadcrumb-trail a {
   color: var(--primary-blue);
   font-weight: 600;
+  text-decoration: none;
 }
+
+.crumb-sep {
+  color: #cbd5e1;
+}
+
 .active-crumb {
   color: var(--accent-red);
   font-weight: 600;
 }
-.stream-detail-hero {
+
+/* Header Section */
+.service-header-section {
+  margin-bottom: 22px;
+}
+
+.header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f0f7ff;
+  color: var(--primary-blue);
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.service-title {
+  font-family: var(--font-khmer-title);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin: 0 0 6px 0;
+  line-height: 1.35;
+}
+
+
+
+.gold-divider {
+  height: 2px;
+  background: linear-gradient(90deg, #d4af37 0%, rgba(212, 175, 55, 0.25) 75%, transparent 100%);
+  width: 100%;
+}
+
+/* Hero Scope Banner */
+.service-hero-scope {
   display: flex;
   align-items: center;
-  gap: 20px;
-  padding: 20px;
+  gap: 16px;
+  padding: 18px 22px;
   background: #f8fafc;
-  border-radius: var(--radius-sm);
-  border-left: none;
-}
-.stream-detail-icon {
-  width: 60px;
-  height: 60px;
   border-radius: 12px;
-  background: #eff6ff;
+  margin-bottom: 26px;
+  border-left: 4px solid var(--primary-blue);
+}
+
+.scope-icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: #e0edfa;
   color: var(--primary-blue);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
-.stream-detail-text h3 {
-  font-size: 1.15rem;
-  color: var(--primary-blue);
-  margin-bottom: 4px;
+
+.scope-content {
+  flex: 1;
 }
-.stream-detail-text p {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  line-height: 1.6;
+
+.scope-desc {
+  font-size: 0.98rem;
+  color: #1e293b;
+  line-height: 1.75;
   margin: 0;
+  font-weight: 500;
 }
-.networking-perks-grid {
+
+/* Focus Cards Grid */
+.service-cards-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
+  margin-bottom: 30px;
 }
-.nperk-card {
-  padding: 18px;
-  background: #ffffff;
-  border: none;
-  border-radius: var(--radius-sm);
+
+.service-focus-card {
+  padding: 20px 22px;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 1px solid #eef2f6;
+  transition: all var(--transition-fast);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
-.nperk-card h4 {
-  font-size: 0.95rem;
-  color: var(--primary-blue);
-  margin-bottom: 6px;
+
+.service-focus-card:hover {
+  background: #f0f6ff;
+  border-color: #d0e1fd;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(8, 59, 102, 0.07);
 }
-.nperk-card p {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  line-height: 1.5;
-  margin: 0;
-}
-.stream-booking-cta {
-  margin-top: 24px;
-  padding: 20px 24px;
-  background: #eff6ff;
-  border-radius: var(--radius-sm);
+
+.card-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
+  margin-bottom: 12px;
 }
-.cta-txt h4 {
-  font-size: 1rem;
+
+.card-num {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--accent-gold);
+  line-height: 1;
+}
+
+.card-icon-wrap {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #e0edfa;
   color: var(--primary-blue);
-  margin-bottom: 4px;
-}
-.cta-txt p {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  margin: 0;
-}
-.booking-btn {
   display: flex;
   align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.service-focus-card:hover .card-icon-wrap {
+  background: var(--primary-blue);
+  color: #ffffff;
+}
+
+.card-title {
+  font-family: var(--font-khmer-title);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Action CTA Row */
+.service-cta-row {
+  display: flex;
+  justify-content: flex-start;
+  padding-top: 10px;
+}
+
+.service-cta-button {
+  display: inline-flex;
+  align-items: center;
   gap: 8px;
-  padding: 10px 20px;
-  background: var(--accent-red);
-  color: #fff;
-  border: none;
+  padding: 11px 26px;
+  background: var(--primary-blue);
+  color: #ffffff;
   border-radius: var(--radius-sm);
-  font-weight: 600;
-  font-size: 0.85rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  border: none;
   cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: 0 4px 14px rgba(0, 45, 92, 0.15);
+}
+
+.service-cta-button:hover {
+  background: var(--accent-red);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(186, 28, 28, 0.25);
 }
 
 @media (max-width: 900px) {
-  .networking-perks-grid {
+  .service-cards-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .service-main-card {
+    padding: 20px 16px 30px;
+  }
+
+  .service-hero-scope {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .service-cta-button {
+    width: 100%;
+    justify-content: center;
   }
 }
 </style>

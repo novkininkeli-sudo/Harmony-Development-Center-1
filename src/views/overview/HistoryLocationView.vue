@@ -11,7 +11,7 @@
           <span class="crumb-sep">/</span>
           <router-link to="/overview">{{ t.overview.title }}</router-link>
           <span class="crumb-sep">/</span>
-          <span class="active-crumb">{{ lang === 'km' ? '៥. ' : '5. ' }}{{ t.overview.history.title }}</span>
+          <span class="active-crumb">{{ lang === 'km' ? '០៧. ' : '07. ' }}{{ t.overview.history.title }}</span>
         </nav>
 
         <!-- 2. Header Section -->
@@ -20,7 +20,7 @@
             <History size="14" />
             <span>{{ lang === 'km' ? 'ប្រវត្តិ និងការកកើតស្ថាប័ន' : 'FOUNDING HISTORY & CAMPUSES' }}</span>
           </div>
-          <h1 class="history-main-heading">{{ lang === 'km' ? '៥. ' : '5. ' }}{{ t.overview.history.title }}</h1>
+          <h1 class="history-main-heading">{{ lang === 'km' ? '០៧. ' : '07. ' }}{{ t.overview.history.title }}</h1>
           <p class="history-sub-heading">{{ t.overview.history.subtitle }}</p>
           <div class="gold-divider"></div>
         </header>

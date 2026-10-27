@@ -40,14 +40,18 @@
   --border-color: #e6dfd5;
   --transition-fast: 0.2s ease;
 
-  /* HDC Typography: Fraunces & Noto Serif Khmer for Headings, Kantumruy Pro for Body */
-  --font-heading: 'Fraunces', 'Noto Serif Khmer', serif;
-  --font-khmer-title: 'Noto Serif Khmer', 'Fraunces', serif;
-  --font-khmer-display: 'Noto Serif Khmer', 'Fraunces', serif;
-  --font-khmer-sub: 'Noto Serif Khmer', 'Fraunces', serif;
-  --font-eng-title: 'Fraunces', 'Noto Serif Khmer', serif;
-  --font-body: 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-eng-body: 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* HDC Typography: Official HDC Fonts (/public/HDC Fonts/)
+     - Khmer OS Muol Light & Chantrea SR UI Low for Khmer
+     - Butler & Montserrat for English
+  */
+  --font-heading: 'Khmer OS Muol Light', 'Butler', 'Chantrea SR UI Low', 'Montserrat', serif;
+  --font-khmer-title: 'Khmer OS Muol Light', 'Chantrea SR UI Low', serif;
+  --font-khmer-display: 'Khmer OS Muol Light', 'Chantrea SR UI Low', serif;
+  --font-khmer-sub: 'Chantrea SR UI Low', 'Khmer OS Muol Light', sans-serif;
+  --font-khmer-body: 'Chantrea SR UI Low', sans-serif;
+  --font-eng-title: 'Butler', 'Montserrat', serif;
+  --font-eng-body: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Chantrea SR UI Low', 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   /* Text colors */
   --text-main: #162646;
@@ -76,23 +80,27 @@
 
 /* English Typography Overrides */
 html[lang="en"] {
-  --font-body: 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-eng-body: 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-khmer-title: 'Fraunces', 'Noto Serif Khmer', serif;
-  --font-khmer-display: 'Fraunces', 'Noto Serif Khmer', serif;
-  --font-khmer-sub: 'Fraunces', 'Noto Serif Khmer', serif;
-  --font-eng-title: 'Fraunces', 'Noto Serif Khmer', serif;
+  --font-heading: 'Butler', 'Montserrat', serif;
+  --font-eng-title: 'Butler', 'Montserrat', serif;
+  --font-eng-body: 'Montserrat', sans-serif;
+  --font-body: 'Montserrat', 'Chantrea SR UI Low', sans-serif;
+  --font-khmer-title: 'Khmer OS Muol Light', 'Chantrea SR UI Low', serif;
+  --font-khmer-display: 'Khmer OS Muol Light', 'Chantrea SR UI Low', serif;
+  --font-khmer-sub: 'Chantrea SR UI Low', sans-serif;
+  --font-khmer-body: 'Chantrea SR UI Low', sans-serif;
 }
 
-/* Khmer Typography Explicit Settings */
+/* Khmer Typography Settings (HDC Official Brand Fonts) */
 html[lang="km"] {
   font-size: 16px;
-  --font-body: 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-eng-body: 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-khmer-title: 'Noto Serif Khmer', 'Fraunces', serif;
-  --font-khmer-display: 'Noto Serif Khmer', 'Fraunces', serif;
-  --font-khmer-sub: 'Noto Serif Khmer', 'Fraunces', serif;
-  --font-eng-title: 'Fraunces', 'Noto Serif Khmer', serif;
+  --font-heading: 'Khmer OS Muol Light', 'Butler', 'Chantrea SR UI Low', serif;
+  --font-khmer-title: 'Khmer OS Muol Light', 'Chantrea SR UI Low', serif;
+  --font-khmer-display: 'Khmer OS Muol Light', 'Chantrea SR UI Low', serif;
+  --font-khmer-sub: 'Chantrea SR UI Low', sans-serif;
+  --font-khmer-body: 'Chantrea SR UI Low', sans-serif;
+  --font-body: 'Chantrea SR UI Low', 'Montserrat', sans-serif;
+  --font-eng-title: 'Butler', 'Montserrat', serif;
+  --font-eng-body: 'Montserrat', sans-serif;
 }
 
 * {
@@ -159,8 +167,11 @@ a {
   text-decoration: none;
 }
 
-button {
+button, input, select, textarea, optgroup {
   font-family: inherit;
+}
+
+button {
   cursor: pointer;
   border: none;
   background: none;

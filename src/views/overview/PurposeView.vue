@@ -11,7 +11,7 @@
           <span class="crumb-sep">/</span>
           <router-link to="/overview">{{ t.overview.title }}</router-link>
           <span class="crumb-sep">/</span>
-          <span class="active-crumb">{{ lang === 'km' ? '២. ' : '2. ' }}{{ t.overview.purpose.title }}</span>
+          <span class="active-crumb">{{ lang === 'km' ? '០៣. ' : '03. ' }}{{ t.overview.purpose.title }}</span>
         </nav>
 
         <!-- 2. Header Section -->
@@ -20,7 +20,7 @@
             <Target size="14" />
             <span>{{ lang === 'km' ? 'គោលបំណងយុទ្ធសាស្ត្រស្ថាប័ន' : 'STRATEGIC PURPOSE' }}</span>
           </div>
-          <h1 class="purpose-title">{{ lang === 'km' ? '២. ' : '2. ' }}{{ t.overview.purpose.title }}</h1>
+          <h1 class="purpose-title">{{ lang === 'km' ? '០៣. ' : '03. ' }}{{ t.overview.purpose.title }}</h1>
           <p class="purpose-subtitle">{{ t.overview.purpose.subtitle }}</p>
           <div class="gold-divider"></div>
         </header>

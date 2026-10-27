@@ -18,7 +18,6 @@
             <span>{{ lang === 'km' ? 'សសរស្តម្ភសេវាកម្មសំខាន់ៗទាំង ៥' : 'FIVE CORE SERVICE AREAS' }}</span>
           </div>
           <h1 class="services-title">{{ t.revenue.title }}</h1>
-          <p class="services-subtitle">{{ t.revenue.subtitle }}</p>
           <div class="gold-divider"></div>
         </header>
 
@@ -30,7 +29,7 @@
             :id="item.id"
             class="service-detail-card"
           >
-            <!-- Top Row: Gold Index & Squircle Icon -->
+            <!-- Top Row: Gold Index & Badge -->
             <div class="service-card-top">
               <div class="index-and-badge">
                 <span class="service-index">{{ item.number }}</span>
@@ -46,10 +45,10 @@
               <h2 class="service-card-title">{{ item.title }}</h2>
             </div>
 
-            <!-- Description -->
+            <!-- Description / Scope -->
             <p class="service-statement-text">{{ item.desc }}</p>
 
-            <!-- Key Offerings / Bullet Points Grid -->
+            <!-- Key Offerings / Bullet Points Grid (Official items only) -->
             <div class="service-items-grid">
               <div v-for="(point, pIdx) in item.items" :key="pIdx" class="service-item-pill">
                 <CheckCircle2 size="15" class="item-check-icon" />
@@ -69,17 +68,6 @@
               </router-link>
             </div>
           </div>
-        </div>
-
-        <!-- 4. Strategic Commitment Banner -->
-        <div class="services-cta-banner">
-          <div class="cta-text">
-            <h3>{{ lang === 'km' ? 'ត្រៀមខ្លួនដើម្បីលើកកម្ពស់គុណភាពជីវិត និងអាជីពរបស់អ្នក?' : 'Ready to Elevate Your Life, Relationships & Career?' }}</h3>
-            <p>{{ lang === 'km' ? 'ទាក់ទងមកកាន់ HDC ថ្ងៃនេះ ដើម្បីទទួលបានការប្រឹក្សា និងព័ត៌មានលម្អិតអំពីសេវាកម្មទាំងអស់' : 'Contact HDC today for confidential advisory and comprehensive program enrollment' }}</p>
-          </div>
-          <button @click="openInquiryModal({ title: 'HDC 5 Core Services', type: 'services' })" class="services-cta-button">
-            {{ lang === 'km' ? 'ទាក់ទងមកយើងខ្ញុំ' : 'Contact Us' }}
-          </button>
         </div>
 
       </article>
@@ -194,15 +182,8 @@ const enrichedServicesList = computed(() => {
   font-size: 1.45rem;
   font-weight: 700;
   color: var(--primary-blue);
-  margin: 0 0 6px 0;
+  margin: 0 0 12px 0;
   line-height: 1.35;
-}
-
-.services-subtitle {
-  font-size: 0.95rem;
-  color: #64748b;
-  margin: 0 0 16px 0;
-  line-height: 1.6;
 }
 
 .gold-divider {
@@ -217,14 +198,13 @@ const enrichedServicesList = computed(() => {
   flex-direction: column;
   gap: 24px;
   margin-top: 24px;
-  margin-bottom: 32px;
 }
 
 .service-detail-card {
   padding: 26px 28px;
   background: #f8fafc;
   border-radius: 14px;
-  border: none;
+  border: 1px solid #eef2f6;
   transition: all var(--transition-fast);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
   display: flex;
@@ -233,6 +213,7 @@ const enrichedServicesList = computed(() => {
 
 .service-detail-card:hover {
   background: #f1f6fc;
+  border-color: #d0e1fd;
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(8, 59, 102, 0.08);
 }
@@ -321,14 +302,14 @@ const enrichedServicesList = computed(() => {
   align-items: center;
   gap: 8px;
   background: #ffffff;
-  padding: 8px 14px;
+  padding: 9px 14px;
   border-radius: 8px;
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   color: #334155;
   font-weight: 600;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+  border: 1px solid #f1f5f9;
   transition: all var(--transition-fast);
-  border: none;
 }
 
 .item-check-icon {
@@ -350,25 +331,26 @@ const enrichedServicesList = computed(() => {
   gap: 12px;
   margin-top: auto;
   padding-top: 14px;
+  border-top: 1px solid #edf2f7;
 }
 
 .service-inquire-btn {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 8px 18px;
-  background: var(--accent-red);
+  padding: 9px 20px;
+  background: var(--primary-blue);
   color: #ffffff;
   border-radius: var(--radius-sm);
   font-weight: 700;
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   border: none;
   cursor: pointer;
   transition: all var(--transition-fast);
 }
 
 .service-inquire-btn:hover {
-  background: #801616;
+  background: var(--accent-red);
   transform: translateY(-1px);
 }
 
@@ -378,7 +360,7 @@ const enrichedServicesList = computed(() => {
   gap: 6px;
   color: var(--primary-blue);
   font-weight: 600;
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   text-decoration: none;
   transition: all var(--transition-fast);
 }
@@ -386,54 +368,6 @@ const enrichedServicesList = computed(() => {
 .service-detail-link:hover {
   color: var(--accent-red);
   gap: 9px;
-}
-
-/* Strategic CTA Banner */
-.services-cta-banner {
-  padding: 24px 28px;
-  background: linear-gradient(135deg, var(--primary-blue), #062645);
-  border-radius: 14px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  color: #fff;
-  flex-wrap: wrap;
-  gap: 16px;
-  box-shadow: 0 4px 16px rgba(8, 59, 102, 0.12);
-  border: none;
-}
-
-.cta-text h3 {
-  font-family: var(--font-khmer-title);
-  font-size: 1.15rem;
-  margin-bottom: 4px;
-  color: var(--accent-gold);
-}
-
-.cta-text p {
-  color: #e2e8f0 !important;
-  font-size: 0.95rem;
-  opacity: 1;
-  margin: 0;
-  line-height: 1.5;
-}
-
-.services-cta-button {
-  padding: 10px 24px;
-  background: var(--accent-gold);
-  color: var(--primary-dark);
-  border-radius: var(--radius-sm);
-  font-weight: 700;
-  font-size: 0.9rem;
-  border: none;
-  cursor: pointer;
-  transition: all var(--transition-fast);
-  white-space: nowrap;
-}
-
-.services-cta-button:hover {
-  background: #ffffff;
-  transform: translateY(-1px);
 }
 
 @media (max-width: 768px) {
@@ -447,16 +381,6 @@ const enrichedServicesList = computed(() => {
 
   .service-items-grid {
     grid-template-columns: 1fr;
-  }
-
-  .services-cta-banner {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .services-cta-button {
-    width: 100%;
-    text-align: center;
   }
 }
 </style>
