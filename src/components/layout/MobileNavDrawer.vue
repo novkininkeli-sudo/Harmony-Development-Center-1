@@ -98,7 +98,7 @@
                       <span>{{ lang === 'km' ? 'អត្ថន័យនៃនិមិត្តសញ្ញា' : 'Our Logo & Its Meaning' }}</span>
                     </router-link>
                     <router-link to="/overview/president" class="acc-sub-link" @click="onNavClick">
-                      <span>{{ lang === 'km' ? 'សារពីអគ្គនាយិកា' : "President’s Message" }}</span>
+                      <span>{{ lang === 'km' ? 'សារពីអគ្គនាយិកា' : "Board of Directors’ Message" }}</span>
                     </router-link>
                     <router-link to="/overview/purpose" class="acc-sub-link" @click="onNavClick">
                       <span>{{ lang === 'km' ? 'គោលបំណងរបស់យើង' : 'Our Purposes' }}</span>
