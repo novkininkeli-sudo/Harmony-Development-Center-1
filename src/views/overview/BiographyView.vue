@@ -67,7 +67,7 @@
               <div class="hero-badge-strip">
                 <span class="badge-role gold-badge">
                   <ShieldCheck size="13" />
-                  {{ lang === 'km' ? 'ស្ថាបនិក & ប្រធានក្រុមប្រឹក្សាភិបាល' : 'Founder & Board Chairman' }}
+                  {{ lang === 'km' ? 'ស្ថាបនិក & ប្រធានក្រុមប្រឹក្សាភិបាល' : 'Founder & Board of Directors' }}
                 </span>
                 <span class="badge-role blue-badge">
                   <Briefcase size="13" />
