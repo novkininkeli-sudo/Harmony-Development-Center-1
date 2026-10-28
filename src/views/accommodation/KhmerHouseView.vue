@@ -158,26 +158,28 @@ import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { BedDouble, ZoomIn, X, ChevronLeft, ChevronRight, CheckCircle2, Send } from 'lucide-vue-next';
 
-import khmerImg11 from '../../assets/images/8-Accoommendation/Khmer House/khmer-house-image-11.webp';
-import khmerH1 from '../../assets/images/8-Accoommendation/Khmer House/khmer-house-1.webp';
-import khmerH2 from '../../assets/images/8-Accoommendation/Khmer House/khmer-house-2.webp';
-import khmer82 from '../../assets/images/8-Accoommendation/Khmer House/82.webp';
-import khmer85 from '../../assets/images/8-Accoommendation/Khmer House/85 (2).webp';
-import khmer79 from '../../assets/images/8-Accoommendation/Khmer House/79 (2).webp';
-import khmer001 from '../../assets/images/8-Accoommendation/Khmer House/06.03.22.H.M 02.00_09_06_07.Still001.webp';
-import khmer002 from '../../assets/images/8-Accoommendation/Khmer House/06.03.22.H.M 02.00_09_07_16.Still002.webp';
+import khmer01 from '../../assets/images/Khmer Wooden House/khmer-wooden-01.webp';
+import khmer02 from '../../assets/images/Khmer Wooden House/khmer-wooden-02.webp';
+import khmer03 from '../../assets/images/Khmer Wooden House/khmer-wooden-03.webp';
+import khmer04 from '../../assets/images/Khmer Wooden House/khmer-wooden-04.webp';
+import khmer05 from '../../assets/images/Khmer Wooden House/khmer-wooden-05.webp';
+import khmer06 from '../../assets/images/Khmer Wooden House/khmer-wooden-06.webp';
+import khmer08 from '../../assets/images/Khmer Wooden House/khmer-wooden-08.webp';
+import khmer10 from '../../assets/images/Khmer Wooden House/khmer-wooden-10.webp';
+import khmer11 from '../../assets/images/Khmer Wooden House/khmer-wooden-11.webp';
 
 const { t, lang, openInquiryModal } = useLanguage();
 
 const galleryImages = [
-  { src: khmerImg11 },
-  { src: khmerH1 },
-  { src: khmerH2 },
-  { src: khmer82 },
-  { src: khmer85 },
-  { src: khmer79 },
-  { src: khmer001 },
-  { src: khmer002 }
+  { src: khmer01 },
+  { src: khmer02 },
+  { src: khmer03 },
+  { src: khmer04 },
+  { src: khmer05 },
+  { src: khmer06 },
+  { src: khmer08 },
+  { src: khmer10 },
+  { src: khmer11 }
 ];
 
 const isModalOpen = ref(false);

@@ -171,26 +171,22 @@ import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { BedDouble, CheckCircle2, ZoomIn, X, ChevronLeft, ChevronRight, Send } from 'lucide-vue-next';
 
-import out118 from '../../assets/images/8-Accoommendation/Outdoor/118.webp';
-import chic48 from '../../assets/images/8-Accoommendation/Chic House/48 (2).webp';
-import chic011 from '../../assets/images/8-Accoommendation/Chic House/06.03.22.H.M 02.00_09_54_01.Still011.webp';
-import chic012 from '../../assets/images/8-Accoommendation/Chic House/06.03.22.H.M 02.00_09_59_15.Still012.webp';
-import out125 from '../../assets/images/8-Accoommendation/Outdoor/125.webp';
-import out127 from '../../assets/images/8-Accoommendation/Outdoor/127.webp';
-import out128 from '../../assets/images/8-Accoommendation/Outdoor/128.webp';
-import out130 from '../../assets/images/8-Accoommendation/Outdoor/130.webp';
+import groom01 from "../../assets/images/Groom's House/grooms-house-01.webp";
+import groom02 from "../../assets/images/Groom's House/grooms-house-02.webp";
+import groom03 from "../../assets/images/Groom's House/grooms-house-03.webp";
+import groom04 from "../../assets/images/Groom's House/grooms-house-04.webp";
+import groom05 from "../../assets/images/Groom's House/grooms-house-05.webp";
+import groom06 from "../../assets/images/Groom's House/grooms-house-06.webp";
 
 const { t, lang, openInquiryModal } = useLanguage();
 
 const galleryImages = [
-  { src: out118 },
-  { src: chic48 },
-  { src: chic011 },
-  { src: chic012 },
-  { src: out125 },
-  { src: out127 },
-  { src: out128 },
-  { src: out130 }
+  { src: groom01 },
+  { src: groom02 },
+  { src: groom03 },
+  { src: groom04 },
+  { src: groom05 },
+  { src: groom06 }
 ];
 
 const isModalOpen = ref(false);

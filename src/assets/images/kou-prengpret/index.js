@@ -68,7 +68,7 @@ export function getCoupleGalleryImages(number) {
       list.push(subPhotos[0]);
     }
   } else {
-    // For couples without quotes (e.g., couples 24-38), cap sub-photos to at most 2 (max 3 photos total)
+    // For couples without quotes (e.g., couples 32-38), cap sub-photos to at most 2 (max 3 photos total)
     for (const sub of subPhotos.slice(0, 2)) {
       list.push(sub);
     }
