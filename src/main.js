@@ -2,8 +2,10 @@ import { createApp } from 'vue';
 import App from './App.vue';
 import router from './router';
 import './styles/main.css';
+import { vScrollReveal } from './utils/scrollTrigger';
 
 const app = createApp(App);
+app.directive('scroll-reveal', vScrollReveal);
 app.use(router);
 app.mount('#app');
 

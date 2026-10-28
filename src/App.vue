@@ -15,7 +15,7 @@
     <!-- Breaking News Ticker -->
     <NewsTicker />
 
-    <!-- Dynamic Router Content -->
+    <!-- Dynamic Router Content (Sidebars stay 100% static, only center content animates) -->
     <router-view />
 
     <!-- Institutional Footer -->
@@ -33,7 +33,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue';
+import { computed, onMounted, nextTick, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import Header from './components/layout/Header.vue';
 import MobileTopBar from './components/layout/MobileTopBar.vue';
@@ -42,9 +42,29 @@ import BackToTop from './components/common/BackToTop.vue';
 import NewsTicker from './components/common/NewsTicker.vue';
 import Footer from './components/layout/Footer.vue';
 import InquiryModal from './components/common/InquiryModal.vue';
+import { initPageScrollTrigger } from './utils/scrollTrigger';
 
 const route = useRoute();
 const isStandalone = computed(() => !!route.meta.standalone);
+
+watch(
+  () => route.path,
+  () => {
+    nextTick(() => {
+      setTimeout(() => {
+        initPageScrollTrigger();
+      }, 50);
+    });
+  }
+);
+
+onMounted(() => {
+  nextTick(() => {
+    setTimeout(() => {
+      initPageScrollTrigger();
+    }, 50);
+  });
+});
 </script>
 
 <style>

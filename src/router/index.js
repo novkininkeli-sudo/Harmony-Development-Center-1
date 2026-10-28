@@ -472,7 +472,7 @@ const router = createRouter({
     if (to.hash) {
       return { el: to.hash, behavior: "smooth" };
     }
-    // Keep viewport position, do not jump to top or backward
+    // Preserve current scroll position when navigating (do not jump to top)
     return false;
   },
 });

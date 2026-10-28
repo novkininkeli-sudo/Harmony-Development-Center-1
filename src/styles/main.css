@@ -419,6 +419,26 @@
 .main-center-content {
   min-width: 0;
   width: 100%;
+  animation: contentEnter 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes contentEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main-content-pane,
+  .main-center-content {
+    animation: none !important;
+    transform: none !important;
+  }
 }
 
 /* Skip rendering off-screen content boxes until they scroll near — big speed win on long pages */
@@ -428,12 +448,17 @@
 }
 
 
-/* Sidebars (Full height display, natural page scrolling) */
-.sidebar-panel {
+/* Sidebars (Rock-solid static display: NO entrance animation, NO popping/sliding on navigation) */
+.sidebar-panel,
+.left-sidebar,
+.right-sidebar {
   display: flex;
   flex-direction: column;
   gap: 16px;
   width: 100%;
+  animation: none !important;
+  transform: none !important;
+  will-change: auto !important;
 }
 
 .sidebar-card {
@@ -443,6 +468,8 @@
   border: none;
   overflow: hidden;
   flex-shrink: 0;
+  animation: none !important;
+  transform: none !important;
 }
 
 .sidebar-card-header {

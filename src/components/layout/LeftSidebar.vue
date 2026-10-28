@@ -382,7 +382,7 @@
             >
               <div class="header-left">
                 <ShoppingBag size="15" class="acc-icon" />
-                <span class="group-title-text">{{ lang === 'km' ? 'ទំនិញអនុស្សាវរីយ៍ HDC' : 'HDC Merchandise & Products' }}</span>
+                <span class="group-title-text">{{ lang === 'km' ? 'ទំនិញអនុស្សាវរីយ៍ HDC' : 'HDC Merchandise' }}</span>
               </div>
               <ChevronDown size="14" class="acc-chevron" :class="{ 'rotated': openSections.merchandise }" />
             </button>
