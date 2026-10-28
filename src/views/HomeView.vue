@@ -58,18 +58,6 @@
             </div>
           </section>
 
-          <!-- HDC Overview Statement Spotlight -->
-          <section class="content-box hdc-overview-definition-card">
-            <div class="overview-def-inner">
-              <div class="overview-def-badge">
-                <Sparkles size="14" />
-                <span>{{ lang === 'km' ? 'សេចក្តីសង្ខេបអំពី HDC' : 'OVERVIEW OF HDC' }}</span>
-              </div>
-              <p class="overview-def-text">
-                “{{ t.overview.definition }}”
-              </p>
-            </div>
-          </section>
 
           <!-- HDC Strategic Foundation: Vision & Institutional Motto Spotlight -->
           <section class="content-box hdc-vision-motto-spotlight">
@@ -718,36 +706,6 @@ const downloadResource = (mat) => {
   margin: 0;
 }
 
-/* HDC Overview Definition Card */
-.hdc-overview-definition-card {
-  background: #f8fafc;
-  border-radius: 12px;
-  border: none;
-  padding: 18px 22px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
-  margin-bottom: 16px;
-}
-.overview-def-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: #e0edfa;
-  color: var(--primary-blue);
-  padding: 3px 10px;
-  border-radius: 4px;
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  border: none;
-}
-.overview-def-text {
-  font-family: var(--font-khmer-title);
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--primary-blue);
-  line-height: 1.75;
-  margin: 10px 0 0 0;
-}
 
 /* HDC Strategic Foundation: Vision & Institutional Motto Spotlight */
 .hdc-vision-motto-spotlight {

@@ -135,22 +135,24 @@ import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { Building2, ZoomIn, X, ChevronLeft, ChevronRight } from 'lucide-vue-next';
 
-import out119c from '../../assets/images/8-Accoommendation/Outdoor/119-color.webp';
-import out120c from '../../assets/images/8-Accoommendation/Outdoor/120-color.webp';
-import out124c from '../../assets/images/8-Accoommendation/Outdoor/124-color.webp';
-import out131c from '../../assets/images/8-Accoommendation/Outdoor/131-color.webp';
-import out121 from '../../assets/images/8-Accoommendation/Outdoor/121.webp';
-import out122 from '../../assets/images/8-Accoommendation/Outdoor/122.webp';
+import twin01 from '../../assets/images/Twin Columns/twin-columns-01.webp';
+import twin02 from '../../assets/images/Twin Columns/twin-columns-02.webp';
+import twin03 from '../../assets/images/Twin Columns/twin-columns-03.webp';
+import twin04 from '../../assets/images/Twin Columns/twin-columns-04.webp';
+import twin05 from '../../assets/images/Twin Columns/twin-columns-05.webp';
+import twin06 from '../../assets/images/Twin Columns/twin-columns-06.webp';
+import twin07 from '../../assets/images/Twin Columns/twin-columns-07.webp';
 
 const { t, lang } = useLanguage();
 
 const galleryImages = [
-  { src: out119c },
-  { src: out120c },
-  { src: out124c },
-  { src: out131c },
-  { src: out121 },
-  { src: out122 }
+  { src: twin01 },
+  { src: twin02 },
+  { src: twin03 },
+  { src: twin04 },
+  { src: twin05 },
+  { src: twin06 },
+  { src: twin07 }
 ];
 
 const isModalOpen = ref(false);

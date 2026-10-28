@@ -352,7 +352,7 @@ export const kouPrengpretData = {
             "date": "ថ្ងៃទី 27 មិថុនា ឆ្នាំ 2025",
             "hasPin": true,
             "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
-            "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយភាពកក់ក្តៅ និងការរួមដំណើរជីវិតប្រកបដោយក្តីសុខ"
+            "highlight": "ចង់ឱ្យកូនកើតមក ស្អាត ឆ្លាត ត្រូវញញឹមឱ្យបានច្រើន"
       },
       {
             "id": 25,
@@ -365,33 +365,33 @@ export const kouPrengpretData = {
             "date": "ថ្ងៃទី 27 មិថុនា ឆ្នាំ 2025",
             "hasPin": true,
             "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
-            "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយភាពសុខដុមរមនា និងសេចក្តីស្រឡាញ់ដ៏ស្មោះស្ម័គ្រ"
+            "highlight": "ភាពត្រដាបត្រដួស ការគេរើសអើង ជាកម្លាំងចិត្តស្វែងរកការផ្លាស់ប្តូរ"
       },
       {
             "id": 26,
             "number": 26,
             "orderLabel": "គូទី ២៦",
-            "husband": "លោក ឡុច វណ្ណ",
+            "husband": "លោក ឡុច វណ្ណៈ",
             "wife": "លោកស្រី កាដូរ សុគន្ធារី",
             "husbandProfession": "វិស្វករសំណង់",
             "wifeProfession": "ម្ចាស់ហាងបោះដុំមួក ម៉ាយ ម៉ាយ",
             "date": "ថ្ងៃទី 27 មិថុនា ឆ្នាំ 2025",
             "hasPin": true,
             "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
-            "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយភាពថ្លៃថ្នូរ កិត្តិយស និងការកសាងគ្រួសារពោរពេញដោយសុភមង្គល"
+            "highlight": "ប្ដីប្រពន្ធស្រឡាញ់គ្នាស្មោះស្ម័គ្រ ធ្វើការងារអ្វីក៏រលូនទៅមុខ"
       },
       {
             "id": 27,
             "number": 27,
             "orderLabel": "គូទី ២៧",
-            "husband": "ឯកឧត្តម ឌីម ស៊ីឌាត",
+            "husband": "ឯកឧត្តម ឌីម ស៊ីដាត",
             "wife": "លោកជំទាវ ថោង សុខដាភារ៉ា",
             "husbandProfession": "ជំនួយការ ឯកឧត្តម ព្រាប កុល រដ្ឋមន្ត្រីប្រតិភូអមនាយករដ្ឋមន្ត្រី",
             "wifeProfession": "នាយករដ្ឋបាល និងចាត់តាំងបុគ្គលិក ធនាគារកសិកម្ម និងអភិវឌ្ឍន៍ជនបទ",
             "date": "ថ្ងៃទី 27 មិថុនា ឆ្នាំ 2025",
             "hasPin": false,
             "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
-            "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយភាពទន់ភ្លន់ ការយោគយល់ និងសេចក្តីសុខក្នុងជីវិតគូ"
+            "highlight": "ជាស្វាមី ធ្វើចិត្តឱ្យធ្ងន់ កុំចង់យកឈ្នះភរិយា"
       },
       {
             "id": 28,
@@ -404,7 +404,7 @@ export const kouPrengpretData = {
             "date": "ថ្ងៃទី 05 កញ្ញា ឆ្នាំ 2025",
             "hasPin": true,
             "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
-            "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយភាពក្លៀវក្លា សាមគ្គីភាព និងក្តីស្រឡាញ់ដ៏ជ្រាលជ្រៅ"
+            "highlight": "សុខចិត្តមេម៉ាយខាន់ស្លា ល្អជាងរៀបការខុសមនុស្ស"
       },
       {
             "id": 29,
@@ -417,7 +417,7 @@ export const kouPrengpretData = {
             "date": "ថ្ងៃទី 05 កញ្ញា ឆ្នាំ 2025",
             "hasPin": false,
             "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
-            "highlight": "គូស្វាមីភរិយាគំរូបញ្ញវន្ត ប្រកបដោយភាពជាអ្នកដឹកនាំ និងសុភមង្គលគ្រួសារដ៏រឹងមាំ"
+            "highlight": "លែងលះគ្នាពេលក្រ គេកាន់តែមើលងាយ"
       },
       {
             "id": 30,
@@ -430,20 +430,20 @@ export const kouPrengpretData = {
             "date": "ថ្ងៃទី 01 កក្កដា ឆ្នាំ 2026",
             "hasPin": false,
             "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
-            "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយភាពស្រស់ថ្លា សេចក្តីស្រឡាញ់ និងការថែរក្សាប្រពៃណីខ្មែរ"
+            "highlight": "ឱ្យតែមានគ្រឹះក្ដីស្រឡាញ់រឹងមាំ បញ្ហាមិនមែនជាឧបសគ្គឡើយ"
       },
       {
             "id": 31,
             "number": 31,
             "orderLabel": "គូទី ៣១",
-            "husband": "លោក អួង ភារ",
+            "husband": "លោក អួង ភារៈ",
             "wife": "លោកស្រី អឿន សុភាព",
             "husbandProfession": "ម្ចាស់សំអាងការ សុភមង្គល",
             "wifeProfession": "ម្ចាស់សំអាងការ សុភមង្គល",
             "date": "ថ្ងៃទី 01 កក្កដា ឆ្នាំ 2026",
             "hasPin": false,
             "role": "គូស្វាមីភរិយាគំរូ គូព្រេងព្រឹទ្ធ (Senior KouPrenGPret)",
-            "highlight": "គូស្វាមីភរិយាគំរូប្រកបដោយភាពរុងរឿង សុខដុមរមនា និងក្តីស្រឡាញ់យូរអង្វែង"
+            "highlight": "ប្ដីប្រពន្ធ ពេលបានឆ្លងកាត់ឧបសគ្គ កាន់តែស្រឡាញ់គ្នាខ្លាំង"
       },
       {
             "id": 32,
@@ -1051,7 +1051,7 @@ export const kouPrengpretData = {
             "id": 26,
             "number": 26,
             "orderLabel": "Couple 26",
-            "husband": "Mr. Loch Vann",
+            "husband": "Mr. Loch Vannak",
             "wife": "Mrs. Kadour Sokuntheary",
             "husbandProfession": "Civil Construction Engineer",
             "wifeProfession": "Wholesale Business Owner of May May Brand",
@@ -1116,7 +1116,7 @@ export const kouPrengpretData = {
             "id": 31,
             "number": 31,
             "orderLabel": "Couple 31",
-            "husband": "Mr. Oung Phear",
+            "husband": "Mr. Oung Phearak",
             "wife": "Mrs. Oeun Sophap",
             "husbandProfession": "Owner of Sophamongkol Wedding Embellishment",
             "wifeProfession": "Owner of Sophamongkol Wedding Embellishment",
