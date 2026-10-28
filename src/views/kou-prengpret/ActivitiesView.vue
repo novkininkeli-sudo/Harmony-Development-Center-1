@@ -108,6 +108,26 @@
                       <span>{{ lang === 'km' ? 'ពង្រីកមើលរូប' : 'Expand' }}</span>
                     </div>
                   </div>
+
+                  <!-- Multiple photos count badge -->
+                  <div 
+                    v-if="getGalleryList(0).length > 1" 
+                    class="multi-photo-pill"
+                    :title="lang === 'km' ? 'មានរូបភាពចំនួន ' + getGalleryList(0).length + ' សន្លឹក' : getGalleryList(0).length + ' photos available'"
+                  >
+                    <Images size="13" />
+                    <span>{{ getGalleryList(0).length }} {{ lang === 'km' ? 'សន្លឹក' : 'Photos' }}</span>
+                  </div>
+
+                  <!-- Dictionary Quote badge -->
+                  <div 
+                    v-if="hasCoupleQuote(0)" 
+                    class="quote-photo-pill"
+                    :title="lang === 'km' ? 'មានពាក្យស្លោកក្នុងវចនានុក្រម' : 'Dictionary quote available'"
+                  >
+                    <BookOpen size="12" />
+                    <span>{{ lang === 'km' ? 'ពាក្យស្លោក' : 'Motto' }}</span>
+                  </div>
                 </div>
 
                 <!-- Couple Info Body (Romantic Couple Design) -->
