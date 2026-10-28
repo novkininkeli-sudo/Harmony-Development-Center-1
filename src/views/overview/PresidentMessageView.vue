@@ -25,10 +25,13 @@
           </div>
           
           <div class="pres-profile-info">
-           
+            <span class="pres-position-tag">{{ t.overview.presidentMessage.position || (lang === 'km' ? 'អគ្គនាយិកា' : 'President') }}</span>
             <h2 class="pres-speaker-name">{{ t.overview.presidentMessage.speaker }}</h2>
             <p class="pres-org-name">{{ t.overview.presidentMessage.organization }}</p>
-           
+            <div v-if="t.overview.presidentMessage.welcome" class="pres-welcome-quote">
+               <Quote size="15" class="quote-mini-icon" />
+               <span>{{ t.overview.presidentMessage.welcome }}</span>
+            </div>
           </div>
         </div>
 
@@ -61,7 +64,9 @@
         <!-- 6. Formal Sign-off -->
         <footer class="pres-signoff-row">
           <div class="signoff-box">
-           
+            <p v-if="t.overview.presidentMessage?.closing" class="signoff-closing">{{ t.overview.presidentMessage.closing }}</p>
+            <h5 v-if="t.overview.presidentMessage?.signoffRole" class="signoff-role">{{ t.overview.presidentMessage.signoffRole }}</h5>
+            <div class="signoff-signature-space"></div>
             <h4 class="signoff-name">{{ t.overview.presidentMessage.speaker }}</h4>
           </div>
         </footer>
@@ -233,15 +238,15 @@ function onPresidentImgError(e) {
 }
 
 .pres-body-para {
-  margin: 0;
+  margin: 0 0 16px 0;
   color: #1e293b;
-  font-size: 1rem;
-  line-height: 1.82;
+  font-size: 1.02rem;
+  line-height: 1.85;
   text-align: left;
   text-align-last: left;
-  letter-spacing: -0.01em;
+  letter-spacing: normal;
   word-spacing: normal;
-  text-indent: 1.25rem;
+  text-indent: 0;
   font-family: var(--font-body);
   font-weight: 400;
   overflow-wrap: break-word;
@@ -393,12 +398,14 @@ function onPresidentImgError(e) {
     padding: 20px 12px 28px;
   }
   .pres-main-heading {
-    font-size: 1.25rem;
-    line-height: 1.35;
+    font-size: 1.15rem;
+    line-height: 1.4;
+    text-align: left;
   }
   .pres-sub-heading {
-    font-size: 0.82rem;
+    font-size: 0.88rem;
     margin-bottom: 12px;
+    text-align: left;
   }
   .pres-profile-row {
     flex-direction: column;
@@ -429,17 +436,16 @@ function onPresidentImgError(e) {
     padding: 6px 14px;
   }
   .pres-body-para {
-    font-size: 0.92rem;
-    line-height: 1.76;
-    text-align: justify;
+    font-size: 1.02rem;
+    line-height: 1.85;
+    text-align: left;
     text-align-last: left;
-    text-justify: inter-word;
-    letter-spacing: -0.015em;
+    letter-spacing: normal;
     word-spacing: normal;
-    text-indent: 1rem;
+    text-indent: 0;
     hyphens: none;
     -webkit-hyphens: none;
-    margin-bottom: 0;
+    margin-bottom: 14px;
   }
   .pillars-grid {
     grid-template-columns: 1fr;

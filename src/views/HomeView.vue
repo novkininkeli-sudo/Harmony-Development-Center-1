@@ -8,6 +8,56 @@
 
         <!-- Center Main Content -->
         <main class="main-center-content">
+          <!-- Official KouPrenGPret Brand Identity & Impact Banner -->
+          <section class="content-box brand-identity-showcase-card">
+            <div class="brand-identity-inner">
+              <div class="brand-identity-top-row">
+                <div class="brand-royal-badge">
+                  <Sparkles size="13" class="gold-sparkle" />
+                  <span>{{ lang === 'km' ? 'អត្តសញ្ញាណម៉ាកសញ្ញាផ្លូវការ' : 'OFFICIAL BRAND IDENTITY' }}</span>
+                </div>
+                <div class="brand-tagline-capsule">
+                  <span class="capsule-pulse-dot"></span>
+                  <span class="tagline-lbl">{{ lang === 'km' ? 'ស្លោកខ្លី៖' : 'Short Tagline:' }}</span>
+                  <strong class="tagline-val">Couple • Career • Family</strong>
+                </div>
+              </div>
+
+              <div class="brand-hero-block">
+                <div class="brand-hero-emblem-wrap">
+                  <img src="/images/logo.png" alt="KouPrenGPret Emblem" class="brand-mini-emblem" />
+                </div>
+                <div class="brand-hero-info">
+                  <div class="brand-name-group">
+                    <h2 class="brand-name-text">KouPrenGPret</h2>
+                    <span class="brand-khmer-sub">«គូព្រេងព្រឹទ្ធ»</span>
+                  </div>
+                  <span class="brand-pillars-subtitle">
+                    {{ lang === 'km' ? 'ស្វាមីភរិយា • អាជីព • គ្រួសារ' : 'The Three Enduring Pillars of Life Harmony' }}
+                  </span>
+                </div>
+                <router-link to="/overview/logo" class="brand-explore-btn">
+                  <span>{{ lang === 'km' ? 'អត្ថន័យឡូហ្គោ' : 'Logo Meaning' }}</span>
+                  <ArrowRight size="13" />
+                </router-link>
+              </div>
+
+              <!-- Brand Impact Statement Box -->
+              <div class="brand-impact-statement-box">
+                <div class="impact-statement-tag">
+                  <Award size="13" class="impact-gold-ico" />
+                  <span>{{ lang === 'km' ? 'សេចក្តីថ្លែងការណ៍ផលប៉ះពាល់ម៉ាកសញ្ញា (Brand Impact Statement)' : 'Brand Impact Statement' }}</span>
+                </div>
+                <blockquote class="impact-quote-english">
+                  “Strong Couples, Thriving Careers, Prosperous Families, and Harmonious Communities.”
+                </blockquote>
+                <p class="impact-quote-khmer">
+                  « ស្វាមីភរិយារឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា »
+                </p>
+              </div>
+            </div>
+          </section>
+
           <!-- HDC Overview Statement Spotlight -->
           <section class="content-box hdc-overview-definition-card">
             <div class="overview-def-inner">
@@ -101,7 +151,7 @@
           <section class="content-box president-welcome-card">
             <div class="president-welcome-flex">
               <div class="pres-welcome-text">
-                <span class="section-tag">{{ lang === 'km' ? 'សារស្វាគមន៍ពី អគ្គនាយិកា' : "President's Message" }}</span>
+            
                 <h3 class="pres-welcome-title">{{ t.overview.presidentMessage.title }}</h3>
                 <p class="pres-welcome-body">{{ t.overview.presidentMessage.content }}</p>
                 <div class="pres-quote-box">
@@ -114,10 +164,7 @@
           <!-- 2. HDC 5 Core Goals & Public Trust Spotlight (គោលដៅសំខាន់ៗទាំង ៥ របស់ HDC) -->
           <section class="content-box goals-spotlight-box">
             <div class="section-title-box">
-              <div class="goals-badge-pill">
-                <Sparkles size="14" />
-                <span>{{ lang === 'km' ? 'បេសកកម្ម និងគោលដៅស្នូលទាំង ៥' : '5 CORE STRATEGIC GOALS' }}</span>
-              </div>
+             
               <h2 class="section-main-title">{{ t.publicTraining.coreGoals.title }}</h2>
               <p class="section-sub-title">{{ t.publicTraining.coreGoals.subtitle }}</p>
             </div>
@@ -492,6 +539,185 @@ const downloadResource = (mat) => {
 </script>
 
 <style scoped>
+/* Official KouPrenGPret Brand Identity Showcase Card */
+.brand-identity-showcase-card {
+  background: linear-gradient(135deg, #162646 0%, #0d1a33 100%);
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(229, 169, 27, 0.28);
+  box-shadow: 0 8px 24px rgba(13, 26, 51, 0.18);
+  position: relative;
+  overflow: hidden;
+}
+.brand-identity-inner {
+  position: relative;
+  z-index: 1;
+}
+.brand-identity-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.brand-royal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(229, 169, 27, 0.15);
+  border: 1px solid rgba(229, 169, 27, 0.4);
+  color: #ffea79;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+.brand-tagline-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+.capsule-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffea79;
+  box-shadow: 0 0 8px #ffea79;
+}
+.tagline-lbl {
+  font-size: 0.72rem;
+  color: #cbd5e1;
+}
+.tagline-val {
+  font-family: var(--font-eng-title);
+  font-size: 0.84rem;
+  color: #ffea79;
+  letter-spacing: 0.5px;
+}
+.brand-hero-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.brand-hero-emblem-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+.brand-mini-emblem {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+.brand-hero-info {
+  flex: 1;
+  min-width: 200px;
+}
+.brand-name-group {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.brand-name-text {
+  font-family: var(--font-eng-title);
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+.brand-khmer-sub {
+  font-family: var(--font-khmer-title);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffea79;
+}
+.brand-pillars-subtitle {
+  display: block;
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  margin-top: 2px;
+}
+.brand-explore-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(229, 169, 27, 0.16);
+  border: 1px solid rgba(229, 169, 27, 0.35);
+  color: #ffea79;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+.brand-explore-btn:hover {
+  background: #e5a91b;
+  color: #162646;
+  border-color: #e5a91b;
+}
+.brand-impact-statement-box {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px dashed rgba(229, 169, 27, 0.35);
+  border-radius: 10px;
+  padding: 14px 18px;
+  text-align: center;
+}
+.impact-statement-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffea79;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.impact-gold-ico {
+  color: #ffd700;
+}
+.impact-quote-english {
+  font-family: var(--font-eng-title);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.5;
+  margin: 0 0 4px 0;
+  letter-spacing: 0.3px;
+}
+.impact-quote-khmer {
+  font-family: var(--font-khmer-title);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffea79;
+  line-height: 1.6;
+  margin: 0;
+}
+
 /* HDC Overview Definition Card */
 .hdc-overview-definition-card {
   background: #f8fafc;
@@ -779,14 +1005,17 @@ const downloadResource = (mat) => {
 
 .pres-welcome-title {
   color: var(--primary-blue);
-  font-size: 1.25rem;
+  font-size: var(--font-size-section-title);
+  line-height: var(--line-height-title);
   margin: 4px 0 8px;
 }
 
 .pres-welcome-body {
-  font-size: 0.95rem;
+  font-size: var(--font-size-body);
   color: #334155;
-  line-height: 1.7;
+  line-height: var(--line-height-body);
+  text-align: left;
+  text-indent: 0;
 }
 
 .pres-quote-box {
@@ -798,8 +1027,8 @@ const downloadResource = (mat) => {
   border-radius: var(--radius-sm);
   margin-top: 12px;
   color: var(--primary-blue);
-  font-size: 0.92rem;
-  line-height: 1.6;
+  font-size: var(--font-size-quote);
+  line-height: var(--line-height-quote);
 }
 
 .quote-icon {
@@ -1745,7 +1974,46 @@ const downloadResource = (mat) => {
   }
   .president-welcome-flex {
     flex-direction: column;
-    text-align: center;
+    text-align: left;
+  }
+  .pres-welcome-text {
+    text-align: left;
+  }
+  .pres-welcome-title {
+    font-size: 1.1rem !important;
+    line-height: 1.45 !important;
+    text-align: left !important;
+    margin: 6px 0 10px 0 !important;
+  }
+  .pres-welcome-body {
+    font-size: 1.02rem !important;
+    line-height: 1.85 !important;
+    color: #334155 !important;
+    text-align: left !important;
+    text-indent: 0 !important;
+    margin-bottom: 14px !important;
+  }
+  .pres-quote-box {
+    font-size: 0.98rem !important;
+    line-height: 1.7 !important;
+    text-align: left !important;
+    justify-content: flex-start !important;
+    padding: 12px 14px !important;
+  }
+  .pres-quote-box em {
+    font-size: 0.98rem !important;
+    line-height: 1.7 !important;
+    text-align: left !important;
+  }
+  .section-main-title {
+    font-size: 1.15rem !important;
+    line-height: 1.4 !important;
+    text-align: left !important;
+  }
+  .section-sub-title {
+    font-size: 0.92rem !important;
+    line-height: 1.55 !important;
+    text-align: left !important;
   }
   .pillars-grid-cards,
   .revenue-grid,

@@ -570,14 +570,18 @@
 .section-main-title {
   font-family: var(--font-khmer-title);
   color: var(--primary-blue);
-  font-size: 1.45rem;
-  line-height: 1.4;
+  font-size: var(--font-size-section-title);
+  font-weight: 700;
+  line-height: var(--line-height-title);
+  text-align: left;
 }
 
 .section-sub-title {
-  font-size: 0.95rem;
+  font-size: var(--font-size-sub-title);
   color: var(--text-muted);
-  margin-top: 4px;
+  margin-top: 5px;
+  line-height: var(--line-height-sub-title);
+  text-align: left;
 }
 
 .content-box {
@@ -592,35 +596,26 @@
 /* Enhanced Reading Flow & Typography */
 .content-box p {
   color: var(--text-main);
-  line-height: 1.95;
-  font-size: 1.02rem;
+  line-height: var(--line-height-body);
+  font-size: var(--font-size-body);
+  text-align: left;
+  text-indent: 0;
 }
 
 html[lang="km"] .content-box p {
-  line-height: 2.0;
-  font-size: 1.04rem;
-  letter-spacing: 0.005em;
+  line-height: var(--line-height-body);
+  font-size: var(--font-size-body);
+  letter-spacing: normal;
+  text-align: left;
+  text-indent: 0;
 }
 
 html[lang="en"] .content-box p {
   line-height: 1.65;
   font-size: 0.98rem;
   letter-spacing: -0.005em;
-}
-
-.section-main-title {
-  font-family: var(--font-khmer-title);
-  color: var(--primary-blue);
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.section-sub-title {
-  font-size: 0.96rem;
-  color: var(--text-muted);
-  margin-top: 5px;
-  line-height: 1.6;
+  text-align: left;
+  text-indent: 0;
 }
 
 /* Hide Breadcrumbs Completely on All Pages */
@@ -921,13 +916,13 @@ html[lang="en"] .content-box p {
   .president-welcome-card p,
   .why-body-para,
   .reading-body-para {
-    font-size: 0.92rem !important;
-    line-height: 1.76 !important;
-    text-align: justify !important;
+    font-size: var(--font-size-body) !important;
+    line-height: var(--line-height-body) !important;
+    text-align: left !important;
     text-align-last: left !important;
-    text-justify: inter-word !important;
-    text-indent: 1rem !important;
-    letter-spacing: -0.015em !important;
+    text-justify: auto !important;
+    text-indent: 0 !important;
+    letter-spacing: normal !important;
     word-spacing: normal !important;
     hyphens: none !important;
     -webkit-hyphens: none !important;
@@ -935,18 +930,26 @@ html[lang="en"] .content-box p {
     word-break: normal;
   }
   .section-main-title {
-    font-size: 1.18rem !important;
-    line-height: 1.35 !important;
+    font-size: var(--font-size-section-title) !important;
+    line-height: var(--line-height-title) !important;
+    text-align: left !important;
   }
   .section-sub-title {
-    font-size: 0.8rem !important;
-    line-height: 1.4 !important;
-    margin-top: 3px;
+    font-size: var(--font-size-sub-title) !important;
+    line-height: var(--line-height-sub-title) !important;
+    margin-top: 4px;
+    text-align: left !important;
   }
   .pres-welcome-flex {
     flex-direction: column;
-    text-align: center;
+    text-align: left;
     gap: 14px;
+  }
+  .pres-welcome-title {
+    font-size: var(--font-size-section-title) !important;
+    line-height: var(--line-height-title) !important;
+    text-align: left !important;
+    margin: 6px 0 10px 0 !important;
   }
   .pres-welcome-img {
     width: 90px;
@@ -1074,13 +1077,12 @@ html[lang="en"] .content-box p {
     grid-template-columns: 1fr;
   }
   .pres-body-para {
-    text-indent: 1rem !important;
-    font-size: 0.92rem !important;
-    line-height: 1.76 !important;
-    text-align: justify !important;
+    text-indent: 0 !important;
+    font-size: var(--font-size-body) !important;
+    line-height: var(--line-height-body) !important;
+    text-align: left !important;
     text-align-last: left !important;
-    text-justify: inter-word !important;
-    letter-spacing: -0.015em !important;
+    letter-spacing: normal !important;
     word-spacing: normal !important;
     hyphens: none !important;
     -webkit-hyphens: none !important;

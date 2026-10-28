@@ -179,10 +179,13 @@ export const overviewData = {
     },
     "presidentMessage": {
       "title": "សារស្វាគមន៍ពី ប្រធានក្រុមប្រឹក្សាភិបាល គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលសុខដុមរមនា",
+      "welcome": "សូមស្វាគមន៍មកកាន់ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា!",
       "speaker": "លោក ពេជ្រ ចិត្រា",
-      "position": "អគ្គនាយក",
-      "slogan": "«គូជីវិតរឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា »",
-      "quote": "«គូជីវិតរឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា »",
+      "position": "ស្ថាបនិក និងប្រធាន",
+      "organization": "មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)",
+      "signoffRole": "ស្ថាបនិក និងប្រធាន មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា",
+      "slogan": "«ស្វាមីភរិយារឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា»",
+      "quote": "«ស្វាមីភរិយារឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា»",
       "content": "ជាកិត្តិយស និងសេចក្តីសោមនស្សរីករាយយ៉ាងក្រៃលែង ដែលខ្ញុំបានស្វាគមន៍ សម្តេច ឯកឧត្តម លោកឧកញ៉ា លោកជំទាវ មន្ត្រីរាជការ គូព្រេងព្រឹទ្ធ សាធារណជនជាតិ និងអន្តរជាតិ ទាំងអស់មកកាន់ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា ដែលជាមជ្ឈមណ្ឌលប្តេជ្ញាចិត្តក្នុងការលើកទឹកចិត្តមនុស្ស ពង្រឹងទំនាក់ទំនង អភិវឌ្ឍអាជីព និងកសាងគ្រួសារដ៏ប្រកបដោយសុភមង្គល។",
       "paragraphs": [
         "ជាកិត្តិយស និងសេចក្តីសោមនស្សរីករាយយ៉ាងក្រៃលែង ដែលខ្ញុំបានស្វាគមន៍ សម្តេច ឯកឧត្តម លោកឧកញ៉ា លោកជំទាវ មន្ត្រីរាជការ គូព្រេងព្រឹទ្ធ សាធារណជនជាតិ និងអន្តរជាតិ ទាំងអស់មកកាន់ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា ដែលជាមជ្ឈមណ្ឌលប្តេជ្ញាចិត្តក្នុងការលើកទឹកចិត្តមនុស្ស ពង្រឹងទំនាក់ទំនង អភិវឌ្ឍអាជីព និងកសាងគ្រួសារដ៏ប្រកបដោយសុភមង្គល។",
@@ -197,7 +200,7 @@ export const overviewData = {
       ],
       "conclusion": "យើងខ្ញុំទន្ទឹងរង់ចាំស្វាគមន៍ សម្តេច ឯកឧត្តម លោកឧកញ៉ា លោកជំទាវ មន្ត្រីរាជការ គូព្រេងព្រឹទ្ធ សាធារណជនជាតិ និងអន្តរជាតិ ដោយក្តីសោមនស្សរីករាយ និងកិត្តិយសយ៉ាងក្រៃលែង។",
       "closing": "សូម គោរពជូនពរ សុខភាពល្អ សុភមង្គល និងជោគជ័យគ្រប់ភារកិច្ចជានិច្ចនិរន្តរ៍ ។",
-      "avatar": "/images/manpresident.jpg"
+      "avatar": "/images/man-president.jpg"
     },
     "purpose": {
       "title": "គោលបំណងរបស់យើង",
@@ -735,7 +738,7 @@ export const overviewData = {
       "summary": {
         "title": "Comprehensive Synthesis",
         "content": "The KouPrenGPret emblem signifies our heartfelt commitment to uniting and cultivating life's three quintessential pillars: Couple, Career, and Family—rooted in love, knowledge, accountability, and harmony.",
-        "motto": "\"Strong life couples, thriving careers, prosperous families, and harmonious communities\"",
+        "motto": "\"Strong Couples, Thriving Careers, Prosperous Families, and Harmonious Communities.\"",
         "pillars": "Couple • Career • Family"
       },
       "history": {
@@ -838,12 +841,14 @@ export const overviewData = {
       }
     },
     "presidentMessage": {
-      "title": "Welcome Message from Board of Directors of KouPrenGPret Harmony Development Center",
-
+      "title": "Welcome Message from President of Harmony Development Center",
+      "welcome": "Welcome to Harmony Development Center!",
       "speaker": "Mr. Pich Chetra",
-      "position": "President",
-      "slogan": "\"Strong life couples, thriving careers, prosperous families, and harmonious Communities\"",
-      "quote": "\"Strong life couples, thriving careers, prosperous families, and harmonious Communities\"",
+      "position": "Founder & President",
+      "organization": "Harmony Development Center (HDC)",
+      "signoffRole": "Founder & President of Harmony Development Center",
+      "slogan": "\"Strong Couples, Thriving Careers, Prosperous Families, and Harmonious Communities.\"",
+      "quote": "\"Strong Couples, Thriving Careers, Prosperous Families, and Harmonious Communities.\"",
       "content": "It is my great pleasure and honor to welcome Samdach, Your Excellencies, Oknha, Lok Chumteav, civil servants, Kou PrenGPret, national and international publics, to Harmony Development Center, a Center committed to inspiring people, strengthening relationships, developing careers, and building wonderful families.",
       "paragraphs": [
         "It is my great pleasure and honor to welcome Samdach, Your Excellencies, Oknha, Lok Chumteav, civil servants, Kou PrenGPret, national and international publics, to Harmony Development Center, a Center committed to inspiring people, strengthening relationships, developing careers, and building wonderful families.",
@@ -857,7 +862,8 @@ export const overviewData = {
         "3. Wonderful Family"
       ],
       "conclusion": "We look forward to welcoming Samdach, Your Excellencies, Oknha, Lok Chumteav, civil servants, Kou PrenGPret, national and international publics, with the greatest pleasure.",
-      "avatar": "/images/manpresident.jpg"
+      "closing": "Wishing you good health, lasting happiness, and great success in all your endeavors.",
+      "avatar": "/images/man-president.jpg"
     },
     "purpose": {
       "title": "OUR PURPOSE",

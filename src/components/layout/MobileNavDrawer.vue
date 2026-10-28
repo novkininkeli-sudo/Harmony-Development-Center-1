@@ -98,7 +98,7 @@
                       <span>{{ lang === 'km' ? 'អត្ថន័យនៃនិមិត្តសញ្ញា' : 'Our Logo & Its Meaning' }}</span>
                     </router-link>
                     <router-link to="/overview/president" class="acc-sub-link" @click="onNavClick">
-                      <span>{{ lang === 'km' ? 'សារពីអគ្គនាយិកា' : "Board of Directors’ Message" }}</span>
+                      <span>{{ lang === 'km' ? 'សារពីប្រធាន' : "Board of Directors’ Message" }}</span>
                     </router-link>
                     <router-link to="/overview/purpose" class="acc-sub-link" @click="onNavClick">
                       <span>{{ lang === 'km' ? 'គោលបំណងរបស់យើង' : 'Our Purposes' }}</span>
@@ -528,17 +528,17 @@
         <div class="sidebar-card">
           <div class="sidebar-card-header">
             <UserCheck size="16" style="flex-shrink: 0;" />
-            <h4>{{ lang === 'km' ? 'ស្ថាបនិក និងអគ្គនាយិកា' : 'Founder & President' }}</h4>
+            <h4>{{ lang === 'km' ? 'ស្ថាបនិក និងប្រធាន' : 'Founder & President' }}</h4>
           </div>
           <div class="sidebar-card-body president-widget">
             <img 
-              src="/images/president.webp" 
-              alt="Mrs. Chan Davy" 
+              src="/images/man-president.jpg" 
+              :alt="lang === 'km' ? 'លោក ពេជ្រ ចិត្រា' : 'Mr. Pich Chetra'" 
               class="president-avatar"
               loading="lazy"
             />
-            <h5 class="president-name">{{ lang === 'km' ? 'អគ្គនាយិកា ច័ន្ទ ដាវី' : 'Mrs. Chan Davy' }}</h5>
-            <p class="president-title">{{ lang === 'km' ? 'អគ្គនាយិកា នៃមជ្ឈមណ្ឌលអភិវឌ្ឍន៍ សុខដុមរមនា (HDC)' : 'President of Harmony Development Center (HDC)' }}</p>
+            <h5 class="president-name">{{ lang === 'km' ? 'លោក ពេជ្រ ចិត្រា' : 'Mr. Pich Chetra' }}</h5>
+            <p class="president-title">{{ lang === 'km' ? 'ស្ថាបនិក និងប្រធាន មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)' : 'Founder & President of Harmony Development Center (HDC)' }}</p>
             <p class="president-quote">
               "{{ lang === 'km' 
                 ? 'សុភមង្គលពិតប្រាកដ ចាប់ផ្តើមពីការយល់ដឹងពីខ្លួនឯង ការជ្រើសរើសដៃគូត្រូវ និងការកសាងគ្រួសាររឹងមាំ។' 
