@@ -17,12 +17,28 @@
 
       <!-- Quick Sub-navigation Cards -->
       <div class="content-box">
-        <div class="sub-nav-grid" style="grid-template-columns: 1fr;">
+        <div class="sub-nav-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
           <router-link to="/kou-prengpret/activities" class="sub-nav-card">
-            <Activity size="22" class="card-ico" />
+            <Award size="22" class="card-ico" />
             <div class="card-info">
-              <strong>G. សកម្មភាពគូព្រេងព្រឹទ្ធ (Kou PrenGPret Activities)</strong>
-              <small>{{ lang === 'km' ? 'រួមបញ្ចូល៖ គូព្រេងព្រឹទ្ធគំរូ ទាំង ៣៨ គូ' : 'Featuring: Official 38 Role Model Couples' }}</small>
+              <strong>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធ Senior (៣៨ គូ)' : 'Senior KouPrenGPret (38 Couples)' }}</strong>
+              <small>{{ lang === 'km' ? 'គូស្វាមីភរិយាគំរូរៀមច្បង' : 'Veteran Role Model Couples' }}</small>
+            </div>
+            <ArrowRight size="16" class="sub-nav-arr" />
+          </router-link>
+          <router-link to="/kou-prengpret/junior-couples" class="sub-nav-card">
+            <Sparkles size="22" class="card-ico" />
+            <div class="card-info">
+              <strong>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធ Junior (១០ គូ)' : 'Junior KouPrenGPret (10 Couples)' }}</strong>
+              <small>{{ lang === 'km' ? 'គូស្វាមីភរិយាគំរូ ជំនាន់ក្រោយ' : 'Junior Role Model Couples' }}</small>
+            </div>
+            <ArrowRight size="16" class="sub-nav-arr" />
+          </router-link>
+          <router-link to="/kou-prengpret/new-couples" class="sub-nav-card">
+            <UserPlus size="22" class="card-ico" />
+            <div class="card-info">
+              <strong>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធថ្មីៗ (ចុះឈ្មោះ)' : 'New KouPrenGPret (Join)' }}</strong>
+              <small>{{ lang === 'km' ? 'ការចុះឈ្មោះ និងការគាំទ្រ' : 'Registration & Mentorship' }}</small>
             </div>
             <ArrowRight size="16" class="sub-nav-arr" />
           </router-link>
@@ -122,7 +138,7 @@ import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { getCouplePrimaryImage } from '../../assets/images/kou-prengpret/index.js';
-import { Activity, Award, UserPlus, BookOpenCheck, ArrowRight } from 'lucide-vue-next';
+import { Activity, Award, UserPlus, BookOpenCheck, ArrowRight, Sparkles } from 'lucide-vue-next';
 
 const { t, lang } = useLanguage();
 

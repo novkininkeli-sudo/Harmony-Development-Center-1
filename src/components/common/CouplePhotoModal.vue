@@ -81,6 +81,12 @@
               class="leader-large-photo"
             />
           </Transition>
+
+          <!-- Quote Indicator Banner when viewing a dictionary quote -->
+          <div v-if="isQuoteImage(currentImageSrc)" class="modal-quote-pill">
+            <BookOpen :size="13" />
+            <span>{{ lang === 'km' ? 'ពាក្យស្លោកគូព្រេងព្រឹទ្ធផ្លូវការ' : 'Official KouPrenGPret Motto' }}</span>
+          </div>
         </div>
 
         <!-- Next Button -->
@@ -103,11 +109,14 @@
           :key="idx"
           type="button"
           class="couple-thumb-btn"
-          :class="{ active: idx === photoIndex }"
+          :class="{ active: idx === photoIndex, 'is-quote-thumb': isQuoteImage(imgSrc) }"
           @click="photoIndex = idx"
-          :title="lang === 'km' ? 'រូបភាពទី ' + (idx + 1) : 'Photo ' + (idx + 1)"
+          :title="isQuoteImage(imgSrc) ? (lang === 'km' ? 'ពាក្យស្លោក' : 'Motto Quote') : (lang === 'km' ? 'រូបភាពទី ' + (idx + 1) : 'Photo ' + (idx + 1))"
         >
           <img :src="imgSrc" alt="Thumbnail" />
+          <span v-if="isQuoteImage(imgSrc)" class="thumb-quote-tag">
+            {{ lang === 'km' ? 'ស្លោក' : 'Quote' }}
+          </span>
         </button>
       </div>
 
@@ -187,8 +196,13 @@ import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import { useCoupleAudio } from '../../composables/useCoupleAudio';
 import BaseModal from './BaseModal.vue';
-import { ChevronLeft, ChevronRight, Heart, X, Volume2, Play, Pause } from 'lucide-vue-next';
+import { ChevronLeft, ChevronRight, Heart, X, Volume2, Play, Pause, BookOpen } from 'lucide-vue-next';
 import { getCouplePrimaryImage, getCoupleGalleryImages } from '../../assets/images/kou-prengpret/index.js';
+
+function isQuoteImage(src) {
+  if (!src || typeof src !== 'string') return false;
+  return src.includes('quote-') || src.includes('quotes');
+}
 
 const {
   hasAudio,
@@ -769,6 +783,46 @@ onBeforeUnmount(() => {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.couple-thumb-btn.is-quote-thumb {
+  position: relative;
+  border-color: rgba(212, 160, 23, 0.5);
+}
+
+.thumb-quote-tag {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(184, 134, 11, 0.95);
+  color: #ffffff;
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 1px 2px;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+
+.modal-quote-pill {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(8px);
+  color: #f1c40f;
+  border: 1px solid rgba(241, 196, 15, 0.35);
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 5;
 }
 
 /* Footer Navigation (Exact match to Structure LeaderPhotoModal) */

@@ -1166,7 +1166,7 @@ export const overviewData = {
       "levels": [
         {
           "name": "Mr. PICH CHETRA",
-          "position": "Founder & Board of Director",
+          "position": "Founder & Board of Directors",
           "image": "/images/team/member7.webp"
         },
         {

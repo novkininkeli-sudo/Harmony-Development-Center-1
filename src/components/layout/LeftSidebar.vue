@@ -37,7 +37,7 @@
                   <span>{{ lang === 'km' ? 'អត្ថន័យនៃនិមិត្តសញ្ញា' : 'Our Logo & Its Meaning' }}</span>
                 </router-link>
                 <router-link to="/overview/president" class="acc-sub-link">
-                  <span>{{ lang === 'km' ? 'សារពីអគ្គនាយិកា' : "President’s Message" }}</span>
+                  <span>{{ lang === 'km' ? 'សារពីអគ្គនាយិកា' : "Board of Directors’ Message" }}</span>
                 </router-link>
                 <router-link to="/overview/purpose" class="acc-sub-link">
                   <span>{{ lang === 'km' ? 'គោលបំណងរបស់យើង' : 'Our Purposes' }}</span>
@@ -324,12 +324,37 @@
             </button>
             <transition name="accordion">
               <div v-show="openSections.kouActivities" class="nav-group-items">
-                <router-link 
-                  to="/kou-prengpret/activities" 
-                  :class="['acc-sub-link', { active: $route.path === '/kou-prengpret/activities' || $route.path === '/kou-prengpret/role-models' }]"
-                >
-                  <span>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធគំរូ' : 'KouPrenGPret Role-Model Couples' }}</span>
-                </router-link>
+                <!-- 8.1 Role Model Couples with Child Links (Senior & Junior) -->
+                <div class="nested-sub-section">
+                  <button 
+                    type="button" 
+                    class="nested-sub-header" 
+                    :class="{ 'is-open': openSections.kouRoleModels, 'is-active': isSectionActive('kouRoleModels') }"
+                    @click="toggleSection('kouRoleModels')"
+                    :aria-expanded="openSections.kouRoleModels"
+                  >
+                    <div class="nested-header-left">
+                      <span class="nested-title-text">{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធគំរូ' : 'KouPrenGPret Role-Model Couples' }}</span>
+                    </div>
+                    <ChevronDown size="12" class="nested-chevron" :class="{ 'rotated': openSections.kouRoleModels }" />
+                  </button>
+                  <transition name="accordion">
+                    <div v-show="openSections.kouRoleModels" class="nested-group-items">
+                      <router-link 
+                        to="/kou-prengpret/activities" 
+                        :class="['acc-nested-link', { active: $route.path === '/kou-prengpret/activities' || $route.path === '/kou-prengpret/role-models' || $route.path.startsWith('/kou-prengpret/senior') }]"
+                      >
+                        <span>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធ Senior' : 'Senior KouPrenGPret' }}</span>
+                      </router-link>
+                      <router-link 
+                        to="/kou-prengpret/junior-couples" 
+                        :class="['acc-nested-link', { active: $route.path === '/kou-prengpret/junior-couples' || $route.path.startsWith('/kou-prengpret/junior') }]"
+                      >
+                        <span>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធ Junior' : 'Junior KouPrenGPret' }}</span>
+                      </router-link>
+                    </div>
+                  </transition>
+                </div>
                 <router-link 
                   to="/kou-prengpret/new-couples" 
                   :class="['acc-sub-link', { active: $route.path.startsWith('/kou-prengpret/new-couples') }]"
@@ -538,7 +563,9 @@ const isSectionActive = (sectionKey) => {
     case 'transformingLives':
       return path.startsWith('/packages/transforming-lives') || path.startsWith('/packages/mean-sambok') || path.startsWith('/packages/liberation');
     case 'kouActivities':
-      return path.startsWith('/kou-prengpret/activities') || path.startsWith('/kou-prengpret/new-couples') || path.startsWith('/kou-prengpret/workshops');
+      return path.startsWith('/kou-prengpret');
+    case 'kouRoleModels':
+      return path === '/kou-prengpret/activities' || path.startsWith('/kou-prengpret/role-models') || path.startsWith('/kou-prengpret/senior') || path.startsWith('/kou-prengpret/junior');
     case 'events':
       return path.startsWith('/events');
     case 'merchandise':
@@ -561,6 +588,7 @@ const openSections = ref({
   packages: isSectionActive('packages'),
   transformingLives: isSectionActive('transformingLives'),
   kouActivities: isSectionActive('kouActivities'),
+  kouRoleModels: isSectionActive('kouRoleModels') || isSectionActive('kouActivities'),
   events: isSectionActive('events'),
   merchandise: isSectionActive('merchandise'),
   training: isSectionActive('training'),
@@ -568,6 +596,9 @@ const openSections = ref({
 
 const toggleSection = (sectionKey) => {
   openSections.value[sectionKey] = !openSections.value[sectionKey];
+  if (sectionKey === 'kouActivities' && openSections.value.kouActivities) {
+    openSections.value.kouRoleModels = true;
+  }
 };
 
 const updateActiveSectionFromRoute = () => {
@@ -589,7 +620,12 @@ const updateActiveSectionFromRoute = () => {
       openSections.value.transformingLives = true;
     }
   }
-  if (path.startsWith('/kou-prengpret/activities') || path.startsWith('/kou-prengpret/new-couples') || path.startsWith('/kou-prengpret/workshops')) openSections.value.kouActivities = true;
+  if (path.startsWith('/kou-prengpret')) {
+    openSections.value.kouActivities = true;
+    if (path.startsWith('/kou-prengpret/activities') || path.startsWith('/kou-prengpret/role-models') || path.startsWith('/kou-prengpret/senior') || path.startsWith('/kou-prengpret/junior')) {
+      openSections.value.kouRoleModels = true;
+    }
+  }
   if (path.startsWith('/events')) openSections.value.events = true;
   if (path.startsWith('/merchandise') || path.startsWith('/products')) openSections.value.merchandise = true;
   if (path.startsWith('/training') || path.startsWith('/resource-center') || path.startsWith('/workshops')) openSections.value.training = true;

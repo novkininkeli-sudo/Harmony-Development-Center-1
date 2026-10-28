@@ -23,6 +23,12 @@
           </div>
           <h1 class="facility-title">{{ lang === 'km' ? 'Komping Pouy Krom ភោជនីយដ្ឋានកំពីងពួយក្រោម' : 'Komping Pouy Krom Restaurant (Lower Riverfront)' }}</h1>
           <p class="facility-subtitle">{{ lang === 'km' ? 'ភោជនីយដ្ឋានកំពីងពួយក្រោម ជាភោជនីយដ្ឋានបណ្តែតទឹក ដែលប្រកបដោយបរិយាកាសបែបធម្មជាតិស្រស់ស្រាយ។ លោកអ្នកអាចកក់ទុកនូវកញ្ចុះជាលក្ខណៈឯកជនសម្រាប់ការជួបជុំជាមួយក្រុមគ្រួសារ ឬមិត្តភក្តិ ឋិតនៅលើអូរលោកយាយសត្វពង ដោយព័ទ្ធជុំវិញដោយទេសភាពបៃតង។' : 'Escape to a serene oasis where nature meets Khmer culinary traditions at our floating huts. Nestled on a picturesque pond surrounded by lush greenery, these unique dining spaces offer an unforgettable waterside experience.' }}</p>
+          <div class="header-action-row" style="margin-top: 1rem;">
+            <a href="#facility-menu" class="btn-jump-menu">
+              <BookOpen size="14" />
+              <span>{{ lang === 'km' ? 'មើលបញ្ជីមុខម្ហូប និងភេសជ្ជៈ (៤២ ទំព័រ)' : 'View Food & Drink Menu (42 Pages)' }}</span>
+            </a>
+          </div>
           <div class="gold-divider"></div>
         </header>
 
@@ -76,7 +82,13 @@
           </div>
         </div>
 
-        <!-- 5. Inquiry Action Box -->
+        <!-- 5. Food & Drink Menu Section -->
+        <FacilityMenuSection 
+          :pages="kompingPouyMenu" 
+          :menu-title="lang === 'km' ? 'បញ្ជីមុខម្ហូប និងភេសជ្ជៈ ភោជនីយដ្ឋានកំពីងពួយក្រោម' : 'Komping Pouy Krom Food & Beverage Menu'" 
+        />
+
+        <!-- 6. Inquiry Action Box -->
         <div class="booking-inquiry-box">
           <div class="booking-text">
             <h3>{{ lang === 'km' ? 'កក់ខ្ចុះអាហារនៅកំពីងពួយក្រោម?' : 'Book a Riverfront Hut at Komping Pouy Krom?' }}</h3>
@@ -158,7 +170,9 @@ import { ref, onMounted, onUnmounted } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { Utensils, ZoomIn, X, ChevronLeft, ChevronRight, CheckCircle2, Send } from 'lucide-vue-next';
+import FacilityMenuSection from '../../components/common/FacilityMenuSection.vue';
+import { kompingPouyMenu } from '../../data/facilityMenus.js';
+import { Utensils, ZoomIn, X, ChevronLeft, ChevronRight, CheckCircle2, Send, BookOpen } from 'lucide-vue-next';
 
 import kpk1 from '../../assets/images/restaurant-cafe/komping-pouy-krom/slide-1.webp';
 import kpk2 from '../../assets/images/restaurant-cafe/komping-pouy-krom/slide-2.webp';
@@ -545,5 +559,27 @@ onUnmounted(() => {
 .fade-enter-from,
 .fade-leave-to {
   opacity: 0;
+}
+
+.btn-jump-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.15rem;
+  background: rgba(184, 134, 11, 0.12);
+  color: #996515;
+  border: 1px solid rgba(184, 134, 11, 0.35);
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-jump-menu:hover {
+  background: #b8860b;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(184, 134, 11, 0.25);
 }
 </style>

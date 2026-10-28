@@ -23,6 +23,12 @@
           </div>
           <h1 class="facility-title">{{ lang === 'km' ? 'Komping Pouy Ler ភោជនីយដ្ឋានកំពីងពួយលើ' : 'Komping Pouy Ler Restaurant (Upper Pavilion)' }}</h1>
           <p class="facility-subtitle">{{ lang === 'km' ? 'ភោជនីយដ្ឋានកំពីងពួយលើ ជាភោជនីយដ្ឋានបែបកញ្ចុះវែង ដែលមានទីតាំងតាមបណ្តោយស្រះឈូក ជាទីតាំងសម្រាប់ការទទួលទានអាហារបែបខ្មែរ គយគន់មើលទេសភាពស្រះឈូក និងស្រូបយកនូវខ្យល់បរិសុទ្ធបែបធម្មជាតិ។' : 'Immerse yourself in authentic Khmer cuisine at our charming long wooden hut beside a tranquil pond. Escape the city, breathe in crisp fresh air, and savor exquisite dishes in a setting cherished by locals.' }}</p>
+          <div class="header-action-row" style="margin-top: 1rem;">
+            <a href="#facility-menu" class="btn-jump-menu">
+              <BookOpen size="14" />
+              <span>{{ lang === 'km' ? 'មើលបញ្ជីមុខម្ហូប និងភេសជ្ជៈ (៤២ ទំព័រ)' : 'View Food & Drink Menu (42 Pages)' }}</span>
+            </a>
+          </div>
           <div class="gold-divider"></div>
         </header>
 
@@ -76,7 +82,32 @@
           </div>
         </div>
 
-        <!-- 5. Inquiry Action Box -->
+        <!-- 5. Food & Drink Menu Section -->
+        <div class="menu-tabs-selector" style="margin-top: 3rem; margin-bottom: -2.5rem; position: relative; z-index: 2; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <button 
+            type="button" 
+            :class="['btn-menu-tab', { active: activeMenuTab === 'main' }]"
+            @click="activeMenuTab = 'main'"
+          >
+            {{ lang === 'km' ? 'មុខម្ហូបកំពីងពួយលើ (៤២ ទំព័រ)' : 'Komping Pouy Menu (42 Pages)' }}
+          </button>
+          <button 
+            type="button" 
+            :class="['btn-menu-tab', { active: activeMenuTab === 'lertek' }]"
+            @click="activeMenuTab = 'lertek'"
+          >
+            {{ lang === 'km' ? 'មុខម្ហូបពិសេសលើទឹក LERTEK (២ ទំព័រ)' : 'LERTEK Overwater Menu (2 Pages)' }}
+          </button>
+        </div>
+
+        <FacilityMenuSection 
+          :pages="activeMenuTab === 'lertek' ? lertekMenu : kompingPouyMenu" 
+          :menu-title="activeMenuTab === 'lertek' 
+            ? (lang === 'km' ? 'មុខម្ហូបពិសេសភោជនីយដ្ឋានលើទឹក LERTEK' : 'LERTEK Overwater Restaurant Menu') 
+            : (lang === 'km' ? 'បញ្ជីមុខម្ហូប និងភេសជ្ជៈ ភោជនីយដ្ឋានកំពីងពួយលើ' : 'Komping Pouy Ler Food & Beverage Menu')" 
+        />
+
+        <!-- 6. Inquiry Action Box -->
         <div class="booking-inquiry-box">
           <div class="booking-text">
             <h3>{{ lang === 'km' ? 'កក់តុអាហារនៅកំពីងពួយលើ?' : 'Reserve a Table at Komping Pouy Ler?' }}</h3>
@@ -158,7 +189,11 @@ import { ref, onMounted, onUnmounted } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { Utensils, ZoomIn, X, ChevronLeft, ChevronRight, CheckCircle2, Send } from 'lucide-vue-next';
+import FacilityMenuSection from '../../components/common/FacilityMenuSection.vue';
+import { kompingPouyMenu, lertekMenu } from '../../data/facilityMenus.js';
+import { Utensils, ZoomIn, X, ChevronLeft, ChevronRight, CheckCircle2, Send, BookOpen } from 'lucide-vue-next';
+
+const activeMenuTab = ref('main');
 
 import kpl1 from '../../assets/images/restaurant-cafe/komping-pouy-ler/slide-1.webp';
 import kpl2 from '../../assets/images/restaurant-cafe/komping-pouy-ler/slide-2.webp';
@@ -545,5 +580,52 @@ onUnmounted(() => {
 .fade-enter-from,
 .fade-leave-to {
   opacity: 0;
+}
+
+.btn-jump-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.15rem;
+  background: rgba(184, 134, 11, 0.12);
+  color: #996515;
+  border: 1px solid rgba(184, 134, 11, 0.35);
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-jump-menu:hover {
+  background: #b8860b;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(184, 134, 11, 0.25);
+}
+
+.btn-menu-tab {
+  padding: 0.6rem 1.25rem;
+  border-radius: 0.75rem 0.75rem 0 0;
+  border: 1px solid rgba(212, 160, 23, 0.3);
+  border-bottom: none;
+  background: #ffffff;
+  color: #666;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-menu-tab:hover {
+  color: #996515;
+  background: rgba(254, 250, 240, 0.9);
+}
+
+.btn-menu-tab.active {
+  background: linear-gradient(180deg, #b8860b 0%, #996515 100%);
+  color: #ffffff;
+  border-color: #996515;
+  box-shadow: 0 -4px 10px rgba(184, 134, 11, 0.15);
 }
 </style>
