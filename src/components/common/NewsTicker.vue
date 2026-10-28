@@ -53,26 +53,21 @@ const { t, lang } = useLanguage();
 const isPaused = ref(false);
 
 const tickerItems = computed(() => {
-  // Official HDC Slogan in Khmer & English
-  const sloganKm = '«គូជីវិតរឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា»';
-  const sloganEn = '"Strong life couples, thriving careers, prosperous families, and harmonious Communities"';
-
-  const announcements = t.value?.events?.announcements?.map(a => a.title) || [];
-  const events = t.value?.events?.mainEvents?.map(e => `${e.title} (${e.date})`) || [];
-  const welcome = lang.value === 'km' 
-    ? 'ស្វាគមន៍ការចុះឈ្មោះចូលរួមវគ្គបណ្តុះបណ្តាល «គូជីវិតឥតគណនា» និង «Transforming Life» ជំនាន់ថ្មី' 
-    : 'Welcome applications for the new cohort of Priceless Couples and Transforming Life programs.';
+  // Official HDC / KouPrenGPret Brand, Tagline & Impact Statement
+  const brandTagline = 'KouPrenGPret • Couple • Career • Family';
+  const sloganEn = '“Strong Couples, Thriving Careers, Prosperous Families, and Harmonious Communities.”';
+  const sloganKm = '«ស្វាមីភរិយារឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា»';
 
   return [
     {
-      badge: lang.value === 'km' ? 'ពាក្យស្លោក' : 'SLOGAN',
-      text: sloganKm,
-      class: 'slogan-km-item'
+      badge: 'BRAND',
+      text: brandTagline,
+      class: 'brand-tagline-item'
     },
     {
-      badge: 'EN SLOGAN',
-      text: sloganEn,
-      class: 'slogan-en-item'
+      badge: lang.value === 'km' ? 'ពាក្យស្លោក' : 'KM SLOGAN',
+      text: sloganKm,
+      class: 'slogan-km-item'
     },
     {
       badge: lang.value === 'km' ? 'បាវចនា' : 'MOTTO',
@@ -83,21 +78,6 @@ const tickerItems = computed(() => {
       badge: lang.value === 'km' ? 'បាវចនា' : 'MOTTO',
       text: lang.value === 'km' ? '«រីកចម្រើនជាមួយគ្នាប្រកបដោយភាពសុខដុមរមនា»' : 'Grow together in harmony.',
       class: 'motto-item'
-    },
-    ...announcements.map(title => ({
-      badge: lang.value === 'km' ? 'សេចក្តីជូនដំណឹង' : 'NOTICE',
-      text: title,
-      class: 'announcement-item'
-    })),
-    ...events.map(ev => ({
-      badge: lang.value === 'km' ? 'កម្មវិធី' : 'EVENT',
-      text: ev,
-      class: 'event-item'
-    })),
-    {
-      badge: lang.value === 'km' ? 'ដំណឹងថ្មី' : 'UPDATE',
-      text: welcome,
-      class: 'welcome-item'
     }
   ];
 });
@@ -212,6 +192,21 @@ const tickerItems = computed(() => {
   text-transform: uppercase;
 }
 
+/* Brand Tagline Item Style */
+.brand-tagline-item .item-pill {
+  background: linear-gradient(135deg, #162646 0%, #0c182e 100%);
+  color: #ffea79;
+  border: 1px solid rgba(229, 169, 27, 0.5);
+}
+
+.brand-tagline-item .item-text {
+  font-family: var(--font-eng-title);
+  color: #162646;
+  font-weight: 800;
+  font-size: 0.94rem;
+  letter-spacing: 0.3px;
+}
+
 /* Slogan Khmer Style */
 .slogan-km-item .item-pill {
   background: #a31d1d;
@@ -256,42 +251,7 @@ const tickerItems = computed(() => {
   font-size: 0.94rem;
 }
 
-/* Other Items Style */
-.announcement-item .item-pill {
-  background: #f1f5f9;
-  color: #002d5c;
-}
 
-.announcement-item .item-text {
-  font-family: var(--font-body);
-  color: #334155;
-  font-weight: 600;
-  font-size: 0.9rem;
-}
-
-.event-item .item-pill {
-  background: #fef3c7;
-  color: #92400e;
-}
-
-.event-item .item-text {
-  font-family: var(--font-body);
-  color: #334155;
-  font-weight: 600;
-  font-size: 0.9rem;
-}
-
-.welcome-item .item-pill {
-  background: #e0f2fe;
-  color: #0369a1;
-}
-
-.welcome-item .item-text {
-  font-family: var(--font-body);
-  color: #0284c7;
-  font-weight: 600;
-  font-size: 0.9rem;
-}
 
 .ticker-sep {
   color: #d97706;

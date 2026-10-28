@@ -134,7 +134,7 @@
       <section id="president" class="content-box section-anchor">
         <div class="detail-header">
           <Award size="20" class="header-icon" />
-          <h3>{{ lang === 'km' ? '០២. សារពីអគ្គនាយិកា' : "02. President’s Message" }}</h3>
+          <h3>{{ lang === 'km' ? '០២. សារពីប្រធាន' : "02. President’s Message" }}</h3>
           <router-link to="/overview/president" class="view-detail-link">
             <span>{{ lang === 'km' ? 'មើលទំព័រដាច់ដោយឡែក' : 'View Page' }} &rarr;</span>
           </router-link>
@@ -143,13 +143,13 @@
           <div class="speech-media">
             <img 
               :src="presidentAvatarSrc" 
-              :alt="t.overview.presidentMessage.speaker" 
+              :alt="t.overview.presidentMessage.speaker || (lang === 'km' ? 'លោក ពេជ្រ ចិត្រា' : 'Mr. Pich Chetra')" 
               class="pres-full-img" 
               @error="onPresidentImgError"
             />
             <div class="pres-speech-caption">
               <strong>{{ t.overview.presidentMessage.speaker }}</strong>
-              <span>{{ lang === 'km' ? 'អគ្គនាយិកា មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' : 'President of HDC' }}</span>
+              <span>{{ lang === 'km' ? 'ស្ថាបនិក និងប្រធាន មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' : 'Founder & President of HDC' }}</span>
             </div>
           </div>
 

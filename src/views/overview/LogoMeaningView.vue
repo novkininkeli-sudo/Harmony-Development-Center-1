@@ -44,6 +44,10 @@
                 <Sparkles size="13" class="gold-sparkle" />
                 <span>{{ lang === 'km' ? 'និមិត្តសញ្ញាផ្លូវការ • ស្លឹកសត្តបណ្ណ នៃសុខដុមរមនា' : 'Official Emblem • Sattapanna Leaf of Harmony' }}</span>
               </div>
+              <div class="emblem-tagline-capsule">
+                <span class="emblem-tagline-label">{{ lang === 'km' ? 'ស្លោកខ្លី (Short Tagline)៖' : 'Short Tagline:' }}</span>
+                <strong class="emblem-tagline-text">Couple • Career • Family</strong>
+              </div>
             </div>
           </div>
 
@@ -321,6 +325,21 @@
             <div class="proclamation-emblem-badge">
               <ShieldCheck size="24" />
             </div>
+
+            <!-- Brand Identity Specifications Pill Grid -->
+            <div class="brand-spec-cards-row">
+              <div class="brand-spec-card">
+                <span class="spec-card-lbl">{{ lang === 'km' ? 'ឈ្មោះម៉ាកសញ្ញា' : 'Brand Name' }}</span>
+                <strong class="spec-card-val">KouPrenGPret</strong>
+                <span class="spec-card-sub">(គូព្រេងព្រឹទ្ធ)</span>
+              </div>
+              <div class="brand-spec-card gold-border">
+                <span class="spec-card-lbl">{{ lang === 'km' ? 'ពាក្យស្លោកខ្លី' : 'Short Tagline' }}</span>
+                <strong class="spec-card-val gold-accent">Couple • Career • Family</strong>
+                <span class="spec-card-sub">{{ lang === 'km' ? 'ស្វាមីភរិយា • អាជីព • គ្រួសារ' : '3 Pillars of Life Harmony' }}</span>
+              </div>
+            </div>
+
             <h3 class="proclamation-title">{{ t.overview.logo?.summary?.title }}</h3>
             <p class="proclamation-body-text">
               {{ t.overview.logo?.summary?.content }}
@@ -328,11 +347,18 @@
 
             <div class="proclamation-quote-frame">
               <div class="frame-gold-border"></div>
+              <div class="impact-statement-header">
+                <Award size="14" class="impact-award-ico" />
+                <span>{{ lang === 'km' ? 'សេចក្តីថ្លែងការណ៍ផលប៉ះពាល់ម៉ាកសញ្ញា (Brand Impact Statement)' : 'Brand Impact Statement' }}</span>
+              </div>
               <blockquote class="proclamation-motto">
-                {{ t.overview.logo?.summary?.motto }}
+                “Strong Couples, Thriving Careers, Prosperous Families, and Harmonious Communities.”
               </blockquote>
+              <p class="proclamation-motto-khmer">
+                « ស្វាមីភរិយារឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា »
+              </p>
               <div class="proclamation-pillars-tag">
-                <span>{{ t.overview.logo?.summary?.pillars }}</span>
+                <span>Couple • Career • Family</span>
               </div>
               <div class="frame-gold-border"></div>
             </div>
@@ -1017,6 +1043,102 @@ const { t, lang } = useLanguage();
   letter-spacing: 2.5px;
   color: #BD9350;
   text-transform: uppercase;
+}
+
+/* Emblem Hero Tagline Capsule */
+.emblem-tagline-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(229, 169, 27, 0.12);
+  border: 1px solid rgba(229, 169, 27, 0.35);
+  border-radius: 999px;
+  padding: 4px 14px;
+  margin-top: 6px;
+}
+.emblem-tagline-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+.emblem-tagline-text {
+  font-family: var(--font-eng-title);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #b45309;
+  letter-spacing: 0.5px;
+}
+
+/* Brand Specifications Cards Row */
+.brand-spec-cards-row {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+  margin-bottom: 24px;
+}
+.brand-spec-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 12px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 190px;
+  transition: all 0.2s ease;
+}
+.brand-spec-card.gold-border {
+  border-color: rgba(189, 147, 80, 0.45);
+  background: rgba(189, 147, 80, 0.08);
+}
+.spec-card-lbl {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #94a3b8;
+  margin-bottom: 4px;
+}
+.spec-card-val {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+.spec-card-val.gold-accent {
+  color: #ffea79;
+}
+.spec-card-sub {
+  font-size: 0.76rem;
+  color: #cbd5e1;
+  margin-top: 2px;
+}
+
+/* Impact Statement Header & Khmer Subtitle */
+.impact-statement-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(189, 147, 80, 0.2);
+  color: #ffea79;
+  border: 1px solid rgba(189, 147, 80, 0.35);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.impact-award-ico {
+  color: #ffd700;
+}
+.proclamation-motto-khmer {
+  font-family: var(--font-khmer-title);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #ffea79;
+  line-height: 1.7;
+  margin: 4px 0 0 0;
 }
 
 /* 7. Related Sections */

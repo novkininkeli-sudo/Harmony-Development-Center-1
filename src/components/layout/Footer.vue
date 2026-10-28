@@ -131,6 +131,14 @@
           <!-- Col 1: About HDC -->
           <div class="footer-col">
             <h4>{{ lang === 'km' ? t.brand.nameKhmer : t.brand.nameEng }}</h4>
+            <div class="footer-brand-tagline-wrap">
+              <strong class="footer-brand-title">KouPrenGPret</strong>
+              <span class="footer-brand-dot">•</span>
+              <span class="footer-brand-tagline">Couple • Career • Family</span>
+            </div>
+            <p class="footer-impact-motto">
+              “Strong Couples, Thriving Careers, Prosperous Families, and Harmonious Communities.”
+            </p>
             <p>{{ t.footer.aboutText }}</p>
             <div class="footer-contact-summary">
               <div class="f-contact-item">

@@ -453,7 +453,7 @@
                   « ស្វាមីភរិយារឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា »
                 </div>
                 <div class="om-motto-en">
-                  "Strong Couples, Thriving Careers, Flourishing Families, and Harmonious Communities."
+                  "Strong Couples, Thriving Careers, Prosperous Families, and Harmonious Communities."
                 </div>
               </div>
             </div>
