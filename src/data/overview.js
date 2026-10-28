@@ -178,8 +178,7 @@ export const overviewData = {
       }
     },
     "presidentMessage": {
-      "title": "សារស្វាគមន៍ពី អគ្គនាយក មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា",
-
+      "title": "សារស្វាគមន៍ពី ប្រធានក្រុមប្រឹក្សាភិបាល គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលសុខដុមរមនា",
       "speaker": "លោក ពេជ្រ ចិត្រា",
       "position": "អគ្គនាយក",
       "slogan": "«គូជីវិតរឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា »",
@@ -625,6 +624,38 @@ export const overviewData = {
           "desc": "ប្រមូលផ្តុំដោយអ្នកជំនាញចិត្តវិទ្យា គ្រូបណ្តុះបណ្តាលអាជីព និងអ្នកប្រឹក្សាជីវិតដ៏ល្បីល្បាញ"
         }
       ]
+    },
+    "biography": {
+      "name": "ពេជ្រ ចិត្រា",
+      "subtitle": "សហគ្រិន | ផលិតករ | អ្នកជំរុញការអភិវឌ្ឍសង្គម | ពិធីករ",
+      "title": "ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប",
+      "focusLabel": "វិស័យអាជីវកម្ម៖",
+      "focus": "នវានុវត្តន៍ផ្នែកបដិសណ្ឋារកិច្ច និងទេសចរណ៍ | សុខុមាលភាព | ការអប់រំ | ភាពយន្ត ប្រព័ន្ធផ្សព្វផ្សាយ និងការកម្សាន្ត",
+      "intro": "លោក ពេជ្រ ចិត្រា ជាសហគ្រិន ផលិតករ អ្នកជំរុញការអភិវឌ្ឍសង្គម និងពិធីករជនជាតិខ្មែរ ដែលមានបទពិសោធន៍វិជ្ជាជីវៈជាង ៣០ ឆ្នាំ ក្នុងវិស័យបដិសណ្ឋារកិច្ច ការដឹកនាំសាជីវកម្ម ការគ្រប់គ្រង និងអភិវឌ្ឍម៉ាកយីហោ ព្រមទាំងឧស្សាហកម្មច្នៃប្រឌិត។ ការងាររបស់លោកផ្សារភ្ជាប់នវានុវត្តន៍អាជីវកម្មជាមួយការអភិរក្សវប្បធម៌ខ្មែរ ការអប់រំ និងការលើកកម្ពស់សុខដុមរមនារបស់គូស្វាមីភរិយា អាជីព គ្រួសារ និងសហគមន៍។",
+      "sections": [
+        {
+          "title": "ការដឹកនាំអាជីវកម្ម",
+          "paragraphs": [
+            "ក្នុងតួនាទីជាប្រធានក្រុមប្រឹក្សាភិបាលនៃ Koh Slaket Studios លោកដឹកនាំយុទ្ធសាស្ត្រអភិវឌ្ឍន៍គោលដៅនេះ ក្រោមគោលជំហរម៉ាកយីហោ «ការរួមបញ្ចូលវប្បធម៌ ធម្មជាតិ និងបទពិសោធន៍ម្ហូបអាហារដ៏សម្បូរបែប»។ អាជីវកម្មរបស់លោករួមមានក្រុមហ៊ុន Davitra Cambodia, ផលិតកម្មចម្រៀង Davitra Media, វិទ្យាស្ថាន Davitra Institute, ប្រព័ន្ធពាណិជ្ជកម្មអេឡិចត្រូនិក Shop&Luck និងកម្មវិធីភាពយន្ត និងតន្ត្រី Kon Pheek។ វិស័យអាជីវកម្មដែលលោកផ្តោតលើ រួមមានទេសចរណ៍ សុខុមាលភាព ការអប់រំ និងការកម្សាន្តឌីជីថល។"
+          ]
+        },
+        {
+          "title": "ការផលិត និងការរួមចំណែកផ្នែកវប្បធម៌",
+          "paragraphs": [
+            "ក្នុងនាមជាសហស្ថាបនិក ផលិតករប្រតិបត្តិ និងពិធីករកម្មវិធី Kou Preng Pret រួមជាមួយភរិយាលោកស្រី ច័ន្ទ ដាវី លោកនាំយកប្រធានបទអភិវឌ្ឍន៍គូស្វាមីភរិយា និងគ្រួសារ មកពិភាក្សាជាសាធារណៈ តាមរយៈកម្មវិធីជីវិតកម្សាន្តបែបជីវិតពិតរបស់គូស្វាមីភរិយា ដែលបញ្ចូលការអប់រំ និងការកម្សាន្ត។ កម្មវិធីនេះត្រូវបានទទួលស្គាល់ជាផ្លូវការដោយក្រសួងព័ត៌មាន និងទទួលបានការគាំទ្រយ៉ាងពេញទំហឹងពីក្រសួងវប្បធម៌ និងវិចិត្រសិល្បៈ ហើយបានផ្សព្វផ្សាយទៅដល់ទស្សនិកជនយ៉ាងទូលំទូលាយ ទាំងនៅក្នុងកម្ពុជា និងក្នុងសហគមន៍ខ្មែរនៅក្រៅប្រទេស។",
+            "ស្នាដៃផលិតរបស់លោករួមមាន បទចម្រៀងខ្មែរនិពន្ធថ្មី និងវីដេអូចម្រៀង វីដេអូអប់រំ និងកម្សាន្ត បទចម្រៀងប្រពៃណីខ្មែរសម្រាប់ក្រសួងវប្បធម៌ និងវិចិត្រសិល្បៈ ព្រមទាំងការផលិតបទចម្រៀងអប់រំសម្រាប់សមាគមអាហារូបករណ៍សិស្សនិស្សិត។",
+            "បទចម្រៀងល្បីៗដែលបានរួមចំណែកឱ្យលោកទទួលបានការទទួលស្គាល់នៅថ្នាក់ជាតិ រួមមាន «អូនលែងប្តីហើយ» ច្រៀងដោយ ខាត់ សុឃីម, «គូព្រេងព្រឹទ្ធ» ច្រៀងដោយ ហ៊ឹម ស៊ីវន និង ឯក ស៊ីដេ និង «ខកស្នេហ៍មុខរោងចក្រ» ច្រៀងដោយ វឿន ជីវ៉ា។",
+            "សមិទ្ធផលសំខាន់ៗក៏រួមមានការទទួលស្គាល់តាមរយៈកម្មវិធីពានរង្វាន់តន្ត្រី Pleng Music Awards របស់ Smart។ ការងារវប្បធម៌របស់លោកក៏រួមមានកិច្ចព្រមព្រៀងសហប្រតិបត្តិការទាក់ទងនឹងសិល្បៈចម្រុះ និងការអភិរក្សវប្បធម៌។"
+          ]
+        },
+        {
+          "title": "ការជំរុញការអភិវឌ្ឍសង្គម និងការអប់រំ",
+          "paragraphs": [
+            "ក្នុងនាមជាស្ថាបនិក និងជាប្រធានក្រុមប្រឹក្សាភិបាលនៃមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (Harmony Development Center) លោក ពេជ្រ ចិត្រា ជំរុញការអភិវឌ្ឍខ្លួន ការពង្រឹងទំនាក់ទំនង អាពាហ៍ពិពាហ៍ប្រកបដោយការទទួលខុសត្រូវ និងសុខដុមរមនាក្នុងគ្រួសារ តាមរយៈសសរស្តម្ភបី៖ គូស្វាមីភរិយា អាជីព និងគ្រួសារ។ លោកតែងតែចែករំលែកបទពិសោធន៍តាមរយៈការធ្វើជាវាគ្មិន និងការបណ្តុះបណ្តាលអំពីសហគ្រិនភាព សហគ្រិនភាពជាគូស្វាមីភរិយា ការគ្រប់គ្រងម៉ាកយីហោ និងបដិសណ្ឋារកិច្ច។"
+          ]
+        }
+      ],
+      "footer": "ពេជ្រ ចិត្រា | ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប"
     }
   },
   "en": {
@@ -807,7 +838,7 @@ export const overviewData = {
       }
     },
     "presidentMessage": {
-      "title": "Welcome Message from the President of Harmony Development Center",
+      "title": "Welcome Message from Board of Directors of KouPrenGPret Harmony Development Center",
 
       "speaker": "Mr. Pich Chetra",
       "position": "President",
@@ -1253,6 +1284,38 @@ export const overviewData = {
           "desc": "Certified psychological counselors, executive career mentors, and respected relationship advisors."
         }
       ]
+    },
+    "biography": {
+      "name": "PICH CHETRA",
+      "subtitle": "Entrepreneur | Producer | Advocate | Host",
+      "title": "Professional Biography",
+      "focusLabel": "Business Focus:",
+      "focus": "Hospitality & Tourism Innovation | Wellness | Education | Film, Media & Entertainment",
+      "intro": "Pich Chetra is a Cambodian entrepreneur, producer, advocate and host with more than 30 years of professional experience spanning hospitality, corporate leadership, brand management and development, and the creative industries. His work connects business innovation with Khmer cultural preservation, education and the advancement of harmonious couples, families and communities.",
+      "sections": [
+        {
+          "title": "Business Leadership",
+          "paragraphs": [
+            "As Chairman of Koh Slaket Studios, he guides the destination’s strategic development around its positioning, “Blending Culture, Nature and Diverse Culinary Experiences.” His entrepreneurial portfolio includes Davitra Cambodia, Davitra Media, Davitra Institute, the Shop&Luck e-commerce platform and KonPheek, a movie and music application. His business interests extend across tourism, wellness, education and digital entertainment."
+          ]
+        },
+        {
+          "title": "Production and Cultural Contribution",
+          "paragraphs": [
+            "As Co-Founder, Executive Producer and Host of Kou Preng Pret, alongside his wife, Chan Davy, he brings couple and family development into public dialogue through a reality couple talk show and edutainment program. Officially recognized by the Ministry of Information and fully supported by the Ministry of Culture and Fine Arts, the show has reached a broad audience in Cambodia and among Cambodian communities abroad.",
+            "His production portfolio encompasses original Khmer songs and music videos, educational and entertainment videos, traditional Khmer songs for the Ministry of Culture and Fine Arts, and music audio production for the Student Scholarship Association.",
+            "His production portfolio also includes hit songs that have contributed to his national recognition, including “Oun Leng Pdey Huey” by Khat Sokhim, “Kou Preng Pret” by Him Sivon & Ek Side, and “Khork Sne Mok Rong Chak” by Vouern Chiva.",
+            "Selected achievements include recognition through Smart’s Pleng Music Awards. His cultural work also includes cooperation agreements concerning mixed arts and cultural preservation."
+          ]
+        },
+        {
+          "title": "Advocacy and Education",
+          "paragraphs": [
+            "As Founder and a member of the Board of Directors of Harmony Development Center, Pich Chetra advocates for personal development, stronger relationships, responsible marriage and family harmony through the pillars of Couple, Career and Family. He also shares his experience through speaking and training in entrepreneurship, couplepreneurship, brand management and hospitality."
+          ]
+        }
+      ],
+      "footer": "PICH CHETRA | PROFESSIONAL BIOGRAPHY"
     }
   }
 };
