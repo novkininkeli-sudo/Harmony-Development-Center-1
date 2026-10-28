@@ -378,9 +378,25 @@ const routes = [
   },
   {
     path: "/kou-prengpret/activities",
-    alias: ["/kou-prengpret/role-models", "/kou-prengpret/activities/role-models"],
+    alias: [
+      "/kou-prengpret/role-models", 
+      "/kou-prengpret/activities/role-models",
+      "/kou-prengpret/senior",
+      "/kou-prengpret/senior-couples",
+      "/kou-prengpret/role-models/senior"
+    ],
     name: "KouPrenGPretActivities",
     component: () => import("../views/kou-prengpret/ActivitiesView.vue"),
+  },
+  {
+    path: "/kou-prengpret/junior-couples",
+    alias: [
+      "/kou-prengpret/junior",
+      "/kou-prengpret/role-models/junior",
+      "/kou-prengpret/activities/junior"
+    ],
+    name: "KouPrenGPretJuniorCouples",
+    component: () => import("../views/kou-prengpret/JuniorCouplesView.vue"),
   },
   {
     path: "/kou-prengpret/new-couples",

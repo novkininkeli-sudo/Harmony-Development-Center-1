@@ -9,11 +9,36 @@
           <span>/</span>
           <router-link to="/kou-prengpret">{{ t.kouPrenGPret.title }}</router-link>
           <span>/</span>
-          <span class="active-crumb">G. {{ t.kouPrenGPret.activitiesTitle }}</span>
+          <span class="active-crumb">{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធ Senior' : 'Senior KouPrenGPret' }}</span>
         </div>
         <div class="section-title-box" style="margin-top: 10px;">
-          <h1 class="section-main-title">G. {{ t.kouPrenGPret.activitiesTitle }}</h1>
-          <p class="section-sub-title">{{ lang === 'km' ? 'សកម្មភាពសង្គម សិក្ខាសាលា និងការជួបជុំសមាជិកគូព្រេងព្រឹទ្ធ' : 'Community Initiatives, Workshops & Couple Networking Gatherings' }}</p>
+          <h1 class="section-main-title">{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធ Senior (Senior KouPrenGPret)' : 'Senior KouPrenGPret Role-Model Couples' }}</h1>
+          <p class="section-sub-title">{{ lang === 'km' ? 'គំរូភាពនៃសុភមង្គល ការយល់ចិត្ត និងសាមគ្គីភាពក្នុងជីវិតគ្រួសាររឹងមាំយូរអង្វែង ពី គូស្វាមីភរិយាស្ថាបនិក រហូតដល់ គូទី ៣៨' : 'Exemplary veteran couples of enduring love, mutual respect, and family harmony from Founders to Couple 38' }}</p>
+        </div>
+
+        <!-- Role Model Quick Tabs / Navigation Switcher -->
+        <div class="role-models-nav-tabs">
+          <router-link 
+            to="/kou-prengpret/activities" 
+            class="tab-btn active"
+          >
+            <Award size="15" />
+            <span>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធ Senior (៣៨ គូ)' : 'Senior KouPrenGPret (38 Couples)' }}</span>
+          </router-link>
+          <router-link 
+            to="/kou-prengpret/junior-couples" 
+            class="tab-btn"
+          >
+            <Sparkles size="15" />
+            <span>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធ Junior (១០ គូ)' : 'Junior KouPrenGPret (10 Couples)' }}</span>
+          </router-link>
+          <router-link 
+            to="/kou-prengpret/new-couples" 
+            class="tab-btn"
+          >
+            <UserPlus size="15" />
+            <span>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធថ្មីៗ (ចុះឈ្មោះ)' : 'New Couples (Join)' }}</span>
+          </router-link>
         </div>
       </div>
 
@@ -26,7 +51,7 @@
               <div class="showcase-title-left">
                 <Award size="24" class="header-icon gold-ico" />
                 <h2 class="showcase-main-heading">
-                  {{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធគំរូផ្លូវការ (Role Models)' : 'Official KouPrenGPret Role Model Couples' }}
+                  {{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធ Senior ផ្លូវការ (Senior Role Models)' : 'Official KouPrenGPret Senior Role Model Couples' }}
                 </h2>
               </div>
 
@@ -176,6 +201,16 @@
                   <Images size="13" />
                   <span>{{ getGalleryList(couple.number).length }} {{ lang === 'km' ? 'សន្លឹក' : 'Photos' }}</span>
                 </div>
+
+                <!-- Dictionary Quote badge -->
+                <div 
+                  v-if="hasCoupleQuote(couple.number)" 
+                  class="quote-photo-pill"
+                  :title="lang === 'km' ? 'មានពាក្យស្លោកក្នុងវចនានុក្រម' : 'Dictionary quote available'"
+                >
+                  <BookOpen size="12" />
+                  <span>{{ lang === 'km' ? 'ពាក្យស្លោក' : 'Motto' }}</span>
+                </div>
               </div>
 
               <!-- Couple Info Body (Romantic Couple Design) -->
@@ -219,6 +254,21 @@
                 </div>
               </div>
             </div>
+          </div>
+
+          <!-- Bottom Link to Junior Role Models -->
+          <div class="junior-cta-strip">
+            <div class="junior-cta-left">
+              <Sparkles size="22" class="gold-ico" />
+              <div>
+                <strong>{{ lang === 'km' ? 'ស្វែងយល់បន្ថែមអំពី «គូព្រេងព្រឹទ្ធ Junior»' : 'Explore Junior KouPrenGPret Role Models' }}</strong>
+                <p>{{ lang === 'km' ? 'បណ្តាញគូស្វាមីភរិយាគំរូ ជំនាន់ក្រោយ ទាំង ១០ គូ' : 'Discover 10 inspiring junior couples exemplifying mutual respect and marital harmony' }}</p>
+              </div>
+            </div>
+            <router-link to="/kou-prengpret/junior-couples" class="btn-junior-link">
+              <span>{{ lang === 'km' ? 'មើលបញ្ជីរាយនាម Junior' : 'View Junior Couples' }}</span>
+              <ArrowRight size="14" />
+            </router-link>
           </div>
         </div>
       </section>
@@ -301,10 +351,10 @@ import { useCoupleAudio } from '../../composables/useCoupleAudio';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import CouplePhotoModal from '../../components/common/CouplePhotoModal.vue';
-import { getCouplePrimaryImage, getCoupleGalleryImages } from '../../assets/images/kou-prengpret/index.js';
+import { getCouplePrimaryImage, getCoupleGalleryImages, hasCoupleQuote } from '../../assets/images/kou-prengpret/index.js';
 import { 
   Award, Sparkles, Calendar, Eye, Images, Heart, Maximize2,
-  Volume2, Play, Pause, X as CloseIcon 
+  Volume2, Play, Pause, X as CloseIcon, UserPlus, ArrowRight, BookOpen 
 } from 'lucide-vue-next';
 
 const route = useRoute();
@@ -474,6 +524,97 @@ function closeCoupleModal() {
   background: var(--primary-blue);
   color: #fff;
   transform: translateY(-1px);
+}
+
+/* Role Models Navigation Tabs */
+.role-models-nav-tabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 6px;
+  padding: 6px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #64748b;
+  background: transparent;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.tab-btn:hover {
+  color: var(--primary-blue);
+  background: #ffffff;
+}
+
+.tab-btn.active {
+  color: var(--primary-blue);
+  background: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e8f0;
+}
+
+/* Junior CTA Strip */
+.junior-cta-strip {
+  margin-top: 36px;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.junior-cta-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.junior-cta-left strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--primary-blue);
+}
+
+.junior-cta-left p {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.btn-junior-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: var(--primary-blue);
+  color: #ffffff;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-junior-link:hover {
+  background: var(--primary-dark, #001f3f);
+  transform: translateX(2px);
 }
 
 /* Pillar Section Structure */
@@ -794,6 +935,23 @@ function closeCoupleModal() {
   font-size: 0.72rem;
   font-weight: 700;
   backdrop-filter: blur(4px);
+}
+.quote-photo-pill {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  background: rgba(184, 134, 11, 0.85);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
 /* Card Body */

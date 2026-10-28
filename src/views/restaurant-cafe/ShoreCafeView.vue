@@ -23,6 +23,12 @@
           </div>
           <h1 class="facility-title">{{ lang === 'km' ? 'The Shore Café ហាងកាហ្វេឌឺហ្សរ' : 'The Shore Café (Waterfront Coffee Lounge)' }}</h1>
           <p class="facility-subtitle">{{ lang === 'km' ? 'រាល់ប្រភេទនៃភេសជ្ជៈទាំងអស់របស់ហាងកាហ្វេឌឺហ្សរ គឺសុទ្ធតែបានឆុងជូនអតិថិជនដោយការយកចិត្តទុកដាក់បំផុត។ នៅហាងកាហ្វេឌឺហ្សរ លោកអ្នកអាចភ្លក់នូវកាហ្វេ និងភេសជ្ជៈដែលមានរសជាតិដិតជាប់ក្នុងអារម្មណ៍ អមដោយទេសភាពហាងដែលរចនាឡើងក្នុងបែបបទទំនើប និងទាន់សម័យ។' : 'Experience the essence of coffee culture at The Shore Café, where every cup captures the heart of our passion for premium brews. Nestled within a chic and inviting atmosphere, dedicated to delivering both classic and innovative beverage choices.' }}</p>
+          <div class="header-action-row" style="margin-top: 1rem;">
+            <a href="#facility-menu" class="btn-jump-menu">
+              <BookOpen size="14" />
+              <span>{{ lang === 'km' ? 'មើលបញ្ជីមុខម្ហូប និងភេសជ្ជៈ (២៣ ទំព័រ)' : 'View Food & Drink Menu (23 Pages)' }}</span>
+            </a>
+          </div>
           <div class="gold-divider"></div>
         </header>
 
@@ -78,7 +84,13 @@
           </div>
         </div>
 
-        <!-- 5. Inquiry Action Box -->
+        <!-- 5. Food & Drink Menu Section -->
+        <FacilityMenuSection 
+          :pages="shoreCafeMenu" 
+          :menu-title="lang === 'km' ? 'បញ្ជីមុខម្ហូប និងភេសជ្ជៈ The Shore Café' : 'The Shore Café Food & Beverage Menu'" 
+        />
+
+        <!-- 6. Inquiry Action Box -->
         <div class="booking-inquiry-box">
           <div class="booking-text">
             <h3>{{ lang === 'km' ? 'ទទួលបម្រើកាហ្វេ និងរៀបចំព្រឹត្តិការណ៍ Coffee Break?' : 'Planning a Meeting or Coffee Break at The Shore Café?' }}</h3>
@@ -160,7 +172,9 @@ import { ref, onMounted, onUnmounted } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { Coffee, ZoomIn, X, ChevronLeft, ChevronRight, CheckCircle2, Send } from 'lucide-vue-next';
+import FacilityMenuSection from '../../components/common/FacilityMenuSection.vue';
+import { shoreCafeMenu } from '../../data/facilityMenus.js';
+import { Coffee, ZoomIn, X, ChevronLeft, ChevronRight, CheckCircle2, Send, BookOpen } from 'lucide-vue-next';
 
 import shore1 from '../../assets/images/restaurant-cafe/shore-cafe/slide-1.webp';
 import shore2 from '../../assets/images/restaurant-cafe/shore-cafe/slide-2.webp';
@@ -555,5 +569,27 @@ onUnmounted(() => {
 .fade-enter-from,
 .fade-leave-to {
   opacity: 0;
+}
+
+.btn-jump-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.15rem;
+  background: rgba(184, 134, 11, 0.12);
+  color: #996515;
+  border: 1px solid rgba(184, 134, 11, 0.35);
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-jump-menu:hover {
+  background: #b8860b;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(184, 134, 11, 0.25);
 }
 </style>

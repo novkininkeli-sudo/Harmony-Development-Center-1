@@ -35,6 +35,10 @@
             <div class="venue-body">
               <h3>{{ lang === 'km' ? 'The Shore Café ហាងកាហ្វេឌឺហ្សរ' : 'The Shore Café' }}</h3>
               <p>{{ lang === 'km' ? 'ហាងកាហ្វេមាត់ទឹក កន្លែងអានសៀវភៅ ភេសជ្ជៈសុខភាព និងនំស្រស់' : 'Specialty coffee lounge, peaceful reading nooks & waterfront seating' }}</p>
+              <div class="card-menu-tag">
+                <BookOpen size="12" />
+                <span>{{ lang === 'km' ? 'បញ្ជីមុខម្ហូប ២៣ ទំព័រ' : 'Menu 23 Pages' }}</span>
+              </div>
               <span class="venue-cta">{{ lang === 'km' ? 'ចូលមើលព័ត៌មានលម្អិត' : 'View Venue Details' }} &rarr;</span>
             </div>
           </router-link>
@@ -48,6 +52,10 @@
             <div class="venue-body">
               <h3>{{ lang === 'km' ? 'The Lotus Pond ភោជនីយដ្ឋានស្រះឈូក' : 'The Lotus Pond Restaurant' }}</h3>
               <p>{{ lang === 'km' ? 'ភោជនីយដ្ឋានប្រណីតកណ្តាលស្រះឈូក បម្រើម្ហូបខ្មែរប្រពៃណី និងម្ហូបសុខភាព' : 'Signature open pavilion dining overlooking blooming natural lotus ponds' }}</p>
+              <div class="card-menu-tag">
+                <BookOpen size="12" />
+                <span>{{ lang === 'km' ? 'បញ្ជីមុខម្ហូប ៤៧ ទំព័រ' : 'Menu 47 Pages' }}</span>
+              </div>
               <span class="venue-cta">{{ lang === 'km' ? 'ចូលមើលព័ត៌មានលម្អិត' : 'View Venue Details' }} &rarr;</span>
             </div>
           </router-link>
@@ -61,6 +69,10 @@
             <div class="venue-body">
               <h3>{{ lang === 'km' ? 'Komping Pouy Ler ភោជនីយដ្ឋានកំពីងពួយលើ' : 'Komping Pouy Ler Restaurant' }}</h3>
               <p>{{ lang === 'km' ? 'រានហាលលើទឹកខ្ពស់ គយគន់ទេសភាពធំទូលាយ បម្រើម្ហូបស្រុកស្រែរសជាតិដើម' : 'Elevated terrace restaurant with panoramic water views and fresh country feasts' }}</p>
+              <div class="card-menu-tag">
+                <BookOpen size="12" />
+                <span>{{ lang === 'km' ? 'បញ្ជីមុខម្ហូប ៤២ ទំព័រ' : 'Menu 42 Pages' }}</span>
+              </div>
               <span class="venue-cta">{{ lang === 'km' ? 'ចូលមើលព័ត៌មានលម្អិត' : 'View Venue Details' }} &rarr;</span>
             </div>
           </router-link>
@@ -74,6 +86,10 @@
             <div class="venue-body">
               <h3>{{ lang === 'km' ? 'Komping Pouy Krom ភោជនីយដ្ឋានកំពីងពួយក្រោម' : 'Komping Pouy Krom Restaurant' }}</h3>
               <p>{{ lang === 'km' ? 'ខ្ចុះឈើមាត់ទឹកត្រជាក់ស្រួល បរិយាកាសស្និទ្ធស្នាល និងស្ងប់ស្ងាត់' : 'Private wooden river huts and peaceful dining right by the natural stream' }}</p>
+              <div class="card-menu-tag">
+                <BookOpen size="12" />
+                <span>{{ lang === 'km' ? 'បញ្ជីមុខម្ហូប ៤២ ទំព័រ' : 'Menu 42 Pages' }}</span>
+              </div>
               <span class="venue-cta">{{ lang === 'km' ? 'ចូលមើលព័ត៌មានលម្អិត' : 'View Venue Details' }} &rarr;</span>
             </div>
           </router-link>
@@ -131,7 +147,7 @@
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { Utensils, Send } from 'lucide-vue-next';
+import { Utensils, Send, BookOpen } from 'lucide-vue-next';
 
 import shoreThumb from '../../assets/images/restaurant-cafe/shore-cafe/slide-1.webp';
 import lotusThumb from '../../assets/images/restaurant-cafe/lotus-pond/slide-1.webp';
@@ -324,6 +340,21 @@ const { t, lang, openInquiryModal } = useLanguage();
   line-height: 1.5;
   margin-bottom: 14px;
   flex: 1;
+}
+
+.card-menu-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  background: rgba(184, 134, 11, 0.1);
+  color: #996515;
+  border: 1px solid rgba(184, 134, 11, 0.25);
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  width: fit-content;
+  margin-bottom: 0.75rem;
 }
 
 .venue-cta {

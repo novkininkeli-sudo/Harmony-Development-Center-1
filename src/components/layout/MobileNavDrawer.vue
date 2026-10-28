@@ -385,13 +385,39 @@
                 </button>
                 <transition name="accordion">
                   <div v-show="isSectionOpen('kouActivities')" class="nav-group-items">
-                    <router-link 
-                      to="/kou-prengpret/activities" 
-                      :class="['acc-sub-link', { active: $route.path === '/kou-prengpret/activities' || $route.path === '/kou-prengpret/role-models' }]"
-                      @click="onNavClick"
-                    >
-                      <span>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធគំរូ' : 'KouPrenGPret Role-Model Couples' }}</span>
-                    </router-link>
+                    <!-- 8.1 Role Model Couples with Child Links (Senior & Junior) -->
+                    <div class="nested-sub-section">
+                      <button 
+                        type="button" 
+                        class="nested-sub-header" 
+                        :class="{ 'is-open': isSectionOpen('kouRoleModels'), 'is-active': isSectionActive('kouRoleModels') }"
+                        @click="toggleSection('kouRoleModels')"
+                        :aria-expanded="isSectionOpen('kouRoleModels')"
+                      >
+                        <div class="nested-header-left">
+                          <span class="nested-title-text">{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធគំរូ' : 'KouPrenGPret Role-Model Couples' }}</span>
+                        </div>
+                        <ChevronDown size="12" class="nested-chevron" :class="{ 'rotated': isSectionOpen('kouRoleModels') }" />
+                      </button>
+                      <transition name="accordion">
+                        <div v-show="isSectionOpen('kouRoleModels')" class="nested-group-items">
+                          <router-link 
+                            to="/kou-prengpret/activities" 
+                            :class="['acc-nested-link', { active: $route.path === '/kou-prengpret/activities' || $route.path === '/kou-prengpret/role-models' || $route.path.startsWith('/kou-prengpret/senior') }]"
+                            @click="onNavClick"
+                          >
+                            <span>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធ Senior' : 'Senior KouPrenGPret' }}</span>
+                          </router-link>
+                          <router-link 
+                            to="/kou-prengpret/junior-couples" 
+                            :class="['acc-nested-link', { active: $route.path === '/kou-prengpret/junior-couples' || $route.path.startsWith('/kou-prengpret/junior') }]"
+                            @click="onNavClick"
+                          >
+                            <span>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធ Junior' : 'Junior KouPrenGPret' }}</span>
+                          </router-link>
+                        </div>
+                      </transition>
+                    </div>
                     <router-link 
                       to="/kou-prengpret/new-couples" 
                       :class="['acc-sub-link', { active: $route.path.startsWith('/kou-prengpret/new-couples') }]"
@@ -613,7 +639,9 @@ const isSectionActive = (sectionKey) => {
     case 'packages':
       return path.startsWith('/packages');
     case 'kouActivities':
-      return path.startsWith('/kou-prengpret/activities') || path.startsWith('/kou-prengpret/new-couples') || path.startsWith('/kou-prengpret/workshops');
+      return path.startsWith('/kou-prengpret');
+    case 'kouRoleModels':
+      return path === '/kou-prengpret/activities' || path.startsWith('/kou-prengpret/role-models') || path.startsWith('/kou-prengpret/senior') || path.startsWith('/kou-prengpret/junior');
     case 'merchandise':
       return path.startsWith('/merchandise') || path.startsWith('/products');
     case 'events':
@@ -634,6 +662,7 @@ const openSections = ref({
   accommodation: isSectionActive('accommodation'),
   packages: isSectionActive('packages'),
   kouActivities: isSectionActive('kouActivities'),
+  kouRoleModels: isSectionActive('kouRoleModels') || isSectionActive('kouActivities'),
   merchandise: isSectionActive('merchandise'),
   events: isSectionActive('events'),
   training: isSectionActive('training')
@@ -641,6 +670,9 @@ const openSections = ref({
 
 const toggleSection = (sectionKey) => {
   openSections.value[sectionKey] = !openSections.value[sectionKey];
+  if (sectionKey === 'kouActivities' && openSections.value.kouActivities) {
+    openSections.value.kouRoleModels = true;
+  }
 };
 
 const isSectionOpen = (sectionKey) => {
@@ -659,8 +691,11 @@ const updateActiveSectionFromRoute = () => {
   if (path.startsWith('/facilities')) openSections.value.facilities = true;
   if (path.startsWith('/accommodation')) openSections.value.accommodation = true;
   if (path.startsWith('/packages')) openSections.value.packages = true;
-  if (path.startsWith('/kou-prengpret/activities') || path.startsWith('/kou-prengpret/new-couples') || path.startsWith('/kou-prengpret/workshops')) {
+  if (path.startsWith('/kou-prengpret')) {
     openSections.value.kouActivities = true;
+    if (path.startsWith('/kou-prengpret/activities') || path.startsWith('/kou-prengpret/role-models') || path.startsWith('/kou-prengpret/senior') || path.startsWith('/kou-prengpret/junior')) {
+      openSections.value.kouRoleModels = true;
+    }
   }
   if (path.startsWith('/events')) openSections.value.events = true;
   if (path.startsWith('/merchandise') || path.startsWith('/products')) openSections.value.merchandise = true;
@@ -691,7 +726,8 @@ const matchesSection = (section) => {
     facilities: 'facilities ហេដ្ឋារចនាសម្ព័ន្ធ កោះស្លាកែត koh slaket pool gym swimming restaurant សាលប្រជុំ meeting cafe ស្ទូឌីយោ shore lotus pond komping pouy bokleak cc mart recording studio twin columns ផ្ទះឈើ wellness',
     accommodation: 'accommodation ការស្នាក់នៅ ផ្ទះខ្មែរ ផ្ទះលង្វែក ផ្ទះឈីក ផ្ទះជប៉ុន ផ្ទះបារាំង ផ្ទះកូនកំលោះ តង់ groom tens room khmer longvek chic japanese french villa room suite',
     packages: 'packages កញ្ចប់ផលិតផល wedding micro small large macro grand mean sambok liberation អាពាហ៍ពិពាហ៍',
-    kouActivities: 'kou prengpret គូព្រេងព្រឹទ្ធ សកម្មភាព activities role models គំរូ new couples ថ្មីៗ workshops training បណ្តុះបណ្តាល',
+    kouActivities: 'kou prengpret គូព្រេងព្រឹទ្ធ សកម្មភាព activities role models គំរូ senior junior new couples ថ្មីៗ workshops training បណ្តុះបណ្តាល',
+    kouRoleModels: 'role models គូព្រេងព្រឹទ្ធគំរូ senior junior',
     merchandise: 'merchandise products ទំនិញ ទំនិញអនុស្សាវរីយ៍ hdc',
     events: 'events កម្មវិធីធំៗ ខាងមុខ upcoming announcements សេចក្តីជូនដំណឹង',
     training: 'training education public resources បណ្តុះបណ្តាលសាធារណជន ធនធាន resource center'
@@ -1151,6 +1187,134 @@ const matchesSection = (section) => {
 .acc-sub-link.router-link-exact-active:not([href*="#"])::before {
   color: var(--accent-red);
 }
+
+/* Nested Sub-group (Mobile) */
+.nested-sub-section {
+  margin: 2px 0;
+  border-radius: 4px;
+}
+
+.nested-sub-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 8px 7px 16px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #475569;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.nested-sub-header::before {
+  content: "•";
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.nested-sub-header:hover {
+  background: #f1f5f9;
+  color: var(--primary-blue, #002d5c);
+}
+
+.nested-sub-header.is-open {
+  background: #f8fafc;
+  color: var(--primary-blue, #002d5c);
+  font-weight: 700;
+}
+
+.nested-sub-header.is-active {
+  color: var(--accent-red);
+}
+
+.nested-sub-header.is-active::before {
+  color: var(--accent-red);
+}
+
+.nested-header-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.nested-title-text {
+  font-size: 0.82rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nested-chevron {
+  color: #94a3b8;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.nested-chevron.rotated {
+  transform: rotate(180deg);
+  color: var(--accent-gold-dark, #a88132);
+}
+
+.nested-group-items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 3px 0 4px 10px;
+  border-left: 2px solid #e2e8f0;
+  margin-left: 18px;
+}
+
+.acc-nested-link {
+  padding: 6px 8px 6px 12px;
+  font-size: 0.78rem;
+  color: #64748b;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  line-height: 1.45;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  position: relative;
+}
+
+.acc-nested-link::before {
+  content: "–";
+  position: absolute;
+  left: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #cbd5e1;
+}
+
+.acc-nested-link:hover {
+  color: var(--accent-red);
+  background: #f8fafc;
+  padding-left: 15px;
+}
+
+.acc-nested-link.router-link-exact-active,
+.acc-nested-link.active {
+  color: var(--accent-red);
+  font-weight: 600;
+  background: #f1f5f9;
+}
+
 
 /* Consultation Application Button */
 .sidebar-apply-btn {

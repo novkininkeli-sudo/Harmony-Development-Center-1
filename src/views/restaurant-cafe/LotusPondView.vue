@@ -23,6 +23,12 @@
           </div>
           <h1 class="facility-title">{{ lang === 'km' ? 'The Lotus Pond Restaurant ភោជនីយដ្ឋានស្រះឈូក' : 'The Lotus Pond Restaurant (Pavilion Dining)' }}</h1>
           <p class="facility-subtitle">{{ lang === 'km' ? 'ភោជនីយដ្ឋានស្រះឈូក ជាភោជនីយដ្ឋានប្រណិត ដែលត្រូវបានរចនា និងរៀបចំឡើងដោយយកចិត្តទុកដាក់ខ្ពស់លើការផ្តល់ជូនអតិថិជននូវបទពិសោធន៍ដែលមិនអាចបំភ្លេចបានក្នុងពេលទទួលទានអាហារ។ ស្របពេលលោកអ្នកកំពុងទទួលទានអាហារ លោកអ្នកក៏អាចគយគន់មើលនូវទេសភាពធម្មជាតិជុំវិញស្រះឈូក និងរីករាយជាមួយម្ហូបខ្មែរ និងម្ហូបអាស៊ីដ៏មានឱជារស។' : 'The Lotus Pond Restaurant is an exclusive dining enclave surrounded by stunning glass walls showcasing a serene lotus pond. Offering a tranquil setting and a rich selection of gourmet Asian and authentic Khmer cuisines, making every gathering uniquely memorable.' }}</p>
+          <div class="header-action-row" style="margin-top: 1rem;">
+            <a href="#facility-menu" class="btn-jump-menu">
+              <BookOpen size="14" />
+              <span>{{ lang === 'km' ? 'មើលបញ្ជីមុខម្ហូប និងភេសជ្ជៈ (៤៧ ទំព័រ)' : 'View Food & Beverage Menu (47 Pages)' }}</span>
+            </a>
+          </div>
           <div class="gold-divider"></div>
         </header>
 
@@ -76,7 +82,13 @@
           </div>
         </div>
 
-        <!-- 5. Inquiry Action Box -->
+        <!-- 5. Food & Drink Menu Section -->
+        <FacilityMenuSection 
+          :pages="lotusPondMenu" 
+          :menu-title="lang === 'km' ? 'បញ្ជីមុខម្ហូប និងភេសជ្ជៈ The Lotus Pond Restaurant' : 'The Lotus Pond Restaurant Food & Beverage Menu'" 
+        />
+
+        <!-- 6. Inquiry Action Box -->
         <div class="booking-inquiry-box">
           <div class="booking-text">
             <h3>{{ lang === 'km' ? 'កក់តុអាហារ ឬកម្មវិធីជួបជុំនៅភោជនីយដ្ឋានស្រះឈូក?' : 'Reserve a Table or Private Banquet at The Lotus Pond?' }}</h3>
@@ -158,7 +170,9 @@ import { ref, onMounted, onUnmounted } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { Utensils, ZoomIn, X, ChevronLeft, ChevronRight, CheckCircle2, Send } from 'lucide-vue-next';
+import FacilityMenuSection from '../../components/common/FacilityMenuSection.vue';
+import { lotusPondMenu } from '../../data/facilityMenus.js';
+import { Utensils, ZoomIn, X, ChevronLeft, ChevronRight, CheckCircle2, Send, BookOpen } from 'lucide-vue-next';
 
 import lotus1 from '../../assets/images/restaurant-cafe/lotus-pond/slide-1.webp';
 import lotus2 from '../../assets/images/restaurant-cafe/lotus-pond/slide-2.webp';
@@ -549,5 +563,27 @@ onUnmounted(() => {
 .fade-enter-from,
 .fade-leave-to {
   opacity: 0;
+}
+
+.btn-jump-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.15rem;
+  background: rgba(184, 134, 11, 0.12);
+  color: #996515;
+  border: 1px solid rgba(184, 134, 11, 0.35);
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-jump-menu:hover {
+  background: #b8860b;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(184, 134, 11, 0.25);
 }
 </style>
