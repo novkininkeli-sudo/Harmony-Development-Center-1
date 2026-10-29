@@ -415,9 +415,8 @@ html[lang="en"] .content-box p.purpose-slogan-text,
   font-size: 0.95rem;
   line-height: 1.76;
   font-style: normal;
-  text-align: justify;
+  text-align: left;
   text-align-last: left;
-  text-justify: inter-word;
   letter-spacing: -0.015em;
   word-spacing: normal;
   hyphens: none;

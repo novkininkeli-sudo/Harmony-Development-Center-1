@@ -21,7 +21,7 @@
           <div class="contact-detail-row">
             <div class="contact-icon"><MapPin size="20" /></div>
             <div class="contact-text">
-              <h5>{{ lang === 'km' ? 'ទីស្នាក់ការកណ្តាល' : 'Headquarters' }}</h5>
+              <h5>{{ lang === 'km' ? 'ការិយាល័យកណ្តាល (Head Office)' : 'Head Office' }}</h5>
               <p>{{ t.brand.address }}</p>
             </div>
           </div>

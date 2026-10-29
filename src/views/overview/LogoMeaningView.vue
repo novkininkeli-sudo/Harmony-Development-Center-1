@@ -607,7 +607,8 @@ const { t, lang } = useLanguage();
   line-height: 2.1;
   color: #334155;
   margin: 0 0 18px;
-  text-align: justify;
+  text-align: left;
+  text-align-last: left;
 }
 .lead-para {
   font-size: 1.08rem;
@@ -908,7 +909,8 @@ const { t, lang } = useLanguage();
   color: #2d3748;
   line-height: 1.9;
   margin: 0;
-  text-align: justify;
+  text-align: left;
+  text-align-last: left;
 }
 
 /* Interconnected Support Grid */
