@@ -492,7 +492,7 @@ const getObjectiveIcon = (index) => {
 .banner-badge {
   display: inline-block;
   background: rgba(212, 175, 55, 0.2);
-  color: var(--accent-gold);
+  color: #fce990 !important;
   padding: 4px 12px;
   border-radius: 20px;
   font-size: 0.76rem;
@@ -505,7 +505,7 @@ const getObjectiveIcon = (index) => {
   font-family: var(--font-khmer-title);
   font-size: 1.35rem;
   font-weight: 800;
-  color: #ffffff;
+  color: #ffffff !important;
   margin: 0 0 14px 0;
   line-height: 1.35;
 }
@@ -521,11 +521,11 @@ const getObjectiveIcon = (index) => {
   gap: 10px;
   font-size: 1rem;
   font-weight: 600;
-  color: #f1f5f9;
-  line-height: 1.6;
+  color: #f8fafc !important;
+  line-height: 1.7 !important;
 }
 .line-bullet {
-  color: var(--accent-gold);
+  color: #fce990 !important;
   font-size: 1.2rem;
 }
 .banner-footer-row {
@@ -535,22 +535,23 @@ const getObjectiveIcon = (index) => {
   flex-wrap: wrap;
   gap: 16px;
   padding-top: 18px;
-  border-top: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 .slogan-badge {
   font-size: 0.72rem;
   font-weight: 700;
-  color: var(--accent-gold);
+  color: #fce990 !important;
   letter-spacing: 0.8px;
   text-transform: uppercase;
   display: block;
-  margin-bottom: 2px;
+  margin-bottom: 4px;
 }
 .slogan-content {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #ffffff !important;
   margin: 0;
+  line-height: 1.5;
 }
 .banner-cta-button {
   display: inline-flex;
@@ -592,6 +593,14 @@ const getObjectiveIcon = (index) => {
   }
   .purpose-grand-banner {
     padding: 22px 18px;
+  }
+  .purpose-grand-banner .banner-title,
+  .purpose-grand-banner .slogan-content {
+    color: #ffffff !important;
+  }
+  .purpose-grand-banner .slogan-badge,
+  .purpose-grand-banner .banner-badge {
+    color: #fce990 !important;
   }
   .banner-footer-row {
     flex-direction: column;

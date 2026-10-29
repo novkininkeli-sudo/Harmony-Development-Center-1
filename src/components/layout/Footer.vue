@@ -276,9 +276,9 @@ const { t, lang } = useLanguage();
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(229, 169, 27, 0.12);
-  border: 1px solid rgba(229, 169, 27, 0.35);
-  color: #fbe69d;
+  background: rgba(229, 169, 27, 0.16);
+  border: 1px solid rgba(229, 169, 27, 0.4);
+  color: #fce990 !important;
   font-size: 0.78rem;
   font-weight: 700;
   padding: 3px 12px;
@@ -289,11 +289,11 @@ const { t, lang } = useLanguage();
 }
 
 .social-badge-icon {
-  color: var(--accent-gold);
+  color: #fce990 !important;
 }
 
 .social-section-title {
-  color: #ffffff;
+  color: #ffffff !important;
   font-size: 1.25rem;
   font-weight: 700;
   font-family: var(--font-khmer-title);
@@ -394,7 +394,7 @@ const { t, lang } = useLanguage();
 
 .btn-sub {
   font-size: 0.76rem;
-  color: #94a3b8;
+  color: #cbd5e1 !important;
   white-space: nowrap;
   text-overflow: ellipsis;
   overflow: hidden;
@@ -402,7 +402,7 @@ const { t, lang } = useLanguage();
 }
 
 .social-channel-btn:hover .btn-sub {
-  color: #e2e8f0;
+  color: #ffffff !important;
 }
 
 .btn-ext {
@@ -554,6 +554,7 @@ const { t, lang } = useLanguage();
 
   .social-section-title {
     font-size: 1.1rem;
+    color: #ffffff !important;
   }
 
   .social-buttons-grid {

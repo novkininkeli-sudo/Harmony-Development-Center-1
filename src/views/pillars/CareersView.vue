@@ -331,7 +331,7 @@ const item = computed(() => {
 .cta-lead {
   font-size: 0.74rem;
   font-weight: 700;
-  color: var(--accent-gold);
+  color: #fce990 !important;
   letter-spacing: 0.8px;
   text-transform: uppercase;
   display: block;
@@ -341,12 +341,12 @@ const item = computed(() => {
   font-family: var(--font-khmer-title);
   font-size: 1.15rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #ffffff !important;
   margin: 0 0 6px 0;
 }
 .cta-content p {
   font-size: 0.92rem;
-  color: #e2e8f0;
+  color: #f8fafc !important;
   margin: 0;
   line-height: 1.5;
 }

@@ -55,6 +55,7 @@ const routes = [
   },
   {
     path: "/overview/core-values",
+    alias: ["/core-values"],
     name: "OverviewCoreValues",
     component: () => import("../views/overview/CoreValuesView.vue"),
   },

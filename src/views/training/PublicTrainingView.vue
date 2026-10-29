@@ -826,14 +826,14 @@ const downloadResource = (mat) => {
   font-family: var(--font-khmer-title);
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--hdc-gold);
+  color: #fce990 !important;
   margin-bottom: 6px;
   line-height: 1.35;
 }
 
 .cta-desc {
   font-size: 0.88rem;
-  color: #e2e8f0;
+  color: #f8fafc !important;
   max-width: 580px;
   line-height: 1.5;
 }

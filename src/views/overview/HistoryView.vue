@@ -1675,16 +1675,20 @@ const { t, lang, openInquiryModal } = useLanguage();
   margin-bottom: 4px;
 }
 .cta-title {
+  font-family: var(--font-khmer-title);
   font-size: 1.25rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #ffffff !important;
   margin: 0 0 6px 0;
+  line-height: 1.45;
 }
-.cta-text-group p {
-  font-size: 0.9rem;
-  color: #cbd5e1;
+.cta-text-group p,
+.journey-cta-banner p {
+  font-size: 1rem !important;
+  color: #f8fafc !important;
   margin: 0;
-  line-height: 1.6;
+  line-height: 1.75 !important;
+  opacity: 1 !important;
 }
 .cta-action-btn {
   display: inline-flex;
