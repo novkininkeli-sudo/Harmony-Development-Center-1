@@ -120,7 +120,7 @@
                 :title="lang === 'km' ? 'រូបមុន' : 'Previous'"
                 aria-label="Previous image"
               >
-                <ChevronLeft size="26" />
+                <ChevronUp size="26" />
               </button>
 
               <div class="lightbox-image-wrap">
@@ -141,7 +141,7 @@
                 :title="lang === 'km' ? 'រូបបន្ទាប់' : 'Next'"
                 aria-label="Next image"
               >
-                <ChevronRight size="26" />
+                <ChevronDown size="26" />
               </button>
             </div>
           </div>
@@ -158,7 +158,7 @@ import { ref, onMounted, onUnmounted } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { Compass, ZoomIn, X, ChevronLeft, ChevronRight, CheckCircle2, Send } from 'lucide-vue-next';
+import { Compass, ZoomIn, X, ChevronUp, ChevronDown, CheckCircle2, Send } from 'lucide-vue-next';
 
 import tb1 from '../../assets/images/restaurant-cafe/tilean-bokleak/slide-1.webp';
 import tb2 from '../../assets/images/restaurant-cafe/tilean-bokleak/slide-2.webp';

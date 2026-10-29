@@ -86,7 +86,7 @@
                 :title="lang === 'km' ? 'រូបមុន' : 'Previous'"
                 aria-label="Previous image"
               >
-                <ChevronLeft size="26" />
+                <ChevronUp size="26" />
               </button>
 
               <!-- Image Display -->
@@ -111,7 +111,7 @@
                 :title="lang === 'km' ? 'រូបបន្ទាប់' : 'Next'"
                 aria-label="Next image"
               >
-                <ChevronRight size="26" />
+                <ChevronDown size="26" />
               </button>
             </div>
           </div>
@@ -128,7 +128,7 @@ import { ref, onMounted, onUnmounted } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { Coffee, ZoomIn, X, ChevronLeft, ChevronRight } from 'lucide-vue-next';
+import { Coffee, ZoomIn, X, ChevronUp, ChevronDown } from 'lucide-vue-next';
 
 import imgSelect from '../../assets/images/cafe/Select.webp';
 import imgSelect1 from '../../assets/images/cafe/select1.webp';

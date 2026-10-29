@@ -122,7 +122,7 @@
                 :title="lang === 'km' ? 'រូបមុន' : 'Previous'"
                 aria-label="Previous image"
               >
-                <ChevronLeft size="26" />
+                <ChevronUp size="26" />
               </button>
 
               <div class="lightbox-content">
@@ -143,7 +143,7 @@
                 :title="lang === 'km' ? 'រូបបន្ទាប់' : 'Next'"
                 aria-label="Next image"
               >
-                <ChevronRight size="26" />
+                <ChevronDown size="26" />
               </button>
             </div>
           </div>
@@ -160,7 +160,7 @@ import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { Utensils, ZoomIn, X, ChevronLeft, ChevronRight, CheckCircle2, Send } from 'lucide-vue-next';
+import { Utensils, ZoomIn, X, ChevronUp, ChevronDown, CheckCircle2, Send } from 'lucide-vue-next';
 
 // 1. Bilingual posters (Khmer + English text)
 import posterBilingual1 from '../../assets/images/restaurant-cafe/malisrout/RJ0001-RodoulJasmine-Poster-04.png';

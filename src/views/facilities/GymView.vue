@@ -127,7 +127,7 @@
                 :title="lang === 'km' ? 'រូបមុន' : 'Previous'"
                 aria-label="Previous image"
               >
-                <ChevronLeft size="26" />
+                <ChevronUp size="26" />
               </button>
 
               <div class="lightbox-image-wrap">
@@ -149,7 +149,7 @@
                 :title="lang === 'km' ? 'រូបបន្ទាប់' : 'Next'"
                 aria-label="Next image"
               >
-                <ChevronRight size="26" />
+                <ChevronDown size="26" />
               </button>
             </div>
           </div>
@@ -167,7 +167,7 @@ import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { 
-  Dumbbell, ZoomIn, X, ChevronLeft, ChevronRight, 
+  Dumbbell, ZoomIn, X, ChevronUp, ChevronDown, 
   Sparkles, Clock, Activity 
 } from 'lucide-vue-next';
 
