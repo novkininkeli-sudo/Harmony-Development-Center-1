@@ -112,7 +112,7 @@
                 @click.stop="prevPage"
                 :title="lang === 'km' ? 'ទំព័រមុន' : 'Previous page'"
               >
-                <ChevronLeft :size="28" />
+                <ChevronUp :size="28" />
               </button>
 
               <div class="lightbox-img-container" @click="toggleZoom">
@@ -131,7 +131,7 @@
                 @click.stop="nextPage"
                 :title="lang === 'km' ? 'ទំព័របន្ទាប់' : 'Next page'"
               >
-                <ChevronRight :size="28" />
+                <ChevronDown :size="28" />
               </button>
             </div>
 
@@ -143,7 +143,7 @@
                 :disabled="activePageIndex === 0" 
                 @click="prevPage"
               >
-                <ChevronLeft :size="16" />
+                <ChevronUp :size="16" />
                 <span>{{ lang === 'km' ? 'ទំព័រមុន' : 'Previous' }}</span>
               </button>
 
@@ -161,7 +161,7 @@
                 @click="nextPage"
               >
                 <span>{{ lang === 'km' ? 'ទំព័របន្ទាប់' : 'Next' }}</span>
-                <ChevronRight :size="16" />
+                <ChevronDown :size="16" />
               </button>
             </div>
           </div>
@@ -175,7 +175,7 @@
 import { ref, watch, onMounted, onBeforeUnmount } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import { 
-  BookOpen, ChevronLeft, ChevronRight, Maximize2, 
+  BookOpen, ChevronUp, ChevronDown, Maximize2, 
   ZoomIn, ZoomOut, X, Utensils 
 } from 'lucide-vue-next';
 

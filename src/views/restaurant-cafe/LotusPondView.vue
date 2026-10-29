@@ -132,7 +132,7 @@
                 :title="lang === 'km' ? 'រូបមុន' : 'Previous'"
                 aria-label="Previous image"
               >
-                <ChevronLeft size="26" />
+                <ChevronUp size="26" />
               </button>
 
               <div class="lightbox-image-wrap">
@@ -153,7 +153,7 @@
                 :title="lang === 'km' ? 'រូបបន្ទាប់' : 'Next'"
                 aria-label="Next image"
               >
-                <ChevronRight size="26" />
+                <ChevronDown size="26" />
               </button>
             </div>
           </div>
@@ -172,7 +172,7 @@ import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import FacilityMenuSection from '../../components/common/FacilityMenuSection.vue';
 import { lotusPondMenu } from '../../data/facilityMenus.js';
-import { Utensils, ZoomIn, X, ChevronLeft, ChevronRight, CheckCircle2, Send, BookOpen } from 'lucide-vue-next';
+import { Utensils, ZoomIn, X, ChevronUp, ChevronDown, CheckCircle2, Send, BookOpen } from 'lucide-vue-next';
 
 import lotus1 from '../../assets/images/restaurant-cafe/lotus-pond/slide-1.webp';
 import lotus2 from '../../assets/images/restaurant-cafe/lotus-pond/slide-2.webp';

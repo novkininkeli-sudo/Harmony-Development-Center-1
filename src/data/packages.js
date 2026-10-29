@@ -94,15 +94,15 @@ export const packagesData = {
       {
         "id": "liberation-package",
         "number": "07",
-        "name": "រំដោះខ្លួនចេញពីភាពកំសាក (Free yourself from cowardice)",
-        "price": "$550 / វគ្គ",
-        "desc": "វគ្គព្យាបាលចិត្តសាស្ត្រ និងការរំដោះខ្លួនចេញពីទុក្ខព្រួយ ភាពកំសាក និងការឈឺចាប់ក្នុងអតីតកាល ដើម្បីស្វែងរកភាពក្លាហាន និងសេរីភាពពិតប្រាកដ។",
+        "name": "រំដោះខ្លួនចេញពីភាពកំសាក (Liberation Package)",
+        "price": "ទំនាក់ទំនងសាកសួរ",
+        "desc": "ការដកស្រង់ចេញពីដំណើរជីវិតពិត ឆ្លុះបញ្ចាំងពីការផ្លាស់ប្តូរផ្នត់គំនិត ការហ៊ានទទួលខុសត្រូវលើជីវិតខ្លួនឯង និងភាពក្លាហានតស៊ូចេញពីចំណុចសូន្យ។",
         "image": "https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=600&q=80",
         "features": [
-          "ការស្តាប់ដោយយកចិត្តទុកដាក់ និងមិនវិនិច្ឆ័យ (១ ទល់នឹង ១)",
-          "បច្ចេកទេសបំបែកភាពភ័យខ្លាច ការថប់បារម្ភ និងភាពកំសាក",
-          "ការកសាងទំនុកចិត្តលើខ្លួនឯង និងភាពឯករាជ្យផ្លូវចិត្ត",
-          "ផែនទីផ្លូវជីវិតថ្មី និងការតាមដានសុខភាពផ្លូវចិត្តជាប្រចាំ"
+          "ការជំនះភាពភ័យខ្លាច រើបម្រាស់ និងលោតចេញពី Comfort Zone",
+          "បណ្តុះភាពក្លាហានក្នុងការបញ្ចេញមតិ និងប្រាស្រ័យទាក់ទងជាមួយគ្រួសារ",
+          "ការជ្រើសរើសដៃគូជីវិតជាបង្អែកផ្លូវចិត្ត និងរួមរស់ដោយការយល់ចិត្តគ្នា",
+          "ភាពក្លាហានក្នុងការទម្លាក់រឿងចាស់ៗចោល និងអភិវឌ្ឍខ្លួនឥតឈប់ឈរ"
         ]
       },
       {
@@ -214,15 +214,15 @@ export const packagesData = {
       {
         "id": "liberation-package",
         "number": "07",
-        "name": "Free yourself from cowardice",
-        "price": "$550 / Course",
-        "desc": "Empowerment and psychological healing course to overcome fear, past scars, self-doubt, and timidity.",
+        "name": "Liberation Package: Free Yourself from Cowardice",
+        "price": "Inquire for Details",
+        "desc": "Drawn from authentic life experience—reflecting mindset transformation, radical self-ownership, and building courage from ground zero.",
         "image": "https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=600&q=80",
         "features": [
-          "Empathetic, confidential 1-on-1 counseling sessions",
-          "Techniques for overcoming fear, anxiety, and timidity",
-          "Cultivating unwavering self-confidence and emotional independence",
-          "Ongoing psychological well-being check-ins and life design"
+          "Overcoming fear and decisively breaking out of comfort zones",
+          "Cultivating courage to communicate authentically with family",
+          "Choosing a partner as an emotional foundation and building together",
+          "The wisdom of letting go and relentless lifelong self-development"
         ]
       },
       {

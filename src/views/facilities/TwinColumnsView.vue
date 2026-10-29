@@ -91,7 +91,7 @@
                 :title="lang === 'km' ? 'រូបមុន' : 'Previous'"
                 aria-label="Previous image"
               >
-                <ChevronLeft size="26" />
+                <ChevronUp size="26" />
               </button>
 
               <!-- Image Display -->
@@ -116,7 +116,7 @@
                 :title="lang === 'km' ? 'រូបបន្ទាប់' : 'Next'"
                 aria-label="Next image"
               >
-                <ChevronRight size="26" />
+                <ChevronDown size="26" />
               </button>
             </div>
           </div>
@@ -133,7 +133,7 @@ import { ref, onMounted, onUnmounted } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { Building2, ZoomIn, X, ChevronLeft, ChevronRight } from 'lucide-vue-next';
+import { Building2, ZoomIn, X, ChevronUp, ChevronDown } from 'lucide-vue-next';
 
 import twin01 from '../../assets/images/Twin Columns/twin-columns-01.webp';
 import twin02 from '../../assets/images/Twin Columns/twin-columns-02.webp';

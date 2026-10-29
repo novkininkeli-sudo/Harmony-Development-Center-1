@@ -178,7 +178,7 @@
                 :title="lang === 'km' ? 'រូបមុន' : 'Previous'"
                 aria-label="Previous image"
               >
-                <ChevronLeft size="26" />
+                <ChevronUp size="26" />
               </button>
 
               <div class="lightbox-image-wrap">
@@ -205,7 +205,7 @@
                 :title="lang === 'km' ? 'រូបបន្ទាប់' : 'Next'"
                 aria-label="Next image"
               >
-                <ChevronRight size="26" />
+                <ChevronDown size="26" />
               </button>
             </div>
           </div>
@@ -222,7 +222,7 @@ import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { BedDouble, ZoomIn, X, ChevronLeft, ChevronRight, Send } from 'lucide-vue-next';
+import { BedDouble, ZoomIn, X, ChevronUp, ChevronDown, Send } from 'lucide-vue-next';
 
 // Khmer House
 import khmerImg11 from '../../assets/images/8-Accoommendation/Khmer House/khmer-house-image-11.webp';

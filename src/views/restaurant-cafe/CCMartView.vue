@@ -116,7 +116,7 @@
                 :title="lang === 'km' ? 'រូបមុន' : 'Previous'"
                 aria-label="Previous image"
               >
-                <ChevronLeft size="26" />
+                <ChevronUp size="26" />
               </button>
 
               <div class="lightbox-image-wrap">
@@ -137,7 +137,7 @@
                 :title="lang === 'km' ? 'រូបបន្ទាប់' : 'Next'"
                 aria-label="Next image"
               >
-                <ChevronRight size="26" />
+                <ChevronDown size="26" />
               </button>
             </div>
           </div>
@@ -154,7 +154,7 @@ import { ref, onMounted, onUnmounted } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { ShoppingBag, ZoomIn, X, ChevronLeft, ChevronRight, CheckCircle2 } from 'lucide-vue-next';
+import { ShoppingBag, ZoomIn, X, ChevronUp, ChevronDown, CheckCircle2 } from 'lucide-vue-next';
 
 import cc1 from '../../assets/images/restaurant-cafe/cc-mart/slide-1.webp';
 import cc2 from '../../assets/images/restaurant-cafe/cc-mart/slide-2.webp';
