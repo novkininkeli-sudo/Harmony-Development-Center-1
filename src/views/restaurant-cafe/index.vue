@@ -107,7 +107,7 @@
             </div>
           </router-link>
 
-          <!-- 6. C&C Mart -->
+          <!-- 6. C&C Mart (The Lotus Pond Enclave) -->
           <router-link to="/facilities/restaurant-cafe/cc-mart" class="venue-card">
             <div class="venue-img-wrap">
               <img :src="ccMartThumb" alt="C&C Mart" class="venue-img" />
@@ -116,6 +116,19 @@
             <div class="venue-body">
               <h3>{{ lang === 'km' ? 'C&C Mart ម៉ាត C&C' : 'C&C Mart & Souvenirs' }}</h3>
               <p>{{ lang === 'km' ? 'ម៉ាតទំនិញងាយស្រួល ភេសជ្ជៈ អាហារសម្រន់ និងទំនិញអនុស្សាវរីយ៍គូព្រេងព្រឹទ្ធ' : 'Campus convenience store, travel snacks and exclusive Kou PrenGPret gifts' }}</p>
+              <span class="venue-cta">{{ lang === 'km' ? 'ចូលមើលព័ត៌មានលម្អិត' : 'View Venue Details' }} &rarr;</span>
+            </div>
+          </router-link>
+
+          <!-- 7. Malisrout (The Lotus Pond Pavilion) -->
+          <router-link to="/facilities/restaurant-cafe/malisrout" class="venue-card">
+            <div class="venue-img-wrap">
+              <img :src="malisroutThumb" alt="Malisrout" class="venue-img" />
+              <div class="venue-badge">7. Pavilion Dining</div>
+            </div>
+            <div class="venue-body">
+              <h3>{{ lang === 'km' ? 'Malisrout ម្លិះរួត' : 'Malisrout Pavilion Dining' }}</h3>
+              <p>{{ lang === 'km' ? 'រានហាលទទួលទានអាហារប្រណីតកណ្តាលធម្មជាតិ ស្ថិតក្រោមចំណុះភោជនីយដ្ឋានស្រះឈូក' : 'Exclusive pavilion dining and intimate retreats nestled within The Lotus Pond enclave' }}</p>
               <span class="venue-cta">{{ lang === 'km' ? 'ចូលមើលព័ត៌មានលម្អិត' : 'View Venue Details' }} &rarr;</span>
             </div>
           </router-link>
@@ -155,6 +168,7 @@ import pouyLerThumb from '../../assets/images/restaurant-cafe/komping-pouy-ler/s
 import pouyKromThumb from '../../assets/images/restaurant-cafe/komping-pouy-krom/slide-1.webp';
 import bokleakThumb from '../../assets/images/restaurant-cafe/tilean-bokleak/slide-1.webp';
 import ccMartThumb from '../../assets/images/restaurant-cafe/cc-mart/slide-1.webp';
+import malisroutThumb from '../../assets/images/resturant/DJI_0538.webp';
 
 const { t, lang, openInquiryModal } = useLanguage();
 </script>
