@@ -20,99 +20,39 @@
 
       <div class="menu-header-actions">
         <div class="menu-page-counter">
-          <span class="counter-curr">{{ activePageIndex + 1 }}</span>
-          <span class="counter-sep">/</span>
-          <span class="counter-total">{{ pages.length }}</span>
-          <span class="counter-label">{{ lang === 'km' ? 'ទំព័រ' : 'pages' }}</span>
+          <span class="counter-curr">{{ pages.length }}</span>
+          <span class="counter-label">{{ lang === 'km' ? 'ទំព័រសរុប' : 'total pages' }}</span>
         </div>
-
-        <button 
-          type="button" 
-          class="btn-menu-fullscreen"
-          @click="openLightbox(activePageIndex)"
-          :title="lang === 'km' ? 'ពង្រីកមើលពេញអេក្រង់' : 'View Fullscreen'"
-        >
-          <Maximize2 :size="15" />
-          <span>{{ lang === 'km' ? 'ពង្រីកពេញអេក្រង់' : 'Fullscreen' }}</span>
-        </button>
       </div>
     </div>
 
-    <!-- Main Menu Showcase Stage -->
-    <div 
-      class="menu-stage-wrapper"
-      @touchstart.passive="handleTouchStart"
-      @touchend.passive="handleTouchEnd"
-    >
-      <!-- Prev Page Button -->
-      <button 
-        type="button" 
-        class="menu-nav-arrow arrow-prev"
-        :disabled="activePageIndex === 0"
-        @click="prevPage"
-        :title="lang === 'km' ? 'ទំព័រមុន' : 'Previous page'"
-        aria-label="Previous Page"
-      >
-        <ChevronLeft :size="24" />
-      </button>
-
-      <!-- Center Active Page Frame -->
+    <!-- All Menu Pages Stacked Vertically Downward (Continuous Reading) -->
+    <div class="menu-stack-list">
       <div 
-        class="menu-page-display-frame"
-        @click="openLightbox(activePageIndex)"
-        role="button"
-        tabindex="0"
-        @keydown.enter="openLightbox(activePageIndex)"
-        :title="lang === 'km' ? 'ចុចដើម្បីពង្រីកមើលច្បាស់' : 'Click to enlarge menu page'"
+        v-for="(pg, idx) in pages" 
+        :key="idx" 
+        class="menu-stack-item"
       >
-        <Transition name="page-fade" mode="out-in">
+        <div 
+          class="menu-stack-frame"
+          @click="openLightbox(idx)"
+          role="button"
+          tabindex="0"
+          @keydown.enter="openLightbox(idx)"
+          @keydown.space.prevent="openLightbox(idx)"
+          :title="lang === 'km' ? 'ចុចដើម្បីមើលរូបភាពធំ (ទំព័រទី ' + (idx + 1) + ')' : 'Click to view full image (Page ' + (idx + 1) + ')'"
+        >
           <img 
-            :key="pages[activePageIndex].src"
-            :src="pages[activePageIndex].src" 
-            :alt="`${menuTitle || 'Menu'} - Page ${activePageIndex + 1}`"
-            class="active-menu-image"
+            :src="pg.src" 
+            :alt="`${menuTitle || 'Menu'} - Page ${idx + 1}`" 
+            class="menu-stack-img" 
             loading="lazy"
           />
-        </Transition>
-
-        <div class="menu-hover-hint">
-          <ZoomIn :size="18" />
-          <span>{{ lang === 'km' ? 'ចុចពង្រីកមើលធំ' : 'Click to Enlarge' }}</span>
+          <div class="menu-hover-pill">
+            <ZoomIn :size="16" />
+            <span>{{ lang === 'km' ? 'ទំព័រទី ' + (idx + 1) + ' (ចុចពង្រីកធំ)' : 'Page ' + (idx + 1) + ' (Click to Enlarge)' }}</span>
+          </div>
         </div>
-
-        <div class="menu-stage-page-tag">
-          {{ lang === 'km' ? 'ទំព័រទី ' + (activePageIndex + 1) : 'Page ' + (activePageIndex + 1) }}
-        </div>
-      </div>
-
-      <!-- Next Page Button -->
-      <button 
-        type="button" 
-        class="menu-nav-arrow arrow-next"
-        :disabled="activePageIndex === pages.length - 1"
-        @click="nextPage"
-        :title="lang === 'km' ? 'ទំព័របន្ទាប់' : 'Next page'"
-        aria-label="Next Page"
-      >
-        <ChevronRight :size="24" />
-      </button>
-    </div>
-
-    <!-- Thumbnails Scroller Strip -->
-    <div class="menu-thumbs-scroller">
-      <div class="menu-thumbs-track" ref="thumbsTrack">
-        <button
-          v-for="(pg, idx) in pages"
-          :key="idx"
-          type="button"
-          class="menu-thumb-item"
-          :class="{ active: idx === activePageIndex }"
-          @click="selectPage(idx)"
-          :title="lang === 'km' ? 'ទំព័រទី ' + (idx + 1) : 'Page ' + (idx + 1)"
-        >
-          <img :src="pg.src" :alt="`Page ${idx + 1}`" loading="lazy" />
-          <span class="thumb-page-num">{{ idx + 1 }}</span>
-        </button>
       </div>
     </div>
 
@@ -450,7 +390,71 @@ onBeforeUnmount(() => {
   background: linear-gradient(135deg, #a07409 0%, #c49212 100%);
 }
 
-/* Stage Frame */
+/* Continuous Vertical Stack List (Like Gallery Stack) */
+.menu-stack-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.menu-stack-item {
+  width: 100%;
+}
+
+.menu-stack-frame {
+  position: relative;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+  border: 1.5px solid var(--border-light, #ede7dc);
+  cursor: pointer;
+  background: #ffffff;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.menu-stack-frame:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(22, 38, 70, 0.12);
+  border-color: var(--accent-gold, #BD9350);
+}
+
+.menu-stack-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.menu-hover-pill {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(22, 38, 70, 0.9);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #ffffff;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid rgba(189, 147, 80, 0.5);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  transition: all 0.2s ease;
+}
+
+.menu-stack-frame:hover .menu-hover-pill {
+  background: var(--hdc-navy, #162646);
+  border-color: var(--accent-gold, #BD9350);
+  transform: scale(1.04);
+}
+
+/* Stage Frame (Fallback) */
 .menu-stage-wrapper {
   position: relative;
   display: flex;
