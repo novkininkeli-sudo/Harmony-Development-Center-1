@@ -384,13 +384,13 @@
                       <span>{{ lang === 'km' ? 'មង្គលការខ្នាតតូចបំផុត' : 'Micro Wedding' }}</span>
                     </router-link>
                     <router-link to="/packages/a-phear-pi-phea-kou-pren-pret" class="acc-sub-link" @click="onNavClick">
-                      <span>{{ lang === 'km' ? 'មង្គលការខ្នាតតូចគូព្រេងព្រឹទ្ធ' : 'Small Wedding' }}</span>
+                      <span>{{ lang === 'km' ? 'មង្គលការខ្នាតតូច' : 'Small Wedding' }}</span>
                     </router-link>
                     <router-link to="/packages/large-wedding" class="acc-sub-link" @click="onNavClick">
                       <span>{{ lang === 'km' ? 'មង្គលការខ្នាតធំ' : 'Large-Scale Wedding' }}</span>
                     </router-link>
                     <router-link to="/packages/macro-wedding" class="acc-sub-link" @click="onNavClick">
-                      <span>{{ lang === 'km' ? 'មង្គលការអធិកអធមគូព្រេងព្រឹទ្ធ' : 'Grand Wedding' }}</span>
+                      <span>{{ lang === 'km' ? 'មង្គលការដ៏អធិកអធម' : 'Grand Wedding' }}</span>
                     </router-link>
                     <router-link to="/packages/mean-sambok-tae-rongiea" class="acc-sub-link" @click="onNavClick">
                       <span>{{ lang === 'km' ? 'មានសំបុកតែរងារ' : 'Having a Nest, but Feeling Cold' }}</span>
