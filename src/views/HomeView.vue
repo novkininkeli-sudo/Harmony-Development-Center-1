@@ -25,7 +25,7 @@
 
               <div class="brand-hero-block">
                 <div class="brand-hero-emblem-wrap">
-                  <img src="/images/logo.png" alt="KouPrenGPret Emblem" class="brand-mini-emblem" />
+                  <img :src="logoImg" alt="KouPrenGPret Emblem" class="brand-mini-emblem" />
                 </div>
                 <div class="brand-hero-info">
                   <div class="brand-name-group">
@@ -464,6 +464,10 @@
 import { useLanguage } from '../composables/useLanguage';
 import LeftSidebar from '../components/layout/LeftSidebar.vue';
 import RightSidebar from '../components/layout/RightSidebar.vue';
+import logoImg from '@/assets/images/logo/logo.png';
+import pillar1Img from '@/assets/images/home/image1.webp';
+import pillar2Img from '@/assets/images/home/image2.webp';
+import pillar3Img from '@/assets/images/home/image3.webp';
 import { 
   Award, 
   ArrowRight, 
@@ -504,10 +508,10 @@ const getPillarIcon = (id) => {
 };
 
 const getPillarImage = (id) => {
-  if (id === 'couples') return '/images/image1.webp';
-  if (id === 'careers') return '/images/image2.webp';
-  if (id === 'families') return '/images/image3.webp';
-  return '/images/image1.webp';
+  if (id === 'couples') return pillar1Img;
+  if (id === 'careers') return pillar2Img;
+  if (id === 'families') return pillar3Img;
+  return pillar1Img;
 };
 
 const getStatIcon = (iconName) => {

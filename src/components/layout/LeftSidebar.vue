@@ -192,31 +192,28 @@
                 <router-link to="/facilities/restaurant-cafe/the-shore-cafe" class="acc-sub-link">
                   <span>{{ lang === 'km' ? 'ហាងកាហ្វេឌឺហ្សរ' : 'The Shore Café' }}</span>
                 </router-link>
-                <!-- The Lotus Pond Restaurant (Parent with Collapse) -->
+                <!-- The Lotus Pond Restaurant (Parent Category / Accordion Toggle) -->
                 <div class="nested-sub-section">
-                  <div 
-                    class="nested-sub-header-wrap" 
+                  <button 
+                    type="button" 
+                    class="nested-sub-header" 
                     :class="{ 'is-open': openSections.lotusPond, 'is-active': isSectionActive('lotusPond') }"
+                    @click="toggleSection('lotusPond')"
+                    :aria-expanded="openSections.lotusPond"
                   >
-                    <router-link 
-                      to="/facilities/restaurant-cafe/lotus-pond" 
-                      class="nested-sub-header-link"
-                      @click="openSections.lotusPond = true"
-                    >
+                    <div class="nested-header-left">
                       <span class="nested-title-text">{{ lang === 'km' ? 'ភោជនីយដ្ឋានស្រះឈូក' : 'The Lotus Pond Restaurant' }}</span>
-                    </router-link>
-                    <button 
-                      type="button" 
-                      class="nested-chevron-toggle" 
-                      @click.stop="toggleSection('lotusPond')"
-                      :aria-expanded="openSections.lotusPond"
-                      :title="lang === 'km' ? 'ពង្រីក/បង្រួម' : 'Toggle submenu'"
-                    >
-                      <ChevronDown size="12" class="nested-chevron" :class="{ 'rotated': openSections.lotusPond }" />
-                    </button>
-                  </div>
+                    </div>
+                    <ChevronDown size="12" class="nested-chevron" :class="{ 'rotated': openSections.lotusPond }" />
+                  </button>
                   <transition name="accordion">
                     <div v-show="openSections.lotusPond" class="nested-group-items">
+                      <router-link 
+                        to="/facilities/restaurant-cafe/lotus-pond" 
+                        :class="['acc-nested-link', { active: $route.path === '/facilities/restaurant-cafe/lotus-pond' }]"
+                      >
+                        <span>{{ lang === 'km' ? 'ភោជនីយដ្ឋាន' : 'Restaurant' }}</span>
+                      </router-link>
                       <router-link 
                         to="/facilities/restaurant-cafe/cc-mart" 
                         :class="['acc-nested-link', { active: $route.path === '/facilities/restaurant-cafe/cc-mart' }]"
@@ -229,7 +226,6 @@
                       >
                         <span>{{ lang === 'km' ? 'ម្លិះរួត' : 'Malisrout' }}</span>
                       </router-link>
-                      
                     </div>
                   </transition>
                 </div>
@@ -506,7 +502,7 @@
       </div>
       <div class="sidebar-card-body president-widget">
         <img 
-          src="/images/man-president.jpg" 
+          :src="manPresidentImg" 
           :alt="lang === 'km' ? 'លោក ពេជ្រ ចិត្រា' : 'Mr. Pich Chetra'" 
           class="president-avatar"
           loading="lazy"
@@ -550,6 +546,7 @@
 import { ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { useLanguage } from '../../composables/useLanguage';
+import manPresidentImg from '@/assets/man-president.jpg';
 import { 
   Menu,
   Home, 

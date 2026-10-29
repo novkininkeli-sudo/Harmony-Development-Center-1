@@ -111,7 +111,7 @@
         <div class="overview-symbol-spotlight">
           <div class="overview-symbol-media">
             <img 
-              src="/images/logo.png" 
+              :src="logoImg" 
               alt="KouPrenGPret Symbol" 
               class="overview-symbol-img"
             />
@@ -426,6 +426,7 @@ import RightSidebar from '../../components/layout/RightSidebar.vue';
 import LeaderPhotoModal from '../../components/common/LeaderPhotoModal.vue';
 import { Award, Target, Compass, ShieldCheck, MapPin, GitFork, CheckCircle2, Quote, Eye, Rocket, Flag, Maximize2, HeartHandshake, Sparkles, History, HelpCircle, Users } from 'lucide-vue-next';
 import manPresidentImg from '../../assets/man-president.jpg';
+import logoImg from '../../assets/images/logo/logo.png';
 
 const { t, lang } = useLanguage();
 

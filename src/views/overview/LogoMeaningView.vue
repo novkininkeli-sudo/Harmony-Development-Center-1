@@ -33,7 +33,7 @@
           <div class="emblem-center-stage">
             <div class="emblem-disc-pedestal">
               <img 
-                :src="t.overview.logo?.logoImage || '/images/logo.png'" 
+                :src="logoImg" 
                 alt="KouPrenGPret Official Emblem" 
                 class="emblem-main-img"
               />
@@ -378,6 +378,7 @@
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
+import logoImg from '@/assets/images/logo/logo.png';
 import { 
   Sparkles, 
   Leaf, 

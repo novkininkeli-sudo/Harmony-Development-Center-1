@@ -124,7 +124,7 @@
               <div class="visual-card-frame">
                 <div class="visual-img-wrap">
                   <img 
-                    src="/images/history/sattapanna-leaves-real.jpg" 
+                    :src="leavesRealImg" 
                     alt="Real Sattapanna Natural Leaves" 
                     class="visual-photo"
                   />
@@ -143,7 +143,7 @@
               <div class="visual-card-frame sub-frame">
                 <div class="visual-img-wrap tree-wrap">
                   <img 
-                    src="/images/history/sattapanna-full-tree.jpg" 
+                    :src="fullTreeImg" 
                     alt="Sattapanna Scholar Tree" 
                     class="visual-photo"
                   />
@@ -182,7 +182,7 @@
               <div class="visual-card-frame leaves-showcase-frame">
                 <div class="visual-img-wrap transparent-bg">
                   <img 
-                    src="/images/history/sattapanna-three-colored-leaves.jpg" 
+                    :src="coloredLeavesImg" 
                     alt="The Three Stylized Coloured Leaves: Couple, Career, Family" 
                     class="visual-photo leaves-photo"
                   />
@@ -328,7 +328,7 @@
               <div class="visual-card-frame single-root-frame">
                 <div class="visual-img-wrap transparent-bg">
                   <img 
-                    src="/images/history/sattapanna-three-green-leaves.jpg" 
+                    :src="greenLeavesImg" 
                     alt="Three Natural Green Leaves Originating from a Single Stem" 
                     class="visual-photo stem-photo"
                   />
@@ -463,7 +463,7 @@
               <div class="visual-card-frame emblem-frame">
                 <div class="visual-img-wrap logo-disc-wrap">
                   <img 
-                    src="/images/history/kouprengpret-logo-gold-ring.jpg" 
+                    :src="goldRingLogoImg" 
                     alt="KouPrenGPret Official Logo with Golden Halo Ring" 
                     class="visual-photo logo-emblem-photo"
                   />
@@ -552,14 +552,11 @@
 
           <div class="tree-milestone-banner-v2">
             <div class="milestone-photo-side">
-              <picture>
-                <source srcset="/images/sattapanna-tree.webp" type="image/webp" />
-                <img 
-                  src="/images/sattapanna-tree.jpg" 
-                  alt="Sattapanna Tree planted at Harmony Development Center" 
-                  class="milestone-banner-img"
-                />
-              </picture>
+              <img 
+                :src="sattapannaTreeImg" 
+                alt="Sattapanna Tree planted at Harmony Development Center" 
+                class="milestone-banner-img"
+              />
               <div class="photo-badge">
                 <Leaf size="13" />
                 <span>{{ lang === 'km' ? 'សក្ខីភាពរស់នៅ HDC' : 'Living Monument' }}</span>
@@ -661,6 +658,12 @@
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
+import leavesRealImg from '@/assets/images/history/sattapanna-leaves-real.jpg';
+import fullTreeImg from '@/assets/images/history/sattapanna-full-tree.jpg';
+import coloredLeavesImg from '@/assets/images/history/sattapanna-three-colored-leaves.jpg';
+import greenLeavesImg from '@/assets/images/history/sattapanna-three-green-leaves.jpg';
+import goldRingLogoImg from '@/assets/images/history/kouprengpret-logo-gold-ring.jpg';
+import sattapannaTreeImg from '@/assets/images/history/sattapanna-tree.webp';
 import { 
   History, 
   Sparkles, 
