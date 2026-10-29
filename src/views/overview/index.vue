@@ -29,8 +29,8 @@
           <router-link to="/overview/president" class="sub-nav-card">
             <Award size="20" class="card-ico" />
             <div class="card-info">
-              <strong>{{ lang === 'km' ? '០២. សារពីអគ្គនាយិកា' : "02 President’s Message" }}</strong>
-              <small>{{ lang === 'km' ? 'សារស្វាគមន៍ពីអគ្គនាយិកា' : 'Welcome message' }}</small>
+              <strong>{{ lang === 'km' ? '០២. សារស្វាគមន៍របស់អគ្គនាយិការ' : "02. President’s Message" }}</strong>
+              <small>{{ lang === 'km' ? 'សារស្វាគមន៍របស់អគ្គនាយិការ' : 'Welcome message' }}</small>
             </div>
           </router-link>
           <router-link to="/overview/purpose" class="sub-nav-card">
@@ -134,7 +134,7 @@
       <section id="president" class="content-box section-anchor">
         <div class="detail-header">
           <Award size="20" class="header-icon" />
-          <h3>{{ lang === 'km' ? '០២. សារពីប្រធាន' : "02. President’s Message" }}</h3>
+          <h3>{{ lang === 'km' ? '០២. សារស្វាគមន៍របស់អគ្គនាយិការ' : "02. President’s Message" }}</h3>
           <router-link to="/overview/president" class="view-detail-link">
             <span>{{ lang === 'km' ? 'មើលទំព័រដាច់ដោយឡែក' : 'View Page' }} &rarr;</span>
           </router-link>
@@ -143,13 +143,13 @@
           <div class="speech-media">
             <img 
               :src="presidentAvatarSrc" 
-              :alt="t.overview.presidentMessage.speaker || (lang === 'km' ? 'លោក ពេជ្រ ចិត្រា' : 'Mr. Pich Chetra')" 
+              :alt="t.overview.presidentMessage.speaker || (lang === 'km' ? 'អ្នកស្រី ចាន់ ដាវី' : 'Mrs. Chan Davy')" 
               class="pres-full-img" 
               @error="onPresidentImgError"
             />
             <div class="pres-speech-caption">
               <strong>{{ t.overview.presidentMessage.speaker }}</strong>
-              <span>{{ lang === 'km' ? 'ស្ថាបនិក និងប្រធាន មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' : 'Founder & President of HDC' }}</span>
+              <span>{{ lang === 'km' ? 'អគ្គនាយិការ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' : 'President, KouPrenGPret Harmony Development Center' }}</span>
             </div>
           </div>
 
@@ -425,17 +425,17 @@ import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import LeaderPhotoModal from '../../components/common/LeaderPhotoModal.vue';
 import { Award, Target, Compass, ShieldCheck, MapPin, GitFork, CheckCircle2, Quote, Eye, Rocket, Flag, Maximize2, HeartHandshake, Sparkles, History, HelpCircle, Users } from 'lucide-vue-next';
-import manPresidentImg from '../../assets/man-president.jpg';
+import presidentImg from '../../assets/president.webp';
 import logoImg from '../../assets/images/logo/logo.png';
 
 const { t, lang } = useLanguage();
 
 const presidentAvatarSrc = computed(() => {
-  return t.value?.overview?.presidentMessage?.avatar || manPresidentImg;
+  return presidentImg;
 });
 
 function onPresidentImgError(e) {
-  e.target.src = manPresidentImg;
+  e.target.src = presidentImg;
 }
 
 const isLeaderModalOpen = ref(false);

@@ -661,8 +661,7 @@ import RightSidebar from '../../components/layout/RightSidebar.vue';
 import leavesRealImg from '@/assets/images/history/sattapanna-leaves-real.jpg';
 import fullTreeImg from '@/assets/images/history/sattapanna-full-tree.jpg';
 import coloredLeavesImg from '@/assets/images/history/sattapanna-three-colored-leaves.jpg';
-import greenLeavesImg from '@/assets/images/history/sattapanna-three-green-leaves.jpg';
-import goldRingLogoImg from '@/assets/images/history/kouprengpret-logo-gold-ring.jpg';
+import goldRingLogoImg from '@/assets/images/logo/logo.png';
 import sattapannaTreeImg from '@/assets/images/history/sattapanna-tree.webp';
 import { 
   History, 

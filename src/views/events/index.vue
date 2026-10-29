@@ -21,15 +21,15 @@
           <router-link to="/events/main-events" class="sub-nav-card">
             <Calendar size="22" class="card-ico" />
             <div class="card-info">
-              <strong>១. កម្មវិធីធំៗប្រចាំឆ្នាំ</strong>
-              <small>Main Events & Conferences</small>
+              <strong>{{ lang === 'km' ? '១. កម្មវិធីធំៗប្រចាំឆ្នាំ' : '1. Annual Main Events' }}</strong>
+              <small>{{ lang === 'km' ? 'សន្និសីទ និងព្រឹត្តិការណ៍ធំៗ' : 'Main Events & Conferences' }}</small>
             </div>
           </router-link>
           <router-link to="/events/announcements" class="sub-nav-card">
             <Bell size="22" class="card-ico" />
             <div class="card-info">
-              <strong>២. សេចក្តីជូនដំណឹង និងព័ត៌មាន</strong>
-              <small>Official Announcements</small>
+              <strong>{{ lang === 'km' ? '២. សេចក្តីជូនដំណឹង និងព័ត៌មាន' : '2. Announcements & News' }}</strong>
+              <small>{{ lang === 'km' ? 'សេចក្តីប្រកាសព័ត៌មានផ្លូវការ' : 'Official Announcements' }}</small>
             </div>
           </router-link>
         </div>

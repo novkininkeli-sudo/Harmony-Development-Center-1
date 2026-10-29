@@ -102,10 +102,10 @@ html[lang="en"] {
   --font-eng-title: 'Butler', 'Montserrat', serif;
   --font-eng-body: 'Montserrat', sans-serif;
   --font-body: 'Montserrat', 'Chantrea SR UI Low', sans-serif;
-  --font-khmer-title: 'Khmer OS Muol Light', 'Chantrea SR UI Low', serif;
-  --font-khmer-display: 'Khmer OS Muol Light', 'Chantrea SR UI Low', serif;
-  --font-khmer-sub: 'Chantrea SR UI Low', sans-serif;
-  --font-khmer-body: 'Chantrea SR UI Low', sans-serif;
+  --font-khmer-title: 'Butler', 'Khmer OS Muol Light', serif;
+  --font-khmer-display: 'Butler', 'Khmer OS Muol Light', serif;
+  --font-khmer-sub: 'Montserrat', sans-serif;
+  --font-khmer-body: 'Montserrat', sans-serif;
 }
 
 /* Khmer Typography Settings (HDC Official Brand Fonts) */

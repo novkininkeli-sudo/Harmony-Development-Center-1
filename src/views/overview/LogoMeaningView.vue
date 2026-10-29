@@ -515,27 +515,26 @@ const { t, lang } = useLanguage();
   text-align: center;
 }
 .emblem-disc-pedestal {
-  width: 200px;
-  height: 200px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #ffffff 60%, #faf5ec 100%);
   display: flex;
   align-items: center;
   justify-content: center;
+  background: transparent;
   border: none;
-  box-shadow: 0 10px 30px rgba(189, 147, 80, 0.16);
+  box-shadow: none;
+  border-radius: 50%;
   margin-bottom: 16px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.3s ease;
 }
 .emblem-disc-pedestal:hover {
   transform: scale(1.03);
-  box-shadow: 0 14px 36px rgba(189, 147, 80, 0.22);
+  box-shadow: none;
 }
 .emblem-main-img {
-  width: 175px;
-  height: 175px;
+  width: 190px;
+  height: 190px;
   object-fit: contain;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.06));
+  border-radius: 50%;
+  filter: drop-shadow(0 8px 24px rgba(189, 147, 80, 0.2));
 }
 .emblem-titles-wrap {
   text-align: center;
@@ -1008,13 +1007,13 @@ const { t, lang } = useLanguage();
   font-family: var(--font-khmer-title);
   font-size: 1.55rem;
   font-weight: 700;
-  color: #BD9350;
+  color: #ffea79 !important;
   margin-bottom: 12px;
 }
 .proclamation-body-text {
-  font-size: 1.05rem;
-  line-height: 1.85;
-  color: #e2e8f0;
+  font-size: 1.05rem !important;
+  line-height: 1.85 !important;
+  color: #f1f5f9 !important;
   margin-bottom: 24px;
 }
 .proclamation-quote-frame {
@@ -1029,20 +1028,27 @@ const { t, lang } = useLanguage();
   height: 1px;
   background: linear-gradient(90deg, transparent, #BD9350, transparent);
 }
-.proclamation-motto {
-  font-family: var(--font-khmer-title);
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: #ffffff;
-  line-height: 1.6;
-  margin: 0;
+.proclamation-motto,
+blockquote.proclamation-motto {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  font-family: var(--font-eng-title) !important;
+  font-size: 1.35rem !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  line-height: 1.6 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-style: normal !important;
   letter-spacing: 0.3px;
+  text-align: center !important;
 }
 .proclamation-pillars-tag {
   font-size: 0.92rem;
   font-weight: 700;
   letter-spacing: 2.5px;
-  color: #BD9350;
+  color: #ffea79 !important;
   text-transform: uppercase;
 }
 
@@ -1134,12 +1140,13 @@ const { t, lang } = useLanguage();
   color: #ffd700;
 }
 .proclamation-motto-khmer {
-  font-family: var(--font-khmer-title);
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: #ffea79;
-  line-height: 1.7;
-  margin: 4px 0 0 0;
+  font-family: var(--font-khmer-title) !important;
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  color: #ffea79 !important;
+  line-height: 1.75 !important;
+  margin: 6px 0 0 0 !important;
+  text-align: center !important;
 }
 
 /* 7. Related Sections */

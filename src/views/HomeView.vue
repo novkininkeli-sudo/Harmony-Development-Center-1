@@ -114,7 +114,7 @@
                   <div class="vm-motto-cards-wrap">
                     <!-- Motto 01 -->
                     <div class="vm-single-motto-pill">
-                      <span class="vm-motto-index">០១</span>
+                      <span class="vm-motto-index">{{ lang === 'km' ? '០១' : '01' }}</span>
                       <div class="vm-motto-details">
                         <strong class="vm-motto-kh">«រៀនជាមួយគ្នា រីកចម្រើនជាមួយគ្នា ដឹកនាំជាមួយគ្នា»</strong>
                         <span class="vm-motto-en">Let us learn together. Let us grow together. Let us lead together</span>
@@ -123,7 +123,7 @@
 
                     <!-- Motto 02 -->
                     <div class="vm-single-motto-pill">
-                      <span class="vm-motto-index">០២</span>
+                      <span class="vm-motto-index">{{ lang === 'km' ? '០២' : '02' }}</span>
                       <div class="vm-motto-details">
                         <strong class="vm-motto-kh">«រីកចម្រើនជាមួយគ្នាប្រកបដោយភាពសុខដុមរមនា»</strong>
                         <span class="vm-motto-en">Grow together in harmony</span>
@@ -605,10 +605,10 @@ const downloadResource = (mat) => {
   margin-bottom: 16px;
 }
 .brand-hero-emblem-wrap {
-  width: 52px;
-  height: 52px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
-  background: #ffffff;
+
   padding: 2px;
   display: flex;
   align-items: center;
@@ -632,25 +632,27 @@ const downloadResource = (mat) => {
   gap: 8px;
   flex-wrap: wrap;
 }
-.brand-name-text {
-  font-family: var(--font-eng-title);
-  font-size: 1.55rem;
-  font-weight: 800;
-  color: #ffffff;
-  margin: 0;
-  letter-spacing: 0.5px;
+.brand-name-text,
+h2.brand-name-text {
+  font-family: var(--font-eng-title) !important;
+  font-size: 1.55rem !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+  margin: 0 !important;
+  letter-spacing: 0.5px !important;
+  line-height: 1.2 !important;
 }
 .brand-khmer-sub {
-  font-family: var(--font-khmer-title);
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #ffea79;
+  font-family: var(--font-khmer-title) !important;
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  color: #ffea79 !important;
 }
 .brand-pillars-subtitle {
-  display: block;
-  font-size: 0.82rem;
-  color: #cbd5e1;
-  margin-top: 2px;
+  display: block !important;
+  font-size: 0.82rem !important;
+  color: #cbd5e1 !important;
+  margin-top: 2px !important;
 }
 .brand-explore-btn {
   display: inline-flex;
@@ -692,22 +694,35 @@ const downloadResource = (mat) => {
 .impact-gold-ico {
   color: #ffd700;
 }
-.impact-quote-english {
-  font-family: var(--font-eng-title);
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: #ffffff;
-  line-height: 1.5;
-  margin: 0 0 4px 0;
+.impact-quote-english,
+blockquote.impact-quote-english {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  font-family: var(--font-eng-title) !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  line-height: 1.5 !important;
+  margin: 0 0 4px 0 !important;
+  padding: 0 !important;
+  font-style: normal !important;
   letter-spacing: 0.3px;
+  text-align: center !important;
 }
-.impact-quote-khmer {
-  font-family: var(--font-khmer-title);
-  font-size: 1rem;
-  font-weight: 600;
-  color: #ffea79;
-  line-height: 1.6;
-  margin: 0;
+.impact-quote-khmer,
+p.impact-quote-khmer {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  font-family: var(--font-khmer-title) !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  color: #ffea79 !important;
+  line-height: 1.6 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: center !important;
 }
 
 
