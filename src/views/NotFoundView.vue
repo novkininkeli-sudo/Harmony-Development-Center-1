@@ -8,7 +8,7 @@
     <!-- Absolute Top Navigation (Brand + Language Switcher) -->
     <header class="top-nav-bar">
       <router-link to="/" class="brand-logo-btn" title="Harmony Development Center">
-        <img src="/images/logo.webp" alt="HDC Logo" class="brand-logo-img" onerror="this.src='/images/logo.png'" />
+        <img :src="logoImg" alt="HDC Logo" class="brand-logo-img" />
       </router-link>
 
       <button 
@@ -111,6 +111,7 @@
 <script setup>
 import { useRouter } from 'vue-router';
 import { useLanguage } from '../composables/useLanguage';
+import logoImg from '@/assets/images/logo/logo.webp';
 import {
   Compass,
   Sparkles,

@@ -156,32 +156,54 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue';
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { Utensils, ZoomIn, X, ChevronLeft, ChevronRight, CheckCircle2, Send } from 'lucide-vue-next';
 
-import res1 from '../../assets/images/resturant/DJI_0538.webp';
-import res2 from '../../assets/images/resturant/IMG_0213.webp';
-import res3 from '../../assets/images/resturant/45.webp';
-import lotus2 from '../../assets/images/restaurant-cafe/lotus-pond/slide-2.webp';
-import lotus4 from '../../assets/images/restaurant-cafe/lotus-pond/slide-4.webp';
-import out118 from '../../assets/images/8-Accoommendation/Outdoor/118.webp';
+// 1. Bilingual posters (Khmer + English text)
+import posterBilingual1 from '../../assets/images/restaurant-cafe/malisrout/RJ0001-RodoulJasmine-Poster-04.png';
+import posterBilingual2 from '../../assets/images/restaurant-cafe/malisrout/RJ0001-RodoulJasmine-Poster2-A-04.png';
+
+// 2. Khmer-only posters
+import posterKm1 from '../../assets/images/restaurant-cafe/malisrout/RJ0001-RodoulJasmine-Poster-05.png';
+import posterKm2 from '../../assets/images/restaurant-cafe/malisrout/RJ0001-RodoulJasmine-Poster2-A-05.png';
+
+// 3. English-only posters
+import posterEn1 from '../../assets/images/restaurant-cafe/malisrout/RJ0001-RodoulJasmine-Poster-06.png';
+import posterEn2 from '../../assets/images/restaurant-cafe/malisrout/RJ0001-RodoulJasmine-Poster2-A-06.png';
 
 const { t, lang, openInquiryModal } = useLanguage();
 
-const galleryImages = [
-  { src: res1 },
-  { src: res2 },
-  { src: res3 },
-  { src: lotus2 },
-  { src: lotus4 },
-  { src: out118 }
+// Khmer image collection
+const khmerImages = [
+  { src: posterKm1, title: 'រំដួលម្លិះរួត - ផ្ទាំងរូបភាពភាសាខ្មែរ (តាំងគ្រឿងអលង្ការ)' },
+  { src: posterKm2, title: 'រំដួលម្លិះរួត - ផ្ទាំងរូបភាពភាសាខ្មែរ (សំពត់សូត្រខ្មែរ)' },
+  { src: posterBilingual1, title: 'រំដួលម្លិះរួត - ស្នាដៃប្រណិត រក្សាព្រលឹងវប្បធម៌ខ្មែរ' },
+  { src: posterBilingual2, title: 'រំដួលម្លិះរួត - ស្នាដៃសូត្រប្រណិតវប្បធម៌ខ្មែរ' }
 ];
+
+// English image collection
+const englishImages = [
+  { src: posterEn1, title: 'Romdoul MlisRuot - English Poster (Jewelry Display)' },
+  { src: posterEn2, title: 'Romdoul MlisRuot - English Poster (Khmer Silk)' },
+  { src: posterBilingual1, title: 'Romdoul MlisRuot - Authentic Culture Connected With Exquisite Craft' },
+  { src: posterBilingual2, title: 'Romdoul MlisRuot - Exquisite Khmer Silk Craft' }
+];
+
+const galleryImages = computed(() => {
+  return lang.value === 'km' ? khmerImages : englishImages;
+});
 
 const isModalOpen = ref(false);
 const currentIdx = ref(0);
+
+watch(lang, () => {
+  if (currentIdx.value >= galleryImages.value.length) {
+    currentIdx.value = 0;
+  }
+});
 
 const openModal = (index) => {
   currentIdx.value = index;
@@ -195,11 +217,11 @@ const closeModal = () => {
 };
 
 const nextImage = () => {
-  currentIdx.value = (currentIdx.value + 1) % galleryImages.length;
+  currentIdx.value = (currentIdx.value + 1) % galleryImages.value.length;
 };
 
 const prevImage = () => {
-  currentIdx.value = (currentIdx.value - 1 + galleryImages.length) % galleryImages.length;
+  currentIdx.value = (currentIdx.value - 1 + galleryImages.value.length) % galleryImages.value.length;
 };
 
 const handleKeyDown = (e) => {

@@ -12,7 +12,7 @@
       <!-- 1. Drawer Header -->
       <div class="drawer-header">
         <div class="drawer-brand-block">
-          <img src="/images/logo.png" alt="HDC Logo" class="drawer-logo" />
+          <img :src="logoImg" alt="HDC Logo" class="drawer-logo" />
           <div class="drawer-brand-info">
             <h4>{{ lang === 'km' ? 'មជ្ឈមណ្ឌល HDC' : 'Harmony Dev Center' }}</h4>
             <span>{{ lang === 'km' ? 'មាតិកាស្ថាប័ន' : 'Institutional Directory' }}</span>
@@ -253,31 +253,29 @@
                     <router-link to="/facilities/restaurant-cafe/the-shore-cafe" class="acc-sub-link" @click="onNavClick">
                       <span>{{ lang === 'km' ? 'ហាងកាហ្វេឌឺហ្សរ' : 'The Shore Café' }}</span>
                     </router-link>
-                    <!-- The Lotus Pond Restaurant (Parent with Collapse) -->
+                    <!-- The Lotus Pond Restaurant (Parent Category / Accordion Toggle) -->
                     <div class="nested-sub-section">
-                      <div 
-                        class="nested-sub-header-wrap" 
+                      <button 
+                        type="button" 
+                        class="nested-sub-header" 
                         :class="{ 'is-open': isSectionOpen('lotusPond'), 'is-active': isSectionActive('lotusPond') }"
+                        @click="toggleSection('lotusPond')"
+                        :aria-expanded="isSectionOpen('lotusPond')"
                       >
-                        <router-link 
-                          to="/facilities/restaurant-cafe/lotus-pond" 
-                          class="nested-sub-header-link"
-                          @click="onNavClick"
-                        >
+                        <div class="nested-header-left">
                           <span class="nested-title-text">{{ lang === 'km' ? 'ភោជនីយដ្ឋានស្រះឈូក' : 'The Lotus Pond Restaurant' }}</span>
-                        </router-link>
-                        <button 
-                          type="button" 
-                          class="nested-chevron-toggle" 
-                          @click.stop="toggleSection('lotusPond')"
-                          :aria-expanded="isSectionOpen('lotusPond')"
-                          :title="lang === 'km' ? 'ពង្រីក/បង្រួម' : 'Toggle submenu'"
-                        >
-                          <ChevronDown size="12" class="nested-chevron" :class="{ 'rotated': isSectionOpen('lotusPond') }" />
-                        </button>
-                      </div>
+                        </div>
+                        <ChevronDown size="12" class="nested-chevron" :class="{ 'rotated': isSectionOpen('lotusPond') }" />
+                      </button>
                       <transition name="accordion">
                         <div v-show="isSectionOpen('lotusPond')" class="nested-group-items">
+                          <router-link 
+                            to="/facilities/restaurant-cafe/lotus-pond" 
+                            :class="['acc-nested-link', { active: $route.path === '/facilities/restaurant-cafe/lotus-pond' }]"
+                            @click="onNavClick"
+                          >
+                            <span>{{ lang === 'km' ? 'ភោជនីយដ្ឋាន' : 'Restaurant' }}</span>
+                          </router-link>
                           <router-link 
                             to="/facilities/restaurant-cafe/cc-mart" 
                             :class="['acc-nested-link', { active: $route.path === '/facilities/restaurant-cafe/cc-mart' }]"
@@ -568,7 +566,7 @@
           </div>
           <div class="sidebar-card-body president-widget">
             <img 
-              src="/images/man-president.jpg" 
+              :src="manPresidentImg" 
               :alt="lang === 'km' ? 'លោក ពេជ្រ ចិត្រា' : 'Mr. Pich Chetra'" 
               class="president-avatar"
               loading="lazy"
@@ -627,6 +625,8 @@ import { ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { useLanguage } from '../../composables/useLanguage';
 import { useMobileNav } from '../../composables/useMobileNav';
+import logoImg from '@/assets/images/logo/logo.png';
+import manPresidentImg from '@/assets/man-president.jpg';
 import {
   X,
   Search,

@@ -6,7 +6,6 @@ const STATIC_ASSETS = [
   '/apple-touch-icon.png',
   '/pwa-192x192.png',
   '/pwa-512x512.png',
-  '/images/official-header-banner.webp',
   '/images/logo.webp'
 ];
 

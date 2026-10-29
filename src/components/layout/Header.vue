@@ -4,7 +4,7 @@
     <div class="beltei-main-banner-graphic-strip">
       <router-link to="/" class="banner-graphic-link">
         <img 
-          src="/images/official-header-banner.png" 
+          :src="officialHeaderBanner" 
           alt="KouPrenGPret - Harmony Development Center (HDC)" 
           class="full-graphic-banner-img"
         />
@@ -31,20 +31,25 @@
 </template>
 
 <script setup>
+import officialHeaderBanner from '@/assets/images/header/official-header-banner.png';
+import campus1Img from '@/assets/images/home/image1.webp';
+import campus2Img from '@/assets/images/home/image2.webp';
+import campus3Img from '@/assets/images/home/image3.webp';
+
 const campusCards = [
   {
     id: "hq-koh-slaket",
-    image: "/images/image1.jpg",
+    image: campus1Img,
     link: "/facilities/koh-slaket"
   },
   {
     id: "campus-1-chann",
-    image: "/images/image2.jpg",
+    image: campus2Img,
     link: "/facilities/chann-flats"
   },
   {
     id: "campus-2-pool",
-    image: "/images/image3.jpg",
+    image: campus3Img,
     link: "/facilities/pool-gym"
   }
 ];

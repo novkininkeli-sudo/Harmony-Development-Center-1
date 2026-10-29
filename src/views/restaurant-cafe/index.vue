@@ -157,6 +157,7 @@
 </template>
 
 <script setup>
+import { computed } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
@@ -168,9 +169,14 @@ import pouyLerThumb from '../../assets/images/restaurant-cafe/komping-pouy-ler/s
 import pouyKromThumb from '../../assets/images/restaurant-cafe/komping-pouy-krom/slide-1.webp';
 import bokleakThumb from '../../assets/images/restaurant-cafe/tilean-bokleak/slide-1.webp';
 import ccMartThumb from '../../assets/images/restaurant-cafe/cc-mart/slide-1.webp';
-import malisroutThumb from '../../assets/images/resturant/DJI_0538.webp';
+import malisroutThumbKm from '../../assets/images/restaurant-cafe/malisrout/RJ0001-RodoulJasmine-Poster-05.png';
+import malisroutThumbEn from '../../assets/images/restaurant-cafe/malisrout/RJ0001-RodoulJasmine-Poster-06.png';
 
 const { t, lang, openInquiryModal } = useLanguage();
+
+const malisroutThumb = computed(() => {
+  return lang.value === 'km' ? malisroutThumbKm : malisroutThumbEn;
+});
 </script>
 
 <style scoped>
