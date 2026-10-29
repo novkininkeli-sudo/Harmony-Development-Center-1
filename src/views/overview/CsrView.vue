@@ -777,12 +777,12 @@ const csrItems = computed(() => {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(229, 169, 27, 0.18);
-  color: var(--accent-gold-light);
-  border: 1px solid rgba(229, 169, 27, 0.35);
-  padding: 3px 10px;
+  background: rgba(229, 169, 27, 0.22);
+  color: #fce990 !important;
+  border: 1px solid rgba(229, 169, 27, 0.45);
+  padding: 4px 12px;
   border-radius: 20px;
-  font-size: 0.72rem;
+  font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.6px;
   width: fit-content;
@@ -790,18 +790,22 @@ const csrItems = computed(() => {
 
 .cta-heading {
   font-family: var(--font-khmer-title);
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #ffffff !important;
   margin: 0;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
-.cta-summary {
-  font-size: 0.94rem;
-  color: #cbd5e1;
-  line-height: 1.6;
+.cta-summary,
+.csr-partnership-cta p {
+  font-size: 1.02rem !important;
+  color: #f8fafc !important;
+  line-height: 1.75 !important;
   margin: 0;
+  font-weight: 400;
+  opacity: 1 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
 .cta-action-area {
@@ -813,20 +817,21 @@ const csrItems = computed(() => {
   align-items: center;
   gap: 9px;
   background: var(--accent-gold);
-  color: var(--primary-dark);
+  color: #062b4e !important;
   padding: 12px 24px;
   border-radius: 8px;
-  font-size: 0.94rem;
+  font-size: 0.96rem;
   font-weight: 700;
   border: none;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(229, 169, 27, 0.3);
+  box-shadow: 0 4px 14px rgba(229, 169, 27, 0.4);
   transition: all var(--transition-fast);
   white-space: nowrap;
 }
 
 .cta-connect-btn:hover {
   background: #ffffff;
+  color: #062b4e !important;
   transform: translateY(-2px);
   box-shadow: 0 6px 18px rgba(255, 255, 255, 0.35);
 }
@@ -889,13 +894,27 @@ const csrItems = computed(() => {
   .csr-partnership-cta {
     flex-direction: column;
     align-items: stretch;
-    padding: 20px 18px;
+    padding: 22px 18px !important;
     gap: 16px;
+  }
+
+  .csr-partnership-cta .cta-heading {
+    font-size: 1.22rem !important;
+    line-height: 1.45 !important;
+  }
+
+  .csr-partnership-cta .cta-summary,
+  .csr-partnership-cta p {
+    font-size: 0.98rem !important;
+    line-height: 1.75 !important;
+    color: #f8fafc !important;
   }
 
   .cta-connect-btn {
     width: 100%;
     justify-content: center;
+    padding: 13px 20px;
+    font-size: 0.98rem;
   }
 }
 </style>

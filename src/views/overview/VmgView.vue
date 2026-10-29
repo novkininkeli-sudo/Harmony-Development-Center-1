@@ -525,23 +525,26 @@ const vmgItems = computed(() => {
 
 .cta-text h3 {
   font-family: var(--font-khmer-title);
-  font-size: 1.1rem;
-  margin-bottom: 4px;
-  color: var(--accent-gold);
+  font-size: 1.25rem;
+  margin-bottom: 6px;
+  color: #ffffff !important;
+  font-weight: 700;
+  line-height: 1.45;
 }
 
-.cta-text p {
-  color: #e2e8f0 !important;
-  font-size: 0.95rem;
-  opacity: 1;
+.cta-text p,
+.why-cta-banner p {
+  color: #f8fafc !important;
+  font-size: 1rem !important;
+  opacity: 1 !important;
   margin: 0;
-  line-height: 1.5;
+  line-height: 1.75 !important;
 }
 
 .why-cta-button {
-  padding: 10px 22px;
+  padding: 12px 24px;
   background: var(--accent-gold);
-  color: var(--primary-dark);
+  color: #062b4e !important;
   border-radius: var(--radius-sm);
   font-weight: 700;
   font-size: 0.9rem;

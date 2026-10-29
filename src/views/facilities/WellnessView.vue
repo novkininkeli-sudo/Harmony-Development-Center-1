@@ -301,17 +301,20 @@ const { t, lang, openInquiryModal } = useLanguage();
 
 .intro-title {
   font-family: var(--font-khmer-title);
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #ffffff !important;
   margin: 0 0 8px 0;
+  line-height: 1.45;
 }
 
-.intro-desc {
-  font-size: 0.88rem;
-  color: #cbd5e1;
-  line-height: 1.65;
+.intro-desc,
+.wellness-intro-banner p {
+  font-size: 1rem !important;
+  color: #f8fafc !important;
+  line-height: 1.75 !important;
   margin: 0;
+  opacity: 1 !important;
 }
 
 /* Sub-pages section */

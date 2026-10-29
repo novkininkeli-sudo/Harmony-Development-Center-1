@@ -1640,10 +1640,11 @@ p.impact-quote-khmer {
 }
 
 .impact-sub-heading {
-  font-size: 0.88rem;
-  color: #cbd5e1;
+  font-size: 0.94rem;
+  color: #e2e8f0;
   max-width: 650px;
   margin: 0 auto;
+  line-height: 1.6;
 }
 
 .impact-stats-grid {
@@ -1711,9 +1712,9 @@ p.impact-quote-khmer {
 }
 
 .impact-stat-sub {
-  font-size: 0.74rem;
-  color: #94a3b8;
-  line-height: 1.35;
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  line-height: 1.4;
 }
 
 /* Public Training Spotlight on Home */

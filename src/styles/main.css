@@ -647,6 +647,33 @@ html[lang="en"] .reading-body-para {
   text-indent: 0;
 }
 
+/* Universal Contrast Protection: light text on dark CTA cards and banners */
+.content-box .csr-partnership-cta p,
+.content-box .csr-partnership-cta .cta-summary,
+.content-box .why-cta-banner p,
+.content-box .why-cta-banner .cta-text p,
+.content-box .history-cta-banner p,
+.content-box .history-cta-banner .cta-text-group p,
+.content-box .journey-cta-banner p,
+.content-box .journey-cta-banner .cta-text-group p,
+.content-box .pillar-cta-banner p,
+.content-box .pillar-cta-banner .cta-content p,
+.content-box .wellness-intro-banner p,
+.content-box .wellness-intro-banner .intro-desc,
+.content-box .purpose-grand-banner p,
+.content-box .purpose-grand-banner .statement-line,
+.content-box .grand-proclamation-card p,
+.content-box .grand-proclamation-card .proclamation-body-text,
+.content-box .brand-impact-statement-box p,
+.content-box .measurable-impact-container p,
+.content-box .measurable-impact-container .impact-sub-heading,
+.content-box .measurable-impact-container .impact-stat-sub,
+.content-box [class*="cta-banner"] p,
+.content-box [class*="-cta"] p {
+  color: #f1f5f9 !important;
+  opacity: 1 !important;
+}
+
 /* Standard Quote / Slogan Box Across All Pages */
 blockquote:not([class]),
 blockquote.default-quote,
@@ -992,7 +1019,14 @@ blockquote.default-quote,
     margin-bottom: 14px !important;
   }
   
-  h1, h2, h3,
+  .content-box > h1,
+  .content-box > h2,
+  .content-box > h3,
+  .main-content-pane > article > header h1,
+  .main-content-pane > article > header h2,
+  .main-content-pane > article > header h3,
+  .reading-section h2,
+  .reading-section h3,
   .section-main-title,
   .pres-main-heading,
   .pres-welcome-title,
@@ -1051,7 +1085,7 @@ blockquote.default-quote,
     box-shadow: none !important;
   }
 
-  /* Dark Hero & Proclamation Card Contrast Guards */
+  /* Dark Hero, CTA Banners & Proclamation Card Contrast Guards (Mobile) */
   .grand-proclamation-card blockquote,
   .grand-proclamation-card .proclamation-motto,
   .brand-impact-statement-box blockquote,
@@ -1064,7 +1098,8 @@ blockquote.default-quote,
     font-style: normal !important;
   }
   .grand-proclamation-card p,
-  .grand-proclamation-card .proclamation-body-text {
+  .grand-proclamation-card .proclamation-body-text,
+  .brand-impact-statement-box p {
     color: #f1f5f9 !important;
     text-align: center !important;
   }
@@ -1075,6 +1110,74 @@ blockquote.default-quote,
   .grand-proclamation-card .proclamation-motto-khmer,
   .brand-impact-statement-box .impact-quote-khmer {
     color: #fce990 !important;
+  }
+
+  /* Mobile Dark CTA Banner Paragraphs & Text Guards */
+  .csr-partnership-cta p,
+  .csr-partnership-cta .cta-summary,
+  .why-cta-banner p,
+  .why-cta-banner .cta-text p,
+  .history-cta-banner p,
+  .history-cta-banner .cta-text-group p,
+  .journey-cta-banner p,
+  .journey-cta-banner .cta-text-group p,
+  .pillar-cta-banner p,
+  .pillar-cta-banner .cta-content p,
+  .wellness-intro-banner p,
+  .wellness-intro-banner .intro-desc,
+  .purpose-grand-banner p,
+  .purpose-grand-banner .statement-line,
+  .measurable-impact-container p,
+  .measurable-impact-container .impact-sub-heading,
+  .measurable-impact-container .impact-stat-sub,
+  [class*="cta-banner"] p,
+  [class*="-cta"] p {
+    color: #f8fafc !important;
+    opacity: 1 !important;
+    font-size: 0.98rem !important;
+    line-height: 1.75 !important;
+  }
+
+  /* Headings on Dark Containers MUST be white or bright */
+  .csr-partnership-cta .cta-heading,
+  .why-cta-banner .cta-text h3,
+  .history-cta-banner .cta-title,
+  .journey-cta-banner .cta-title,
+  .pillar-cta-banner .cta-quote,
+  .wellness-intro-banner .intro-title,
+  .purpose-grand-banner .banner-title,
+  .purpose-grand-banner .slogan-content,
+  .purpose-grand-banner h2,
+  .purpose-grand-banner h3,
+  .slogan-content,
+  .social-channels-section .social-section-title,
+  .social-channels-section h3,
+  .institutional-footer h1,
+  .institutional-footer h2,
+  .institutional-footer h3,
+  .institutional-footer h4,
+  .footer-col h4,
+  footer h1, footer h2, footer h3, footer h4 {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+  }
+
+  .slogan-badge,
+  .csr-partnership-cta .cta-badge,
+  .history-cta-banner .cta-lead,
+  .journey-cta-banner .cta-lead,
+  .pillar-cta-banner .cta-lead,
+  .wellness-intro-banner .intro-tag,
+  .purpose-grand-banner .banner-badge,
+  .purpose-grand-banner .line-bullet,
+  .social-channels-section .social-badge,
+  .training-cta-banner .cta-title {
+    color: #fce990 !important;
+  }
+
+  .training-cta-banner p,
+  .training-cta-banner .cta-desc {
+    color: #f8fafc !important;
   }
 
   blockquote em,
