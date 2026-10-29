@@ -345,15 +345,20 @@ onBeforeUnmount(() => {
 .base-modal-body {
   padding: 18px 24px;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   flex: 1 1 auto;
   min-height: 0;
   color: var(--text-main);
   overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f1f5f9;
 }
 
 .base-modal-body.is-no-scroll {
-  overflow: hidden;
-  padding: 12px 18px;
+  /* Retain vertical scrolling capability while allowing full-bleed custom layouts */
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 10px 14px;
 }
 
 /* Custom Scrollbar for Modal Body */

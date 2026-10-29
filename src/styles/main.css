@@ -825,7 +825,7 @@ blockquote.default-quote,
   color: #64748b;
 }
 
-/* Modal Popup Styles */
+/* Modal Popup & Universal Lightbox Vertical Scroll Styles */
 .modal-backdrop {
   position: fixed;
   top: 0;
@@ -834,11 +834,14 @@ blockquote.default-quote,
   bottom: 0;
   background: rgba(0, 0, 0, 0.65);
   backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 2000;
   padding: 16px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .modal-card {
@@ -848,8 +851,11 @@ blockquote.default-quote,
   width: 100%;
   max-height: 90vh;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   box-shadow: var(--shadow-lg);
   border-top: 4px solid var(--accent-gold);
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f1f5f9;
 }
 
 .modal-header {
@@ -858,6 +864,7 @@ blockquote.default-quote,
   justify-content: space-between;
   padding: 16px 20px;
   border-bottom: 1px solid #e2e8f0;
+  flex-shrink: 0;
 }
 
 .modal-header h3 {
@@ -867,6 +874,60 @@ blockquote.default-quote,
 
 .modal-body {
   padding: 20px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f1f5f9;
+}
+
+/* Universal Vertical Scroll & Smooth Experience for All Modals & Lightboxes */
+.lightbox-backdrop,
+.menu-lightbox-backdrop,
+.image-modal-backdrop,
+.photo-lightbox-overlay,
+.base-modal-backdrop {
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+.lightbox-container,
+.modal-content-wrapper,
+.photo-lightbox-content {
+  max-height: 94vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Custom Scrollbar for all modals and dialogs */
+.modal-card::-webkit-scrollbar,
+.modal-body::-webkit-scrollbar,
+.base-modal-body::-webkit-scrollbar,
+.lightbox-container::-webkit-scrollbar,
+.modal-content-wrapper::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.modal-card::-webkit-scrollbar-track,
+.modal-body::-webkit-scrollbar-track,
+.base-modal-body::-webkit-scrollbar-track,
+.lightbox-container::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.modal-card::-webkit-scrollbar-thumb,
+.modal-body::-webkit-scrollbar-thumb,
+.base-modal-body::-webkit-scrollbar-thumb,
+.lightbox-container::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.modal-card::-webkit-scrollbar-thumb:hover,
+.modal-body::-webkit-scrollbar-thumb:hover,
+.base-modal-body::-webkit-scrollbar-thumb:hover,
+.lightbox-container::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
 }
 
 /* ========================================================= */

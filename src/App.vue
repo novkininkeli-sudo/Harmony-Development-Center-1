@@ -43,6 +43,7 @@ import NewsTicker from './components/common/NewsTicker.vue';
 import Footer from './components/layout/Footer.vue';
 import InquiryModal from './components/common/InquiryModal.vue';
 import { initPageScrollTrigger } from './utils/scrollTrigger';
+import { initModalVerticalScroll } from './utils/modalVerticalScroll';
 
 const route = useRoute();
 const isStandalone = computed(() => !!route.meta.standalone);
@@ -59,6 +60,7 @@ watch(
 );
 
 onMounted(() => {
+  initModalVerticalScroll();
   nextTick(() => {
     setTimeout(() => {
       initPageScrollTrigger();

@@ -400,6 +400,8 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   padding: 20px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   animation: fadeIn 0.2s ease;
 }
 
@@ -407,9 +409,11 @@ onUnmounted(() => {
   position: relative;
   max-width: 520px;
   width: 100%;
+  max-height: 94vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   background: #021a30;
   border-radius: 12px;
-  overflow: hidden;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
   border: 1px solid rgba(255, 255, 255, 0.15);
 }
