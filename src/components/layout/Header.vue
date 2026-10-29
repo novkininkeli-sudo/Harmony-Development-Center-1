@@ -1,14 +1,16 @@
 <template>
   <header class="beltei-header-root">
-    <!-- Main Institutional Banner (Full Graphic Banner Image - 100% Full Width) -->
+    <!-- Main Institutional Banner (Contained & Aligned with Cards for Option 3) -->
     <div class="beltei-main-banner-graphic-strip">
-      <router-link to="/" class="banner-graphic-link">
-        <img 
-          :src="officialHeaderBanner" 
-          alt="KouPrenGPret - Harmony Development Center (HDC)" 
-          class="full-graphic-banner-img"
-        />
-      </router-link>
+      <div class="container">
+        <router-link to="/" class="banner-graphic-link">
+          <img 
+            :src="officialHeaderBanner" 
+            alt="KouPrenGPret - Harmony Development Center (HDC)" 
+            class="full-graphic-banner-img"
+          />
+        </router-link>
+      </div>
     </div>
 
     <!-- 3 Campus/Facility Image Showcase Cards (Pure Cards Without Text) -->
@@ -31,7 +33,7 @@
 </template>
 
 <script setup>
-import officialHeaderBanner from '@/assets/images/header/official-header-banner.png';
+import officialHeaderBanner from '@/assets/images/header/official-header-banner.webp';
 import campus1Img from '@/assets/images/home/image1.webp';
 import campus2Img from '@/assets/images/home/image2.webp';
 import campus3Img from '@/assets/images/home/image3.webp';
@@ -62,15 +64,14 @@ const campusCards = [
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
 }
 
-/* Full Graphic Header Banner Strip (100% Edge-to-Edge Full Width) */
+/* Institutional Header Banner Strip (Option 3: Contained Layout) */
 .beltei-main-banner-graphic-strip {
   width: 100%;
-  padding: 0;
+  padding: 16px 0 0;
   margin: 0;
-  background: var(--hdc-navy, #162646);
+  background: #ffffff;
   border-bottom: none;
   display: block;
-  overflow: hidden;
 }
 
 .banner-graphic-link {
@@ -78,16 +79,27 @@ const campusCards = [
   width: 100%;
   text-decoration: none;
   line-height: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid rgba(189, 147, 80, 0.35);
+  box-shadow: 0 4px 16px rgba(22, 38, 70, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.banner-graphic-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(189, 147, 80, 0.22);
+  border-color: var(--accent-gold, #BD9350);
 }
 
 .full-graphic-banner-img {
   width: 100%;
   max-width: 100%;
+  aspect-ratio: 2880 / 1012;
+  max-height: 450px;
   height: auto;
   display: block;
   object-fit: cover;
-  border-radius: 0;
-  box-shadow: none;
   transition: opacity 0.2s ease;
 }
 
@@ -98,7 +110,7 @@ const campusCards = [
 /* 3 Large Campuses Section */
 .beltei-large-campuses-section {
   background: #ffffff;
-  padding: 16px 0 16px;
+  padding: 14px 0 16px;
   border-top: none;
   border-bottom: none;
 }
