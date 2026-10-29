@@ -11,7 +11,7 @@ export const commonData = {
       "mottoEng": "\"Let us learn together. Let us grow together. Let us lead together\" and \"Grow together in harmony\"",
       "hotline": "+855 12 406 896 / +855 15 516 365",
       "email": "ceo@kouprengpret.com",
-      "address": "ភូមិដីឥដ្ឋកោះផុស ឃុំដីឥដ្ឋ ស្រុកកៀនស្វាយ ខេត្តកណ្តាល"
+      "address": "កោះស្លាកែត ស្ទូឌីយោ ផ្លូវជាតិលេខ ១ ភូមិដីឥដ្ឋកោះផុស ឃុំដីឥដ្ឋ ស្រុកកៀនស្វាយ ខេត្តកណ្តាល"
     },
     "nav": {
       "home": "ទំព័រដើម",
@@ -59,8 +59,8 @@ export const commonData = {
       "quickLinks": "តំណភ្ជាប់រហ័ស",
       "locationsTitle": "សាខា និងទីតាំង",
       "locations": [
-        "ទីស្នាក់ការកណ្តាល៖ កោះស្លាកែត រាជធានីភ្នំពេញ",
-        "ស្ទូឌីយោ និងកន្លែងកម្សាន្ត៖ Koh Slaket Studios & Pool"
+        "Head Office៖ កោះស្លាកែត ស្ទូឌីយោ ផ្លូវជាតិលេខ ១ ភូមិដីឥដ្ឋកោះផុស ឃុំដីឥដ្ឋ ស្រុកកៀនស្វាយ ខេត្តកណ្តាល ព្រះរាជាណាចក្រកម្ពុជា",
+        "“A Destination Blending Culture, Nature and Diverse Culinary Experiences.”"
       ],
       "copyright": "រក្សាសិទ្ធិគ្រប់យ៉ាង © ២០២៦ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍មនុស្សជាតិ HDC (Human Development Center)។ យកលំនាំតាមរចនាបថស្ថាប័នស្តង់ដារ។"
     }
@@ -77,7 +77,7 @@ export const commonData = {
       "mottoEng": "\"Let us learn together. Let us grow together. Let us lead together\" and \"Grow together in harmony\"",
       "hotline": "+855 12 406 896 / 015 516 365",
       "email": "ceo@kouprengpret.com",
-      "address": "Dei Eth Koh Phos Village, Dei Eth Commune, Kien Svay District, Kandal Province."
+      "address": "Koh Slaket Studios, National Road 1, Phum Dey Eth Koh Phos, Khum Dey Eth, Kien Svay District, Kandal Province, Cambodia."
     },
     "nav": {
       "home": "Home",
@@ -125,8 +125,8 @@ export const commonData = {
       "quickLinks": "Quick Links",
       "locationsTitle": "Campuses & Facilities",
       "locations": [
-        "Headquarters: Koh Slaket, Phnom Penh, Cambodia",
-        "Recreation & Media: Koh Slaket Studios & Pool"
+        "Head Office: Koh Slaket Studios, National Road 1, Phum Dey Eth Koh Phos, Khum Dey Eth, Kien Svay District, Kandal Province, Cambodia.",
+        "“A Destination Blending Culture, Nature and Diverse Culinary Experiences.”"
       ],
       "copyright": "All Rights Reserved © 2026 Harmony Development Center (HDC). Inspired by standard academic portal excellence."
     }

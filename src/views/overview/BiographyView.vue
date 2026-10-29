@@ -50,7 +50,7 @@
                 :title="lang === 'km' ? 'ចុចដើម្បីមើលរូបភាពពេញ' : 'Click to view full portrait'"
               >
                 <img 
-                  :src="chanDavyImg" 
+                  :src="presidentImg" 
                   :alt="bio.name" 
                   class="portrait-img"
                   loading="eager"
@@ -111,7 +111,7 @@
               <X size="22" />
             </button>
             <img 
-              :src="chanDavyImg" 
+              :src="presidentImg" 
               :alt="bio.name" 
               class="lightbox-full-img"
             />
@@ -134,16 +134,16 @@ import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { Maximize2, X } from 'lucide-vue-next';
-import chanDavyImg from '../../assets/president.webp';
+import presidentImg from '../../assets/man-president.jpg';
 
 const { t, lang } = useLanguage();
 
 // Current biography object according to active language
 const bio = computed(() => {
   return t.value?.overview?.biography || {
-    name: lang.value === 'km' ? 'អ្នកស្រី ចាន់ ដាវី' : 'CHAN DAVY',
+    name: lang.value === 'km' ? 'លោក ពេជ្រ ចិត្រា' : 'PICH CHETRA',
     subtitle: lang.value === 'km' 
-      ? 'សហគ្រិន | ផលិតករ | អ្នកជំរុញការអភិវឌ្ឍសង្គម | ពិធីការិនី' 
+      ? 'សហគ្រិន | ផលិតករ | អ្នកជំរុញការអភិវឌ្ឍសង្គម | ពិធីករ' 
       : 'Entrepreneur | Producer | Advocate | Host',
     title: lang.value === 'km' ? 'ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'Professional Biography',
     focusLabel: lang.value === 'km' ? 'វិស័យអាជីវកម្ម៖' : 'Business Focus:',
@@ -152,7 +152,7 @@ const bio = computed(() => {
       : 'Hospitality & Tourism Innovation | Wellness | Education | Film, Media & Entertainment',
     intro: '',
     sections: [],
-    footer: lang.value === 'km' ? 'អ្នកស្រី ចាន់ ដាវី | ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'CHAN DAVY | PROFESSIONAL BIOGRAPHY'
+    footer: lang.value === 'km' ? 'លោក ពេជ្រ ចិត្រា | ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'PICH CHETRA | PROFESSIONAL BIOGRAPHY'
   };
 });
 
@@ -336,7 +336,8 @@ onUnmounted(() => {
   line-height: 1.82;
   color: #243242;
   margin: 0 0 16px 0;
-  text-align: justify;
+  text-align: left;
+  text-align-last: left;
 }
 
 .bio-intro-para {
@@ -508,6 +509,8 @@ onUnmounted(() => {
   .bio-text-para {
     font-size: 0.92rem;
     line-height: 1.75;
+    text-align: left;
+    text-align-last: left;
   }
 }
 </style>

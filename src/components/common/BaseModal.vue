@@ -419,23 +419,35 @@ onBeforeUnmount(() => {
   transform: scale(0.97) translateY(4px);
 }
 
-/* Mobile Responsiveness */
+/* Mobile Responsiveness - Full screen on mobile devices */
 @media (max-width: 640px) {
   .base-modal-backdrop {
-    padding: 12px;
+    padding: 0;
   }
   .base-modal-container {
-    border-radius: 14px;
-    max-height: 92vh;
+    border-radius: 0;
+    max-height: 100dvh;
+    height: 100dvh;
+    width: 100%;
+    border: none;
+    box-shadow: none;
   }
   .base-modal-header {
-    padding: 16px 18px 12px;
+    padding: 10px 14px;
+  }
+  .base-modal-title {
+    font-size: 0.96rem;
+  }
+  .base-modal-subtitle {
+    font-size: 0.72rem;
   }
   .base-modal-body {
-    padding: 18px;
+    padding: 8px 10px;
+    flex: 1 1 auto;
+    min-height: 0;
   }
   .base-modal-footer {
-    padding: 12px 18px;
+    padding: 8px 14px;
   }
 }
 </style>

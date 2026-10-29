@@ -902,9 +902,25 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 640px) {
+  .leader-modal-content {
+    padding: 0 4px;
+    gap: 8px;
+  }
+  .leader-photo-stage {
+    border-radius: 10px;
+  }
+  .photo-viewport {
+    max-height: 100%;
+    height: 100%;
+  }
+  .leader-large-photo {
+    max-height: 100%;
+    width: 100%;
+    object-fit: contain;
+  }
   .stage-chevron-btn {
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
   }
 }
 </style>

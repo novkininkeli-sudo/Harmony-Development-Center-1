@@ -1,6 +1,6 @@
 <template>
   <header class="beltei-header-root">
-    <!-- Main Institutional Banner (Contained & Aligned with Cards for Option 3) -->
+    <!-- Main Institutional Banner (Contained & Aligned with Cards) -->
     <div class="beltei-main-banner-graphic-strip">
       <div class="container">
         <router-link to="/" class="banner-graphic-link">
@@ -13,18 +13,45 @@
       </div>
     </div>
 
-    <!-- 3 Campus/Facility Image Showcase Cards (Pure Cards Without Text) -->
+    <!-- Campus & Facilities Showcase: Horizontal Auto Scrolling Marquee -->
     <div class="beltei-large-campuses-section">
-      <div class="container">
-        <div class="large-campuses-grid">
+      <div class="container marquee-container">
+        <div 
+          class="marquee-track-wrapper"
+          @mouseenter="isPaused = true"
+          @mouseleave="isPaused = false"
+          @touchstart.passive="isPaused = true"
+          @touchend.passive="isPaused = false"
+        >
           <div 
-            v-for="campus in campusCards" 
-            :key="campus.id" 
-            class="campus-column-item"
+            class="marquee-track" 
+            :class="{ 'is-paused': isPaused }"
           >
-            <router-link :to="campus.link" class="beltei-card-frame">
-              <img :src="campus.image" :alt="campus.id" class="card-building-img" />
-            </router-link>
+            <!-- Set 1 -->
+            <div class="marquee-group">
+              <div 
+                v-for="(campus, idx) in campusCards" 
+                :key="`c1-${idx}`" 
+                class="campus-column-item"
+              >
+                <router-link :to="campus.link" class="beltei-card-frame">
+                  <img :src="campus.image" :alt="campus.id" class="card-building-img" loading="eager" />
+                </router-link>
+              </div>
+            </div>
+
+            <!-- Set 2 (Seamless Infinite Duplicate) -->
+            <div class="marquee-group" aria-hidden="true">
+              <div 
+                v-for="(campus, idx) in campusCards" 
+                :key="`c2-${idx}`" 
+                class="campus-column-item"
+              >
+                <router-link :to="campus.link" class="beltei-card-frame" tabindex="-1">
+                  <img :src="campus.image" :alt="campus.id" class="card-building-img" loading="lazy" />
+                </router-link>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -33,10 +60,17 @@
 </template>
 
 <script setup>
+import { ref } from 'vue';
 import officialHeaderBanner from '@/assets/images/header/official-header-banner.webp';
 import campus1Img from '@/assets/images/home/image1.webp';
 import campus2Img from '@/assets/images/home/image2.webp';
 import campus3Img from '@/assets/images/home/image3.webp';
+import campus4Img from '@/assets/images/home/image4.webp';
+import campus5Img from '@/assets/images/home/image5.webp';
+import campus6Img from '@/assets/images/home/image6.webp';
+import campus7Img from '@/assets/images/home/image7.webp';
+
+const isPaused = ref(false);
 
 const campusCards = [
   {
@@ -45,14 +79,34 @@ const campusCards = [
     link: "/facilities/koh-slaket"
   },
   {
-    id: "campus-1-chann",
+    id: "campus-boat-flats",
     image: campus2Img,
-    link: "/facilities/chann-flats"
+    link: "/facilities"
   },
   {
-    id: "campus-2-pool",
+    id: "campus-award-hall",
     image: campus3Img,
-    link: "/facilities/pool-gym"
+    link: "/recognition"
+  },
+  {
+    id: "campus-photo-4",
+    image: campus4Img,
+    link: "/facilities"
+  },
+  {
+    id: "campus-photo-5",
+    image: campus5Img,
+    link: "/facilities/wellness"
+  },
+  {
+    id: "campus-photo-6",
+    image: campus6Img,
+    link: "/facilities/restaurant"
+  },
+  {
+    id: "campus-photo-7",
+    image: campus7Img,
+    link: "/accommodation"
   }
 ];
 </script>
@@ -64,7 +118,7 @@ const campusCards = [
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
 }
 
-/* Institutional Header Banner Strip (Option 3: Contained Layout) */
+/* Institutional Header Banner Strip */
 .beltei-main-banner-graphic-strip {
   width: 100%;
   padding: 16px 0 0;
@@ -107,22 +161,63 @@ const campusCards = [
   opacity: 0.98;
 }
 
-/* 3 Large Campuses Section */
+/* Large Campuses Section (Horizontal Auto Animation) */
 .beltei-large-campuses-section {
   background: #ffffff;
   padding: 14px 0 16px;
   border-top: none;
   border-bottom: none;
+  overflow: hidden;
+  position: relative;
 }
 
-.large-campuses-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+.marquee-container {
+  position: relative;
+  overflow: hidden;
+  padding: 0 4px;
+}
+
+.marquee-track-wrapper {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+  mask-image: linear-gradient(to right, transparent 0%, black 2.5%, black 97.5%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 2.5%, black 97.5%, transparent 100%);
+  padding: 6px 0 8px;
+}
+
+.marquee-track {
+  display: flex;
   gap: 20px;
-  align-items: stretch;
+  width: max-content;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+  animation: marqueeAutoScroll 38s linear infinite;
+  will-change: transform;
+}
+
+.is-paused .marquee-group,
+.marquee-track:hover .marquee-group {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeAutoScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(calc(-100% - 20px), 0, 0);
+  }
 }
 
 .campus-column-item {
+  flex: 0 0 350px;
+  width: 350px;
   display: block;
 }
 
@@ -141,8 +236,8 @@ const campusCards = [
 }
 
 .beltei-card-frame:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(189, 147, 80, 0.25);
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 8px 24px rgba(189, 147, 80, 0.28);
   border-color: var(--accent-gold);
 }
 
@@ -150,64 +245,95 @@ const campusCards = [
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
   transition: transform 0.3s ease;
 }
 
 .beltei-card-frame:hover .card-building-img {
-  transform: scale(1.03);
+  transform: scale(1.04);
 }
 
 @media (max-width: 1100px) {
-  .large-campuses-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
+  .campus-column-item {
+    flex: 0 0 300px;
+    width: 300px;
+  }
+  .beltei-card-frame {
+    height: 190px;
+  }
+  .marquee-track {
+    gap: 16px;
+  }
+  .marquee-group {
+    gap: 16px;
+    animation-duration: 32s;
+  }
+  @keyframes marqueeAutoScroll {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(calc(-100% - 16px), 0, 0);
+    }
   }
 }
 
-/* Mobile: Horizontal Swipeable Showcase (Saves Vertical Space & Very Easy on Mobile) */
 @media (max-width: 768px) {
   .beltei-large-campuses-section {
-    padding: 10px 0;
+    padding: 8px 0;
   }
-  .large-campuses-grid {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    gap: 12px;
-    padding: 4px 4px 8px;
-    margin: 0 -4px;
-  }
-  .large-campuses-grid::-webkit-scrollbar {
-    height: 4px;
-  }
-  .large-campuses-grid::-webkit-scrollbar-track {
-    background: #f1f5f9;
-    border-radius: 4px;
-  }
-  .large-campuses-grid::-webkit-scrollbar-thumb {
-    background: var(--accent-gold);
-    border-radius: 4px;
+  .marquee-track-wrapper {
+    mask-image: none;
+    -webkit-mask-image: none;
+    padding: 4px 0 6px;
   }
   .campus-column-item {
-    flex: 0 0 78%;
-    min-width: 250px;
-    max-width: 320px;
-    scroll-snap-align: start;
+    flex: 0 0 250px;
+    width: 250px;
   }
   .beltei-card-frame {
-    height: 165px;
+    height: 160px;
     border-radius: 10px;
+  }
+  .marquee-track {
+    gap: 12px;
+  }
+  .marquee-group {
+    gap: 12px;
+    animation-duration: 26s;
+  }
+  @keyframes marqueeAutoScroll {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(calc(-100% - 12px), 0, 0);
+    }
   }
 }
 
 @media (max-width: 480px) {
   .campus-column-item {
-    flex: 0 0 84%;
-    min-width: 240px;
+    flex: 0 0 220px;
+    width: 220px;
   }
   .beltei-card-frame {
-    height: 155px;
+    height: 145px;
+  }
+  .marquee-track {
+    gap: 10px;
+  }
+  .marquee-group {
+    gap: 10px;
+    animation-duration: 22s;
+  }
+  @keyframes marqueeAutoScroll {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(calc(-100% - 10px), 0, 0);
+    }
   }
 }
 </style>

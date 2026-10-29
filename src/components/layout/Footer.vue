@@ -184,8 +184,15 @@
           <div class="footer-col">
             <h4>{{ t.footer.locationsTitle }}</h4>
             <ul class="footer-links" style="margin-bottom: 16px;">
-              <li v-for="(loc, idx) in t.footer.locations" :key="idx" class="f-loc-item">
-                <Building size="13" /> <span>{{ loc }}</span>
+              <li 
+                v-for="(loc, idx) in t.footer.locations" 
+                :key="idx" 
+                class="f-loc-item"
+                :class="{ 'f-loc-quote': isLocationQuote(loc) }"
+              >
+                <Building v-if="!isLocationQuote(loc)" size="13" />
+                <Sparkles v-else size="13" />
+                <span>{{ loc }}</span>
               </li>
             </ul>
             
@@ -240,6 +247,11 @@ import {
 } from 'lucide-vue-next';
 
 const { t, lang } = useLanguage();
+
+const isLocationQuote = (text) => {
+  if (typeof text !== 'string') return false;
+  return text.startsWith('“') || text.startsWith('«') || text.startsWith('"');
+};
 </script>
 
 <style scoped>
@@ -473,6 +485,19 @@ const { t, lang } = useLanguage();
   color: var(--accent-gold);
   flex-shrink: 0;
   margin-top: 3px;
+}
+
+.f-loc-quote {
+  font-style: italic;
+  color: #f6d365;
+  line-height: 1.5;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(212, 175, 55, 0.3);
+}
+
+.f-loc-quote svg {
+  color: #f6d365;
 }
 
 .social-box {

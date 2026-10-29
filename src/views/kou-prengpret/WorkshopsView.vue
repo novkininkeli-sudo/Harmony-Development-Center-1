@@ -10,7 +10,7 @@
           <span class="crumb-sep">/</span>
           <router-link to="/kou-prengpret">{{ t.kouPrenGPret.title }}</router-link>
           <span class="crumb-sep">/</span>
-          <span class="active-crumb">{{ lang === 'km' ? 'សកម្មភាពអប់រំ និងបណ្តុះបណ្តាល' : 'Workshops & Training' }}</span>
+          <span class="active-crumb">{{ lang === 'km' ? 'សិក្ខាសាលា និងការបណ្តុះបណ្តាល' : 'Workshops & Training' }}</span>
         </nav>
 
         <!-- 2. Header Section -->
@@ -31,71 +31,223 @@
           <div class="gold-divider"></div>
         </header>
 
-        <!-- 3. Hero Scope Card -->
-        <div class="hero-scope-card">
-          <div class="scope-icon-wrap">
-            <BookOpenCheck size="30" />
+        <!-- 3. Two-Part Switcher (២ ផ្នែកផ្សេងគ្នា - Compact Segmented Control) -->
+        <div class="two-part-switcher">
+          <button 
+            type="button" 
+            class="part-switch-btn" 
+            :class="{ active: currentTab === 'workshops' }"
+            @click="switchTab('workshops')"
+          >
+            <GraduationCap size="15" />
+            <span class="part-main-title">{{ lang === 'km' ? 'ទី ១៖ សិក្ខាសាលា និងការបណ្តុះបណ្តាល' : '1: Workshops & Training' }}</span>
+            <span class="part-count-badge">{{ workshopEvents.length }}</span>
+          </button>
+
+          <button 
+            type="button" 
+            class="part-switch-btn" 
+            :class="{ active: currentTab === 'seminars' }"
+            @click="switchTab('seminars')"
+          >
+            <BookOpenCheck size="15" />
+            <span class="part-main-title">{{ lang === 'km' ? 'ទី ២៖ កម្មវិធីសិក្ខាសាលាគូព្រេងព្រឹទ្ធ' : '2: Seminar Program' }}</span>
+            <span class="part-count-badge">{{ seminarProgramEvents.length }}</span>
+          </button>
+        </div>
+
+        <!-- 4. Dropdown Filters Bar (ដាក់ជា Dropdown) -->
+        <div class="filters-search-wrapper">
+          <div class="filters-dropdowns-grid">
+            <!-- Year Dropdown Filter -->
+            <div class="dropdown-filter-item">
+              <label for="filter-year" class="dropdown-label">
+                <Calendar size="14" class="label-icon" />
+                <span>{{ lang === 'km' ? 'ឆ្នាំ' : 'Year' }}</span>
+              </label>
+              <div class="custom-select-box">
+                <select id="filter-year" v-model="selectedYear" class="styled-dropdown-select">
+                  <option value="all">{{ lang === 'km' ? 'ឆ្នាំទាំងអស់ (All Years)' : 'All Years' }}</option>
+                  <option v-for="yr in availableYears" :key="yr" :value="yr">
+                    {{ lang === 'km' ? `ឆ្នាំ ${yr}` : `Year ${yr}` }}
+                  </option>
+                </select>
+                <ChevronDown size="16" class="select-chevron-icon" />
+              </div>
+            </div>
+
+            <!-- Location Dropdown Filter -->
+            <div class="dropdown-filter-item">
+              <label for="filter-location" class="dropdown-label">
+                <MapPin size="14" class="label-icon" />
+                <span>{{ lang === 'km' ? 'ទីតាំង' : 'Location' }}</span>
+              </label>
+              <div class="custom-select-box">
+                <select id="filter-location" v-model="selectedLocation" class="styled-dropdown-select">
+                  <option value="all">{{ lang === 'km' ? 'ទីតាំងទាំងអស់ (All Locations)' : 'All Locations' }}</option>
+                  <option value="koh-slaket">{{ lang === 'km' ? 'កោះស្លាកែត (Koh Slaket Studio)' : 'Koh Slaket Studio' }}</option>
+                  <option value="provinces">{{ lang === 'km' ? 'បណ្តាខេត្ត (Provincial Roadshow)' : 'Provincial Roadshow' }}</option>
+                </select>
+                <ChevronDown size="16" class="select-chevron-icon" />
+              </div>
+            </div>
+
+            <!-- Search Field -->
+            <div class="dropdown-filter-item search-filter-item">
+              <label for="filter-search" class="dropdown-label">
+                <Search size="14" class="label-icon" />
+                <span>{{ lang === 'km' ? 'ស្វែងរក' : 'Search' }}</span>
+              </label>
+              <div class="custom-search-box">
+                <input 
+                  id="filter-search"
+                  v-model="searchQuery" 
+                  type="text" 
+                  class="styled-search-input"
+                  :placeholder="lang === 'km' ? 'ស្វែងរកតាមឈ្មោះ ឬទីតាំង...' : 'Search by title or location...'"
+                />
+                <button 
+                  v-if="searchQuery" 
+                  type="button" 
+                  class="search-clear-btn" 
+                  @click="searchQuery = ''"
+                  title="Clear"
+                >
+                  <X size="14" />
+                </button>
+              </div>
+            </div>
           </div>
-          <div class="scope-body">
-            <h2 class="scope-title">
-              {{ lang === 'km' ? 'គោលបំណងនៃការអប់រំ និងការបណ្តុះបណ្តាល' : 'Educational Philosophy & Objectives' }}
-            </h2>
-            <p class="scope-desc">
-              {{ lang === 'km'
-                ? 'មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC) រៀបចំកម្មវិធីអប់រំ និងបណ្តុះបណ្តាលជាប្រចាំសម្រាប់សមាជិកគូព្រេងព្រឹទ្ធ និងសាធារណជនទូទៅ។ វគ្គបណ្តុះបណ្តាលនីមួយៗត្រូវបានរៀបចំឡើងយ៉ាងផ្ចិតផ្ចង់ ដោយរួមបញ្ចូលទ្រឹស្តីចិត្តវិទ្យាអាពាហ៍ពិពាហ៍ទំនើប ការអនុវត្តជាក់ស្តែង និងបទពិសោធន៍រស់រវើក ដើម្បីពង្រឹងចំណងមេត្រីភាព និងជួយឱ្យជីវិតគ្រួសារពោរពេញដោយសុខដុមរមនា។'
-                : 'HDC offers regular, curated educational seminars and hands-on workshops tailored for couples and individuals. Blending modern relational psychology, communication frameworks, and practical exercises, these programs empower couples to overcome challenges, communicate with compassion, and thrive together.'
-              }}
-            </p>
+
+          <!-- Filter Status & Reset Action -->
+          <div class="filter-footer-bar">
+            <div class="results-counter-pill">
+              <span class="pulse-dot"></span>
+              <span>{{ lang === 'km' ? `បង្ហាញ ${activeFilteredList.length} ក្នុងចំណោម ${activeTotalCount} កម្មវិធី` : `Showing ${activeFilteredList.length} of ${activeTotalCount} events` }}</span>
+            </div>
+
+            <button 
+              v-if="selectedYear !== 'all' || selectedLocation !== 'all' || searchQuery"
+              type="button" 
+              class="btn-reset-filter-action"
+              @click="resetFilters"
+            >
+              <RotateCcw size="13" />
+              <span>{{ lang === 'km' ? 'កំណត់ឡើងវិញ' : 'Reset Filters' }}</span>
+            </button>
           </div>
         </div>
 
-        <!-- 4. Core Workshop Modules -->
-        <section class="modules-section">
-          <div class="section-title-wrap">
-            <Sparkles size="18" class="gold-ico" />
-            <h3 class="section-heading">
-              {{ lang === 'km' ? 'កម្មវិធីបណ្តុះបណ្តាល និងសិក្ខាសាលាស្នូល' : 'Core Masterclasses & Workshop Modules' }}
-            </h3>
+        <!-- 5. Events List Cards Grid -->
+        <section class="workshops-list-section">
+          <div v-if="activeFilteredList.length === 0" class="empty-results-box">
+            <FolderSearch size="44" class="empty-icon" />
+            <h3 class="empty-title">{{ lang === 'km' ? 'រកមិនឃើញកម្មវិធីទេ' : 'No events match your filter' }}</h3>
+            <p class="empty-desc">{{ lang === 'km' ? 'សូមជ្រើសរើសឆ្នាំ ឬទីតាំងផ្សេងទៀត ឬសម្អាតពាក្យស្វែងរក។' : 'Please adjust your search terms or filters to see available events.' }}</p>
+            <button type="button" class="btn-reset-filters" @click="resetFilters">
+              {{ lang === 'km' ? 'កំណត់តម្រងឡើងវិញ' : 'Reset All Filters' }}
+            </button>
           </div>
 
-          <div class="modules-grid">
-            <div v-for="(m, idx) in workshopModules" :key="idx" class="module-card">
-              <div class="module-head">
-                <span class="module-badge">{{ lang === 'km' ? 'វគ្គទី' : 'Module' }} 0{{ idx + 1 }}</span>
-                <div class="module-icon-wrap">
-                  <component :is="m.icon" size="20" />
+          <div v-else class="events-cards-grid">
+            <article 
+              v-for="ev in activeFilteredList" 
+              :key="ev.id"
+              class="event-card-item"
+            >
+              <!-- Top Cover Image -->
+              <div class="event-image-wrapper" @click="openGalleryModal(ev, 0)">
+                <img 
+                  :src="getEventCover(ev)" 
+                  :alt="ev.titleKm" 
+                  class="event-cover-img"
+                  loading="lazy"
+                  @error="onImageError"
+                />
+                
+                <!-- Floating Overlay Badges -->
+                <div class="image-top-badges">
+                  <span class="badge-pill date-pill">
+                    <Calendar size="12" />
+                    <span>{{ ev.date }}</span>
+                  </span>
+                  <span class="badge-pill photo-count-pill">
+                    <Images size="12" />
+                    <span>{{ getEventPhotos(ev).length }} {{ lang === 'km' ? 'សន្លឹក' : 'Photos' }}</span>
+                  </span>
+                </div>
+
+                <div class="image-hover-curtain">
+                  <div class="curtain-btn">
+                    <Maximize2 size="16" />
+                    <span>{{ lang === 'km' ? 'មើលរូបភាពទាំងអស់' : 'View Full Album' }}</span>
+                  </div>
                 </div>
               </div>
-              <h4 class="module-title">{{ m.title }}</h4>
-              <p class="module-desc">{{ m.desc }}</p>
-              <div class="module-tags">
-                <span v-for="(tag, tIdx) in m.tags" :key="tIdx" class="module-tag-item">
-                  #{{ tag }}
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
 
-        <!-- 5. Formats & Learning Environment -->
-        <section class="formats-section">
-          <div class="section-title-wrap">
-            <CheckCircle2 size="18" class="gold-ico" />
-            <h3 class="section-heading">
-              {{ lang === 'km' ? 'ទម្រង់ និងបរិយាកាសនៃការបណ្តុះបណ្តាល' : 'Training Formats & Environments' }}
-            </h3>
-          </div>
+              <!-- Event Card Body -->
+              <div class="event-card-body">
+                <!-- Location & Year Row -->
+                <div class="event-meta-row">
+                  <span class="event-location-badge" :class="ev.category">
+                    <MapPin size="12" />
+                    <span>{{ lang === 'km' ? ev.locationKm : ev.locationEn }}</span>
+                  </span>
+                  <span class="event-year-tag">{{ ev.year }}</span>
+                </div>
 
-          <div class="formats-grid">
-            <div v-for="(fmt, fIdx) in formats" :key="fIdx" class="format-card">
-              <div class="format-icon-box">
-                <component :is="fmt.icon" size="22" />
+                <!-- Event Title -->
+                <h3 class="event-title-main" @click="openGalleryModal(ev, 0)">
+                  {{ lang === 'km' ? ev.titleKm : ev.titleEn }}
+                </h3>
+
+                <!-- Event Description -->
+                <p class="event-desc-text">
+                  {{ lang === 'km' ? ev.descKm : ev.descEn }}
+                </p>
+
+                <!-- Quick Preview Thumbnails Strip -->
+                <div class="quick-thumbs-strip" v-if="getEventPhotos(ev).length > 1">
+                  <div 
+                    v-for="(photoUrl, pIdx) in getEventPhotos(ev).slice(1, 5)" 
+                    :key="pIdx"
+                    class="thumb-preview-box"
+                    @click.stop="openGalleryModal(ev, pIdx + 1)"
+                    :title="lang === 'km' ? `រូបភាពទី ${pIdx + 2}` : `Photo ${pIdx + 2}`"
+                  >
+                    <img :src="photoUrl" :alt="`Thumbnail ${pIdx + 2}`" loading="lazy" />
+                    <div 
+                      v-if="pIdx === 3 && getEventPhotos(ev).length > 5" 
+                      class="more-photos-overlay"
+                    >
+                      +{{ getEventPhotos(ev).length - 5 }}
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Bottom Action Row -->
+                <div class="event-card-actions">
+                  <button 
+                    type="button" 
+                    class="btn-view-album"
+                    @click="openGalleryModal(ev, 0)"
+                  >
+                    <Images size="15" />
+                    <span>{{ lang === 'km' ? `មើលកម្រងរូបភាព (${getEventPhotos(ev).length})` : `Open Album (${getEventPhotos(ev).length})` }}</span>
+                  </button>
+
+                  <button 
+                    type="button" 
+                    class="btn-inquire-ws"
+                    @click="openInquiryModal({ title: lang === 'km' ? ev.titleKm : ev.titleEn, type: 'training' })"
+                    :title="lang === 'km' ? 'សាកសួរព័ត៌មានបន្ថែម' : 'Inquire about this event'"
+                  >
+                    <MessageSquareText size="14" />
+                    <span>{{ lang === 'km' ? 'សាកសួរ' : 'Inquire' }}</span>
+                  </button>
+                </div>
               </div>
-              <div class="format-info">
-                <h4 class="format-title">{{ fmt.title }}</h4>
-                <p class="format-desc">{{ fmt.desc }}</p>
-              </div>
-            </div>
+            </article>
           </div>
         </section>
 
@@ -104,7 +256,7 @@
           <div class="action-banner-card">
             <div class="action-banner-content">
               <h4 class="action-banner-title">
-                {{ lang === 'km' ? 'ចាប់អារម្មណ៍ចូលរួមវគ្គបណ្តុះបណ្តាលខាងមុខ?' : 'Interested in joining our upcoming workshop?' }}
+                {{ lang === 'km' ? 'ចាប់អារម្មណ៍ចូលរួមវគ្គសិក្ខាសាលា និងការបណ្តុះបណ្តាលខាងមុខ?' : 'Interested in joining our upcoming workshop or seminar?' }}
               </h4>
               <p class="action-banner-subtitle">
                 {{ lang === 'km'
@@ -134,115 +286,375 @@
     </main>
 
     <RightSidebar />
+
+    <!-- 7. Interactive Lightbox / Fullscreen Gallery Modal (Matching StructureView & BaseModal) -->
+    <BaseModal
+      :is-open="!!activeModalEvent"
+      :title="activeModalEvent ? (lang === 'km' ? activeModalEvent.titleKm : activeModalEvent.titleEn) : ''"
+      :subtitle="activeModalEvent ? `${lang === 'km' ? activeModalEvent.locationKm : activeModalEvent.locationEn} • ${activeModalEvent.date}` : ''"
+      :badge="activeModalPhotos.length > 0 ? `${currentPhotoIndex + 1} / ${activeModalPhotos.length}` : ''"
+      max-width="2xl"
+      :scrollable="false"
+      :close-title="lang === 'km' ? 'បិទ' : 'Close'"
+      @close="closeGalleryModal"
+    >
+      <div class="workshop-modal-content">
+        <!-- Main Photo Stage with Vertical TikTok-Style Snapping Feed -->
+        <div class="leader-photo-stage tiktok-stage">
+          <!-- TikTok Scroll Feed (Vertical Snap Scroll) -->
+          <div 
+            ref="tiktokFeedRef"
+            class="tiktok-scroll-feed"
+            @scroll.passive="onFeedScroll"
+          >
+            <div 
+              v-for="(photoUrl, pIdx) in activeModalPhotos" 
+              :key="pIdx"
+              :ref="el => setSlideRef(el, pIdx)"
+              class="tiktok-photo-slide"
+              :class="{ 'is-active': pIdx === currentPhotoIndex }"
+            >
+              <div class="tiktok-slide-inner">
+                <img 
+                  :src="photoUrl" 
+                  :alt="`Photo ${pIdx + 1}`"
+                  class="leader-large-photo tiktok-photo-img"
+                  loading="lazy"
+                  @error="onImageError"
+                />
+              </div>
+
+              <!-- Floating Photo Badge (TikTok Style) -->
+              <div class="tiktok-slide-badge">
+                <span class="tiktok-index-pill">{{ pIdx + 1 }} / {{ activeModalPhotos.length }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TikTok Floating Vertical Controls (Right Side) -->
+          <div v-if="activeModalPhotos.length > 1" class="tiktok-floating-controls">
+            <button
+              type="button"
+              class="tiktok-chevron-btn"
+              :disabled="currentPhotoIndex === 0"
+              @click="scrollToIndex(currentPhotoIndex - 1)"
+              :title="lang === 'km' ? 'រូបភាពមុន (អូសចុះក្រោម)' : 'Previous photo'"
+              aria-label="Previous Photo"
+            >
+              <ChevronUp :size="20" />
+            </button>
+
+            <span class="tiktok-floating-count">
+              {{ currentPhotoIndex + 1 }}<small>/{{ activeModalPhotos.length }}</small>
+            </span>
+
+            <button
+              type="button"
+              class="tiktok-chevron-btn"
+              :disabled="currentPhotoIndex === activeModalPhotos.length - 1"
+              @click="scrollToIndex(currentPhotoIndex + 1)"
+              :title="lang === 'km' ? 'រូបភាពបន្ទាប់ (អូសឡើងលើ)' : 'Next photo'"
+              aria-label="Next Photo"
+            >
+              <ChevronDown :size="20" />
+            </button>
+          </div>
+
+          <!-- TikTok Hint (Animated Pill showing swipe hint) -->
+          <Transition name="fade-hint">
+            <div v-if="showSwipeHint" class="tiktok-swipe-hint">
+              <span class="hint-arrows-anim">↕</span>
+              <span>{{ lang === 'km' ? 'អូសឡើងលើ/ចុះក្រោម ដូច TikTok' : 'Scroll vertically like TikTok' }}</span>
+            </div>
+          </Transition>
+        </div>
+
+        <!-- Bottom Thumbnail Carousel Strip -->
+        <div v-if="activeModalPhotos.length > 1" class="workshop-thumbs-strip">
+          <div ref="thumbsStripRef" class="strip-thumbnails-scroll">
+            <button 
+              v-for="(photoUrl, pIdx) in activeModalPhotos" 
+              :key="pIdx"
+              :ref="el => setThumbRef(el, pIdx)"
+              type="button"
+              class="workshop-thumb-btn"
+              :class="{ active: pIdx === currentPhotoIndex }"
+              @click="scrollToIndex(pIdx)"
+              :title="lang === 'km' ? `រូបភាពទី ${pIdx + 1}` : `Photo ${pIdx + 1}`"
+            >
+              <img :src="photoUrl" :alt="`Thumb ${pIdx + 1}`" loading="lazy" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer Controls -->
+      <template #footer>
+        <div class="modal-footer-nav">
+          <div class="nav-controls-left">
+            <button 
+              v-if="activeModalPhotos.length > 1"
+              type="button"
+              class="footer-nav-btn"
+              :disabled="currentPhotoIndex === 0"
+              @click="scrollToIndex(currentPhotoIndex - 1)"
+            >
+              <ChevronUp :size="16" />
+              <span>{{ lang === 'km' ? 'ថយក្រោយ' : 'Previous' }}</span>
+            </button>
+            <button 
+              v-if="activeModalPhotos.length > 1"
+              type="button"
+              class="footer-nav-btn"
+              :disabled="currentPhotoIndex === activeModalPhotos.length - 1"
+              @click="scrollToIndex(currentPhotoIndex + 1)"
+            >
+              <span>{{ lang === 'km' ? 'បន្ទាប់' : 'Next' }}</span>
+              <ChevronDown :size="16" />
+            </button>
+          </div>
+
+          <button 
+            type="button" 
+            class="footer-close-btn"
+            @click="closeGalleryModal"
+          >
+            {{ lang === 'km' ? 'បិទ' : 'Close' }}
+          </button>
+        </div>
+      </template>
+    </BaseModal>
   </div>
 </template>
 
 <script setup>
-import { computed } from 'vue';
+import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
+import BaseModal from '../../components/common/BaseModal.vue';
+import { workshopEvents } from '../../data/workshopsData';
+import { seminarProgramEvents } from '../../data/seminarProgramData';
+import { getWorkshopPhotos, getWorkshopCover } from '../../assets/images/Workshop/index.js';
+import { getSeminarPhotos, getSeminarCover } from '../../assets/images/Seminar-Program-Kou Preng Pret/index.js';
 import { 
-  GraduationCap, BookOpenCheck, Sparkles, CheckCircle2, Award, 
-  MessageCircleHeart, ShieldAlert, Coins, Clock, Trees, Building2, Users
+  GraduationCap, BookOpenCheck, Award,
+  MapPin, Search, X,
+  FolderSearch, Calendar, Images, Maximize2, MessageSquareText,
+  ChevronLeft, ChevronRight, ChevronUp, ChevronDown, RotateCcw
 } from 'lucide-vue-next';
 
 const { t, lang, openInquiryModal } = useLanguage();
 
-const workshopModules = computed(() => {
-  if (lang.value === 'km') {
-    return [
-      {
-        icon: MessageCircleHeart,
-        title: 'សិល្បៈនៃការប្រាស្រ័យទាក់ទង និងការស្តាប់ដោយមេត្តា',
-        desc: 'យុទ្ធសាស្ត្រក្នុងការស្តាប់ដើម្បីយល់ មិនមែនស្តាប់ដើម្បីប្រកែក ការប្រើប្រាស់ពាក្យពេចន៍លើកទឹកចិត្ត និងការបើកចំហចិត្តជាមួយដៃគូ។',
-        tags: ['ទំនាក់ទំនង', 'ការស្តាប់', 'ការយល់ចិត្ត']
-      },
-      {
-        icon: ShieldAlert,
-        title: 'ចិត្តសាស្ត្រនៃការដោះស្រាយវិវាទ និងការកសាងទំនុកចិត្ត',
-        desc: 'វិធីសាស្ត្របំប្លែងជម្លោះឱ្យក្លាយជាឱកាសយល់ចិត្តគ្នា ការគ្រប់គ្រងកំហឹង និងការស្តារទំនុកចិត្តឡើងវិញក្នុងគ្រួសារ។',
-        tags: ['ដោះស្រាយវិវាទ', 'ទំនុកចិត្ត', 'គ្រប់គ្រងអារម្មណ៍']
-      },
-      {
-        icon: Coins,
-        title: 'ការរៀបចំផែនការហិរញ្ញវត្ថុ និងធនធានគ្រួសារប្រកបដោយចីរភាព',
-        desc: 'ការបែងចែកថវិកា ការសន្សំ ការវិនិយោគរួមគ្នា និងការចៀសវាងបញ្ហាហិរញ្ញវត្ថុដែលនាំឱ្យមានភាពតានតឹងក្នុងជីវិតគូ។',
-        tags: ['ហិរញ្ញវត្ថុគ្រួសារ', 'ការសន្សំ', 'ចីរភាព']
-      },
-      {
-        icon: Clock,
-        title: 'តុល្យភាពរវាងការងារ អាជីព និងពេលវេលាសម្រាប់គ្រួសារ',
-        desc: 'ការបែងចែកពេលវេលាប្រកបដោយគុណភាព (Quality Time) ការគាំទ្រអាជីពគ្នាទៅវិញទៅមក និងការកាត់បន្ថយសម្ពាធការងារ។',
-        tags: ['តុល្យភាពជីវិត', 'ពេលវេលាគូ', 'អាជីពរុងរឿង']
-      }
-    ];
-  }
-  return [
-    {
-      icon: MessageCircleHeart,
-      title: 'Empathetic Communication & Active Listening',
-      desc: 'Master the art of listening to understand rather than to argue, emotional attunement, and heartfelt conversational practices.',
-      tags: ['Communication', 'Empathy', 'Listening']
-    },
-    {
-      icon: ShieldAlert,
-      title: 'Conflict Resolution & Restoring Trust',
-      desc: 'Transform disagreements into bonding opportunities, manage emotional triggers, and rebuild deep, enduring trust.',
-      tags: ['ConflictResolution', 'Trust', 'SelfRegulation']
-    },
-    {
-      icon: Coins,
-      title: 'Sustainable Family Financial Stewardship',
-      desc: 'Collaborative budgeting, transparent financial goals, smart joint investments, and eliminating money-related friction.',
-      tags: ['FamilyFinances', 'Budgeting', 'Sustainability']
-    },
-    {
-      icon: Clock,
-      title: 'Work-Life Harmony & Quality Couple Time',
-      desc: 'Cultivating mutual career support, creating sacred couple rituals, and maintaining intimacy amidst busy professional schedules.',
-      tags: ['WorkLifeBalance', 'QualityTime', 'SharedGoals']
-    }
-  ];
+// Current Active Tab: 'workshops' or 'seminars'
+const currentTab = ref('workshops');
+
+function switchTab(tabName) {
+  currentTab.value = tabName;
+  resetFilters();
+}
+
+// Filters State
+const selectedYear = ref('all');
+const selectedLocation = ref('all');
+const searchQuery = ref('');
+
+// Lightbox Modal State
+const activeModalEvent = ref(null);
+const currentPhotoIndex = ref(0);
+
+// Active Events Source
+const activeEventList = computed(() => {
+  return currentTab.value === 'workshops' ? workshopEvents : seminarProgramEvents;
 });
 
-const formats = computed(() => {
-  if (lang.value === 'km') {
-    return [
-      {
-        icon: Trees,
-        title: 'វគ្គបណ្តុះបណ្តាលបែបសម្រាកលំហែ (Couple Retreats)',
-        desc: 'កម្មវិធីចុងសប្តាហ៍នៅរមណីយដ្ឋានធម្មជាតិកោះស្លាកែត ដែលរួមបញ្ចូលទាំងការរៀនសូត្រ ការសម្រាកលំហែ និងការភ្ជាប់ទំនាក់ទំនងឡើងវិញ។'
-      },
-      {
-        icon: Building2,
-        title: 'សិក្ខាសាលាផ្ទាល់នៅសាលប្រជុំ HDC',
-        desc: 'វគ្គសិក្ខាសាលាអន្តរកម្មនៅសាលប្រជុំបំពាក់សម្ភារៈទំនើប មានការធ្វើបទបង្ហាញពីវាគ្មិនជំនាញ និងការអនុវត្តលំហាត់ជាក់ស្តែង។'
-      },
-      {
-        icon: Users,
-        title: 'វេទិកាតុមូលពិភាក្សាស៊ីជម្រៅ (Mastermind Circles)',
-        desc: 'ការជួបជុំជាក្រុមតូចៗរវាងគូស្វាមីភរិយា ដើម្បីពិភាក្សាផ្លាស់ប្តូរយោបល់ និងដោះស្រាយបញ្ហាប្រឈមរួមគ្នាប្រកបដោយការរក្សាការសម្ងាត់។'
-      }
-    ];
+const activeTotalCount = computed(() => {
+  return activeEventList.value.length;
+});
+
+// Helper functions for photos based on event type / tab
+function getEventPhotos(ev) {
+  if (currentTab.value === 'workshops') {
+    return getWorkshopPhotos(ev.folder);
   }
-  return [
-    {
-      icon: Trees,
-      title: 'Weekend Couple Retreats at Koh Slaket',
-      desc: 'Immersive nature-based retreats combining relaxation, guided workshops, and rekindling couple bonding.'
-    },
-    {
-      icon: Building2,
-      title: 'Interactive Workshops at HDC Meeting Hall',
-      desc: 'State-of-the-art multimedia facilities for dynamic presentations, experiential exercises, and group learning.'
-    },
-    {
-      icon: Users,
-      title: 'Small Group Mastermind Circles',
-      desc: 'Intimate confidential sessions enabling peer support, problem-solving, and shared insights among married couples.'
+  return getSeminarPhotos(ev.folder);
+}
+
+function getEventCover(ev) {
+  if (currentTab.value === 'workshops') {
+    return getWorkshopCover(ev.folder);
+  }
+  return getSeminarCover(ev.folder);
+}
+
+// Available Years dynamically computed for current tab
+const availableYears = computed(() => {
+  const yrs = [...new Set(activeEventList.value.map(e => e.year))];
+  return yrs.sort((a, b) => b - a);
+});
+
+// Filtered Events
+const activeFilteredList = computed(() => {
+  return activeEventList.value.filter(ev => {
+    // Year filter
+    if (selectedYear.value !== 'all' && ev.year !== Number(selectedYear.value)) {
+      return false;
     }
-  ];
+    // Location category filter
+    if (selectedLocation.value === 'koh-slaket' && ev.category !== 'koh-slaket') {
+      return false;
+    }
+    if (selectedLocation.value === 'provinces' && ev.category !== 'provinces') {
+      return false;
+    }
+    // Search query filter
+    if (searchQuery.value.trim()) {
+      const q = searchQuery.value.trim().toLowerCase();
+      const matchKm = (ev.titleKm || '').toLowerCase().includes(q) || (ev.locationKm || '').toLowerCase().includes(q) || (ev.descKm || '').toLowerCase().includes(q);
+      const matchEn = (ev.titleEn || '').toLowerCase().includes(q) || (ev.locationEn || '').toLowerCase().includes(q) || (ev.descEn || '').toLowerCase().includes(q);
+      const matchDate = (ev.date || '').toLowerCase().includes(q);
+      if (!matchKm && !matchEn && !matchDate) {
+        return false;
+      }
+    }
+    return true;
+  });
+});
+
+function resetFilters() {
+  selectedYear.value = 'all';
+  selectedLocation.value = 'all';
+  searchQuery.value = '';
+}
+
+// Modal Photos & TikTok-Style Vertical Scroll State
+const activeModalPhotos = computed(() => {
+  if (!activeModalEvent.value) return [];
+  return getEventPhotos(activeModalEvent.value);
+});
+
+const tiktokFeedRef = ref(null);
+const thumbsStripRef = ref(null);
+const slideRefs = ref([]);
+const thumbRefs = ref([]);
+const showSwipeHint = ref(true);
+
+function setSlideRef(el, idx) {
+  if (el) {
+    slideRefs.value[idx] = el;
+  }
+}
+
+function setThumbRef(el, idx) {
+  if (el) {
+    thumbRefs.value[idx] = el;
+  }
+}
+
+let isProgrammaticScroll = false;
+let scrollDebounceTimer = null;
+
+function onFeedScroll() {
+  if (isProgrammaticScroll || !tiktokFeedRef.value) return;
+  if (showSwipeHint.value) {
+    showSwipeHint.value = false;
+  }
+
+  const container = tiktokFeedRef.value;
+  const slideHeight = container.clientHeight;
+  if (!slideHeight) return;
+
+  const newIndex = Math.round(container.scrollTop / slideHeight);
+  if (newIndex >= 0 && newIndex < activeModalPhotos.value.length && newIndex !== currentPhotoIndex.value) {
+    currentPhotoIndex.value = newIndex;
+    scrollActiveThumbIntoView(newIndex);
+  }
+}
+
+function scrollToIndex(idx, smooth = true) {
+  if (idx < 0 || idx >= activeModalPhotos.value.length) return;
+  currentPhotoIndex.value = idx;
+  showSwipeHint.value = false;
+
+  if (tiktokFeedRef.value) {
+    isProgrammaticScroll = true;
+    const slideHeight = tiktokFeedRef.value.clientHeight;
+    tiktokFeedRef.value.scrollTo({
+      top: idx * slideHeight,
+      behavior: smooth ? 'smooth' : 'auto'
+    });
+    clearTimeout(scrollDebounceTimer);
+    scrollDebounceTimer = setTimeout(() => {
+      isProgrammaticScroll = false;
+    }, 450);
+  }
+  scrollActiveThumbIntoView(idx);
+}
+
+function scrollActiveThumbIntoView(idx) {
+  nextTick(() => {
+    const thumbEl = thumbRefs.value[idx];
+    if (thumbEl && typeof thumbEl.scrollIntoView === 'function') {
+      thumbEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  });
+}
+
+function openGalleryModal(eventItem, initialIndex = 0) {
+  activeModalEvent.value = eventItem;
+  currentPhotoIndex.value = initialIndex;
+  showSwipeHint.value = true;
+  document.body.style.overflow = 'hidden';
+
+  setTimeout(() => {
+    showSwipeHint.value = false;
+  }, 4000);
+
+  nextTick(() => {
+    scrollToIndex(initialIndex, false);
+  });
+}
+
+function closeGalleryModal() {
+  activeModalEvent.value = null;
+  currentPhotoIndex.value = 0;
+  slideRefs.value = [];
+  thumbRefs.value = [];
+  document.body.style.overflow = '';
+}
+
+function prevPhoto() {
+  scrollToIndex(currentPhotoIndex.value - 1);
+}
+
+function nextPhoto() {
+  scrollToIndex(currentPhotoIndex.value + 1);
+}
+
+function handleKeydown(e) {
+  if (!activeModalEvent.value) return;
+  if (e.key === 'Escape') {
+    closeGalleryModal();
+  } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+    e.preventDefault();
+    prevPhoto();
+  } else if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') {
+    e.preventDefault();
+    nextPhoto();
+  }
+}
+
+function onImageError(e) {
+  e.target.style.display = 'none';
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', handleKeydown);
+});
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', handleKeydown);
+  document.body.style.overflow = '';
 });
 </script>
 
@@ -257,7 +669,7 @@ const formats = computed(() => {
 
 /* Page Header */
 .page-header-section {
-  margin-bottom: 26px;
+  margin-bottom: 24px;
 }
 
 .header-badge {
@@ -278,18 +690,18 @@ const formats = computed(() => {
 
 .page-main-title {
   font-family: var(--font-khmer-title);
-  font-size: 1.48rem;
+  font-size: 1.55rem;
   font-weight: 700;
   color: var(--primary-blue);
   line-height: 1.38;
-  margin: 0 0 6px 0;
+  margin: 0 0 8px 0;
 }
 
 .page-sub-title {
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   color: #64748b;
   margin: 0 0 16px 0;
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 .gold-divider {
@@ -298,235 +710,602 @@ const formats = computed(() => {
   width: 100%;
 }
 
-/* Hero Scope Card */
-.hero-scope-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
-  padding: 24px;
-  background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 100%);
-  border: 1px solid #d0e4f7;
-  border-radius: 14px;
-  margin-bottom: 30px;
-}
-
-.scope-icon-wrap {
-  width: 54px;
-  height: 54px;
-  border-radius: 14px;
-  background: var(--primary-blue);
-  color: #d4af37;
-  display: flex;
+/* Two-Part Switcher (២ ផ្នែកផ្សេងគ្នា - Sleek Segmented Control) */
+.two-part-switcher {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(0, 45, 92, 0.15);
+  gap: 6px;
+  padding: 5px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  margin: 16px 0 20px;
+  max-width: 100%;
 }
 
-.scope-title {
-  font-family: var(--font-khmer-title);
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--primary-blue);
-  margin: 0 0 8px 0;
-}
-
-.scope-desc {
-  margin: 0;
-  font-size: 0.94rem;
-  line-height: 1.8;
-  color: #334155;
-  text-align: justify;
-}
-
-/* Section Common Titles */
-.section-title-wrap {
-  display: flex;
+.part-switch-btn {
+  display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 16px;
+  padding: 7px 14px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #475569;
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
 }
 
-.gold-ico {
-  color: #d4af37;
-  flex-shrink: 0;
+.part-switch-btn:hover {
+  color: var(--primary-blue);
+  background: rgba(255, 255, 255, 0.7);
 }
 
-.section-heading {
+.part-switch-btn.active {
+  background: var(--primary-blue);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 45, 92, 0.22);
+}
+
+.part-main-title {
   font-family: var(--font-khmer-title);
-  font-size: 1.15rem;
+  font-size: 0.86rem;
   font-weight: 700;
-  color: var(--primary-blue);
-  margin: 0;
+  line-height: 1.3;
 }
 
-/* Modules Grid */
-.modules-section {
-  margin-bottom: 32px;
-}
-
-.modules-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-}
-
-.module-card {
-  padding: 22px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-  display: flex;
-  flex-direction: column;
-}
-
-.module-card:hover {
-  transform: translateY(-2px);
-  border-color: #93c5fd;
-  box-shadow: 0 8px 20px rgba(0, 45, 92, 0.08);
-}
-
-.module-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-}
-
-.module-badge {
-  display: inline-block;
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--primary-blue);
-  background: #e0edfa;
-  padding: 2px 10px;
-  border-radius: 12px;
-}
-
-.module-icon-wrap {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: #f1f5f9;
-  color: var(--primary-blue);
-  display: flex;
+.part-count-badge {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-}
-
-.module-title {
-  font-family: var(--font-khmer-title);
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--primary-blue);
-  line-height: 1.45;
-  margin: 0 0 8px 0;
-}
-
-.module-desc {
-  font-size: 0.88rem;
-  color: #475569;
-  line-height: 1.65;
-  margin: 0 0 14px 0;
-  flex: 1;
-}
-
-.module-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.module-tag-item {
+  padding: 1px 7px;
   font-size: 0.72rem;
-  color: #64748b;
+  font-weight: 700;
+  border-radius: 10px;
+  background: #e2e8f0;
+  color: #334155;
+  transition: all 0.18s ease;
+}
+
+.part-switch-btn.active .part-count-badge {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.part-switch-btn.active .part-sub-count {
+  color: #93c5fd;
+}
+
+/* Filters & Search Dropdowns Wrapper */
+.filters-search-wrapper {
   background: #f8fafc;
-  padding: 2px 8px;
-  border-radius: 6px;
-  border: 1px solid #edf2f7;
-}
-
-/* Formats Grid */
-.formats-section {
-  margin-bottom: 32px;
-}
-
-.formats-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin: 0 0 28px;
+  display: flex;
+  flex-direction: column;
   gap: 14px;
 }
 
-.format-card {
-  padding: 20px;
-  background: #fafaf9;
-  border: 1px solid #e7e5e4;
-  border-radius: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.filters-dropdowns-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr;
+  gap: 14px;
 }
 
-.format-icon-box {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
+.dropdown-filter-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.dropdown-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #475569;
+  margin-bottom: 6px;
+}
+
+.label-icon {
+  color: #004ea8;
+}
+
+.custom-select-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.styled-dropdown-select {
+  width: 100%;
+  height: 42px;
+  padding: 0 34px 0 12px;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  color: #d4af37;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  color: #1e293b;
+  font-weight: 500;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.styled-dropdown-select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.select-chevron-icon {
+  position: absolute;
+  right: 12px;
+  color: #64748b;
+  pointer-events: none;
+}
+
+.custom-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.styled-search-input {
+  width: 100%;
+  height: 42px;
+  padding: 0 34px 0 12px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  color: #1e293b;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.styled-search-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.search-clear-btn {
+  position: absolute;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 4px;
 }
 
-.format-title {
+.search-clear-btn:hover {
+  color: #475569;
+}
+
+/* Filter Status Footer */
+.filter-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid #e2e8f0;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.results-counter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+
+.btn-reset-filter-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #ffffff;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-reset-filter-action:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+/* Empty State */
+.empty-results-box {
+  text-align: center;
+  padding: 60px 20px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 14px;
+  margin: 20px 0;
+}
+
+.empty-icon {
+  color: #94a3b8;
+  margin-bottom: 12px;
+}
+
+.empty-title {
   font-family: var(--font-khmer-title);
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--primary-blue);
+  font-size: 1.15rem;
+  color: #1e293b;
   margin: 0 0 6px 0;
 }
 
-.format-desc {
-  font-size: 0.85rem;
-  color: #57534e;
-  line-height: 1.6;
-  margin: 0;
+.empty-desc {
+  font-size: 0.88rem;
+  color: #64748b;
+  margin: 0 0 16px 0;
 }
 
-/* CTA Action Banner */
-.action-banner-card {
-  padding: 28px;
-  background: linear-gradient(135deg, #002d5c 0%, #001f3f 100%);
-  border-radius: 16px;
+.btn-reset-filters {
+  padding: 8px 18px;
+  background: #002d5c;
   color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-reset-filters:hover {
+  background: #004080;
+}
+
+/* Events Cards Grid */
+.events-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  margin-bottom: 34px;
+}
+
+.event-card-item {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  box-shadow: 0 8px 24px rgba(0, 45, 92, 0.2);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.event-card-item:hover {
+  transform: translateY(-4px);
+  border-color: #93c5fd;
+  box-shadow: 0 12px 28px rgba(0, 45, 92, 0.1);
+}
+
+/* Cover Image Wrapper */
+.event-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  background: #f1f5f9;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.event-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.event-card-item:hover .event-cover-img {
+  transform: scale(1.04);
+}
+
+.image-top-badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  backdrop-filter: blur(8px);
+}
+
+.date-pill {
+  background: rgba(0, 45, 92, 0.82);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.photo-count-pill {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.image-hover-curtain {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 45, 92, 0.35);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.event-image-wrapper:hover .image-hover-curtain {
+  opacity: 1;
+}
+
+.curtain-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  color: #002d5c;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  transform: translateY(6px);
+  transition: transform 0.2s ease;
+}
+
+.event-image-wrapper:hover .curtain-btn {
+  transform: translateY(0);
+}
+
+/* Event Card Body */
+.event-card-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.event-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  gap: 8px;
+}
+
+.event-location-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #0369a1;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.event-location-badge.provinces {
+  color: #b45309;
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
+.event-year-tag {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.event-title-main {
+  font-family: var(--font-khmer-title);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #002d5c;
+  line-height: 1.45;
+  margin: 0 0 10px 0;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.event-title-main:hover {
+  color: #0284c7;
+}
+
+.event-desc-text {
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: #475569;
+  margin: 0 0 16px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-align: left;
+  text-align-last: left;
+}
+
+/* Quick Thumbnails Strip */
+.quick-thumbs-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.thumb-preview-box {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #e2e8f0;
+  cursor: pointer;
+}
+
+.thumb-preview-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.2s;
+}
+
+.thumb-preview-box:hover img {
+  transform: scale(1.08);
+}
+
+.more-photos-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 45, 92, 0.75);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+/* Event Card Actions */
+.event-card-actions {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.btn-view-album {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 14px;
+  background: #f0f7ff;
+  color: #004ea8;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-view-album:hover {
+  background: #002d5c;
+  color: #ffffff;
+  border-color: #002d5c;
+  box-shadow: 0 2px 8px rgba(0, 45, 92, 0.15);
+}
+
+.btn-inquire-ws {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 12px;
+  background: #ffffff;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-inquire-ws:hover {
+  background: #f8fafc;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+
+/* Call to Action Banner */
+.cta-section {
+  margin-top: 36px;
+}
+
+.action-banner-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 28px;
+  background: linear-gradient(135deg, #002d5c 0%, #004080 100%);
+  border-radius: 14px;
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 45, 92, 0.15);
 }
 
 .action-banner-title {
   font-family: var(--font-khmer-title);
-  font-size: 1.18rem;
+  font-size: 1.15rem;
   font-weight: 700;
-  color: #f8fafc;
   margin: 0 0 6px 0;
+  color: #ffffff;
 }
 
 .action-banner-subtitle {
-  font-size: 0.9rem;
+  font-size: 0.86rem;
+  line-height: 1.6;
   color: #cbd5e1;
-  line-height: 1.65;
   margin: 0;
 }
 
 .action-banner-btns {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
 
 .btn-apply-primary {
@@ -534,20 +1313,20 @@ const formats = computed(() => {
   align-items: center;
   gap: 8px;
   padding: 10px 20px;
-  background: #d4af37;
+  background: linear-gradient(135deg, #d4af37 0%, #b89114 100%);
   color: #002d5c;
-  font-weight: 700;
-  font-size: 0.9rem;
-  border-radius: 8px;
   border: none;
+  border-radius: 24px;
+  font-size: 0.88rem;
+  font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
   box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .btn-apply-primary:hover {
-  background: #c59f2d;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(212, 175, 55, 0.4);
 }
 
 .btn-view-models {
@@ -555,39 +1334,440 @@ const formats = computed(() => {
   align-items: center;
   gap: 8px;
   padding: 10px 18px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.12);
   color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 24px;
+  font-size: 0.86rem;
   font-weight: 600;
-  font-size: 0.88rem;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
   text-decoration: none;
-  transition: all 0.2s ease;
+  backdrop-filter: blur(4px);
+  transition: all 0.2s;
 }
 
 .btn-view-models:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.22);
 }
 
-/* Responsive */
-@media (max-width: 800px) {
-  .workshops-main-card {
-    padding: 20px 14px 28px;
+/* Modal Content Styling (TikTok-Style Vertical Snap Reel) */
+.workshop-modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Stage & Photo (TikTok-Style Vertical Reel Stage) */
+.leader-photo-stage.tiktok-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #09121f;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 12px 36px rgba(4, 28, 51, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.1);
+  flex: 1 1 auto;
+  min-height: 0;
+  height: calc(84vh - 140px);
+}
+
+/* TikTok Scroll Feed Container (Vertical Snap Scroll) */
+.tiktok-scroll-feed {
+  width: 100%;
+  height: 100%;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: none;
+}
+
+.tiktok-scroll-feed::-webkit-scrollbar {
+  display: none;
+}
+
+/* Individual Fullscreen Snap Slide */
+.tiktok-photo-slide {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  max-height: 100%;
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at center, rgba(30, 41, 59, 0.5) 0%, rgba(9, 18, 31, 0.98) 100%);
+}
+
+.tiktok-slide-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.tiktok-photo-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Slide Badge (TikTok Style) */
+.tiktok-slide-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.tiktok-index-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #f7d57f;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* TikTok Floating Controls (Right Side) */
+.tiktok-floating-controls {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  z-index: 10;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 6px;
+  border-radius: 30px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.tiktok-chevron-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tiktok-chevron-btn:hover:not(:disabled) {
+  background: var(--accent-gold);
+  color: var(--primary-dark);
+  border-color: var(--accent-gold);
+  transform: scale(1.1);
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.45);
+}
+
+.tiktok-chevron-btn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.tiktok-floating-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #ffffff;
+  padding: 2px 4px;
+  text-align: center;
+}
+
+.tiktok-floating-count small {
+  font-size: 0.68rem;
+  color: #cbd5e1;
+  font-weight: 400;
+}
+
+/* TikTok Swipe Hint */
+.tiktok-swipe-hint {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  color: #f7d57f;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 20px;
+  z-index: 12;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+  animation: bounceVertical 2s infinite ease-in-out;
+}
+
+.hint-arrows-anim {
+  font-size: 1rem;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+@keyframes bounceVertical {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
   }
-  .hero-scope-card {
-    flex-direction: column;
-    padding: 18px 16px;
-    gap: 14px;
+  50% {
+    transform: translateX(-50%) translateY(-6px);
   }
-  .modules-grid,
-  .formats-grid {
+}
+
+.fade-hint-enter-active,
+.fade-hint-leave-active {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.fade-hint-enter-from,
+.fade-hint-leave-to {
+  opacity: 0;
+  transform: translateX(-50%) translateY(10px);
+}
+
+/* Thumbnails Strip */
+.workshop-thumbs-strip {
+  padding: 6px 4px 2px;
+  border-top: 1px solid rgba(226, 232, 240, 0.8);
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 8px;
+}
+
+.strip-thumbnails-scroll {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px;
+  scrollbar-width: thin;
+}
+
+.workshop-thumb-btn {
+  width: 58px;
+  height: 44px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 2px solid #e2e8f0;
+  cursor: pointer;
+  flex-shrink: 0;
+  opacity: 0.65;
+  transition: all 0.2s;
+  padding: 0;
+  background: none;
+}
+
+.workshop-thumb-btn:hover {
+  opacity: 0.95;
+  border-color: #94a3b8;
+}
+
+.workshop-thumb-btn.active {
+  border-color: var(--accent-gold);
+  opacity: 1;
+  transform: scale(1.06);
+  box-shadow: 0 2px 8px rgba(212, 175, 55, 0.35);
+}
+
+.workshop-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Footer Navigation (Exact match to Structure LeaderPhotoModal) */
+.modal-footer-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 12px;
+}
+
+.nav-controls-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(203, 213, 225, 0.7);
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--primary-blue);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.footer-nav-btn:hover:not(:disabled) {
+  background: rgba(241, 245, 249, 0.9);
+  border-color: var(--primary-blue);
+  transform: translateY(-1px);
+}
+
+.footer-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.footer-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 22px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.94) 0%, rgba(185, 28, 28, 0.98) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: 0 4px 16px rgba(220, 38, 38, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.footer-close-btn:hover {
+  background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.45);
+}
+
+/* Transition for Photo Change */
+.photo-fade-enter-active,
+.photo-fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.photo-fade-enter-from,
+.photo-fade-leave-to {
+  opacity: 0;
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+  .events-cards-grid {
     grid-template-columns: 1fr;
   }
-  .action-banner-card {
-    padding: 20px 16px;
+
+  .filters-dropdowns-grid {
+    grid-template-columns: 1fr 1fr;
   }
-  .action-banner-btns {
+
+  .search-filter-item {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .workshops-main-card {
+    padding: 20px 16px 28px;
+  }
+
+  .two-part-switcher {
+    display: flex;
     flex-direction: column;
+    width: 100%;
+    gap: 4px;
+  }
+
+  .part-switch-btn {
+    width: 100%;
+    justify-content: space-between;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    white-space: normal;
+  }
+
+  .leader-photo-stage.tiktok-stage {
+    border-radius: 10px;
+    height: 100%;
+    flex: 1 1 auto;
+    min-height: 280px;
+  }
+
+  .tiktok-slide-inner {
+    padding: 6px;
+  }
+
+  .tiktok-floating-controls {
+    right: 8px;
+    padding: 6px 4px;
+    gap: 6px;
+  }
+
+  .tiktok-chevron-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .tiktok-floating-count {
+    font-size: 0.72rem;
+  }
+
+  .tiktok-swipe-hint {
+    bottom: 12px;
+    font-size: 0.72rem;
+    padding: 5px 12px;
+  }
+
+  .workshop-thumb-btn {
+    width: 48px;
+    height: 36px;
   }
 }
 </style>
