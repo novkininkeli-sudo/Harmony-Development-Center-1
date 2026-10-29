@@ -80,15 +80,16 @@ export const packagesData = {
       {
         "id": "mean-sambok-tae-rongiea",
         "number": "06",
-        "name": "មានសំបុកតែរងារ (Having a nest, but feeling cold.)",
-        "price": "$650 / វគ្គ",
-        "desc": "វគ្គប្រឹក្សា និងស្តារភាពកក់ក្តៅក្នុងគ្រួសារ ជួយឱ្យប្តីប្រពន្ធរកឃើញស្នាមញញឹម និងការយល់ចិត្តគ្នាឡើងវិញ។",
+        "name": "«មានសំបុក តែរងារ»",
+        "price": "ទំនាក់ទំនងសាកសួរ",
+        "desc": "«មានសំបុក តែរងារ» ជាគំនិតដែលផ្តោតលើការមានទីជម្រកដ៏កក់ក្តៅ សុវត្ថិភាព សេចក្តីស្រឡាញ់ និងការថែរក្សាគ្នាទៅវិញទៅមកក្នុងគ្រួសារ",
         "image": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=600&q=80",
         "features": [
-          "វគ្គប្រឹក្សាឯកជនសម្រាប់ស្វាមីភរិយា",
-          "ការដោះស្រាយជម្លោះ និងការយល់ដឹងពីតម្រូវការអារម្មណ៍",
-          "លំហាត់ស្តារទំនុកចិត្ត និងភាពស្និទ្ធស្នាលឡើងវិញ",
-          "ផែនការកសាងសុភមង្គលយូរអង្វែង"
+          "សំបុកនៃសេចក្តីស្រឡាញ់ — បង្កើតគ្រួសារដែលមានភាពកក់ក្តៅ និងការយកចិត្តទុកដាក់",
+          "សុវត្ថិភាព និងស្ថិរភាព — មានទីជម្រក និងបរិយាកាសដែលអាចទុកចិត្តបាន",
+          "ការរួបរួម និងសុខដុមរមនា — ជំរុញការយោគយល់ ការគោរព និងការគាំទ្រគ្នា",
+          "ការលូតលាស់ និងការអភិវឌ្ឍ — ផ្តល់ឱកាសឱ្យសមាជិកគ្រួសារអភិវឌ្ឍសមត្ថភាព និងអនាគត",
+          "ការចែករំលែក និងការថែរក្សា — បង្កើតទំនាក់ទំនងល្អតាមរយៈការចែករំលែកពេលវេលា ចំណេះដឹង និងធនធាន"
         ]
       },
       {
@@ -200,15 +201,16 @@ export const packagesData = {
       {
         "id": "mean-sambok-tae-rongiea",
         "number": "06",
-        "name": "Having a nest, but feeling cold.",
-        "price": "$650 / Course",
-        "desc": "Marital intimacy restoration and emotional reconnecting course to bring warmth back into the home.",
+        "name": "«Having a Nest, but Feeling Cold»",
+        "price": "Inquire for Details",
+        "desc": "\"Having a Nest, but Feeling Cold\" is a concept centered on having a warm, safe, loving sanctuary and mutual care within the family.",
         "image": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=600&q=80",
         "features": [
-          "Confidential couples consultation and emotional assessment",
-          "Conflict resolution and understanding emotional languages",
-          "Practical intimacy and trust rejuvenation exercises",
-          "Long-term relationship harmony maintenance roadmap"
+          "Nest of Love — Creating a warm and caring family",
+          "Safety & Stability — Providing a trustworthy sanctuary and reliable environment",
+          "Unity & Harmony — Fostering mutual understanding, respect, and support",
+          "Growth & Development — Providing opportunities for family members to develop their potential and future",
+          "Sharing & Caring — Cultivating meaningful relationships through sharing time, knowledge, and resources"
         ]
       },
       {
