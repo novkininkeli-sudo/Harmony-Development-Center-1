@@ -63,6 +63,9 @@
           v-if="isLightboxOpen" 
           class="menu-lightbox-backdrop"
           @click="closeLightbox"
+          @wheel.passive="handleWheel"
+          @touchstart.passive="handleTouchStart"
+          @touchend.passive="handleTouchEnd"
           role="dialog"
           aria-modal="true"
         >
@@ -239,28 +242,49 @@ function scrollThumbIntoView(idx) {
   }
 }
 
-// Mobile swipe support
+// Mobile swipe support (Horizontal & Vertical)
 let touchStartX = 0;
+let touchStartY = 0;
 function handleTouchStart(e) {
   touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
 }
 function handleTouchEnd(e) {
   const deltaX = e.changedTouches[0].clientX - touchStartX;
-  if (deltaX > 50) {
+  const deltaY = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(deltaY) > Math.abs(deltaX) && Math.abs(deltaY) > 40) {
+    if (deltaY < 0) {
+      nextPage();
+    } else {
+      prevPage();
+    }
+  } else if (deltaX > 50) {
     prevPage();
   } else if (deltaX < -50) {
     nextPage();
   }
 }
 
-// Keyboard navigation
+// Wheel vertical scroll support
+function handleWheel(e) {
+  if (isZoomed.value) return; // Allow natural scrolling when zoomed
+  if (Math.abs(e.deltaY) > 25) {
+    if (e.deltaY > 0) {
+      nextPage();
+    } else {
+      prevPage();
+    }
+  }
+}
+
+// Keyboard navigation (ArrowLeft, ArrowRight, ArrowUp, ArrowDown)
 function handleKeyDown(e) {
   if (!isLightboxOpen.value) return;
   if (e.key === 'Escape') {
     closeLightbox();
-  } else if (e.key === 'ArrowLeft') {
+  } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
     prevPage();
-  } else if (e.key === 'ArrowRight') {
+  } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
     nextPage();
   }
 }

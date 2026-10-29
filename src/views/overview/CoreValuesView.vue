@@ -583,6 +583,8 @@ const openModal = (item) => {
   justify-content: center;
   z-index: 9999;
   padding: 20px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .modal-content-wrapper {
@@ -592,7 +594,10 @@ const openModal = (item) => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  margin: auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .modal-full-img {

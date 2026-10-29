@@ -52,65 +52,94 @@
         </button>
       </header>
     </template>
-    <div 
-      class="leader-modal-content"
-      @touchstart.passive="handleTouchStart"
-      @touchend.passive="handleTouchEnd"
-    >
-      <!-- Main Photo Frame with Chevrons (Identical to Structure LeaderPhotoModal) -->
-      <div class="leader-photo-stage">
-        <!-- Prev Button -->
-        <button
-          v-if="totalCouples > 1 || currentGallery.length > 1"
-          type="button"
-          class="stage-chevron-btn stage-chevron-prev"
-          @click="goPrev"
-          :title="lang === 'km' ? 'រូបភាពមុន' : 'Previous'"
-          aria-label="Previous"
+
+    <div class="leader-modal-content">
+      <!-- Main Photo Stage with Vertical TikTok-Style Snapping Feed -->
+      <div class="leader-photo-stage tiktok-stage">
+        <!-- TikTok Scroll Feed (Vertical Snap Scroll) -->
+        <div 
+          ref="tiktokFeedRef"
+          class="tiktok-scroll-feed"
+          @scroll.passive="onFeedScroll"
+          tabindex="0"
+          @keydown="handleFeedKeyDown"
         >
-          <ChevronLeft :size="22" />
-        </button>
+          <div 
+            v-for="(imgSrc, pIdx) in currentGallery" 
+            :key="`${currentIndex}-${pIdx}`"
+            :ref="el => setSlideRef(el, pIdx)"
+            class="tiktok-photo-slide"
+            :class="{ 'is-active': pIdx === photoIndex }"
+          >
+            <div class="tiktok-slide-inner">
+              <img 
+                :src="imgSrc" 
+                :alt="coupleTitle" 
+                class="leader-large-photo tiktok-photo-img"
+                loading="lazy"
+                @error="onImageError"
+              />
+            </div>
 
-        <!-- Main Photo -->
-        <div class="photo-viewport">
-          <Transition name="photo-fade" mode="out-in">
-            <img 
-              :key="currentImageSrc"
-              :src="currentImageSrc" 
-              :alt="coupleTitle" 
-              class="leader-large-photo"
-            />
-          </Transition>
+            <!-- Quote Indicator Banner when viewing a dictionary quote -->
+            <div v-if="isQuoteImage(imgSrc)" class="modal-quote-pill">
+              <BookOpen :size="13" />
+              <span>{{ lang === 'km' ? 'ពាក្យស្លោកគូព្រេងព្រឹទ្ធផ្លូវការ' : 'Official KouPrenGPret Motto' }}</span>
+            </div>
 
-          <!-- Quote Indicator Banner when viewing a dictionary quote -->
-          <div v-if="isQuoteImage(currentImageSrc)" class="modal-quote-pill">
-            <BookOpen :size="13" />
-            <span>{{ lang === 'km' ? 'ពាក្យស្លោកគូព្រេងព្រឹទ្ធផ្លូវការ' : 'Official KouPrenGPret Motto' }}</span>
+            <!-- Slide Badge (TikTok Style) -->
+            <div class="tiktok-slide-badge">
+              <span class="tiktok-index-pill">{{ pIdx + 1 }} / {{ currentGallery.length }}</span>
+            </div>
           </div>
         </div>
 
-        <!-- Next Button -->
-        <button
-          v-if="totalCouples > 1 || currentGallery.length > 1"
-          type="button"
-          class="stage-chevron-btn stage-chevron-next"
-          @click="goNext"
-          :title="lang === 'km' ? 'រូបភាពបន្ទាប់' : 'Next'"
-          aria-label="Next"
-        >
-          <ChevronRight :size="22" />
-        </button>
+        <!-- TikTok Floating Vertical Controls (Right Side) -->
+        <div v-if="currentGallery.length > 1 || totalCouples > 1" class="tiktok-floating-controls">
+          <button
+            type="button"
+            class="tiktok-chevron-btn"
+            @click="goPrevSlide"
+            :title="photoIndex > 0 ? (lang === 'km' ? 'រូបមុន (អូសចុះក្រោម)' : 'Previous photo') : (lang === 'km' ? 'គូមុន' : 'Previous couple')"
+            aria-label="Previous"
+          >
+            <ChevronUp :size="20" />
+          </button>
+
+          <span class="tiktok-floating-count">
+            {{ photoIndex + 1 }}<small>/{{ currentGallery.length }}</small>
+          </span>
+
+          <button
+            type="button"
+            class="tiktok-chevron-btn"
+            @click="goNextSlide"
+            :title="photoIndex < currentGallery.length - 1 ? (lang === 'km' ? 'រូបបន្ទាប់ (អូសឡើងលើ)' : 'Next photo') : (lang === 'km' ? 'គូបន្ទាប់' : 'Next couple')"
+            aria-label="Next"
+          >
+            <ChevronDown :size="20" />
+          </button>
+        </div>
+
+        <!-- TikTok Hint (Animated Pill showing swipe hint) -->
+        <Transition name="fade-hint">
+          <div v-if="showSwipeHint" class="tiktok-swipe-hint">
+            <span class="hint-arrows-anim">↕</span>
+            <span>{{ lang === 'km' ? 'អូសឡើងលើ/ចុះក្រោម ដូច TikTok' : 'Scroll vertically like TikTok' }}</span>
+          </div>
+        </Transition>
       </div>
 
       <!-- Multiple Photos Thumbnails (if this couple has more than 1 photo) -->
-      <div v-if="currentGallery.length > 1" class="couple-thumbs-strip">
+      <div v-if="currentGallery.length > 1" ref="thumbsStripRef" class="couple-thumbs-strip">
         <button
           v-for="(imgSrc, idx) in currentGallery"
           :key="idx"
+          :ref="el => setThumbRef(el, idx)"
           type="button"
           class="couple-thumb-btn"
           :class="{ active: idx === photoIndex, 'is-quote-thumb': isQuoteImage(imgSrc) }"
-          @click="photoIndex = idx"
+          @click="scrollToPhoto(idx)"
           :title="isQuoteImage(imgSrc) ? (lang === 'km' ? 'ពាក្យស្លោក' : 'Motto Quote') : (lang === 'km' ? 'រូបភាពទី ' + (idx + 1) : 'Photo ' + (idx + 1))"
         >
           <img :src="imgSrc" alt="Thumbnail" />
@@ -153,7 +182,7 @@
       </div>
     </div>
 
-    <!-- Modal Footer Controls (Identical to Structure LeaderPhotoModal) -->
+    <!-- Modal Footer Controls -->
     <template #footer>
       <div class="modal-footer-nav">
         <div class="nav-controls-left">
@@ -164,8 +193,8 @@
             @click="goPrevCouple"
             :title="lang === 'km' ? 'គូមុន' : 'Previous Couple'"
           >
-            <ChevronLeft :size="16" />
-            <span>{{ lang === 'km' ? 'ថយក្រោយ' : 'Previous' }}</span>
+            <ChevronUp :size="16" />
+            <span>{{ lang === 'km' ? 'គូមុន' : 'Previous' }}</span>
           </button>
           <button 
             v-if="totalCouples > 1"
@@ -174,13 +203,13 @@
             @click="goNextCouple"
             :title="lang === 'km' ? 'គូបន្ទាប់' : 'Next Couple'"
           >
-            <span>{{ lang === 'km' ? 'បន្ទាប់' : 'Next' }}</span>
-            <ChevronRight :size="16" />
+            <span>{{ lang === 'km' ? 'គូបន្ទាប់' : 'Next' }}</span>
+            <ChevronDown :size="16" />
           </button>
         </div>
 
         <button 
-          type="button"
+          type="button" 
           class="footer-close-btn"
           @click="handleClose"
         >
@@ -192,11 +221,11 @@
 </template>
 
 <script setup>
-import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue';
+import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import { useCoupleAudio } from '../../composables/useCoupleAudio';
 import BaseModal from './BaseModal.vue';
-import { ChevronLeft, ChevronRight, Heart, X, Volume2, Play, Pause, BookOpen } from 'lucide-vue-next';
+import { ChevronUp, ChevronDown, Heart, X, Volume2, Play, Pause, BookOpen } from 'lucide-vue-next';
 import { getCouplePrimaryImage, getCoupleGalleryImages } from '../../assets/images/kou-prengpret/index.js';
 
 function isQuoteImage(src) {
@@ -255,31 +284,30 @@ const { lang } = useLanguage();
 
 const currentIndex = ref(props.initialIndex);
 const photoIndex = ref(0);
+const tiktokFeedRef = ref(null);
+const thumbsStripRef = ref(null);
+const slideRefs = ref([]);
+const thumbRefs = ref([]);
+const showSwipeHint = ref(true);
 
-watch(() => props.initialIndex, (newIdx) => {
-  currentIndex.value = newIdx;
-  photoIndex.value = 0;
-  if (currentCouple.value && !currentCouple.value.noAudio) {
-    updateActiveCouple(currentCouple.value);
-  }
-});
+let isProgrammaticScroll = false;
+let scrollDebounceTimer = null;
 
-watch(() => props.isOpen, (open) => {
-  if (open) {
-    currentIndex.value = props.initialIndex;
-    photoIndex.value = 0;
-    if (currentCouple.value && !currentCouple.value.noAudio) {
-      play(currentCouple.value);
-    }
-    if (typeof window !== 'undefined') {
-      window.addEventListener('keydown', handleKeyDown);
-    }
-  } else {
-    if (typeof window !== 'undefined') {
-      window.removeEventListener('keydown', handleKeyDown);
-    }
+function setSlideRef(el, idx) {
+  if (el) {
+    slideRefs.value[idx] = el;
   }
-});
+}
+
+function setThumbRef(el, idx) {
+  if (el) {
+    thumbRefs.value[idx] = el;
+  }
+}
+
+function onImageError(e) {
+  e.target.style.display = 'none';
+}
 
 const totalCouples = computed(() => props.couples.length);
 const currentCouple = computed(() => props.couples[currentIndex.value] || {});
@@ -303,20 +331,7 @@ const currentGallery = computed(() => {
   return currentCouple.value.image ? [currentCouple.value.image] : [];
 });
 
-const currentImageSrc = computed(() => {
-  if (currentGallery.value.length > 0 && currentGallery.value[photoIndex.value]) {
-    return currentGallery.value[photoIndex.value];
-  }
-  if (typeof props.primaryResolver === 'function' && currentCouple.value?.number !== undefined) {
-    return props.primaryResolver(currentCouple.value.number);
-  }
-  if (currentCouple.value && currentCouple.value.number !== undefined && currentCouple.value.number !== null) {
-    return getCouplePrimaryImage(currentCouple.value.number);
-  }
-  return currentCouple.value?.image || '';
-});
-
-// Title with ONLY Husband & Wife names
+// Title with Husband & Wife names
 const coupleTitle = computed(() => {
   const c = currentCouple.value;
   if (!c || !c.husband) return '';
@@ -349,15 +364,60 @@ const coupleBadge = computed(() => {
   return `${actualIndex} / ${actualTotal}`;
 });
 
-const handleClose = () => {
-  emit('close');
-};
+function scrollToPhoto(idx, smooth = true) {
+  if (idx < 0 || idx >= currentGallery.value.length) return;
+  photoIndex.value = idx;
+  showSwipeHint.value = false;
+
+  if (tiktokFeedRef.value) {
+    isProgrammaticScroll = true;
+    const slideHeight = tiktokFeedRef.value.clientHeight;
+    tiktokFeedRef.value.scrollTo({
+      top: idx * slideHeight,
+      behavior: smooth ? 'smooth' : 'auto'
+    });
+    clearTimeout(scrollDebounceTimer);
+    scrollDebounceTimer = setTimeout(() => {
+      isProgrammaticScroll = false;
+    }, 450);
+  }
+  scrollActiveThumbIntoView(idx);
+}
+
+function scrollActiveThumbIntoView(idx) {
+  nextTick(() => {
+    const thumbEl = thumbRefs.value[idx];
+    if (thumbEl && typeof thumbEl.scrollIntoView === 'function') {
+      thumbEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  });
+}
+
+function onFeedScroll() {
+  if (isProgrammaticScroll || !tiktokFeedRef.value) return;
+  if (showSwipeHint.value) {
+    showSwipeHint.value = false;
+  }
+
+  const container = tiktokFeedRef.value;
+  const slideHeight = container.clientHeight;
+  if (!slideHeight) return;
+
+  const newIndex = Math.round(container.scrollTop / slideHeight);
+  if (newIndex >= 0 && newIndex < currentGallery.value.length && newIndex !== photoIndex.value) {
+    photoIndex.value = newIndex;
+    scrollActiveThumbIntoView(newIndex);
+  }
+}
 
 const goPrevCouple = () => {
   if (totalCouples.value <= 1) return;
   currentIndex.value = (currentIndex.value - 1 + totalCouples.value) % totalCouples.value;
   photoIndex.value = 0;
   emit('change', currentIndex.value);
+  nextTick(() => {
+    scrollToPhoto(0, false);
+  });
   if (currentCouple.value && !currentCouple.value.noAudio) {
     if (isPlaying.value && !userPaused.value) {
       play(currentCouple.value);
@@ -372,6 +432,9 @@ const goNextCouple = () => {
   currentIndex.value = (currentIndex.value + 1) % totalCouples.value;
   photoIndex.value = 0;
   emit('change', currentIndex.value);
+  nextTick(() => {
+    scrollToPhoto(0, false);
+  });
   if (currentCouple.value && !currentCouple.value.noAudio) {
     if (isPlaying.value && !userPaused.value) {
       play(currentCouple.value);
@@ -381,66 +444,94 @@ const goNextCouple = () => {
   }
 };
 
-// Stage chevron navigation (cycles photos first if multiple photos exist, otherwise cycles couple)
-const goPrev = () => {
-  if (currentGallery.value.length > 1) {
-    if (photoIndex.value > 0) {
-      photoIndex.value--;
-      return;
-    }
+const goPrevSlide = () => {
+  if (photoIndex.value > 0) {
+    scrollToPhoto(photoIndex.value - 1);
+  } else {
+    goPrevCouple();
   }
-  goPrevCouple();
 };
 
-const goNext = () => {
-  if (currentGallery.value.length > 1) {
-    if (photoIndex.value < currentGallery.value.length - 1) {
-      photoIndex.value++;
-      return;
-    }
+const goNextSlide = () => {
+  if (photoIndex.value < currentGallery.value.length - 1) {
+    scrollToPhoto(photoIndex.value + 1);
+  } else {
+    goNextCouple();
   }
-  goNextCouple();
 };
+
+function handleFeedKeyDown(e) {
+  if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+    e.preventDefault();
+    goNextSlide();
+  } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+    e.preventDefault();
+    goPrevSlide();
+  }
+}
 
 const handleKeyDown = (e) => {
   if (!props.isOpen) return;
-  if (e.key === 'ArrowLeft') {
-    goPrev();
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    goNextSlide();
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    goPrevSlide();
   } else if (e.key === 'ArrowRight') {
-    goNext();
+    e.preventDefault();
+    goNextCouple();
+  } else if (e.key === 'ArrowLeft') {
+    e.preventDefault();
+    goPrevCouple();
   }
 };
 
-// Touch gestures
-let touchStartX = 0;
-let touchStartY = 0;
-
-const handleTouchStart = (e) => {
-  if (e.touches && e.touches.length > 0) {
-    touchStartX = e.touches[0].clientX;
-    touchStartY = e.touches[0].clientY;
-  }
+const handleClose = () => {
+  emit('close');
 };
 
-const handleTouchEnd = (e) => {
-  if (!e.changedTouches || e.changedTouches.length === 0) return;
-  const touchEndX = e.changedTouches[0].clientX;
-  const touchEndY = e.changedTouches[0].clientY;
-  const diffX = touchEndX - touchStartX;
-  const diffY = touchEndY - touchStartY;
+watch(() => props.initialIndex, (newIdx) => {
+  currentIndex.value = newIdx;
+  photoIndex.value = 0;
+  if (currentCouple.value && !currentCouple.value.noAudio) {
+    updateActiveCouple(currentCouple.value);
+  }
+  if (props.isOpen) {
+    nextTick(() => scrollToPhoto(0, false));
+  }
+});
 
-  if (Math.abs(diffX) > 50 && Math.abs(diffX) > Math.abs(diffY)) {
-    if (diffX > 0) {
-      goPrev();
-    } else {
-      goNext();
+watch(() => props.isOpen, (open) => {
+  if (open) {
+    currentIndex.value = props.initialIndex;
+    photoIndex.value = 0;
+    showSwipeHint.value = true;
+    setTimeout(() => {
+      showSwipeHint.value = false;
+    }, 4000);
+    if (currentCouple.value && !currentCouple.value.noAudio) {
+      play(currentCouple.value);
+    }
+    nextTick(() => {
+      scrollToPhoto(0, false);
+    });
+    if (typeof window !== 'undefined') {
+      window.addEventListener('keydown', handleKeyDown);
+    }
+  } else {
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('keydown', handleKeyDown);
     }
   }
-};
+});
 
 onMounted(() => {
-  if (props.isOpen && typeof window !== 'undefined') {
-    window.addEventListener('keydown', handleKeyDown);
+  if (props.isOpen) {
+    nextTick(() => scrollToPhoto(0, false));
+    if (typeof window !== 'undefined') {
+      window.addEventListener('keydown', handleKeyDown);
+    }
   }
 });
 
@@ -586,11 +677,12 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 4px 4px 6px 4px;
+  margin: 4px 4px 2px 4px;
   padding: 8px 14px;
   background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
   border: 1px solid #e2e8f0;
   border-radius: 12px;
+  flex-shrink: 0;
 }
 .modal-audio-circle-play {
   width: 32px;
@@ -668,85 +760,229 @@ onBeforeUnmount(() => {
 .leader-modal-content {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   height: 100%;
   overflow: hidden;
-  padding: 0 20px;
 }
 
-/* Stage & Photo (Exact match to Structure LeaderPhotoModal) */
-.leader-photo-stage {
+/* Stage & Photo (TikTok-Style Vertical Reel Stage) */
+.leader-photo-stage.tiktok-stage {
   position: relative;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255, 255, 255, 0.45);
-  backdrop-filter: blur(18px) saturate(180%);
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.75);
+  flex-direction: column;
+  background: #09121f;
   border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 8px 24px rgba(4, 28, 51, 0.06), inset 0 1px 2px rgba(255, 255, 255, 0.85);
+  box-shadow: 0 12px 36px rgba(4, 28, 51, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.1);
   flex: 1 1 auto;
   min-height: 0;
+  height: calc(84vh - 170px);
 }
 
-.photo-viewport {
+/* TikTok Scroll Feed Container (Vertical Snap Scroll) */
+.tiktok-scroll-feed {
   width: 100%;
-  max-height: calc(88vh - 130px);
+  height: 100%;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: none;
+  outline: none;
+}
+
+.tiktok-scroll-feed::-webkit-scrollbar {
+  display: none;
+}
+
+/* Individual Fullscreen Snap Slide */
+.tiktok-photo-slide {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  max-height: 100%;
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at center, rgba(30, 41, 59, 0.5) 0%, rgba(9, 18, 31, 0.98) 100%);
+}
+
+.tiktok-slide-inner {
+  width: 100%;
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: transparent;
+  padding: 12px;
 }
 
-.leader-large-photo {
+.tiktok-photo-img {
   max-width: 100%;
-  max-height: calc(88vh - 130px);
+  max-height: 100%;
   width: auto;
   height: auto;
   object-fit: contain;
   display: block;
   border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
-/* Chevron Navigation Buttons */
-.stage-chevron-btn {
+.modal-quote-pill {
   position: absolute;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: rgba(184, 134, 11, 0.92);
+  color: #ffffff;
+  border-radius: 20px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 4;
+}
+
+/* Slide Badge (TikTok Style) */
+.tiktok-slide-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.tiktok-index-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #f7d57f;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* TikTok Floating Controls (Right Side) */
+.tiktok-floating-controls {
+  position: absolute;
+  right: 14px;
   top: 50%;
   transform: translateY(-50%);
-  width: 44px;
-  height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  z-index: 10;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 6px;
+  border-radius: 30px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.tiktok-chevron-btn {
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(15, 23, 42, 0.55);
-  backdrop-filter: blur(12px) saturate(170%);
-  -webkit-backdrop-filter: blur(12px) saturate(170%);
+  background: rgba(255, 255, 255, 0.12);
   color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all var(--transition-fast);
-  z-index: 5;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition: all 0.2s ease;
 }
 
-.stage-chevron-btn:hover {
+.tiktok-chevron-btn:hover {
   background: var(--accent-gold);
   color: var(--primary-dark);
   border-color: var(--accent-gold);
-  transform: translateY(-50%) scale(1.08);
-  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.45);
+  transform: scale(1.1);
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.45);
 }
 
-.stage-chevron-prev {
-  left: 14px;
+.tiktok-floating-count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #ffffff;
+  padding: 2px 4px;
+  text-align: center;
 }
 
-.stage-chevron-next {
-  right: 14px;
+.tiktok-floating-count small {
+  font-size: 0.68rem;
+  color: #cbd5e1;
+  font-weight: 400;
+}
+
+/* TikTok Swipe Hint */
+.tiktok-swipe-hint {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  color: #f7d57f;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 20px;
+  z-index: 12;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+  animation: bounceVertical 2s infinite ease-in-out;
+}
+
+.hint-arrows-anim {
+  font-size: 1rem;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+@keyframes bounceVertical {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-6px);
+  }
+}
+
+.fade-hint-enter-active,
+.fade-hint-leave-active {
+  transition: opacity 0.3s ease;
+}
+.fade-hint-enter-from,
+.fade-hint-leave-to {
+  opacity: 0;
 }
 
 /* Thumbs strip for couples with multiple photos */
@@ -756,6 +992,7 @@ onBeforeUnmount(() => {
   justify-content: center;
   overflow-x: auto;
   padding: 4px 0 2px 0;
+  flex-shrink: 0;
 }
 
 .couple-thumb-btn {
@@ -800,32 +1037,10 @@ onBeforeUnmount(() => {
   font-size: 0.6rem;
   font-weight: 700;
   text-align: center;
-  padding: 1px 2px;
-  line-height: 1.1;
-  letter-spacing: 0.02em;
+  padding: 1px 0;
 }
 
-.modal-quote-pill {
-  position: absolute;
-  top: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.35rem 0.85rem;
-  background: rgba(15, 23, 42, 0.8);
-  backdrop-filter: blur(8px);
-  color: #f1c40f;
-  border: 1px solid rgba(241, 196, 15, 0.35);
-  border-radius: 9999px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  z-index: 5;
-}
-
-/* Footer Navigation (Exact match to Structure LeaderPhotoModal) */
+/* Footer Navigation */
 .modal-footer-nav {
   display: flex;
   align-items: center;
@@ -890,35 +1105,37 @@ onBeforeUnmount(() => {
   box-shadow: 0 6px 20px rgba(220, 38, 38, 0.45);
 }
 
-/* Transition for Photo Change */
-.photo-fade-enter-active,
-.photo-fade-leave-active {
-  transition: opacity 0.2s ease;
-}
-
-.photo-fade-enter-from,
-.photo-fade-leave-to {
-  opacity: 0;
-}
-
 @media (max-width: 640px) {
   .leader-modal-content {
-    padding: 0 4px;
-    gap: 8px;
+    gap: 6px;
   }
-  .leader-photo-stage {
+  .leader-photo-stage.tiktok-stage {
     border-radius: 10px;
-  }
-  .photo-viewport {
-    max-height: 100%;
     height: 100%;
+    flex: 1 1 auto;
+    min-height: 260px;
   }
-  .leader-large-photo {
-    max-height: 100%;
-    width: 100%;
-    object-fit: contain;
+  .tiktok-slide-inner {
+    padding: 6px;
   }
-  .stage-chevron-btn {
+  .tiktok-floating-controls {
+    right: 8px;
+    padding: 6px 4px;
+    gap: 6px;
+  }
+  .tiktok-chevron-btn {
+    width: 32px;
+    height: 32px;
+  }
+  .tiktok-floating-count {
+    font-size: 0.72rem;
+  }
+  .tiktok-swipe-hint {
+    bottom: 12px;
+    font-size: 0.72rem;
+    padding: 5px 12px;
+  }
+  .couple-thumb-btn {
     width: 38px;
     height: 38px;
   }
