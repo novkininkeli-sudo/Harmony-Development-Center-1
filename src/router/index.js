@@ -250,6 +250,12 @@ const routes = [
     component: () => import("../views/restaurant-cafe/CCMartView.vue"),
   },
   {
+    path: "/facilities/restaurant-cafe/malisrout",
+    alias: ["/facilities/restaurant-cafe/malis-rout", "/facilities/malisrout"],
+    name: "FacilityMalisrout",
+    component: () => import("../views/restaurant-cafe/MalisroutView.vue"),
+  },
+  {
     path: "/facilities/meeting-hall",
     name: "FacilityMeetingHall",
     component: () => import("../views/facilities/MeetingHallView.vue"),
@@ -518,6 +524,7 @@ const routeTitles = {
   FacilityKompingPouyKrom: 'Komping Pouy Krom Restaurant | HDC',
   FacilityTileanBokleak: 'Tilean Bokleak Grounds | HDC',
   FacilityCCMart: 'C&C Mart | HDC',
+  FacilityMalisrout: 'Malisrout ម្លិះរួត | HDC',
   FacilityMeetingHall: 'Meeting Hall | HDC',
   FacilityRecordingStudios: 'Recording Studios | HDC',
   Accommodation: 'Accommodation | HDC',

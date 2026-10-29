@@ -118,19 +118,19 @@
             <transition name="accordion">
               <div v-show="openSections.services" class="nav-group-items">
                 <router-link to="/services/coaching-counselling" class="acc-sub-link">
-                  <span>{{ lang === 'km' ? '១. ការប្រឹក្សា និងការណែនាំអភិវឌ្ឍជីវិត' : '1. Coaching & Counselling' }}</span>
+                  <span>{{ lang === 'km' ? 'ការប្រឹក្សា និងការណែនាំអភិវឌ្ឍជីវិត' : 'Coaching & Counselling' }}</span>
                 </router-link>
                 <router-link to="/services/capacity-building" class="acc-sub-link">
-                  <span>{{ lang === 'km' ? '២. ការកសាងសមត្ថភាព និងការអប់រំ' : '2. Capacity Building & Education' }}</span>
+                  <span>{{ lang === 'km' ? 'ការកសាងសមត្ថភាព និងការអប់រំ' : 'Capacity Building & Education' }}</span>
                 </router-link>
                 <router-link to="/services/matchmaking" class="acc-sub-link">
-                  <span>{{ lang === 'km' ? '៣. ការផ្គូផ្គងគូជីវិត និងការត្រៀមខ្លួនសម្រាប់ទំនាក់ទំនង' : '3. Matchmaking & Relationship Preparation' }}</span>
+                  <span>{{ lang === 'km' ? 'ការផ្គូផ្គងគូជីវិត និងការត្រៀមខ្លួនសម្រាប់ទំនាក់ទំនង' : 'Matchmaking & Relationship Preparation' }}</span>
                 </router-link>
                 <router-link to="/services/recruitment" class="acc-sub-link">
-                  <span>{{ lang === 'km' ? '៤. ការជ្រើសរើសបុគ្គលិក និងការអភិវឌ្ឍទេពកោសល្យ' : '4. Recruitment & Talent Development' }}</span>
+                  <span>{{ lang === 'km' ? 'ការជ្រើសរើសបុគ្គលិក និងការអភិវឌ្ឍទេពកោសល្យ' : 'Recruitment & Talent Development' }}</span>
                 </router-link>
                 <router-link to="/services/networking-events" class="acc-sub-link">
-                  <span>{{ lang === 'km' ? '៥. បណ្តាញទំនាក់ទំនង និងការរៀបចំព្រឹត្តិការណ៍' : '5. Networking & Events' }}</span>
+                  <span>{{ lang === 'km' ? 'បណ្តាញទំនាក់ទំនង និងការរៀបចំព្រឹត្តិការណ៍' : 'Networking & Events' }}</span>
                 </router-link>
               </div>
             </transition>
@@ -192,9 +192,47 @@
                 <router-link to="/facilities/restaurant-cafe/the-shore-cafe" class="acc-sub-link">
                   <span>{{ lang === 'km' ? 'ហាងកាហ្វេឌឺហ្សរ' : 'The Shore Café' }}</span>
                 </router-link>
-                <router-link to="/facilities/restaurant-cafe/lotus-pond" class="acc-sub-link">
-                  <span>{{ lang === 'km' ? 'ភោជនីយដ្ឋានស្រះឈូក' : 'The Lotus Pond Restaurant' }}</span>
-                </router-link>
+                <!-- The Lotus Pond Restaurant (Parent with Collapse) -->
+                <div class="nested-sub-section">
+                  <div 
+                    class="nested-sub-header-wrap" 
+                    :class="{ 'is-open': openSections.lotusPond, 'is-active': isSectionActive('lotusPond') }"
+                  >
+                    <router-link 
+                      to="/facilities/restaurant-cafe/lotus-pond" 
+                      class="nested-sub-header-link"
+                      @click="openSections.lotusPond = true"
+                    >
+                      <span class="nested-title-text">{{ lang === 'km' ? 'ភោជនីយដ្ឋានស្រះឈូក' : 'The Lotus Pond Restaurant' }}</span>
+                    </router-link>
+                    <button 
+                      type="button" 
+                      class="nested-chevron-toggle" 
+                      @click.stop="toggleSection('lotusPond')"
+                      :aria-expanded="openSections.lotusPond"
+                      :title="lang === 'km' ? 'ពង្រីក/បង្រួម' : 'Toggle submenu'"
+                    >
+                      <ChevronDown size="12" class="nested-chevron" :class="{ 'rotated': openSections.lotusPond }" />
+                    </button>
+                  </div>
+                  <transition name="accordion">
+                    <div v-show="openSections.lotusPond" class="nested-group-items">
+                      <router-link 
+                        to="/facilities/restaurant-cafe/cc-mart" 
+                        :class="['acc-nested-link', { active: $route.path === '/facilities/restaurant-cafe/cc-mart' }]"
+                      >
+                        <span>{{ lang === 'km' ? 'ម៉ាត C&C' : 'C&C Mart' }}</span>
+                      </router-link>
+                      <router-link 
+                        to="/facilities/restaurant-cafe/malisrout" 
+                        :class="['acc-nested-link', { active: $route.path === '/facilities/restaurant-cafe/malisrout' }]"
+                      >
+                        <span>{{ lang === 'km' ? 'ម្លិះរួត' : 'Malisrout' }}</span>
+                      </router-link>
+                      
+                    </div>
+                  </transition>
+                </div>
                 <router-link to="/facilities/restaurant-cafe/komping-pouy-ler" class="acc-sub-link">
                   <span>{{ lang === 'km' ? 'ភោជនីយដ្ឋានកំពីងពួយលើ' : 'Komping Pouy Ler' }}</span>
                 </router-link>
@@ -203,9 +241,6 @@
                 </router-link>
                 <router-link to="/facilities/restaurant-cafe/tilean-bokleak" class="acc-sub-link">
                   <span>{{ lang === 'km' ? 'ទីលានបុកល័ក្ខ' : 'Tilean Bokleak' }}</span>
-                </router-link>
-                <router-link to="/facilities/restaurant-cafe/cc-mart" class="acc-sub-link">
-                  <span>{{ lang === 'km' ? 'ម៉ាត C&C' : 'C&C Mart' }}</span>
                 </router-link>
                 <router-link to="/facilities/meeting-hall" class="acc-sub-link">
                   <span>{{ lang === 'km' ? 'សាលប្រជុំ' : 'Meeting Hall' }}</span>
@@ -556,6 +591,10 @@ const isSectionActive = (sectionKey) => {
       return path.startsWith('/facilities');
     case 'restaurantCafe':
       return path.startsWith('/facilities/restaurant-cafe');
+    case 'lotusPond':
+      return path.startsWith('/facilities/restaurant-cafe/lotus-pond') ||
+             path.startsWith('/facilities/restaurant-cafe/cc-mart') ||
+             path.startsWith('/facilities/restaurant-cafe/malisrout');
     case 'accommodation':
       return path.startsWith('/accommodation');
     case 'packages':
@@ -584,6 +623,7 @@ const openSections = ref({
   recognition: isSectionActive('recognition'),
   facilities: isSectionActive('facilities'),
   restaurantCafe: isSectionActive('restaurantCafe'),
+  lotusPond: isSectionActive('lotusPond'),
   accommodation: isSectionActive('accommodation'),
   packages: isSectionActive('packages'),
   transformingLives: isSectionActive('transformingLives'),
@@ -611,6 +651,13 @@ const updateActiveSectionFromRoute = () => {
     openSections.value.facilities = true;
     if (path.startsWith('/facilities/restaurant-cafe')) {
       openSections.value.restaurantCafe = true;
+      if (
+        path.startsWith('/facilities/restaurant-cafe/lotus-pond') ||
+        path.startsWith('/facilities/restaurant-cafe/cc-mart') ||
+        path.startsWith('/facilities/restaurant-cafe/malisrout')
+      ) {
+        openSections.value.lotusPond = true;
+      }
     }
   }
   if (path.startsWith('/accommodation')) openSections.value.accommodation = true;
@@ -916,6 +963,77 @@ const isHashActive = (path, hash) => {
 
 .nested-sub-header.is-active {
   color: var(--accent-red);
+}
+
+.nested-sub-header-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 4px;
+  position: relative;
+  transition: all 0.15s ease;
+}
+
+.nested-sub-header-wrap::before {
+  content: "•";
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+.nested-sub-header-wrap:hover {
+  background: #f1f5f9;
+}
+
+.nested-sub-header-wrap.is-open {
+  background: #f8fafc;
+}
+
+.nested-sub-header-link {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 4px 7px 16px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #475569;
+  text-decoration: none;
+  transition: color 0.15s ease;
+  display: flex;
+  align-items: center;
+}
+
+.nested-sub-header-link:hover {
+  color: var(--primary-blue, #002d5c);
+}
+
+.nested-sub-header-wrap.is-active .nested-sub-header-link,
+.nested-sub-header-link.router-link-exact-active {
+  color: var(--accent-red);
+  font-weight: 700;
+}
+
+.nested-sub-header-wrap.is-active::before {
+  color: var(--accent-red);
+}
+
+.nested-chevron-toggle {
+  background: transparent;
+  border: none;
+  padding: 7px 10px 7px 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.nested-chevron-toggle:hover {
+  background: rgba(0, 0, 0, 0.04);
 }
 
 .nested-sub-header.is-active::before {

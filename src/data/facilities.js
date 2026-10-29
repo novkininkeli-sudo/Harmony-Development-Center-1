@@ -32,7 +32,7 @@ export const facilitiesData = {
         "nameKh": "ភោជនីយដ្ឋាន និងហាងកាហ្វេ",
         "image": restaurantThumb,
         "route": "/facilities/restaurant-cafe",
-        "desc": "ហាងកាហ្វេឌឺហ្សរ ភោជនីយដ្ឋានស្រះឈូក កំពីងពួយលើ-ក្រោម ទីលានបុកល័ក្ខ និងម៉ាត C&C។"
+        "desc": "ហាងកាហ្វេឌឺហ្សរ ភោជនីយដ្ឋានស្រះឈូក (ម៉ាត C&C, ម្លិះរួត) កំពីងពួយលើ-ក្រោម និងទីលានបុកល័ក្ខ។"
       },
       {
         "id": 4,
@@ -86,7 +86,7 @@ export const facilitiesData = {
         "nameKh": "ភោជនីយដ្ឋាន និងហាងកាហ្វេ",
         "image": restaurantThumb,
         "route": "/facilities/restaurant-cafe",
-        "desc": "The Shore Café, The Lotus Pond, Komping Pouy pavilions, Tilean Bokleak, and C&C Mart."
+        "desc": "The Shore Café, The Lotus Pond (C&C Mart, Malisrout), Komping Pouy pavilions, and Tilean Bokleak."
       },
       {
         "id": 4,
