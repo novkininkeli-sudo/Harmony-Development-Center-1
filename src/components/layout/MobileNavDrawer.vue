@@ -276,20 +276,38 @@
                           >
                             <span>{{ lang === 'km' ? 'ភោជនីយដ្ឋាន' : 'Restaurant' }}</span>
                           </router-link>
-                          <router-link 
-                            to="/facilities/restaurant-cafe/cc-mart" 
-                            :class="['acc-nested-link', { active: $route.path === '/facilities/restaurant-cafe/cc-mart' }]"
-                            @click="onNavClick"
-                          >
-                            <span>{{ lang === 'km' ? 'ម៉ាត C&C' : 'C&C Mart' }}</span>
-                          </router-link>
-                          <router-link 
-                            to="/facilities/restaurant-cafe/malisrout" 
-                            :class="['acc-nested-link', { active: $route.path === '/facilities/restaurant-cafe/malisrout' }]"
-                            @click="onNavClick"
-                          >
-                            <span>{{ lang === 'km' ? 'រំដួល ម្លិះរួត' : 'Rumdoul Malis Rout' }}</span>
-                          </router-link>
+
+                          <!-- Retail (Text toggle containing C&C Mart and Rumdoul Malis Rout) -->
+                          <div class="deep-nested-sub-section">
+                            <button 
+                              type="button" 
+                              class="deep-nested-sub-header" 
+                              :class="{ 'is-open': isSectionOpen('lotusPondRetail'), 'is-active': isSectionActive('lotusPondRetail') }"
+                              @click="toggleSection('lotusPondRetail')"
+                              :aria-expanded="isSectionOpen('lotusPondRetail')"
+                            >
+                              <span class="deep-nested-title">{{ lang === 'km' ? 'ការលក់រាយ' : 'Retail' }}</span>
+                              <ChevronDown size="11" class="deep-nested-chevron" :class="{ 'rotated': isSectionOpen('lotusPondRetail') }" />
+                            </button>
+                            <transition name="accordion">
+                              <div v-show="isSectionOpen('lotusPondRetail')" class="deep-nested-group-items">
+                                <router-link 
+                                  to="/facilities/restaurant-cafe/cc-mart" 
+                                  :class="['acc-deep-nested-link', { active: $route.path === '/facilities/restaurant-cafe/cc-mart' }]"
+                                  @click="onNavClick"
+                                >
+                                  <span>{{ lang === 'km' ? 'ម៉ាត C&C' : 'C&C Mart' }}</span>
+                                </router-link>
+                                <router-link 
+                                  to="/facilities/restaurant-cafe/malisrout" 
+                                  :class="['acc-deep-nested-link', { active: $route.path === '/facilities/restaurant-cafe/malisrout' }]"
+                                  @click="onNavClick"
+                                >
+                                  <span>{{ lang === 'km' ? 'រំដួល ម្លិះរួត' : 'Rumdoul Malis Rout' }}</span>
+                                </router-link>
+                              </div>
+                            </transition>
+                          </div>
                         </div>
                       </transition>
                     </div>
@@ -674,6 +692,10 @@ const isSectionActive = (sectionKey) => {
       return path.startsWith('/facilities/restaurant-cafe/lotus-pond') ||
              path.startsWith('/facilities/restaurant-cafe/cc-mart') ||
              path.startsWith('/facilities/restaurant-cafe/malisrout');
+    case 'lotusPondRetail':
+    case 'retail':
+      return path.startsWith('/facilities/restaurant-cafe/cc-mart') ||
+             path.startsWith('/facilities/restaurant-cafe/malisrout');
     case 'accommodation':
       return path.startsWith('/accommodation');
     case 'packages':
@@ -700,6 +722,7 @@ const openSections = ref({
   recognition: isSectionActive('recognition'),
   facilities: isSectionActive('facilities'),
   lotusPond: isSectionActive('lotusPond'),
+  lotusPondRetail: isSectionActive('lotusPondRetail'),
   accommodation: isSectionActive('accommodation'),
   packages: isSectionActive('packages'),
   kouActivities: isSectionActive('kouActivities'),
@@ -737,6 +760,12 @@ const updateActiveSectionFromRoute = () => {
       path.startsWith('/facilities/restaurant-cafe/malisrout')
     ) {
       openSections.value.lotusPond = true;
+      if (
+        path.startsWith('/facilities/restaurant-cafe/cc-mart') ||
+        path.startsWith('/facilities/restaurant-cafe/malisrout')
+      ) {
+        openSections.value.lotusPondRetail = true;
+      }
     }
   }
   if (path.startsWith('/accommodation')) openSections.value.accommodation = true;
@@ -774,7 +803,8 @@ const matchesSection = (section) => {
     services: 'services revenue សេវាកម្ម សសរស្តម្ភសេវាកម្មសំខាន់ៗទាំង ៥ coaching counselling ប្រឹក្សា recruitment capacity building matchmaking ផ្គូផ្គង networking events បណ្តាញ',
     recognition: 'recognition ទទួលស្គាល់ national international កិច្ចសហការ ជាតិ អន្តរជាតិ collaboration',
     facilities: 'facilities ហេដ្ឋារចនាសម្ព័ន្ធ កោះស្លាកែត koh slaket pool gym swimming restaurant សាលប្រជុំ meeting cafe ស្ទូឌីយោ shore lotus pond komping pouy bokleak cc mart malisrout ម្លិះរួត recording studio twin columns ផ្ទះឈើ wellness',
-    lotusPond: 'lotus pond ស្រះឈូក cc mart ម៉ាត c&c malisrout ម្លិះរួត restaurant ភោជនីយដ្ឋាន',
+    lotusPond: 'lotus pond ស្រះឈូក cc mart ម៉ាត c&c malisrout ម្លិះរួត restaurant ភោជនីយដ្ឋាន retail ការលក់រាយ លក់រាយ',
+    lotusPondRetail: 'retail ការលក់រាយ លក់រាយ cc mart ម៉ាត c&c malisrout ម្លិះរួត',
     accommodation: 'accommodation ការស្នាក់នៅ ផ្ទះខ្មែរ ផ្ទះលង្វែក ផ្ទះឈីក ផ្ទះជប៉ុន ផ្ទះបារាំង ផ្ទះកូនកំលោះ តង់ groom tens room khmer longvek chic japanese french villa room suite',
     packages: 'packages កញ្ចប់ផលិតផល wedding micro small large macro grand mean sambok liberation អាពាហ៍ពិពាហ៍',
     kouActivities: 'kou prengpret គូព្រេងព្រឹទ្ធ សកម្មភាព activities role models គំរូ senior junior new couples ថ្មីៗ workshops training បណ្តុះបណ្តាល',
@@ -1435,6 +1465,132 @@ const matchesSection = (section) => {
   color: var(--accent-red);
   font-weight: 600;
   background: #f1f5f9;
+}
+
+/* Deep-nested Retail Sub-Accordion (Mobile) */
+.deep-nested-sub-section {
+  margin: 1px 0;
+  border-radius: 4px;
+}
+
+.deep-nested-sub-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px 6px 12px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #475569;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+  position: relative;
+  line-height: 1.45;
+}
+
+.deep-nested-sub-header::before {
+  content: "–";
+  position: absolute;
+  left: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #cbd5e1;
+}
+
+.deep-nested-sub-header:hover {
+  color: var(--accent-red);
+  background: #f8fafc;
+}
+
+.deep-nested-sub-header.is-open {
+  background: #f8fafc;
+  color: var(--primary-blue, #002d5c);
+  font-weight: 700;
+}
+
+.deep-nested-sub-header.is-active {
+  color: var(--accent-red);
+  font-weight: 600;
+}
+
+.deep-nested-sub-header.is-active::before {
+  color: var(--accent-red);
+}
+
+.deep-nested-title {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.deep-nested-chevron {
+  color: #94a3b8;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.deep-nested-chevron.rotated {
+  transform: rotate(180deg);
+  color: var(--accent-gold-dark, #a88132);
+}
+
+.deep-nested-group-items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 0 3px 8px;
+  border-left: 2px solid #e2e8f0;
+  margin-left: 10px;
+}
+
+.acc-deep-nested-link {
+  padding: 5px 8px 5px 12px;
+  font-size: 0.76rem;
+  color: #64748b;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  line-height: 1.45;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  position: relative;
+}
+
+.acc-deep-nested-link::before {
+  content: "•";
+  position: absolute;
+  left: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #cbd5e1;
+  font-size: 0.7rem;
+}
+
+.acc-deep-nested-link:hover {
+  color: var(--accent-red);
+  background: #f8fafc;
+  padding-left: 14px;
+}
+
+.acc-deep-nested-link.router-link-exact-active,
+.acc-deep-nested-link.active {
+  color: var(--accent-red);
+  font-weight: 600;
+  background: #f1f5f9;
+}
+
+.acc-deep-nested-link.router-link-exact-active::before,
+.acc-deep-nested-link.active::before {
+  color: var(--accent-red);
 }
 
 

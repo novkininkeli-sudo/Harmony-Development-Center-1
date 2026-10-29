@@ -386,18 +386,71 @@
               <h2 class="section-main-title">{{ t.packages.title }}</h2>
               <p class="section-sub-title">{{ t.packages.subtitle }}</p>
             </div>
-            <div class="packages-grid">
-              <div v-for="pkg in t.packages.list" :key="pkg.id" class="pkg-card">
-                <img :src="pkg.image" :alt="pkg.name" class="pkg-thumb" />
-                <div class="pkg-content">
-                  <span class="pkg-price">{{ pkg.price }}</span>
-                  <h4>{{ pkg.name }}</h4>
-                  <p>{{ pkg.desc }}</p>
-                  <button @click="openInquiryModal({ title: pkg.name, type: pkg.id })" class="pkg-btn">
-                    <span>{{ lang === 'km' ? 'កក់កញ្ចប់សេវា' : 'Book Package' }}</span>
-                  </button>
+
+            <!-- Quick Sub-navigation Cards -->
+            <div class="pkg-subnav-grid">
+              <router-link to="/packages/micro-wedding" class="pkg-subnav-card">
+                <HeartHandshake size="20" class="subnav-card-ico" />
+                <div class="subnav-card-info">
+                  <strong>1. Micro Wedding</strong>
+                  <small>{{ lang === 'km' ? 'អាពាហ៍ពិពាហ៍ខ្នាតតូច' : 'Intimate Celebrations' }}</small>
                 </div>
-              </div>
+              </router-link>
+              <router-link to="/packages/transforming-life" class="pkg-subnav-card">
+                <Sparkles size="20" class="subnav-card-ico" />
+                <div class="subnav-card-info">
+                  <strong>2. Transforming Life</strong>
+                  <small>{{ lang === 'km' ? 'ការផ្លាស់ប្តូរជីវិត' : 'Mindset & Personal Growth' }}</small>
+                </div>
+              </router-link>
+              <router-link to="/packages/parenting" class="pkg-subnav-card">
+                <Users size="20" class="subnav-card-ico" />
+                <div class="subnav-card-info">
+                  <strong>3. Parenting</strong>
+                  <small>{{ lang === 'km' ? 'ភាពជាឪពុកម្តាយ' : 'Parenting Masterclasses' }}</small>
+                </div>
+              </router-link>
+            </div>
+
+            <!-- Packages Cards Grid (Text-Only, No Images, No Prices) -->
+            <div class="packages-grid-container">
+              <article v-for="pkg in packageList" :key="pkg.id" class="package-card-layout text-only-card">
+                <div class="pkg-body">
+                  <div class="pkg-header-row">
+                    <div class="pkg-title-wrap">
+                      <span class="pkg-num-badge">{{ pkg.number }}</span>
+                      <h3 class="pkg-title">{{ pkg.name }}</h3>
+                    </div>
+                    <router-link :to="getPackageRoute(pkg.id)" class="pkg-detail-link">
+                      <span>{{ lang === 'km' ? 'មើលទំព័រ' : 'View Page' }}</span>
+                      <ArrowRight size="13" />
+                    </router-link>
+                  </div>
+
+                  <p class="pkg-desc">{{ pkg.desc }}</p>
+
+                  <div class="pkg-features" v-if="pkg.features && pkg.features.length">
+                    <h4>{{ lang === 'km' ? 'អត្ថប្រយោជន៍ និងខ្លឹមសារសំខាន់ៗ៖' : 'Package Inclusions & Highlights:' }}</h4>
+                    <ul class="features-checklist">
+                      <li v-for="(feat, fIdx) in pkg.features" :key="fIdx">
+                        <Check size="15" class="check-icon" />
+                        <span>{{ feat }}</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="pkg-action-row">
+                    <router-link :to="getPackageRoute(pkg.id)" class="btn-view-package">
+                      <span>{{ lang === 'km' ? 'អានខ្លឹមសារលម្អិត' : 'Read Full Package' }}</span>
+                      <ArrowRight size="13" />
+                    </router-link>
+                    <button @click="openInquiryModal({ title: pkg.name, type: 'package' })" class="btn-enroll">
+                      <Send size="14" />
+                      <span>{{ lang === 'km' ? 'ចុះឈ្មោះ ឬសាកសួរព័ត៌មាន' : 'Inquire or Enroll' }}</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
             </div>
           </section>
 
@@ -461,7 +514,9 @@
 </template>
 
 <script setup>
+import { computed } from 'vue';
 import { useLanguage } from '../composables/useLanguage';
+import { packagesData } from '../data/packages.js';
 import LeftSidebar from '../components/layout/LeftSidebar.vue';
 import RightSidebar from '../components/layout/RightSidebar.vue';
 import logoImg from '@/assets/images/logo/logo.png';
@@ -474,6 +529,7 @@ import {
   CalendarCheck, 
   Quote, 
   CheckCircle2, 
+  Check,
   Sparkles, 
   ShoppingBag,
   HeartHandshake,
@@ -492,6 +548,22 @@ import {
 } from 'lucide-vue-next';
 
 const { t, lang, openInquiryModal } = useLanguage();
+
+const packageList = computed(() => {
+  return (packagesData[lang.value] || packagesData.km).list;
+});
+
+const getPackageRoute = (id) => {
+  if (id === 'a-phear-pi-phea' || id === 'a-phear-pi-phea-kou-pren-pret') return '/packages/a-phear-pi-phea-kou-pren-pret';
+  if (id === 'macro-wedding') return '/packages/macro-wedding';
+  if (id === 'micro-wedding') return '/packages/micro-wedding';
+  if (id === 'large-wedding') return '/packages/large-wedding';
+  if (id === 'transforming-life' || id === 'transforming-lives') return '/packages/transforming-lives';
+  if (id === 'liberation-package' || id === 'romdoh-khluon') return '/packages/liberation-package';
+  if (id === 'mean-sambok-tae-rongiea') return '/packages/mean-sambok-tae-rongiea';
+  if (id === 'parenting') return '/packages/parenting';
+  return '/packages';
+};
 
 const getPillarRoute = (id) => {
   if (id === 'couples') return '/pillars/priceless-couples';
@@ -1265,65 +1337,236 @@ p.impact-quote-khmer {
   text-decoration: underline;
 }
 
-/* Packages Grid */
-.packages-grid {
+/* Packages Highlight (Imported from Package Product) */
+.pkg-subnav-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 14px;
+  margin-bottom: 20px;
 }
 
-.pkg-card {
-  border: none;
+.pkg-subnav-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
   border-radius: var(--radius-sm);
-  overflow: hidden;
-  background: #fff;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  transition: all var(--transition-fast);
+  text-decoration: none;
 }
 
-.pkg-thumb {
-  height: 110px;
-  width: 100%;
-  object-fit: cover;
+.pkg-subnav-card:hover {
+  background: #ffffff;
+  border-color: var(--accent-gold);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
 }
 
-.pkg-content {
-  padding: 12px;
+.pkg-subnav-card .subnav-card-ico {
+  color: var(--accent-gold);
+  flex-shrink: 0;
 }
 
-.pkg-price {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--accent-red);
+.pkg-subnav-card .subnav-card-info strong {
+  font-size: 0.85rem;
+  color: var(--primary-blue);
   display: block;
 }
 
-.pkg-content h4 {
-  font-size: 0.95rem;
-  color: var(--primary-blue);
-  margin: 3px 0 5px;
+.pkg-subnav-card .subnav-card-info small {
+  font-size: 0.72rem;
+  color: var(--text-muted);
 }
 
-.pkg-content p {
-  font-size: 0.84rem;
-  color: #64748b;
-  margin-bottom: 10px;
-  line-height: 1.45;
+.packages-grid-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.pkg-btn {
+.package-card-layout.text-only-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid var(--primary-blue);
+  border-radius: var(--radius-sm);
+  padding: 18px 22px;
+  box-shadow: 0 2px 10px rgba(0, 45, 92, 0.03);
+  transition: all var(--transition-fast);
+}
+
+.package-card-layout.text-only-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 45, 92, 0.08);
+  border-left-color: var(--accent-gold);
+}
+
+.pkg-body {
   width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.pkg-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pkg-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pkg-num-badge {
+  background: var(--primary-blue);
+  color: #ffd700;
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 3px 9px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+}
+
+.pkg-title {
+  font-size: 1.08rem;
+  color: var(--primary-blue);
+  margin: 0;
+  font-weight: 700;
+}
+
+.pkg-detail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-gold);
+  text-decoration: none;
+  padding: 4px 10px;
+  border: 1px solid rgba(229, 169, 27, 0.3);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.pkg-detail-link:hover {
+  background: var(--accent-gold);
+  color: #fff;
+}
+
+.pkg-desc {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.pkg-features h4 {
+  font-size: 0.82rem;
+  color: var(--primary-blue);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.features-checklist {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px 14px;
+  margin-bottom: 14px;
+}
+
+.features-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: #475569;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.check-icon {
+  color: var(--accent-gold);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.pkg-action-row {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed #e2e8f0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-view-package {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  background: #f8fafc;
+  color: var(--primary-blue);
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.btn-view-package:hover {
+  background: #f1f5f9;
+  border-color: var(--primary-blue);
+}
+
+.btn-enroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 16px;
   background: var(--primary-blue);
   color: #fff;
-  font-size: 0.86rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
   font-weight: 600;
-  padding: 7px;
-  border-radius: 3px;
-  transition: background 0.2s ease;
+  cursor: pointer;
+  transition: all var(--transition-fast);
 }
 
-.pkg-btn:hover {
-  background: var(--accent-gold);
-  color: var(--primary-dark);
+.btn-enroll:hover {
+  background: var(--accent-red);
+}
+
+@media (max-width: 900px) {
+  .pkg-subnav-grid {
+    grid-template-columns: 1fr;
+  }
+  .features-checklist {
+    grid-template-columns: 1fr;
+  }
+  .pkg-action-row {
+    justify-content: stretch;
+  }
+  .btn-view-package,
+  .btn-enroll {
+    width: 100%;
+    justify-content: center;
+  }
 }
 
 /* Facilities Preview */
