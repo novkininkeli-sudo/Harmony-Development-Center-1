@@ -567,19 +567,38 @@
   position: relative;
 }
 
-.section-main-title {
-  font-family: var(--font-khmer-title);
+.section-main-title,
+.pres-main-heading,
+.facility-title,
+.purpose-title,
+.vmg-title,
+.core-val-title,
+.history-title,
+.csr-title,
+.bio-title,
+.structure-title,
+.why-title,
+.package-title,
+.recognition-title,
+.merch-title,
+.hero-main-heading,
+.section-heading {
+  font-family: var(--font-heading);
   color: var(--primary-blue);
   font-size: var(--font-size-section-title);
   font-weight: 700;
   line-height: var(--line-height-title);
   text-align: left;
+  margin: 4px 0 10px 0;
 }
 
-.section-sub-title {
+.section-sub-title,
+.facility-subtitle,
+.purpose-subtitle {
   font-size: var(--font-size-sub-title);
   color: var(--text-muted);
-  margin-top: 5px;
+  margin-top: 4px;
+  margin-bottom: 14px;
   line-height: var(--line-height-sub-title);
   text-align: left;
 }
@@ -593,29 +612,59 @@
   margin-bottom: 20px;
 }
 
-/* Enhanced Reading Flow & Typography */
-.content-box p {
-  color: var(--text-main);
-  line-height: var(--line-height-body);
-  font-size: var(--font-size-body);
+/* Enhanced Reading Flow & Typography (Unified Across All Pages) */
+.content-box p,
+.pres-body-para,
+.reading-body-para {
+  color: #334155;
+  line-height: 1.85;
+  font-size: 1.02rem;
   text-align: left;
   text-indent: 0;
+  font-family: var(--font-body);
+  margin-bottom: 14px;
 }
 
-html[lang="km"] .content-box p {
-  line-height: var(--line-height-body);
-  font-size: var(--font-size-body);
+html[lang="km"] .content-box p,
+html[lang="km"] .pres-body-para,
+html[lang="km"] .reading-body-para {
+  line-height: 1.85;
+  font-size: 1.02rem;
+  color: #334155;
   letter-spacing: normal;
   text-align: left;
   text-indent: 0;
 }
 
-html[lang="en"] .content-box p {
-  line-height: 1.65;
-  font-size: 0.98rem;
-  letter-spacing: -0.005em;
+html[lang="en"] .content-box p,
+html[lang="en"] .pres-body-para,
+html[lang="en"] .reading-body-para {
+  line-height: 1.85;
+  font-size: 1.02rem;
+  color: #334155;
+  letter-spacing: normal;
   text-align: left;
   text-indent: 0;
+}
+
+/* Standard Quote / Slogan Box Across All Pages */
+blockquote:not([class]),
+blockquote.default-quote,
+.pres-quote-box,
+.hero-quote-card,
+.conclusion-card,
+.pres-conclusion-card {
+  background: #f8fafc;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.98rem;
+  line-height: 1.7;
+  font-style: italic;
+  color: var(--primary-blue);
+  text-align: left;
+  margin-top: 12px;
+  margin-bottom: 14px;
+  border: none;
 }
 
 /* Hide Breadcrumbs Completely on All Pages */
@@ -913,11 +962,23 @@ html[lang="en"] .content-box p {
   }
   .content-box p,
   .pres-body-para,
+  .pres-welcome-body,
   .president-welcome-card p,
   .why-body-para,
-  .reading-body-para {
-    font-size: var(--font-size-body) !important;
-    line-height: var(--line-height-body) !important;
+  .reading-body-para,
+  .facility-subtitle,
+  .purpose-subtitle,
+  .vmg-desc,
+  .history-desc,
+  .desc,
+  .detail-desc,
+  .hero-quote-card p,
+  .hero-environment-box p {
+    font-size: 1.02rem !important;
+    line-height: 1.85 !important;
+    color: #334155 !important;
+    font-weight: 400 !important;
+    font-family: var(--font-body) !important;
     text-align: left !important;
     text-align-last: left !important;
     text-justify: auto !important;
@@ -926,30 +987,110 @@ html[lang="en"] .content-box p {
     word-spacing: normal !important;
     hyphens: none !important;
     -webkit-hyphens: none !important;
-    overflow-wrap: break-word;
-    word-break: normal;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+    margin-bottom: 14px !important;
   }
-  .section-main-title {
-    font-size: var(--font-size-section-title) !important;
-    line-height: var(--line-height-title) !important;
+  
+  h1, h2, h3,
+  .section-main-title,
+  .pres-main-heading,
+  .pres-welcome-title,
+  .facility-title,
+  .purpose-title,
+  .vmg-title,
+  .core-val-title,
+  .history-title,
+  .csr-title,
+  .bio-title,
+  .structure-title,
+  .why-title,
+  .package-title,
+  .recognition-title,
+  .merch-title,
+  .training-title,
+  .hero-main-heading,
+  .section-heading,
+  .card-title,
+  .goal-card-name {
+    font-size: 1.15rem !important;
+    line-height: 1.45 !important;
     text-align: left !important;
+    font-weight: 700 !important;
+    color: var(--primary-blue) !important;
+    margin: 4px 0 10px 0 !important;
+    font-family: var(--font-heading) !important;
   }
+
   .section-sub-title {
-    font-size: var(--font-size-sub-title) !important;
-    line-height: var(--line-height-sub-title) !important;
+    font-size: 0.92rem !important;
+    line-height: 1.55 !important;
+    color: var(--text-muted) !important;
     margin-top: 4px;
+    margin-bottom: 12px;
     text-align: left !important;
   }
+
+  blockquote:not([class]),
+  blockquote.default-quote,
+  .pres-quote-box,
+  .hero-quote-card,
+  .conclusion-card,
+  .pres-conclusion-card {
+    background: #f8fafc !important;
+    padding: 12px 14px !important;
+    border-radius: var(--radius-sm) !important;
+    font-size: 0.98rem !important;
+    line-height: 1.7 !important;
+    color: var(--primary-blue) !important;
+    text-align: left !important;
+    font-style: italic !important;
+    margin-top: 12px !important;
+    margin-bottom: 14px !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Dark Hero & Proclamation Card Contrast Guards */
+  .grand-proclamation-card blockquote,
+  .grand-proclamation-card .proclamation-motto,
+  .brand-impact-statement-box blockquote,
+  .brand-impact-statement-box .impact-quote-english,
+  .brand-impact-statement-box .impact-quote-khmer {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    text-align: center !important;
+    font-style: normal !important;
+  }
+  .grand-proclamation-card p,
+  .grand-proclamation-card .proclamation-body-text {
+    color: #f1f5f9 !important;
+    text-align: center !important;
+  }
+  .grand-proclamation-card .proclamation-motto,
+  .brand-impact-statement-box .impact-quote-english {
+    color: #ffffff !important;
+  }
+  .grand-proclamation-card .proclamation-motto-khmer,
+  .brand-impact-statement-box .impact-quote-khmer {
+    color: #fce990 !important;
+  }
+
+  blockquote em,
+  .pres-quote-box em,
+  .hero-quote-card em {
+    font-size: 0.98rem !important;
+    line-height: 1.7 !important;
+    text-align: left !important;
+    font-style: italic !important;
+    color: var(--primary-blue) !important;
+  }
+
   .pres-welcome-flex {
     flex-direction: column;
     text-align: left;
     gap: 14px;
-  }
-  .pres-welcome-title {
-    font-size: var(--font-size-section-title) !important;
-    line-height: var(--line-height-title) !important;
-    text-align: left !important;
-    margin: 6px 0 10px 0 !important;
   }
   .pres-welcome-img {
     width: 90px;

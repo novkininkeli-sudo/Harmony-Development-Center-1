@@ -17,7 +17,7 @@
         <header class="service-header-section">
           <div class="header-badge">
             <UserCheck size="14" />
-            <span>{{ lang === 'km' ? 'សេវាកម្មស្នូលទី ០៤' : 'CORE SERVICE 04' }}</span>
+            <span>{{ lang === 'km' ? 'សេវាកម្មស្នូលទី ០៣' : 'CORE SERVICE 03' }}</span>
           </div>
           <h1 class="service-title">{{ currentStream.title }}</h1>
          

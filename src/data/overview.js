@@ -178,29 +178,41 @@ export const overviewData = {
       }
     },
     "presidentMessage": {
-      "title": "សារស្វាគមន៍ពី ប្រធានក្រុមប្រឹក្សាភិបាល គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលសុខដុមរមនា",
-      "welcome": "សូមស្វាគមន៍មកកាន់ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា!",
-      "speaker": "លោក ពេជ្រ ចិត្រា",
-      "position": "ស្ថាបនិក និងប្រធាន",
-      "organization": "មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)",
-      "signoffRole": "ស្ថាបនិក និងប្រធាន មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា",
+      "title": "សារស្វាគមន៍របស់អគ្គនាយិការ",
+      "welcome": "សូមគោរព និងស្វាគមន៍សមាជិក សមាជិកា ដៃគូសហការ និងអ្នកទស្សនាគេហទំព័រទាំងអស់ជាទីមេត្រី!",
+      "speaker": "អ្នកស្រី ចាន់ ដាវី",
+      "position": "អគ្គនាយិការ",
+      "organization": "គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា",
+      "signoffRole": "អគ្គនាយិការ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា",
       "slogan": "«ស្វាមីភរិយារឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា»",
       "quote": "«ស្វាមីភរិយារឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា»",
-      "content": "ជាកិត្តិយស និងសេចក្តីសោមនស្សរីករាយយ៉ាងក្រៃលែង ដែលខ្ញុំបានស្វាគមន៍ សម្តេច ឯកឧត្តម លោកឧកញ៉ា លោកជំទាវ មន្ត្រីរាជការ គូព្រេងព្រឹទ្ធ សាធារណជនជាតិ និងអន្តរជាតិ ទាំងអស់មកកាន់ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា ដែលជាមជ្ឈមណ្ឌលប្តេជ្ញាចិត្តក្នុងការលើកទឹកចិត្តមនុស្ស ពង្រឹងទំនាក់ទំនង អភិវឌ្ឍអាជីព និងកសាងគ្រួសារដ៏ប្រកបដោយសុភមង្គល។",
-      "paragraphs": [
-        "ជាកិត្តិយស និងសេចក្តីសោមនស្សរីករាយយ៉ាងក្រៃលែង ដែលខ្ញុំបានស្វាគមន៍ សម្តេច ឯកឧត្តម លោកឧកញ៉ា លោកជំទាវ មន្ត្រីរាជការ គូព្រេងព្រឹទ្ធ សាធារណជនជាតិ និងអន្តរជាតិ ទាំងអស់មកកាន់ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា ដែលជាមជ្ឈមណ្ឌលប្តេជ្ញាចិត្តក្នុងការលើកទឹកចិត្តមនុស្ស ពង្រឹងទំនាក់ទំនង អភិវឌ្ឍអាជីព និងកសាងគ្រួសារដ៏ប្រកបដោយសុភមង្គល។",
-        "យើងជឿជាក់ថា ការអភិវឌ្ឍពិតប្រាកដ ចាប់ផ្តើមចេញពីមនុស្ស។ នៅពេលដែលមនុស្សម្នាក់ៗស្គាល់ និងអភិវឌ្ឍសក្តានុពលរបស់ខ្លួន គូស្វាមីភរិយាមានទំនាក់ទំនងរឹងមាំ និងប្រកបដោយការគោរព អ្នកប្រកបវិជ្ជាជីវៈមានឱកាសអភិវឌ្ឍអាជីពប្រកបដោយអត្ថន័យ ហើយគ្រួសាររស់នៅដោយសេចក្តីស្រឡាញ់ និងការយោគយល់គ្នា នោះសហគមន៍នឹងកាន់តែរឹងមាំ ហើយសង្គមនឹងរីកចម្រើនទៅមុខ។",
-        "ខ្ញុំសូមអញ្ជើញសម្តេច ឯកឧត្តម លោកឧកញ៉ា លោកជំទាវ មន្ត្រីរាជការ គូព្រេងព្រឹទ្ធ សាធារណជនជាតិ និងអន្តរជាតិ ចូលរួមជាមួយយើងក្នុងដំណើរដ៏មានសារៈសំខាន់នេះ។ រួមគ្នា យើងនឹងកសាងទំនាក់ទំនងឱ្យកាន់តែរឹងមាំ អាជីពឱ្យកាន់តែរីកចម្រើន គ្រួសារឱ្យកាន់តែមានសុភមង្គល និងសហគមន៍ឱ្យកាន់តែមានសុខដុមរមនា។ រួមគ្នា យើងរៀន។ រួមគ្នា យើងរីកចម្រើន។ រួមគ្នា យើងដឹកនាំ។ រួមគ្នា យើងកសាងអនាគតដ៏ប្រសើរជាមួយគ្នា។"
+      "content": "ក្នុងនាមជាអគ្គនាយិការ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា នាងខ្ញុំមានសេចក្តីសោមនស្សរីករាយ សូមស្វាគមន៍លោកអ្នកមកកាន់គេហទំព័រផ្លូវការរបស់យើង។ គេហទំព័រនេះជាកន្លែងសម្រាប់លោកអ្នកស្វែងយល់អំពីចក្ខុវិស័យ បេសកកម្ម និងទិសដៅការងាររបស់យើង ព្រមទាំងស្វែងរកឱកាសចូលរួមរៀនសូត្រ ចែករំលែកបទពិសោធន៍ និងកសាងកិច្ចសហការដែលមានតម្លៃសម្រាប់មនុស្សជាតិ គ្រួសារ និងសង្គម។",
+      "introParagraphs": [
+        "ក្នុងនាមជាអគ្គនាយិការ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា នាងខ្ញុំមានសេចក្តីសោមនស្សរីករាយ សូមស្វាគមន៍លោកអ្នកមកកាន់គេហទំព័រផ្លូវការរបស់យើង។ គេហទំព័រនេះជាកន្លែងសម្រាប់លោកអ្នកស្វែងយល់អំពីចក្ខុវិស័យ បេសកកម្ម និងទិសដៅការងាររបស់យើង ព្រមទាំងស្វែងរកឱកាសចូលរួមរៀនសូត្រ ចែករំលែកបទពិសោធន៍ និងកសាងកិច្ចសហការដែលមានតម្លៃសម្រាប់មនុស្សជាតិ គ្រួសារ និងសង្គម។",
+        "នាងខ្ញុំជឿជាក់ថា គុណភាពនៃជីវិតមានទំនាក់ទំនងយ៉ាងជិតស្និទ្ធនឹងរបៀបដែលយើងយល់ពីខ្លួនឯង ប្រព្រឹត្តចំពោះអ្នកដទៃ បំពេញការងារ និងថែរក្សាគ្រួសារ។ ការរីកចម្រើនប្រកបដោយអត្ថន័យ ត្រូវការទាំងចំណេះដឹង សមត្ថភាព គុណធម៌ និងការទទួលខុសត្រូវ។ នៅពេលមនុស្សម្នាក់អាចយកអ្វីដែលខ្លួនបានរៀនទៅអនុវត្តបានល្អ ការផ្លាស់ប្តូរនោះអាចផ្តល់ប្រយោជន៍ដល់មនុស្សជុំវិញខ្លួន និងសហគមន៍ទាំងមូល។"
       ],
-      "pillarsTitle": "សសរស្តម្ភសំខាន់ៗនៃជីវិតដ៏មានអត្ថន័យចំនួន ៣",
+      "pillarsTitle": "ដោយផ្អែកលើជំនឿនេះ យើងកំណត់ទិសដៅរបស់គូព្រេងព្រឹទ្ធជុំវិញសសរស្តម្ភទាំងបី៖",
       "pillars": [
-        "១. គូជីវិតរឹងមាំ",
-        "២. អាជីពរីកចម្រើន",
-        "៣. គ្រួសាររុងរឿង"
+        "ស្វាមីភរិយា • Couple",
+        "អាជីព • Career",
+        "គ្រួសារ • Family"
       ],
-      "conclusion": "យើងខ្ញុំទន្ទឹងរង់ចាំស្វាគមន៍ សម្តេច ឯកឧត្តម លោកឧកញ៉ា លោកជំទាវ មន្ត្រីរាជការ គូព្រេងព្រឹទ្ធ សាធារណជនជាតិ និងអន្តរជាតិ ដោយក្តីសោមនស្សរីករាយ និងកិត្តិយសយ៉ាងក្រៃលែង។",
-      "closing": "សូម គោរពជូនពរ សុខភាពល្អ សុភមង្គល និងជោគជ័យគ្រប់ភារកិច្ចជានិច្ចនិរន្តរ៍ ។",
-      "avatar": "/images/man-president.jpg"
+      "pillarDesc": "យើងចង់ឃើញគូស្វាមីភរិយាដែលចេះស្តាប់ យល់ចិត្ត គោរព និងចែករំលែកទំនួលខុសត្រូវជាមួយគ្នា។ យើងចង់ឃើញបុគ្គលដែលមានសមត្ថភាព វិន័យ និងក្រមសីលធម៌ក្នុងការប្រកបអាជីព។ ហើយយើងចង់ឃើញគ្រួសារដែលផ្តល់ភាពកក់ក្តៅ ការគាំទ្រ និងឱកាសរីកចម្រើនដល់សមាជិកគ្រប់ជំនាន់។",
+      "purposeIntro": "ទិសដៅទាំងនេះរួមគ្នាបង្ហាញនូវគោលបំណងរបស់យើង៖",
+      "bodyParagraphs": [
+        "ដើម្បីឆ្ពោះទៅរកគោលបំណងនេះ យើងផ្តោតលើការរៀនសូត្រដែលផ្សារភ្ជាប់នឹងជីវិតពិត។ ការចែករំលែកបទពិសោធន៍ ការសន្ទនាប្រកបដោយការគោរព និងការឆ្លុះបញ្ចាំង អាចជួយឱ្យមនុស្សមើលឃើញជម្រើសកាន់តែច្បាស់ ធ្វើការសម្រេចចិត្តដោយការពិចារណា និងបង្កើតទម្លាប់ដែលមានប្រយោជន៍ក្នុងជីវិតប្រចាំថ្ងៃ។ យើងផ្តល់សារៈសំខាន់ដល់តម្លៃវប្បធម៌ខ្មែរ ទន្ទឹមនឹងការបើកចិត្តទទួលយកចំណេះដឹង និងវិធីសាស្ត្រដែលសមស្របនឹងបរិបទសង្គមបច្ចុប្បន្ន។",
+        "សម្រាប់សមាជិក និងសមាជិកាទាំងអស់ នាងខ្ញុំចង់ឱ្យការចូលរួមជាមួយគូព្រេងព្រឹទ្ធក្លាយជាបទពិសោធន៍ដែលមានអត្ថន័យ។ លោកអ្នកអាចចូលរួមទាំងក្នុងនាមជាអ្នករៀន អ្នកចែករំលែក និងអ្នករួមចំណែក។ បទពិសោធន៍ និងមតិយោបល់របស់លោកអ្នកមានតម្លៃសម្រាប់ការកែលម្អការងាររបស់យើង និងការបង្កើតបរិយាកាសដែលមនុស្សគាំទ្រគ្នាដោយការគោរពសេចក្តីថ្លៃថ្នូរ។",
+        "ក្នុងការដឹកនាំ នាងខ្ញុំផ្តល់អាទិភាពដល់ការភ្ជាប់ចក្ខុវិស័យទៅនឹងការអនុវត្ត។ យើងត្រូវមានគោលដៅច្បាស់លាស់ ការបែងចែកទំនួលខុសត្រូវសមស្រប និងការតាមដានលទ្ធផល ដើម្បីដឹងថាការងាររបស់យើងឆ្លើយតបនឹងតម្រូវការរបស់អ្នកចូលរួមបានកម្រិតណា។ ទំនុកចិត្តត្រូវកសាងតាមរយៈសុចរិតភាព តម្លាភាព វិជ្ជាជីវៈ និងការរក្សាពាក្យសន្យា។",
+        "នាងខ្ញុំក៏សូមអញ្ជើញស្ថាប័នរដ្ឋ វិស័យឯកជន អង្គការមនុស្សធម៌ អង្គការអន្តរជាតិ និងសង្គមស៊ីវិល ដែលមានគោលដៅស្របគ្នា ចូលរួមសន្ទនា និងស្វែងរកឱកាសសហការជាមួយយើង។ តាមរយៈការចែករំលែកជំនាញ ធនធាន និងបទពិសោធន៍ យើងអាចរួមគ្នាបង្កើតគំនិតផ្តួចផ្តើមដែលឆ្លើយតបនឹងតម្រូវការជាក់ស្តែង និងផ្តល់ប្រយោជន៍ដល់សហគមន៍ ដោយគោរពតួនាទី និងបេសកកម្មរបស់ភាគីនីមួយៗ។",
+        "សូមអរគុណចំពោះការចាប់អារម្មណ៍ ការជឿទុកចិត្ត និងការគាំទ្ររបស់លោកអ្នក។ នាងខ្ញុំសង្ឃឹមថា គេហទំព័រនេះនឹងក្លាយជាចំណុចចាប់ផ្តើមនៃការស្វែងយល់ ការចូលរួម និងការកសាងទំនាក់ទំនងដ៏មានតម្លៃរវាងយើងទាំងអស់គ្នា។"
+      ],
+      "paragraphs": [
+        "ក្នុងនាមជាអគ្គនាយិការ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា នាងខ្ញុំមានសេចក្តីសោមនស្សរីករាយ សូមស្វាគមន៍លោកអ្នកមកកាន់គេហទំព័រផ្លូវការរបស់យើង។ គេហទំព័រនេះជាកន្លែងសម្រាប់លោកអ្នកស្វែងយល់អំពីចក្ខុវិស័យ បេសកកម្ម និងទិសដៅការងាររបស់យើង ព្រមទាំងស្វែងរកឱកាសចូលរួមរៀនសូត្រ ចែករំលែកបទពិសោធន៍ និងកសាងកិច្ចសហការដែលមានតម្លៃសម្រាប់មនុស្សជាតិ គ្រួសារ និងសង្គម។",
+        "នាងខ្ញុំជឿជាក់ថា គុណភាពនៃជីវិតមានទំនាក់ទំនងយ៉ាងជិតស្និទ្ធនឹងរបៀបដែលយើងយល់ពីខ្លួនឯង ប្រព្រឹត្តចំពោះអ្នកដទៃ បំពេញការងារ និងថែរក្សាគ្រួសារ។ ការរីកចម្រើនប្រកបដោយអត្ថន័យ ត្រូវការទាំងចំណេះដឹង សមត្ថភាព គុណធម៌ និងការទទួលខុសត្រូវ។ នៅពេលមនុស្សម្នាក់អាចយកអ្វីដែលខ្លួនបានរៀនទៅអនុវត្តបានល្អ ការផ្លាស់ប្តូរនោះអាចផ្តល់ប្រយោជន៍ដល់មនុស្សជុំវិញខ្លួន និងសហគមន៍ទាំងមូល។"
+      ],
+      "conclusion": "សូមស្វាគមន៍លោកអ្នកមកចូលរួមដំណើរនៃការរៀនសូត្រ និងការរីកចម្រើនជាមួយគូព្រេងព្រឹទ្ធ ដើម្បីរួមចំណែកកសាងជីវិតគ្រួសារ និងសហគមន៍ប្រកបដោយសុខដុមរមនា។",
+      "closing": "ដោយសេចក្តីគោរព និងរាប់អានដ៏ជ្រាលជ្រៅ",
+      "avatar": "/images/president.webp"
     },
     "purpose": {
       "title": "គោលបំណងរបស់យើង",
@@ -474,19 +486,6 @@ export const overviewData = {
           },
           {
             "number": "03",
-            "titleEng": "Matchmaking & Relationship Preparation",
-            "titleKhmer": "ការផ្គូផ្គងគូសមស្រប និងការត្រៀមខ្លួនសម្រាប់ទំនាក់ទំនង",
-            "lead": "ជួយបុគ្គលក្នុងការកសាងទំនាក់ទំនងប្រកបដោយការទទួលខុសត្រូវ និងមានគុណតម្លៃ តាមរយៈ៖",
-            "items": [
-              "ការផ្គូផ្គងដៃគូប្រកបដោយក្រមសីលធម៌",
-              "ការវាយតម្លៃភាពសមស្រប",
-              "ការវាយតម្លៃភាពត្រៀមខ្លួនសម្រាប់ទំនាក់ទំនង",
-              "ការសម្របសម្រួលលើគុណតម្លៃ និងគោលដៅជីវិត",
-              "ការណែនាំ និងត្រៀមខ្លួនសម្រាប់ការស្គាល់គ្នា និងសាងទំនាក់ទំនង"
-            ]
-          },
-          {
-            "number": "04",
             "titleEng": "Recruitment & Talent Development",
             "titleKhmer": "ការជ្រើសរើសបុគ្គលិក និងការអភិវឌ្ឍទេពកោសល្យ",
             "lead": "ជួយភ្ជាប់មនុស្សជាមួយឱកាសការងារ និងការរីកចម្រើនក្នុងអាជីព តាមរយៈ៖",
@@ -497,6 +496,19 @@ export const overviewData = {
               "ការត្រៀមខ្លួនសម្រាប់វិជ្ជាជីវៈ និងការងារ",
               "ការអភិវឌ្ឍធនធានមនុស្ស",
               "ការភ្ជាប់និយោជក និងបេក្ខជន"
+            ]
+          },
+          {
+            "number": "04",
+            "titleEng": "Matchmaking & Relationship Preparation",
+            "titleKhmer": "ការផ្គូផ្គងគូសមស្រប និងការត្រៀមខ្លួនសម្រាប់ទំនាក់ទំនង",
+            "lead": "ជួយបុគ្គលក្នុងការកសាងទំនាក់ទំនងប្រកបដោយការទទួលខុសត្រូវ និងមានគុណតម្លៃ តាមរយៈ៖",
+            "items": [
+              "ការផ្គូផ្គងដៃគូប្រកបដោយក្រមសីលធម៌",
+              "ការវាយតម្លៃភាពសមស្រប",
+              "ការវាយតម្លៃភាពត្រៀមខ្លួនសម្រាប់ទំនាក់ទំនង",
+              "ការសម្របសម្រួលលើគុណតម្លៃ និងគោលដៅជីវិត",
+              "ការណែនាំ និងត្រៀមខ្លួនសម្រាប់ការស្គាល់គ្នា និងសាងទំនាក់ទំនង"
             ]
           },
           {
@@ -545,32 +557,32 @@ export const overviewData = {
         },
         {
           "name": "អ្នកស្រី ចាន់ ដាវី",
-          "position": "ស្ថាបនិក និងប្រធាន",
+          "position": "សហស្ថាបនិក និងអគ្គនាយិកា",
           "image": "/images/team/member1.webp"
         },
         {
           "name": "លោកស្រី ឌុច លីនដា",
-          "position": "អគ្គលេខាធិការ",
+          "position": "សហស្ថាបនិក និងអគ្គលេខាធិការ",
           "image": "/images/team/member6.webp"
         },
         {
           "name": "លោកស្រី សារីបុត្រ ចរិយា",
-          "position": "ទីប្រឹក្សាច្បាប់",
+          "position": "សហស្ថាបនិក និងទីប្រឹក្សាច្បាប់",
           "image": "/images/team/member2.webp"
         },
         {
           "name": "លោកជំទាវ ឌី រដ្ឋា",
-          "position": "អគ្គនាយកប្រតិបត្តិ",
+          "position": "សហស្ថាបនិក និងអគ្គនាយិកាប្រតិបត្តិ",
           "image": "/images/team/member3.webp"
         },
         {
           "name": "លោកស្រី ស៊ីណេត ស៊ុម",
-          "position": "ទីប្រឹក្សាធុរកិច្ចជាន់ខ្ពស់",
+          "position": "សហស្ថាបនិក និងទីប្រឹក្សាធុរកិច្ចជាន់ខ្ពស់",
           "image": "/images/team/member4.webp"
         },
         {
           "name": "លោកស្រី ពុធ មរកត",
-          "position": "ប្រធានផ្នែកអភិវឌ្ឍន៍សហគមន៍",
+          "position": "សហស្ថាបនិក និងប្រធានផ្នែកអភិវឌ្ឍន៍សហគមន៍",
           "image": "/images/team/member5.webp"
         }
       ]
@@ -629,36 +641,36 @@ export const overviewData = {
       ]
     },
     "biography": {
-      "name": "ពេជ្រ ចិត្រា",
-      "subtitle": "សហគ្រិន | ផលិតករ | អ្នកជំរុញការអភិវឌ្ឍសង្គម | ពិធីករ",
+      "name": "អ្នកស្រី ចាន់ ដាវី",
+      "subtitle": "សហគ្រិន | ផលិតករ | អ្នកជំរុញការអភិវឌ្ឍសង្គម | ពិធីការិនី",
       "title": "ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប",
       "focusLabel": "វិស័យអាជីវកម្ម៖",
       "focus": "នវានុវត្តន៍ផ្នែកបដិសណ្ឋារកិច្ច និងទេសចរណ៍ | សុខុមាលភាព | ការអប់រំ | ភាពយន្ត ប្រព័ន្ធផ្សព្វផ្សាយ និងការកម្សាន្ត",
-      "intro": "លោក ពេជ្រ ចិត្រា ជាសហគ្រិន ផលិតករ អ្នកជំរុញការអភិវឌ្ឍសង្គម និងពិធីករជនជាតិខ្មែរ ដែលមានបទពិសោធន៍វិជ្ជាជីវៈជាង ៣០ ឆ្នាំ ក្នុងវិស័យបដិសណ្ឋារកិច្ច ការដឹកនាំសាជីវកម្ម ការគ្រប់គ្រង និងអភិវឌ្ឍម៉ាកយីហោ ព្រមទាំងឧស្សាហកម្មច្នៃប្រឌិត។ ការងាររបស់លោកផ្សារភ្ជាប់នវានុវត្តន៍អាជីវកម្មជាមួយការអភិរក្សវប្បធម៌ខ្មែរ ការអប់រំ និងការលើកកម្ពស់សុខដុមរមនារបស់គូស្វាមីភរិយា អាជីព គ្រួសារ និងសហគមន៍។",
+      "intro": "អ្នកស្រី ចាន់ ដាវី ជាសហគ្រិន ផលិតករ អ្នកជំរុញការអភិវឌ្ឍសង្គម និងពិធីការិនីជនជាតិខ្មែរ ដែលមានបទពិសោធន៍វិជ្ជាជីវៈជាង ៣០ ឆ្នាំ ក្នុងវិស័យបដិសណ្ឋារកិច្ច ការដឹកនាំសាជីវកម្ម ការគ្រប់គ្រង និងអភិវឌ្ឍម៉ាកយីហោ ព្រមទាំងឧស្សាហកម្មច្នៃប្រឌិត។ ការងាររបស់អ្នកស្រីផ្សារភ្ជាប់នវានុវត្តន៍អាជីវកម្មជាមួយការអភិរក្សវប្បធម៌ខ្មែរ ការអប់រំ និងការលើកកម្ពស់សុខដុមរមនារបស់គូស្វាមីភរិយា អាជីព គ្រួសារ និងសហគមន៍។",
       "sections": [
         {
           "title": "ការដឹកនាំអាជីវកម្ម",
           "paragraphs": [
-            "ក្នុងតួនាទីជាប្រធានក្រុមប្រឹក្សាភិបាលនៃ Koh Slaket Studios លោកដឹកនាំយុទ្ធសាស្ត្រអភិវឌ្ឍន៍គោលដៅនេះ ក្រោមគោលជំហរម៉ាកយីហោ «ការរួមបញ្ចូលវប្បធម៌ ធម្មជាតិ និងបទពិសោធន៍ម្ហូបអាហារដ៏សម្បូរបែប»។ អាជីវកម្មរបស់លោករួមមានក្រុមហ៊ុន Davitra Cambodia, ផលិតកម្មចម្រៀង Davitra Media, វិទ្យាស្ថាន Davitra Institute, ប្រព័ន្ធពាណិជ្ជកម្មអេឡិចត្រូនិក Shop&Luck និងកម្មវិធីភាពយន្ត និងតន្ត្រី Kon Pheek។ វិស័យអាជីវកម្មដែលលោកផ្តោតលើ រួមមានទេសចរណ៍ សុខុមាលភាព ការអប់រំ និងការកម្សាន្តឌីជីថល។"
+            "ក្នុងតួនាទីជាថ្នាក់ដឹកនាំ និងស្ថាបនិកនៃ Koh Slaket Studios អ្នកស្រីដឹកនាំយុទ្ធសាស្ត្រអភិវឌ្ឍន៍គោលដៅនេះ ក្រោមគោលជំហរម៉ាកយីហោ «ការរួមបញ្ចូលវប្បធម៌ ធម្មជាតិ និងបទពិសោធន៍ម្ហូបអាហារដ៏សម្បូរបែប»។ អាជីវកម្មរួមមានក្រុមហ៊ុន Davitra Cambodia, ផលិតកម្មចម្រៀង Davitra Media, វិទ្យាស្ថាន Davitra Institute, ប្រព័ន្ធពាណិជ្ជកម្មអេឡិចត្រូនិក Shop&Luck និងកម្មវិធីភាពយន្ត និងតន្ត្រី Kon Pheek។ វិស័យអាជីវកម្មដែលផ្តោតលើ រួមមានទេសចរណ៍ សុខុមាលភាព ការអប់រំ និងការកម្សាន្តឌីជីថល។"
           ]
         },
         {
           "title": "ការផលិត និងការរួមចំណែកផ្នែកវប្បធម៌",
           "paragraphs": [
-            "ក្នុងនាមជាសហស្ថាបនិក ផលិតករប្រតិបត្តិ និងពិធីករកម្មវិធី Kou Preng Pret រួមជាមួយភរិយាលោកស្រី ច័ន្ទ ដាវី លោកនាំយកប្រធានបទអភិវឌ្ឍន៍គូស្វាមីភរិយា និងគ្រួសារ មកពិភាក្សាជាសាធារណៈ តាមរយៈកម្មវិធីជីវិតកម្សាន្តបែបជីវិតពិតរបស់គូស្វាមីភរិយា ដែលបញ្ចូលការអប់រំ និងការកម្សាន្ត។ កម្មវិធីនេះត្រូវបានទទួលស្គាល់ជាផ្លូវការដោយក្រសួងព័ត៌មាន និងទទួលបានការគាំទ្រយ៉ាងពេញទំហឹងពីក្រសួងវប្បធម៌ និងវិចិត្រសិល្បៈ ហើយបានផ្សព្វផ្សាយទៅដល់ទស្សនិកជនយ៉ាងទូលំទូលាយ ទាំងនៅក្នុងកម្ពុជា និងក្នុងសហគមន៍ខ្មែរនៅក្រៅប្រទេស។",
-            "ស្នាដៃផលិតរបស់លោករួមមាន បទចម្រៀងខ្មែរនិពន្ធថ្មី និងវីដេអូចម្រៀង វីដេអូអប់រំ និងកម្សាន្ត បទចម្រៀងប្រពៃណីខ្មែរសម្រាប់ក្រសួងវប្បធម៌ និងវិចិត្រសិល្បៈ ព្រមទាំងការផលិតបទចម្រៀងអប់រំសម្រាប់សមាគមអាហារូបករណ៍សិស្សនិស្សិត។",
-            "បទចម្រៀងល្បីៗដែលបានរួមចំណែកឱ្យលោកទទួលបានការទទួលស្គាល់នៅថ្នាក់ជាតិ រួមមាន «អូនលែងប្តីហើយ» ច្រៀងដោយ ខាត់ សុឃីម, «គូព្រេងព្រឹទ្ធ» ច្រៀងដោយ ហ៊ឹម ស៊ីវន និង ឯក ស៊ីដេ និង «ខកស្នេហ៍មុខរោងចក្រ» ច្រៀងដោយ វឿន ជីវ៉ា។",
-            "សមិទ្ធផលសំខាន់ៗក៏រួមមានការទទួលស្គាល់តាមរយៈកម្មវិធីពានរង្វាន់តន្ត្រី Pleng Music Awards របស់ Smart។ ការងារវប្បធម៌របស់លោកក៏រួមមានកិច្ចព្រមព្រៀងសហប្រតិបត្តិការទាក់ទងនឹងសិល្បៈចម្រុះ និងការអភិរក្សវប្បធម៌។"
+            "ក្នុងនាមជាសហស្ថាបនិក ផលិតករប្រតិបត្តិ និងពិធីការិនីកម្មវិធី Kou Preng Pret រួមជាមួយស្វាមីលោក ពេជ្រ ចិត្រា អ្នកស្រីនាំយកប្រធានបទអភិវឌ្ឍន៍គូស្វាមីភរិយា និងគ្រួសារ មកពិភាក្សាជាសាធារណៈ តាមរយៈកម្មវិធីជីវិតកម្សាន្តបែបជីវិតពិតរបស់គូស្វាមីភរិយា ដែលបញ្ចូលការអប់រំ និងការកម្សាន្ត។ កម្មវិធីនេះត្រូវបានទទួលស្គាល់ជាផ្លូវការដោយក្រសួងព័ត៌មាន និងទទួលបានការគាំទ្រយ៉ាងពេញទំហឹងពីក្រសួងវប្បធម៌ និងវិចិត្រសិល្បៈ ហើយបានផ្សព្វផ្សាយទៅដល់ទស្សនិកជនយ៉ាងទូលំទូលាយ ទាំងនៅក្នុងកម្ពុជា និងក្នុងសហគមន៍ខ្មែរនៅក្រៅប្រទេស។",
+            "ស្នាដៃផលិតរួមមាន បទចម្រៀងខ្មែរនិពន្ធថ្មី និងវីដេអូចម្រៀង វីដេអូអប់រំ និងកម្សាន្ត បទចម្រៀងប្រពៃណីខ្មែរសម្រាប់ក្រសួងវប្បធម៌ និងវិចិត្រសិល្បៈ ព្រមទាំងការផលិតបទចម្រៀងអប់រំសម្រាប់សមាគមអាហារូបករណ៍សិស្សនិស្សិត។",
+            "បទចម្រៀងល្បីៗដែលបានរួមចំណែកទទួលបានការទទួលស្គាល់នៅថ្នាក់ជាតិ រួមមាន «អូនលែងប្តីហើយ» ច្រៀងដោយ ខាត់ សុឃីម, «គូព្រេងព្រឹទ្ធ» ច្រៀងដោយ ហ៊ឹម ស៊ីវន និង ឯក ស៊ីដេ និង «ខកស្នេហ៍មុខរោងចក្រ» ច្រៀងដោយ វឿន ជីវ៉ា។",
+            "សមិទ្ធផលសំខាន់ៗក៏រួមមានការទទួលស្គាល់តាមរយៈកម្មវិធីពានរង្វាន់តន្ត្រី Pleng Music Awards របស់ Smart។ ការងារវប្បធម៌ក៏រួមមានកិច្ចព្រមព្រៀងសហប្រតិបត្តិការទាក់ទងនឹងសិល្បៈចម្រុះ និងការអភិរក្សវប្បធម៌។"
           ]
         },
         {
           "title": "ការជំរុញការអភិវឌ្ឍសង្គម និងការអប់រំ",
           "paragraphs": [
-            "ក្នុងនាមជាស្ថាបនិក និងជាប្រធានក្រុមប្រឹក្សាភិបាលនៃមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (Harmony Development Center) លោក ពេជ្រ ចិត្រា ជំរុញការអភិវឌ្ឍខ្លួន ការពង្រឹងទំនាក់ទំនង អាពាហ៍ពិពាហ៍ប្រកបដោយការទទួលខុសត្រូវ និងសុខដុមរមនាក្នុងគ្រួសារ តាមរយៈសសរស្តម្ភបី៖ គូស្វាមីភរិយា អាជីព និងគ្រួសារ។ លោកតែងតែចែករំលែកបទពិសោធន៍តាមរយៈការធ្វើជាវាគ្មិន និងការបណ្តុះបណ្តាលអំពីសហគ្រិនភាព សហគ្រិនភាពជាគូស្វាមីភរិយា ការគ្រប់គ្រងម៉ាកយីហោ និងបដិសណ្ឋារកិច្ច។"
+            "ក្នុងនាមជាស្ថាបនិក និងជាប្រធាននៃមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (Harmony Development Center) អ្នកស្រី ចាន់ ដាវី ជំរុញការអភិវឌ្ឍខ្លួន ការពង្រឹងទំនាក់ទំនង អាពាហ៍ពិពាហ៍ប្រកបដោយការទទួលខុសត្រូវ និងសុខដុមរមនាក្នុងគ្រួសារ តាមរយៈសសរស្តម្ភបី៖ គូស្វាមីភរិយា អាជីព និងគ្រួសារ។ អ្នកស្រីតែងតែចែករំលែកបទពិសោធន៍តាមរយៈការធ្វើជាវាគ្មិន និងការបណ្តុះបណ្តាលអំពីសហគ្រិនភាព សហគ្រិនភាពជាគូស្វាមីភរិយា ការគ្រប់គ្រងម៉ាកយីហោ និងបដិសណ្ឋារកិច្ច។"
           ]
         }
       ],
-      "footer": "ពេជ្រ ចិត្រា | ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប"
+      "footer": "អ្នកស្រី ចាន់ ដាវី | ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប"
     }
   },
   "en": {
@@ -841,29 +853,39 @@ export const overviewData = {
       }
     },
     "presidentMessage": {
-      "title": "Welcome Message from President of Harmony Development Center",
-      "welcome": "Welcome to Harmony Development Center!",
-      "speaker": "Mr. Pich Chetra",
-      "position": "Founder & President",
-      "organization": "Harmony Development Center (HDC)",
-      "signoffRole": "Founder & President of Harmony Development Center",
-      "slogan": "\"Strong Couples, Thriving Careers, Prosperous Families, and Harmonious Communities.\"",
-      "quote": "\"Strong Couples, Thriving Careers, Prosperous Families, and Harmonious Communities.\"",
-      "content": "It is my great pleasure and honor to welcome Samdach, Your Excellencies, Oknha, Lok Chumteav, civil servants, Kou PrenGPret, national and international publics, to Harmony Development Center, a Center committed to inspiring people, strengthening relationships, developing careers, and building wonderful families.",
-      "paragraphs": [
-        "It is my great pleasure and honor to welcome Samdach, Your Excellencies, Oknha, Lok Chumteav, civil servants, Kou PrenGPret, national and international publics, to Harmony Development Center, a Center committed to inspiring people, strengthening relationships, developing careers, and building wonderful families.",
-        "We believe that true development begins with people. When individuals discover their potential, couples build strong and respectful relationships, professionals pursue meaningful careers, and families live with love and understanding, communities become stronger and society moves forward.",
-        "I invite all individuals, families, professionals, institutions, and partners to join us in this important journey. Together, let us build stronger relationships, brighter careers, happier families, and a more harmonious community. Let us learn together. Let us grow together. Let us lead together. Let us build a better future together."
+      "title": "President’s Message",
+      "welcome": "Welcome to KouPrenGPret, Harmony Development Center.",
+      "speaker": "Mrs. Chan Davy",
+      "position": "President",
+      "organization": "KouPrenGPret, Harmony Development Center",
+      "signoffRole": "President, KouPrenGPret Harmony Development Center",
+      "slogan": "“Strong Couples, Thriving Careers, Prosperous Families, and Harmonious Communities.”",
+      "quote": "“Strong Couples, Thriving Careers, Prosperous Families, and Harmonious Communities.”",
+      "content": "I am pleased to welcome our members, partners and visitors to our official website. Our purpose brings us together around a shared conviction: progress begins with people who have the knowledge, capability, values and confidence to lead their lives responsibly and contribute to the wellbeing of others.",
+      "introParagraphs": [
+        "I am pleased to welcome our members, partners and visitors to our official website. Our purpose brings us together around a shared conviction: progress begins with people who have the knowledge, capability, values and confidence to lead their lives responsibly and contribute to the wellbeing of others."
       ],
-      "pillarsTitle": "3 Main Pillars of a Meaningful Life",
+      "pillarsTitle": "Our vision connects three essential dimensions of life:",
       "pillars": [
-        "1. Priceless Couple",
-        "2. Great Career",
-        "3. Wonderful Family"
+        "Couple",
+        "Career",
+        "Family"
       ],
-      "conclusion": "We look forward to welcoming Samdach, Your Excellencies, Oknha, Lok Chumteav, civil servants, Kou PrenGPret, national and international publics, with the greatest pleasure.",
-      "closing": "Wishing you good health, lasting happiness, and great success in all your endeavors.",
-      "avatar": "/images/man-president.jpg"
+      "pillarDesc": "Relationships, working lives and family responsibilities influence one another. Stronger communication can improve understanding at home and collaboration at work. Professional growth can create greater stability and opportunity for families. Supportive families, in turn, provide a foundation for personal development and meaningful participation in society.",
+      "purposeIntro": "This connection guides our corporate purpose and impact statement:",
+      "bodyParagraphs": [
+        "At KouPrenGPret, we seek to translate this purpose into learning that people can apply in everyday life. Through shared experiences, respectful dialogue and reflection, we aim to help participants strengthen relationship skills, make informed decisions and develop constructive habits. Our approach draws on Khmer cultural roots while remaining open to relevant knowledge and practices that respond to contemporary needs.",
+        "For our members, I want participation to be both valuable and purposeful. Each person brings experiences, perspectives and abilities that can enrich the learning of others. We aspire to build a community where people feel respected, can exchange ideas thoughtfully and take an active role in their own development. Your feedback and contributions are essential to shaping work that remains relevant to the people it serves.",
+        "As President, my priority is to connect a clear vision with disciplined execution. This means setting practical goals, defining responsibilities, listening to participants and reviewing results. Trust must be earned through integrity, transparency, professionalism and consistent follow-through. These principles should guide our decisions and the quality of every experience we create.",
+        "We also welcome dialogue with government institutions, the private sector, humanitarian organisations, international organisations and civil society. By bringing together complementary expertise, resources and experience, we can identify opportunities to advance shared goals in human development, family wellbeing and community harmony. Meaningful collaboration requires clear objectives, mutual accountability and respect for each organisation’s role and mission.",
+        "Thank you for your interest in KouPrenGPret and for considering how you might contribute to this shared purpose. Whether you join as a member, share your expertise or explore a partnership, your participation can help turn learning into action and shared aspirations into practical progress."
+      ],
+      "paragraphs": [
+        "I am pleased to welcome our members, partners and visitors to our official website. Our purpose brings us together around a shared conviction: progress begins with people who have the knowledge, capability, values and confidence to lead their lives responsibly and contribute to the wellbeing of others."
+      ],
+      "conclusion": "I warmly invite you to learn, contribute and grow with us as we work towards stronger relationships, fulfilling working lives and families that support the wellbeing of every generation.",
+      "closing": "With sincere appreciation,",
+      "avatar": "/images/president.webp"
     },
     "purpose": {
       "title": "OUR PURPOSE",
@@ -1137,19 +1159,6 @@ export const overviewData = {
           },
           {
             "number": "03",
-            "titleEng": "Matchmaking & Relationship Preparation",
-            "titleKhmer": "Ethical Matchmaking & Preparation",
-            "lead": "Assisting individuals in building value-driven, lasting partnerships through:",
-            "items": [
-              "Ethical Partner Matchmaking",
-              "Compatibility Assessment",
-              "Relationship Readiness Evaluation",
-              "Value & Life-Goal Alignment",
-              "Dating & Courtship Guidance"
-            ]
-          },
-          {
-            "number": "04",
             "titleEng": "Recruitment & Talent Development",
             "titleKhmer": "Career Placement & Human Capital",
             "lead": "Connecting individuals with career growth and organizational success through:",
@@ -1160,6 +1169,19 @@ export const overviewData = {
               "Workplace & Professional Readiness",
               "Human Resource Development",
               "Employer-Candidate Facilitation"
+            ]
+          },
+          {
+            "number": "04",
+            "titleEng": "Matchmaking & Relationship Preparation",
+            "titleKhmer": "Ethical Matchmaking & Preparation",
+            "lead": "Assisting individuals in building value-driven, lasting partnerships through:",
+            "items": [
+              "Ethical Partner Matchmaking",
+              "Compatibility Assessment",
+              "Relationship Readiness Evaluation",
+              "Value & Life-Goal Alignment",
+              "Dating & Courtship Guidance"
             ]
           },
           {
@@ -1208,7 +1230,7 @@ export const overviewData = {
         },
         {
           "name": "Mrs. CHAN DAVY",
-          "position": "Co-Founder & President",
+          "position": "Co-Founder & Directress General",
           "image": "/images/team/member1.webp"
         },
         {
@@ -1292,36 +1314,36 @@ export const overviewData = {
       ]
     },
     "biography": {
-      "name": "PICH CHETRA",
+      "name": "CHAN DAVY",
       "subtitle": "Entrepreneur | Producer | Advocate | Host",
       "title": "Professional Biography",
       "focusLabel": "Business Focus:",
       "focus": "Hospitality & Tourism Innovation | Wellness | Education | Film, Media & Entertainment",
-      "intro": "Pich Chetra is a Cambodian entrepreneur, producer, advocate and host with more than 30 years of professional experience spanning hospitality, corporate leadership, brand management and development, and the creative industries. His work connects business innovation with Khmer cultural preservation, education and the advancement of harmonious couples, families and communities.",
+      "intro": "Chan Davy is a Cambodian entrepreneur, producer, advocate and host with more than 30 years of professional experience spanning hospitality, corporate leadership, brand management and development, and the creative industries. Her work connects business innovation with Khmer cultural preservation, education and the advancement of harmonious couples, families and communities.",
       "sections": [
         {
           "title": "Business Leadership",
           "paragraphs": [
-            "As Chairman of Koh Slaket Studios, he guides the destination’s strategic development around its positioning, “Blending Culture, Nature and Diverse Culinary Experiences.” His entrepreneurial portfolio includes Davitra Cambodia, Davitra Media, Davitra Institute, the Shop&Luck e-commerce platform and KonPheek, a movie and music application. His business interests extend across tourism, wellness, education and digital entertainment."
+            "As Founder and Executive of Koh Slaket Studios, she guides the destination’s strategic development around its positioning, “Blending Culture, Nature and Diverse Culinary Experiences.” Her entrepreneurial portfolio includes Davitra Cambodia, Davitra Media, Davitra Institute, the Shop&Luck e-commerce platform and KonPheek, a movie and music application. Her business interests extend across tourism, wellness, education and digital entertainment."
           ]
         },
         {
           "title": "Production and Cultural Contribution",
           "paragraphs": [
-            "As Co-Founder, Executive Producer and Host of Kou Preng Pret, alongside his wife, Chan Davy, he brings couple and family development into public dialogue through a reality couple talk show and edutainment program. Officially recognized by the Ministry of Information and fully supported by the Ministry of Culture and Fine Arts, the show has reached a broad audience in Cambodia and among Cambodian communities abroad.",
-            "His production portfolio encompasses original Khmer songs and music videos, educational and entertainment videos, traditional Khmer songs for the Ministry of Culture and Fine Arts, and music audio production for the Student Scholarship Association.",
-            "His production portfolio also includes hit songs that have contributed to his national recognition, including “Oun Leng Pdey Huey” by Khat Sokhim, “Kou Preng Pret” by Him Sivon & Ek Side, and “Khork Sne Mok Rong Chak” by Vouern Chiva.",
-            "Selected achievements include recognition through Smart’s Pleng Music Awards. His cultural work also includes cooperation agreements concerning mixed arts and cultural preservation."
+            "As Co-Founder, Executive Producer and Host of Kou Preng Pret, alongside her husband, Pich Chetra, she brings couple and family development into public dialogue through a reality couple talk show and edutainment program. Officially recognized by the Ministry of Information and fully supported by the Ministry of Culture and Fine Arts, the show has reached a broad audience in Cambodia and among Cambodian communities abroad.",
+            "Her production portfolio encompasses original Khmer songs and music videos, educational and entertainment videos, traditional Khmer songs for the Ministry of Culture and Fine Arts, and music audio production for the Student Scholarship Association.",
+            "Her production portfolio also includes hit songs that have contributed to national recognition, including “Oun Leng Pdey Huey” by Khat Sokhim, “Kou Preng Pret” by Him Sivon & Ek Side, and “Khork Sne Mok Rong Chak” by Vouern Chiva.",
+            "Selected achievements include recognition through Smart’s Pleng Music Awards. Her cultural work also includes cooperation agreements concerning mixed arts and cultural preservation."
           ]
         },
         {
           "title": "Advocacy and Education",
           "paragraphs": [
-            "As Founder and a member of the Board of Directors of Harmony Development Center, Pich Chetra advocates for personal development, stronger relationships, responsible marriage and family harmony through the pillars of Couple, Career and Family. He also shares his experience through speaking and training in entrepreneurship, couplepreneurship, brand management and hospitality."
+            "As Founder and President of Harmony Development Center, Chan Davy advocates for personal development, stronger relationships, responsible marriage and family harmony through the pillars of Couple, Career and Family. She also shares her experience through speaking and training in entrepreneurship, couplepreneurship, brand management and hospitality."
           ]
         }
       ],
-      "footer": "PICH CHETRA | PROFESSIONAL BIOGRAPHY"
+      "footer": "CHAN DAVY | PROFESSIONAL BIOGRAPHY"
     }
   }
 };

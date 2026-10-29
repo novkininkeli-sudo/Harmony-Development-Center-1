@@ -4,7 +4,7 @@
 
     <main class="main-content-pane">
       <div class="bio-page-wrapper">
-        <!-- Top Action Bar (Breadcrumbs & PDF Download) -->
+        <!-- Top Action Bar (Breadcrumbs) -->
         <div class="bio-top-bar">
           <nav class="breadcrumb-trail" aria-label="Breadcrumb">
             <router-link to="/">{{ t.nav.home }}</router-link>
@@ -15,16 +15,6 @@
               {{ lang === 'km' ? '១១. ' + bio.title : '11. ' + bio.title }}
             </span>
           </nav>
-
-          <a 
-            :href="pdfDownloadUrl" 
-            target="_blank" 
-            class="download-pdf-btn"
-            :title="lang === 'km' ? 'ទាញយកឯកសារជីវប្រវត្តិផ្លូវការ (PDF)' : 'Download Official Biography PDF'"
-          >
-            <FileDown size="16" />
-            <span>{{ lang === 'km' ? 'ឯកសារ PDF ផ្លូវការ' : 'Download Official PDF' }}</span>
-          </a>
         </div>
 
         <!-- Official Biography Document Sheet (Faithful to the original PDF) -->
@@ -60,7 +50,7 @@
                 :title="lang === 'km' ? 'ចុចដើម្បីមើលរូបភាពពេញ' : 'Click to view full portrait'"
               >
                 <img 
-                  :src="pichChetraImg" 
+                  :src="chanDavyImg" 
                   :alt="bio.name" 
                   class="portrait-img"
                   loading="eager"
@@ -121,7 +111,7 @@
               <X size="22" />
             </button>
             <img 
-              :src="pichChetraImg" 
+              :src="chanDavyImg" 
               :alt="bio.name" 
               class="lightbox-full-img"
             />
@@ -143,17 +133,17 @@ import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { FileDown, Maximize2, X } from 'lucide-vue-next';
-import pichChetraImg from '../../assets/members/7.webp';
+import { Maximize2, X } from 'lucide-vue-next';
+import chanDavyImg from '../../assets/president.webp';
 
 const { t, lang } = useLanguage();
 
 // Current biography object according to active language
 const bio = computed(() => {
   return t.value?.overview?.biography || {
-    name: lang.value === 'km' ? 'ពេជ្រ ចិត្រា' : 'PICH CHETRA',
+    name: lang.value === 'km' ? 'អ្នកស្រី ចាន់ ដាវី' : 'CHAN DAVY',
     subtitle: lang.value === 'km' 
-      ? 'សហគ្រិន | ផលិតករ | អ្នកជំរុញការអភិវឌ្ឍសង្គម | ពិធីករ' 
+      ? 'សហគ្រិន | ផលិតករ | អ្នកជំរុញការអភិវឌ្ឍសង្គម | ពិធីការិនី' 
       : 'Entrepreneur | Producer | Advocate | Host',
     title: lang.value === 'km' ? 'ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'Professional Biography',
     focusLabel: lang.value === 'km' ? 'វិស័យអាជីវកម្ម៖' : 'Business Focus:',
@@ -162,15 +152,8 @@ const bio = computed(() => {
       : 'Hospitality & Tourism Innovation | Wellness | Education | Film, Media & Entertainment',
     intro: '',
     sections: [],
-    footer: lang.value === 'km' ? 'ពេជ្រ ចិត្រា | ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'PICH CHETRA | PROFESSIONAL BIOGRAPHY'
+    footer: lang.value === 'km' ? 'អ្នកស្រី ចាន់ ដាវី | ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'CHAN DAVY | PROFESSIONAL BIOGRAPHY'
   };
-});
-
-// PDF download URL mapped to respective language
-const pdfDownloadUrl = computed(() => {
-  return lang.value === 'km'
-    ? '/documents/Pich_Chetra_Professional_Biography_KH_Updated.pdf'
-    : '/documents/Pich_Chetra_Professional_Biography_EN.pdf';
 });
 
 // Portrait modal state
@@ -207,31 +190,6 @@ onUnmounted(() => {
   margin-bottom: 18px;
 }
 
-.download-pdf-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: #ffffff;
-  color: var(--primary-blue, #002d5c);
-  border: 1.5px solid var(--accent-gold, #c59b27);
-  border-radius: 8px;
-  padding: 8px 16px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-decoration: none;
-  box-shadow: 0 2px 8px rgba(197, 155, 39, 0.15);
-  transition: all 0.2s ease;
-  white-space: nowrap;
-}
-
-.download-pdf-btn:hover {
-  background: var(--primary-blue, #002d5c);
-  color: #ffffff;
-  border-color: var(--primary-blue, #002d5c);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(0, 45, 92, 0.2);
-}
-
 /* 2. Document Sheet - Authentic & Elegant */
 .bio-document-sheet {
   background: #ffffff;
@@ -265,10 +223,10 @@ onUnmounted(() => {
 
 .person-name {
   font-family: var(--font-khmer-title, inherit);
-  font-size: 2.35rem;
+  font-size: clamp(1.75rem, 2.4vw, 2.2rem);
   font-weight: 800;
   color: #123e35; /* Dark teal / pine tone matching the PDF header */
-  line-height: 1.25;
+  line-height: 1.75;
   margin: 0 0 10px 0;
   letter-spacing: 0.5px;
 }
@@ -277,7 +235,7 @@ onUnmounted(() => {
   font-size: 1.02rem;
   font-weight: 600;
   color: #b5852a; /* Warm golden-brown matching the PDF role line */
-  line-height: 1.45;
+  line-height: 1.65;
   margin: 0;
 }
 
@@ -351,7 +309,7 @@ onUnmounted(() => {
   font-weight: 800;
   color: #123e35;
   margin: 18px 0 10px 0;
-  line-height: 1.35;
+  line-height: 1.65;
 }
 
 /* Business Focus */
@@ -396,7 +354,7 @@ onUnmounted(() => {
   font-weight: 800;
   color: #123e35;
   margin: 0 0 10px 0;
-  line-height: 1.35;
+  line-height: 1.65;
 }
 
 /* Document Footer */
@@ -523,11 +481,13 @@ onUnmounted(() => {
   }
 
   .person-name {
-    font-size: 1.85rem;
+    font-size: 1.75rem;
+    line-height: 1.75;
   }
 
   .person-roles {
     font-size: 0.92rem;
+    line-height: 1.6;
   }
 
   .portrait-frame {

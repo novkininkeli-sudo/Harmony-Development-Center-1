@@ -37,23 +37,8 @@ export const revenueData = {
         "action": "មើលវគ្គសិក្សា"
       },
       {
-        "id": "matchmaking",
-        "title": "៣. ការផ្គូផ្គងគូជីវិត និងការត្រៀមខ្លួនសម្រាប់ទំនាក់ទំនង",
-        "tag": "Matchmaking & Relationship Preparation",
-        "desc": "ផ្តល់ការគាំទ្រដល់បុគ្គលដែលមានបំណងស្វែងរកដៃគូជីវិត និងកសាងទំនាក់ទំនងប្រកបដោយភាពសមស្រប និងការទទួលខុសត្រូវ តាមរយៈ៖",
-        "items": [
-          "ការផ្គូផ្គងដៃគូប្រកបដោយក្រមសីលធម៌",
-          "ការវាយតម្លៃភាពសមស្រប និងភាពចុះសម្រុងគ្នា",
-          "ការវាយតម្លៃភាពត្រៀមខ្លួនសម្រាប់ទំនាក់ទំនង និងអាពាហ៍ពិពាហ៍",
-          "ការស្វែងរក និងសម្របសម្រួលតម្លៃ គោលការណ៍ និងគោលដៅជីវិត",
-          "ការណែនាំ និងគាំទ្រដំណើរការស្គាល់ចិត្ត និងស្វែងយល់គ្នាមុនរៀបការ"
-        ],
-        "icon": "Sparkles",
-        "action": "ចុះឈ្មោះផ្គូផ្គង"
-      },
-      {
         "id": "recruitment",
-        "title": "៤. ការជ្រើសរើសបុគ្គលិក និងការអភិវឌ្ឍទេពកោសល្យ",
+        "title": "៣. ការជ្រើសរើសបុគ្គលិក និងការអភិវឌ្ឍទេពកោសល្យ",
         "tag": "Recruitment & Talent Development",
         "desc": "ជួយភ្ជាប់មនុស្សដែលមានសមត្ថភាពទៅនឹងឱកាសការងារសមស្រប និងអភិវឌ្ឍសក្តានុពលរបស់បុគ្គលឱ្យកាន់តែមានប្រសិទ្ធភាព តាមរយៈ៖",
         "items": [
@@ -66,6 +51,21 @@ export const revenueData = {
         ],
         "icon": "UserCheck",
         "action": "ដាក់ពាក្យ / ជ្រើសរើស"
+      },
+      {
+        "id": "matchmaking",
+        "title": "៤. ការផ្គូផ្គងគូជីវិត និងការត្រៀមខ្លួនសម្រាប់ទំនាក់ទំនង",
+        "tag": "Matchmaking & Relationship Preparation",
+        "desc": "ផ្តល់ការគាំទ្រដល់បុគ្គលដែលមានបំណងស្វែងរកដៃគូជីវិត និងកសាងទំនាក់ទំនងប្រកបដោយភាពសមស្រប និងការទទួលខុសត្រូវ តាមរយៈ៖",
+        "items": [
+          "ការផ្គូផ្គងដៃគូប្រកបដោយក្រមសីលធម៌",
+          "ការវាយតម្លៃភាពសមស្រប និងភាពចុះសម្រុងគ្នា",
+          "ការវាយតម្លៃភាពត្រៀមខ្លួនសម្រាប់ទំនាក់ទំនង និងអាពាហ៍ពិពាហ៍",
+          "ការស្វែងរក និងសម្របសម្រួលតម្លៃ គោលការណ៍ និងគោលដៅជីវិត",
+          "ការណែនាំ និងគាំទ្រដំណើរការស្គាល់ចិត្ត និងស្វែងយល់គ្នាមុនរៀបការ"
+        ],
+        "icon": "Sparkles",
+        "action": "ចុះឈ្មោះផ្គូផ្គង"
       },
       {
         "id": "networking",
@@ -125,23 +125,8 @@ export const revenueData = {
         "action": "View Courses"
       },
       {
-        "id": "matchmaking",
-        "title": "3. Matchmaking & Relationship Preparation",
-        "tag": "Matchmaking & Relationship Preparation",
-        "desc": "Ethical partner matching, compatibility assessment, relationship-readiness evaluation, values alignment, and guided courtship preparation.",
-        "items": [
-          "Ethical Partner Matching",
-          "Compatibility & Harmony Assessment",
-          "Relationship-readiness Evaluation",
-          "Values, Principles & Life Goals Alignment",
-          "Guided Courtship & Mutual Understanding Preparation"
-        ],
-        "icon": "Sparkles",
-        "action": "Apply for Matchmaking"
-      },
-      {
         "id": "recruitment",
-        "title": "4. Recruitment & Talent Development",
+        "title": "3. Recruitment & Talent Development",
         "tag": "Recruitment & Talent Development",
         "desc": "Talent identification, career assessment, job matching, professional-readiness preparation, workforce development, and employer–candidate connections.",
         "items": [
@@ -154,6 +139,21 @@ export const revenueData = {
         ],
         "icon": "UserCheck",
         "action": "Recruit Talent / Apply"
+      },
+      {
+        "id": "matchmaking",
+        "title": "4. Matchmaking & Relationship Preparation",
+        "tag": "Matchmaking & Relationship Preparation",
+        "desc": "Ethical partner matching, compatibility assessment, relationship-readiness evaluation, values alignment, and guided courtship preparation.",
+        "items": [
+          "Ethical Partner Matching",
+          "Compatibility & Harmony Assessment",
+          "Relationship-readiness Evaluation",
+          "Values, Principles & Life Goals Alignment",
+          "Guided Courtship & Mutual Understanding Preparation"
+        ],
+        "icon": "Sparkles",
+        "action": "Apply for Matchmaking"
       },
       {
         "id": "networking",

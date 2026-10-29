@@ -98,7 +98,7 @@
                       <span>{{ lang === 'km' ? 'អត្ថន័យនៃនិមិត្តសញ្ញា' : 'Our Logo & Its Meaning' }}</span>
                     </router-link>
                     <router-link to="/overview/president" class="acc-sub-link" @click="onNavClick">
-                      <span>{{ lang === 'km' ? 'សារពីប្រធាន' : "Board of Directors’ Message" }}</span>
+                      <span>{{ lang === 'km' ? 'សារស្វាគមន៍របស់អគ្គនាយិការ' : "President’s Message" }}</span>
                     </router-link>
                     <router-link to="/overview/purpose" class="acc-sub-link" @click="onNavClick">
                       <span>{{ lang === 'km' ? 'គោលបំណងរបស់យើង' : 'Our Purposes' }}</span>
@@ -172,26 +172,26 @@
                 >
                   <div class="header-left">
                     <Sparkles size="15" class="acc-icon" />
-                    <span class="group-title-text">{{ lang === 'km' ? 'សសរស្តម្ភសេវាកម្មសំខាន់ៗទាំង ៥' : 'Five Core Service Areas' }}</span>
+                    <span class="group-title-text">{{ lang === 'km' ? 'សសរស្តម្ភសេវាកម្មសំខាន់ៗទាំង ៥' : '5 Core Service Areas' }}</span>
                   </div>
                   <ChevronDown size="14" class="acc-chevron" :class="{ 'rotated': isSectionOpen('services') }" />
                 </button>
                 <transition name="accordion">
                   <div v-show="isSectionOpen('services')" class="nav-group-items">
                     <router-link to="/services/coaching-counselling" class="acc-sub-link" @click="onNavClick">
-                      <span>{{ lang === 'km' ? '១. ការប្រឹក្សា និងការណែនាំអភិវឌ្ឍជីវិត' : '1. Coaching & Counselling' }}</span>
+                      <span>{{ lang === 'km' ? 'ការប្រឹក្សា និងការណែនាំអភិវឌ្ឍជីវិត' : 'Coaching & Counselling' }}</span>
                     </router-link>
                     <router-link to="/services/capacity-building" class="acc-sub-link" @click="onNavClick">
-                      <span>{{ lang === 'km' ? '២. ការកសាងសមត្ថភាព និងការអប់រំ' : '2. Capacity Building & Education' }}</span>
-                    </router-link>
-                    <router-link to="/services/matchmaking" class="acc-sub-link" @click="onNavClick">
-                      <span>{{ lang === 'km' ? '៣. ការផ្គូផ្គងគូជីវិត និងការត្រៀមខ្លួនសម្រាប់ទំនាក់ទំនង' : '3. Matchmaking & Relationship Preparation' }}</span>
+                      <span>{{ lang === 'km' ? 'ការកសាងសមត្ថភាព និងការអប់រំ' : 'Capacity Building & Education' }}</span>
                     </router-link>
                     <router-link to="/services/recruitment" class="acc-sub-link" @click="onNavClick">
-                      <span>{{ lang === 'km' ? '៤. ការជ្រើសរើសបុគ្គលិក និងការអភិវឌ្ឍទេពកោសល្យ' : '4. Recruitment & Talent Development' }}</span>
+                      <span>{{ lang === 'km' ? 'ការជ្រើសរើសបុគ្គលិក និងការអភិវឌ្ឍទេពកោសល្យ' : 'Recruitment & Talent Development' }}</span>
+                    </router-link>
+                    <router-link to="/services/matchmaking" class="acc-sub-link" @click="onNavClick">
+                      <span>{{ lang === 'km' ? 'ការផ្គូផ្គងគូជីវិត និងការត្រៀមខ្លួនសម្រាប់ទំនាក់ទំនង' : 'Matchmaking & Relationship Preparation' }}</span>
                     </router-link>
                     <router-link to="/services/networking-events" class="acc-sub-link" @click="onNavClick">
-                      <span>{{ lang === 'km' ? '៥. បណ្តាញទំនាក់ទំនង និងការរៀបចំព្រឹត្តិការណ៍' : '5. Networking & Events' }}</span>
+                      <span>{{ lang === 'km' ? 'បណ្តាញទំនាក់ទំនង និងការរៀបចំព្រឹត្តិការណ៍' : 'Networking & Events' }}</span>
                     </router-link>
                   </div>
                 </transition>
@@ -288,7 +288,7 @@
                             :class="['acc-nested-link', { active: $route.path === '/facilities/restaurant-cafe/malisrout' }]"
                             @click="onNavClick"
                           >
-                            <span>{{ lang === 'km' ? 'ម្លិះរួត' : 'Malisrout' }}</span>
+                            <span>{{ lang === 'km' ? 'រំដួល ម្លិះរួត' : 'Rumdoul Malis Rout' }}</span>
                           </router-link>
                         </div>
                       </transition>
@@ -457,7 +457,7 @@
                       :class="['acc-sub-link', { active: $route.path.startsWith('/kou-prengpret/new-couples') }]"
                       @click="onNavClick"
                     >
-                      <span>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធថ្មីៗ' : 'New KouPrenGPret Couples' }}</span>
+                      <span>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធថ្មីៗ' : 'New Couples of KouPrenGPret' }}</span>
                     </router-link>
                     <router-link 
                       to="/kou-prengpret/workshops" 
@@ -562,24 +562,24 @@
         <div class="sidebar-card">
           <div class="sidebar-card-header">
             <UserCheck size="16" style="flex-shrink: 0;" />
-            <h4>{{ lang === 'km' ? 'ស្ថាបនិក និងប្រធាន' : 'Founder & President' }}</h4>
+            <h4>{{ lang === 'km' ? 'អគ្គនាយិការ' : 'President' }}</h4>
           </div>
           <div class="sidebar-card-body president-widget">
             <img 
-              :src="manPresidentImg" 
-              :alt="lang === 'km' ? 'លោក ពេជ្រ ចិត្រា' : 'Mr. Pich Chetra'" 
+              :src="presidentImg" 
+              :alt="lang === 'km' ? 'អ្នកស្រី ចាន់ ដាវី' : 'Mrs. Chan Davy'" 
               class="president-avatar"
               loading="lazy"
             />
-            <h5 class="president-name">{{ lang === 'km' ? 'លោក ពេជ្រ ចិត្រា' : 'Mr. Pich Chetra' }}</h5>
-            <p class="president-title">{{ lang === 'km' ? 'ស្ថាបនិក និងប្រធាន មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)' : 'Founder & President of Harmony Development Center (HDC)' }}</p>
+            <h5 class="president-name">{{ lang === 'km' ? 'អ្នកស្រី ចាន់ ដាវី' : 'Mrs. Chan Davy' }}</h5>
+            <p class="president-title">{{ lang === 'km' ? 'អគ្គនាយិការ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' : 'President, KouPrenGPret Harmony Development Center' }}</p>
             <p class="president-quote">
-              "{{ lang === 'km' 
-                ? 'សុភមង្គលពិតប្រាកដ ចាប់ផ្តើមពីការយល់ដឹងពីខ្លួនឯង ការជ្រើសរើសដៃគូត្រូវ និងការកសាងគ្រួសាររឹងមាំ។' 
-                : 'True happiness begins with self-awareness, choosing the right partner, and building a strong family.' }}"
+              {{ lang === 'km' 
+                ? '«ស្វាមីភរិយារឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា»' 
+                : '“Strong Couples, Thriving Careers, Prosperous Families, and Harmonious Communities.”' }}
             </p>
             <router-link to="/overview/president" class="read-more-link" @click="onNavClick">
-              <span>{{ lang === 'km' ? 'អានសារស្វាគមន៍ទាំងស្រុង' : "Read President's Full Message" }}</span>
+              <span>{{ lang === 'km' ? 'អានសារស្វាគមន៍ទាំងស្រុង' : "Read Full Message" }}</span>
               <ArrowRight size="13" />
             </router-link>
           </div>
@@ -626,7 +626,7 @@ import { useRoute } from 'vue-router';
 import { useLanguage } from '../../composables/useLanguage';
 import { useMobileNav } from '../../composables/useMobileNav';
 import logoImg from '@/assets/images/logo/logo.png';
-import manPresidentImg from '@/assets/man-president.jpg';
+import presidentImg from '@/assets/president.webp';
 import {
   X,
   Search,

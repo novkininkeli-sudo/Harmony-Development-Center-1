@@ -35,15 +35,19 @@
           </div>
         </div>
 
-        <!-- 3. Clean Reading Paragraphs -->
+        <!-- 3. Clean Reading Paragraphs (Intro) -->
         <div class="pres-text-content">
-          <p v-for="(para, idx) in t.overview.presidentMessage.paragraphs" :key="idx" class="pres-body-para">
+          <p 
+            v-for="(para, idx) in (t.overview.presidentMessage.introParagraphs || t.overview.presidentMessage.paragraphs)" 
+            :key="'intro-' + idx" 
+            class="pres-body-para"
+          >
             {{ para }}
           </p>
         </div>
 
         <!-- 4. Foundational Pillars -->
-        <div class="pres-pillars-section">
+        <div v-if="t.overview.presidentMessage.pillars?.length" class="pres-pillars-section">
           <h3 class="pillars-title">
             <Sparkles size="16" class="pillars-icon" />
             <span>{{ t.overview.presidentMessage.pillarsTitle || (lang === 'km' ? 'សសរស្តម្ភសំខាន់ៗនៃជីវិតដ៏មានអត្ថន័យចំនួន ៣' : '3 Main Pillars of a Meaningful Life') }}</span>
@@ -54,14 +58,39 @@
               <span class="pillar-label">{{ pillar }}</span>
             </div>
           </div>
+          <p v-if="t.overview.presidentMessage.pillarDesc" class="pillar-desc-text">
+            {{ t.overview.presidentMessage.pillarDesc }}
+          </p>
         </div>
 
-        <!-- 5. Visionary Conclusion Box -->
-        <div class="pres-conclusion-card">
+        <!-- 5. Purpose & Impact Slogan Banner -->
+        <div v-if="t.overview.presidentMessage.slogan" class="pres-purpose-callout">
+          <p v-if="t.overview.presidentMessage.purposeIntro" class="purpose-intro-lead">
+            {{ t.overview.presidentMessage.purposeIntro }}
+          </p>
+          <div class="purpose-slogan-box">
+            <Quote size="22" class="purpose-quote-icon" />
+            <p class="purpose-slogan-text">{{ t.overview.presidentMessage.slogan }}</p>
+          </div>
+        </div>
+
+        <!-- 6. Secondary Body Paragraphs -->
+        <div v-if="t.overview.presidentMessage.bodyParagraphs?.length" class="pres-text-content">
+          <p 
+            v-for="(para, idx) in t.overview.presidentMessage.bodyParagraphs" 
+            :key="'body-' + idx" 
+            class="pres-body-para"
+          >
+            {{ para }}
+          </p>
+        </div>
+
+        <!-- 7. Visionary Conclusion Box -->
+        <div v-if="t.overview.presidentMessage.conclusion" class="pres-conclusion-card">
           <p class="conclusion-text">{{ t.overview.presidentMessage.conclusion }}</p>
         </div>
 
-        <!-- 6. Formal Sign-off -->
+        <!-- 8. Formal Sign-off -->
         <footer class="pres-signoff-row">
           <div class="signoff-box">
             <p v-if="t.overview.presidentMessage?.closing" class="signoff-closing">{{ t.overview.presidentMessage.closing }}</p>
@@ -83,16 +112,16 @@ import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { Award, Sparkles, CheckCircle2, Quote } from 'lucide-vue-next';
-import manPresidentImg from '../../assets/man-president.jpg';
+import presidentImg from '../../assets/president.webp';
 
 const { t, lang } = useLanguage();
 
 const presidentAvatarSrc = computed(() => {
-  return t.value?.overview?.presidentMessage?.avatar || manPresidentImg;
+  return presidentImg;
 });
 
 function onPresidentImgError(e) {
-  e.target.src = manPresidentImg;
+  e.target.src = presidentImg;
 }
 </script>
 
@@ -305,19 +334,73 @@ function onPresidentImgError(e) {
   line-height: 1.35;
 }
 
-/* 5. Visionary Conclusion Box (Warm & Soft) */
+.pillar-desc-text {
+  margin: 16px 0 0 0;
+  color: #334155;
+  font-size: 1.02rem;
+  line-height: 1.85;
+  font-family: var(--font-body);
+}
+
+/* 5. Purpose & Slogan Callout */
+.pres-purpose-callout {
+  margin: 26px 0 30px 0;
+}
+
+.purpose-intro-lead {
+  font-family: var(--font-khmer-title);
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  color: var(--primary-blue) !important;
+  margin: 0 0 12px 0 !important;
+  line-height: 1.6;
+}
+
+.purpose-slogan-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: linear-gradient(135deg, #fefdf9 0%, #f4f8fd 100%);
+  border: 1.5px solid #d4af37;
+  border-radius: 12px;
+  padding: 20px 24px;
+  text-align: center;
+  box-shadow: 0 4px 18px rgba(212, 175, 55, 0.12);
+}
+
+.purpose-quote-icon {
+  color: #d4af37;
+  flex-shrink: 0;
+}
+
+.content-box p.purpose-slogan-text,
+html[lang="km"] .content-box p.purpose-slogan-text,
+html[lang="en"] .content-box p.purpose-slogan-text,
+.purpose-slogan-text {
+  margin: 0 !important;
+  font-family: var(--font-khmer-title) !important;
+  font-size: 1.22rem !important;
+  font-weight: 700 !important;
+  color: #0b3764 !important;
+  line-height: 1.7 !important;
+  letter-spacing: normal !important;
+  text-align: center !important;
+}
+
+/* 6. Visionary Conclusion Box (Warm & Soft) */
 .pres-conclusion-card {
   display: flex;
   gap: 14px;
-  background: #fffdfa;
-  padding: 18px 22px;
-  border-left: none;
-  border-radius: 0 10px 10px 0;
+  background: #fdfaf3;
+  padding: 20px 24px;
+  border-left: 4px solid #d4af37;
+  border-radius: 0 12px 12px 0;
   border-top: none;
   border-bottom: none;
   border-right: none;
-  box-shadow: 0 2px 10px rgba(212, 175, 55, 0.08);
-  margin-bottom: 24px;
+  box-shadow: 0 2px 12px rgba(212, 175, 55, 0.1);
+  margin-bottom: 28px;
 }
 
 .conclusion-quote-icon {
@@ -449,6 +532,18 @@ function onPresidentImgError(e) {
   }
   .pillars-grid {
     grid-template-columns: 1fr;
+  }
+  .purpose-slogan-box {
+    padding: 16px 18px;
+    gap: 10px;
+    flex-direction: column;
+  }
+  .content-box p.purpose-slogan-text,
+  html[lang="km"] .content-box p.purpose-slogan-text,
+  html[lang="en"] .content-box p.purpose-slogan-text,
+  .purpose-slogan-text {
+    font-size: 1.08rem !important;
+    line-height: 1.65 !important;
   }
   .pres-signoff-row {
     flex-direction: column;
