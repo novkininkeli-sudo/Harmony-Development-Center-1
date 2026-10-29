@@ -24,18 +24,22 @@
           <div class="gold-divider"></div>
         </header>
 
-        <!-- 3. Core Values Image Showcase (Image 1: core.jpg) -->
+        <!-- 3. Main Core Values Diagram (main-core-kh / main-core-en) -->
         <div class="core-image-wrapper">
           <div 
             class="core-image-frame"
-            @click="openModal(currentCoreImg, coreCaption)"
+            @click="openModal(mainCoreItem)"
             :title="lang === 'km' ? 'ចុចដើម្បីមើលរូបភាពធំ' : 'Click to view full image'"
             role="button"
             tabindex="0"
-            @keydown.enter="openModal(currentCoreImg, coreCaption)"
-            @keydown.space.prevent="openModal(currentCoreImg, coreCaption)"
+            @keydown.enter="openModal(mainCoreItem)"
+            @keydown.space.prevent="openModal(mainCoreItem)"
           >
-            <img :src="currentCoreImg" alt="HDC Core Values" class="core-showcase-img" />
+            <img 
+              :src="lang === 'en' ? mainCoreItem.imgEn : mainCoreItem.imgKm" 
+              :alt="lang === 'km' ? mainCoreItem.alt.km : mainCoreItem.alt.en" 
+              class="core-showcase-img" 
+            />
             
             <div class="image-hover-action">
               <ZoomIn size="18" />
@@ -44,274 +48,56 @@
           </div>
         </div>
 
-        <!-- 4. Text under Image 1 (Plain) -->
+        <!-- Text under Main Core Values Diagram -->
         <p class="core-values-desc">
           {{ lang === 'km' ? coreCaption.km : coreCaption.en }}
         </p>
 
-        <!-- Divider / Spacing between images -->
         <div class="core-section-spacer"></div>
 
-        <!-- 5. Harmony Image Showcase (Image 2: sokadom.jpg) -->
-        <div class="core-image-wrapper">
-          <div 
-            class="core-image-frame portrait-frame"
-            @click="openModal(sokadomImg, sokadomCaption)"
-            :title="lang === 'km' ? 'ចុចដើម្បីមើលរូបភាពធំ' : 'Click to view full image'"
-            role="button"
-            tabindex="0"
-            @keydown.enter="openModal(sokadomImg, sokadomCaption)"
-            @keydown.space.prevent="openModal(sokadomImg, sokadomCaption)"
-          >
-            <img :src="sokadomImg" alt="HDC Harmony - សុខដុមរមនា" class="core-showcase-img" />
-            
-            <div class="image-hover-action">
-              <ZoomIn size="18" />
-              <span>{{ lang === 'km' ? 'ពង្រីករូបភាពធំ' : 'View Full Image' }}</span>
+        <!-- 4. The 9 Core Value Banners (Iterated with v-for) -->
+        <template v-for="(item, idx) in bannerItems" :key="item.id">
+          <div class="core-image-wrapper">
+            <div 
+              class="core-image-frame portrait-frame"
+              @click="openModal(item)"
+              :title="lang === 'km' ? 'ចុចដើម្បីមើលរូបភាពធំ' : 'Click to view full image'"
+              role="button"
+              tabindex="0"
+              @keydown.enter="openModal(item)"
+              @keydown.space.prevent="openModal(item)"
+            >
+              <img 
+                :src="lang === 'en' ? item.imgEn : item.imgKm" 
+                :alt="lang === 'km' ? item.alt.km : item.alt.en" 
+                class="core-showcase-img" 
+                loading="lazy"
+              />
+              
+              <div class="image-hover-action">
+                <ZoomIn size="18" />
+                <span>{{ lang === 'km' ? 'ពង្រីករូបភាពធំ' : 'View Full Image' }}</span>
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- 6. Text under Image 2 (Plain) -->
-        <div class="core-values-desc">
-          <template v-if="lang === 'km'">
-            <div v-for="(line, idx) in sokadomCaption.km" :key="idx" class="desc-line">{{ line }}</div>
-          </template>
-          <template v-else>
-            <p>{{ sokadomCaption.en }}</p>
-          </template>
-        </div>
-
-        <!-- Divider / Spacing between images -->
-        <div class="core-section-spacer"></div>
-
-        <!-- 7. Loyalty Image Showcase (Image 3: royal.jpg) -->
-        <div class="core-image-wrapper">
-          <div 
-            class="core-image-frame"
-            @click="openModal(royalImg, royalCaption)"
-            :title="lang === 'km' ? 'ចុចដើម្បីមើលរូបភាពធំ' : 'Click to view full image'"
-            role="button"
-            tabindex="0"
-            @keydown.enter="openModal(royalImg, royalCaption)"
-            @keydown.space.prevent="openModal(royalImg, royalCaption)"
-          >
-            <img :src="royalImg" alt="HDC Loyalty - ភក្តីភាព" class="core-showcase-img" />
-            
-            <div class="image-hover-action">
-              <ZoomIn size="18" />
-              <span>{{ lang === 'km' ? 'ពង្រីករូបភាពធំ' : 'View Full Image' }}</span>
-            </div>
+          <!-- Text under Banner -->
+          <div class="core-values-desc">
+            <template v-if="lang === 'km'">
+              <template v-if="Array.isArray(item.caption.km)">
+                <div v-for="(line, lineIdx) in item.caption.km" :key="lineIdx" class="desc-line">{{ line }}</div>
+              </template>
+              <template v-else>
+                <p>{{ item.caption.km }}</p>
+              </template>
+            </template>
+            <template v-else>
+              <p>{{ item.caption.en }}</p>
+            </template>
           </div>
-        </div>
 
-        <!-- 8. Text under Image 3 (Plain) -->
-        <div class="core-values-desc">
-          <template v-if="lang === 'km'">
-            <div v-for="(line, idx) in royalCaption.km" :key="idx" class="desc-line">{{ line }}</div>
-          </template>
-          <template v-else>
-            <p>{{ royalCaption.en }}</p>
-          </template>
-        </div>
-
-        <!-- Divider / Spacing between images -->
-        <div class="core-section-spacer"></div>
-
-        <!-- 9. Virtue Image Showcase (Image 4: virtue.jpg) -->
-        <div class="core-image-wrapper">
-          <div 
-            class="core-image-frame"
-            @click="openModal(virtueImg, virtueCaption)"
-            :title="lang === 'km' ? 'ចុចដើម្បីមើលរូបភាពធំ' : 'Click to view full image'"
-            role="button"
-            tabindex="0"
-            @keydown.enter="openModal(virtueImg, virtueCaption)"
-            @keydown.space.prevent="openModal(virtueImg, virtueCaption)"
-          >
-            <img :src="virtueImg" alt="HDC Virtue - គុណធម៌" class="core-showcase-img" />
-            
-            <div class="image-hover-action">
-              <ZoomIn size="18" />
-              <span>{{ lang === 'km' ? 'ពង្រីករូបភាពធំ' : 'View Full Image' }}</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 10. Text under Image 4 (Plain) -->
-        <div class="core-values-desc">
-          <template v-if="lang === 'km'">
-            <div v-for="(line, idx) in virtueCaption.km" :key="idx" class="desc-line">{{ line }}</div>
-          </template>
-          <template v-else>
-            <p>{{ virtueCaption.en }}</p>
-          </template>
-        </div>
-
-        <!-- Divider / Spacing between images -->
-        <div class="core-section-spacer"></div>
-
-        <!-- 11. Integrity Image Showcase (Image 5: integrity.jpg) -->
-        <div class="core-image-wrapper">
-          <div 
-            class="core-image-frame"
-            @click="openModal(integrityImg, integrityCaption)"
-            :title="lang === 'km' ? 'ចុចដើម្បីមើលរូបភាពធំ' : 'Click to view full image'"
-            role="button"
-            tabindex="0"
-            @keydown.enter="openModal(integrityImg, integrityCaption)"
-            @keydown.space.prevent="openModal(integrityImg, integrityCaption)"
-          >
-            <img :src="integrityImg" alt="HDC Integrity - សុចរិតភាព" class="core-showcase-img" />
-            
-            <div class="image-hover-action">
-              <ZoomIn size="18" />
-              <span>{{ lang === 'km' ? 'ពង្រីករូបភាពធំ' : 'View Full Image' }}</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 12. Text under Image 5 (Plain) -->
-        <div class="core-values-desc">
-          <template v-if="lang === 'km'">
-            <div v-for="(line, idx) in integrityCaption.km" :key="idx" class="desc-line">{{ line }}</div>
-          </template>
-          <template v-else>
-            <p>{{ integrityCaption.en }}</p>
-          </template>
-        </div>
-
-        <!-- Divider / Spacing between images -->
-        <div class="core-section-spacer"></div>
-
-        <!-- 13. Decorum / Etiquette Image Showcase (Image 6: sochi.jpg) -->
-        <div class="core-image-wrapper">
-          <div 
-            class="core-image-frame"
-            @click="openModal(sochiImg, sochiCaption)"
-            :title="lang === 'km' ? 'ចុចដើម្បីមើលរូបភាពធំ' : 'Click to view full image'"
-            role="button"
-            tabindex="0"
-            @keydown.enter="openModal(sochiImg, sochiCaption)"
-            @keydown.space.prevent="openModal(sochiImg, sochiCaption)"
-          >
-            <img :src="sochiImg" alt="HDC Etiquette - សុជីវធម៌" class="core-showcase-img" />
-            
-            <div class="image-hover-action">
-              <ZoomIn size="18" />
-              <span>{{ lang === 'km' ? 'ពង្រីករូបភាពធំ' : 'View Full Image' }}</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 14. Text under Image 6 (Plain) -->
-        <div v-if="sochiCaption && (sochiCaption.km?.length || sochiCaption.en)" class="core-values-desc">
-          <template v-if="lang === 'km'">
-            <div v-for="(line, idx) in sochiCaption.km" :key="idx" class="desc-line">{{ line }}</div>
-          </template>
-          <template v-else>
-            <p>{{ sochiCaption.en }}</p>
-          </template>
-        </div>
-
-        <!-- Divider / Spacing between images -->
-        <div class="core-section-spacer"></div>
-
-        <!-- 15. Professionalism Image Showcase (Image 7: professionalism.jpg) -->
-        <div class="core-image-wrapper">
-          <div 
-            class="core-image-frame"
-            @click="openModal(professionalismImg, professionalismCaption)"
-            :title="lang === 'km' ? 'ចុចដើម្បីមើលរូបភាពធំ' : 'Click to view full image'"
-            role="button"
-            tabindex="0"
-            @keydown.enter="openModal(professionalismImg, professionalismCaption)"
-            @keydown.space.prevent="openModal(professionalismImg, professionalismCaption)"
-          >
-            <img :src="professionalismImg" alt="HDC Professionalism - វិជ្ជាជីវៈ" class="core-showcase-img" />
-            
-            <div class="image-hover-action">
-              <ZoomIn size="18" />
-              <span>{{ lang === 'km' ? 'ពង្រីករូបភាពធំ' : 'View Full Image' }}</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 16. Text under Image 7 (Plain) -->
-        <div class="core-values-desc">
-          <template v-if="lang === 'km'">
-            <div v-for="(line, idx) in professionalismCaption.km" :key="idx" class="desc-line">{{ line }}</div>
-          </template>
-          <template v-else>
-            <p>{{ professionalismCaption.en }}</p>
-          </template>
-        </div>
-
-        <!-- Divider / Spacing between images -->
-        <div class="core-section-spacer"></div>
-
-        <!-- 17. Transparency Image Showcase (Image 8: balance.jpg) -->
-        <div class="core-image-wrapper">
-          <div 
-            class="core-image-frame"
-            @click="openModal(balanceImg, balanceCaption)"
-            :title="lang === 'km' ? 'ចុចដើម្បីមើលរូបភាពធំ' : 'Click to view full image'"
-            role="button"
-            tabindex="0"
-            @keydown.enter="openModal(balanceImg, balanceCaption)"
-            @keydown.space.prevent="openModal(balanceImg, balanceCaption)"
-          >
-            <img :src="balanceImg" alt="HDC Transparency - តម្លាភាព" class="core-showcase-img" />
-            
-            <div class="image-hover-action">
-              <ZoomIn size="18" />
-              <span>{{ lang === 'km' ? 'ពង្រីករូបភាពធំ' : 'View Full Image' }}</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 18. Text under Image 8 (Plain) -->
-        <div class="core-values-desc">
-          <template v-if="lang === 'km'">
-            <div v-for="(line, idx) in balanceCaption.km" :key="idx" class="desc-line">{{ line }}</div>
-          </template>
-          <template v-else>
-            <p>{{ balanceCaption.en }}</p>
-          </template>
-        </div>
-
-        <!-- Divider / Spacing between images -->
-        <div class="core-section-spacer"></div>
-
-        <!-- 19. Well-being Image Showcase (Image 9: well-begin.jpg) -->
-        <div class="core-image-wrapper">
-          <div 
-            class="core-image-frame"
-            @click="openModal(wellBeingImg, wellBeingCaption)"
-            :title="lang === 'km' ? 'ចុចដើម្បីមើលរូបភាពធំ' : 'Click to view full image'"
-            role="button"
-            tabindex="0"
-            @keydown.enter="openModal(wellBeingImg, wellBeingCaption)"
-            @keydown.space.prevent="openModal(wellBeingImg, wellBeingCaption)"
-          >
-            <img :src="wellBeingImg" alt="HDC Well-being - សុខុមាលភាព" class="core-showcase-img" />
-            
-            <div class="image-hover-action">
-              <ZoomIn size="18" />
-              <span>{{ lang === 'km' ? 'ពង្រីករូបភាពធំ' : 'View Full Image' }}</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 20. Text under Image 9 (Plain) -->
-        <div class="core-values-desc">
-          <template v-if="lang === 'km'">
-            <div v-for="(line, idx) in wellBeingCaption.km" :key="idx" class="desc-line">{{ line }}</div>
-          </template>
-          <template v-else>
-            <p>{{ wellBeingCaption.en }}</p>
-          </template>
-        </div>
+          <div v-if="idx < bannerItems.length - 1" class="core-section-spacer"></div>
+        </template>
       </article>
 
       <!-- Lightbox Modal for Full Image View -->
@@ -330,7 +116,11 @@
               >
                 <X size="22" />
               </button>
-              <img :src="isCoreModalActive ? currentCoreImg : activeModalImg" alt="Full Image" class="modal-full-img" />
+              <img 
+                :src="activeModalImgSrc" 
+                :alt="activeModalAlt" 
+                class="modal-full-img" 
+              />
               <div v-if="activeCaption" class="modal-caption-text">
                 <template v-if="lang === 'km'">
                   <template v-if="Array.isArray(activeCaption.km)">
@@ -360,44 +150,37 @@ import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { HeartHandshake, ZoomIn, X } from 'lucide-vue-next';
-import coreImg from '../../assets/images/core-values/core.webp';
-import coreEnImg from '../../assets/images/core-values/cor-en.webp';
-import sokadomImg from '../../assets/images/core-values/sokadom.webp';
-import royalImg from '../../assets/images/core-values/royal.webp';
-import virtueImg from '../../assets/images/core-values/virtue.webp';
-import integrityImg from '../../assets/images/core-values/integrity.webp';
-import sochiImg from '../../assets/images/core-values/sochi.webp';
-import professionalismImg from '../../assets/images/core-values/professionalism.webp';
-import balanceImg from '../../assets/images/core-values/balance.webp';
-import wellBeingImg from '../../assets/images/core-values/well-begin.webp';
+
+// Main Core Values Diagram (Compressed WebP)
+import mainCoreKhImg from '@/assets/images/core-values/main-core-kh.webp';
+import mainCoreEnImg from '@/assets/images/core-values/main-core-en.webp';
+
+// The 9 Core Value Banners (Compressed WebP: kh & en)
+import bannerKh1 from '@/assets/images/core-values/banner-kh-1.webp';
+import bannerEn1 from '@/assets/images/core-values/banner-en-1.webp';
+import bannerKh2 from '@/assets/images/core-values/banner-kh-2.webp';
+import bannerEn2 from '@/assets/images/core-values/banner-en-2.webp';
+import bannerKh3 from '@/assets/images/core-values/banner-kh-3.webp';
+import bannerEn3 from '@/assets/images/core-values/banner-en-3.webp';
+import bannerKh4 from '@/assets/images/core-values/banner-kh-4.webp';
+import bannerEn4 from '@/assets/images/core-values/banner-en-4.webp';
+import bannerKh5 from '@/assets/images/core-values/banner-kh-5.webp';
+import bannerEn5 from '@/assets/images/core-values/banner-en-5.webp';
+import bannerKh6 from '@/assets/images/core-values/banner-kh-6.webp';
+import bannerEn6 from '@/assets/images/core-values/banner-en-6.webp';
+import bannerKh7 from '@/assets/images/core-values/banner-kh-7.webp';
+import bannerEn7 from '@/assets/images/core-values/banner-en-7.webp';
+import bannerKh8 from '@/assets/images/core-values/banner-kh-8.webp';
+import bannerEn8 from '@/assets/images/core-values/banner-en-8.webp';
+import bannerKh9 from '@/assets/images/core-values/banner-kh-9.webp';
+import bannerEn9 from '@/assets/images/core-values/banner-en-9.webp';
 
 const { t, lang } = useLanguage();
 
-const currentCoreImg = computed(() => (lang.value === 'en' ? coreEnImg : coreImg));
-
-const isModalOpen = ref(false);
-const activeModalImg = ref(coreImg);
-const activeCaption = ref(null);
-
-const isCoreModalActive = computed(() => {
-  return activeModalImg.value === coreImg || activeModalImg.value === coreEnImg;
-});
-
+// Captions
 const coreCaption = {
   km: 'គុណតម្លៃស្នូលទាំង ៩ ខាងលើនេះ នឹងប្រើជាមូលដ្ឋានសម្រាប់ការអប់រំ បណ្តុះបណ្តាល និងអភិវឌ្ឍបុគ្គល គូស្វាមីភរិយា គ្រួសារ និងសង្គម ឱ្យមានសុភមង្គល ភាពជោគជ័យ និងការរស់នៅប្រកបដោយគុណតម្លៃ ។',
   en: 'These above 9 core values will serve as a foundation for the education, training, and development of individuals, couples, families, and society, fostering happiness, success, and a life of true value.'
-};
-
-const sokadomCaption = {
-  km: [
-    'រស់នៅជាមួយគ្នាដោយសេចក្តីសុខ ការយោគយល់ និងការគោរពគ្នាទៅវិញទៅមក។',
-    'ចេះស្តាប់ និងយល់ពីអារម្មណ៍របស់អ្នកដទៃ។',
-    'ចេះសម្របសម្រួល និងដោះស្រាយជម្លោះដោយសន្តិវិធី។',
-    'គោរពភាពខុសគ្នានៃគំនិត និងបុគ្គលិកលក្ខណៈ។',
-    'បង្កើតបរិយាកាសល្អក្នុងគ្រួសារ កន្លែងធ្វើការ និងសង្គម។',
-    '«សុខដុមរមនា កើតចេញពីការយោគយល់ និងការគោរពគ្នា»។'
-  ],
-  en: 'Living together in peace, with mutual understanding and respect. Listening to and understanding the feelings of others. Knowing how to compromise and resolve conflicts peacefully. Respecting differences in opinions and personalities. Creating a positive atmosphere within the family, the workplace, and society. "Harmony stems from mutual understanding and respect."'
 };
 
 const royalCaption = {
@@ -412,15 +195,40 @@ const royalCaption = {
   en: 'Being honest, keeping promises, and acting responsibly regarding relationships within the family, the workplace, and society. Being faithful to one\'s partner, family, and organization. Honoring commitments and promises. Supporting one another through both hardships and successes. Maintaining confidence and never betraying trust. "Loyalty is the bridge to trust and enduring friendship."'
 };
 
-const virtueCaption = {
+const wellBeingCaption = {
   km: [
-    'បណ្តុះចិត្តល្អ មានមេត្តាករុណា សប្បុរសធម៌ និងចេះជួយអ្នកដទៃ ។',
-    'ចេះចែករំលែក និងជួយអ្នកដែលត្រូវការជំនួយ ។',
-    'មានការអត់ធ្មត់ សុភាពរាបសារ និងចេះអភ័យទោស ។',
-    'ចេះដឹងគុណ និងតបស្នងសងគុណ ។',
-    '«គុណធម៌ គឺជាសម្រស់នៃចិត្ត និងជាតម្លៃពិតរបស់មនុស្ស» ។'
+    'លើកកម្ពស់សុខភាពផ្លូវកាយ ផ្លូវចិត្ត ទំនាក់ទំនងសង្គម និងគុណភាពជីវិត ។',
+    'ថែរក្សាសុខភាពរាងកាយ និងផ្លូវចិត្ត ។',
+    'ចេះគ្រប់គ្រងភាពតានតឹង និងរក្សាតុល្យភាពជីវិត ។',
+    'បង្កើតទំនាក់ទំនងល្អក្នុងគ្រួសារ កន្លែងធ្វើការ និងសង្គម ។',
+    'រៀបចំហិរញ្ញវត្ថុ ពេលវេលា និងបរិយាកាសរស់នៅឱ្យមានស្ថិរភាព ។',
+    'លើកកម្ពស់សុវត្ថិភាព ការគាំទ្រគ្នា និងសុភមង្គលរួម ។',
+    '«សុខុមាលភាពល្អ ជាមូលដ្ឋាននៃជីវិតមានសុភមង្គល និងផលិតភាពការងារខ្ពស់»'
   ],
-  en: 'Cultivate a kind heart; possess compassion, generosity, and a willingness to help others. Share with and assist those in need. Practice patience, humility, and forgiveness. Show gratitude and reciprocate kindness. "Virtue is the beauty of the heart and the true worth of a person."'
+  en: 'Promote physical and mental health, social connections, and quality of life. Maintain physical and mental health. Manage stress and maintain work-life balance. Foster positive relationships within the family, workplace, and society. Ensure stability in finances, time management, and living environment. Promote safety, mutual support, and shared happiness. "Good well-being is the foundation of a happy life and high work productivity."'
+};
+
+const moralityCaption = {
+  km: [
+    'ប្រកាន់ខ្ជាប់នូវគោលការណ៍សីលធម៌ល្អក្នុងការរស់នៅ និងការប្រាស្រ័យទាក់ទង ។',
+    'គោរព និងឱ្យតម្លៃដល់សេចក្តីថ្លៃថ្នូររបស់មនុស្សគ្រប់រូប ។',
+    'មិនប្រព្រឹត្តអំពើដែលប៉ះពាល់ដល់កិត្តិយស និងសិទ្ធិរបស់អ្នកដទៃ ។',
+    'មានវិន័យផ្ទាល់ខ្លួន និងជាគំរូល្អក្នុងគ្រួសារ និងសង្គម ។',
+    '«សីលធម៌ ជាគ្រឿងលម្អជីវិត និងជាគ្រឹះនៃសង្គមរុងរឿង» ។'
+  ],
+  en: 'Adhere to sound moral principles in life and social interactions. Respect and value the dignity of every individual. Refrain from actions that harm the honor and rights of others. Maintain personal discipline and serve as a positive role model in family and society. "Morality is the adornment of life and the cornerstone of an enlightened society."'
+};
+
+const sokadomCaption = {
+  km: [
+    'រស់នៅជាមួយគ្នាដោយសេចក្តីសុខ ការយោគយល់ និងការគោរពគ្នាទៅវិញទៅមក។',
+    'ចេះស្តាប់ និងយល់ពីអារម្មណ៍របស់អ្នកដទៃ។',
+    'ចេះសម្របសម្រួល និងដោះស្រាយជម្លោះដោយសន្តិវិធី។',
+    'គោរពភាពខុសគ្នានៃគំនិត និងបុគ្គលិកលក្ខណៈ។',
+    'បង្កើតបរិយាកាសល្អក្នុងគ្រួសារ កន្លែងធ្វើការ និងសង្គម។',
+    '«សុខដុមរមនា កើតចេញពីការយោគយល់ និងការគោរពគ្នា»។'
+  ],
+  en: 'Living together in peace, with mutual understanding and respect. Listening to and understanding the feelings of others. Knowing how to compromise and resolve conflicts peacefully. Respecting differences in opinions and personalities. Creating a positive atmosphere within the family, the workplace, and society. "Harmony stems from mutual understanding and respect."'
 };
 
 const integrityCaption = {
@@ -470,22 +278,115 @@ const balanceCaption = {
   en: 'Ensure work processes and decision-making are clear, open, and explainable. Provide accurate and clear information. Clearly articulate conditions, policies, and responsibilities. Make decisions fairly and based on sound reasoning. Maintain systems for oversight and accountability regarding outcomes. "Transparency builds trust and strengthens confidence."'
 };
 
-const wellBeingCaption = {
+const virtueCaption = {
   km: [
-    'លើកកម្ពស់សុខភាពផ្លូវកាយ ផ្លូវចិត្ត ទំនាក់ទំនងសង្គម និងគុណភាពជីវិត ។',
-    'ថែរក្សាសុខភាពរាងកាយ និងផ្លូវចិត្ត ។',
-    'ចេះគ្រប់គ្រងភាពតានតឹង និងរក្សាតុល្យភាពជីវិត ។',
-    'បង្កើតទំនាក់ទំនងល្អក្នុងគ្រួសារ កន្លែងធ្វើការ និងសង្គម ។',
-    'រៀបចំហិរញ្ញវត្ថុ ពេលវេលា និងបរិយាកាសរស់នៅឱ្យមានស្ថិរភាព ។',
-    'លើកកម្ពស់សុវត្ថិភាព ការគាំទ្រគ្នា និងសុភមង្គលរួម ។',
-    '«សុខុមាលភាពល្អ ជាមូលដ្ឋាននៃជីវិតមានសុភមង្គល និងផលិតភាពការងារខ្ពស់»'
+    'បណ្តុះចិត្តល្អ មានមេត្តាករុណា សប្បុរសធម៌ និងចេះជួយអ្នកដទៃ ។',
+    'ចេះចែករំលែក និងជួយអ្នកដែលត្រូវការជំនួយ ។',
+    'មានការអត់ធ្មត់ សុភាពរាបសារ និងចេះអភ័យទោស ។',
+    'ចេះដឹងគុណ និងតបស្នងសងគុណ ។',
+    '«គុណធម៌ គឺជាសម្រស់នៃចិត្ត និងជាតម្លៃពិតរបស់មនុស្ស» ។'
   ],
-  en: 'Promote physical and mental health, social connections, and quality of life. Maintain physical and mental health. Manage stress and maintain work-life balance. Foster positive relationships within the family, workplace, and society. Ensure stability in finances, time management, and living environment. Promote safety, mutual support, and shared happiness. "Good well-being is the foundation of a happy life and high work productivity."'
+  en: 'Cultivate a kind heart; possess compassion, generosity, and a willingness to help others. Share with and assist those in need. Practice patience, humility, and forgiveness. Show gratitude and reciprocate kindness. "Virtue is the beauty of the heart and the true worth of a person."'
 };
 
-const openModal = (img, caption) => {
-  activeModalImg.value = img;
-  activeCaption.value = caption;
+// Item definitions
+const mainCoreItem = {
+  id: 'main',
+  imgKm: mainCoreKhImg,
+  imgEn: mainCoreEnImg,
+  alt: {
+    km: 'HDC Core Values - គុណតម្លៃស្នូល',
+    en: 'HDC Core Values'
+  },
+  caption: coreCaption
+};
+
+const bannerItems = [
+  {
+    id: 1,
+    imgKm: bannerKh1,
+    imgEn: bannerEn1,
+    alt: { km: 'HDC Loyalty - ភក្តីភាព', en: 'HDC Loyalty' },
+    caption: royalCaption
+  },
+  {
+    id: 2,
+    imgKm: bannerKh2,
+    imgEn: bannerEn2,
+    alt: { km: 'HDC Well-being - សុខុមាលភាព', en: 'HDC Well-being' },
+    caption: wellBeingCaption
+  },
+  {
+    id: 3,
+    imgKm: bannerKh3,
+    imgEn: bannerEn3,
+    alt: { km: 'HDC Morality - សីលធម៌', en: 'HDC Morality' },
+    caption: moralityCaption
+  },
+  {
+    id: 4,
+    imgKm: bannerKh4,
+    imgEn: bannerEn4,
+    alt: { km: 'HDC Harmony - សុខដុមរមនា', en: 'HDC Harmony' },
+    caption: sokadomCaption
+  },
+  {
+    id: 5,
+    imgKm: bannerKh5,
+    imgEn: bannerEn5,
+    alt: { km: 'HDC Integrity - សុចរិតភាព', en: 'HDC Integrity' },
+    caption: integrityCaption
+  },
+  {
+    id: 6,
+    imgKm: bannerKh6,
+    imgEn: bannerEn6,
+    alt: { km: 'HDC Civility - សុជីវធម៌', en: 'HDC Civility' },
+    caption: sochiCaption
+  },
+  {
+    id: 7,
+    imgKm: bannerKh7,
+    imgEn: bannerEn7,
+    alt: { km: 'HDC Professionalism - វិជ្ជាជីវៈ', en: 'HDC Professionalism' },
+    caption: professionalismCaption
+  },
+  {
+    id: 8,
+    imgKm: bannerKh8,
+    imgEn: bannerEn8,
+    alt: { km: 'HDC Transparency - តម្លាភាព', en: 'HDC Transparency' },
+    caption: balanceCaption
+  },
+  {
+    id: 9,
+    imgKm: bannerKh9,
+    imgEn: bannerEn9,
+    alt: { km: 'HDC Virtue - គុណធម៌', en: 'HDC Virtue' },
+    caption: virtueCaption
+  }
+];
+
+// Modal handling
+const isModalOpen = ref(false);
+const activeModalItem = ref(mainCoreItem);
+
+const activeModalImgSrc = computed(() => {
+  if (!activeModalItem.value) return '';
+  return lang.value === 'en' ? activeModalItem.value.imgEn : activeModalItem.value.imgKm;
+});
+
+const activeModalAlt = computed(() => {
+  if (!activeModalItem.value) return '';
+  return lang.value === 'en' ? activeModalItem.value.alt.en : activeModalItem.value.alt.km;
+});
+
+const activeCaption = computed(() => {
+  return activeModalItem.value?.caption;
+});
+
+const openModal = (item) => {
+  activeModalItem.value = item;
   isModalOpen.value = true;
 };
 </script>

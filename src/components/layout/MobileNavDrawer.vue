@@ -567,11 +567,11 @@
           <div class="sidebar-card-body president-widget">
             <img 
               :src="presidentImg" 
-              :alt="lang === 'km' ? 'អ្នកស្រី ចាន់ ដាវី' : 'Mrs. Chan Davy'" 
+              :alt="lang === 'km' ? 'លោកស្រី  ចាន់ ដាវី' : 'Mrs. Chan Davy'" 
               class="president-avatar"
               loading="lazy"
             />
-            <h5 class="president-name">{{ lang === 'km' ? 'អ្នកស្រី ចាន់ ដាវី' : 'Mrs. Chan Davy' }}</h5>
+            <h5 class="president-name">{{ lang === 'km' ? 'លោកស្រី  ចាន់ ដាវី' : 'Mrs. Chan Davy' }}</h5>
             <p class="president-title">{{ lang === 'km' ? 'អគ្គនាយិការ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' : 'President, KouPrenGPret Harmony Development Center' }}</p>
             <p class="president-quote">
               {{ lang === 'km' 

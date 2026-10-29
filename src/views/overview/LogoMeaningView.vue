@@ -522,7 +522,7 @@ const { t, lang } = useLanguage();
   border: none;
   box-shadow: none;
   border-radius: 50%;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
   transition: transform 0.3s ease;
 }
 .emblem-disc-pedestal:hover {
@@ -530,11 +530,13 @@ const { t, lang } = useLanguage();
   box-shadow: none;
 }
 .emblem-main-img {
-  width: 190px;
-  height: 190px;
+  width: 290px;
+  height: 290px;
+  max-width: 100%;
   object-fit: contain;
   border-radius: 50%;
-  filter: drop-shadow(0 8px 24px rgba(189, 147, 80, 0.2));
+  filter: drop-shadow(0 10px 28px rgba(189, 147, 80, 0.22));
+  transition: transform 0.3s ease;
 }
 .emblem-titles-wrap {
   text-align: center;
@@ -1302,12 +1304,14 @@ blockquote.proclamation-motto {
     padding: 28px 20px 24px;
   }
   .emblem-disc-pedestal {
-    width: 170px;
-    height: 170px;
+    width: auto;
+    height: auto;
+    margin-bottom: 16px;
   }
   .emblem-main-img {
-    width: 145px;
-    height: 145px;
+    width: 250px;
+    height: 250px;
+    max-width: 80vw;
   }
   .narrative-para {
     text-align: left;
@@ -1321,6 +1325,11 @@ blockquote.proclamation-motto {
 }
 
 @media (max-width: 640px) {
+  .emblem-main-img {
+    width: 225px;
+    height: 225px;
+    max-width: 85vw;
+  }
   .logo-meaning-article {
     padding: 20px 16px 32px;
   }
