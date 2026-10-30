@@ -153,7 +153,7 @@
           <div class="cta-text-group">
             <span class="cta-lead">HARMONY IN LIFE</span>
             <h3 class="cta-title">{{ lang === 'km' ? 'កសាងភាពសុខដុមរមនា • ផ្លាស់ប្តូរជីវិតឱ្យកាន់តែប្រសើរ' : 'Building Harmony. Transforming Lives.' }}</h3>
-            <p>{{ lang === 'km' ? 'ទាក់ទងមកកាន់ HDC ដើម្បីស្វែងយល់បន្ថែមអំពីប្រវត្តិ និងដំណើរការសេវាកម្មរបស់យើង' : 'Connect with HDC today to explore our transformative programs, campuses, and services' }}</p>
+            <p>{{ lang === 'km' ? 'សូមទំនាក់ទំនងមកកាន់ HDC ដើម្បីស្វែងយល់បន្ថែមអំពីប្រវត្តិ និងដំណើរការសេវាកម្មរបស់យើង' : 'Connect with HDC today to explore our transformative programs, campuses, and services' }}</p>
           </div>
           <button @click="openInquiryModal({ title: t.overview.history.title, type: 'history' })" class="cta-action-btn">
             <Send size="15" />

@@ -661,6 +661,7 @@ import RightSidebar from '../../components/layout/RightSidebar.vue';
 import leavesRealImg from '@/assets/images/history/sattapanna-leaves-real.jpg';
 import fullTreeImg from '@/assets/images/history/sattapanna-full-tree.jpg';
 import coloredLeavesImg from '@/assets/images/history/sattapanna-three-colored-leaves.jpg';
+import greenLeavesImg from '@/assets/images/history/sattapanna-three-green-leaves.jpg';
 import goldRingLogoImg from '@/assets/images/logo/logo.png';
 import sattapannaTreeImg from '@/assets/images/history/sattapanna-tree.webp';
 import { 
@@ -1553,38 +1554,51 @@ const { t, lang, openInquiryModal } = useLanguage();
   font-weight: 700;
 }
 .milestone-inscription-card {
-  background: rgba(255, 255, 255, 0.05);
-  border-left: 3px solid #D4AF37;
-  padding: 14px 18px;
-  border-radius: 0 10px 10px 0;
+  background: rgba(255, 255, 255, 0.08);
+  border-left: 3.5px solid #D4AF37;
+  padding: 16px 20px;
+  border-radius: 0 12px 12px 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
+  backdrop-filter: blur(8px);
 }
-.milestone-km-quote {
+.tree-milestone-banner-v2 .milestone-inscription-card p.milestone-km-quote,
+.tree-milestone-banner-v2 .milestone-km-quote {
   font-family: var(--font-khmer-body);
-  font-size: 1.06rem;
-  line-height: 1.95;
-  color: #ffffff;
-  font-weight: 500;
+  font-size: 1.08rem;
+  line-height: 2;
+  color: #ffffff !important;
+  font-weight: 600;
   margin: 0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
 }
-.milestone-en-quote {
+.tree-milestone-banner-v2 .milestone-inscription-card p.milestone-en-quote,
+.tree-milestone-banner-v2 .milestone-en-quote {
   font-family: 'Outfit', sans-serif;
-  font-size: 0.94rem;
-  line-height: 1.65;
-  color: #cbd5e1;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #e2e8f0 !important;
   font-style: italic;
+  font-weight: 400;
   margin: 0;
 }
-.milestone-monument-note {
+.tree-milestone-banner-v2 .milestone-monument-note {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  font-size: 0.88rem;
-  line-height: 1.7;
-  color: #94a3b8;
+  gap: 10px;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: #cbd5e1 !important;
   margin: 0;
+}
+.tree-milestone-banner-v2 .milestone-monument-note span {
+  color: #cbd5e1 !important;
+}
+.tree-milestone-banner-v2 .gold-sparkle {
+  color: #D4AF37;
+  flex-shrink: 0;
+  margin-top: 3px;
 }
 
 /* Related Nav */

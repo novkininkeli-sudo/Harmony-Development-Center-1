@@ -98,7 +98,7 @@
                       <span>{{ lang === 'km' ? 'អត្ថន័យនៃនិមិត្តសញ្ញា' : 'Our Logo & Its Meaning' }}</span>
                     </router-link>
                     <router-link to="/overview/president" class="acc-sub-link" @click="onNavClick">
-                      <span>{{ lang === 'km' ? 'សារស្វាគមន៍របស់អគ្គនាយិការ' : "President’s Message" }}</span>
+                      <span>{{ lang === 'km' ? 'សារស្វាគមន៍របស់អគ្គនាយិកា' : "President’s Message" }}</span>
                     </router-link>
                     <router-link to="/overview/purpose" class="acc-sub-link" @click="onNavClick">
                       <span>{{ lang === 'km' ? 'គោលបំណងរបស់យើង' : 'Our Purposes' }}</span>
@@ -124,9 +124,83 @@
                     <router-link to="/overview/why-exist" class="acc-sub-link" @click="onNavClick">
                       <span>{{ lang === 'km' ? 'ហេតុអ្វី KouPrenGPret & HDC កកើតឡើង?' : 'Why Do KouPrenGPret and HDC Exist?' }}</span>
                     </router-link>
-                    <router-link to="/overview/biography" class="acc-sub-link" @click="onNavClick">
-                      <span>{{ lang === 'km' ? 'ជីវប្រវត្តិស្ថាបនិក និងក្រុមប្រឹក្សាភិបាល' : 'Biography of Founder & Board of Directors' }}</span>
-                    </router-link>
+                    <!-- 1.11 Biography of Founder & Board of Directors with Child Members -->
+                    <div class="nested-sub-section">
+                      <div 
+                        class="nested-sub-header-wrap" 
+                        :class="{ 'is-open': isSectionOpen('biography'), 'is-active': isSectionActive('biography') }"
+                      >
+                        <router-link 
+                          to="/overview/biography" 
+                          class="nested-sub-header-link"
+                          @click="onNavClick"
+                        >
+                          <span class="nested-title-text">{{ lang === 'km' ? 'ជីវប្រវត្តិស្ថាបនិក និងក្រុមប្រឹក្សាភិបាល' : 'Biography of Board Founder' }}</span>
+                        </router-link>
+                        <button 
+                          type="button" 
+                          class="nested-chevron-toggle"
+                          @click.stop.prevent="toggleSection('biography')"
+                          :aria-expanded="isSectionOpen('biography')"
+                          :title="lang === 'km' ? 'ពង្រីក/បង្រួម' : 'Expand/Collapse'"
+                        >
+                          <ChevronDown size="12" class="nested-chevron" :class="{ 'rotated': isSectionOpen('biography') }" />
+                        </button>
+                      </div>
+                      <transition name="accordion">
+                        <div v-show="isSectionOpen('biography')" class="nested-group-items">
+                          <router-link 
+                            to="/overview/biography/founder" 
+                            :class="['acc-nested-link', { active: $route.path === '/overview/biography' || $route.path === '/overview/biography/founder' }]"
+                            @click="onNavClick"
+                          >
+                            <span>{{ lang === 'km' ? 'ស្ថាបនិក និងក្រុមប្រឹក្សាភិបាល' : 'Founder & Board of Directors' }}</span>
+                          </router-link>
+                          <router-link 
+                            to="/overview/biography/co-founder-president" 
+                            :class="['acc-nested-link', { active: $route.path === '/overview/biography/co-founder-president' || $route.path === '/overview/biography/president' }]"
+                            @click="onNavClick"
+                          >
+                            <span>{{ lang === 'km' ? 'សហស្ថាបនិក និងអគ្គនាយិកា' : 'Co-Founder & President' }}</span>
+                          </router-link>
+                          <router-link 
+                            to="/overview/biography/board-sg-spokesperson" 
+                            :class="['acc-nested-link', { active: $route.path === '/overview/biography/board-sg-spokesperson' }]"
+                            @click="onNavClick"
+                          >
+                            <span>{{ lang === 'km' ? 'ក្រុមប្រឹក្សាភិបាល អគ្គលេខាធិការ និងអ្នកនាំពាក្យ' : 'Board, SG & Spokesperson' }}</span>
+                          </router-link>
+                          <router-link 
+                            to="/overview/biography/board-legal-advisor" 
+                            :class="['acc-nested-link', { active: $route.path === '/overview/biography/board-legal-advisor' }]"
+                            @click="onNavClick"
+                          >
+                            <span>{{ lang === 'km' ? 'ក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាច្បាប់' : 'Board & Legal Advisor' }}</span>
+                          </router-link>
+                          <router-link 
+                            to="/overview/biography/board-ceo" 
+                            :class="['acc-nested-link', { active: $route.path === '/overview/biography/board-ceo' }]"
+                            @click="onNavClick"
+                          >
+                            <span>{{ lang === 'km' ? 'ក្រុមប្រឹក្សាភិបាល និងអគ្គនាយិកាប្រតិបត្តិ' : 'Board & CEO' }}</span>
+                          </router-link>
+                          <router-link 
+                            to="/overview/biography/board-senior-business-advisor" 
+                            :class="['acc-nested-link', { active: $route.path === '/overview/biography/board-senior-business-advisor' }]"
+                            @click="onNavClick"
+                          >
+                            <span>{{ lang === 'km' ? 'ក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាធុរកិច្ចជាន់ខ្ពស់' : 'Board & Senior Business Advisor' }}</span>
+                          </router-link>
+                          <router-link 
+                            to="/overview/biography/board-director-community-development" 
+                            :class="['acc-nested-link', { active: $route.path === '/overview/biography/board-director-community-development' || $route.path === '/overview/biography/board-community-development' }]"
+                            @click="onNavClick"
+                          >
+                            <span>{{ lang === 'km' ? 'ក្រុមប្រឹក្សាភិបាល និងប្រធានផ្នែកអភិវឌ្ឍន៍សហគមន៍' : 'Board & Director of Community Development' }}</span>
+                          </router-link>
+                        </div>
+                      </transition>
+                    </div>
                   </div>
                 </transition>
               </div>
@@ -253,64 +327,9 @@
                     <router-link to="/facilities/restaurant-cafe/the-shore-cafe" class="acc-sub-link" @click="onNavClick">
                       <span>{{ lang === 'km' ? 'ហាងកាហ្វេឌឺហ្សរ' : 'The Shore Café' }}</span>
                     </router-link>
-                    <!-- The Lotus Pond Restaurant (Parent Category / Accordion Toggle) -->
-                    <div class="nested-sub-section">
-                      <button 
-                        type="button" 
-                        class="nested-sub-header" 
-                        :class="{ 'is-open': isSectionOpen('lotusPond'), 'is-active': isSectionActive('lotusPond') }"
-                        @click="toggleSection('lotusPond')"
-                        :aria-expanded="isSectionOpen('lotusPond')"
-                      >
-                        <div class="nested-header-left">
-                          <span class="nested-title-text">{{ lang === 'km' ? 'ភោជនីយដ្ឋានស្រះឈូក' : 'The Lotus Pond Restaurant' }}</span>
-                        </div>
-                        <ChevronDown size="12" class="nested-chevron" :class="{ 'rotated': isSectionOpen('lotusPond') }" />
-                      </button>
-                      <transition name="accordion">
-                        <div v-show="isSectionOpen('lotusPond')" class="nested-group-items">
-                          <router-link 
-                            to="/facilities/restaurant-cafe/lotus-pond" 
-                            :class="['acc-nested-link', { active: $route.path === '/facilities/restaurant-cafe/lotus-pond' }]"
-                            @click="onNavClick"
-                          >
-                            <span>{{ lang === 'km' ? 'ភោជនីយដ្ឋាន' : 'Restaurant' }}</span>
-                          </router-link>
-
-                          <!-- Retail (Text toggle containing C&C Mart and Rumdoul Malis Rout) -->
-                          <div class="deep-nested-sub-section">
-                            <button 
-                              type="button" 
-                              class="deep-nested-sub-header" 
-                              :class="{ 'is-open': isSectionOpen('lotusPondRetail'), 'is-active': isSectionActive('lotusPondRetail') }"
-                              @click="toggleSection('lotusPondRetail')"
-                              :aria-expanded="isSectionOpen('lotusPondRetail')"
-                            >
-                              <span class="deep-nested-title">{{ lang === 'km' ? 'ការលក់រាយ' : 'Retail' }}</span>
-                              <ChevronDown size="11" class="deep-nested-chevron" :class="{ 'rotated': isSectionOpen('lotusPondRetail') }" />
-                            </button>
-                            <transition name="accordion">
-                              <div v-show="isSectionOpen('lotusPondRetail')" class="deep-nested-group-items">
-                                <router-link 
-                                  to="/facilities/restaurant-cafe/cc-mart" 
-                                  :class="['acc-deep-nested-link', { active: $route.path === '/facilities/restaurant-cafe/cc-mart' }]"
-                                  @click="onNavClick"
-                                >
-                                  <span>{{ lang === 'km' ? 'ម៉ាត C&C' : 'C&C Mart' }}</span>
-                                </router-link>
-                                <router-link 
-                                  to="/facilities/restaurant-cafe/malisrout" 
-                                  :class="['acc-deep-nested-link', { active: $route.path === '/facilities/restaurant-cafe/malisrout' }]"
-                                  @click="onNavClick"
-                                >
-                                  <span>{{ lang === 'km' ? 'រំដួល ម្លិះរួត' : 'Rumdoul Malis Rout' }}</span>
-                                </router-link>
-                              </div>
-                            </transition>
-                          </div>
-                        </div>
-                      </transition>
-                    </div>
+                    <router-link to="/facilities/restaurant-cafe/lotus-pond" class="acc-sub-link" @click="onNavClick">
+                      <span>{{ lang === 'km' ? 'ភោជនីយដ្ឋានស្រះឈូក' : 'The Lotus Pond Restaurant' }}</span>
+                    </router-link>
                     <router-link to="/facilities/restaurant-cafe/komping-pouy-ler" class="acc-sub-link" @click="onNavClick">
                       <span>{{ lang === 'km' ? 'ភោជនីយដ្ឋានកំពីងពួយលើ' : 'Komping Pouy Ler' }}</span>
                     </router-link>
@@ -339,7 +358,42 @@
                 </transition>
               </div>
 
-              <!-- 6. Accommodation -->
+              <!-- 6. Retail -->
+              <div v-show="matchesSection('retail')" class="nav-group-section">
+                <button 
+                  type="button" 
+                  class="nav-group-header" 
+                  :class="{ 'is-open': isSectionOpen('retail'), 'is-active': isSectionActive('retail') }"
+                  @click="toggleSection('retail')"
+                  :aria-expanded="isSectionOpen('retail')"
+                >
+                  <div class="header-left">
+                    <Store size="15" class="acc-icon" />
+                    <span class="group-title-text">{{ lang === 'km' ? 'ការលក់រាយ' : 'Retail' }}</span>
+                  </div>
+                  <ChevronDown size="14" class="acc-chevron" :class="{ 'rotated': isSectionOpen('retail') }" />
+                </button>
+                <transition name="accordion">
+                  <div v-show="isSectionOpen('retail')" class="nav-group-items">
+                    <router-link 
+                      to="/facilities/restaurant-cafe/cc-mart" 
+                      :class="['acc-sub-link', { active: $route.path === '/facilities/restaurant-cafe/cc-mart' }]"
+                      @click="onNavClick"
+                    >
+                      <span>{{ lang === 'km' ? 'ម៉ាត C&C' : 'C&C Mart' }}</span>
+                    </router-link>
+                    <router-link 
+                      to="/facilities/restaurant-cafe/malisrout" 
+                      :class="['acc-sub-link', { active: $route.path === '/facilities/restaurant-cafe/malisrout' }]"
+                      @click="onNavClick"
+                    >
+                      <span>{{ lang === 'km' ? 'រំដួល ម្លិះរួត' : 'Rumdoul Malis Rout' }}</span>
+                    </router-link>
+                  </div>
+                </transition>
+              </div>
+
+              <!-- 7. Accommodation -->
               <div v-show="matchesSection('accommodation')" class="nav-group-section">
                 <button 
                   type="button" 
@@ -381,7 +435,7 @@
                 </transition>
               </div>
 
-              <!-- 7. Package Products -->
+              <!-- 8. Package Products -->
               <div v-show="matchesSection('packages')" class="nav-group-section">
                 <button 
                   type="button" 
@@ -420,7 +474,7 @@
                 </transition>
               </div>
 
-              <!-- 8. Kou PrenGPret Activities -->
+              <!-- 9. Kou PrenGPret Activities -->
               <div v-show="matchesSection('kouActivities')" class="nav-group-section">
                 <button 
                   type="button" 
@@ -437,6 +491,13 @@
                 </button>
                 <transition name="accordion">
                   <div v-show="isSectionOpen('kouActivities')" class="nav-group-items">
+                    <router-link 
+                      to="/kou-prengpret" 
+                      :class="['acc-sub-link', { active: $route.path === '/kou-prengpret' }]"
+                      @click="onNavClick"
+                    >
+                      <span>{{ lang === 'km' ? 'សាវតា គូព្រេងព្រឹទ្ធ (Our Story)' : 'KouPrenGPret • Our Story' }}</span>
+                    </router-link>
                     <!-- 8.1 Role Model Couples with Child Links (Senior & Junior) -->
                     <div class="nested-sub-section">
                       <button 
@@ -484,11 +545,18 @@
                     >
                       <span>{{ lang === 'km' ? 'សកម្មភាពអប់រំ និងបណ្តុះបណ្តាល' : 'Workshops & Training' }}</span>
                     </router-link>
+                    <router-link 
+                      to="/kou-prengpret/sponsors" 
+                      :class="['acc-sub-link', { active: $route.path === '/kou-prengpret/sponsors' || $route.path === '/sponsors' || $route.path === '/partners' }]"
+                      @click="onNavClick"
+                    >
+                      <span>{{ lang === 'km' ? 'ដៃគូសហការ និងឧបត្ថម្ភផ្លូវការ' : 'Our Partners & Sponsors' }}</span>
+                    </router-link>
                   </div>
                 </transition>
               </div>
 
-              <!-- 9. HDC Merchandise -->
+              <!-- 10. HDC Merchandise -->
               <div v-show="matchesSection('merchandise')" class="nav-group-section">
                 <button 
                   type="button" 
@@ -512,7 +580,7 @@
                 </transition>
               </div>
 
-              <!-- 10. Main Events -->
+              <!-- 11. Main Events -->
               <div v-show="matchesSection('events')" class="nav-group-section">
                 <button 
                   type="button" 
@@ -539,7 +607,7 @@
                 </transition>
               </div>
 
-              <!-- 11. Public Training & Education -->
+              <!-- 12. Public Training & Education -->
               <div v-show="matchesSection('training')" class="nav-group-section">
                 <button 
                   type="button" 
@@ -573,6 +641,16 @@
               <Send size="15" />
               <span>{{ lang === 'km' ? 'ដាក់ពាក្យស្នើសុំប្រឹក្សាឥឡូវនេះ' : 'Apply for Consultation' }}</span>
             </button>
+
+            <!-- Our Partners & Sponsors Button (ដាក់ខាងក្រោមប៊ូតុងប្រឹក្សា) -->
+            <router-link 
+              to="/kou-prengpret/sponsors" 
+              :class="['sidebar-sponsors-btn', { active: $route.path === '/kou-prengpret/sponsors' || $route.path === '/sponsors' || $route.path === '/partners' }]"
+              @click="onNavClick"
+            >
+              <Handshake size="15" />
+              <span>{{ lang === 'km' ? 'ដៃគូសហការ និងឧបត្ថម្ភផ្លូវការ' : 'Our Partners & Sponsors' }}</span>
+            </router-link>
           </div>
         </div>
 
@@ -666,7 +744,9 @@ import {
   ArrowRight,
   HelpCircle,
   Send,
-  Phone
+  Phone,
+  Store,
+  Handshake
 } from 'lucide-vue-next';
 
 const { t, lang, setLanguage, openInquiryModal } = useLanguage();
@@ -680,6 +760,8 @@ const isSectionActive = (sectionKey) => {
   switch (sectionKey) {
     case 'overview':
       return path.startsWith('/overview');
+    case 'biography':
+      return path.startsWith('/overview/biography') || path.startsWith('/overview/board-biography') || path.startsWith('/overview/founder-biography');
     case 'pillars':
       return path.startsWith('/pillars');
     case 'services':
@@ -687,13 +769,13 @@ const isSectionActive = (sectionKey) => {
     case 'recognition':
       return path.startsWith('/recognition');
     case 'facilities':
-      return path.startsWith('/facilities');
+      return path.startsWith('/facilities') &&
+        !path.startsWith('/facilities/restaurant-cafe/cc-mart') &&
+        !path.startsWith('/facilities/restaurant-cafe/malisrout');
     case 'lotusPond':
-      return path.startsWith('/facilities/restaurant-cafe/lotus-pond') ||
-             path.startsWith('/facilities/restaurant-cafe/cc-mart') ||
-             path.startsWith('/facilities/restaurant-cafe/malisrout');
-    case 'lotusPondRetail':
+      return path.startsWith('/facilities/restaurant-cafe/lotus-pond');
     case 'retail':
+    case 'lotusPondRetail':
       return path.startsWith('/facilities/restaurant-cafe/cc-mart') ||
              path.startsWith('/facilities/restaurant-cafe/malisrout');
     case 'accommodation':
@@ -717,12 +799,14 @@ const isSectionActive = (sectionKey) => {
 
 const openSections = ref({
   overview: isSectionActive('overview'),
+  biography: isSectionActive('biography'),
   pillars: isSectionActive('pillars'),
   services: isSectionActive('services'),
   recognition: isSectionActive('recognition'),
   facilities: isSectionActive('facilities'),
   lotusPond: isSectionActive('lotusPond'),
   lotusPondRetail: isSectionActive('lotusPondRetail'),
+  retail: isSectionActive('retail'),
   accommodation: isSectionActive('accommodation'),
   packages: isSectionActive('packages'),
   kouActivities: isSectionActive('kouActivities'),
@@ -748,24 +832,21 @@ const isSectionOpen = (sectionKey) => {
 
 const updateActiveSectionFromRoute = () => {
   const path = route.path;
-  if (path.startsWith('/overview')) openSections.value.overview = true;
+  if (path.startsWith('/overview')) {
+    openSections.value.overview = true;
+    if (path.startsWith('/overview/biography') || path.startsWith('/overview/board-biography') || path.startsWith('/overview/founder-biography')) {
+      openSections.value.biography = true;
+    }
+  }
   if (path.startsWith('/pillars')) openSections.value.pillars = true;
   if (path.startsWith('/services') || path.startsWith('/revenue')) openSections.value.services = true;
   if (path.startsWith('/recognition')) openSections.value.recognition = true;
-  if (path.startsWith('/facilities')) {
+  if (path.startsWith('/facilities/restaurant-cafe/cc-mart') || path.startsWith('/facilities/restaurant-cafe/malisrout')) {
+    openSections.value.retail = true;
+  } else if (path.startsWith('/facilities')) {
     openSections.value.facilities = true;
-    if (
-      path.startsWith('/facilities/restaurant-cafe/lotus-pond') ||
-      path.startsWith('/facilities/restaurant-cafe/cc-mart') ||
-      path.startsWith('/facilities/restaurant-cafe/malisrout')
-    ) {
+    if (path.startsWith('/facilities/restaurant-cafe/lotus-pond')) {
       openSections.value.lotusPond = true;
-      if (
-        path.startsWith('/facilities/restaurant-cafe/cc-mart') ||
-        path.startsWith('/facilities/restaurant-cafe/malisrout')
-      ) {
-        openSections.value.lotusPondRetail = true;
-      }
     }
   }
   if (path.startsWith('/accommodation')) openSections.value.accommodation = true;
@@ -804,6 +885,7 @@ const matchesSection = (section) => {
     recognition: 'recognition ទទួលស្គាល់ national international កិច្ចសហការ ជាតិ អន្តរជាតិ collaboration',
     facilities: 'facilities ហេដ្ឋារចនាសម្ព័ន្ធ កោះស្លាកែត koh slaket pool gym swimming restaurant សាលប្រជុំ meeting cafe ស្ទូឌីយោ shore lotus pond komping pouy bokleak cc mart malisrout ម្លិះរួត recording studio twin columns ផ្ទះឈើ wellness',
     lotusPond: 'lotus pond ស្រះឈូក cc mart ម៉ាត c&c malisrout ម្លិះរួត restaurant ភោជនីយដ្ឋាន retail ការលក់រាយ លក់រាយ',
+    retail: 'retail ការលក់រាយ លក់រាយ cc mart ម៉ាត c&c malisrout ម្លិះរួត store',
     lotusPondRetail: 'retail ការលក់រាយ លក់រាយ cc mart ម៉ាត c&c malisrout ម្លិះរួត',
     accommodation: 'accommodation ការស្នាក់នៅ ផ្ទះខ្មែរ ផ្ទះលង្វែក ផ្ទះឈីក ផ្ទះជប៉ុន ផ្ទះបារាំង ផ្ទះកូនកំលោះ តង់ groom tens room khmer longvek chic japanese french villa room suite',
     packages: 'packages កញ្ចប់ផលិតផល wedding micro small large macro grand mean sambok liberation អាពាហ៍ពិពាហ៍',
@@ -1154,7 +1236,6 @@ const matchesSection = (section) => {
   color: var(--primary-blue);
   background: #f8fafc;
   border: none;
-  border-left: 3px solid transparent;
   cursor: pointer;
   text-align: left;
   transition: all 0.2s ease;
@@ -1172,7 +1253,7 @@ const matchesSection = (section) => {
 }
 
 .nav-group-header.is-active {
-  border-left-color: var(--accent-gold);
+  color: var(--primary-dark);
 }
 
 .header-left {
@@ -1617,6 +1698,37 @@ const matchesSection = (section) => {
 
 .sidebar-apply-btn:hover {
   background: var(--accent-red-hover);
+}
+
+.sidebar-sponsors-btn {
+  margin: 4px 8px 10px;
+  background: linear-gradient(135deg, #0f4c81 0%, #1e3a8a 100%);
+  color: #fff !important;
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 9px 8px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: calc(100% - 16px);
+  box-shadow: 0 2px 6px rgba(15, 76, 129, 0.3);
+  transition: all 0.2s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sidebar-sponsors-btn:hover {
+  background: linear-gradient(135deg, #135997 0%, #172554 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(15, 76, 129, 0.4);
+}
+
+.sidebar-sponsors-btn.active {
+  background: #c59b27;
+  color: #fff !important;
+  box-shadow: 0 2px 6px rgba(197, 155, 39, 0.4);
 }
 
 /* President Widget */

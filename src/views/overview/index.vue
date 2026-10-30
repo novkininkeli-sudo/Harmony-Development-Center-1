@@ -931,9 +931,12 @@ const getReasonParagraphs = (reason) => {
 .why-card .why-body-para {
   font-size: 0.95rem;
   color: #334155;
-  line-height: 1.8;
+  line-height: 1.9;
   margin: 0;
-  word-break: break-word;
+  text-align: left;
+  text-align-last: left;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 .why-card .why-body-para.lead-para {
   font-size: 1rem;
