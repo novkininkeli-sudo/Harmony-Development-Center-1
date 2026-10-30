@@ -19,11 +19,11 @@
             <Tent size="14" />
             <span>{{ lang === 'km' ? 'ការស្នាក់នៅបែបធម្មជាតិ' : 'GLAMPING & NATURE RETREAT' }}</span>
           </div>
-          <h1 class="facility-title">{{ lang === 'km' ? 'តង់ (Ten\'s Room / Tent Room)' : "Ten's Room (Luxury Glamping Retreat)" }}</h1>
+          <h1 class="facility-title">{{ lang === 'km' ? 'តង់ (Tent\'s Room / Tent Room)' : "Ten's Room (Luxury Glamping Retreat)" }}</h1>
           <p class="facility-subtitle">
             {{ lang === 'km' 
               ? 'តង់សម្រាកលំហែកាយបែបប្រណីត (Glamping) ផ្តល់ជូននូវបទពិសោធន៍ស្នាក់នៅជិតស្និទ្ធជាមួយធម្មជាតិ ស្រូបយកខ្យល់អាកាសបរិសុទ្ធ ព្រមទាំងបំពាក់ដោយគ្រឿងសង្ហារិម និងផាសុកភាពកម្រិតខ្ពស់។' 
-              : 'Experience our signature Ten\'s Room luxury glamping tents, harmoniously blended with nature and equipped with modern comforts for a refreshing, restful and memorable getaway.' 
+              : 'Experience our signature Tent\'s Room luxury glamping tents, harmoniously blended with nature and equipped with modern comforts for a refreshing, restful and memorable getaway.' 
             }}
           </p>
           <div class="gold-divider"></div>
@@ -84,13 +84,13 @@
         <!-- 5. Inquiry Action Box -->
         <div class="booking-inquiry-box">
           <div class="booking-text">
-            <h3>{{ lang === 'km' ? 'កក់តង់ស្នាក់នៅ (Ten\'s Room)?' : "Reserve Your Stay at Ten's Room?" }}</h3>
+            <h3>{{ lang === 'km' ? 'កក់តង់ស្នាក់នៅ (Tent\'s Room)?' : "Reserve Your Stay at Ten's Room?" }}</h3>
             <p>{{ lang === 'km' ? 'ទាក់ទងមកកាន់យើងខ្ញុំដើម្បីជ្រើសរើសទីតាំងតង់ល្អបំផុត និងកញ្ចប់ស្នាក់នៅចុងសប្តាហ៍។' : "Contact our reservations team to secure the best tent location and weekend retreat packages." }}</p>
           </div>
           <button 
             type="button" 
             class="booking-cta-btn" 
-            @click="openInquiryModal({ title: 'តង់ Ten\'s Room', type: 'accommodation' })"
+            @click="openInquiryModal({ title: 'តង់ Tent\'s Room', type: 'accommodation' })"
           >
             <Send size="15" />
             <span>{{ lang === 'km' ? 'ទាក់ទងកក់តង់' : 'Inquire & Reserve' }}</span>
@@ -103,7 +103,7 @@
         :is-open="isModalOpen"
         :photos="galleryImages"
         v-model:current-index="currentIdx"
-        :title="lang === 'km' ? 'តង់ Ten\'s Room' : 'Ten\'s Room Luxury Tent'"
+        :title="lang === 'km' ? 'តង់ Tent\'s Room' : 'Tent\'s Room Luxury Tent'"
         :subtitle="lang === 'km' ? 'កន្លែងស្នាក់នៅ HDC Accommodation' : 'HDC Accommodation'"
         @close="closeModal"
       />
@@ -128,10 +128,16 @@ import out131c from '../../assets/images/8-Accoommendation/Outdoor/131-color.web
 import out016 from '../../assets/images/8-Accoommendation/Outdoor/06.03.22.H.M 02.00_09_39_22.Still016.webp';
 import out121 from '../../assets/images/8-Accoommendation/Outdoor/121.webp';
 import out122 from '../../assets/images/8-Accoommendation/Outdoor/122.webp';
+import tent01 from '../../assets/images/Tent/tent-01.webp';
+import tent02 from '../../assets/images/Tent/tent-02.webp';
+import tent03 from '../../assets/images/Tent/tent-03.webp';
 
 const { t, lang, openInquiryModal } = useLanguage();
 
 const galleryImages = [
+  { src: tent01 },
+  { src: tent02 },
+  { src: tent03 },
   { src: out119c },
   { src: out120c },
   { src: out124c },
