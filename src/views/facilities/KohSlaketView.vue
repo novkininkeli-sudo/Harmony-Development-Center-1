@@ -640,10 +640,14 @@ onUnmounted(() => {
   line-height: 1.45;
 }
 
+.overview-intro-card p {
+  color: #f1f5f9 !important;
+}
+
 .intro-desc {
   font-size: 0.94rem;
   line-height: 1.8;
-  color: #f1f5f9;
+  color: #f1f5f9 !important;
   margin: 0 0 12px 0;
 }
 

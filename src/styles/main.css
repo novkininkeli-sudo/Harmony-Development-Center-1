@@ -645,7 +645,6 @@ html[lang="km"] .desc,
 html[lang="km"] .detail-desc {
   line-height: 2.05 !important;
   font-size: 1.32rem !important;
-  color: #334155;
   letter-spacing: normal !important;
   word-spacing: normal !important;
   word-break: normal !important;
@@ -676,6 +675,14 @@ html[lang="en"] .ws-card-desc {
 }
 
 /* Universal Contrast Protection: light text on dark CTA cards and banners */
+.content-box .vision-banner p,
+.content-box .vision-banner .vision-lead,
+.content-box .vision-banner .vision-sub-en,
+.content-box .wellness-vision-banner p,
+.content-box .wellness-vision-banner .vision-text-primary,
+.content-box .wellness-vision-banner .vision-text-sub,
+.content-box .overview-intro-card p,
+.content-box .overview-intro-card .intro-desc,
 .content-box .csr-partnership-cta p,
 .content-box .csr-partnership-cta .cta-summary,
 .content-box .why-cta-banner p,

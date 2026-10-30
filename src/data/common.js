@@ -1,8 +1,8 @@
 export const commonData = {
   "km": {
     "brand": {
-      "nameKhmer": "មជ្ឈមណ្ឌលអភិវឌ្ឍន៍មនុស្សជាតិ HDC",
-      "nameEng": "HARMONY DEVELOPMENT CENTER (HDC)",
+      "nameKhmer": "គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា",
+      "nameEng": "KOUPRENGPRET HARMONY DEVELOPMENT CENTER ",
       "brandName": "KouPrenGPret",
       "tagline": "Couple • Career • Family",
       "sloganKhmer": "«ស្វាមីភរិយារឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា»",
@@ -67,8 +67,8 @@ export const commonData = {
   },
   "en": {
     "brand": {
-      "nameKhmer": "មជ្ឈមណ្ឌលអភិវឌ្ឍន៍មនុស្សជាតិ HDC",
-      "nameEng": "HARMONY DEVELOPMENT CENTER (HDC)",
+      "nameKhmer": "គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា",
+      "nameEng": "KOUPRENGPRET HARMONY DEVELOPMENT CENTER ",
       "brandName": "KouPrenGPret",
       "tagline": "Couple • Career • Family",
       "sloganKhmer": "«ស្វាមីភរិយារឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា»",
