@@ -14,7 +14,7 @@ import keychainImg from '../assets/images/products/KouPrenGPret (Keychain).webp'
 
 export const merchandiseData = {
   km: {
-    title: "សម្ភារ និងផលិតផល HDC (HDC Merchandise)",
+    title: "សម្ភារៈ និងផលិតផល HDC (HDC Merchandise)",
     subtitle: "ផលិតផលផ្លូវការ និមិត្តសញ្ញា គូព្រេងព្រឹទ្ធ KouPrengPret ពីមជ្ឈមណ្ឌល HDC",
     items: [
       {
@@ -29,7 +29,7 @@ export const merchandiseData = {
       {
         id: 2,
         name: "ប្រតិទិនតាំងតុផ្លូវការ «គូព្រេងព្រឹទ្ធ» (Official KouPrengPret Desk Calendar)",
-        category: "សម្ភារការិយាល័យ",
+        category: "សម្ភារៈការិយាល័យ",
         categoryKey: "stationery",
         price: "$5.00",
         image: calendarImg,
@@ -65,7 +65,7 @@ export const merchandiseData = {
       {
         id: 6,
         name: "ប៊ិចផ្លូវការ «គូព្រេងព្រឹទ្ធ» (Official KouPrengPret Luxury Pen)",
-        category: "សម្ភារការិយាល័យ",
+        category: "សម្ភារៈការិយាល័យ",
         categoryKey: "stationery",
         price: "$3.00",
         image: penImg,
@@ -74,7 +74,7 @@ export const merchandiseData = {
       {
         id: 7,
         name: "សៀវភៅកត់ត្រា «Better People, Brighter Future» (Official KouPrengPret Spiral Notebook)",
-        category: "សម្ភារការិយាល័យ",
+        category: "សម្ភារៈការិយាល័យ",
         categoryKey: "stationery",
         price: "$6.00",
         image: notebookImg,
@@ -92,11 +92,11 @@ export const merchandiseData = {
       {
         id: 9,
         name: "កាតាបយួរក្រណាត់កាតុង «គូព្រេងព្រឹទ្ធ» (Official KouPrengPret Canvas Tote Bag)",
-        category: "កាបូប និងសម្ភារប្រើប្រាស់",
+        category: "កាបូប និងសម្ភារៈប្រើប្រាស់",
         categoryKey: "lifestyle",
         price: "$8.00",
         image: toteBagImg,
-        desc: "កាតាបយួរក្រណាត់កាតុងធម្មជាតិ សាច់ក្រណាត់ក្រាស់ស្វិតជាប់ធន់ មានជម្រើសពណ៌ខៀវ និងពណ៌សក្រែម ជាមួយហោប៉ៅក្នុងងាយស្រួលដាក់សម្ភារ។"
+        desc: "កាតាបយួរក្រណាត់កាតុងធម្មជាតិ សាច់ក្រណាត់ក្រាស់ស្វិតជាប់ធន់ មានជម្រើសពណ៌ខៀវ និងពណ៌សក្រែម ជាមួយហោប៉ៅក្នុងងាយស្រួលដាក់សម្ភារៈ។"
       },
       {
         id: 10,
@@ -110,7 +110,7 @@ export const merchandiseData = {
       {
         id: 11,
         name: "ស្រោមទូរស័ព្ទដៃប្រណីត «គូព្រេងព្រឹទ្ធ» (Official KouPrengPret Premium Phone Case)",
-        category: "សម្ភារបច្ចេកវិទ្យា",
+        category: "សម្ភារៈបច្ចេកវិទ្យា",
         categoryKey: "lifestyle",
         price: "$12.00",
         image: phoneCaseImg,

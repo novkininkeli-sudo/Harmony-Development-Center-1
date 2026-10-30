@@ -119,6 +119,20 @@ html[lang="km"] {
   --font-body: 'Chantrea SR UI Low', 'Montserrat', sans-serif;
   --font-eng-title: 'Butler', 'Montserrat', serif;
   --font-eng-body: 'Montserrat', sans-serif;
+
+  /* Proper Line Height Scale for Khmer Ascenders, Descenders & Subscripts */
+  --line-height-title: 1.65;
+  --line-height-sub-title: 1.75;
+  --line-height-body: 1.95;
+  --line-height-body-tight: 1.8;
+  --line-height-quote: 1.85;
+
+  /* Natural Khmer Word & Line Breaking */
+  word-break: normal;
+  overflow-wrap: break-word;
+  line-break: auto;
+  hyphens: none !important;
+  -webkit-hyphens: none !important;
 }
 
 * {
@@ -154,9 +168,61 @@ html, body {
 }
 
 html[lang="km"] body {
-  line-height: 1.85;
+  line-height: 1.95;
   letter-spacing: normal !important;
   word-spacing: normal !important;
+  text-align: left;
+}
+
+/* Khmer Heading & Text Alignment + Line Break Optimization */
+html[lang="km"] h1,
+html[lang="km"] h2,
+html[lang="km"] h3,
+html[lang="km"] h4,
+html[lang="km"] h5,
+html[lang="km"] h6,
+html[lang="km"] .section-main-title,
+html[lang="km"] .page-main-heading,
+html[lang="km"] .pres-main-heading,
+html[lang="km"] .structure-main-heading,
+html[lang="km"] .bio-main-heading,
+html[lang="km"] .history-main-heading {
+  line-height: var(--line-height-title) !important;
+  letter-spacing: normal !important;
+  word-spacing: normal !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  text-align: left;
+  text-align-last: left;
+}
+
+html[lang="km"] p,
+html[lang="km"] li,
+html[lang="km"] .content-box p,
+html[lang="km"] .main-content-pane p,
+html[lang="km"] article p,
+html[lang="km"] section p,
+html[lang="km"] .reading-body-para,
+html[lang="km"] .pres-body-para,
+html[lang="km"] .bio-text-para,
+html[lang="km"] .why-body-para,
+html[lang="km"] .narrative-para,
+html[lang="km"] .tm-para,
+html[lang="km"] .chapter-para,
+html[lang="km"] .conclusion-text,
+html[lang="km"] .ws-card-desc,
+html[lang="km"] .desc,
+html[lang="km"] .detail-desc {
+  text-align: left !important;
+  text-align-last: left !important;
+  letter-spacing: normal !important;
+  word-spacing: normal !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  line-break: auto !important;
+  hyphens: none !important;
+  -webkit-hyphens: none !important;
+  line-height: var(--line-height-body) !important;
 }
 
 html[lang="en"] body {

@@ -82,8 +82,12 @@ const routes = [
     component: () => import("../views/overview/WhyHdcView.vue"),
   },
   {
-    path: "/overview/biography",
-    alias: ["/overview/board-biography", "/overview/founder-biography"],
+    path: "/overview/biography/:memberSlug?",
+    alias: [
+      "/overview/biography",
+      "/overview/board-biography",
+      "/overview/founder-biography"
+    ],
     name: "OverviewBiography",
     component: () => import("../views/overview/BiographyView.vue"),
   },
@@ -418,6 +422,20 @@ const routes = [
     component: () => import("../views/kou-prengpret/WorkshopsView.vue"),
   },
   {
+    path: "/kou-prengpret/sponsors",
+    alias: [
+      "/sponsors",
+      "/partners",
+      "/kou-prengpret/partners",
+      "/kou-prengpret/our-sponsors",
+      "/kou-prengpret/our-partners",
+      "/our-partners",
+      "/our-sponsors"
+    ],
+    name: "KouPrenGPretSponsors",
+    component: () => import("../views/kou-prengpret/SponsorsView.vue"),
+  },
+  {
     path: "/kou-prengpret/members",
     redirect: "/kou-prengpret",
   },
@@ -546,6 +564,7 @@ const routeTitles = {
   KouPrenGPret: 'Kou PrenGPret | HDC',
   KouPrenGPretActivities: 'Activities | Kou PrenGPret | HDC',
   KouPrenGPretMembers: 'Members | Kou PrenGPret | HDC',
+  KouPrenGPretSponsors: 'Our Partners & Sponsors | ដៃគូសហការ និងឧបត្ថម្ភផ្លូវការ | HDC',
   Events: 'Events & News | HDC',
   EventsUpcoming: 'Upcoming Events | HDC',
   EventsAnnouncements: 'Announcements | HDC',
