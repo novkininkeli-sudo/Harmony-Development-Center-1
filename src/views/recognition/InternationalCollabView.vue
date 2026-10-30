@@ -333,12 +333,16 @@ const getIdeaIcon = (number) => {
   background: linear-gradient(135deg, #093c66 0%, #032038 100%);
   border-radius: 14px;
   padding: 26px 28px;
-  color: #ffffff;
+  color: #ffffff !important;
   margin: 24px 0 32px;
   position: relative;
   overflow: hidden;
   box-shadow: 0 6px 20px rgba(9, 60, 102, 0.15);
   border-left: 5px solid var(--accent-gold);
+}
+
+.vision-banner p {
+  color: #ffffff !important;
 }
 
 .vision-badge {
@@ -360,21 +364,25 @@ const getIdeaIcon = (number) => {
 }
 
 .vision-lead {
-  font-size: 1.05rem;
-  line-height: 1.85;
+  font-size: 1.25rem !important;
+  line-height: 2.0 !important;
   font-weight: 500;
   margin: 0 0 10px 0;
-  color: #f8fafc;
+  color: #ffffff !important;
+  text-align: left !important;
+  text-align-last: left !important;
 }
 
 .vision-sub-en {
-  font-size: 0.92rem;
-  line-height: 1.65;
-  color: #cbd5e1;
+  font-size: 1.05rem !important;
+  line-height: 1.75 !important;
+  color: #e2e8f0 !important;
   font-style: italic;
   margin: 0;
-  border-top: 1px dashed rgba(255, 255, 255, 0.15);
+  border-top: 1px dashed rgba(255, 255, 255, 0.25);
   padding-top: 10px;
+  text-align: left !important;
+  text-align-last: left !important;
 }
 
 /* Content Blocks */

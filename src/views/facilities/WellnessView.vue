@@ -431,18 +431,22 @@ const getPillarIcon = (num) => {
   color: var(--accent-gold);
 }
 
+.wellness-vision-banner p {
+  color: #f8fafc !important;
+}
+
 .vision-text-primary {
   font-size: 1.05rem;
   line-height: 1.85;
   font-weight: 500;
   margin: 0 0 10px 0;
-  color: #f8fafc;
+  color: #f8fafc !important;
 }
 
 .vision-text-sub {
   font-size: 0.92rem;
   line-height: 1.65;
-  color: #d1fae5;
+  color: #d1fae5 !important;
   font-style: italic;
   margin: 0;
   border-top: 1px dashed rgba(255, 255, 255, 0.2);
