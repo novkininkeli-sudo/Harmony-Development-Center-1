@@ -19,12 +19,13 @@ export function initModalVerticalScroll() {
     'wheel',
     (e) => {
       // Find open lightboxes or modals
+      const baseModalBackdrop = document.querySelector('.base-modal-backdrop');
       const lightboxBackdrop = document.querySelector('.lightbox-backdrop');
       const menuBackdrop = document.querySelector('.menu-lightbox-backdrop');
       const coreValuesBackdrop = document.querySelector('.image-modal-backdrop');
       const bioBackdrop = document.querySelector('.photo-lightbox-overlay');
 
-      const activeBackdrop = lightboxBackdrop || menuBackdrop || coreValuesBackdrop || bioBackdrop;
+      const activeBackdrop = baseModalBackdrop || lightboxBackdrop || menuBackdrop || coreValuesBackdrop || bioBackdrop;
       if (!activeBackdrop) return;
 
       // If user is inside a scrollable zoomed image or form, allow natural scroll
@@ -36,19 +37,18 @@ export function initModalVerticalScroll() {
         return;
       }
 
-      // Check if target is inside an explicitly vertically scrolling element that hasn't hit its boundaries
-      const scrollableChild = targetEl?.closest?.('.tiktok-scroll-feed, .modal-body, .base-modal-body');
-      if (scrollableChild) {
-        // Native scroll handled by CSS scroll-snap/overflow-y
+      // If target is inside a form modal body (e.g. InquiryModal), allow natural form scrolling
+      const isFormModal = targetEl?.closest?.('.inquiry-form, .inquiry-body-padding');
+      if (isFormModal) {
         return;
       }
 
       // Debounce rapid wheel events to navigate slides cleanly
-      if (Math.abs(e.deltaY) > 22) {
+      if (Math.abs(e.deltaY) > 15) {
         if (wheelDebounceTimer) return;
         wheelDebounceTimer = setTimeout(() => {
           wheelDebounceTimer = null;
-        }, 320);
+        }, 260);
 
         if (e.deltaY > 0) {
           // Scroll Down -> Next Item
@@ -78,9 +78,10 @@ export function initModalVerticalScroll() {
     'touchend',
     (e) => {
       if (!e.changedTouches || e.changedTouches.length === 0) return;
+      const baseModalBackdrop = document.querySelector('.base-modal-backdrop');
       const lightboxBackdrop = document.querySelector('.lightbox-backdrop');
       const menuBackdrop = document.querySelector('.menu-lightbox-backdrop');
-      const activeBackdrop = lightboxBackdrop || menuBackdrop;
+      const activeBackdrop = baseModalBackdrop || lightboxBackdrop || menuBackdrop;
       if (!activeBackdrop) return;
 
       const isZoomed = activeBackdrop.querySelector('.is-zoomed');
@@ -92,8 +93,8 @@ export function initModalVerticalScroll() {
       const diffX = touchEndX - touchStartX;
       const elapsed = Date.now() - touchStartTime;
 
-      // Vertical swipe detection (minimum 35px vertical travel within 800ms)
-      if (elapsed < 800 && Math.abs(diffY) > 35 && Math.abs(diffY) > Math.abs(diffX) * 0.8) {
+      // Vertical swipe detection (minimum 30px vertical travel within 800ms)
+      if (elapsed < 800 && Math.abs(diffY) > 30 && Math.abs(diffY) > Math.abs(diffX) * 0.75) {
         if (diffY < 0) {
           // Swiped Up -> Next Item
           triggerNext(activeBackdrop);
@@ -108,9 +109,10 @@ export function initModalVerticalScroll() {
 
   // 3. Global Keyboard Vertical Navigation (ArrowUp / ArrowDown)
   window.addEventListener('keydown', (e) => {
+    const baseModalBackdrop = document.querySelector('.base-modal-backdrop');
     const lightboxBackdrop = document.querySelector('.lightbox-backdrop');
     const menuBackdrop = document.querySelector('.menu-lightbox-backdrop');
-    const activeBackdrop = lightboxBackdrop || menuBackdrop;
+    const activeBackdrop = baseModalBackdrop || lightboxBackdrop || menuBackdrop;
     if (!activeBackdrop) return;
 
     if (e.key === 'ArrowDown' || e.key === 'PageDown') {
@@ -124,6 +126,13 @@ export function initModalVerticalScroll() {
 }
 
 function triggerNext(backdrop) {
+  // TikTok floating chevron or footer next button
+  const tiktokNext = backdrop.querySelector('.tiktok-chevron-btn:last-of-type, .footer-nav-btn:last-of-type, .menu-float-ctrl-btn:last-of-type, .menu-modal-nav-btn:last-of-type');
+  if (tiktokNext && !tiktokNext.disabled && typeof tiktokNext.click === 'function') {
+    tiktokNext.click();
+    return;
+  }
+
   // Standard venue/accommodation lightboxes
   const nextBtn = backdrop.querySelector('.lightbox-btn.nav-btn.next-btn');
   if (nextBtn && typeof nextBtn.click === 'function') {
@@ -139,13 +148,20 @@ function triggerNext(backdrop) {
   }
 
   // Generic next buttons
-  const genericNext = backdrop.querySelector('.stage-chevron-next, .tiktok-chevron-btn:last-of-type, [aria-label*="Next" i], [aria-label*="បន្ទាប់" i]');
+  const genericNext = backdrop.querySelector('.stage-chevron-next, [aria-label*="Next" i], [aria-label*="បន្ទាប់" i]');
   if (genericNext && typeof genericNext.click === 'function') {
     genericNext.click();
   }
 }
 
 function triggerPrev(backdrop) {
+  // TikTok floating chevron or footer prev button
+  const tiktokPrev = backdrop.querySelector('.tiktok-chevron-btn:first-of-type, .footer-nav-btn:first-of-type, .menu-float-ctrl-btn:first-of-type, .menu-modal-nav-btn:first-of-type');
+  if (tiktokPrev && !tiktokPrev.disabled && typeof tiktokPrev.click === 'function') {
+    tiktokPrev.click();
+    return;
+  }
+
   // Standard venue/accommodation lightboxes
   const prevBtn = backdrop.querySelector('.lightbox-btn.nav-btn.prev-btn');
   if (prevBtn && typeof prevBtn.click === 'function') {
@@ -161,7 +177,7 @@ function triggerPrev(backdrop) {
   }
 
   // Generic prev buttons
-  const genericPrev = backdrop.querySelector('.stage-chevron-prev, .tiktok-chevron-btn:first-of-type, [aria-label*="Previous" i], [aria-label*="មុន" i], [aria-label*="ថយក្រោយ" i]');
+  const genericPrev = backdrop.querySelector('.stage-chevron-prev, [aria-label*="Previous" i], [aria-label*="មុន" i], [aria-label*="ថយក្រោយ" i]');
   if (genericPrev && typeof genericPrev.click === 'function') {
     genericPrev.click();
   }

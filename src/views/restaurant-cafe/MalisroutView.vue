@@ -109,60 +109,15 @@
         </div>
       </article>
 
-      <!-- Lightbox Modal for Fullscreen Gallery -->
-      <Teleport to="body">
-        <Transition name="fade">
-          <div 
-            v-if="isModalOpen" 
-            class="lightbox-backdrop" 
-            @click="closeModal"
-            role="dialog"
-            aria-modal="true"
-          >
-            <div class="lightbox-container" @click.stop>
-              <button 
-                class="lightbox-btn close-btn" 
-                @click="closeModal" 
-                :title="lang === 'km' ? 'បិទ' : 'Close'"
-                aria-label="Close"
-              >
-                <X size="22" />
-              </button>
-
-              <button 
-                v-if="galleryImages.length > 1"
-                class="lightbox-btn nav-btn prev-btn" 
-                @click="prevImage" 
-                :title="lang === 'km' ? 'រូបមុន' : 'Previous'"
-                aria-label="Previous image"
-              >
-                <ChevronUp size="26" />
-              </button>
-
-              <div class="lightbox-content">
-                <img 
-                  :src="galleryImages[currentIdx].src" 
-                  :alt="`Malisrout Photo ${currentIdx + 1}`" 
-                  class="lightbox-img" 
-                />
-                <div class="lightbox-counter">
-                  {{ currentIdx + 1 }} / {{ galleryImages.length }}
-                </div>
-              </div>
-
-              <button 
-                v-if="galleryImages.length > 1"
-                class="lightbox-btn nav-btn next-btn" 
-                @click="nextImage" 
-                :title="lang === 'km' ? 'រូបបន្ទាប់' : 'Next'"
-                aria-label="Next image"
-              >
-                <ChevronDown size="26" />
-              </button>
-            </div>
-          </div>
-        </Transition>
-      </Teleport>
+      <!-- Lightbox Modal for Fullscreen Gallery (Standardized BaseModal Design) -->
+      <GalleryPhotoModal
+        :is-open="isModalOpen"
+        :photos="galleryImages"
+        v-model:current-index="currentIdx"
+        :title="lang === 'km' ? 'ហាងរំដួលម្លិះរួត • វត្ថុអនុស្សាវរីយ៍ខ្មែរ' : 'Romduol Mlis Ruot Souvenir Shop'"
+        :subtitle="galleryImages[currentIdx]?.title || (lang === 'km' ? 'មជ្ឈមណ្ឌលអភិវឌ្ឍន៍ ហាម៉ូនី (HDC)' : 'Harmony Development Center (HDC)')"
+        @close="closeModal"
+      />
     </main>
 
     <RightSidebar />
@@ -174,6 +129,7 @@ import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
+import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
 import { Sparkles, ZoomIn, X, ChevronUp, ChevronDown, CheckCircle2, Send } from 'lucide-vue-next';
 
 // 1. Bilingual posters (Khmer + English text)

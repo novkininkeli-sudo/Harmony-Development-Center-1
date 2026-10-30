@@ -63,67 +63,15 @@
 
     <RightSidebar />
 
-    <!-- Lightbox Modal for Fullscreen View -->
-    <Teleport to="body">
-      <Transition name="fade">
-        <div 
-          v-if="isModalOpen" 
-          class="lightbox-backdrop" 
-          @click="closeModal"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div class="lightbox-container" @click.stop>
-            <!-- Close Button -->
-            <button 
-              class="lightbox-btn close-btn" 
-              @click="closeModal" 
-              :title="lang === 'km' ? 'បិទ' : 'Close'"
-              aria-label="Close"
-            >
-              <X size="22" />
-            </button>
-
-            <!-- Prev Button -->
-            <button 
-              v-if="items.length > 1"
-              class="lightbox-btn nav-btn prev-btn" 
-              @click="prevImage" 
-              :title="lang === 'km' ? 'រូបមុន' : 'Previous'"
-              aria-label="Previous image"
-            >
-              <ChevronUp size="26" />
-            </button>
-
-            <!-- Image Display -->
-            <div class="lightbox-image-wrap">
-              <img 
-                :src="items[currentIdx]?.image" 
-                :alt="items[currentIdx]?.name" 
-                class="lightbox-full-img" 
-              />
-              
-              <!-- Info Bar with Product Name Tag and Counter -->
-              <div class="lightbox-bar">
-                <span class="lightbox-name-tag">{{ items[currentIdx]?.name }}</span>
-                <span class="lightbox-counter">{{ currentIdx + 1 }} / {{ items.length }}</span>
-              </div>
-            </div>
-
-            <!-- Next Button -->
-            <button 
-              v-if="items.length > 1"
-              class="lightbox-btn nav-btn next-btn" 
-              @click="nextImage" 
-              :title="lang === 'km' ? 'រូបបន្ទាប់' : 'Next'"
-              aria-label="Next image"
-            >
-              <ChevronDown size="26" />
-            </button>
-          </div>
-        </div>
-      </Transition>
-    </Teleport>
+    <!-- Lightbox Modal for Fullscreen View (Standardized BaseModal Design) -->
+    <GalleryPhotoModal
+      :is-open="isModalOpen"
+      :photos="items"
+      v-model:current-index="currentIdx"
+      :title="items[currentIdx]?.name || (lang === 'km' ? 'ទំនិញអនុស្សាវរីយ៍' : 'Merchandise')"
+      :subtitle="lang === 'km' ? 'វត្ថុអនុស្សាវរីយ៍ HDC Merchandise • មជ្ឈមណ្ឌលអភិវឌ្ឍន៍ ហាម៉ូនី' : 'HDC Merchandise • Harmony Development Center'"
+      @close="closeModal"
+    />
   </div>
 </template>
 
@@ -132,6 +80,7 @@ import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
+import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
 import { Truck, ZoomIn, X, ChevronUp, ChevronDown } from 'lucide-vue-next';
 
 const { t, lang } = useLanguage();

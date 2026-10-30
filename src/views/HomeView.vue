@@ -318,43 +318,6 @@
                 </div>
               </div>
             </div>
-
-            <!-- Free Learning Resources & Checklists Strip -->
-            <div class="home-resources-strip">
-              <div class="resources-strip-header">
-                <div class="res-head-title">
-                  <BookOpen size="18" style="color: var(--hdc-crimson);" />
-                  <h4>{{ lang === 'km' ? 'ឯកសារ និងធនធានរៀនសូត្រឥតគិតថ្លៃ (Free Resources)' : 'Free Downloadable Handbooks & Toolkits' }}</h4>
-                </div>
-                <router-link to="/training" class="view-all-res-link">
-                  <span>{{ lang === 'km' ? 'មើលធនធានទាំងអស់' : 'View All Resources' }}</span>
-                  <ArrowRight size="13" />
-                </router-link>
-              </div>
-
-              <div class="home-materials-grid">
-                <div 
-                  v-for="mat in t.publicTraining.learningMaterials.items.slice(0, 2)" 
-                  :key="mat.id" 
-                  class="home-mat-item"
-                >
-                  <FileText size="20" :style="{ color: mat.badgeColor }" class="mat-item-ico" />
-                  <div class="home-mat-info">
-                    <h5>{{ mat.title }}</h5>
-                    <small>{{ mat.format }} • {{ mat.size }}</small>
-                  </div>
-                  <button 
-                    type="button" 
-                    @click="downloadResource(mat)" 
-                    class="home-mat-dl-btn"
-                    :title="lang === 'km' ? 'ទាញយកឯកសារ' : 'Download'"
-                  >
-                    <Download size="14" />
-                    <span>{{ lang === 'km' ? 'ទាញយក' : 'Download' }}</span>
-                  </button>
-                </div>
-              </div>
-            </div>
           </section>
 
           <!-- 5. Section D: 5 Main Revenue Streams -->
@@ -1969,34 +1932,34 @@ p.impact-quote-khmer {
 }
 
 .home-workshops-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  display: flex;
+  flex-direction: column;
   gap: 16px;
-  margin-bottom: 22px;
-}
-
-@media (max-width: 768px) {
-  .home-workshops-grid {
-    grid-template-columns: 1fr;
-  }
+  margin-bottom: 0;
 }
 
 .home-ws-card {
   background: #ffffff;
   border: 1px solid #e8e2d8;
-  border-radius: 10px;
-  padding: 16px;
+  border-radius: 12px;
+  padding: 20px;
   box-shadow: 0 2px 8px rgba(22, 38, 70, 0.04);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  gap: 10px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.home-ws-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(22, 38, 70, 0.08);
+  border-color: var(--hdc-gold, #c5a059);
 }
 
 .home-ws-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 8px;
 }
 
 .home-ws-cat {
@@ -2033,33 +1996,36 @@ p.impact-quote-khmer {
 
 .home-ws-title {
   font-family: var(--font-khmer-title);
-  font-size: 1.05rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: var(--hdc-navy);
-  margin-bottom: 8px;
-  line-height: 1.35;
+  margin-bottom: 2px;
+  line-height: 1.45;
 }
 
 .home-ws-meta {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 0.82rem;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  font-size: 0.85rem;
   color: var(--text-secondary);
   background: #fbf9f5;
-  padding: 8px 10px;
+  padding: 8px 14px;
   border-radius: 6px;
-  margin-bottom: 12px;
+  margin-bottom: 4px;
 }
 
 .home-ws-bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
 }
 
 .home-ws-fee {
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--hdc-green);
 }
@@ -2067,126 +2033,21 @@ p.impact-quote-khmer {
 .home-ws-reg-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   background: var(--hdc-crimson);
   color: #ffffff;
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   font-weight: 700;
-  padding: 6px 14px;
+  padding: 7px 16px;
   border-radius: 6px;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: all 0.2s ease;
 }
 
 .home-ws-reg-btn:hover {
   background: #9e1f3a;
-}
-
-/* Home Resources Strip */
-.home-resources-strip {
-  background: var(--hdc-rice-paper, #F7F3EC);
-  border: 1px solid rgba(189, 147, 80, 0.25);
-  border-radius: 10px;
-  padding: 16px;
-}
-
-.resources-strip-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-
-.res-head-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.res-head-title h4 {
-  font-family: var(--font-khmer-title);
-  font-size: 0.98rem;
-  color: var(--hdc-navy);
-}
-
-.view-all-res-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--hdc-gold);
-  text-decoration: none;
-}
-
-.view-all-res-link:hover {
-  color: var(--hdc-navy);
-}
-
-.home-materials-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-
-@media (max-width: 650px) {
-  .home-materials-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.home-mat-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: #ffffff;
-  border: 1px solid #ede7dc;
-  border-radius: 8px;
-  padding: 10px 12px;
-}
-
-.mat-item-ico {
-  flex-shrink: 0;
-}
-
-.home-mat-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.home-mat-info h5 {
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--hdc-navy);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.home-mat-info small {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-}
-
-.home-mat-dl-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background: var(--hdc-rice-paper, #F7F3EC);
-  border: 1px solid rgba(189, 147, 80, 0.4);
-  color: var(--hdc-navy);
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 5px 10px;
-  border-radius: 6px;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: all 0.2s ease;
-}
-
-.home-mat-dl-btn:hover {
-  background: var(--hdc-gold);
-  color: #ffffff;
 }
 
 @media (max-width: 768px) {

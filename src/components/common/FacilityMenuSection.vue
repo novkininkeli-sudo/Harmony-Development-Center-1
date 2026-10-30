@@ -56,124 +56,22 @@
       </div>
     </div>
 
-    <!-- Fullscreen Lightbox Modal -->
-    <Teleport to="body">
-      <Transition name="fade">
-        <div 
-          v-if="isLightboxOpen" 
-          class="menu-lightbox-backdrop"
-          @click="closeLightbox"
-          @wheel.passive="handleWheel"
-          @touchstart.passive="handleTouchStart"
-          @touchend.passive="handleTouchEnd"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div class="menu-lightbox-content" @click.stop>
-            <!-- Top Bar -->
-            <div class="lightbox-top-bar">
-              <div class="lightbox-info">
-                <Utensils :size="16" class="gold-ico" />
-                <span class="lightbox-venue-name">{{ menuTitle }}</span>
-                <span class="lightbox-page-badge">
-                  {{ lang === 'km' ? 'ទំព័រទី ' + (activePageIndex + 1) + ' នៃ ' + pages.length : 'Page ' + (activePageIndex + 1) + ' of ' + pages.length }}
-                </span>
-              </div>
-
-              <div class="lightbox-controls">
-                <button 
-                  type="button" 
-                  class="lightbox-btn-icon"
-                  @click="toggleZoom"
-                  :title="isZoomed ? (lang === 'km' ? 'បង្រួម' : 'Zoom Out') : (lang === 'km' ? 'ពង្រីក' : 'Zoom In')"
-                >
-                  <ZoomOut v-if="isZoomed" :size="20" />
-                  <ZoomIn v-else :size="20" />
-                </button>
-
-                <button 
-                  type="button" 
-                  class="lightbox-btn-icon close-btn"
-                  @click="closeLightbox"
-                  :title="lang === 'km' ? 'បិទ' : 'Close'"
-                  aria-label="Close"
-                >
-                  <X :size="22" />
-                </button>
-              </div>
-            </div>
-
-            <!-- Lightbox Main Stage -->
-            <div class="lightbox-body" :class="{ 'is-zoomed': isZoomed }">
-              <button 
-                type="button" 
-                class="lightbox-arrow arrow-left"
-                :disabled="activePageIndex === 0"
-                @click.stop="prevPage"
-                :title="lang === 'km' ? 'ទំព័រមុន' : 'Previous page'"
-              >
-                <ChevronUp :size="28" />
-              </button>
-
-              <div class="lightbox-img-container" @click="toggleZoom">
-                <img 
-                  :src="pages[activePageIndex].src" 
-                  :alt="`Menu Page ${activePageIndex + 1}`"
-                  class="lightbox-menu-img"
-                  :class="{ zoomed: isZoomed }"
-                />
-              </div>
-
-              <button 
-                type="button" 
-                class="lightbox-arrow arrow-right"
-                :disabled="activePageIndex === pages.length - 1"
-                @click.stop="nextPage"
-                :title="lang === 'km' ? 'ទំព័របន្ទាប់' : 'Next page'"
-              >
-                <ChevronDown :size="28" />
-              </button>
-            </div>
-
-            <!-- Lightbox Bottom Navigation Indicator -->
-            <div class="lightbox-bottom-nav">
-              <button 
-                type="button" 
-                class="btn-light-nav" 
-                :disabled="activePageIndex === 0" 
-                @click="prevPage"
-              >
-                <ChevronUp :size="16" />
-                <span>{{ lang === 'km' ? 'ទំព័រមុន' : 'Previous' }}</span>
-              </button>
-
-              <div class="lightbox-jump-strip">
-                <span class="jump-text">
-                  {{ lang === 'km' ? 'ទំព័រទី' : 'Page' }}
-                  <strong>{{ activePageIndex + 1 }}</strong> / {{ pages.length }}
-                </span>
-              </div>
-
-              <button 
-                type="button" 
-                class="btn-light-nav" 
-                :disabled="activePageIndex === pages.length - 1" 
-                @click="nextPage"
-              >
-                <span>{{ lang === 'km' ? 'ទំព័របន្ទាប់' : 'Next' }}</span>
-                <ChevronDown :size="16" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </Transition>
-    </Teleport>
+    <!-- Standardized GalleryPhotoModal for Facility Menu (Faithful to BaseModal Architecture) -->
+    <GalleryPhotoModal
+      :is-open="isLightboxOpen"
+      :photos="pages"
+      v-model:current-index="activePageIndex"
+      :title="menuTitle || (lang === 'km' ? 'បញ្ជីមុខម្ហូប និងភេសជ្ជៈ' : 'Official Venue Menu')"
+      :subtitle="lang === 'km' ? 'រំកិលចុះក្រោម ឬចុចព្រួញដើម្បីមើលទំព័រផ្សេងទៀត' : 'Scroll down or use arrows to view menu pages'"
+      @close="closeLightbox"
+    />
   </section>
 </template>
 
 <script setup>
 import { ref, watch, onMounted, onBeforeUnmount } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
+import GalleryPhotoModal from './GalleryPhotoModal.vue';
 import { 
   BookOpen, ChevronUp, ChevronDown, Maximize2, 
   ZoomIn, ZoomOut, X, Utensils 
@@ -652,215 +550,239 @@ onBeforeUnmount(() => {
   opacity: 0;
 }
 
-/* Lightbox Modal */
-.menu-lightbox-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  background: rgba(10, 10, 12, 0.95);
-  backdrop-filter: blur(12px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-}
-
-.menu-lightbox-content {
-  position: relative;
+/* Standard BaseModal Menu Stage Styling */
+.menu-modal-stage-wrapper {
   display: flex;
   flex-direction: column;
-  width: 100%;
-  height: 100%;
-  max-width: 1400px;
+  gap: 12px;
+  padding: 12px 14px 14px;
+  background: #ffffff;
 }
 
-.lightbox-top-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.75rem 1.25rem;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 0.75rem;
-  color: #ffffff;
-  margin-bottom: 0.75rem;
-}
-
-.lightbox-info {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.gold-ico {
-  color: #e5b842;
-}
-
-.lightbox-venue-name {
-  font-weight: 700;
-  font-size: 1rem;
-}
-
-.lightbox-page-badge {
-  padding: 0.25rem 0.6rem;
-  background: rgba(229, 184, 66, 0.15);
-  color: #e5b842;
-  border: 1px solid rgba(229, 184, 66, 0.3);
-  border-radius: 9999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-
-.lightbox-controls {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.lightbox-btn-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  border: none;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.lightbox-btn-icon:hover {
-  background: rgba(229, 184, 66, 0.25);
-  color: #e5b842;
-}
-
-.lightbox-btn-icon.close-btn:hover {
-  background: rgba(239, 68, 68, 0.3);
-  color: #ff6b6b;
-}
-
-/* Lightbox Body */
-.lightbox-body {
+.menu-dark-stage {
   position: relative;
-  flex: 1;
+  width: 100%;
+  height: 58vh;
+  min-height: 380px;
+  max-height: 640px;
+  background: #0f172a;
+  border-radius: 14px;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.4);
 }
 
-.lightbox-img-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.menu-stage-img-container {
   width: 100%;
   height: 100%;
-  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: zoom-in;
+  overflow: auto;
 }
 
-.lightbox-body.is-zoomed .lightbox-img-container {
+.menu-dark-stage.is-zoomed .menu-stage-img-container {
   cursor: zoom-out;
 }
 
-.lightbox-menu-img {
-  max-width: 95%;
-  max-height: 80vh;
+.menu-stage-img {
+  max-width: 96%;
+  max-height: 96%;
   object-fit: contain;
-  transition: transform 0.25s ease;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   user-select: none;
-  border-radius: 0.5rem;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
 }
 
-.lightbox-menu-img.zoomed {
+.menu-stage-img.zoomed {
   max-width: none;
   max-height: none;
   transform: scale(1.6);
   transform-origin: center center;
 }
 
-.lightbox-arrow {
+/* Slide Counter Badge (Top-left inside Stage) */
+.menu-stage-counter-badge {
   position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 4px 10px;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(8px);
+  color: #f1f5f9;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Floating Vertical Pill Controls (Right-side inside Stage) */
+.menu-floating-vertical-ctrls {
+  position: absolute;
+  right: 14px;
   top: 50%;
   transform: translateY(-50%);
-  width: 52px;
-  height: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 26px;
+  padding: 6px 4px;
+  gap: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  z-index: 10;
+}
+
+.menu-float-ctrl-btn {
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: transparent;
+  border: none;
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   transition: all 0.2s ease;
-  z-index: 10;
 }
 
-.lightbox-arrow:hover:not(:disabled) {
-  background: #e5b842;
-  color: #000000;
-  transform: translateY(-50%) scale(1.1);
+.menu-float-ctrl-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fbbf24;
+  transform: scale(1.08);
 }
 
-.lightbox-arrow:disabled {
-  opacity: 0.2;
+.menu-float-ctrl-btn:disabled {
+  opacity: 0.3;
   cursor: not-allowed;
 }
 
-.arrow-left {
-  left: 1.5rem;
+.menu-float-ctrl-num {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  padding: 2px 4px;
+  user-select: none;
 }
 
-.arrow-right {
-  right: 1.5rem;
-}
-
-/* Lightbox Bottom Nav */
-.lightbox-bottom-nav {
+/* Thumbnail Carousel Strip */
+.menu-thumbs-strip {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.75rem 1.25rem;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 0.75rem;
-  color: #ffffff;
-  margin-top: 0.75rem;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
 }
 
-.btn-light-nav {
+.menu-thumbs-strip::-webkit-scrollbar {
+  height: 5px;
+}
+.menu-thumbs-strip::-webkit-scrollbar-track {
+  background: transparent;
+}
+.menu-thumbs-strip::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.menu-thumb-btn {
+  flex: 0 0 68px;
+  height: 52px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #1e293b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  opacity: 0.65;
+}
+
+.menu-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.menu-thumb-btn:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+  border-color: rgba(212, 175, 55, 0.5);
+}
+
+.menu-thumb-btn.active {
+  opacity: 1;
+  border-color: #d4af37;
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.4);
+  transform: scale(1.04);
+}
+
+/* Footer */
+.menu-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 12px;
+}
+
+.menu-modal-footer-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.menu-modal-nav-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.5rem 1rem;
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  border: none;
-  border-radius: 0.5rem;
+  gap: 6px;
+  padding: 7px 14px;
+  background: #f8fafc;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
   font-size: 0.85rem;
+  font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
-.btn-light-nav:hover:not(:disabled) {
-  background: rgba(229, 184, 66, 0.25);
-  color: #e5b842;
+.menu-modal-nav-btn:hover:not(:disabled) {
+  background: #e2e8f0;
+  color: #0f172a;
 }
 
-.btn-light-nav:disabled {
-  opacity: 0.25;
+.menu-modal-nav-btn:disabled {
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
-.jump-text {
-  font-size: 0.9rem;
-  color: #ddd;
+.menu-modal-close-btn {
+  padding: 7px 20px;
+  background: #dc2626;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.25);
 }
 
-.jump-text strong {
-  color: #e5b842;
+.menu-modal-close-btn:hover {
+  background: #b91c1c;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
 }
 
 /* Responsive */

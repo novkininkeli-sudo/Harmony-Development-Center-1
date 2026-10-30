@@ -57,66 +57,15 @@
         </div>
       </article>
 
-      <!-- Lightbox Modal for Fullscreen Gallery -->
-      <Teleport to="body">
-        <Transition name="fade">
-          <div 
-            v-if="isModalOpen" 
-            class="lightbox-backdrop" 
-            @click="closeModal"
-            role="dialog"
-            aria-modal="true"
-          >
-            <div class="lightbox-container" @click.stop>
-              <!-- Close Button -->
-              <button 
-                class="lightbox-btn close-btn" 
-                @click="closeModal" 
-                :title="lang === 'km' ? 'បិទ' : 'Close'"
-                aria-label="Close"
-              >
-                <X size="22" />
-              </button>
-
-              <!-- Prev Button -->
-              <button 
-                v-if="galleryImages.length > 1"
-                class="lightbox-btn nav-btn prev-btn" 
-                @click="prevImage" 
-                :title="lang === 'km' ? 'រូបមុន' : 'Previous'"
-                aria-label="Previous image"
-              >
-                <ChevronUp size="26" />
-              </button>
-
-              <!-- Image Display -->
-              <div class="lightbox-image-wrap">
-                <img 
-                  :src="galleryImages[currentIdx]?.src" 
-                  :alt="`HDC Restaurant Photo ${currentIdx + 1}`" 
-                  class="lightbox-full-img" 
-                />
-                
-                <!-- Image Counter -->
-                <div class="lightbox-counter">
-                  {{ currentIdx + 1 }} / {{ galleryImages.length }}
-                </div>
-              </div>
-
-              <!-- Next Button -->
-              <button 
-                v-if="galleryImages.length > 1"
-                class="lightbox-btn nav-btn next-btn" 
-                @click="nextImage" 
-                :title="lang === 'km' ? 'រូបបន្ទាប់' : 'Next'"
-                aria-label="Next image"
-              >
-                <ChevronDown size="26" />
-              </button>
-            </div>
-          </div>
-        </Transition>
-      </Teleport>
+      <!-- Lightbox Modal for Fullscreen Gallery (Standardized BaseModal Design) -->
+      <GalleryPhotoModal
+        :is-open="isModalOpen"
+        :photos="galleryImages"
+        v-model:current-index="currentIdx"
+        :title="lang === 'km' ? 'ភោជនីយដ្ឋាន HDC Restaurant' : 'HDC Restaurant & Dining'"
+        :subtitle="lang === 'km' ? 'មជ្ឈមណ្ឌលអភិវឌ្ឍន៍ ហាម៉ូនី (HDC)' : 'Harmony Development Center (HDC)'"
+        @close="closeModal"
+      />
     </main>
 
     <RightSidebar />
@@ -128,6 +77,7 @@ import { ref, onMounted, onUnmounted } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
+import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
 import { Utensils, ZoomIn, X, ChevronUp, ChevronDown } from 'lucide-vue-next';
 
 import imgDji from '../../assets/images/resturant/DJI_0538.webp';
