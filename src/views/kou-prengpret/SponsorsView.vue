@@ -31,83 +31,7 @@
           <div class="gold-divider"></div>
         </header>
 
-        <!-- 3. Master Download Hero Card (កាតទាញយករូបភាពផ្លូវការកម្រិត 4K) -->
-        <section class="master-download-card">
-          <div class="master-card-header">
-            <div class="header-left-col">
-              <span class="badge-pill-gold">
-                <Sparkles size="13" />
-                {{ lang === 'km' ? 'ផ្ទាំងរូបភាពផ្លូវការកម្រិតច្បាស់ 4K' : 'Official Ultra-HD 4K Asset' }}
-              </span>
-              <h2 class="master-card-title">
-                {{ lang === 'km' ? 'ផ្ទាំងឡូហ្គោដៃគូសហការ និងឧបត្ថម្ភផ្លូវការ' : 'Official Partners & Sponsors Master Banner' }}
-              </h2>
-              <p class="master-card-desc">
-                {{ lang === 'km' 
-                  ? 'ឯកសាររូបភាពដើមកម្រិត 4K (3798 × 1200 px) សម្រាប់ប្រើប្រាស់ក្នុងព្រឹត្តិការណ៍ សិក្ខាសាលា ការផ្សព្វផ្សាយ និងការបោះពុម្ពផ្លូវការ' 
-                  : 'Official master high-resolution graphic asset (3798 × 1200 px) ready for press, publication, digital display, and event backdrops.' 
-                }}
-              </p>
-            </div>
-
-            <!-- Download & Action Buttons -->
-            <div class="header-actions-col">
-              <a 
-                href="/images/sponsor/P01@4x.png" 
-                download="KouPrenGPret_Official_Partners_Sponsors_P01@4x.png" 
-                class="btn-primary-download"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Download size="16" class="btn-icon" />
-                <div class="btn-text-wrap">
-                  <span class="btn-main-label">{{ lang === 'km' ? 'ទាញយកផ្ទាំងរូបភាព (Download)' : 'Download Full Banner' }}</span>
-                  <span class="btn-sub-meta">PNG • 3798 × 1200 px • 425 KB</span>
-                </div>
-              </a>
-
-              <div class="secondary-btns-row">
-                <button 
-                  type="button" 
-                  class="btn-secondary-action" 
-                  @click="openLightbox"
-                  :title="lang === 'km' ? 'មើលពេញអេក្រង់' : 'View Fullscreen'"
-                >
-                  <Maximize2 size="15" />
-                  <span>{{ lang === 'km' ? 'មើលធំពេញភ្នែក' : 'Fullscreen' }}</span>
-                </button>
-
-                <button 
-                  type="button" 
-                  class="btn-secondary-action" 
-                  @click="copyDirectLink"
-                  :title="lang === 'km' ? 'ចម្លងតំណភ្ជាប់' : 'Copy Direct Link'"
-                >
-                  <component :is="copied ? Check : Copy" size="15" />
-                  <span>{{ copied ? (lang === 'km' ? 'បានចម្លង!' : 'Copied!') : (lang === 'km' ? 'ចម្លង Link' : 'Copy Link') }}</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Banner Preview Display with Hover Zoom Hint -->
-          <div class="banner-preview-frame" @click="openLightbox" title="ចុចដើម្បីមើលពេញអេក្រង់ (Click to view full preview)">
-            <img 
-              src="/images/sponsor/P01@4x.png" 
-              alt="ដៃគូសហការ និងឧបត្ថម្ភផ្លូវការ - Official Partners & Sponsors" 
-              class="banner-preview-img"
-              loading="eager"
-            />
-            <div class="zoom-hover-overlay">
-              <div class="zoom-badge">
-                <Eye size="15" />
-                <span>{{ lang === 'km' ? 'ចុចដើម្បីពង្រីកមើលច្បាស់' : 'Click to inspect in lightbox' }}</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 4. Strategic Partner Brands Directory (បញ្ជីដៃគូនីមួយៗ) -->
+        <!-- 3. Strategic Partner Brands Directory (បញ្ជីដៃគូនីមួយៗ) -->
         <section class="partners-directory-section">
           <div class="section-heading-row">
             <div class="heading-text">
@@ -270,47 +194,6 @@
           </div>
         </section>
       </article>
-
-      <!-- 7. Lightbox Modal for Ultra-HD Image Inspection -->
-      <transition name="fade">
-        <div 
-          v-if="isLightboxOpen" 
-          class="lightbox-overlay" 
-          @click.self="closeLightbox"
-        >
-          <div class="lightbox-modal">
-            <div class="lightbox-topbar">
-              <div class="lightbox-info">
-                <span class="lightbox-title">{{ lang === 'km' ? 'ផ្ទាំងរូបភាពដៃគូសហការ និងឧបត្ថម្ភផ្លូវការ' : 'Official Partners & Sponsors Master Banner' }}</span>
-                <span class="lightbox-meta">3798 × 1200 px • 4K PNG</span>
-              </div>
-              <div class="lightbox-btns">
-                <a 
-                  href="/images/sponsor/P01@4x.png" 
-                  download="KouPrenGPret_Official_Partners_Sponsors_P01@4x.png" 
-                  class="btn-lb-download"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Download size="15" />
-                  <span>{{ lang === 'km' ? 'ទាញយក' : 'Download' }}</span>
-                </a>
-                <button type="button" class="btn-lb-close" @click="closeLightbox" :title="lang === 'km' ? 'បិទ' : 'Close'">
-                  <X size="20" />
-                </button>
-              </div>
-            </div>
-
-            <div class="lightbox-image-wrap">
-              <img 
-                src="/images/sponsor/P01@4x.png" 
-                alt="ដៃគូសហការ និងឧបត្ថម្ភផ្លូវការ HDC" 
-                class="lightbox-full-img"
-              />
-            </div>
-          </div>
-        </div>
-      </transition>
     </main>
 
     <RightSidebar />
@@ -318,17 +201,12 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { 
   Handshake, 
   Download, 
-  Maximize2, 
-  Copy, 
-  Check, 
-  Eye, 
   Sparkles, 
   Award, 
   Briefcase, 
@@ -336,39 +214,10 @@ import {
   HeartHandshake, 
   ShieldCheck, 
   Phone, 
-  X,
   Send
 } from 'lucide-vue-next';
 
 const { t, lang, openInquiryModal } = useLanguage();
-
-const isLightboxOpen = ref(false);
-const copied = ref(false);
-
-const openLightbox = () => {
-  isLightboxOpen.value = true;
-};
-
-const closeLightbox = () => {
-  isLightboxOpen.value = false;
-};
-
-const copyDirectLink = async () => {
-  try {
-    const directUrl = `${window.location.origin}/images/sponsor/P01@4x.png`;
-    await navigator.clipboard.writeText(directUrl);
-    copied.value = true;
-    setTimeout(() => {
-      copied.value = false;
-    }, 2500);
-  } catch {
-    // Fallback if clipboard API is restricted
-    copied.value = true;
-    setTimeout(() => {
-      copied.value = false;
-    }, 2500);
-  }
-};
 
 // 11 Official Partner Brands matching the master banner
 const partnerBrands = [
@@ -571,175 +420,6 @@ const partnerBrands = [
   height: 4px;
   background: linear-gradient(90deg, #c59b27, #f3cf7a);
   border-radius: 2px;
-}
-
-/* Master Download Card */
-.master-download-card {
-  background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
-  border: 1px solid #e5e7eb;
-  border-radius: 16px;
-  padding: 28px;
-  margin-bottom: 44px;
-  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.04);
-}
-.master-card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 24px;
-  margin-bottom: 22px;
-  flex-wrap: wrap;
-}
-.header-left-col {
-  flex: 1 1 360px;
-}
-.badge-pill-gold {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  background: #fef3c7;
-  color: #92400e;
-  font-size: 0.75rem;
-  font-weight: 700;
-  border-radius: 6px;
-  margin-bottom: 8px;
-}
-.master-card-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #111827;
-  margin: 0 0 8px;
-  text-align: left !important;
-}
-.master-card-desc {
-  font-size: 0.9rem;
-  color: #4b5563;
-  line-height: 1.9;
-  margin: 0;
-  text-align: left !important;
-}
-
-/* Actions Column */
-.header-actions-col {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 260px;
-}
-.btn-primary-download {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 18px;
-  background: linear-gradient(135deg, #0f4c81 0%, #1e3a8a 100%);
-  color: #ffffff !important;
-  text-decoration: none;
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(15, 76, 129, 0.25);
-  transition: all 0.2s ease;
-}
-.btn-primary-download:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(15, 76, 129, 0.35);
-  background: linear-gradient(135deg, #135997 0%, #172554 100%);
-}
-.btn-primary-download .btn-icon {
-  flex-shrink: 0;
-}
-.btn-text-wrap {
-  display: flex;
-  flex-direction: column;
-  text-align: left !important;
-}
-.btn-main-label {
-  font-size: 0.92rem;
-  font-weight: 700;
-  line-height: 1.25;
-}
-.btn-sub-meta {
-  font-size: 0.73rem;
-  opacity: 0.85;
-  margin-top: 2px;
-  font-weight: 400;
-}
-.secondary-btns-row {
-  display: flex;
-  gap: 8px;
-}
-.btn-secondary-action {
-  flex: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 8px 12px;
-  background: #ffffff;
-  border: 1px solid #d1d5db;
-  color: #374151;
-  border-radius: 8px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-.btn-secondary-action:hover {
-  background: #f9fafb;
-  border-color: #9ca3af;
-  color: #111827;
-}
-
-/* Banner Frame */
-.banner-preview-frame {
-  position: relative;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  padding: 16px;
-  overflow: hidden;
-  cursor: pointer;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-.banner-preview-frame:hover {
-  border-color: #c59b27;
-  box-shadow: 0 6px 20px rgba(197, 155, 39, 0.15);
-}
-.banner-preview-img {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 8px;
-  object-fit: contain;
-  transition: transform 0.25s ease;
-}
-.banner-preview-frame:hover .banner-preview-img {
-  transform: scale(1.01);
-}
-.zoom-hover-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(15, 76, 129, 0.15);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-.banner-preview-frame:hover .zoom-hover-overlay {
-  opacity: 1;
-}
-.zoom-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(17, 24, 39, 0.85);
-  color: #ffffff;
-  padding: 8px 16px;
-  border-radius: 9999px;
-  font-size: 0.84rem;
-  font-weight: 600;
-  backdrop-filter: blur(4px);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
 }
 
 /* Strategic Partner Brands Directory Section */
@@ -1050,122 +730,10 @@ const partnerBrands = [
   background: rgba(255, 255, 255, 0.22);
 }
 
-/* Lightbox Modal */
-.lightbox-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  background: rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-}
-.lightbox-modal {
-  background: #111827;
-  border: 1px solid #374151;
-  border-radius: 14px;
-  max-width: 1200px;
-  width: 100%;
-  max-height: 90vh;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-}
-.lightbox-topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 14px 20px;
-  border-bottom: 1px solid #1f2937;
-  background: #0f172a;
-}
-.lightbox-info {
-  display: flex;
-  flex-direction: column;
-}
-.lightbox-title {
-  color: #ffffff;
-  font-size: 0.95rem;
-  font-weight: 700;
-}
-.lightbox-meta {
-  color: #94a3b8;
-  font-size: 0.75rem;
-}
-.lightbox-btns {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.btn-lb-download {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  background: #0f4c81;
-  color: #ffffff !important;
-  text-decoration: none;
-  font-size: 0.82rem;
-  font-weight: 600;
-  border-radius: 6px;
-  transition: background 0.15s ease;
-}
-.btn-lb-download:hover {
-  background: #135997;
-}
-.btn-lb-close {
-  background: transparent;
-  border: none;
-  color: #9ca3af;
-  cursor: pointer;
-  padding: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: color 0.15s ease;
-}
-.btn-lb-close:hover {
-  color: #ffffff;
-}
-.lightbox-image-wrap {
-  padding: 20px;
-  overflow: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #090d16;
-}
-.lightbox-full-img {
-  max-width: 100%;
-  max-height: 70vh;
-  object-fit: contain;
-  border-radius: 6px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
-}
-
-/* Transitions */
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.2s ease;
-}
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
-}
-
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .sponsors-main-card {
     padding: 20px 16px 36px;
-  }
-  .master-download-card {
-    padding: 20px 16px;
-  }
-  .header-actions-col {
-    width: 100%;
   }
   .partners-cards-grid {
     grid-template-columns: 1fr;
