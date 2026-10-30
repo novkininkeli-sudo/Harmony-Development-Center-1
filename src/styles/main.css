@@ -710,8 +710,12 @@ html[lang="en"] .ws-card-desc {
 .content-box .tree-milestone-banner-v2 .milestone-en-quote,
 .content-box .tree-milestone-banner-v2 .milestone-monument-note,
 .content-box .tree-milestone-banner-v2 .milestone-monument-note span,
-.content-box .milestone-inscription-card p {
-  color: #f1f5f9 !important;
+.content-box .milestone-inscription-card p,
+.content-box .booking-inquiry-box p,
+.content-box .booking-text p,
+.booking-inquiry-box p,
+.booking-text p {
+  color: #e2e8f0 !important;
   opacity: 1 !important;
 }
 
