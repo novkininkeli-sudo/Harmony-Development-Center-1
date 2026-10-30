@@ -37,7 +37,7 @@
                   <span>{{ lang === 'km' ? 'អត្ថន័យនៃនិមិត្តសញ្ញា' : 'Our Logo & Its Meaning' }}</span>
                 </router-link>
                 <router-link to="/overview/president" class="acc-sub-link">
-                  <span>{{ lang === 'km' ? 'សារស្វាគមន៍របស់អគ្គនាយិការ' : "President’s Message" }}</span>
+                  <span>{{ lang === 'km' ? 'សារស្វាគមន៍របស់អគ្គនាយិកា' : "President’s Message" }}</span>
                 </router-link>
                 <router-link to="/overview/purpose" class="acc-sub-link">
                   <span>{{ lang === 'km' ? 'គោលបំណងរបស់យើង' : 'Our Purposes' }}</span>

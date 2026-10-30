@@ -267,7 +267,7 @@
                         :title="sub.desc"
                       >
                         <CheckCircle2 size="15" class="bullet-check-ico" />
-                        <span class="feature-text"><strong>{{ sub.title }}</strong>: {{ sub.desc }}</span>
+                        <span class="feature-text"><strong>{{ sub.title }}</strong>{{ lang === 'km' ? '៖ ' : ': ' }}{{ sub.desc }}</span>
                       </div>
                     </div>
                   </div>
