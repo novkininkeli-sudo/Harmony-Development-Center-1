@@ -10,21 +10,35 @@
           <span class="crumb-sep">/</span>
           <router-link to="/facilities">{{ t.facilities.title }}</router-link>
           <span class="crumb-sep">/</span>
-          <router-link to="/facilities/restaurant-cafe">{{ lang === 'km' ? 'ភោជនីយដ្ឋាន និងហាងកាហ្វេ' : 'Restaurant & Café' }}</router-link>
+          <router-link to="/facilities/restaurant-cafe/cc-mart">{{ lang === 'km' ? 'ការលក់រាយ' : 'Retail' }}</router-link>
           <span class="crumb-sep">/</span>
-          <router-link to="/facilities/restaurant-cafe/lotus-pond">{{ lang === 'km' ? 'ភោជនីយដ្ឋានស្រះឈូក' : 'The Lotus Pond' }}</router-link>
-          <span class="crumb-sep">/</span>
-          <span class="active-crumb">{{ lang === 'km' ? 'ម្លិះរួត' : 'Malisrout' }}</span>
+          <span class="active-crumb">{{ lang === 'km' ? 'រំដួល ម្លិះរួត' : 'Romduol Mlis Ruot' }}</span>
         </nav>
 
         <!-- 2. Header Section -->
         <header class="facility-header-section">
           <div class="header-badge">
-            <Utensils size="14" />
-            <span>{{ lang === 'km' ? 'ភោជនីយដ្ឋាន និងរានហាលម្លិះរួត' : 'PAVILION DINING & RETREAT' }}</span>
+            <Sparkles size="14" />
+            <span>{{ lang === 'km' ? 'ស្នាដៃប្រណិត រក្សាប្រលឹងវប្បធម៌ខ្មែរ' : 'AUTHENTIC CULTURE CONNECTED WITH EXQUISITE CRAFT' }}</span>
           </div>
-          <h1 class="facility-title">{{ lang === 'km' ? 'Malisrout ម្លិះរួត' : 'Malisrout (Lotus Pond Dining Pavilion)' }}</h1>
-          <p class="facility-subtitle">{{ lang === 'km' ? 'ម្លិះរួត ជាទីតាំងទទួលទានអាហារ និងរានហាលសម្រាកលំហែកាយដ៏ស្ងប់ស្ងាត់ប្រណីត ស្ថិតក្រោមចំណុះភោជនីយដ្ឋានស្រះឈូក (The Lotus Pond Restaurant)។ ផ្តល់ជូននូវបរិយាកាសធម្មជាតិ ខ្យល់អាកាសបរិសុទ្ធ ម្ហូបខ្មែរឆ្ងាញ់ៗ និងភេសជ្ជៈស្រស់ស្រាយ សម្រាប់កម្មវិធីជួបជុំគ្រួសារ មិត្តភក្តិ និងពិធីជប់លៀងដ៏កក់ក្តៅ។' : 'Malisrout is an exclusive pavilion dining destination nestled within The Lotus Pond Restaurant enclave. Offering an intimate natural sanctuary with soothing waterside breezes, authentic Khmer cuisine, and serene pavilion seating perfect for private dining, family gatherings, and memorable events.' }}</p>
+          <h1 class="facility-title">{{ lang === 'km' ? 'រំដួលម្លិះរួត (Romduol Mlis Ruot)' : 'Romduol Mlis Ruot • Authentic Khmer Craft' }}</h1>
+          
+          <div class="facility-story-wrap">
+            <template v-if="lang === 'km'">
+              <p class="facility-lead-para">
+                <strong>រំដួលម្លិះរួត</strong> ជាហាងលក់វត្ថុអនុស្សាវរីយ៍ធ្វើដោយដៃកូនខ្មែរពិតប្រាកដ ដែលស្នាដៃនីមួយៗបង្កប់នូវអត្តសញ្ញាណជាតិ សោភ័ណភាព និងភាពថ្លៃថ្នូរនៃវប្បធម៌ខ្មែរ។ ផលិតផលទាំងអស់ត្រូវបានបង្កើតឡើងដោយយកចិត្តទុកដាក់ និងភាពម៉ត់ចត់ ព្រមទាំងបង្កប់នូវក្តីស្រឡាញ់ចំពោះសិល្បៈខ្មែរ ដើម្បីនាំមកជូននូវស្នាដៃដ៏ប្រណិត ទាន់សម័យ និងមានតម្លៃ ស័ក្តិសមសម្រាប់មនុស្សគ្រប់រូប។
+              </p>
+              <p class="facility-sub-para">
+                លើសពីនេះ រំដួលម្លិះរួត ក៏ជាផ្នែកមួយក្នុងការចូលរួមថែរក្សា ផ្សព្វផ្សាយ និងលើកតម្កើងកេរមរតកសិល្បៈ និងវប្បធម៌ខ្មែរដូនតា ឱ្យបន្តស្ថិតស្ថេរ និងរីកចម្រើនតទៅមុខ។
+              </p>
+            </template>
+            <template v-else>
+              <p class="facility-lead-para">
+                <strong>Romduol Mlis Ruot</strong> is where the soul of Khmer heritage meets the art of exquisite craftsmanship. Each handcrafted piece, created by Cambodian artisans, embodies our cultural identity, timeless elegance, and ancestral artistry. Blending tradition with modern sophistication, we transform our heritage into treasures to cherish. More than souvenirs, every creation tells a Khmer story, preserving the beauty of our culture for generations to come.
+              </p>
+            </template>
+          </div>
+
           <div class="gold-divider"></div>
         </header>
 
@@ -32,19 +46,19 @@
         <div class="venue-highlights-grid">
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'រានហាលប្រណីត អមដោយទេសភាពស្រះឈូក និងធម្មជាតិស្រស់បំព្រង' : 'Scenic Open-Air Pavilion Overlooking Blooming Lotus Ponds' }}</span>
+            <span>{{ lang === 'km' ? 'ស្នាដៃធ្វើដោយដៃកូនខ្មែរពិតប្រាកដ ១០០%' : '100% Handcrafted by Cambodian Artisans' }}</span>
           </div>
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'ម្ហូបខ្មែរប្រពៃណីរសជាតិដើម និងអាហារសុខភាពសរីរាង្គ' : 'Authentic Khmer Culinary Traditions & Fresh Farm Ingredients' }}</span>
+            <span>{{ lang === 'km' ? 'បង្កប់នូវអត្តសញ្ញាណជាតិ សោភ័ណភាព និងភាពថ្លៃថ្នូរ' : 'Embodying Cultural Identity, Timeless Elegance & Dignity' }}</span>
           </div>
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'កន្លែងទទួលទានអាហារឯកជន និងការជួបជុំគ្រួសារដ៏កក់ក្តៅ' : 'Private Pavilion Setting for Family Gatherings & Cohorts' }}</span>
+            <span>{{ lang === 'km' ? 'ផលិតផលប្រណិត ទាន់សម័យ និងមានតម្លៃស័ក្តិសមសម្រាប់មនុស្សគ្រប់រូប' : 'Exquisite & Modern Treasures for Cherishing' }}</span>
           </div>
           <div class="highlight-item">
             <CheckCircle2 size="16" class="hl-ico" />
-            <span>{{ lang === 'km' ? 'សេវាកម្មរាក់ទាក់យកចិត្តទុកដាក់ និងស្តង់ដារអនាម័យខ្ពស់' : 'Warm Khmer Hospitality & Five-Star Dining Standards' }}</span>
+            <span>{{ lang === 'km' ? 'ចូលរួមថែរក្សា ផ្សព្វផ្សាយ និងលើកតម្កើងកេរមរតកសិល្បៈខ្មែរដូនតា' : 'Preserving & Elevating Ancestral Khmer Heritage' }}</span>
           </div>
         </div>
 
@@ -81,16 +95,16 @@
         <!-- 5. Inquiry Action Box -->
         <div class="booking-inquiry-box">
           <div class="booking-text">
-            <h3>{{ lang === 'km' ? 'កក់តុអាហារ ឬកម្មវិធីជួបជុំនៅម្លិះរួត?' : 'Reserve a Table or Private Gathering at Malisrout?' }}</h3>
-            <p>{{ lang === 'km' ? 'សូមទំនាក់ទំនងមកកាន់យើងខ្ញុំដើម្បីកក់កន្លែង និងពិភាក្សាអំពីមុខម្ហូបពិសេសសម្រាប់កម្មវិធីជួបជុំរបស់អ្នក។' : 'Contact our hospitality team for customized banquet setups, special dietary preferences, and reservations.' }}</p>
+            <h3>{{ lang === 'km' ? 'ចាប់អារម្មណ៍វត្ថុអនុស្សាវរីយ៍ ឬស្នាដៃសិល្បៈនៅរំដួលម្លិះរួត?' : 'Interested in Handcrafted Treasures at Romduol Mlis Ruot?' }}</h3>
+            <p>{{ lang === 'km' ? 'សូមទំនាក់ទំនងមកកាន់យើងខ្ញុំដើម្បីសាកសួរព័ត៌មានបន្ថែម ឬជាវវត្ថុអនុស្សាវរីយ៍ដ៏ប្រណិតសម្រាប់ខ្លួនឯង និងមនុស្សជាទីស្រឡាញ់។' : 'Contact our team to discover our curated collection of authentic Khmer artisan creations, souvenirs, and gifts.' }}</p>
           </div>
           <button 
             type="button" 
             class="booking-cta-btn" 
-            @click="openInquiryModal({ title: 'Malisrout ម្លិះរួត - The Lotus Pond', type: 'restaurant' })"
+            @click="openInquiryModal({ title: 'Romduol Mlis Ruot រំដួលម្លិះរួត', type: 'retail' })"
           >
             <Send size="15" />
-            <span>{{ lang === 'km' ? 'កក់តុអាហារឥឡូវនេះ' : 'Reserve at Malisrout' }}</span>
+            <span>{{ lang === 'km' ? 'ទំនាក់ទំនងសាកសួរ ឬជាវឥឡូវនេះ' : 'Inquire / Order Now' }}</span>
           </button>
         </div>
       </article>
@@ -160,7 +174,7 @@ import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { Utensils, ZoomIn, X, ChevronUp, ChevronDown, CheckCircle2, Send } from 'lucide-vue-next';
+import { Sparkles, ZoomIn, X, ChevronUp, ChevronDown, CheckCircle2, Send } from 'lucide-vue-next';
 
 // 1. Bilingual posters (Khmer + English text)
 import posterBilingual1 from '../../assets/images/restaurant-cafe/malisrout/RJ0001-RodoulJasmine-Poster-04.png';
@@ -326,14 +340,28 @@ onUnmounted(() => {
   font-weight: 800;
   color: var(--primary-blue, #002d5c);
   line-height: 1.35;
-  margin-bottom: 10px;
+  margin-bottom: 14px;
 }
 
-.facility-subtitle {
-  font-size: 0.96rem;
-  color: #475569;
-  line-height: 1.65;
-  margin-bottom: 16px;
+.facility-story-wrap {
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.facility-lead-para,
+.facility-sub-para {
+  font-size: 0.98rem;
+  color: #334155;
+  line-height: 1.75;
+  margin: 0;
+  text-align: justify;
+}
+
+.facility-lead-para strong {
+  color: var(--primary-blue, #002d5c);
+  font-weight: 700;
 }
 
 .gold-divider {
