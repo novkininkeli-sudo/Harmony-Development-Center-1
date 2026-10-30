@@ -121,13 +121,6 @@ import RightSidebar from '../../components/layout/RightSidebar.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
 import { Tent, CheckCircle2, ZoomIn, X, ChevronUp, ChevronDown, Send } from 'lucide-vue-next';
 
-import out119c from '../../assets/images/8-Accoommendation/Outdoor/119-color.webp';
-import out120c from '../../assets/images/8-Accoommendation/Outdoor/120-color.webp';
-import out124c from '../../assets/images/8-Accoommendation/Outdoor/124-color.webp';
-import out131c from '../../assets/images/8-Accoommendation/Outdoor/131-color.webp';
-import out016 from '../../assets/images/8-Accoommendation/Outdoor/06.03.22.H.M 02.00_09_39_22.Still016.webp';
-import out121 from '../../assets/images/8-Accoommendation/Outdoor/121.webp';
-import out122 from '../../assets/images/8-Accoommendation/Outdoor/122.webp';
 import tent01 from '../../assets/images/Tent/tent-01.webp';
 import tent02 from '../../assets/images/Tent/tent-02.webp';
 import tent03 from '../../assets/images/Tent/tent-03.webp';
@@ -137,14 +130,7 @@ const { t, lang, openInquiryModal } = useLanguage();
 const galleryImages = [
   { src: tent01 },
   { src: tent02 },
-  { src: tent03 },
-  { src: out119c },
-  { src: out120c },
-  { src: out124c },
-  { src: out131c },
-  { src: out016 },
-  { src: out121 },
-  { src: out122 }
+  { src: tent03 }
 ];
 
 const isModalOpen = ref(false);
