@@ -135,33 +135,13 @@
         </article>
       </div>
 
-      <!-- Photo Lightbox Modal -->
-      <Teleport to="body">
-        <div 
-          v-if="isPhotoModalOpen" 
-          class="photo-lightbox-overlay" 
-          @click.self="isPhotoModalOpen = false"
-        >
-          <div class="photo-lightbox-content">
-            <button 
-              class="photo-lightbox-close" 
-              @click="isPhotoModalOpen = false"
-              :aria-label="lang === 'km' ? 'បិទ' : 'Close'"
-            >
-              <X size="22" />
-            </button>
-            <img 
-              :src="activeMember.image" 
-              :alt="activeMember.name" 
-              class="lightbox-full-img"
-            />
-            <div class="lightbox-caption">
-              <strong>{{ activeMember.name }}</strong>
-              <span>{{ activeMember.position }}</span>
-            </div>
-          </div>
-        </div>
-      </Teleport>
+      <!-- Leader Photo Modal (Standardized BaseModal Design) -->
+      <LeaderPhotoModal
+        :is-open="isPhotoModalOpen"
+        :members="memberProfiles"
+        :initial-index="activeMemberIndex"
+        @close="isPhotoModalOpen = false"
+      />
     </main>
 
     <RightSidebar />
@@ -174,6 +154,7 @@ import { useRoute } from 'vue-router';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
+import LeaderPhotoModal from '../../components/common/LeaderPhotoModal.vue';
 import { Maximize2, X, FileDown } from 'lucide-vue-next';
 
 import pichChetraImg from '../../assets/man-president.jpg';

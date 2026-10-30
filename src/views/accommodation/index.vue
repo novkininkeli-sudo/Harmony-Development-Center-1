@@ -151,66 +151,15 @@
         </div>
       </article>
 
-      <!-- Lightbox Modal for Fullscreen Gallery -->
-      <Teleport to="body">
-        <Transition name="fade">
-          <div 
-            v-if="isModalOpen" 
-            class="lightbox-backdrop" 
-            @click="closeModal"
-            role="dialog"
-            aria-modal="true"
-          >
-            <div class="lightbox-container" @click.stop>
-              <button 
-                class="lightbox-btn close-btn" 
-                @click="closeModal" 
-                :title="lang === 'km' ? 'បិទ' : 'Close'"
-                aria-label="Close"
-              >
-                <X size="22" />
-              </button>
-
-              <button 
-                v-if="displayedImages.length > 1"
-                class="lightbox-btn nav-btn prev-btn" 
-                @click="prevImage" 
-                :title="lang === 'km' ? 'រូបមុន' : 'Previous'"
-                aria-label="Previous image"
-              >
-                <ChevronUp size="26" />
-              </button>
-
-              <div class="lightbox-image-wrap">
-                <img 
-                  :src="displayedImages[currentIdx]?.src" 
-                  :alt="`Accommodation Photo ${currentIdx + 1}`" 
-                  class="lightbox-full-img" 
-                />
-                
-                <div class="lightbox-info-bar">
-                  <span class="lightbox-category">
-                    {{ lang === 'km' ? displayedImages[currentIdx]?.categoryKm : displayedImages[currentIdx]?.categoryEn }}
-                  </span>
-                  <span class="lightbox-counter">
-                    {{ currentIdx + 1 }} / {{ displayedImages.length }}
-                  </span>
-                </div>
-              </div>
-
-              <button 
-                v-if="displayedImages.length > 1"
-                class="lightbox-btn nav-btn next-btn" 
-                @click="nextImage" 
-                :title="lang === 'km' ? 'រូបបន្ទាប់' : 'Next'"
-                aria-label="Next image"
-              >
-                <ChevronDown size="26" />
-              </button>
-            </div>
-          </div>
-        </Transition>
-      </Teleport>
+      <!-- Lightbox Modal for Fullscreen Gallery (Standardized BaseModal Design) -->
+      <GalleryPhotoModal
+        :is-open="isModalOpen"
+        :photos="displayedImages"
+        v-model:current-index="currentIdx"
+        :title="lang === 'km' ? 'កន្លែងស្នាក់នៅ HDC Accommodation' : 'HDC Accommodation'"
+        :subtitle="displayedImages[currentIdx] ? (lang === 'km' ? displayedImages[currentIdx]?.categoryKm : displayedImages[currentIdx]?.categoryEn) : ''"
+        @close="closeModal"
+      />
     </main>
 
     <RightSidebar />
@@ -222,6 +171,7 @@ import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
+import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
 import { BedDouble, ZoomIn, X, ChevronUp, ChevronDown, Send } from 'lucide-vue-next';
 
 // Khmer House

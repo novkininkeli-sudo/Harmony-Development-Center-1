@@ -100,44 +100,15 @@
         </template>
       </article>
 
-      <!-- Lightbox Modal for Full Image View -->
-      <Teleport to="body">
-        <Transition name="fade">
-          <div 
-            v-if="isModalOpen" 
-            class="image-modal-backdrop" 
-            @click="isModalOpen = false"
-          >
-            <div class="modal-content-wrapper" @click.stop>
-              <button 
-                class="modal-close-btn" 
-                @click="isModalOpen = false" 
-                :title="lang === 'km' ? 'បិទ' : 'Close'"
-              >
-                <X size="22" />
-              </button>
-              <img 
-                :src="activeModalImgSrc" 
-                :alt="activeModalAlt" 
-                class="modal-full-img" 
-              />
-              <div v-if="activeCaption" class="modal-caption-text">
-                <template v-if="lang === 'km'">
-                  <template v-if="Array.isArray(activeCaption.km)">
-                    <div v-for="(line, idx) in activeCaption.km" :key="idx" class="modal-desc-line">{{ line }}</div>
-                  </template>
-                  <template v-else>
-                    {{ activeCaption.km }}
-                  </template>
-                </template>
-                <template v-else>
-                  {{ activeCaption.en }}
-                </template>
-              </div>
-            </div>
-          </div>
-        </Transition>
-      </Teleport>
+      <!-- Lightbox Modal for Full Image View (Standardized BaseModal Design) -->
+      <GalleryPhotoModal
+        :is-open="isModalOpen"
+        :photos="allCorePhotos"
+        v-model:current-index="currentPhotoIndex"
+        :title="allCorePhotos[currentPhotoIndex]?.title || (lang === 'km' ? 'គុណតម្លៃស្នូល HDC Core Values' : 'HDC Core Values')"
+        :subtitle="lang === 'km' ? 'គុណតម្លៃទាំង ៩ នៃមជ្ឈមណ្ឌលអភិវឌ្ឍន៍ ហាម៉ូនី (HDC)' : 'The 9 Core Values of Harmony Development Center'"
+        @close="isModalOpen = false"
+      />
     </main>
 
     <RightSidebar />
@@ -149,6 +120,7 @@ import { ref, computed } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
+import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
 import { HeartHandshake, ZoomIn, X } from 'lucide-vue-next';
 
 // Main Core Values Diagram (Compressed WebP)
@@ -369,24 +341,21 @@ const bannerItems = [
 
 // Modal handling
 const isModalOpen = ref(false);
-const activeModalItem = ref(mainCoreItem);
+const currentPhotoIndex = ref(0);
 
-const activeModalImgSrc = computed(() => {
-  if (!activeModalItem.value) return '';
-  return lang.value === 'en' ? activeModalItem.value.imgEn : activeModalItem.value.imgKm;
-});
+const allCoreList = [mainCoreItem, ...bannerItems];
 
-const activeModalAlt = computed(() => {
-  if (!activeModalItem.value) return '';
-  return lang.value === 'en' ? activeModalItem.value.alt.en : activeModalItem.value.alt.km;
-});
-
-const activeCaption = computed(() => {
-  return activeModalItem.value?.caption;
+const allCorePhotos = computed(() => {
+  return allCoreList.map(item => ({
+    src: lang.value === 'en' ? item.imgEn : item.imgKm,
+    title: lang.value === 'en' ? item.alt.en : item.alt.km,
+    alt: lang.value === 'en' ? item.alt.en : item.alt.km
+  }));
 });
 
 const openModal = (item) => {
-  activeModalItem.value = item;
+  const idx = allCoreList.findIndex(i => i.id === item.id);
+  currentPhotoIndex.value = idx >= 0 ? idx : 0;
   isModalOpen.value = true;
 };
 </script>
