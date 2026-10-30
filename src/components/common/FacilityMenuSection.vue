@@ -56,112 +56,22 @@
       </div>
     </div>
 
-    <!-- Standardized BaseModal for Facility Menu (Faithful to BaseModal Architecture) -->
-    <BaseModal
+    <!-- Standardized GalleryPhotoModal for Facility Menu (Faithful to BaseModal Architecture) -->
+    <GalleryPhotoModal
       :is-open="isLightboxOpen"
+      :photos="pages"
+      v-model:current-index="activePageIndex"
       :title="menuTitle || (lang === 'km' ? 'បញ្ជីមុខម្ហូប និងភេសជ្ជៈ' : 'Official Venue Menu')"
-      :badge="`${activePageIndex + 1} / ${pages.length}`"
-      :subtitle="lang === 'km' ? 'ចុចលើរូបភាពដើម្បីពង្រីក ឬរំកិលមើលទំព័រផ្សេងទៀត' : 'Click image to zoom or navigate through pages'"
-      max-width="2xl"
+      :subtitle="lang === 'km' ? 'រំកិលចុះក្រោម ឬចុចព្រួញដើម្បីមើលទំព័រផ្សេងទៀត' : 'Scroll down or use arrows to view menu pages'"
       @close="closeLightbox"
-    >
-      <div class="menu-modal-stage-wrapper">
-        <!-- Main Dark Frame -->
-        <div class="menu-dark-stage" :class="{ 'is-zoomed': isZoomed }">
-          <div class="menu-stage-img-container" @click="toggleZoom">
-            <img 
-              :src="pages[activePageIndex].src" 
-              :alt="`Menu Page ${activePageIndex + 1}`"
-              class="menu-stage-img"
-              :class="{ zoomed: isZoomed }"
-            />
-          </div>
-
-          <!-- Slide Counter Badge (Top Left inside Stage) -->
-          <div class="menu-stage-counter-badge">
-            {{ activePageIndex + 1 }} / {{ pages.length }}
-          </div>
-
-          <!-- Floating Vertical Pill Controls (Right side inside Stage) -->
-          <div class="menu-floating-vertical-ctrls">
-            <button 
-              type="button" 
-              class="menu-float-ctrl-btn" 
-              :disabled="activePageIndex === 0"
-              @click.stop="prevPage"
-              title="Previous"
-            >
-              <ChevronUp :size="18" />
-            </button>
-            <span class="menu-float-ctrl-num">{{ activePageIndex + 1 }}/{{ pages.length }}</span>
-            <button 
-              type="button" 
-              class="menu-float-ctrl-btn" 
-              :disabled="activePageIndex === pages.length - 1"
-              @click.stop="nextPage"
-              title="Next"
-            >
-              <ChevronDown :size="18" />
-            </button>
-          </div>
-        </div>
-
-        <!-- Thumbnail Carousel Strip -->
-        <div class="menu-thumbs-strip" ref="thumbsTrack">
-          <button
-            v-for="(pg, idx) in pages"
-            :key="idx"
-            type="button"
-            class="menu-thumb-btn"
-            :class="{ active: activePageIndex === idx }"
-            @click="selectPage(idx)"
-          >
-            <img :src="pg.src" :alt="`Thumb ${idx + 1}`" />
-          </button>
-        </div>
-      </div>
-
-      <!-- Footer slot -->
-      <template #footer>
-        <div class="menu-modal-footer">
-          <div class="menu-modal-footer-nav">
-            <button 
-              type="button" 
-              class="menu-modal-nav-btn" 
-              :disabled="activePageIndex === 0" 
-              @click="prevPage"
-            >
-              <ChevronUp :size="16" />
-              <span>{{ lang === 'km' ? 'ថយក្រោយ' : 'Previous' }}</span>
-            </button>
-            <button 
-              type="button" 
-              class="menu-modal-nav-btn" 
-              :disabled="activePageIndex === pages.length - 1" 
-              @click="nextPage"
-            >
-              <span>{{ lang === 'km' ? 'បន្ទាប់' : 'Next' }}</span>
-              <ChevronDown :size="16" />
-            </button>
-          </div>
-
-          <button 
-            type="button" 
-            class="menu-modal-close-btn" 
-            @click="closeLightbox"
-          >
-            {{ lang === 'km' ? 'បិទ' : 'Close' }}
-          </button>
-        </div>
-      </template>
-    </BaseModal>
+    />
   </section>
 </template>
 
 <script setup>
 import { ref, watch, onMounted, onBeforeUnmount } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
-import BaseModal from './BaseModal.vue';
+import GalleryPhotoModal from './GalleryPhotoModal.vue';
 import { 
   BookOpen, ChevronUp, ChevronDown, Maximize2, 
   ZoomIn, ZoomOut, X, Utensils 

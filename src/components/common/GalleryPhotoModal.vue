@@ -11,7 +11,12 @@
   >
     <div class="gallery-modal-content">
       <!-- Main Photo Stage with Vertical TikTok-Style Snapping Feed -->
-      <div class="gallery-photo-stage tiktok-stage">
+      <div 
+        class="gallery-photo-stage tiktok-stage"
+        @wheel="handleWheel"
+        @touchstart.passive="handleTouchStart"
+        @touchend.passive="handleTouchEnd"
+      >
         <!-- TikTok Scroll Feed (Vertical Snap Scroll) -->
         <div 
           ref="tiktokFeedRef"
@@ -287,6 +292,54 @@ function handleClose() {
 
 function onImageError(e) {
   e.target.style.opacity = '0.3';
+}
+
+let wheelDebounceTimer = null;
+
+function handleWheel(e) {
+  if (Math.abs(e.deltaY) > 12) {
+    if (typeof e.preventDefault === 'function') {
+      e.preventDefault();
+    }
+    if (wheelDebounceTimer) return;
+    wheelDebounceTimer = setTimeout(() => {
+      wheelDebounceTimer = null;
+    }, 240);
+
+    if (e.deltaY > 0) {
+      scrollToIndex(activeIndex.value + 1);
+    } else {
+      scrollToIndex(activeIndex.value - 1);
+    }
+  }
+}
+
+let touchStartY = 0;
+let touchStartX = 0;
+let touchStartTime = 0;
+
+function handleTouchStart(e) {
+  if (!e.touches || e.touches.length === 0) return;
+  touchStartY = e.touches[0].clientY;
+  touchStartX = e.touches[0].clientX;
+  touchStartTime = Date.now();
+}
+
+function handleTouchEnd(e) {
+  if (!e.changedTouches || e.changedTouches.length === 0) return;
+  const touchEndY = e.changedTouches[0].clientY;
+  const touchEndX = e.changedTouches[0].clientX;
+  const diffY = touchEndY - touchStartY;
+  const diffX = touchEndX - touchStartX;
+  const elapsed = Date.now() - touchStartTime;
+
+  if (elapsed < 800 && Math.abs(diffY) > 30 && Math.abs(diffY) > Math.abs(diffX) * 0.75) {
+    if (diffY < 0) {
+      scrollToIndex(activeIndex.value + 1);
+    } else {
+      scrollToIndex(activeIndex.value - 1);
+    }
+  }
 }
 
 function handleFeedKeyDown(e) {
