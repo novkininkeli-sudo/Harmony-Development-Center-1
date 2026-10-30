@@ -21,7 +21,7 @@
             <Utensils size="14" />
             <span>{{ lang === 'km' ? 'ភោជនីយដ្ឋាន និងអាហារដ្ឋានប្រណីត' : 'RESTAURANT & FINE DINING' }}</span>
           </div>
-          <h1 class="facility-title">{{ lang === 'km' ? 'The Lotus Pond Restaurant ភោជនីយដ្ឋានស្រះឈូក' : 'The Lotus Pond Restaurant (Pavilion Dining)' }}</h1>
+          <h1 class="facility-title">{{ lang === 'km' ? 'The Lotus Pond Restaurant ភោជនីយដ្ឋានស្រះឈូក' : 'The Lotus Pond Restaurant ( Refined Khmer Flavors )' }}</h1>
           <p class="facility-subtitle">{{ lang === 'km' ? 'ភោជនីយដ្ឋានស្រះឈូក ជាភោជនីយដ្ឋានប្រណិត ដែលត្រូវបានរចនា និងរៀបចំឡើងដោយយកចិត្តទុកដាក់ខ្ពស់លើការផ្តល់ជូនអតិថិជននូវបទពិសោធន៍ដែលមិនអាចបំភ្លេចបានក្នុងពេលទទួលទានអាហារ។ ស្របពេលលោកអ្នកកំពុងទទួលទានអាហារ លោកអ្នកក៏អាចគយគន់មើលនូវទេសភាពធម្មជាតិជុំវិញស្រះឈូក និងរីករាយជាមួយម្ហូបខ្មែរ និងម្ហូបអាស៊ីដ៏មានឱជារស។' : 'The Lotus Pond Restaurant is an exclusive dining enclave surrounded by stunning glass walls showcasing a serene lotus pond. Offering a tranquil setting and a rich selection of gourmet Asian and authentic Khmer cuisines, making every gathering uniquely memorable.' }}</p>
           <div class="header-action-row" style="margin-top: 1rem;">
             <a href="#facility-menu" class="btn-jump-menu">
@@ -130,26 +130,28 @@ import FacilityMenuSection from '../../components/common/FacilityMenuSection.vue
 import { lotusPondMenu } from '../../data/facilityMenus.js';
 import { Utensils, ZoomIn, X, ChevronUp, ChevronDown, CheckCircle2, Send, BookOpen } from 'lucide-vue-next';
 
-import lotus1 from '../../assets/images/restaurant-cafe/lotus-pond/slide-1.webp';
-import lotus2 from '../../assets/images/restaurant-cafe/lotus-pond/slide-2.webp';
-import lotus3 from '../../assets/images/restaurant-cafe/lotus-pond/slide-3.webp';
-import lotus4 from '../../assets/images/restaurant-cafe/lotus-pond/slide-4.webp';
-import resDji from '../../assets/images/resturant/DJI_0538.webp';
-import res45 from '../../assets/images/resturant/45.webp';
-import res0213 from '../../assets/images/resturant/IMG_0213.webp';
-import resAug from '../../assets/images/resturant/20230827_155630.webp';
+import img5 from '../../assets/images/letospon/5.webp';
+import imgDsc3950 from '../../assets/images/letospon/DSC_3950.webp';
+import imgDsc3959 from '../../assets/images/letospon/DSC_3959.webp';
+import imgDsc3967 from '../../assets/images/letospon/DSC_3967.webp';
+import img0025 from '../../assets/images/letospon/IMG_0025.webp';
+import img1277 from '../../assets/images/letospon/IMG_1277.webp';
+import img4563 from '../../assets/images/letospon/IMG_4563.webp';
+import img8448 from '../../assets/images/letospon/IMG_8448.webp';
+import img8537 from '../../assets/images/letospon/IMG_8537.webp';
 
 const { t, lang, openInquiryModal } = useLanguage();
 
 const galleryImages = [
-  { src: lotus1 },
-  { src: lotus2 },
-  { src: lotus3 },
-  { src: lotus4 },
-  { src: resDji },
-  { src: res45 },
-  { src: res0213 },
-  { src: resAug }
+  { src: img5 },
+  { src: imgDsc3950 },
+  { src: imgDsc3959 },
+  { src: imgDsc3967 },
+  { src: img0025 },
+  { src: img1277 },
+  { src: img4563 },
+  { src: img8448 },
+  { src: img8537 }
 ];
 
 const isModalOpen = ref(false);
@@ -272,7 +274,7 @@ onUnmounted(() => {
 }
 
 .facility-title {
-  font-size: 1.65rem;
+  font-size: 1.60rem;
   font-weight: 800;
   color: var(--primary-blue, #002d5c);
   line-height: 1.35;

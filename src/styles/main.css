@@ -643,8 +643,8 @@ html[lang="km"] .conclusion-text,
 html[lang="km"] .ws-card-desc,
 html[lang="km"] .desc,
 html[lang="km"] .detail-desc {
-  line-height: 1.95 !important;
-  font-size: 1.02rem;
+  line-height: 2.05 !important;
+  font-size: 1.32rem !important;
   color: #334155;
   letter-spacing: normal !important;
   word-spacing: normal !important;
@@ -1137,6 +1137,7 @@ blockquote.default-quote,
   html[lang="km"] .tm-para,
   html[lang="km"] .conclusion-text,
   html[lang="km"] .ws-card-desc {
+    font-size: 1.18rem !important;
     line-height: 1.95 !important;
     text-align: left !important;
     text-align-last: left !important;

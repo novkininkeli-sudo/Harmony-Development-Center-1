@@ -32,11 +32,14 @@
           <!-- Top Stage: Centered Royal Emblem Presentation -->
           <div class="emblem-center-stage">
             <div class="emblem-disc-pedestal">
-              <img 
-                :src="logoImg" 
-                alt="KouPrenGPret Official Emblem" 
-                class="emblem-main-img"
-              />
+              <video 
+                :src="logoVideo" 
+                autoplay 
+                loop 
+                muted 
+                playsinline 
+                class="emblem-main-video"
+              ></video>
             </div>
             <div class="emblem-titles-wrap">
               <h2 class="emblem-hero-khmer">គូព្រេងព្រឹទ្ធ (KouPrenGPret)</h2>
@@ -378,7 +381,7 @@
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import logoImg from '@/assets/images/logo/logo.png';
+import logoVideo from '@/assets/videos/2026-10-30 22.13.36.mp4';
 import { 
   Sparkles, 
   Leaf, 
@@ -515,28 +518,33 @@ const { t, lang } = useLanguage();
   text-align: center;
 }
 .emblem-disc-pedestal {
+  width: 290px;
+  height: 290px;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   background: transparent;
   border: none;
-  box-shadow: none;
-  border-radius: 50%;
+  box-shadow: 0 10px 28px rgba(189, 147, 80, 0.22);
   margin-bottom: 20px;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 .emblem-disc-pedestal:hover {
   transform: scale(1.03);
-  box-shadow: none;
+  box-shadow: 0 14px 34px rgba(189, 147, 80, 0.32);
 }
-.emblem-main-img {
-  width: 290px;
-  height: 290px;
-  max-width: 100%;
-  object-fit: contain;
+.emblem-main-img,
+.emblem-main-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   border-radius: 50%;
-  filter: drop-shadow(0 10px 28px rgba(189, 147, 80, 0.22));
-  transition: transform 0.3s ease;
+  transform: scale(1.085);
+  transform-origin: center center;
+  display: block;
 }
 .emblem-titles-wrap {
   text-align: center;
@@ -1306,14 +1314,16 @@ blockquote.proclamation-motto {
     padding: 28px 20px 24px;
   }
   .emblem-disc-pedestal {
-    width: auto;
-    height: auto;
-    margin-bottom: 16px;
-  }
-  .emblem-main-img {
     width: 250px;
     height: 250px;
     max-width: 80vw;
+    max-height: 80vw;
+    margin-bottom: 16px;
+  }
+  .emblem-main-img,
+  .emblem-main-video {
+    width: 100%;
+    height: 100%;
   }
   .narrative-para {
     text-align: left;
@@ -1327,10 +1337,16 @@ blockquote.proclamation-motto {
 }
 
 @media (max-width: 640px) {
-  .emblem-main-img {
+  .emblem-disc-pedestal {
     width: 225px;
     height: 225px;
     max-width: 85vw;
+    max-height: 85vw;
+  }
+  .emblem-main-img,
+  .emblem-main-video {
+    width: 100%;
+    height: 100%;
   }
   .logo-meaning-article {
     padding: 20px 16px 32px;

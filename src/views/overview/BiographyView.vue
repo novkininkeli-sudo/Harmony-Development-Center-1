@@ -260,7 +260,7 @@ const memberProfiles = computed(() => {
           ]
         },
         {
-          title: isKh ? 'ការបង្កើតគូព្រេងព្រឹទ្ធ និងបេសកកម្មមជ្ឈមណ្ឌល HDC' : 'Kou Preng Pret & HDC Mission',
+          title: isKh ? 'ការបង្កើតគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' : 'Kou Preng Pret & Harmony Development Center',
           paragraphs: [
             isKh
               ? 'អ្នកទាំងពីរក៏ជាសហស្ថាបនិកនៃកម្មវិធី គូព្រេងព្រឹទ្ធ (Kou Preng Pret) ដែលជាកម្មវិធីអប់រំបែបកម្សាន្តរបស់កម្ពុជា មានគោលបំណងលើកកម្ពស់ទំនាក់ទំនងគូស្រករ ការរៀបអាពាហ៍ពិពាហ៍ប្រកបដោយការទទួលខុសត្រូវ និងសុខដុមរមនាក្នុងគ្រួសារ។'
@@ -322,110 +322,295 @@ const memberProfiles = computed(() => {
     {
       slug: 'board-legal-advisor',
       aliases: ['legal-advisor'],
-      name: isKh ? 'លោកស្រី សារីបុត្រ ចរិយា' : 'Mrs. SARYBOT CHAKRYA',
+      name: isKh ? 'លោកស្រី សារី បុត្រចរិយា' : 'Ms. SARY BOTHCHAKRYA',
       position: isKh ? 'ក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាច្បាប់' : 'Board & Legal Advisor',
-      subtitle: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាច្បាប់ HDC' : 'Board Member & Legal Advisor, HDC',
-      title: isKh ? 'ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'Professional Biography',
-      focusLabel: isKh ? 'វិស័យជំនាញ៖' : 'Specialization:',
+      subtitle: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាច្បាប់ | មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)' : 'Board Member & Legal Advisor | Harmony Development Center (HDC)',
+      title: isKh ? 'ជីវប្រវត្តិវិជ្ជាជីវៈ និងបទពិសោធន៍ផ្នែកច្បាប់' : 'Professional Legal Biography & Background',
+      focusLabel: isKh ? 'វិស័យជំនាញ៖' : 'Areas of Expertise:',
       focus: isKh 
-        ? 'ច្បាប់សាជីវកម្ម | ក្របខ័ណ្ឌអនុលោមភាពផ្លូវច្បាប់ | ការការពារសិទ្ធិ និងកិច្ចសន្យា' 
-        : 'Corporate Law | Regulatory Compliance | Contractual Governance & Ethics',
+        ? 'វិវាទរដ្ឋប្បវេណី និងព្រហ្មទណ្ឌ | ច្បាប់គ្រួសារ និងសន្តតិកម្ម | ច្បាប់ការងារ | កិច្ចការពាណិជ្ជកម្ម និងកិច្ចសន្យា | ការដោះស្រាយវិវាទក្រៅប្រព័ន្ធតុលាការ (ADR)' 
+        : 'Civil & Criminal Litigation | Family Law & Succession | Labour Law | Commercial & Contractual Matters | ADR',
       image: member7Img,
       intro: isKh
-        ? 'លោកស្រី សារីបុត្រ ចរិយា ជាសមាជិកក្រុមប្រឹក្សាភិបាល និងជាទីប្រឹក្សាច្បាប់នៃ HDC។ លោកស្រីផ្តល់ការប្រឹក្សាផ្នែកច្បាប់សាជីវកម្ម ធានាការអនុលោមតាមច្បាប់ជាធរមាននៃព្រះរាជាណាចក្រកម្ពុជា និងការពារផលប្រយោជន៍ស្របច្បាប់របស់ស្ថាប័ន សមាជិក និងដៃគូសហការ។'
-        : 'Mrs. SARYBOT CHAKRYA serves as Board Member and Legal Advisor to HDC, ensuring rigorous compliance with Cambodian laws, corporate governance, and contractual integrity.',
+        ? 'លោកស្រី សារី បុត្រចរិយា គឺជាមេធាវីកម្ពុជា ដែលបានចុះឈ្មោះជាសមាជិកនៃគណៈមេធាវីនៃព្រះរាជាណាចក្រកម្ពុជា និងមានបទពិសោធន៍វិជ្ជាជីវៈផ្នែកច្បាប់ជាង ១០ ឆ្នាំ។ លោកស្រីមានមូលដ្ឋានជំនាញ និងបទពិសោធន៍យ៉ាងទូលំទូលាយក្នុងវិស័យវិវាទតុលាការ ការដោះស្រាយវិវាទ ការប្រឹក្សាយោបល់ផ្នែកច្បាប់ និងការតំណាងឱ្យអតិថិជន ដោយផ្តល់សេវាច្បាប់ជូនបុគ្គល សហគ្រាស និងអង្គការនានា ក្នុងកិច្ចការផ្លូវច្បាប់ជាច្រើនប្រភេទ។'
+        : 'Ms. SARY BOTHCHAKRYA is a Cambodian lawyer admitted to the Bar Association of the Kingdom of Cambodia, with more than 10 years of professional legal experience. She has developed substantial expertise in litigation, dispute resolution, legal advisory, and client representation, serving individuals, businesses, and organizations in complex legal matters.',
       sections: [
         {
-          title: isKh ? 'ការប្រឹក្សាផ្នែកច្បាប់ និងអនុលោមភាព' : 'Legal Advisory & Regulatory Compliance',
+          title: isKh ? 'វិស័យជំនាញ និងការអនុវត្តច្បាប់ស្នូល' : 'Principal Areas of Legal Practice',
           paragraphs: [
             isKh
-              ? 'ផ្តល់ការពិគ្រោះយោបល់ និងរៀបចំក្របខ័ណ្ឌច្បាប់សម្រាប់គ្រប់កិច្ចព្រមព្រៀងសហប្រតិបត្តិការ អាជីវកម្ម ព្រមទាំងការការពារសិទ្ធិ និងទិន្នន័យឯកជនភាពរបស់អតិថិជន។'
-              : 'Structuring legal frameworks for partnerships, commercial services, intellectual property, and client data privacy.'
+              ? 'វិស័យជំនាញសំខាន់ៗរបស់លោកស្រីរួមមាន៖ វិវាទរដ្ឋប្បវេណី និងព្រហ្មទណ្ឌ ច្បាប់គ្រួសារ និងសន្តតិកម្ម ច្បាប់ការងារ និងទំនាក់ទំនងការងារ កិច្ចការពាណិជ្ជកម្ម និងកិច្ចសន្យា ព្រមទាំងការដោះស្រាយវិវាទក្រៅប្រព័ន្ធតុលាការ (ADR)។'
+              : 'Her principal areas of practice include civil and criminal litigation, family law and succession matters, labour and employment law, commercial and contractual matters, and alternative dispute resolution (ADR).'
+          ]
+        },
+        {
+          title: isKh ? 'បទពិសោធន៍ការពារសិទ្ធិមនុស្ស និងជំនួយផ្នែកច្បាប់' : 'Human Rights Advocacy & Legal Aid Experience',
+          paragraphs: [
+            isKh
+              ? 'ក្នុងដំណើរអាជីពវិជ្ជាជីវៈ លោកស្រីបានរួមបញ្ចូលបទពិសោធន៍នៃការអនុវត្តវិជ្ជាជីវៈមេធាវីឯកជន ជាមួយនឹងការងារការពារសិទ្ធិមនុស្ស និងការផ្តល់ជំនួយផ្នែកច្បាប់។ លោកស្រីធ្លាប់បំពេញការងាររយៈពេល ៣ ឆ្នាំ នៅមជ្ឈមណ្ឌលសម្ព័ន្ធភាពការងារ និងសិទ្ធិមនុស្ស (CENTRAL) ដោយទទួលបន្ទុកលើការដោះស្រាយវិវាទការងារតាមផ្លូវតុលាការ និងការសម្របសម្រួលដោះស្រាយវិវាទក្រៅប្រព័ន្ធតុលាការ។'
+              : 'Prior to and alongside her private legal practice, Ms. SARY gained valuable experience working with prominent Cambodian human rights and legal aid organizations. She served for three years at the Center for Alliance of Labor and Human Rights (CENTRAL), where she handled labour-related litigation and alternative dispute resolution.',
+            isKh
+              ? 'មុនពេលនោះ លោកស្រីក៏ធ្លាប់បម្រើការងារនៅមជ្ឈមណ្ឌលអប់រំច្បាប់សម្រាប់សហគមន៍ (CLEC) និងអង្គការការពារសិទ្ធិមនុស្សកម្ពុជា (CDP) ដោយបានចូលរួមតំណាង និងការពារក្តីជូនប្រជាពលរដ្ឋដែលរងការរំលោភបំពានសិទ្ធិ និងមិនទទួលបានការការពារស្របតាមច្បាប់។'
+              : 'Previously, she worked with the Community Legal Education Center (CLEC) and Cambodian Defenders Project (CDP), representing and defending individuals whose fundamental rights and legal protections had been abused or violated.'
+          ]
+        },
+        {
+          title: isKh ? 'ការដឹកនាំការិយាល័យមេធាវី VIKNES AND ASSOCIATES' : 'Managing Partner at VIKNES AND ASSOCIATES Law Office',
+          paragraphs: [
+            isKh
+              ? 'បច្ចុប្បន្ន លោកស្រីជាម្ចាស់ និងជាដៃគូគ្រប់គ្រងនៃ ការិយាល័យមេធាវី VIKNES AND ASSOCIATES ដោយទទួលខុសត្រូវលើការដឹកនាំ ការកំណត់ទិសដៅយុទ្ធសាស្ត្រ និងការគ្រប់គ្រងការអនុវត្តវិជ្ជាជីវៈច្បាប់របស់ការិយាល័យ។ លោកស្រីផ្តោតលើការផ្តល់សេវាតំណាងផ្លូវច្បាប់ ការប្រឹក្សាយោបល់ និងដំណោះស្រាយផ្នែកច្បាប់ដែលមានលក្ខណៈជាក់ស្តែង ស្របតាមច្បាប់ និងគិតគូរដល់ផលប្រយោជន៍អាជីវកម្ម ដើម្បីការពារសិទ្ធិ ផលប្រយោជន៍ និងគោលដៅរយៈពេលវែងរបស់អតិថិជន។'
+              : 'As the Owner and Managing Partner of VIKNES AND ASSOCIATES LAW OFFICE, she leads the firm’s legal practice and strategic direction, providing legal representation, advisory services, and practical solutions tailored to clients’ legal and business interests.'
+          ]
+        },
+        {
+          title: isKh ? 'ការចូលរួមបម្រើសេវាច្បាប់ជូនសង្គម និងកម្រិតវប្បធម៌អប់រំ' : 'Public Legal Service & Academic Credentials',
+          paragraphs: [
+            isKh
+              ? 'ក្រៅពីការអនុវត្តវិជ្ជាជីវៈមេធាវីក្នុងវិស័យឯកជន លោកស្រីក៏ជាសមាជិកក្រុមមេធាវីស្ម័គ្រចិត្តរបស់សម្តេចតេជោ ហ៊ុន សែន និងជាសមាជិកក្រុមអ្នកច្បាប់របស់សម្តេចធិបតី ហ៊ុន ម៉ាណែត ផងដែរ។ ការចូលរួមក្នុងកិច្ចការទាំងនេះបង្ហាញពីការបន្តប្តេជ្ញាចិត្តរបស់លោកស្រីចំពោះការបម្រើសេវាច្បាប់ជូនសង្គម និងការចូលរួមចំណែកក្នុងការអភិវឌ្ឍវិស័យច្បាប់នៅកម្ពុជា។'
+              : 'Beyond her private legal practice, Ms. SARY is a member of Samdech Techo Hun Sen’s Voluntary Lawyers Group and a member of Samdech Thipadei Hun Manet’s Jurist Team, reflecting her continued engagement in public legal service.',
+            isKh
+              ? 'កម្រិតវប្បធម៌ និងការអប់រំ៖ លោកស្រីបានបញ្ចប់ការសិក្សាថ្នាក់បរិញ្ញាបត្រនីតិសាស្ត្រ (LL.B.) នៅសាកលវិទ្យាល័យភូមិន្ទនីតិសាស្ត្រ និងវិទ្យាសាស្ត្រសេដ្ឋកិច្ច (RULE) ក្នុងឆ្នាំ ២០០៤ និងទទួលបានសញ្ញាបត្រអនុបណ្ឌិតគ្រប់គ្រងពាណិជ្ជកម្ម (MBA) ដែលសិក្សាជាភាសាអង់គ្លេស ពីសាកលវិទ្យាល័យបច្ចេកវិទ្យាកម្ពុជា។'
+              : 'Academic Qualifications: Ms. SARY holds a Bachelor of Laws (LL.B.) from the Royal University of Law and Economics (RULE), obtained in 2004, and a Master of Business Administration (MBA), with studies in English, from the University of Technology of Cambodia.'
           ]
         }
       ],
-      footer: isKh ? 'លោកស្រី សារីបុត្រ ចរិយា | ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'Mrs. SARYBOT CHAKRYA | PROFESSIONAL BIOGRAPHY'
+      footer: isKh ? 'លោកស្រី សារី បុត្រចរិយា | ជីវប្រវត្តិវិជ្ជាជីវៈផ្នែកច្បាប់' : 'Ms. SARY BOTHCHAKRYA | PROFESSIONAL LEGAL BACKGROUND'
     },
     {
       slug: 'board-ceo',
       aliases: ['ceo'],
       name: isKh ? 'លោកជំទាវ ឌី រដ្ឋា' : 'H.E. DY RATHA',
       position: isKh ? 'ក្រុមប្រឹក្សាភិបាល និងអគ្គនាយិកាប្រតិបត្តិ' : 'Board & CEO',
-      subtitle: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងអគ្គនាយិកាប្រតិបត្តិ (CEO) HDC' : 'Board Member & Chief Executive Officer (CEO), HDC',
+      subtitle: isKh ? 'អគ្គនាយិកាប្រតិបត្តិ និងក្រុមប្រឹក្សាភិបាល | មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)' : 'Chief Executive Officer & Board Member | Harmony Development Center (HDC)',
       title: isKh ? 'ជីវប្រវត្តិវិជ្ជាជីវៈ និងការដឹកនាំប្រតិបត្តិការ' : 'Executive Leadership Profile',
       focusLabel: isKh ? 'វិស័យអាទិភាព៖' : 'Executive Focus:',
       focus: isKh 
-        ? 'ការគ្រប់គ្រងប្រតិបត្តិការទូទៅ | យុទ្ធសាស្ត្រកំណើន | ការពង្រីកសេវាកម្ម និងប្រសិទ្ធភាពស្ថាប័ន' 
-        : 'Executive Management | Operational Strategy | Service Expansion & Excellence',
+        ? 'ការដឹកនាំប្រតិបត្តិ | ការគ្រប់គ្រងគ្រឹះស្ថានអប់រំ | បដិសណ្ឋារកិច្ច និងសហគ្រិនភាព | ការអភិវឌ្ឍវិស័យធានារ៉ាប់រង និងស្ថាប័ន' 
+        : 'Executive Leadership | Educational Administration | Hospitality & Entrepreneurship | Insurance & Institutional Development',
       image: member3Img,
       intro: isKh
-        ? 'លោកជំទាវ ឌី រដ្ឋា 担任សមាជិកក្រុមប្រឹក្សាភិបាល និងជាអគ្គនាយិកាប្រតិបត្តិ (CEO) នៃមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)។ លោកជំទាវដឹកនាំការអនុវត្តយុទ្ធសាស្ត្ររួម ប្រតិបត្តិការប្រចាំថ្ងៃ និងការពង្រីកវិសាលភាពសេវាកម្មស្នូលទាំង ៥ របស់ HDC ប្រកបដោយប្រសិទ្ធភាពខ្ពស់។'
-        : 'H.E. DY RATHA is Board Member and Chief Executive Officer (CEO) of HDC. She drives executive operations, daily execution of institutional goals, and nationwide service deployment across the 5 Core Service Areas.',
+        ? 'លោកជំទាវ ឌី រដ្ឋា គឺជាថ្នាក់ដឹកនាំប្រតិបត្តិ អ្នកគ្រប់គ្រងផ្នែកអប់រំ និងជាសហគ្រិនកម្ពុជាដ៏មានសមត្ថភាពខ្ពស់ ដែលមានបទពិសោធន៍វិជ្ជាជីវៈជិត ៣០ ឆ្នាំ គ្របដណ្តប់លើការគ្រប់គ្រងគ្រឹះស្ថានអប់រំ ការងារវិស័យសាធារណៈ ការគ្រប់គ្រងបដិសណ្ឋារកិច្ច ការអភិវឌ្ឍវិស័យធានារ៉ាប់រងជីវិត និងការធ្វើអាជីវកម្មផ្ទាល់ខ្លួន។ លោកជំទាវទទួលបានបរិញ្ញាបត្រអប់រំ ពីសាកលវិទ្យាល័យប៊ែលធី អន្តរជាតិ ដែលជាគ្រឹះស្ថានមួយទទួលស្គាល់ពីរាជរដ្ឋាភិបាល និងគណៈកម្មការការអប់រំនៅកម្ពុជា។'
+        : 'H.E. Dy Ratha is an accomplished Cambodian executive, educational manager, and entrepreneur with nearly three decades of professional experience spanning academic administration, public sector service, hospitality management, life insurance development, and business ownership. She holds a Bachelor of Education in Arts and Humanities from BELTEI International University, providing a strong academic foundation for her lifelong dedication to leadership excellence, quality education, and organizational growth.',
       sections: [
         {
-          title: isKh ? 'ការគ្រប់គ្រងប្រតិបត្តិការ និងការអភិវឌ្ឍស្ថាប័ន' : 'Operational Management & Growth Execution',
+          title: isKh ? 'បទពិសោធន៍វិជ្ជាជីវៈលម្អិត' : 'Detailed Professional Experience',
           paragraphs: [
             isKh
-              ? 'ដឹកនាំក្រុមការងារប្រតិបត្តិ គ្រប់គ្រងគម្រោងយុទ្ធសាស្ត្រ និងធានាថាគ្រប់សេវាកម្មរបស់ HDC ឆ្លើយតបទៅនឹងស្តង់ដារគុណភាពខ្ពស់បំផុត និងបង្កើតផលជះវិជ្ជមានជាក់ស្តែងដល់សហគមន៍។'
-              : 'Managing executive operations, project execution, quality assurance, and delivering tangible social and community impact.'
+              ? 'អ្នកគ្រប់គ្រងការអភិវឌ្ឍ | ក្រុមហ៊ុន Fortune Life Insurance (មករា ២០២៤ - កញ្ញា ២០២៤)៖ នៅក្នុងឆ្នាំ ២០២៤ លោកជំទាវ ឌី រដ្ឋា បានបំពេញភារកិច្ចជាអ្នកគ្រប់គ្រងការអភិវឌ្ឍសាខា (ADM) នៅក្រុមហ៊ុន Fortune Life Insurance។ ក្នុងតួនាទីជាថ្នាក់ដឹកនាំប្រតិបត្តិនេះ លោកជំទាវបានដឹកនាំការអភិវឌ្ឍកម្លាំងលក់ ការជ្រើសរើសបុគ្គលិកតំណាងសាខា និងយុទ្ធសាស្ត្រគ្រប់គ្រងទំនាក់ទំនងអតិថិជន។ ការចង្អុលបង្ហាញផ្លូវប្រកបដោយយុទ្ធសាស្ត្ររបស់លោកជំទាវ បានពង្រឹងសមត្ថភាពប្រឹក្សាហិរញ្ញវត្ថុ បង្កើនផលិតភាពក្រុមការងារ និងពង្រីកការជ្រៀតចូលទីផ្សារធានារ៉ាប់រងសាជីវកម្មនៅក្នុងផ្នែកទីផ្សារដែលមានការប្រកួតប្រជែងខ្ពស់។'
+              : 'Agency Development Manager | Fortune Life Insurance (Jan 2024 – Sep 2024): During 2024, Dy Ratha served as Agency Development Manager (ADM) at Fortune Life Insurance. In this executive capacity, she spearheaded sales force development, agency recruitment, and client relationship management strategies. Her strategic guidance empowered financial advisors, enhanced team productivity, and expanded corporate insurance penetration within competitive market segments.',
+            isKh
+              ? 'សហគ្រិន និងម្ចាស់គ្រប់គ្រង | អាជីវកម្មហាងកាហ្វេផ្ទាល់ខ្លួន (២០២០ - ២០២៤)៖ តាមរយៈការបង្ហាញពីស្មារតីសហគ្រិនភាពដ៏រស់រវើក និងភាពប៉ិនប្រសប់ខាងពាណិជ្ជកម្ម លោកជំទាវ ឌី រដ្ឋា បានបង្កើត ម្ចាស់គ្រប់គ្រង និងប្រតិបត្តិការអាជីវកម្មហាងកាហ្វេផ្ទាល់ខ្លួនក្នុងរយៈពេល ៤ ឆ្នាំ។ លោកជំទាវបានមើលការខុសត្រូវលើគ្រប់ទិដ្ឋភាពនៃការរៀបចំផែនការអាជីវកម្ម ការគ្រប់គ្រងហិរញ្ញវត្ថុ ការកំណត់ទីតាំងម៉ាកសញ្ញា ការគ្រប់គ្រងស្តុក និងស្តង់ដារសេវាកម្មអតិថិជន ដោយបានបង្កើតក្រុមការងារដែលមានសមត្ថភាពខ្ពស់ និងបង្កើតអាជីវកម្មផ្តោតលើសហគមន៍ដ៏មានកិត្យានុភាព។'
+              : 'Entrepreneur & Managing Owner | Private Café Enterprise (2020 – 2024): Demonstrating dynamic entrepreneurial spirit and business acumen, Dy Ratha established, owned, and managed her private café venture over a four-year period. She oversaw all aspects of business planning, financial management, brand positioning, inventory control, and customer service standards, building a high-performing team and establishing a reputable community-focused business.',
+            isKh
+              ? 'ប្រឹក្សាផ្នែកលក់ | ក្រុមហ៊ុន Manulife Cambodia (២០១៧ - ២០២០)៖ លោកជំទាវ ឌី រដ្ឋា បានបម្រើការជាអ្នកប្រឹក្សាហិរញ្ញវត្ថុ និងផ្នែកលក់នៅក្រុមហ៊ុន Manulife Cambodia ដោយលោកជំទាវបានផ្តល់នូវផែនការហិរញ្ញវត្ថុតម្រូវតាមតម្រូវការ ការគ្រប់គ្រងហានិភ័យ និងដំណោះស្រាយធានារ៉ាប់រងជីវិតដល់បុគ្គល និងអតិថិជនស្ថាប័នចម្រុះ។ ជំនាញទំនាក់ទំនងអន្តរបុគ្គលដ៏គំរូ វិធីសាស្រ្តផ្តោតលើអតិថិជនជាស្នូល និងការយល់ដឹងស៊ីជម្រៅអំពីការការពារហិរញ្ញវត្ថុ បានរួមចំណែកដល់ការរីកចម្រើននៃផលប័ត្រអតិថិជនប្រកបដោយស្ថិរភាព និងការកសាងទំនុកចិត្តពីអតិថិជន។'
+              : 'Sales Consultant | Manulife Cambodia (2017 – 2020): Dy Ratha served as a Financial & Sales Consultant at Manulife Cambodia, where she delivered customized financial planning, risk management, and life insurance solutions to diverse individuals and institutional clients. Her exemplary interpersonal skills, client-centric approach, and deep understanding of financial protection contributed to steady portfolio growth and client trust.',
+            isKh
+              ? 'នាយិការងកម្មវិធី ESL | សាលាអន្តរជាតិ ប៊ែលធី (២០០៧ - ២០១៧)៖ ក្នុងរយៈពេលមួយទសវត្សរ៍នៃការបម្រើការងារដ៏លេចធ្លោ លោកជំទាវ ឌី រដ្ឋា បានកាន់តួនាទីដឹកនាំសំខាន់ជានាយិការងកម្មវិធីភាសាអង់គ្លេសជាភាសាទីពីរ (ESL) នៅសាលាអន្តរជាតិ ប៊ែលធី។ លោកជំទាវបានដើរតួនាទីយ៉ាងសំខាន់ក្នុងការដឹកនាំកម្មវិធីភាសាអង់គ្លេស ការត្រួតពិនិត្យស្តង់ដារសិក្សា ការវាយតម្លៃប្រសិទ្ធភាពគ្រូបង្រៀន និងការផ្តល់ការប្រឹក្សាណែនាំដល់គណៈគ្រូ។ ការប្តេជ្ញាចិត្តរបស់លោកជំទាវចំពោះឧត្តមភាពនៃការអប់រំ បានធានានូវការអនុវត្តកម្មវិធីសិក្សាប្រកបដោយប្រសិទ្ធភាព និងជំរុញសមិទ្ធផលសិក្សាដ៏រឹងមាំនៅទូទាំងសាខាជាច្រើន។'
+              : 'ESL Deputy Manager | BELTEI International School (2007 – 2017): Across a distinguished decade of service, Dy Ratha held key leadership as ESL Deputy Manager at BELTEI International School. She played a pivotal role in directing English language programs, overseeing academic standards, evaluating teacher performance, and mentoring faculty. Her commitment to educational excellence ensured effective curriculum deployment and fostered strong academic achievements across multiple campuses.',
+            isKh
+              ? 'ជំនួយការនាយកសាលា | មជ្ឈមណ្ឌលភាសា Paradise (២០០២ - ២០០៥)៖ នៅក្នុងដំណាក់កាលដំបូងនៃអាជីពគ្រប់គ្រងការអប់រំ លោកជំទាវ ឌី រដ្ឋា បានបម្រើការជាជំនួយការនាយកសាលានៅមជ្ឈមណ្ឌលភាសា Paradise។ លោកជំទាវបានគ្រប់គ្រងប្រតិបត្តិការរដ្ឋបាលប្រចាំថ្ងៃ សម្របសម្រួលការទំនាក់ទំនងស្ថាប័ន រៀបចំកាលវិភាគកម្មវិធីភាសា និងជួយលើកកម្ពស់យុទ្ធសាស្ត្រចុះឈ្មោះសិស្ស ដែលបានបង្កើតជាមូលដ្ឋានគ្រឹះប្រតិបត្តិការដ៏រឹងមាំសម្រាប់តួនាទីគ្រប់គ្រងការសិក្សានាពេលអនាគត។'
+              : 'Assistant to School Director | Paradise Language Center (2002 – 2005): Earlier in her educational administrative career, Dy Ratha served as Assistant to the School Director at Paradise Language Center. She managed daily administrative operations, coordinated institutional communication, scheduled language programs, and assisted in student enrollment strategies, laying a strong operational foundation for her future roles in academic management.',
+            isKh
+              ? 'ជំនួយការរដ្ឋបាល | ក្រសួងទេសចរណ៍កម្ពុជា (១៩៩៦ - ២០០៤)៖ លោកជំទាវ ឌី រដ្ឋា បានចាប់ផ្តើមអាជីពក្នុងវិស័យសាធារណៈដោយបម្រើការជាជំនួយការនៅក្រសួងទេសចរណ៍នៃព្រះរាជាណាចក្រកម្ពុជា។ ក្នុងរយៈពេល ៨ ឆ្នាំ លោកជំទាវបានផ្តល់ការគាំទ្រផ្នែករដ្ឋបាលយ៉ាងសំខាន់ដល់មន្ត្រីក្រសួង សម្របសម្រួលគំនិតផ្តួចផ្តើមលើកកម្ពស់វិស័យទេសចរណ៍ និងសម្រួលដល់ការទំនាក់ទំនងផ្លូវការ ដោយបានរួមចំណែកយ៉ាងសំខាន់ដល់ប្រតិបត្តិការសេវាសាធារណៈក្នុងអំឡុងពេលនៃការរីកចម្រើនទេសចរណ៍ជាតិ។'
+              : 'Administrative Assistant | Ministry of Tourism, Cambodia (1996 – 2004): Dy Ratha began her career within the public sector serving as an Assistant in the Ministry of Tourism of Cambodia. Over eight years, she provided vital administrative support to ministerial officials, coordinated tourism promotion initiatives, and facilitated official communications, contributing significantly to public service operations during a formative period of national tourism growth.'
+          ]
+        },
+        {
+          title: isKh ? 'Fresh Face of Revlon Company ក្នុងឆ្នាំ ២០១៣' : 'Fresh Face of Revlon Company in 2013',
+          paragraphs: [
+            isKh
+              ? 'នៅក្នុងឆ្នាំ ២០១៣ លោកជំទាវ ឌី រដ្ឋា ត្រូវបានជ្រើសរើសជា Fresh Face នៃក្រុមហ៊ុន Revlon Company ក្នុងឆ្នាំ ២០១៣ ដែលជាព្រឹត្តិការណ៍ដ៏សំខាន់មួយក្នុងដំណើរជីវិត និងការងារលើវិស័យសម្ផស្ស និងគ្រឿងសម្អាង។ ការទទួលស្គាល់នេះបានបង្ហាញពីភាពលេចធ្លោលើរូបភាពផ្ទាល់ខ្លួន ភាពជឿជាក់ និងសក្តានុពលក្នុងនាមជាតំណាងម៉ាកយីហោសម្រស់។ លើសពីសមិទ្ធផលដ៏រឹងមាំលើការគ្រប់គ្រងការអប់រំ និងការដឹកនាំស្ថាប័ន ជំពូកជីវិតដ៏ពិសេសនេះបានរំលេចនូវភាពទន់ភ្លន់ ភាពថ្លៃថ្នូរ និងភាពស្រស់ស្អាតប្រកបដោយមន្តស្នេហ៍មិនចេះរីងស្ងួត។ ក្នុងនាមជាគំរូភាពដ៏អស្ចារ្យ វត្តមានដ៏ស្រស់បំព្រង និងភាពទាក់ទាញដ៏ប្រណីតរបស់លោកជំទាវក្នុងកិច្ចសហការនេះ បានបន្សល់ទុកនូវចំណាប់អារម្មណ៍យ៉ាងជ្រាលជ្រៅ ដែលឆ្លុះបញ្ចាំងពីភាពចម្រុះនៃសមត្ថភាព ភាពអង់អាច និងភាពថ្លៃថ្នូរដែលបានរួមចំណែកបំពេញបន្ថែមដល់ដំណើរជីវិតដ៏គួរឱ្យកោតសរសើររបស់លោកជំទាវ។'
+              : 'In 2013, Dy Ratha was selected as the Fresh Face of Revlon Company in 2013, marking an important milestone in her career in the beauty and cosmetics industry. This recognition highlighted her personal image, confidence, and potential as a beauty brand representative. Beyond her formidable achievements in educational administration and corporate leadership, this prestigious chapter illuminates her captivating grace, poise, and timeless elegance. Serving as an extraordinary role model, her radiant presence and sophisticated charm during this collaboration left an indelible mark, reflecting the inspiring versatility, empowerment, and refined distinction that enrich her remarkable journey.'
+          ]
+        },
+        {
+          title: isKh ? 'ការអប់រំ សមិទ្ធផល និងវិញ្ញាបនបត្រ' : 'Education, High-Level Achievements & Certifications',
+          paragraphs: [
+            isKh
+              ? 'លោកជំទាវ ឌី រដ្ឋា បានបញ្ចប់ការសិក្សាថ្នាក់បរិញ្ញាបត្រអប់រំ នៅសាកលវិទ្យាល័យប៊ែលធី អន្តរជាតិ (២០០៩-២០១៣) បន្ទាប់ពីទទួលបានសញ្ញាបត្រមធ្យមសិក្សាទុតិយភូមិពីវិទ្យាល័យព្រះស៊ីសុវត្ថិ (១៩៩៣-១៩៩៥) និងវិញ្ញាបនបត្រជំនាញគ្រឹះកុំព្យូទ័រ (១៩៩៦)។'
+              : 'Dy Ratha completed her Bachelor of Education in Arts and Humanities at BELTEI International University (2009–2013), following her High School Diploma from Sisowath High School (1993–1995) and foundational computer qualifications (1996).',
+            isKh
+              ? 'បើតាមវិជ្ជាជីវៈ លោកជំទាវ ឌី រដ្ឋា បានចូលរួមយ៉ាងសកម្មនៅក្នុងសិក្ខាសាលាអន្តរជាតិ និងវេទិកាអប់រំថ្នាក់ជាតិ។ នៅក្នុងខែតុលា ឆ្នាំ ២០១៧ លោកជំទាវបានបញ្ចប់ដោយជោគជ័យនូវសិក្ខាសាលាស្តីពី "ភាពជាអ្នកដឹកនាំ ធ្វើការងារជាក្រុម និងការគ្រប់គ្រង (Leadership, Teamwork, and Stewardship)" ដែលរៀបចំដោយអង្គការ EQUIP។ នៅក្នុងខែឧសភា ឆ្នាំ ២០១៧ លោកជំទាវបានដឹកនាំគណៈប្រតិភូសិស្សចូលរួមក្នុងកម្មវិធី IFY World Camp ថ្នាក់អន្តរជាតិ។ នៅក្នុងដំណាក់កាលមុននៃអាជីព លោកជំទាវបានចូលរួមវេទិកាស្រាវជ្រាវអប់រំកម្ពុជាលើកទី ១ (First Cambodia Education Research Forum - CERF) ដែលរៀបចំរួមគ្នាដោយ CHEA, UNESCO និង MoEYS នៅក្នុងខែកុម្ភៈ ឆ្នាំ ២០១៤ និងបានធ្វើជាអ្នកសម្របសម្រួល (Convener) នៅក្នុងសន្និសីទ CamTESOL ប្រចាំឆ្នាំលើកទី ៧ នៅក្នុងខែកុម្ភៈ ឆ្នាំ ២០១១។ បន្ថែមពីនេះ លោកជំទាវបានបញ្ចប់វគ្គបណ្តុះបណ្តាលកម្រិតខ្ពស់ស្តីពី "ជំនាញទំនាក់ទំនងអាជីវកម្មសម្រាប់មន្ត្រីទេសចរណ៍" នៅមជ្ឈមណ្ឌលបណ្តុះបណ្តាលអន្តរជាតិ Raffles ក្នុងប្រទេសសិង្ហបុរី (១៩៩៦ និង ២០០៦)។'
+              : 'Throughout her professional trajectory, Dy Ratha has actively engaged in international workshops and national educational forums. In October 2017, she successfully completed the Leadership, Teamwork, and Stewardship workshop conducted by EQUIP. In May 2017, she led a delegation of students to participate in the international IFY World Camp. Earlier in her career, she attended the First Cambodia Education Research Forum (CERF) co-organized by CHEA, UNESCO, and MoEYS in February 2014, and served as a Convener at the 7th Annual CamTESOL Conference in February 2011. Additionally, she completed advanced training in Business Communication Skills for Tourism Officials at the Raffles International Training Centre in Singapore (1996 & 2006).'
+          ]
+        },
+        {
+          title: isKh ? 'លក្ខណៈសម្បត្តិវិជ្ជាជីវៈ និងសមត្ថភាពស្នូល' : 'Professional Qualifications & Core Competencies',
+          paragraphs: [
+            isKh
+              ? 'លោកជំទាវ ឌី រដ្ឋា នាំមកនូវបទពិសោធន៍ប្រកបដោយការកសាង និងការប្តេជ្ញាចិត្តលើសពី ១០ ឆ្នាំ ជាអ្នកអប់រំកម្រិតប្រតិបត្តិ អ្នកគ្រប់គ្រងកម្មវិធីសិក្សា និងជាអ្នកផ្តល់ការប្រឹក្សាដល់គណៈគ្រូ បូករួមនឹងបទពិសោធន៍ឯកទេសលើសពី ១០ ឆ្នាំ ក្នុងការគ្រប់គ្រងបដិសណ្ឋារកិច្ច ឧត្តមភាពនៃសេវាកម្មអតិថិជន និងការកសាងភ្នាក់ងារសាជីវកម្ម។ លោកជំទាវគឺជាអ្នកនិយាយភាសាខ្មែរដើមដែលមានជំនាញស្ទាត់ជំនាញកម្រិតវិជ្ជាជីវៈទាំងការនិយាយ និងការសរសេរភាសាអង់គ្លេស ហើយត្រូវបានទទួលស្គាល់ចំពោះភាពជាអ្នកដឹកនាំប្រតិបត្តិ កម្លាំងនៃការទំនាក់ទំនង និងការគ្រប់គ្រងស្ថាប័នប្រកបដោយទំនួលខុសត្រូវ។'
+              : 'Dy Ratha brings over ten years of dedicated experience as an executive educator, curriculum administrator, and faculty mentor, combined with more than ten years of specialized expertise in hospitality management, customer service excellence, and corporate agency building. She is a native Khmer speaker with professional fluency in spoken and written English, recognized for her executive leadership, communication strength, and organizational stewardship.'
+          ]
+        },
+        {
+          title: isKh ? 'ការចូលរួមសិក្ខាសាលា «អ្នកដឹកនាំចិត្តត្រជាក់» (សមត្ថភាពភាពជាអ្នកដឹកនាំសម័យថ្មី)' : '“Cool-Minded Leader” Workshop & Modern Leadership Excellence',
+          paragraphs: [
+            isKh
+              ? 'លោកជំទាវ ឌី រដ្ឋា បានអញ្ជើញចូលរួមក្នុងសិក្ខាសាលា «អ្នកដឹកនាំចិត្តត្រជាក់» ដែលជាព្រឹត្តិការណ៍បណ្តុះបណ្តាលដ៏មានអត្ថន័យ និងជាសក្ខីភាពមួយបង្ហាញយ៉ាងច្បាស់ពីស្មារតីអភិវឌ្ឍន៍ខ្លួនឥតឈប់ឈរ ព្រមទាំងការយកចិត្តទុកដាក់ខ្ពស់របស់លោកជំទាវលើការលើកកម្ពស់សមត្ថភាពភាពជាអ្នកដឹកនាំសម័យថ្មី។ នៅក្នុងបរិបទនៃការងារ និងសង្គមនាពេលបច្ចុប្បន្ន ការដឹកនាំប្រកបដោយប្រសិទ្ធភាពទាមទារមិនត្រឹមតែចំណេះដឹង និងបទពិសោធន៍ប៉ុណ្ណោះទេ ប៉ុន្តែថែមទាំងត្រូវការជាចាំបាច់នូវភាពវៃឆ្លាតខាងផ្លូវចិត្ត (Emotional Intelligence) និងការគ្រប់គ្រងអារម្មណ៍បានយ៉ាងរឹងមាំ។ ការក្រេបជញ្ជក់ចំណេះដឹងពីវគ្គសិក្ខាសាលានេះ បានបំពាក់បំប៉ននូវទស្សនវិស័យថ្មីៗក្នុងការរក្សាភាពស្ងប់ស្ងាត់ ម្ចាស់ការ និងការសម្រេចចិត្តប្រកបដោយប្រាជ្ញាញាណ សូម្បីតែស្ថិតនៅក្រោមសម្ពាធ ឬក្នុងស្ថានភាពប្រឈមខ្លាំងយ៉ាងណាក៏ដោយ។'
+              : 'H.E. Dy Ratha actively participated in the "Cool-Minded Leader" executive workshop, a transformative leadership initiative reflecting her dedication to continuous self-development and modern executive excellence. In today’s dynamic organizational landscape, effective stewardship requires not only expertise and strategic vision, but also robust emotional intelligence and inner resilience. This advanced program equipped her with enhanced frameworks for maintaining composure, strategic clarity, and wise decision-making under high-pressure scenarios.',
+            isKh
+              ? 'ការប្រកាន់ខ្ជាប់នូវគោលការណ៍ «ចិត្តត្រជាក់» នឹងក្លាយជាដើមទុនដ៏មានតម្លៃសម្រាប់លោកជំទាវក្នុងការបង្កើតបរិយាកាសការងារប្រកបដោយថាមពលវិជ្ជមាន ការយោគយល់ និងការកសាងទំនុកចិត្តយ៉ាងស៊ីជម្រៅជាមួយសហការី និងក្រុមការងារគ្រប់លំដាប់ថ្នាក់។ ភាពទន់ភ្លន់ប៉ុន្តែស្ទាត់ជំនាញក្នុងការដោះស្រាយវិបត្តិ នឹងជួយបង្វែរសម្ពាធទាំងឡាយឲ្យទៅជាឱកាសក្នុងការអភិវឌ្ឍ និងជំរុញស្មារតីរួមសាមគ្គីដើម្បីសម្រេចបាននូវគោលដៅរួមដ៏ត្រចះត្រចង់។ សកម្មភាពនៃការខិតខំរៀនសូត្រ និងការបើកចិត្តទូលាយទទួលយកចំណេះដឹងថ្មីៗយ៉ាងសកម្មរបស់ លោកជំទាវ ឌី រដ្ឋា មិនត្រឹមតែបញ្ជាក់ពីការទទួលខុសត្រូវខ្ពស់ក្នុងតួនាទីជាថ្នាក់ដឹកនាំប៉ុណ្ណោះទេ ប៉ុន្តែថែមទាំងជាគំរូដ៏ប្រពៃ និងជាប្រភពកម្លាំងចិត្តយ៉ាងសំខាន់ដល់អ្នកជុំវិញខ្លួន ក្នុងការអភិវឌ្ឍសមត្ថភាពខ្លួនឯងជាប្រចាំ ដើម្បីរួមចំណែកដល់ការរីកចម្រើនប្រកបដោយចីរភាពសម្រាប់អង្គភាព និងសង្គមជាតិទាំងមូល។'
+              : 'Embracing cool-minded leadership principles enables her to cultivate a positive workplace culture grounded in empathy, mutual respect, and trust across all organizational tiers. Her poised and empathetic approach to crisis management turns challenges into opportunities for growth, strengthening collective solidarity. Her proactive pursuit of continuous learning serves as an inspiring example and catalyst for organizational excellence, contributing to the sustainable development of both HDC and the broader community.'
+          ]
+        },
+        {
+          title: isKh ? 'វិញ្ញាបនបត្របញ្ជាក់ការសិក្សាលើវគ្គបណ្តុះបណ្តាល «ក្រសួងគ្រួសារ»' : 'Family Ministries Training Certification',
+          paragraphs: [
+            isKh
+              ? 'បន្ថែមលើការអភិវឌ្ឍសមត្ថភាពផ្នែកភាពជាអ្នកដឹកនាំ លោកជំទាវ ឌី រដ្ឋា បានបញ្ចប់ដោយជោគជ័យនូវវគ្គបណ្តុះបណ្តាល «ក្រសួងគ្រួសារ» (Family Ministries Training) ដែលបានប្រារព្ធធ្វើឡើងនាថ្ងៃទី២០ ខែកញ្ញា ឆ្នាំ២០២៦ នៅមជ្ឈមណ្ឌលបណ្តុះបណ្តាលរាជធានីភ្នំពេញ (Phnom Penh Training Center)។ នៅក្នុងវគ្គសិក្សានេះ លោកជំទាវបានក្រេបជញ្ជក់នូវចំណេះដឹង និងបទពិសោធន៍យ៉ាងស៊ីជម្រៅលើប្រធានបទសំខាន់ៗចំនួនបី រួមមាន៖ ការយល់ដឹងអំពីអាពាហ៍ពិពាហ៍ និងភាពខុសគ្នាតាមបែបបទរបស់ព្រះជាម្ចាស់ (Understanding Marriage and Differences: God\'s Way), សិល្បៈនៃការសួរសុខទុក្ខ និងការទទួលបដិសណ្ឋារកិច្ច (Greeting & Hospitality), ព្រមទាំង ការយល់ដឹងអំពីវប្បធម៌គ្រីស្ទានខ្មែរ (Understanding Khmer Christian Culture)។ ការចូលរួមរៀនសូត្រ និងទទួលបានវិញ្ញាបនបត្រនាពេលនេះ មិនត្រឹមតែស្តែងឲ្យឃើញពីការបើកចិត្តទូលាយក្នុងការស្វែងយល់ពីសាសនា និងវប្បធម៌គ្រីស្ទានប៉ុណ្ណោះទេ ប៉ុន្តែថែមទាំងជាការឆ្លុះបញ្ចាំងពីការយកចិត្តទុកដាក់ខ្ពស់របស់លោកជំទាវលើការពង្រឹងគ្រឹះទំនាក់ទំនងគ្រួសារ សីលធម៌រស់នៅ និងការបង្កើតបរិយាកាសស្វាគមន៍ប្រកបដោយក្តីស្រឡាញ់ និងការយោគយល់គ្នានៅក្នុងសង្គម។ ចំណេះដឹងទាំងអស់នេះនឹងក្លាយជាទុនផ្លូវចិត្ត និងជាវិភាគទានយ៉ាងសំខាន់ក្នុងការរួមចំណែកកសាងគ្រួសារ និងសហគមន៍ឲ្យកាន់តែមានសុភមង្គល និងភាពសុខសាន្ត។'
+              : 'Further enriching her leadership profile, H.E. Dy Ratha successfully completed the intensive Family Ministries Training held on September 20, 2026, at the Phnom Penh Training Center. Through this specialized program, she gained deep insights across three key thematic areas: Understanding Marriage and Differences: God\'s Way, Greeting & Hospitality Excellence, and Understanding Khmer Christian Culture. This certification demonstrates her open-minded engagement with cultural and faith-based values and underscores her profound commitment to strengthening family bonds, community ethics, and a culture of warmth, care, and mutual understanding. These insights provide vital foundations for advancing HDC\'s mission of nurturing harmonious families and thriving communities.'
           ]
         }
       ],
-      footer: isKh ? 'លោកជំទាវ ឌី រដ្ឋា | ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'H.E. DY RATHA | EXECUTIVE BIOGRAPHY'
+      footer: isKh ? 'លោកជំទាវ ឌី រដ្ឋា | ជីវប្រវត្តិវិជ្ជាជីវៈ និងការដឹកនាំប្រតិបត្តិការ' : 'H.E. DY RATHA | EXECUTIVE LEADERSHIP BIOGRAPHY'
     },
     {
       slug: 'board-senior-business-advisor',
       aliases: ['senior-business-advisor'],
-      name: isKh ? 'លោកស្រី ស៊ីណេត ស៊ុម' : 'Mrs. SYNETH SOUM',
+      name: isKh ? 'លោកស្រី ស៊ុំ សុីណែត' : 'Mrs. SYNETH SOUM',
       position: isKh ? 'ក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាធុរកិច្ចជាន់ខ្ពស់' : 'Board & Senior Business Advisor',
-      subtitle: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាធុរកិច្ចជាន់ខ្ពស់ HDC' : 'Board Member & Senior Business Advisor, HDC',
-      title: isKh ? 'ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'Professional Biography',
-      focusLabel: isKh ? 'វិស័យជំនាញ៖' : 'Core Expertise:',
+      subtitle: isKh ? 'ទីប្រឹក្សាជាន់ខ្ពស់ផ្នែកធុរកិច្ច | មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)' : 'Senior Business Advisor | Harmony Development Center (HDC)',
+      title: isKh ? 'ជីវប្រវត្តិវិជ្ជាជីវៈ និងការប្រឹក្សាយុទ្ធសាស្ត្រ' : 'Professional Biography & Strategic Advisory',
+      focusLabel: isKh ? 'វិស័យជំនាញស្នូល៖' : 'Core Expertise & Focus:',
       focus: isKh 
-        ? 'យុទ្ធសាស្ត្រធុរកិច្ច | ភាពជាដៃគូវិនិយោគ | ការគ្រប់គ្រងហិរញ្ញវត្ថុ និងការអភិវឌ្ឍប្រកបដោយចីរភាព' 
-        : 'Business Strategy | Commercial Partnerships | Financial Planning & Sustainable Enterprise',
+        ? 'យុទ្ធសាស្ត្រធនធានមនុស្ស | ការស្វែងរក និងជ្រើសរើសថ្នាក់ដឹកនាំ | ការអភិវឌ្ឍភាពជាអ្នកដឹកនាំ | យុទ្ធសាស្ត្រអភិវឌ្ឍស្ថាប័ន' 
+        : 'Strategic Advisor | Executive Search Pioneer | Human Capital & Growth Strategist | Leadership Mentor',
       image: member4Img,
       intro: isKh
-        ? 'លោកស្រី ស៊ីណេត ស៊ុម ជាសមាជិកក្រុមប្រឹក្សាភិបាល និងជាទីប្រឹក្សាធុរកិច្ចជាន់ខ្ពស់នៃ HDC។ លោកស្រីមានបទពិសោធន៍ទូលំទូលាយក្នុងការរៀបចំផែនការធុរកិច្ច ការកសាងគំរូហិរញ្ញវត្ថុប្រកបដោយនិរន្តរភាព និងការតភ្ជាប់ដៃគូយុទ្ធសាស្ត្រដើម្បីជំរុញការរីកចម្រើននៃគម្រោងនានារបស់ស្ថាប័ន។'
-        : 'Mrs. SYNETH SOUM serves as Board Member and Senior Business Advisor at HDC, bringing deep commercial expertise in sustainable business modeling and strategic partnerships.',
+        ? 'លោកស្រី ស៊ុំ សុីណែត គឺជាស្រ្តីខ្មែរមួយរូបដែលមានកិត្តិនាមក្នុងវិស័យធុរកិច្ច ជាអ្នកត្រួសត្រាយផ្លូវក្នុងវិស័យធនធានមនុស្ស និងជាទីប្រឹក្សាយុទ្ធសាស្ត្រ ដែលមានបទពិសោធន៍ទូលំទូលាយ។ តាមរយៈអាជីពការងារ លោកស្រីបានចូលរួមចំណែកក្នុងការអភិវឌ្ឍ និងលើកកម្ពស់ទិដ្ឋភាពវិជ្ជាជីវៈសម័យទំនើបនៅកម្ពុជា។ ស្នាដៃការងាររបស់លោកស្រីផ្តោតសំខាន់លើការយល់ដឹង និងការអភិវឌ្ឍសក្តានុពលរបស់មនុស្ស។ លោកស្រីមានបទពិសោធន៍វិជ្ជាជីវៈការងារជាង ៣០ ឆ្នាំ ក្នុងនោះមានបទពិសោធន៍ជំនាញច្បាស់លាស់រយៈពេល ២៥ ឆ្នាំ លើវិស័យគ្រប់គ្រងធនធានមនុស្ស ការស្វែងរក និងជ្រើសរើសថ្នាក់ដឹកនាំជាន់ខ្ពស់ ការទាក់ទាញ និងជ្រើសរើសធនធានមនុស្ស ការអភិវឌ្ឍភាពជាអ្នកដឹកនាំ និងការរៀបចំយុទ្ធសាស្ត្រអភិវឌ្ឍស្ថាប័ន។'
+        : 'Mrs. Syneth Soum is a distinguished Cambodian business leader, human capital pioneer, and strategic advisor whose career helped shape the country’s modern professional landscape—and whose life’s work centers on understanding, empowering, and developing people. She brings over 30 years of professional experience, including 25 years of specialized expertise in human resources, executive search, talent acquisition, leadership development, and organizational strategy.',
       sections: [
         {
-          title: isKh ? 'យុទ្ធសាស្ត្រធុរកិច្ច និងនិរន្តរភាពស្ថាប័ន' : 'Strategic Business Advisory & Sustainability',
+          title: isKh ? 'មូលដ្ឋានគ្រឹះវិជ្ជាជីវៈ និងការដឹកនាំក្រុមហ៊ុន Great Alliances' : 'Professional Foundations & Leadership of Great Alliances',
           paragraphs: [
             isKh
-              ? 'ផ្តល់ការតម្រង់ទិសផ្នែកយុទ្ធសាស្ត្រពាណិជ្ជកម្ម គំរូភាពជាដៃគូសេដ្ឋកិច្ច និងការធានាថា HDC រីកចម្រើនប្រកបដោយស្ថិរភាព និងវិជ្ជាជីវៈខ្ពស់។'
-              : 'Guiding corporate strategy, partnership models, and financial sustainability for the institutional ecosystem.'
+              ? 'លោកស្រីបានកសាងមូលដ្ឋានគ្រឹះនៃអាជីពវិជ្ជាជីវៈជាមួយស្ថាប័ន និងក្រុមហ៊ុនជាតិ អន្តរជាតិល្បីៗ រួមមាន Bates Asia, Century 21 Real Estate (នៅសហរដ្ឋអាមេរិក) និង PwC Cambodia។ តាមរយៈការបណ្តុះបណ្តាល និងការអភិវឌ្ឍសមត្ថភាពស្របតាមស្តង់ដារសាជីវកម្មអន្តរជាតិ ព្រមទាំងការអនុវត្តល្អៗលើការគ្រប់គ្រងមនុស្ស និងវប្បធម៌ស្ថាប័ន លោកស្រីបានបង្កើតក្រុមហ៊ុន Great Alliances និងដឹកនាំក្រុមហ៊ុនក្នុងតួនាទីជានាយកប្រតិបត្តិ (CEO) អស់រយៈពេលជាង ១៥ ឆ្នាំ។'
+              : 'She built her professional foundation with respected global brands and firms, including Bates Asia, Century 21 (United States), and PwC Cambodia. Equipping herself with international corporate standards and people & culture practices, Syneth founded Great Alliances and led it as CEO for over 15 years.',
+            isKh
+              ? 'ក្នុងអំឡុងពេលដែលទីផ្សារជ្រើសរើសបុគ្គលិក និងធនធានមនុស្សត្រូវបានគ្របដណ្តប់ដោយភ្នាក់ងារអន្តរជាតិឯកទេសជាច្រើន លោកស្រីបានបង្កើតកេរ្តិ៍ឈ្មោះជានាយកប្រតិបត្តិស្ត្រីខ្មែរដ៏ឆ្នើមមួយរូប ដែលបានបង្ហាញឱ្យឃើញថា ក្រុមហ៊ុនក្នុងស្រុកដែលមានជំនាញឯកទេស និងចក្ខុវិស័យច្បាស់លាស់ ក៏អាចប្រកួតប្រជែង និងទទួលបានជោគជ័យក្នុងកម្រិតស្តង់ដារអន្តរជាតិខ្ពស់បំផុតផងដែរ។'
+              : 'At a time when the recruitment landscape was dominated by niche international agencies, she established herself as a formidable local female CEO who proved a homegrown boutique firm could compete—and win—at the highest global standards.'
+          ]
+        },
+        {
+          title: isKh ? 'ដំណាក់កាលថ្មីនៃការចូលនិវត្តន៍ និងការងារប្រឹក្សាយោបល់ប្រកបដោយអត្ថន័យ' : 'A Fulfilling New Chapter & Impactful Advisory Engagement',
+          paragraphs: [
+            isKh
+              ? 'បន្ទាប់ពីបានបញ្ចប់តួនាទីជានាយកប្រតិបត្តិដ៏មមាញឹក និងឈានចូលដំណាក់កាលនៃការចូលនិវត្តន៍ប្រកបដោយភាពសក្តិសម លោកស្រី ស៊ុំ សុីណែត បានបន្តជ្រើសរើសការងារប្រឹក្សាយោបល់ជាផ្នែកមួយនៃជីវិតថ្មីដែលពោរពេញដោយភាពរីករាយ និងមានអត្ថន័យបំផុត ("fun hustle")។ ក្នុងដំណាក់កាលថ្មីនេះ លោកស្រីបានផ្តោតពេលវេលា បទពិសោធន៍ ប្រាជ្ញា និងថាមពលរបស់ខ្លួនលើគំនិតផ្តួចផ្តើមនានា ដែលមានគោលបំណងអភិវឌ្ឍបុគ្គល ពង្រឹងចំណងគ្រួសារ និងកសាងសហគមន៍ឱ្យមានភាពរីកចម្រើនប្រកបដោយចីរភាព។'
+              : 'Having successfully stepped back from her high-powered CEO role into a well-deserved retirement, Syneth now approaches advisory work as a deeply fulfilling "fun hustle." In this vibrant next chapter, she focuses her time, wisdom, and energy on impactful initiatives that nurture individuals, strengthen families, and build thriving communities.'
+          ]
+        },
+        {
+          title: isKh ? 'តួនាទីជាទីប្រឹក្សាជាន់ខ្ពស់ផ្នែកធុរកិច្ចនៅមជ្ឈមណ្ឌល HDC' : 'Senior Business Advisory Role at HDC & Strategic Partnerships',
+          paragraphs: [
+            isKh
+              ? 'ដោយមានចំណង់ចំណូលចិត្តយ៉ាងជ្រាលជ្រៅចំពោះការអភិវឌ្ឍសក្តានុពលរបស់មនុស្ស លោកស្រីបានចូលរួមបម្រើការងារនៅ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (Harmony Development Center – HDC) ក្នុងតួនាទីជា ទីប្រឹក្សាជាន់ខ្ពស់ផ្នែកធុរកិច្ច (Senior Business Advisor)។ នៅ HDC លោកស្រីបានប្រើប្រាស់បទពិសោធន៍ដ៏ទូលំទូលាយជាច្រើនឆ្នាំកន្លងមក ដើម្បីផ្តល់ការណែនាំ និងគាំទ្រដល់ដំណើរអភិវឌ្ឍអាជីព និងភាពជាអ្នកដឹកនាំ ស្របតាមបេសកកម្មស្នូលរបស់មជ្ឈមណ្ឌល ដែលផ្តោតលើការលើកកម្ពស់សុខុមាលភាពផ្ទាល់ខ្លួន ការពង្រឹងទំនាក់ទំនងជីវិតគូ ភាពច្បាស់លាស់ក្នុងការកំណត់ទិសដៅអាជីព និងការកសាងភាពសុខដុមរមនានៅក្នុងគ្រួសារ និងសហគមន៍។'
+              : 'Her passion for human potential led her to join Harmony Development Center (HDC) as a Senior Business Advisor. At HDC, Syneth leverages her decades of experience guiding careers and leadership journeys to support the center’s core mission: fostering personal well-being, couples\' relationships, career clarity, and total family harmony.',
+            isKh
+              ? 'តាមរយៈបទពិសោធន៍ក្នុងការផ្តល់ការណែនាំ និងអភិវឌ្ឍសមត្ថភាពដល់អ្នកជំនាញជាច្រើនជំនាន់ ព្រមទាំងសមត្ថភាពក្នុងការធ្វើឱ្យមានតុល្យភាពរវាងភាពជាអ្នកដឹកនាំក្នុងការងារដែលមានការទទួលខុសត្រូវខ្ពស់ និងជីវិតផ្ទាល់ខ្លួន លោកស្រីបាននាំមកនូវទស្សនៈប្រកបដោយភាពយោគយល់ ការយល់ដឹងស៊ីជម្រៅ និងភាពប្រាកដនិយម ដើម្បីចូលរួមគាំទ្រការអភិវឌ្ឍតាមដំណាក់កាលជីវិត ការរីកចម្រើនផ្ទាល់ខ្លួន និងសុខដុមរមនាក្នុងទំនាក់ទំនងគ្រួសារ។'
+              : 'Having mentored generations of professionals and balanced high-stakes leadership with personal life, she brings a uniquely empathetic and grounded perspective to life-stage coaching, personal growth, and family dynamics.',
+            isKh
+              ? 'ទន្ទឹមនឹងការបំពេញតួនាទីនៅ HDC លោកស្រីក៏បន្តចែករំលែកចំណេះដឹង និងបទពិសោធន៍ក្នុងកម្រិតថ្នាក់ដឹកនាំ តាមរយៈតួនាទីជាទីប្រឹក្សានៅក្រុមហ៊ុនបច្ចេកវិទ្យាឌីជីថល BizDimension ព្រមទាំងក្រុមហ៊ុនផ្តល់សេវាកម្មវិជ្ជាជីវៈ DFC ដោយចូលរួមចំណែកក្នុងការរៀបចំយុទ្ធសាស្ត្រប្រកបដោយចីរភាព និងការអភិវឌ្ឍភាពជាអ្នកដឹកនាំ។'
+              : 'Alongside her work with HDC, she continues to share her executive wisdom as an Advisor to the digital transformation firm BizDimension and professional services firm DFC, helping shape sustainable strategy and leadership growth.'
+          ]
+        },
+        {
+          title: isKh ? 'ទស្សនវិជ្ជាដឹកនាំ និងជំនឿស្នូល' : 'Core Philosophy & Guiding Belief',
+          paragraphs: [
+            isKh
+              ? 'ពេញមួយដំណើរអាជីព និងស្នាដៃការងាររបស់លោកស្រី ទស្សនវិជ្ជាស្នូលដែលលោកស្រីប្រកាន់ខ្ជាប់នៅតែមានភាពច្បាស់លាស់៖ «ភាពជោគជ័យពិតប្រាកដ ចាប់ផ្តើមចេញពីសុខុមាលភាពរបស់បុគ្គលម្នាក់ៗ និងភាពរឹងមាំនៃគ្រួសារ»។'
+              : 'Throughout her legacy, Syneth’s core philosophy remains clear: true success begins with the well-being of the individual and the strength of the family.',
+            isKh
+              ? 'មិនថាជាការជួយណែនាំអ្នកដឹកនាំឱ្យកំណត់ទិសដៅ និងអភិវឌ្ឍអាជីព ការគាំទ្រដល់គូស្វាមីភរិយា និងគ្រួសារក្នុងការកសាងជីវិតប្រកបដោយសុខដុមរមនា ឬការផ្តល់ប្រឹក្សាដល់អង្គភាពនានាលើការរៀបចំយុទ្ធសាស្ត្រមនុស្ស និងការអភិវឌ្ឍស្ថាប័នក៏ដោយ ក៏លោកស្រីតែងតែជឿជាក់ថា៖ «នៅពេលដែលមនុស្សម្នាក់ៗរីកចម្រើន និងមានសុភមង្គលទាំងក្នុងជីវិតផ្ទាល់ខ្លួន និងជីវិតវិជ្ជាជីវៈ នោះសហគមន៍ទាំងមូលក៏នឹងរីកចម្រើន និងមានភាពរុងរឿងផងដែរ»។'
+              : 'Whether helping a leader navigate their career path, supporting couples and families in building harmonious lives, or advising organizations on people strategy, her guiding belief is that when people thrive in both their personal and professional lives, entire communities flourish.'
           ]
         }
       ],
-      footer: isKh ? 'លោកស្រី ស៊ីណេត ស៊ុម | ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'Mrs. SYNETH SOUM | PROFESSIONAL BIOGRAPHY'
+      footer: isKh ? 'លោកស្រី ស៊ុំ សុីណែត | ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'Mrs. SYNETH SOUM | PROFESSIONAL BIOGRAPHY'
     },
     {
       slug: 'board-director-community-development',
       aliases: ['board-community-development'],
       name: isKh ? 'លោកស្រី ពុធ មរកត' : 'Mrs. PUTH MORKOTH',
-      position: isKh ? 'ក្រុមប្រឹក្សាភិបាល និងប្រធានផ្នែកអភិវឌ្ឍន៍សហគមន៍' : 'Board & Director of Community Development',
-      subtitle: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងប្រធានផ្នែកអភិវឌ្ឍន៍សហគមន៍ HDC' : 'Board Member & Director of Community Development, HDC',
-      title: isKh ? 'ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'Professional Biography',
+      position: isKh ? 'ក្រុមប្រឹក្សាភិបាល និងនាយិកាផ្នែកអភិវឌ្ឍន៍សហគមន៍' : 'Board & Director of Community Development',
+      subtitle: isKh ? 'នាយិកាផ្នែកអភិវឌ្ឍន៍សហគមន៍ | មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)' : 'Director of Community Development | Harmony Development Center (HDC)',
+      title: isKh ? 'ជីវប្រវត្តិសង្ខេប និងការងារអភិវឌ្ឍន៍សហគមន៍' : 'Executive Biography & Community Leadership',
       focusLabel: isKh ? 'វិស័យអាទិភាព៖' : 'Focus Areas:',
       focus: isKh 
-        ? 'ការងារសង្គម | ការអភិវឌ្ឍសហគមន៍ | កម្មវិធីលើកកម្ពស់សុខុមាលភាព និងសមភាពគ្រួសារ' 
-        : 'Community Outreach | Grassroots Social Welfare | Family Empowerment Programs',
+        ? 'ការអភិវឌ្ឍសហគមន៍ | សហគ្រិនភាព និងសិល្បៈធ្វើម្ហូប | ការលើកកម្ពស់អក្សរសាស្ត្រខ្មែរ | ការងារមនុស្សធម៌ និងសុខដុមរមនាគ្រួសារ' 
+        : 'Community Development | Culinary Arts & Entrepreneurship | Khmer Literature Promotion | Philanthropy & Family Harmony',
       image: member5Img,
       intro: isKh
-        ? 'លោកស្រី ពុធ មរកត 担任សមាជិកក្រុមប្រឹក្សាភិបាល និងជាប្រធានផ្នែកអភិវឌ្ឍន៍សហគមន៍នៃ HDC។ លោកស្រីផ្តោតលើការកសាង និងអនុវត្តកម្មវិធីសង្គម ការចុះជួបផ្ទាល់ជាមួយសហគមន៍ និងការរៀបចំព្រឹត្តិការណ៍នានាដើម្បីពង្រឹងសុខដុមរមនាក្នុងចំណោមគ្រួសារ និងយុវជនកម្ពុជា។'
-        : 'Mrs. PUTH MORKOTH is Board Member and Director of Community Development at HDC, spearheading grassroots engagement, family welfare initiatives, and community events.',
+        ? 'លោកស្រី ពុធ មរកត ជានាយិកាផ្នែកអភិវឌ្ឍន៍សហគមន៍ និងជាសមាជិកក្រុមប្រឹក្សាភិបាលនៃមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)។ លោកស្រីជាស្ត្រីឆ្នើមដ៏មានឥទ្ធិពលក្នុងវិស័យដឹកនាំ សហគ្រិនភាព និងសង្គម ព្រមទាំងត្រូវបានគេស្គាល់យ៉ាងច្បាស់ថាជា «រាជនីចង្ក្រាននៅកោះស្លាកែត» ដែលជាតំណាងឱ្យមោទនភាព ទេពកោសល្យដ៏ប៉ិនប្រសព្វ និងបេះដូងដ៏ទូលំទូលាយក្នុងការចែករំលែកចំណេះដឹង និងការកសាងសហគមន៍ប្រកបដោយក្តីស្រឡាញ់។'
+        : 'Mrs. Puth Morkoth serves as Director of Community Development and Board Member at Harmony Development Center (HDC). An accomplished leader, entrepreneur, and community builder, she is widely celebrated as the "Kitchen Queen of Koh Sla Ket"—a symbol of culinary excellence, philanthropic leadership, and enduring dedication to empowering younger generations and fostering harmonious families.',
       sections: [
         {
-          title: isKh ? 'ការចូលរួមសហគមន៍ និងផលជះសង្គម' : 'Community Engagement & Social Impact',
+          title: isKh ? 'ប្រវត្តិការសិក្សា និងការចាប់ផ្តើមអាជីពដំបូង' : 'Education & Early Career',
           paragraphs: [
             isKh
-              ? 'ជំរុញកម្មវិធីគាំទ្រគ្រួសារ សិក្ខាសាលាសហគមន៍ និងការកសាងបណ្តាញស្ម័គ្រចិត្តដើម្បីពង្រីកឥទ្ធិពលវិជ្ជមាននៃសសរស្តម្ភទាំងបីរបស់ HDC ទៅកាន់មូលដ្ឋានទូទាំងប្រទេស។'
-              : 'Directing community outreach, grassroots forums, and educational workshops that uplift couples and families.'
+              ? 'លោកស្រី ពុធ មរកត ធ្លាប់ជាសិស្សវិទ្យាល័យភ្នំដូនពេញ ក្នុងចន្លោះឆ្នាំ១៩៨៧ ដល់ ១៩៨៩។ លោកស្រីបានចាប់ផ្តើមអាជីពការងារដំបូងជាជំនួយការ និងជាអ្នកចាត់ការទូទៅរបស់ផលិតកម្ម «សាយន័តារាភាពយន្ត» ដែលជាផលិតកម្មភាពយន្តដ៏ល្បីល្បាញ និងឈានមុខគេមួយក្នុងកំឡុងទសវត្សរ៍ទី៨០ អស់រយៈពេល ៥ ឆ្នាំ ចាប់ពីឆ្នាំ១៩៩១ ដល់ ១៩៩៦។ បន្ទាប់មក លោកស្រីបានបន្តការសិក្សាវគ្គបណ្តុះបណ្តាលជំនាញវិជ្ជាជីវៈម្ហូបអាហារ (CAHATA) ជំនាន់ទី ៤ នៅក្នុងឆ្នាំ ២០០៤។'
+              : 'Mrs. Puth Morkoth was a student at Phnom Don Penh High School from 1987 to 1989. She served as an Assistant and General Manager for "Sainet Dara Movie Production," a leading film production company of the 1980s, for 5 years from 1991 to 1996. Following that, she completed the 4th-generation professional culinary training course (CAHATA) in 2004.'
+          ]
+        },
+        {
+          title: isKh ? 'បទពិសោធន៍សហគ្រិនភាព និងសកម្មភាពសង្គម' : 'Entrepreneurship & Community Leadership',
+          paragraphs: [
+            isKh
+              ? 'ចាប់ពីឆ្នាំ ២០០៥ ដល់ ២០២២ លោកស្រីគឺជាម្ចាស់ និងជាអ្នកគ្រប់គ្រងភោជនីយដ្ឋាន «បុប្ផាព្រែកឯង» អស់រយៈពេល ១៧ ឆ្នាំ ដោយបានបណ្តុះបណ្តាលដោយផ្ទាល់ដល់បុគ្គលិកជាច្រើននាក់ឱ្យចេះជំនាញម្ហូបអាហារយ៉ាងស្ទាត់ជំនាញ ដើម្បីអាចយកទៅប្រកបរបរចិញ្ចឹមជីវិត និងទ្រទ្រង់គ្រួសារបាន។'
+              : 'From 2005 to 2022, she was the owner of "Bopha Prek Eng" Restaurant for 17 years, where she directly trained numerous staff members in culinary skills, enabling them to earn a living and support their families.',
+            isKh
+              ? 'ក្នុងនាមជាសមាជិកសកម្មរបស់សហគ្រិនស្ត្រី CWEA អាណត្តិទី ៥ លោកស្រីបានចូលរួមយ៉ាងសកម្មគ្រប់សកម្មភាព និងជាគំរូដ៏ល្អក្នុងសង្គម ដូចជាការបង្ហាញពីភាពជាស្វាមីភរិយាគំរូ ការបង្ហាញក្តីស្រឡាញ់ ភាពស្មោះស្ម័គ្រ ការថែរក្សាជីវិតគូឱ្យរឹងមាំនិងអមតៈ ព្រមទាំងការចូលរួមជួយដល់មនុស្សជាតិ និងសង្គមជាតិ តាមរយៈការចែករំលែកចំណេះដឹង និងបទពិសោធន៍ដែលធ្លាប់បានឆ្លងកាត់ ដើម្បីរួមចំណែកថែរក្សាជីវិតគ្រួសារប្រកបដោយសុភមង្គល និងសុខដុមរមនាពេញលេញ។'
+              : 'As an active member of the Cambodian Women Entrepreneurs Association (CWEA) 5th Mandate, she participated in all activities and served as a role model in various aspects—such as demonstrating an exemplary marital partnership, showing true love and loyalty, maintaining a strong and enduring relationship, and dedicating her career to helping humanity and society by sharing her knowledge and accumulated experiences to help foster completely happy and harmonious family lives.'
+          ]
+        },
+        {
+          title: isKh ? '«រាជនីចង្ក្រាន នៅកោះស្លាកែត» និងជាគ្រូបណ្តុះបណ្តាលដ៏ចំណាន' : 'The Kitchen Queen of Koh Sla Ket and Distinguished Trainer',
+          paragraphs: [
+            isKh
+              ? 'លោកស្រី ពុធ មរកត មិនត្រឹមតែជាស្ត្រីឆ្នើមដ៏មានឥទ្ធិពលក្នុងវិស័យដឹកនាំ និងសង្គមប៉ុណ្ណោះទេ ប៉ុន្តែលោកស្រីក៏ត្រូវបានគេស្គាល់យ៉ាងច្បាស់ថាជា «រាជនីចង្ក្រាន នៅកោះស្លាកែត» ដែលជាតំណាងឱ្យមោទនភាព ទេពកោសល្យដ៏ប៉ិនប្រសព្វ និងបេះដូងដ៏ទូលំទូលាយក្នុងការចែករំលែកចំណេះដឹងដល់ក្មេងៗ និងយុវជនជំនាន់ក្រោយ។'
+              : 'Mrs. Puth Morkoth is not only an outstanding and influential woman in leadership and society, but she is also widely recognized as the "Kitchen Queen of Koh Sla Ket"—a symbol of pride, exceptional talent, and a generous heart dedicated to sharing knowledge with the younger generation.',
+            isKh
+              ? '១. និមិត្តសញ្ញា «រាជនីចង្ក្រាន នៅកោះស្លាកែត» និងមហាវិថីសិល្បៈធ្វើម្ហូប៖ ក្នុងនាមជាអតីតចុងភៅដ៏ចំណាន និងជាម្ចាស់ភោជនីយដ្ឋាន «បុប្ផាព្រែកឯង» អស់រយៈពេល ១៧ ឆ្នាំពេញ (២០០៥ - ២០២២) បន្ទាប់ពីបានបញ្ចប់ការសិក្សាវគ្គបណ្តុះបណ្តាលជំនាញវិជ្ជាជីវៈម្ហូបអាហារ (CAHATA) ជំនាន់ទី ៤ ក្នុងឆ្នាំ ២០០៤ លោកស្រីបានប្តេជ្ញាចិត្តយ៉ាងមុតមាំក្នុងការលើកស្ទួយវិស័យម្ហូបអាហារខ្មែរ។ ភាពប៉ិនប្រសព្វ ទេពកោសល្យដ៏វិសេសវិសាល និងការយកចិត្តទុកដាក់លើសោភ័ណភាពព្រមទាំងរសជាតិដ៏ឆ្ងាញ់ពិសា បានធ្វើឱ្យស្នាដៃរបស់លោកស្រីល្បីល្បាញរន្ទឺ និងទទួលបានការគោរពស្រឡាញ់យ៉ាងខ្លាំង រហូតទទួលបាននូវងារដ៏ខ្ពង់ខ្ពស់ និងគួរឱ្យមោទនភាពក្រៃលែងថាជា «រាជនីចង្ក្រាន នៅកោះស្លាកែត»។'
+              : '1. The Symbol of the "Kitchen Queen of Koh Sla Ket" & Culinary Mastery: As an accomplished culinary master and owner of the "Bopha Prek Eng" restaurant for 17 full years (2005–2022), following her completion of the CAHATA vocational course in 2004, she demonstrated a steadfast commitment to promoting authentic Khmer cuisine. Her profound capability, meticulous attention to aesthetic presentation, and exquisite flavors earned her deep respect and the proud title of the "Kitchen Queen of Koh Sla Ket."',
+            isKh
+              ? '២. ភ្នាក់ងារបណ្តុះបណ្តាល និងជា «គ្រូជីវិត» ដ៏មានព្រហ្មវិហារធម៌៖ ភាពអស្ចារ្យរបស់លោកស្រី ពុធ មរកត មិនត្រឹមតែឈប់ត្រឹមការជាម្ចាស់អាជីវកម្មជោគជ័យនោះទេ ប៉ុន្តែលោកស្រីបានខិតខំប្រឹងប្រែងយកអស់កម្លាំងកាយចិត្ត និងពេលវេលាដ៏មានតម្លៃ ដើម្បីបណ្តុះបណ្តាលដោយផ្ទាល់ដល់ក្មេងៗ បុគ្គលិក និងយុវជនជំនាន់ក្រោយជាច្រើនរូប។ ការបណ្តុះបណ្តាលនេះ មិនគ្រាន់តែជាការបង្រៀនមុខវិជ្ជាជីវៈធម្មតានោះឡើយ ប៉ុន្តែវាគឺជាការផ្តល់នូវ «ឱកាសមាស និងអនាគតដ៏ភ្លឺស្វាង» ដល់យុវជនជើងថ្មី ដែលជួយឱ្យពួកគេមានជំនាញជាប់ខ្លួន អាចយកទៅប្រកបរបរចិញ្ចឹមជីវិតដោយម្ចាស់ការ និងអាចទ្រទ្រង់ជីវភាពគ្រួសារឱ្យមានភាពរឹងមាំ សុខដុមរមនា និងចាកចេញពីភាពក្រីក្រ។'
+              : '2. A Training Catalyst & Compassionate "Life Mentor": The remarkable impact of Mrs. Puth Morkoth extends far beyond business ownership. She dedicated her energy, mentorship, and precious time to personally train numerous young individuals, staff members, and future culinary talents. This training provided a "golden opportunity and bright future," equipping them with practical skills to earn independent livelihoods and sustainably support their families.',
+            isKh
+              ? '៣. បេះដូងសប្បុរស និងកេរ្តិ៍ឈ្មោះដ៏ក្រអូបសាយភាយ៖ កេរ្តិ៍ឈ្មោះ និងសមិទ្ធផលរបស់លោកស្រី ពុធ មរកត ក្នុងនាមជា «រាជនីចង្ក្រាន នៅកោះស្លាកែត» នឹងស្ថិតនៅជាប់ក្នុងចិត្តរបស់កូនសិស្ស និងមនុស្សជំនាន់ក្រោយជានិច្ច។ លោកស្រីគឺជាគំរូដ៏ល្អឥតខ្ចោះនៃការរួមបញ្ចូលគ្នារវាងទេពកោសល្យ សហគ្រិនភាព និងក្តីស្រឡាញ់ដែលមិនចេះរីងស្ងួតក្នុងការចែករំលែក ដោយបានចូលរួមចំណែកយ៉ាងសំខាន់ក្នុងការកសាងធនធានមនុស្ស និងការអភិវឌ្ឍសង្គមកម្ពុជាឥតឈប់ឈរ។'
+              : '3. A Generous Heart & Inspiring Legacy: Her renown and achievements as the "Kitchen Queen of Koh Sla Ket" will forever remain etched in the hearts of her students and the community. She stands as an inspiring exemplar integrating culinary artistry, entrepreneurship, and generous mentorship, significantly contributing to human resource development in Cambodian society.'
+          ]
+        },
+        {
+          title: isKh ? 'ការលើកកម្ពស់អក្សរសាស្ត្រខ្មែរ និងការងារមនុស្សធម៌' : 'Advocacy for Literature & Humanitarian Initiatives',
+          paragraphs: [
+            isKh
+              ? 'បន្ថែមពីលើនេះ លោកស្រីគឺជាទីប្រឹក្សា «គ្រឹះស្ថានបោះពុម្ពស្រឡាញ់សៀវភៅ» និងជាម្ចាស់ហាងសៀវភៅដែលលក់ និងចែកចាយស្នាដៃល្អៗរបស់អ្នកនិពន្ធខ្មែរ។ នេះគឺជាគ្រឹះស្ថានដំបូងគេដែលផ្សារភ្ជាប់ជាមួយតន្ត្រី និងឈានមុខគេក្នុងប្រទេសកម្ពុជា ដែលបានបណ្តុះបណ្តាលអ្នកនិពន្ធជំនាន់ថ្មីជាច្រើននាក់ ព្រមទាំងធ្លាប់បានទទួលពានរង្វាន់សហគ្រិនវ័យក្មេងឆ្នាំ ២០២៤ ផងដែរ។'
+              : 'Furthermore, she serves as an Advisor to the "Srolanh Serep Publishing House" and owns a bookstore that sells and distributes fine works by Cambodian authors. It is the pioneering and leading publishing establishment in Cambodia closely associated with music, having trained many new-generation authors, and was honored with the Young Entrepreneur Award in 2024.',
+            isKh
+              ? 'លោកស្រី ពុធ មរកត ក៏ជាបេសកជនពិសេសលើកកម្ពស់វិស័យអំណាន និងអក្សរសាស្ត្រខ្មែរនៅកម្ពុជា អស់រយៈពេល ១០ ឆ្នាំ ព្រមទាំងបានចូលរួមជួយការងារសង្គមជាច្រើន ដូចជាការផ្តល់អំណោយជាទឹកប្រាក់មួយចំនួនជូនដល់មន្ទីរពេទ្យគន្ធបុប្ផា និងមន្ទីរពេទ្យកុមារអង្គរ ខេត្តសៀមរាប ដែលទទួលបានពីប្រាក់ចំណេញនៃការលក់សៀវភៅ ក្នុងនាមជាការចូលរួមចំណែកមួយក្នុងនាមជាកូនខ្មែរប្រកបដោយស្មារតី និងឆន្ទៈខ្ពស់បំផុត។'
+              : 'Mrs. Puth Morkoth has also served as a Special Envoy for Promoting Literacy and Khmer Literature in Cambodia for 10 years, alongside participating in numerous social welfare initiatives, such as donating a portion of book sales proceeds to the Kantha Bopha Hospital and the Angkor Hospital for Children in Siem Reap Province, reflecting her profound spirit and dedication as a Cambodian citizen.'
+          ]
+        },
+        {
+          title: isKh ? 'ការចូលរួមសិក្ខាសាលា «អ្នកដឹកនាំចិត្តត្រជាក់» (សមត្ថភាពភាពជាអ្នកដឹកនាំសម័យថ្មី)' : '“Cool-Minded Leader” Workshop & Modern Leadership',
+          paragraphs: [
+            isKh
+              ? 'លោកស្រី ពុធ មរកត បានអញ្ជើញចូលរួមក្នុងសិក្ខាសាលា «អ្នកដឹកនាំចិត្តត្រជាក់» ដែលជាព្រឹត្តិការណ៍បណ្តុះបណ្តាលដ៏មានអត្ថន័យ និងជាសក្ខីភាពមួយបង្ហាញយ៉ាងច្បាស់ពីស្មារតីអភិវឌ្ឍន៍ខ្លួនឥតឈប់ឈរ ព្រមទាំងការយកចិត្តទុកដាក់ខ្ពស់របស់លោកស្រីលើការលើកកម្ពស់សមត្ថភាពភាពជាអ្នកដឹកនាំសម័យថ្មី។ នៅក្នុងបរិបទនៃការងារ និងសង្គមនាពេលបច្ចុប្បន្ន ការដឹកនាំប្រកបដោយប្រសិទ្ធភាពទាមទារមិនត្រឹមតែចំណេះដឹង និងបទពិសោធន៍ប៉ុណ្ណោះទេ ប៉ុន្តែថែមទាំងត្រូវការជាចាំបាច់នូវភាពវៃឆ្លាតខាងផ្លូវចិត្ត (Emotional Intelligence) និងការគ្រប់គ្រងអារម្មណ៍បានយ៉ាងរឹងមាំ។ ការក្រេបជញ្ជក់ចំណេះដឹងពីវគ្គសិក្ខាសាលានេះ បានបំពាក់បំប៉ននូវទស្សនវិស័យថ្មីៗក្នុងការរក្សាភាពស្ងប់ស្ងាត់ ម្ចាស់ការ និងការសម្រេចចិត្តប្រកបដោយប្រាជ្ញាញាណ សូម្បីតែស្ថិតនៅក្រោមសម្ពាធ ឬក្នុងស្ថានភាពប្រឈមខ្លាំងយ៉ាងណាក៏ដោយ។'
+              : 'Mrs. Puth Morkoth actively participated in the "Cool-Minded Leader" leadership workshop, an enriching executive program demonstrating her dedication to continuous self-improvement and modern leadership capabilities. In modern community and institutional work, effective leadership demands emotional intelligence and resilient composure alongside professional expertise. This training equipped her with fresh perspectives on remaining calm, grounded, and decisive even in high-pressure or challenging situations.',
+            isKh
+              ? 'ការប្រកាន់ខ្ជាប់នូវគោលការណ៍ «ចិត្តត្រជាក់» នឹងក្លាយជាដើមទុនដ៏មានតម្លៃសម្រាប់លោកស្រីក្នុងការបង្កើតបរិយាកាសការងារប្រកបដោយថាមពលវិជ្ជមាន ការយោគយល់ និងការកសាងទំនុកចិត្តយ៉ាងស៊ីជម្រៅជាមួយសហការី និងក្រុមការងារគ្រប់លំដាប់ថ្នាក់។ ភាពទន់ភ្លន់ប៉ុន្តែស្ទាត់ជំនាញក្នុងការដោះស្រាយវិបត្តិ នឹងជួយបង្វែរសម្ពាធទាំងឡាយឲ្យទៅជាឱកាសក្នុងការអភិវឌ្ឍ និងជំរុញស្មារតីរួមសាមគ្គីដើម្បីសម្រេចបាននូវគោលដៅរួមដ៏ត្រចះត្រចង់។ សកម្មភាពនៃការខិតខំរៀនសូត្រ និងការបើកចិត្តទូលាយទទួលយកចំណេះដឹងថ្មីៗយ៉ាងសកម្មរបស់ លោកស្រី ពុធ មរកត មិនត្រឹមតែបញ្ជាក់ពីការទទួលខុសត្រូវខ្ពស់ក្នុងតួនាទីជាថ្នាក់ដឹកនាំប៉ុណ្ណោះទេ ប៉ុន្តែថែមទាំងជាគំរូដ៏ប្រពៃ និងជាប្រភពកម្លាំងចិត្តយ៉ាងសំខាន់ដល់អ្នកជុំវិញខ្លួន ក្នុងការអភិវឌ្ឍសមត្ថភាពខ្លួនឯងជាប្រចាំ ដើម្បីរួមចំណែកដល់ការរីកចម្រើនប្រកបដោយចីរភាពសម្រាប់អង្គភាព និងសង្គមជាតិទាំងមូល។'
+              : 'Upholding the principles of a "cool-minded leader" serves as a foundational asset in cultivating an uplifting, empathetic workplace environment that fosters profound trust with colleagues and community teams. Her blend of gentleness and adept crisis resolution turns challenges into development opportunities, fostering unity to achieve overarching goals. Her proactive pursuit of lifelong learning reflects her deep accountability as a leader and inspires those around her to continually develop for the sustainable growth of HDC and the community.'
+          ]
+        },
+        {
+          title: isKh ? 'វិញ្ញាបនបត្របញ្ជាក់ការសិក្សាលើវគ្គបណ្តុះបណ្តាល «ក្រសួងគ្រួសារ»' : 'Family Ministries Training Certification',
+          paragraphs: [
+            isKh
+              ? 'បន្ថែមលើការអភិវឌ្ឍសមត្ថភាពផ្នែកភាពជាអ្នកដឹកនាំ លោកស្រី ពុធ មរកត បានបញ្ចប់ដោយជោគជ័យនូវវគ្គបណ្តុះបណ្តាល «ក្រសួងគ្រួសារ» (Family Ministries Training) ដែលបានប្រារព្ធធ្វើឡើងនាថ្ងៃទី២០ ខែកញ្ញា ឆ្នាំ២០២៦ នៅមជ្ឈមណ្ឌលបណ្តុះបណ្តាលរាជធានីភ្នំពេញ (Phnom Penh Training Center)។ នៅក្នុងវគ្គសិក្សានេះ លោកស្រីបានក្រេបជញ្ជក់នូវចំណេះដឹង និងបទពិសោធន៍យ៉ាងស៊ីជម្រៅលើប្រធានបទសំខាន់ៗចំនួនបី រួមមាន៖ ការយល់ដឹងអំពីអាពាហ៍ពិពាហ៍ និងភាពខុសគ្នាតាមបែបបទរបស់ព្រះជាម្ចាស់ (Understanding Marriage and Differences: God\'s Way), សិល្បៈនៃការសួរសុខទុក្ខ និងការទទួលបដិសណ្ឋារកិច្ច (Greeting & Hospitality), ព្រមទាំង ការយល់ដឹងអំពីវប្បធម៌គ្រីស្ទានខ្មែរ (Understanding Khmer Christian Culture)។ ការចូលរួមរៀនសូត្រ និងទទួលបានវិញ្ញាបនបត្រនាពេលនេះ មិនត្រឹមតែស្តែងឲ្យឃើញពីការបើកចិត្តទូលាយក្នុងការស្វែងយល់ពីសាសនា និងវប្បធម៌គ្រីស្ទានប៉ុណ្ណោះទេ ប៉ុន្តែថែមទាំងជាការឆ្លុះបញ្ចាំងពីការយកចិត្តទុកដាក់ខ្ពស់របស់លោកស្រីលើការពង្រឹងគ្រឹះទំនាក់ទំនងគ្រួសារ សីលធម៌រស់នៅ និងការបង្កើតបរិយាកាសស្វាគមន៍ប្រកបដោយក្តីស្រឡាញ់ និងការយោគយល់គ្នានៅក្នុងសង្គម។ ចំណេះដឹងទាំងអស់នេះនឹងក្លាយជាទុនផ្លូវចិត្ត និងជាវិភាគទានយ៉ាងសំខាន់ក្នុងការរួមចំណែកកសាងគ្រួសារ និងសហគមន៍ឲ្យកាន់តែមានសុភមង្គល និងភាពសុខសាន្ត។'
+              : 'Complementing her executive and community expertise, Mrs. Puth Morkoth successfully completed the Family Ministries Training held on September 20, 2026, at the Phnom Penh Training Center. Through this program, she deepened her insights across three core themes: Understanding Marriage and Differences: God\'s Way, Greeting & Hospitality Excellence, and Understanding Khmer Christian Culture. This certification demonstrates her open-minded engagement in cross-cultural understanding and highlights her profound commitment to strengthening family bonds, community ethics, and a culture of warmth, hospitality, and mutual care, significantly contributing to HDC\'s vision of family harmony.'
           ]
         }
       ],
-      footer: isKh ? 'លោកស្រី ពុធ មរកត | ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'Mrs. PUTH MORKOTH | PROFESSIONAL BIOGRAPHY'
+      footer: isKh ? 'លោកស្រី ពុធ មរកត | ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'Mrs. PUTH MORKOTH | EXECUTIVE BIOGRAPHY'
     }
   ];
 });
@@ -658,6 +843,7 @@ onUnmounted(() => {
 
 .doc-title-block {
   flex: 1;
+  text-align: left;
 }
 
 .person-name {
@@ -668,14 +854,16 @@ onUnmounted(() => {
   line-height: 1.75;
   margin: 0 0 8px 0;
   letter-spacing: 0.5px;
+  text-align: left;
 }
 
 .person-roles {
-  font-size: 1.02rem;
+  font-size: 1.25rem;
   font-weight: 600;
   color: #b5852a; /* Warm golden-brown matching the PDF role line */
   line-height: 1.65;
   margin: 0;
+  text-align: left;
 }
 
 /* Portrait Frame (Large & Executive) */
@@ -744,57 +932,68 @@ onUnmounted(() => {
 /* Subheading */
 .doc-subheading {
   font-family: var(--font-khmer-title, inherit);
-  font-size: 1.32rem;
+  font-size: 1.55rem;
   font-weight: 800;
   color: #123e35;
   margin: 18px 0 10px 0;
   line-height: 1.65;
+  text-align: left;
 }
 
 /* Business Focus */
 .business-focus-row {
-  font-size: 0.94rem;
-  line-height: 1.65;
+  font-size: 1.25rem;
+  line-height: 1.85;
   color: #1e293b;
   margin-bottom: 0;
+  text-align: left;
 }
 
 .focus-label {
   font-weight: 800;
   color: #0f2e27;
+  font-size: 1.25rem;
   margin-right: 6px;
 }
 
 .focus-text {
   color: #334155;
+  font-size: 1.25rem;
 }
 
 /* Paragraphs */
 .bio-text-para {
-  font-size: 0.96rem;
-  line-height: 1.82;
+  font-size: 1.32rem !important;
+  line-height: 2.05 !important;
   color: #243242;
-  margin: 0 0 16px 0;
-  text-align: left;
-  text-align-last: left;
+  margin: 0 0 18px 0;
+  text-align: left !important;
+  text-align-last: left !important;
 }
 
 .bio-intro-para {
-  margin-bottom: 24px;
+  font-size: 1.36rem !important;
+  line-height: 2.1 !important;
+  color: #1e293b;
+  margin-bottom: 28px;
+  text-align: left !important;
+  text-align-last: left !important;
 }
 
 /* Sections */
 .bio-section-block {
-  margin-bottom: 24px;
+  margin-bottom: 28px;
+  text-align: left;
 }
 
 .section-title {
   font-family: var(--font-khmer-title, inherit);
-  font-size: 1.2rem;
+  font-size: 1.48rem;
   font-weight: 800;
   color: #123e35;
-  margin: 0 0 10px 0;
+  margin: 0 0 12px 0;
   line-height: 1.65;
+  text-align: left;
 }
 
 /* Document Footer */
@@ -928,7 +1127,42 @@ onUnmounted(() => {
   }
 
   .business-focus-row {
+    font-size: 1.15rem;
     text-align: left;
+  }
+
+  .focus-label,
+  .focus-text {
+    font-size: 1.15rem;
+  }
+
+  .person-roles {
+    font-size: 1.15rem;
+    text-align: left;
+  }
+
+  .doc-subheading {
+    font-size: 1.35rem;
+    text-align: left;
+  }
+
+  .section-title {
+    font-size: 1.32rem;
+    text-align: left;
+  }
+
+  .bio-text-para {
+    font-size: 1.18rem !important;
+    line-height: 1.95 !important;
+    text-align: left !important;
+    text-align-last: left !important;
+  }
+
+  .bio-intro-para {
+    font-size: 1.22rem !important;
+    line-height: 2.0 !important;
+    text-align: left !important;
+    text-align-last: left !important;
   }
 }
 </style>
