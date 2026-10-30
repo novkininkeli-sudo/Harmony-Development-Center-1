@@ -98,7 +98,7 @@
         :is-open="isModalOpen"
         :photos="galleryImages"
         v-model:current-index="currentIdx"
-        :title="lang === 'km' ? 'ទីលានប្លែក' : 'Unique Outdoor Grounds'"
+        :title="lang === 'km' ? 'ទីលានបុកល័ក្ខ' : 'Tilean Bokleak Grounds'"
         :subtitle="lang === 'km' ? 'មជ្ឈមណ្ឌលអភិវឌ្ឍន៍ ហាម៉ូនី (HDC)' : 'Harmony Development Center (HDC)'"
         @close="closeModal"
       />
@@ -116,20 +116,36 @@ import RightSidebar from '../../components/layout/RightSidebar.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
 import { Compass, ZoomIn, X, ChevronUp, ChevronDown, CheckCircle2, Send } from 'lucide-vue-next';
 
-import tb1 from '../../assets/images/restaurant-cafe/tilean-bokleak/slide-1.webp';
-import tb2 from '../../assets/images/restaurant-cafe/tilean-bokleak/slide-2.webp';
-import tb3 from '../../assets/images/restaurant-cafe/tilean-bokleak/slide-3.webp';
-import out118 from '../../assets/images/8-Accoommendation/Outdoor/118.webp';
-import out121 from '../../assets/images/8-Accoommendation/Outdoor/121.webp';
+import img1 from '../../assets/images/Tilean Bokleak/bokleak-01.webp';
+import img2 from '../../assets/images/Tilean Bokleak/bokleak-02.webp';
+import img3 from '../../assets/images/Tilean Bokleak/bokleak-03.webp';
+import img4 from '../../assets/images/Tilean Bokleak/bokleak-04.webp';
+import img5 from '../../assets/images/Tilean Bokleak/bokleak-05.webp';
+import img6 from '../../assets/images/Tilean Bokleak/bokleak-06.webp';
+import img7 from '../../assets/images/Tilean Bokleak/bokleak-07.webp';
+import img8 from '../../assets/images/Tilean Bokleak/bokleak-08.webp';
+import img9 from '../../assets/images/Tilean Bokleak/bokleak-09.webp';
+import img10 from '../../assets/images/Tilean Bokleak/bokleak-10.webp';
+import img11 from '../../assets/images/Tilean Bokleak/bokleak-11.webp';
+import img12 from '../../assets/images/Tilean Bokleak/bokleak-12.webp';
+import img13 from '../../assets/images/Tilean Bokleak/bokleak-13.webp';
 
 const { t, lang, openInquiryModal } = useLanguage();
 
 const galleryImages = [
-  { src: tb1 },
-  { src: tb2 },
-  { src: tb3 },
-  { src: out118 },
-  { src: out121 }
+  { src: img1 },
+  { src: img2 },
+  { src: img3 },
+  { src: img4 },
+  { src: img5 },
+  { src: img6 },
+  { src: img7 },
+  { src: img8 },
+  { src: img9 },
+  { src: img10 },
+  { src: img11 },
+  { src: img12 },
+  { src: img13 }
 ];
 
 const isModalOpen = ref(false);

@@ -58,7 +58,7 @@
   --font-size-section-title: 1.35rem;   /* Major Section Title (h2, .section-main-title, .pres-welcome-title) */
   --font-size-card-title: 1.15rem;      /* Card / Sub-section Title (h3, .card-title, .goal-card-name) */
   --font-size-sub-title: 0.96rem;       /* Section Subtitle / Lead text (.section-sub-title) */
-  --font-size-body: 1.02rem;            /* Standard Reading Paragraph Body (.content-box p, .pres-body-para) */
+  --font-size-body: 1.32rem;            /* Standard Reading Paragraph Body (.content-box p, .pres-body-para) */
   --font-size-body-sm: 0.92rem;         /* Secondary / Card Body Description (.goal-card-desc) */
   --font-size-quote: 0.98rem;           /* Quotes & Slogans (.pres-quote-box, blockquote) */
   --font-size-caption: 0.82rem;         /* Tags, Dates, Badges (.section-tag, .badge) */

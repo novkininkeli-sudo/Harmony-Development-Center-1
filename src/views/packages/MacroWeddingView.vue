@@ -42,7 +42,47 @@
             </p>
           </div>
         </section>
+
+        <!-- 4. Photo Gallery -->
+        <div class="gallery-stack">
+          <div 
+            v-for="(img, idx) in galleryImages" 
+            :key="idx" 
+            class="gallery-photo-card"
+          >
+            <div 
+              class="photo-frame"
+              @click="openModal(idx)"
+              :title="lang === 'km' ? 'ចុចដើម្បីមើលរូបភាពធំ' : 'Click to view full image'"
+              role="button"
+              tabindex="0"
+              @keydown.enter="openModal(idx)"
+              @keydown.space.prevent="openModal(idx)"
+            >
+              <img 
+                :src="img.src" 
+                :alt="`Grand Wedding Photo ${idx + 1}`" 
+                class="gallery-photo-img" 
+                loading="lazy"
+              />
+              <div class="photo-hover-pill">
+                <ZoomIn size="18" />
+                <span>{{ lang === 'km' ? 'ពង្រីករូបភាពធំ' : 'View Full Image' }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </article>
+
+      <!-- Lightbox Modal for Fullscreen Gallery (Standardized BaseModal Design) -->
+      <GalleryPhotoModal
+        :is-open="isModalOpen"
+        :photos="galleryImages"
+        v-model:current-index="currentIdx"
+        :title="lang === 'km' ? 'មង្គលការដ៏អធិកអធម Grand Wedding' : 'Grand Wedding'"
+        :subtitle="lang === 'km' ? 'មជ្ឈមណ្ឌលអភិវឌ្ឍន៍ ហាម៉ូនី (HDC)' : 'Harmony Development Center (HDC)'"
+        @close="closeModal"
+      />
     </main>
 
     <RightSidebar />
@@ -50,12 +90,74 @@
 </template>
 
 <script setup>
+import { ref, onMounted, onUnmounted } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { HeartHandshake } from 'lucide-vue-next';
+import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
+import { HeartHandshake, ZoomIn } from 'lucide-vue-next';
+
+import img0804 from '../../assets/images/grand-wedding/IMG_0804.webp';
+import img0813 from '../../assets/images/grand-wedding/IMG_0813.webp';
+import img0817 from '../../assets/images/grand-wedding/IMG_0817.webp';
+import img0821 from '../../assets/images/grand-wedding/IMG_0821.webp';
+import img0841 from '../../assets/images/grand-wedding/IMG_0841.webp';
+import img0842 from '../../assets/images/grand-wedding/IMG_0842.webp';
+import img0848 from '../../assets/images/grand-wedding/IMG_0848.webp';
+import img0849 from '../../assets/images/grand-wedding/IMG_0849.webp';
+import img4709 from '../../assets/images/grand-wedding/IMG_4709.webp';
 
 const { t, lang } = useLanguage();
+
+const galleryImages = [
+  { src: img0804 },
+  { src: img0813 },
+  { src: img0817 },
+  { src: img0821 },
+  { src: img0841 },
+  { src: img0842 },
+  { src: img0848 },
+  { src: img0849 },
+  { src: img4709 }
+];
+
+const isModalOpen = ref(false);
+const currentIdx = ref(0);
+
+const openModal = (index) => {
+  currentIdx.value = index;
+  isModalOpen.value = true;
+  document.body.style.overflow = 'hidden';
+};
+
+const closeModal = () => {
+  isModalOpen.value = false;
+  document.body.style.overflow = '';
+};
+
+const nextImage = () => {
+  currentIdx.value = (currentIdx.value + 1) % galleryImages.length;
+};
+
+const prevImage = () => {
+  currentIdx.value = (currentIdx.value - 1 + galleryImages.length) % galleryImages.length;
+};
+
+const handleKeyDown = (e) => {
+  if (!isModalOpen.value) return;
+  if (e.key === 'Escape') closeModal();
+  if (e.key === 'ArrowRight') nextImage();
+  if (e.key === 'ArrowLeft') prevImage();
+};
+
+onMounted(() => {
+  window.addEventListener('keydown', handleKeyDown);
+});
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', handleKeyDown);
+  document.body.style.overflow = '';
+});
 </script>
 
 <style scoped>
@@ -150,6 +252,80 @@ const { t, lang } = useLanguage();
   border-top: 1px dashed #e2e8f0;
 }
 
+/* Photo Gallery Stack */
+.gallery-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  margin-top: 28px;
+}
+
+.gallery-photo-card {
+  width: 100%;
+}
+
+.photo-frame {
+  position: relative;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 45, 92, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.photo-frame:hover {
+  transform: translateY(-2px);
+  border-color: #93c5fd;
+  box-shadow: 0 12px 28px rgba(8, 59, 102, 0.12);
+}
+
+.gallery-photo-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.photo-frame:hover .gallery-photo-img {
+  transform: scale(1.015);
+}
+
+.photo-hover-pill {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(8, 59, 102, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.25s ease;
+  pointer-events: none;
+}
+
+.photo-frame:hover .photo-hover-pill {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 @media (max-width: 768px) {
   .package-main-card {
     padding: 20px 18px 26px;
@@ -165,6 +341,15 @@ const { t, lang } = useLanguage();
 
   .package-desc-text {
     font-size: 0.95rem;
+  }
+
+  .gallery-stack {
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .photo-frame {
+    border-radius: 8px;
   }
 }
 </style>

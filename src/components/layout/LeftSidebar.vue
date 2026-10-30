@@ -360,7 +360,7 @@
                   <span>{{ lang === 'km' ? 'ផ្ទះកូនកំលោះ' : 'Groom\'s House' }}</span>
                 </router-link>
                 <router-link to="/accommodation/tens-room" class="acc-sub-link">
-                  <span>{{ lang === 'km' ? 'តង់' : 'Ten\'s Room' }}</span>
+                  <span>{{ lang === 'km' ? 'តង់' : 'Tent\'s Room' }}</span>
                 </router-link>
               </div>
             </transition>

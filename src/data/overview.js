@@ -566,7 +566,7 @@ export const overviewData = {
           "image": "/images/team/member6.webp"
         },
         {
-          "name": "លោកស្រី សារីបុត្រ ចរិយា",
+          "name": "លោកស្រី សារី បុត្រចរិយា",
           "position": "សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាច្បាប់",
           "image": "/images/team/member2.webp"
         },
@@ -1239,7 +1239,7 @@ export const overviewData = {
           "image": "/images/team/member6.webp"
         },
         {
-          "name": "Mrs. SARYBOT CHAKRYA",
+          "name": "Ms. SARY BOTHCHAKRYA",
           "position": "Board & Legal Advisor",
           "image": "/images/team/member2.webp"
         },

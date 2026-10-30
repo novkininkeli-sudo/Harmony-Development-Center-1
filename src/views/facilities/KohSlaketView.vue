@@ -20,11 +20,11 @@
             <span>{{ lang === 'km' ? 'ហេដ្ឋារចនាសម្ព័ន្ធ និងគោលដៅទេសចរណ៍' : 'CULTURAL & NATURAL DESTINATION' }}</span>
           </div>
           <h1 class="facility-title">
-            {{ lang === 'km' ? '១. កោះស្លាកែត ស្ទូឌីយោ (Koh Slaket Studios)' : '1. Koh Slaket Studios - Overview' }}
+            {{ lang === 'km' ? '១. ទិដ្ឋភាពទូទៅនៃកោះស្លាកែត ស្ទូឌីយោ' : '1. Koh Slaket Studios - Overview' }}
           </h1>
           <p class="facility-subtitle">
             {{ lang === 'km' 
-              ? 'គោលដៅទេសចរណ៍ដែលរួមបញ្ចូលនូវវប្បធម៌ ធម្មជាតិស្រស់បំព្រង និងបទពិសោធន៍ម្ហូបអាហារចម្រុះសម្បូរបែប ត្រឹមតែ ២០ នាទីពីរាជធានីភ្នំពេញ' 
+              ? 'គោលដៅទេសចរណ៍វប្បធម៌ ធម្មជាតិ និងម្ហូបអាហារសម្បូរបែប ត្រឹមតែ ២០ នាទីពីរាជធានីភ្នំពេញ' 
               : 'A Destination Blending Culture, Nature and Diverse Culinary Experiences — Just 20 Minutes from Phnom Penh' }}
           </p>
           <div class="gold-divider"></div>
@@ -44,13 +44,23 @@
             </h2>
             <p class="intro-desc">
               {{ lang === 'km'
-                ? 'ស្វែងយល់ពីបដិសណ្ឋារកិច្ចបែបខ្មែរក្នុងបរិយាកាសធម្មជាតិដ៏ស្រស់បំព្រង ស្ថិតនៅចម្ងាយប្រមាណ ២០ នាទីពីរាជធានីភ្នំពេញ។ កោះស្លាកែត ស្ទូឌីយោ (Koh Slaket Studios) ប្រមូលផ្តុំទៅដោយបទពិសោធន៍ទទួលទានអាហារចម្រុះ ការស្វែងយល់ពីវប្បធម៌ ការលំហែកាយកម្សាន្ត និងសកម្មភាពច្នៃប្រឌិតជាច្រើន ក្នុងគោលដៅតែមួយដ៏កក់ក្តៅ សម្រាប់ភ្ញៀវជាតិ និងអន្តរជាតិ គូស្វាមីភរិយា ក្រុមគ្រួសារ និងការជួបជុំជាក្រុម។'
+                ? 'សូមអញ្ជើញមកទទួលបទពិសោធន៍បដិសណ្ឋារកិច្ចដ៏កក់ក្ដៅ ដែលផ្សារភ្ជាប់នឹងវប្បធម៌ និងប្រពៃណីខ្មែរ ក្នុងបរិយាកាសធម្មជាតិនៅកោះស្លាកែត ស្ទូឌីយោ។ មានទីតាំងតាមបណ្ដោយផ្លូវជាតិលេខ ១ ក្នុងស្រុកកៀនស្វាយ ខេត្តកណ្ដាល ទីនេះស្វាគមន៍លោកអ្នកឱ្យមកសម្រាកលំហែ ស្វែងយល់ និងរីករាយជាមួយបទពិសោធន៍ចម្រុះប្រកបដោយអត្តសញ្ញាណខ្មែរ។'
                 : 'Discover Khmer hospitality in a natural setting approximately 20 minutes from Phnom Penh. Koh Slaket Studios brings together diverse dining experiences, cultural discovery, recreation, and creative activities in one welcoming destination for local and international visitors, couples, families, and groups.' }}
             </p>
             <p class="intro-desc">
               {{ lang === 'km'
-                ? 'មានទីតាំងស្ថិតនៅក្នុងស្រុកកៀនស្វាយ ខេត្តកណ្តាល កោះស្លាកែត ស្ទូឌីយោ ផ្តល់ជូននូវកន្លែងសម្រាកលំហែដ៏ស្រស់ស្រាយគេចចេញពីភាពអ៊ូអរនៃទីក្រុង។ នៅទីនេះ វប្បធម៌ខ្មែរ ធម្មជាតិជុំវិញ និងបទពិសោធន៍ម្ហូបអាហារដ៏សម្បូរបែបបានរួមបញ្ចូលគ្នា បង្កើតបានជាលំហសម្រាប់សម្រាក បង្កើនភាពស្និទ្ធស្នាល និងកសាងអនុស្សាវរីយ៍យូរអង្វែង។'
+                ? 'ដោយចំណាយពេលធ្វើដំណើរប្រមាណ ២០ នាទីពីរាជធានីភ្នំពេញ លោកអ្នកនឹងមកដល់គោលដៅមួយដែលប្រមូលផ្ដុំម្ហូបអាហារសម្បូរបែប ការរៀបចំលម្អតាមបែបវប្បធម៌ខ្មែរ ទេសភាពបៃតងគ្រប់រដូវកាល និងសកម្មភាពច្នៃប្រឌិតនៅក្នុងទីតាំងតែមួយ។ ការរួមបញ្ចូលបទពិសោធន៍ទាំងនេះ បង្ហាញពីភាពលេចធ្លោរបស់កោះស្លាកែត ស្ទូឌីយោ ក្នុងវិស័យទេសចរណ៍ និងបដិសណ្ឋារកិច្ចនៅកម្ពុជា។'
                 : 'Located in Kien Svay District, Kandal Province, Koh Slaket Studios offers a refreshing escape from the city. Here, Khmer culture, natural surroundings, and diverse culinary experiences come together, creating space to relax, reconnect, and make lasting memories.' }}
+            </p>
+            <p class="intro-desc">
+              {{ lang === 'km'
+                ? 'នៅជុំវិញបរិវេណ ត្រីទឹកសាប និងសត្វស្លាបជាច្រើនប្រភេទបន្ថែមភាពរស់រវើកដល់ទេសភាព និងបង្កើតភាពរីករាយក្នុងពេលដើរទស្សនា។ សម្រស់ធម្មជាតិទាំងនេះអញ្ជើញលោកអ្នកឱ្យបន្ថយល្បឿននៃជីវិតប្រចាំថ្ងៃ ស្រូបយកភាពស្រស់ស្រាយ និងចំណាយពេលនៅជិតធម្មជាតិ។'
+                : 'Around the grounds, vibrant freshwater ponds and birds bring life to the scenery, inviting visitors to slow down and reconnect with nature.' }}
+            </p>
+            <p class="intro-desc">
+              {{ lang === 'km'
+                ? 'កោះស្លាកែត ស្ទូឌីយោ មានមោទនភាពក្នុងការស្វាគមន៍ភ្ញៀវជាតិ និងអន្តរជាតិ ទាំងគូស្វាមីភរិយា គ្រួសារ ក្រុមមិត្តភក្ដិ និងក្រុមភ្ញៀវមកពីក្រុមហ៊ុន ឬស្ថាប័ននានា។ មិនថាលោកអ្នកចង់មកកម្សាន្តនាចុងសប្ដាហ៍ ជួបជុំមនុស្សជាទីស្រឡាញ់ ឬប្រារព្ធឱកាសពិសេសនោះទេ ជម្រើសអាហារ ទីកន្លែង និងសកម្មភាពចម្រុះនៅទីនេះ អាចបំពេញចំណង់ចំណូលចិត្ត និងធ្វើឱ្យដំណើរទស្សនារបស់លោកអ្នកក្លាយជាអនុស្សាវរីយ៍ដ៏មានតម្លៃ។'
+                : 'Koh Slaket Studios warmly welcomes local and international guests, couples, families, friend groups, and corporate delegations for weekend leisure, special celebrations, and unforgettable memories.' }}
             </p>
             <div class="intro-highlights-chips">
               <span class="chip"><MapPin size="13" /> {{ lang === 'km' ? 'កៀនស្វាយ ខេត្តកណ្តាល' : 'Kien Svay, Kandal' }}</span>
@@ -61,11 +71,28 @@
           </div>
         </section>
 
-        <!-- 4. Key Highlights Grid -->
-        <section class="section-block">
+        <!-- 4. Discover Flavour & Identity Section -->
+        <section class="section-block flavour-identity-block">
           <div class="section-title-wrap">
             <h3 class="section-title">
               <Compass size="18" class="sec-icon" />
+              <span>{{ lang === 'km' ? 'ស្វែងយល់ពីរសជាតិ និងអត្តសញ្ញាណខ្មែរ' : 'Discover Flavour and Khmer Identity' }}</span>
+            </h3>
+          </div>
+          <div class="flavour-card">
+            <p class="flavour-text">
+              {{ lang === 'km'
+                ? 'សម្រាប់ភ្ញៀវខ្មែរ ទីនេះជាកន្លែងជួបជុំដ៏កក់ក្ដៅ និងរីករាយជាមួយមុខម្ហូបដែលប្រមូលផ្ដុំរសជាតិពីតំបន់នានាទូទាំងព្រះរាជាណាចក្រកម្ពុជា។ សម្រាប់ភ្ញៀវអន្តរជាតិ ការទទួលទានអាហារ ការចូលរួមសកម្មភាពវប្បធម៌ និងការប្រាស្រ័យទាក់ទងជាមួយក្រុមការងារទទួលភ្ញៀវ បើកឱកាសឱ្យស្វែងយល់កាន់តែច្បាស់ពីប្រពៃណី របៀបរស់នៅ និងទឹកចិត្តរាក់ទាក់របស់ប្រជាជនខ្មែរ។'
+                : 'For Cambodian visitors, it is a heartwarming gathering place celebrating tastes from across the Kingdom. For international guests, dining, cultural encounters, and welcoming hospitality provide authentic insights into Khmer customs, heritage, and genuine warmth.' }}
+            </p>
+          </div>
+        </section>
+
+        <!-- 5. Key Highlights Grid -->
+        <section class="section-block">
+          <div class="section-title-wrap">
+            <h3 class="section-title">
+              <Sparkles size="18" class="sec-icon" />
               <span>{{ lang === 'km' ? 'គោលបំណង និងលក្ខណៈពិសេស' : 'Core Highlights & Offerings' }}</span>
             </h3>
           </div>
@@ -93,7 +120,7 @@
           </div>
         </section>
 
-        <!-- 5. Photo Gallery (All Images from folder 'korsala' strictly preserved) -->
+        <!-- 6. Photo Gallery (All Images from folder 'korsala' strictly preserved) -->
         <section class="section-block">
           <div class="section-title-wrap">
             <h3 class="section-title">
@@ -135,28 +162,28 @@
           </div>
         </section>
 
-        <!-- 6. Dining Experiences Details -->
+        <!-- 7. Dining Experiences Details -->
         <section class="section-block">
           <div class="section-title-wrap">
             <h3 class="section-title">
               <Utensils size="18" class="sec-icon" />
-              <span>{{ lang === 'km' ? 'ស្វែងយល់ពីបទពិសោធន៍ម្ហូបអាហារ' : 'Discover Our Dining Experiences' }}</span>
+              <span>{{ lang === 'km' ? 'បទពិសោធន៍ម្ហូបអាហារ' : 'Discover Our Dining Experiences' }}</span>
             </h3>
           </div>
           <p class="section-intro-text">
             {{ lang === 'km'
-              ? 'មិនថាលោកអ្នកចូលចិត្តអាហារសម្រន់រហ័ស ការជួបជុំញ៉ាំអាហារជុំគ្រួសារ ឬការទទួលទានអាហារបែបប្រណីតសម្រាប់ឱកាសពិសេសនោះទេ កោះស្លាកែត ស្ទូឌីយោ មានជម្រើសចម្រុះស្របតាមគ្រប់ចំណង់ចំណូលចិត្ត៖'
+              ? 'ចាប់ពីអាហារសម្រន់ និងមុខម្ហូបសម្រាប់ជួបជុំគ្រួសារ រហូតដល់ការទទួលទានអាហារបែបប្រណីត កោះស្លាកែត ស្ទូឌីយោ ផ្ដល់ជូនជម្រើសរសជាតិ និងបរិយាកាសសមស្របសម្រាប់ឱកាសផ្សេងៗ។ ភោជនីយដ្ឋាន និងកន្លែងទទួលទាននីមួយៗមានលក្ខណៈពិសេសរៀងៗខ្លួន ដែលអញ្ជើញលោកអ្នកឱ្យស្វែងរកបទពិសោធន៍ថ្មីៗរាល់ពេលមកទស្សនា៖'
               : 'Whether you prefer a casual bite, a shared family feast, or a refined meal for a special occasion, discover dining options suited to different tastes and gatherings:' }}
           </p>
 
           <div class="venues-cards-grid">
             <!-- 1. Kampingpouy Krom -->
             <div class="venue-tile">
-              <div class="venue-tile-badge">{{ lang === 'km' ? 'រានហាលបណ្តែតទឹក' : 'Floating Hut' }}</div>
-              <h4 class="venue-tile-title">{{ lang === 'km' ? 'កំពីងពួយក្រោម (Kampingpouy Krom)' : 'Kampingpouy Krom Floating Huts' }}</h4>
+              <div class="venue-tile-badge">{{ lang === 'km' ? 'កញ្ចុះបណ្ដែតទឹក' : 'Floating Hut' }}</div>
+              <h4 class="venue-tile-title">{{ lang === 'km' ? 'ភោជនីយដ្ឋានកំពីងពួយ' : 'Kampingpouy Krom Floating Huts' }}</h4>
               <p class="venue-tile-desc">
                 {{ lang === 'km' 
-                  ? 'រីករាយជាមួយអាហារឆ្ងាញ់ៗនៅលើរានហាលបណ្តែតទឹក និងគេងលំហែកាយលើអង្រឹងខ្មែរប្រពៃណី។ ស័ក្តិសមបំផុតសម្រាប់គូស្នេហ៍ គ្រួសារ និងការជួបជុំគ្នាជជែកកម្សាន្តក្បែរធម្មជាតិ។' 
+                  ? 'រីករាយជាមួយម្ហូបខ្មែររសជាតិដើម និងមុខម្ហូបសម្រាប់ទទួលទានរួមគ្នានៅកញ្ចុះបណ្ដែតទឹក ក្នុងបរិយាកាសស្រស់ស្រាយ និងជិតស្និទ្ធនឹងធម្មជាតិ។ បន្ទាប់ពីទទួលទានអាហារ លោកអ្នកអាចសម្រាកលើអង្រឹងខ្មែរ គយគន់ទេសភាពជុំវិញ និងបន្តពេលវេលាដ៏កក់ក្ដៅជាមួយគូស្វាមីភរិយា ក្រុមគ្រួសារ ឬមិត្តភក្ដិ។' 
                   : 'Settle into a floating hut for an unhurried meal, then unwind in a traditional Khmer hammock. Ideal for couples, families, and groups seeking good food and conversation close to nature.' }}
               </p>
               <router-link to="/facilities/restaurant-cafe/komping-pouy-krom" class="venue-link-btn">
@@ -168,10 +195,10 @@
             <!-- 2. Bokleak Food Court -->
             <div class="venue-tile">
               <div class="venue-tile-badge">{{ lang === 'km' ? 'អាហារដ្ឋានខ្មែរ' : 'Food Court' }}</div>
-              <h4 class="venue-tile-title">{{ lang === 'km' ? 'ទីលានបុកល័ក្ខ (Bokleak Khmer Food Court)' : 'Bokleak Khmer Food Court' }}</h4>
+              <h4 class="venue-tile-title">{{ lang === 'km' ? 'ទីលានបុកល័ក្ខ' : 'Bokleak Khmer Food Court' }}</h4>
               <p class="venue-tile-desc">
                 {{ lang === 'km' 
-                  ? 'ជម្រើសម្ហូប និងអាហារសម្រន់រហ័សទាន់ចិត្តជាច្រើនមុខ ក្នុងបរិយាកាសបើកចំហររួសរាយរាក់ទាក់ ផ្តល់ភាពងាយស្រួលដល់ក្រុមគ្រួសារក្នុងការជ្រើសរើសម្ហូបជាច្រើនមុខរួមគ្នា។' 
+                  ? 'ស្វែងរកមុខម្ហូបបែបខ្មែរចម្រុះ ទាំងអាហាររហ័ស និងអាហារសម្រន់ ដែលរៀបចំចម្អិនថ្មីៗដោយផ្ទាល់ដៃ ក្នុងបរិយាកាសសាមញ្ញ និងរួសរាយរាក់ទាក់។ ជម្រើសដ៏សម្បូរបែបអនុញ្ញាតឱ្យភ្ញៀវម្នាក់ៗជ្រើសរើសតាមចំណង់ចំណូលចិត្ត ខណៈរីករាយនឹងការជួបជុំ ឬឈប់សម្រាកបន្តិចនៅចន្លោះសកម្មភាពកម្សាន្ត។' 
                   : 'Discover a variety of convenient food choices in a casual, sociable setting, giving families and groups the flexibility to enjoy different dishes together.' }}
               </p>
               <router-link to="/facilities/restaurant-cafe/tilean-bokleak" class="venue-link-btn">
@@ -183,10 +210,10 @@
             <!-- 3. Lotus Pond -->
             <div class="venue-tile">
               <div class="venue-tile-badge">{{ lang === 'km' ? 'ភោជនីយដ្ឋានប្រណីត' : 'Fine Dining' }}</div>
-              <h4 class="venue-tile-title">{{ lang === 'km' ? 'ភោជនីយដ្ឋានស្រះឈូក (Lotus Pond)' : 'The Lotus Pond Fine Dining' }}</h4>
+              <h4 class="venue-tile-title">{{ lang === 'km' ? 'ភោជនីយដ្ឋានស្រះឈូក' : 'The Lotus Pond Fine Dining' }}</h4>
               <p class="venue-tile-desc">
                 {{ lang === 'km' 
-                  ? 'អបអរឱកាសពិសេសជាមួយនឹងបទពិសោធន៍ទទួលទានអាហារដ៏ប្រណីត បង្ហាញមុខម្ហូបយ៉ាងយកចិត្តទុកដាក់ និងសេវាកម្មរាក់ទាក់យកចិត្តទុកដាក់បំផុត។' 
+                  ? 'ទទួលបទពិសោធន៍អាហារបែបប្រណីត ជាមួយមុខម្ហូបដែលសម្រិតសម្រាំង និងរៀបចំយ៉ាងផ្ចិតផ្ចង់។ បរិយាកាសស្ងប់ស្ងាត់ រួមជាមួយសេវាកម្មប្រកបដោយការយកចិត្តទុកដាក់ បង្កើតឱកាសឱ្យលោកអ្នករីករាយនឹងរសជាតិអាហារ និងការជួបជុំដ៏ពិសេសយ៉ាងពេញលេញ។' 
                   : 'Mark a special occasion with a more refined dining experience, featuring thoughtfully presented dishes and attentive service amidst serene lotus views.' }}
               </p>
               <router-link to="/facilities/restaurant-cafe/lotus-pond" class="venue-link-btn">
@@ -195,13 +222,13 @@
               </router-link>
             </div>
 
-            <!-- 4. LERTEK Fusion (Komping Pouy Ler) -->
+            <!-- 4. LERTEK Fusion (Komping Pouy Ler / Floating Restaurant) -->
             <div class="venue-tile">
-              <div class="venue-tile-badge">{{ lang === 'km' ? 'ម្ហូបបែបច្នៃប្រឌិត' : 'Fusion Cuisine' }}</div>
-              <h4 class="venue-tile-title">{{ lang === 'km' ? 'កំពីងពួយលើ (LERTEK Fusion Restaurant)' : 'LERTEK Fusion & Set Menus' }}</h4>
+              <div class="venue-tile-badge">{{ lang === 'km' ? 'ភោជនីយដ្ឋានលើទឹក' : 'Fusion Cuisine' }}</div>
+              <h4 class="venue-tile-title">{{ lang === 'km' ? 'ភោជនីយដ្ឋានលើទឹក (ទសវត្សរ៍ ១៩៨០)' : 'LERTEK Fusion & Set Menus' }}</h4>
               <p class="venue-tile-desc">
                 {{ lang === 'km' 
-                  ? 'ស្វែងយល់ពីរស់ជាតិម្ហូបបែបច្នៃប្រឌិត Fusion ជាមួយនឹងជម្រើស Set Menu សម្រាប់គូស្វាមីភរិយា គ្រួសារ ការជួបជុំអាជីវកម្ម និងការប្រារព្ធពិធីឯកជន។' 
+                  ? 'រំលឹកអនុស្សាវរីយ៍នៃទសវត្សរ៍ឆ្នាំ ១៩៨០ តាមរយៈមុខម្ហូបដែលផ្សារភ្ជាប់រសជាតិដើមជាមួយបែបបទចម្អិន និងការរៀបចំអាហារនាសម័យនោះ។ ជម្រើសម៉ឺនុយជាឈុតផ្ដល់ភាពងាយស្រួលសម្រាប់ការទទួលទានជាគូ អាហារជុំគ្រួសារ ការជួបជុំអាជីវកម្ម និងពិធីឯកជននានា ក្នុងបរិយាកាសដែលនាំឱ្យនឹករលឹកដល់ថ្ងៃវេលាកន្លងមក។' 
                   : 'Explore flavours that bring together culinary influences, with set-menu options tailored for couples, families, business gatherings, and celebrations.' }}
               </p>
               <router-link to="/facilities/restaurant-cafe/komping-pouy-ler" class="venue-link-btn">
@@ -213,10 +240,10 @@
             <!-- 5. The Shore Café -->
             <div class="venue-tile">
               <div class="venue-tile-badge">{{ lang === 'km' ? 'ហាងកាហ្វេមាត់ទឹក' : 'Artisanal Café' }}</div>
-              <h4 class="venue-tile-title">{{ lang === 'km' ? 'ហាងកាហ្វេឌឺហ្សរ (The Shore Café)' : 'The Shore Café' }}</h4>
+              <h4 class="venue-tile-title">{{ lang === 'km' ? 'The Shore Café' : 'The Shore Café' }}</h4>
               <p class="venue-tile-desc">
                 {{ lang === 'km' 
-                  ? 'ឈប់សម្រាកពិសាកាហ្វេឈ្ងុយឆ្ងាញ់ ភេសជ្ជៈស្រស់ស្រាយ និងជជែកគ្នាក្នុងបរិយាកាសស្ងប់ស្ងាត់មាត់ទឹក ជាកន្លែងជួបជុំដ៏កក់ក្តៅរបស់មិត្តភក្តិ និងក្រុមការងារ។' 
+                  ? 'ចំណាយពេលសម្រាកជាមួយកាហ្វេ និងភេសជ្ជៈដែលលោកអ្នកចូលចិត្ត ក្នុងបរិយាកាសស្រស់ស្រាយ និងមានផាសុកភាព។ ទីនេះសមស្របសម្រាប់ការសន្ទនាជាមួយមិត្តភក្ដិ ការជួបមិត្តរួមការងារ ឬការឈប់សម្រាកក្នុងអំឡុងពេលដើរទស្សនា ខណៈកូនៗអាចរីករាយនឹងការលេងកម្សាន្តនៅក្បែរនោះ។' 
                   : 'Pause for artisanal coffee, refreshments, and inspiring conversation in a relaxed waterfront atmosphere—a pleasant stop during your visit.' }}
               </p>
               <router-link to="/facilities/restaurant-cafe/the-shore-cafe" class="venue-link-btn">
@@ -242,83 +269,119 @@
           </div>
         </section>
 
-        <!-- 7. Nature, Recreation & Cultural Discovery -->
+        <!-- 8. Nature, Recreation & Cultural Discovery -->
         <section class="section-block">
           <div class="section-title-wrap">
             <h3 class="section-title">
               <Trees size="18" class="sec-icon" />
-              <span>{{ lang === 'km' ? 'ធម្មជាតិ ការកម្សាន្ត និងការស្វែងយល់វប្បធម៌' : 'Nature, Recreation & Cultural Discovery' }}</span>
+              <span>{{ lang === 'km' ? 'ធម្មជាតិ វប្បធម៌ និងការកម្សាន្ត' : 'Nature, Recreation & Cultural Discovery' }}</span>
             </h3>
           </div>
+          <p class="section-intro-text">
+            {{ lang === 'km'
+              ? 'បន្ទាប់ពីរីករាយនឹងរសជាតិអាហារ សូមអញ្ជើញដើរលំហែ គយគន់ទេសភាពបៃតង និងស្វែងរកជ្រុងស្អាតៗសម្រាប់ផ្ដិតយករូបភាពទុកជាអនុស្សាវរីយ៍។ សកម្មភាពសម្រាប់ភ្ញៀវគ្រប់វ័យបន្ថែមភាពសម្បូរបែបដល់ដំណើរទស្សនា និងផ្ដល់ឱកាសឱ្យគ្រួសារ ឬក្រុមភ្ញៀវចំណាយពេលជាមួយគ្នាយ៉ាងរីករាយ៖'
+              : 'Beyond dining, explore our scenic grounds, serene water views, and enriching activities designed for visitors of all generations:' }}
+          </p>
 
           <div class="activity-row-cards">
+            <!-- 1. Max's Playground -->
             <div class="activity-card">
               <div class="act-badge">{{ lang === 'km' ? 'កុមារ និងគ្រួសារ' : 'For Kids' }}</div>
-              <h4>{{ lang === 'km' ? 'សួនកុមារ Max’s Playground' : 'Max’s Playground for Children' }}</h4>
-              <p>{{ lang === 'km' ? 'កន្លែងលេងកម្សាន្តសុវត្ថិភាពសម្រាប់កុមារ ជួយឱ្យកូនៗរីករាយក្នុងដំណើរកម្សាន្តគ្រួសារក្រោមបរិយាកាសធម្មជាតិ។' : 'Give younger visitors time to play safely and enjoy a delightful family outing in our dedicated children playground.' }}</p>
+              <h4>{{ lang === 'km' ? 'Max’s Playground សួនកម្សាន្តសម្រាប់កុមារ' : 'Max’s Playground for Children' }}</h4>
+              <p>{{ lang === 'km' ? 'សួនកម្សាន្តសម្រាប់កុមារតូចៗ ផ្ដល់កន្លែងឱ្យពួកគេរីករាយនឹងការលេងកម្សាន្ត និងបង្កើតអនុស្សាវរីយ៍នៃវ័យកុមារ។ សម្រាប់គ្រួសារដែលធ្វើដំណើរជាមួយកូនតូចៗ ទីនេះបន្ថែមភាពសប្បាយរីករាយដល់ដំណើរកម្សាន្ត និងពេលវេលាជួបជុំគ្រួសារ។' : 'Give younger visitors time to play safely and enjoy a delightful family outing in our dedicated children playground.' }}</p>
             </div>
 
+            <!-- 2. The Playhouse -->
             <div class="activity-card">
               <div class="act-badge">{{ lang === 'km' ? 'យុវវ័យ & មិត្តភក្តិ' : 'For Teens' }}</div>
-              <h4>{{ lang === 'km' ? 'The Playhouse សម្រាប់យុវវ័យ' : 'The Playhouse for Teenagers' }}</h4>
-              <p>{{ lang === 'km' ? 'កន្លែងកម្សាន្តរបស់យុវវ័យសម្រាប់ចំណាយពេលសប្បាយៗជាមួយមិត្តភក្តិ និងចែករំលែកបទពិសោធន៍ថ្មីៗ។' : 'The Playhouse gives teenagers a welcoming space to enjoy fun recreational games and socialize with friends.' }}</p>
+              <h4>{{ lang === 'km' ? 'The Playhouse កន្លែងកម្សាន្តសម្រាប់យុវវ័យ' : 'The Playhouse for Teenagers' }}</h4>
+              <p>{{ lang === 'km' ? 'ទីកន្លែងសម្រាប់យុវវ័យជួបជុំមិត្តភក្ដិ ចូលរួមសកម្មភាពកម្សាន្ត និងចំណាយពេលជាមួយគ្នាក្នុងបរិយាកាសរីករាយ។ បទពិសោធន៍រួមគ្នាទាំងនេះបន្ថែមពណ៌សម្បុរដល់ដំណើរទស្សនា និងបង្កើតអនុស្សាវរីយ៍នៃមិត្តភាព។' : 'The Playhouse gives teenagers a welcoming space to enjoy fun recreational games and socialize with friends.' }}</p>
             </div>
 
+            <!-- 3. Traditional Costume -->
             <div class="activity-card">
               <div class="act-badge">{{ lang === 'km' ? 'វប្បធម៌ខ្មែរ' : 'Culture' }}</div>
-              <h4>{{ lang === 'km' ? 'បទពិសោធន៍សម្លៀកបំពាក់បុរាណខ្មែរ' : 'Khmer Traditional Costume Experience' }}</h4>
-              <p>{{ lang === 'km' ? 'ស្វែងយល់ពីភាពស្រស់ស្អាតនៃសម្លៀកបំពាក់ប្រពៃណីខ្មែរ ដោយការស្លៀកពាក់ និងផ្តិតយករូបភាពអនុស្សាវរីយ៍ដ៏ល្អឯក។' : 'Discover the timeless beauty of Khmer traditional attire with costume fittings and memorable photo shoots around the grounds.' }}</p>
+              <h4>{{ lang === 'km' ? 'បទពិសោធន៍សម្លៀកបំពាក់ប្រពៃណីខ្មែរ' : 'Khmer Traditional Costume Experience' }}</h4>
+              <p>{{ lang === 'km' ? 'ស្វែងយល់ពីសោភ័ណភាពនៃសម្លៀកបំពាក់ប្រពៃណីខ្មែរ តាមរយៈការសាកល្បងស្លៀកពាក់ និងផ្ដិតយករូបភាពនៅទីតាំងផ្សេងៗក្នុងបរិវេណ។ បទពិសោធន៍នេះអនុញ្ញាតឱ្យលោកអ្នកផ្សារភ្ជាប់ខ្លួននឹងវប្បធម៌ខ្មែរ និងរក្សាទុកអនុស្សាវរីយ៍នៃដំណើរទស្សនាប្រកបដោយអត្ថន័យ។' : 'Discover the timeless beauty of Khmer traditional attire with costume fittings and memorable photo shoots around the grounds.' }}</p>
             </div>
 
+            <!-- 4. Cooking Demos -->
             <div class="activity-card">
               <div class="act-badge">{{ lang === 'km' ? 'សិល្បៈម្ហូប' : 'Culinary Arts' }}</div>
-              <h4>{{ lang === 'km' ? 'ការបង្ហាញការចម្អិនម្ហូបខ្មែរ' : 'Live Cooking Demonstrations' }}</h4>
-              <p>{{ lang === 'km' ? 'ស្វែងយល់ពីវប្បធម៌ម្ហូបអាហារខ្មែរ តាមរយៈការបង្ហាញគ្រឿងផ្សំ របៀបចម្អិន និងប្រវត្តិនៃមុខម្ហូបប្រពៃណីនីមួយៗ។' : 'Explore Khmer gastronomy through cooking demos introducing fresh local ingredients, preparation methods, and historical stories.' }}</p>
+              <h4>{{ lang === 'km' ? 'ការបង្ហាញរបៀបចម្អិនម្ហូបខ្មែរ' : 'Live Cooking Demonstrations' }}</h4>
+              <p>{{ lang === 'km' ? 'ស្វែងយល់ពីគ្រឿងផ្សំ វិធីរៀបចំ និងរឿងរ៉ាវនៅពីក្រោយមុខម្ហូបខ្មែរ តាមរយៈការបង្ហាញរបៀបចម្អិនដែលនាំលោកអ្នកឱ្យស្គាល់រសជាតិខ្មែរកាន់តែច្បាស់។ សកម្មភាពនេះអាចបញ្ចូលក្នុងកម្មវិធីទស្សនាជាក្រុម ឬដំណើរកម្សាន្តជុំគ្រួសារ ដើម្បីបន្ថែមបទពិសោធន៍សិក្សាស្វែងយល់ទៅក្នុងពេលវេលាកម្សាន្ត។' : 'Explore Khmer gastronomy through cooking demos introducing fresh local ingredients, preparation methods, and historical stories.' }}</p>
             </div>
 
+            <!-- 5. Storytelling & Kou PrenGPret Media -->
             <div class="activity-card full-width">
-              <div class="act-badge">{{ lang === 'km' ? 'មេឌា & ការនិទានរឿង' : 'Media & Storytelling' }}</div>
-              <h4>{{ lang === 'km' ? 'ផលិតកម្មមេឌា និងកម្មវិធី គូព្រេងព្រឹទ្ធ (Kou PrenGPret)' : 'Culture, Storytelling and Kou PrenGPret Media' }}</h4>
-              <p>{{ lang === 'km' ? 'កោះស្លាកែត ស្ទូឌីយោ ក៏ជាទីតាំងផលិតសកម្មភាពមេឌា និងការកម្សាន្ត រួមទាំងកម្មវិធី «គូព្រេងព្រឹទ្ធ» ដែលជាកម្មវិធីចែករំលែករឿងរ៉ាវពិតនៃជីវិតអាពាហ៍ពិពាហ៍ និងគ្រួសារដ៏មានអត្ថន័យ។' : 'Koh Slaket Studios is also home to media and creative entertainment productions, including "Kou PrenGPret," a flagship programme sharing real stories of marriage, resilient couples, and harmonious family life.' }}</p>
+              <div class="act-badge">{{ lang === 'km' ? 'ការនិទានរឿង & ការច្នៃប្រឌិត' : 'Media & Storytelling' }}</div>
+              <h4>{{ lang === 'km' ? 'ការនិទានរឿង និងការច្នៃប្រឌិត (កម្មវិធី «គូព្រេងព្រឹទ្ធ»)' : 'Culture, Storytelling and Kou PrenGPret Media' }}</h4>
+              <p>{{ lang === 'km' ? 'ក្រៅពីបទពិសោធន៍ទេសចរណ៍ និងអាហារ កោះស្លាកែត ស្ទូឌីយោ ក៏ជាទីតាំងសម្រាប់ការផលិតមាតិកា និងកម្មវិធីកម្សាន្តផងដែរ។ ក្នុងនោះមានកម្មវិធី «គូព្រេងព្រឹទ្ធ» ដែលចែករំលែករឿងរ៉ាវពិតនៃជីវិតអាពាហ៍ពិពាហ៍ និងគ្រួសារ ដោយនាំយកបទពិសោធន៍ជីវិតមកបង្ហាញតាមរយៈការនិទានរឿងប្រកបដោយអត្ថន័យ។' : 'Koh Slaket Studios is also home to media and creative entertainment productions, including "Kou PrenGPret," a flagship programme sharing real stories of marriage, resilient couples, and harmonious family life.' }}</p>
+            </div>
+
+            <!-- 6. Couple and Family Retreats -->
+            <div class="activity-card full-width">
+              <div class="act-badge">{{ lang === 'km' ? 'លំហែកាយ & គ្រួសារ' : 'Retreats' }}</div>
+              <h4>{{ lang === 'km' ? 'ការសម្រាកលំហែសម្រាប់គូស្វាមីភរិយា និងគ្រួសារ' : 'Couple & Family Wellness Retreats' }}</h4>
+              <p>{{ lang === 'km' ? 'ផ្ដល់ពេលវេលាដ៏មានតម្លៃឱ្យគ្នា តាមរយៈកម្មវិធីសម្រាកលំហែដែលអាចរួមបញ្ចូលអាហារ សកម្មភាពក្នុងធម្មជាតិ និងបទពិសោធន៍វប្បធម៌។ ក្រុមការងារអាចជួយណែនាំ និងរៀបចំកម្មវិធីឱ្យស្របតាមចំណង់ចំណូលចិត្ត និងគោលបំណងរបស់លោកអ្នក ដើម្បីឱ្យពេលវេលារួមគ្នាកាន់តែមានន័យ និងគួរឱ្យចងចាំ។' : 'Step away from everyday stress and build meaningful bonds with tailored retreats, dining, and shared activities.' }}</p>
             </div>
           </div>
         </section>
 
-        <!-- 8. Celebrate, Meet & Create -->
+        <!-- 9. Celebrate, Meet & Create -->
         <section class="section-block">
           <div class="section-title-wrap">
             <h3 class="section-title">
               <Calendar size="18" class="sec-icon" />
-              <span>{{ lang === 'km' ? 'ការប្រារព្ធពិធី ការជួបជុំ និងការច្នៃប្រឌិត' : 'Celebrate, Meet and Create' }}</span>
+              <span>{{ lang === 'km' ? 'ពិធី កិច្ចប្រជុំ និងការផលិតមាតិកា' : 'Celebrate, Meet and Create' }}</span>
             </h3>
           </div>
+          <p class="section-intro-text">
+            {{ lang === 'km'
+              ? 'ជាមួយជម្រើសទីតាំង និងបរិយាកាសចម្រុះ កោះស្លាកែត ស្ទូឌីយោ ផ្ដល់ជូនទីតាំង និងសេវាកម្មសម្រាប់ពិធីឯកជន កម្មវិធីក្រុមហ៊ុន ដំណើរទស្សនាជាក្រុម និងគម្រោងច្នៃប្រឌិត។ លោកអ្នកអាចភ្ជាប់កម្មវិធីរបស់ខ្លួនជាមួយបទពិសោធន៍អាហារ វប្បធម៌ និងការកម្សាន្ត ដើម្បីបង្កើតការជួបជុំដែលមានលក្ខណៈពិសេសផ្ទាល់ខ្លួន៖'
+              : 'With versatile event spaces and scenic grounds, host private functions, corporate retreats, and bespoke productions in a serene waterside sanctuary:' }}
+          </p>
+
           <div class="events-features-grid">
+            <!-- Weddings -->
             <div class="event-feature-item">
-              <h4>{{ lang === 'km' ? 'ពិធីមង្គលការ និងការអបអរសាទរ' : 'Weddings & Celebrations' }}</h4>
-              <p>{{ lang === 'km' ? 'រៀបចំពិធីមង្គលការខ្នាតតូចបែបកក់ក្តៅ ពិធីតាមប្រពៃណីខ្មែរ ការជួបជុំខួបអាពាហ៍ពិពាហ៍ និងពិធីជប់លៀងឯកជន។' : 'Intimate weddings, authentic Khmer ceremonies, evening receptions, anniversaries, and exclusive private celebrations.' }}</p>
+              <h4>{{ lang === 'km' ? 'កញ្ចប់អាពាហ៍ពិពាហ៍ «គូព្រេងព្រឹទ្ធ» មង្គលការប្រកបដោយសុភមង្គល និងសុខដុមរមនា' : 'Weddings & Celebrations' }}</h4>
+              <p>{{ lang === 'km' ? 'ប្រារព្ធការចាប់ផ្ដើមជីវិតគូ និងឱកាសដ៏មានតម្លៃរបស់លោកអ្នក តាមរយៈការរៀបចំអាពាហ៍ពិពាហ៍ខ្នាតតូច ពិធីមង្គលការប្រពៃណីខ្មែរ ពិធីទទួលភ្ញៀវ ខួបអាពាហ៍ពិពាហ៍ និងកម្មវិធីជប់លៀងឯកជន។ បរិយាកាសដែលសមស្របនឹងឱកាសនីមួយៗ នឹងបំពេញភាពកក់ក្ដៅដល់ការជួបជុំ និងធ្វើឱ្យថ្ងៃពិសេសរបស់លោកអ្នកកាន់តែគួរឱ្យចងចាំ។' : 'Intimate weddings, authentic Khmer ceremonies, evening receptions, anniversaries, and exclusive private celebrations.' }}</p>
             </div>
+
+            <!-- Corporate Meetings -->
             <div class="event-feature-item">
-              <h4>{{ lang === 'km' ? 'កិច្ចប្រជុំ និងសិក្ខាសាលាក្រុមហ៊ុន' : 'Off-site Meetings & Corporate Gatherings' }}</h4>
-              <p>{{ lang === 'km' ? 'កិច្ចប្រជុំយុទ្ធសាស្ត្រ សិក្ខាសាលា ការបណ្តុះបណ្តាល Team-building និងដំណើរកម្សាន្តបុគ្គលិក អមដោយអាហារឆ្ងាញ់ៗ។' : 'Executive meetings, strategic planning sessions, workshops, team-building activities, and staff retreats with curated catering.' }}</p>
+              <h4>{{ lang === 'km' ? 'កិច្ចប្រជុំក្រៅការិយាល័យ និងការជួបជុំក្រុមហ៊ុន' : 'Off-site Meetings & Corporate Gatherings' }}</h4>
+              <p>{{ lang === 'km' ? 'ផ្លាស់ប្ដូរបរិយាកាសពីការិយាល័យ មករៀបចំកិច្ចប្រជុំផែនការ សិក្ខាសាលា សកម្មភាពពង្រឹងសាមគ្គីភាពក្រុម និងដំណើរកម្សាន្តក្រុមហ៊ុន នៅក្នុងបរិយាកាសធម្មជាតិ។ កម្មវិធីទាំងនេះអាចភ្ជាប់ជាមួយជម្រើសអាហារ និងការកម្សាន្ត ដើម្បីបង្កើតតុល្យភាពរវាងការងារ ការសម្រាក និងការពង្រឹងទំនាក់ទំនងក្នុងក្រុម។' : 'Executive meetings, strategic planning sessions, workshops, team-building activities, and staff retreats with curated catering.' }}</p>
             </div>
+
+            <!-- Group Itineraries -->
             <div class="event-feature-item">
-              <h4>{{ lang === 'km' ? 'ដំណើរទស្សនកិច្ចជាក្រុម & កម្មវិធី Retreat' : 'Group Visits & Tailored Retreats' }}</h4>
-              <p>{{ lang === 'km' ? 'កម្មវិធីរៀបចំពិសេសសម្រាប់ក្រុមគ្រួសារ និងភ្ញៀវទេសចរ រួមបញ្ចូលទាំងអាហារ ការបង្ហាញចម្អិនម្ហូប និងការកម្សាន្ត។' : 'Customized itineraries combining dining, cooking demonstrations, cultural experiences, and wellness activities.' }}</p>
+              <h4>{{ lang === 'km' ? 'ដំណើរទស្សនាជាក្រុម និងកម្មវិធីតាមតម្រូវការ' : 'Group Visits & Tailored Retreats' }}</h4>
+              <p>{{ lang === 'km' ? 'រៀបចំដំណើរទស្សនាដែលឆ្លើយតបនឹងចំណាប់អារម្មណ៍របស់ក្រុមភ្ញៀវ ដោយរួមបញ្ចូលការទទួលទានអាហារ ការទស្សនាការបង្ហាញរបៀបចម្អិនម្ហូប បទពិសោធន៍វប្បធម៌ និងសកម្មភាពកម្សាន្ត។ ការភ្ជាប់សកម្មភាពទាំងនេះជាកម្មវិធីតែមួយ ជួយឱ្យក្រុមភ្ញៀវទទួលបានបទពិសោធន៍សម្បូរបែប និងចំណាយពេលរួមគ្នាយ៉ាងរីករាយ។' : 'Customized itineraries combining dining, cooking demonstrations, cultural experiences, and wellness activities.' }}</p>
             </div>
+
+            <!-- Filming & Photography -->
             <div class="event-feature-item">
-              <h4>{{ lang === 'km' ? 'ការថតរូប និងផលិតវីដេអូ' : 'Photography & Filming Productions' }}</h4>
-              <p>{{ lang === 'km' ? 'ទីតាំងដ៏ស័ក្តិសមសម្រាប់ថតរូប Pre-wedding ថតរូបបញ្ឈរ ស្ប៉តពាណិជ្ជកម្ម វីដេអូចម្រៀង និងមាតិកាផ្សព្វផ្សាយ។' : 'Prime scenic backdrop for pre-wedding photo sessions, portraits, commercial shoots, music videos, and cinematic content.' }}</p>
+              <h4>{{ lang === 'km' ? 'ការថតរូប និងវីដេអូ' : 'Photography & Filming Productions' }}</h4>
+              <p>{{ lang === 'km' ? 'ជ្រើសរើសទីតាំង និងទេសភាពដែលសមស្របនឹងគំនិតច្នៃប្រឌិតរបស់លោកអ្នក សម្រាប់ការថតរូបមុនអាពាហ៍ពិពាហ៍ រូបបុគ្គល ការថតពាណិជ្ជកម្ម វីដេអូចម្រៀង និងមាតិកាផ្សេងៗ។ បរិយាកាសធម្មជាតិ និងការរៀបចំបែបវប្បធម៌ខ្មែរផ្ដល់ជាជម្រើសសម្រាប់បង្កើតស្នាដៃដែលមានអត្តសញ្ញាណ និងអារម្មណ៍ផ្ទាល់ខ្លួន។' : 'Prime scenic backdrop for pre-wedding photo sessions, portraits, commercial shoots, music videos, and cinematic content.' }}</p>
+            </div>
+
+            <!-- Reservations & Coordination -->
+            <div class="event-feature-item full-width-feature">
+              <h4>{{ lang === 'km' ? 'ការរៀបចំ និងការកក់ទុកជាមុន' : 'Coordination & Advance Bookings' }}</h4>
+              <p>{{ lang === 'km' ? 'ដើម្បីឱ្យកម្មវិធីប្រព្រឹត្តទៅដោយរលូន ក្រុមការងារអាចជួយណែនាំការជ្រើសរើសទីតាំង ម៉ឺនុយ និងសកម្មភាព ឱ្យស្របតាមចំនួនភ្ញៀវ ប្រភេទកម្មវិធី និងតម្រូវការរបស់លោកអ្នក។ សូមទាក់ទងកក់ទុកជាមុនសម្រាប់ពិធីឯកជន កម្មវិធីសម្រាកលំហែ សកម្មភាពជាក្រុម និងការថតរូប ឬវីដេអូប្រកបដោយវិជ្ជាជីវៈ។' : 'To ensure your event runs smoothly, our team is pleased to guide you on venue selection, menus, and activities suited to your group size and schedule. Advance reservations are recommended for private gatherings, retreats, and filming.' }}</p>
             </div>
           </div>
         </section>
 
-        <!-- 9. Plan Your Visit & Contact Card -->
+        <!-- 10. Plan Your Visit & Contact Card -->
         <section class="plan-visit-card">
           <div class="visit-card-header">
             <MapPin size="20" class="visit-ico" />
             <div>
-              <h3>{{ lang === 'km' ? 'ផែនការធ្វើដំណើរ និងការទាក់ទង' : 'Plan Your Visit & Contact Koh Slaket Studios' }}</h3>
-              <p>{{ lang === 'km' ? 'រៀបចំការធ្វើដំណើររបស់លោកអ្នកមកកាន់ កោះស្លាកែត ស្ទូឌីយោ' : 'Everything you need to arrange your upcoming visit or event' }}</p>
+              <h3>{{ lang === 'km' ? 'រៀបចំដំណើរទស្សនារបស់លោកអ្នក' : 'Plan Your Visit & Contact Koh Slaket Studios' }}</h3>
+              <p>{{ lang === 'km' ? 'ព័ត៌មានមុនធ្វើដំណើរ និងការទំនាក់ទំនងមកកាន់ កោះស្លាកែត ស្ទូឌីយោ' : 'Everything you need to arrange your upcoming visit or event' }}</p>
             </div>
           </div>
 
@@ -327,8 +390,13 @@
               <h5>{{ lang === 'km' ? 'ទីតាំងភូមិសាស្ត្រ' : 'Location & Address' }}</h5>
               <p class="address-text">
                 {{ lang === 'km' 
-                  ? 'កោះស្លាកែត ស្ទូឌីយោ ផ្លូវជាតិលេខ១ ភូមិដីឥដ្ឋកោះផុស ឃុំដីឥដ្ឋ ស្រុកកៀនស្វាយ ខេត្តកណ្តាល ព្រះរាជាណាចក្រកម្ពុជា។' 
+                  ? 'កោះស្លាកែត ស្ទូឌីយោ ស្ថិតនៅតាមបណ្ដោយផ្លូវជាតិលេខ ១ ភូមិដីឥដ្ឋកោះផុស ឃុំដីឥដ្ឋ ស្រុកកៀនស្វាយ ខេត្តកណ្ដាល ព្រះរាជាណាចក្រកម្ពុជា។ ទីតាំងនេះផ្ដល់ភាពងាយស្រួលសម្រាប់លោកអ្នកដែលចង់ចាកចេញពីភាពមមាញឹកក្នុងទីក្រុង មករីករាយនឹងអាហារ វប្បធម៌ និងធម្មជាតិ។' 
                   : 'Koh Slaket Studios, National Road 1, Phum Dey Eth Koh Phos, Khum Dey Eth, Kien Svay District, Kandal Province, Cambodia.' }}
+              </p>
+              <p class="info-guide-text">
+                {{ lang === 'km'
+                  ? 'លោកអ្នកអាចអញ្ជើញមកទទួលទានអាហារ និងសម្រាកលំហែកាយ ឬរៀបចំពេលវេលាបន្ថែមសម្រាប់ដើរទស្សនា និងចូលរួមសកម្មភាពផ្សេងៗ។ សម្រាប់ការទស្សនាជាក្រុម ឬកម្មវិធីពិសេស សូមទាក់ទងក្រុមការងារជាមុន ដើម្បីទទួលបានការណែនាំ និងរៀបចំដំណើរទស្សនាឱ្យសមស្របនឹងបំណងរបស់លោកអ្នក។'
+                  : 'Guests are welcome for casual dining, leisure walks, and family visits. For organized group visits, private dining, or specialized itineraries, contacting the team in advance is recommended.' }}
               </p>
               <div class="info-item">
                 <Clock size="14" />
@@ -340,15 +408,15 @@
               <h5>{{ lang === 'km' ? 'ព័ត៌មានទំនាក់ទំនង និងការកក់' : 'Reservations & Direct Inquiries' }}</h5>
               <p class="contact-line">
                 <Phone size="14" />
-                <span><strong>Phone / Telegram / WhatsApp:</strong> +855 16 818 424 / +855 96 8888 811</span>
+                <span><strong>{{ lang === 'km' ? 'ទូរស័ព្ទ / Telegram / WhatsApp:' : 'Phone / Telegram / WhatsApp:' }}</strong> +855 16 818 424 / +855 96 8888 811</span>
               </p>
               <p class="contact-line">
                 <Mail size="14" />
-                <span><strong>Email:</strong> inquiry@kohslaketstudios.com</span>
+                <span><strong>{{ lang === 'km' ? 'អ៊ីមែល៖' : 'Email:' }}</strong> inquiry@kohslaketstudios.com</span>
               </p>
               <p class="contact-line">
                 <Globe size="14" />
-                <span><strong>Website:</strong> www.kohslaketstudios.com</span>
+                <span><strong>{{ lang === 'km' ? 'គេហទំព័រ៖' : 'Website:' }}</strong> www.kohslaketstudios.com</span>
               </p>
             </div>
           </div>
@@ -360,7 +428,7 @@
               @click="openInquiryModal({ title: 'Koh Slaket Studios - កោះស្លាកែត ស្ទូឌីយោ', type: 'general' })"
             >
               <Send size="15" />
-              <span>{{ lang === 'km' ? 'ទាក់ទងកក់តុ ឬសាកសួរព័ត៌មានព្រឹត្តិការណ៍ឥឡូវនេះ' : 'Reserve a Table or Enquire About Events' }}</span>
+              <span>{{ lang === 'km' ? 'ទាក់ទងកក់ទុកជាមុន ឬសាកសួរព័ត៌មានឥឡូវនេះ' : 'Reserve a Table or Enquire About Events' }}</span>
             </button>
           </div>
         </section>
@@ -485,6 +553,10 @@ onUnmounted(() => {
   text-decoration: none;
 }
 
+.breadcrumb-trail a:hover {
+  text-decoration: underline;
+}
+
 .crumb-sep {
   color: #cbd5e1;
 }
@@ -504,13 +576,12 @@ onUnmounted(() => {
   gap: 6px;
   background: #f0f7ff;
   color: var(--primary-blue);
-  border: none;
-  padding: 3px 10px;
+  padding: 4px 12px;
   border-radius: 4px;
   font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.5px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .facility-title {
@@ -518,14 +589,14 @@ onUnmounted(() => {
   font-size: 1.45rem;
   font-weight: 700;
   color: var(--primary-blue);
-  margin: 0 0 6px 0;
-  line-height: 1.35;
+  margin: 0 0 8px 0;
+  line-height: 1.4;
 }
 
 .facility-subtitle {
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   color: #64748b;
-  margin: 0 0 14px 0;
+  margin: 0 0 16px 0;
   line-height: 1.5;
 }
 
@@ -533,72 +604,92 @@ onUnmounted(() => {
   height: 2px;
   background: linear-gradient(90deg, #d4af37 0%, rgba(212, 175, 55, 0.25) 75%, transparent 100%);
   width: 100%;
-  margin-bottom: 24px;
 }
 
-/* Overview Intro Card */
+/* 3. Overview Intro Banner */
 .overview-intro-card {
-  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-  border: none;
-  border-radius: 16px;
-  padding: 26px 30px;
-  margin-bottom: 32px;
+  background: linear-gradient(135deg, #093c66 0%, #032038 100%);
+  border-radius: 14px;
+  padding: 26px 28px;
+  color: #ffffff;
+  margin-bottom: 30px;
+  border-left: 5px solid var(--accent-gold);
+  box-shadow: 0 6px 20px rgba(9, 60, 102, 0.15);
 }
 
 .intro-tag {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(212, 175, 55, 0.15);
-  color: #855d08;
+  background: rgba(212, 175, 55, 0.2);
+  color: #f7d779;
+  border: 1px solid rgba(212, 175, 55, 0.4);
   padding: 4px 12px;
-  border-radius: 20px;
-  font-size: 0.78rem;
+  border-radius: 9999px;
+  font-size: 0.74rem;
   font-weight: 700;
   margin-bottom: 12px;
-  border: none;
 }
 
 .intro-headline {
   font-family: var(--font-khmer-title);
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--primary-blue);
+  color: #ffffff;
   margin: 0 0 12px 0;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .intro-desc {
-  font-size: 0.95rem;
-  color: #334155;
-  line-height: 1.7;
-  margin: 0 0 10px 0;
+  font-size: 0.94rem;
+  line-height: 1.8;
+  color: #f1f5f9;
+  margin: 0 0 12px 0;
 }
 
 .intro-highlights-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 16px;
+  gap: 10px;
+  margin-top: 18px;
 }
 
-.intro-highlights-chips .chip {
+.chip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #ffffff;
-  border: none;
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-size: 0.8rem;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 5px 12px;
+  border-radius: 9999px;
+  font-size: 0.78rem;
   font-weight: 600;
-  color: var(--primary-dark);
-  box-shadow: 0 1px 4px rgba(0, 45, 92, 0.05);
+  color: #e2e8f0;
 }
 
-/* Section Blocks */
+/* 4. Flavour Identity Block */
+.flavour-identity-block {
+  margin-bottom: 30px;
+}
+
+.flavour-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid var(--primary-blue);
+  border-radius: 10px;
+  padding: 18px 22px;
+}
+
+.flavour-text {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* 5. Section Blocks */
 .section-block {
-  margin-bottom: 38px;
+  margin-bottom: 34px;
 }
 
 .section-title-wrap {
@@ -606,12 +697,10 @@ onUnmounted(() => {
   align-items: center;
   justify-content: space-between;
   margin-bottom: 16px;
-  border-bottom: 1.5px solid #f1f5f9;
-  padding-bottom: 10px;
 }
 
 .section-title {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 8px;
   font-family: var(--font-khmer-title);
@@ -621,24 +710,24 @@ onUnmounted(() => {
   margin: 0;
 }
 
-.section-title .sec-icon {
+.sec-icon {
   color: var(--accent-gold);
 }
 
-.gallery-counter-label {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: #64748b;
-  background: #f1f5f9;
-  padding: 3px 10px;
-  border-radius: 12px;
+.section-intro-text {
+  font-size: 0.94rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  margin: 0 0 18px 0;
 }
 
-.section-intro-text {
-  font-size: 0.93rem;
-  color: #475569;
-  line-height: 1.6;
-  margin: 0 0 18px 0;
+.gallery-counter-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 3px 9px;
+  border-radius: 9999px;
 }
 
 /* Highlights Grid */
@@ -649,34 +738,35 @@ onUnmounted(() => {
 }
 
 .highlight-box {
+  padding: 20px;
   background: #f8fafc;
-  border: 1px solid #e2e8f0;
   border-radius: 12px;
-  padding: 18px 20px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  border: 1px solid #edf2f7;
+  transition: all var(--transition-fast);
 }
 
 .highlight-box:hover {
+  background: #edf5fe;
   transform: translateY(-2px);
-  border-color: #93c5fd;
-  box-shadow: 0 6px 18px rgba(0, 45, 92, 0.06);
+  box-shadow: 0 6px 18px rgba(8, 59, 102, 0.08);
+  border-color: #d0e3f8;
 }
 
 .hl-icon-wrap {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  background: #e0f2fe;
-  color: var(--primary-blue);
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: #e0edfa;
   display: flex;
   align-items: center;
   justify-content: center;
+  color: var(--primary-blue);
   margin-bottom: 12px;
 }
 
 .highlight-box h4 {
   font-family: var(--font-khmer-title);
-  font-size: 1rem;
+  font-size: 1.02rem;
   font-weight: 700;
   color: var(--primary-blue);
   margin: 0 0 6px 0;
@@ -684,44 +774,100 @@ onUnmounted(() => {
 
 .highlight-box p {
   font-size: 0.88rem;
-  color: #64748b;
-  line-height: 1.55;
+  color: var(--text-secondary);
+  line-height: 1.6;
   margin: 0;
 }
 
-/* Venues Cards Grid */
+/* Photo Gallery */
+.gallery-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.gallery-photo-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f8fafc;
+  box-shadow: 0 2px 10px rgba(0, 45, 92, 0.06);
+}
+
+.photo-frame {
+  position: relative;
+  width: 100%;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.gallery-photo-img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.photo-frame:hover .gallery-photo-img {
+  transform: scale(1.02);
+}
+
+.photo-hover-pill {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(3, 32, 56, 0.85);
+  color: #ffffff;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all var(--transition-fast);
+}
+
+.photo-frame:hover .photo-hover-pill {
+  background: var(--primary-blue);
+  transform: translateY(-2px);
+}
+
+/* Dining Grid */
 .venues-cards-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
+  gap: 16px;
 }
 
 .venue-tile {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
   padding: 20px;
-  position: relative;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
   display: flex;
   flex-direction: column;
-  transition: all 0.25s ease;
+  transition: all var(--transition-fast);
 }
 
 .venue-tile:hover {
-  border-color: #3b82f6;
-  box-shadow: 0 8px 22px rgba(8, 59, 102, 0.08);
+  border-color: #cbd5e1;
+  box-shadow: 0 6px 18px rgba(8, 59, 102, 0.08);
+  transform: translateY(-2px);
 }
 
 .venue-tile-badge {
-  align-self: flex-start;
-  background: #eef2ff;
-  color: #4338ca;
   font-size: 0.72rem;
   font-weight: 700;
+  color: var(--primary-blue);
+  background: #f0f7ff;
   padding: 3px 10px;
-  border-radius: 20px;
+  border-radius: 4px;
+  display: inline-block;
+  align-self: flex-start;
   margin-bottom: 10px;
-  letter-spacing: 0.4px;
 }
 
 .venue-tile-title {
@@ -730,34 +876,33 @@ onUnmounted(() => {
   font-weight: 700;
   color: var(--primary-blue);
   margin: 0 0 8px 0;
-  line-height: 1.35;
 }
 
 .venue-tile-desc {
   font-size: 0.88rem;
-  color: #64748b;
-  line-height: 1.6;
-  margin: 0 0 16px 0;
-  flex-grow: 1;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin: 0 0 14px 0;
+  flex: 1;
 }
 
 .venue-link-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.82rem;
-  font-weight: 700;
   color: var(--primary-blue);
+  font-weight: 700;
+  font-size: 0.82rem;
   text-decoration: none;
-  transition: color 0.2s ease, transform 0.2s ease;
+  align-self: flex-start;
+  transition: color var(--transition-fast);
 }
 
 .venue-link-btn:hover {
   color: var(--accent-red);
-  transform: translateX(3px);
 }
 
-/* Activity Row Cards */
+/* Activities Grid */
 .activity-row-cards {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -765,32 +910,30 @@ onUnmounted(() => {
 }
 
 .activity-card {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
   padding: 18px 20px;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 1px solid #edf2f7;
+  display: flex;
+  flex-direction: column;
 }
 
 .activity-card.full-width {
-  grid-column: span 2;
-  background: linear-gradient(135deg, #f0fdf4 0%, #f8fafc 100%);
-  border-color: #bbf7d0;
+  grid-column: 1 / -1;
+  background: #f0f7ff;
+  border-color: #d0e3f8;
 }
 
 .act-badge {
-  display: inline-block;
-  background: #f1f5f9;
-  color: #475569;
   font-size: 0.72rem;
   font-weight: 700;
+  color: #065f46;
+  background: #d1fae5;
   padding: 2px 8px;
   border-radius: 4px;
+  display: inline-block;
+  align-self: flex-start;
   margin-bottom: 8px;
-}
-
-.activity-card.full-width .act-badge {
-  background: #dcfce7;
-  color: #166534;
 }
 
 .activity-card h4 {
@@ -803,12 +946,12 @@ onUnmounted(() => {
 
 .activity-card p {
   font-size: 0.88rem;
-  color: #64748b;
-  line-height: 1.55;
+  color: var(--text-secondary);
+  line-height: 1.6;
   margin: 0;
 }
 
-/* Events Features Grid */
+/* Events Grid */
 .events-features-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -816,64 +959,70 @@ onUnmounted(() => {
 }
 
 .event-feature-item {
+  padding: 20px;
   background: #ffffff;
   border: 1px solid #e2e8f0;
-  border-left: 3px solid #3b82f6;
-  border-radius: 10px;
-  padding: 16px 18px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.event-feature-item.full-width-feature {
+  grid-column: 1 / -1;
+  background: #fefce8;
+  border-color: #fef08a;
 }
 
 .event-feature-item h4 {
   font-family: var(--font-khmer-title);
-  font-size: 0.96rem;
+  font-size: 1.02rem;
   font-weight: 700;
   color: var(--primary-blue);
-  margin: 0 0 6px 0;
+  margin: 0 0 8px 0;
 }
 
 .event-feature-item p {
-  font-size: 0.86rem;
-  color: #64748b;
-  line-height: 1.55;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
   margin: 0;
 }
 
-/* Plan Visit & Contact Card */
+/* Plan Visit Card */
 .plan-visit-card {
-  background: linear-gradient(135deg, #092c4c 0%, #0d3b66 100%);
-  color: #ffffff;
-  border-radius: 16px;
-  padding: 28px 30px;
-  margin-top: 16px;
-  box-shadow: 0 8px 30px rgba(0, 45, 92, 0.15);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 26px;
+  margin-top: 36px;
+  box-shadow: 0 4px 16px rgba(0, 45, 92, 0.05);
 }
 
 .visit-card-header {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  margin-bottom: 22px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 14px;
 }
 
 .visit-ico {
-  color: #facc15;
-  flex-shrink: 0;
+  color: var(--accent-red);
   margin-top: 3px;
 }
 
 .visit-card-header h3 {
   font-family: var(--font-khmer-title);
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 700;
+  color: var(--primary-blue);
   margin: 0 0 4px 0;
-  color: #ffffff;
 }
 
 .visit-card-header p {
-  font-size: 0.85rem;
-  color: #cbd5e1;
+  font-size: 0.86rem;
+  color: #64748b;
   margin: 0;
 }
 
@@ -881,19 +1030,27 @@ onUnmounted(() => {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 24px;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
 .visit-detail-col h5 {
+  font-family: var(--font-khmer-title);
   font-size: 0.95rem;
   font-weight: 700;
-  color: #facc15;
+  color: var(--primary-blue);
   margin: 0 0 10px 0;
 }
 
 .address-text {
-  font-size: 0.88rem;
-  color: #e2e8f0;
+  font-size: 0.9rem;
+  color: #334155;
+  line-height: 1.65;
+  margin: 0 0 10px 0;
+}
+
+.info-guide-text {
+  font-size: 0.86rem;
+  color: #64748b;
   line-height: 1.6;
   margin: 0 0 12px 0;
 }
@@ -901,272 +1058,54 @@ onUnmounted(() => {
 .info-item {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.85rem;
-  color: #94a3b8;
+  gap: 6px;
+  font-size: 0.84rem;
+  color: #15803d;
+  font-weight: 600;
 }
 
 .contact-line {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 8px;
-  font-size: 0.86rem;
-  color: #e2e8f0;
+  font-size: 0.88rem;
+  color: #334155;
   margin: 0 0 8px 0;
-  line-height: 1.5;
-}
-
-.contact-line strong {
-  color: #ffffff;
-}
-
-.visit-action-bar {
-  display: flex;
-  justify-content: flex-start;
-  padding-top: 8px;
 }
 
 .cta-reserve-btn {
-  display: inline-flex;
+  width: 100%;
+  display: flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%);
+  background: var(--primary-blue);
   color: #ffffff;
+  padding: 12px 20px;
+  border-radius: 8px;
   border: none;
-  padding: 11px 24px;
-  border-radius: 30px;
-  font-size: 0.9rem;
   font-weight: 700;
+  font-size: 0.92rem;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
-  transition: all 0.25s ease;
+  transition: all var(--transition-fast);
 }
 
 .cta-reserve-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.45);
-  background: linear-gradient(135deg, #e6be44 0%, #c49213 100%);
+  background: var(--primary-blue-hover);
+  transform: translateY(-1px);
 }
 
 @media (max-width: 768px) {
+  .facility-main-card {
+    padding: 20px 16px;
+  }
+
   .highlights-grid,
   .venues-cards-grid,
   .activity-row-cards,
   .events-features-grid,
   .visit-details-grid {
     grid-template-columns: 1fr;
-  }
-  .activity-card.full-width {
-    grid-column: span 1;
-  }
-  .plan-visit-card {
-    padding: 20px 18px;
-  }
-}
-
-/* Gallery Stack */
-.gallery-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  width: 100%;
-  margin-top: 10px;
-}
-
-.gallery-photo-card {
-  width: 100%;
-}
-
-.photo-frame {
-  position: relative;
-  width: 100%;
-  border-radius: 16px;
-  overflow: hidden;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  cursor: pointer;
-  box-shadow: 0 4px 16px rgba(0, 45, 92, 0.05);
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.photo-frame:hover {
-  transform: translateY(-2px);
-  border-color: #93c5fd;
-  box-shadow: 0 12px 28px rgba(8, 59, 102, 0.12);
-}
-
-.gallery-photo-img {
-  width: 100%;
-  height: auto;
-  display: block;
-  object-fit: cover;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.photo-frame:hover .gallery-photo-img {
-  transform: scale(1.015);
-}
-
-/* Hover Action Pill */
-.photo-hover-pill {
-  position: absolute;
-  bottom: 20px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(8, 59, 102, 0.9);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: #ffffff;
-  padding: 8px 20px;
-  border-radius: 30px;
-  font-size: 0.88rem;
-  font-weight: 600;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  opacity: 0;
-  transform: translateY(8px);
-  transition: all 0.25s ease;
-  pointer-events: none;
-}
-
-.photo-frame:hover .photo-hover-pill {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Lightbox Modal */
-.lightbox-backdrop {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(0, 0, 0, 0.9);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-  padding: 20px;
-}
-
-.lightbox-container {
-  position: relative;
-  max-width: 95vw;
-  max-height: 92vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.lightbox-image-wrap {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.lightbox-full-img {
-  max-width: 90vw;
-  max-height: 85vh;
-  object-fit: contain;
-  border-radius: 12px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
-}
-
-.lightbox-counter {
-  margin-top: 12px;
-  background: rgba(255, 255, 255, 0.15);
-  color: #ffffff;
-  font-size: 0.85rem;
-  font-weight: 600;
-  padding: 4px 14px;
-  border-radius: 20px;
-  backdrop-filter: blur(4px);
-}
-
-/* Lightbox Buttons */
-.lightbox-btn {
-  background: #ffffff;
-  color: #1e293b;
-  border: none;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-  transition: transform 0.2s ease, background 0.2s ease;
-  z-index: 10;
-}
-
-.lightbox-btn:hover {
-  transform: scale(1.1);
-  background: #f1f5f9;
-}
-
-.close-btn {
-  position: absolute;
-  top: -18px;
-  right: -18px;
-  width: 40px;
-  height: 40px;
-}
-
-.nav-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 46px;
-  height: 46px;
-}
-
-.nav-btn:hover {
-  transform: translateY(-50%) scale(1.1);
-}
-
-.prev-btn {
-  left: -24px;
-}
-
-.next-btn {
-  right: -24px;
-}
-
-/* Transitions */
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.25s ease;
-}
-
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
-}
-
-@media (max-width: 768px) {
-  .facility-main-card {
-    padding: 20px 16px 28px;
-  }
-  .close-btn {
-    top: 8px;
-    right: 8px;
-  }
-  .prev-btn {
-    left: 8px;
-  }
-  .next-btn {
-    right: 8px;
-  }
-  .lightbox-full-img {
-    max-width: 95vw;
-    max-height: 75vh;
   }
 }
 </style>
