@@ -212,41 +212,96 @@ const memberProfiles = computed(() => {
     },
     {
       slug: 'co-founder-president',
-      aliases: ['president'],
-      name: isKh ? 'លោកស្រី  ច័ន្ទ ដាវី' : 'Mrs. CHAN DAVY',
-      position: isKh ? 'សហស្ថាបនិក និងអគ្គនាយិកា' : 'Co-Founder & President',
-      subtitle: isKh ? 'សហស្ថាបនិក និងអគ្គនាយិកា គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' : 'Co-Founder & President, KouPrenGPret Harmony Development Center',
-      title: isKh ? 'ជីវប្រវត្តិ និងទស្សនវិស័យដឹកនាំ' : 'Leadership Profile & Biography',
-      focusLabel: isKh ? 'វិស័យអាទិភាព៖' : 'Strategic Focus:',
+      aliases: ['president', 'chan-davy'],
+      name: isKh ? 'លោកស្រី ចន្ទ័ ដាវី' : 'Mrs. CHAN DAVY',
+      position: isKh ? 'សហស្ថាបនិក និងប្រធាន' : 'Co-Founder & President',
+      subtitle: isKh 
+        ? 'សហគ្រិន | ថ្នាក់ដឹកនាំប្រតិបត្តិ | ដៃគូសហគ្រិនជីវិត | អ្នកប្រឹក្សាណែនាំអាជីវកម្ម | អ្នកលើកកម្ពស់សុខដុមរមនាគ្រួសារ' 
+        : 'Entrepreneur | Executive Leader | Couplepreneur | Business Mentor | Advocate for Family Harmony',
+      title: isKh ? 'ជីវប្រវត្តិសង្ខេប' : 'Professional Biography',
+      focusLabel: isKh ? 'វិស័យជំនាញ និងបទពិសោធន៍៖' : 'Professional Focus:',
       focus: isKh 
-        ? 'ភាពសុខដុមរមនាជីវិតគូ អាជីព គ្រួសារ | ការដឹកនាំស្ថាប័ន និងការអភិវឌ្ឍសមត្ថភាព' 
-        : 'Couple, Career & Family Harmony | Institutional Leadership & Capacity Building',
+        ? 'ការដឹកនាំសាជីវកម្ម | ការអភិវឌ្ឍអាជីវកម្ម | ប្រព័ន្ធផ្សព្វផ្សាយ | បដិសណ្ឋារកិច្ច និងសហគ្រិនភាព' 
+        : 'Corporate Leadership | Business Development | Media | Hospitality & Entrepreneurship',
       image: chanDavyImg,
       intro: isKh
-        ? 'លោកស្រី ច័ន្ទ ដាវី ជាសហស្ថាបនិក និងជាអគ្គនាយិកានៃមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា គូព្រេងព្រឹទ្ធ (HDC)។ លោកស្រីជាថ្នាក់ដឹកនាំស្ត្រីដ៏ឆ្នើម ដែលបានលះបង់កម្លាំងកាយចិត្តក្នុងការកសាងគ្រឹះសុភមង្គលគូជីវិត អាជីព និងគ្រួសារ ដោយផ្សារភ្ជាប់ទំនៀមទម្លាប់ប្រពៃណីខ្មែរជាមួយវិទ្យាសាស្ត្រចិត្តវិទ្យាសម័យទំនើប។'
-        : 'Mrs. CHAN DAVY is the Co-Founder and President of KouPrenGPret Harmony Development Center (HDC). An inspiring executive leader, she dedicates her vision to building solid foundations for couples, empowering careers, and strengthening family harmony.',
+        ? 'លោកស្រី ចន្ទ័ ដាវី គឺជាសហគ្រិន និងថ្នាក់ដឹកនាំប្រតិបត្តិជនជាតិខ្មែរ ដែលមានបទពិសោធន៍វិជ្ជាជីវៈជាង ៣០ឆ្នាំ លើវិស័យគ្រប់គ្រងសាជីវកម្ម អភិវឌ្ឍន៍អាជីវកម្ម ប្រព័ន្ធផ្សព្វផ្សាយ បដិសណ្ឋារកិច្ច និងសហគ្រិនភាព។'
+        : 'Chan Davy is an accomplished Cambodian entrepreneur and executive leader with more than 30 years of professional experience spanning corporate leadership, business development, media, hospitality, and entrepreneurship.',
       sections: [
         {
-          title: isKh ? 'ទស្សនវិស័យ និងការប្តេជ្ញាចិត្តស្ថាប័ន' : 'Institutional Vision & Commitment',
+          title: isKh ? 'ការអប់រំ និងមូលដ្ឋានគ្រឹះវិជ្ជាជីវៈ' : 'Education & Professional Foundations',
           paragraphs: [
             isKh
-              ? '«ស្វាមីភរិយារឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា» គឺជាបេសកកម្មដ៏មុតមាំដែលលោកស្រី ច័ន្ទ ដាវី តែងតែលើកតម្កើង។ លោកស្រីជឿជាក់ថា សង្គមមួយរឹងមាំទៅបាន លុះត្រាតែចាប់ផ្តើមពីបុគ្គល និងគ្រួសារដែលមានសុខុមាលភាពផ្លូវចិត្ត និងទំនាក់ទំនងរឹងមាំ។'
-              : '“Strong Couples, Thriving Careers, Prosperous Families, and Harmonious Communities.” This foundational mission guides Mrs. Chan Davy’s institutional leadership and dedication to social empowerment.',
-            isKh
-              ? 'ក្រោមការដឹកនាំរបស់លោកស្រី មជ្ឈមណ្ឌល HDC បានពង្រីកសេវាកម្មប្រឹក្សា ការអភិវឌ្ឍសមត្ថភាព ការផ្គូផ្គង និងបណ្តុះបណ្តាលយ៉ាងទូលំទូលាយ ប្រកបដោយក្រមសីលធម៌ និងការសម្ងាត់ខ្ពស់បំផុត។'
-              : 'Under her leadership, HDC has expanded its specialized counseling, capacity building, matchmaking, and education programs to reach families and professionals across Cambodia.'
+              ? 'លោកស្រីទទួលបាន សញ្ញាបត្រថ្នាក់អនុបណ្ឌិតផ្នែកគ្រប់គ្រងអាជីវកម្ម ព្រមទាំងបានឆ្លងកាត់បទពិសោធន៍ការងារ និងការបណ្តុះបណ្តាលអន្តរជាតិជាច្រើន ដែលបានក្លាយជាមូលដ្ឋានដ៏រឹងមាំសម្រាប់ភាពជាអ្នកដឹកនាំ សហគ្រិនភាព និងការបន្តសិក្សាអភិវឌ្ឍសមត្ថភាពពេញមួយជីវិត។'
+              : 'She holds a Master’s Degree in Business Management, complemented by extensive professional experience and international training, providing a strong foundation for her leadership, entrepreneurship, and commitment to lifelong learning.'
           ]
         },
         {
-          title: isKh ? 'ការដឹកនាំកម្មវិធីសង្គម និងគូព្រេងព្រឹទ្ធ' : 'Social Programs & KouPrenGPret Initiatives',
+          title: isKh ? 'បទពិសោធន៍ក្នុងវិស័យប្រព័ន្ធផ្សព្វផ្សាយ និងការងារអភិវឌ្ឍន៍' : 'Media Industry & Early Career Initiatives',
           paragraphs: [
             isKh
-              ? 'លោកស្រីជាសហស្ថាបនិកកម្មវិធី «គូព្រេងព្រឹទ្ធ» ដែលជាកម្មវិធីអប់រំ និងកម្សាន្តជីវិតពិតរបស់គូស្វាមីភរិយា លើកកម្ពស់គុណតម្លៃគ្រួសារ និងការយោគយល់គ្នាទៅវិញទៅមក ដែលទទួលបានការគាំទ្រយ៉ាងខ្លាំងពីក្រសួងព័ត៌មាន និងក្រសួងវប្បធម៌ និងវិចិត្រសិល្បៈ។'
-              : 'She co-founded the KouPrenGPret educational and cultural series, championing family values and mutual understanding, fully endorsed by the Ministry of Information and the Ministry of Culture and Fine Arts.'
+              ? 'ក្នុងដំណើរអាជីពរបស់លោកស្រី លោកស្រីមានបទពិសោធន៍យ៉ាងទូលំទូលាយក្នុងវិស័យប្រព័ន្ធផ្សព្វផ្សាយ ដោយធ្លាប់បានទទួលតំណែងជាន់ខ្ពស់ផ្នែកពាណិជ្ជកម្ម និងការគ្រប់គ្រងប្រតិបត្តិ នៅតាមស្ថាប័នសារព័ត៌មានភាសាអង់គ្លេសល្បីៗក្នុងប្រទេសកម្ពុជា រួមមាន The Cambodia Daily, The Phnom Penh Post និង Khmer Times។ ជំនាញវិជ្ជាជីវៈរបស់លោកស្រីគ្របដណ្តប់លើការគ្រប់គ្រងពាណិជ្ជកម្ម ការអភិវឌ្ឍអាជីវកម្ម យុទ្ធសាស្ត្រទីផ្សារ ភាពជាអ្នកដឹកនាំសាជីវកម្ម និងការគ្រប់គ្រងប្រតិបត្តិការ។'
+              : 'Throughout her distinguished career, Davy has built extensive experience in the media industry, holding senior commercial and executive leadership positions with prominent English-language newspapers in Cambodia, including The Cambodia Daily, The Phnom Penh Post, and Khmer Times. Her professional expertise spans commercial management, business development, strategic marketing, corporate leadership, and executive operations.',
+            isKh
+              ? 'នៅដំណាក់កាលដំបូងនៃអាជីព ក្នុងឆ្នាំ១៩៩៨ លោកស្រីក៏បានចូលរួមសហការជាមួយ គណៈកម្មាធិការជាតិរៀបចំការបោះឆ្នោត ទីប្រឹក្សាជនជាតិកាណាដា និងសហគមអឺរ៉ុប ក្នុងការរៀបចំសៀវភៅណែនាំសម្រាប់ការបណ្តុះបណ្តាល និងកម្មវិធីបណ្តុះបណ្តាលគ្រូបង្គោល (Training of Trainers – ToT) ដើម្បីគាំទ្រដល់យុទ្ធនាការចុះឈ្មោះបោះឆ្នោត។'
+              : 'Her early professional experience also included collaboration with Cambodia’s National Election Committee, Canadian advisors, and the European Commission in 1998, contributing to the development of electoral training manuals and Training of Trainers (ToT) programs for voter registration initiatives.'
+          ]
+        },
+        {
+          title: isKh ? 'សហគ្រិនភាព ការលើកកម្ពស់ស្ត្រី និងពានរង្វាន់អាស៊ាន' : 'Entrepreneurship, Women’s Empowerment & ASEAN Recognition',
+          paragraphs: [
+            isKh
+              ? 'ការប្តេជ្ញាចិត្តរបស់លោកស្រីចំពោះការអភិវឌ្ឍសហគ្រិនភាព និងការពង្រឹងសមត្ថភាពសេដ្ឋកិច្ចរបស់ស្ត្រី ត្រូវបានបង្ហាញយ៉ាងច្បាស់តាមរយៈតួនាទីជា នាយិកាប្រតិបត្តិនៃ WECREATE Cambodia ដែលលោកស្រីបានចូលរួមគាំទ្រសហគ្រិនថ្មីៗ និងជួយពង្រឹងសមត្ថភាពអាជីវកម្ម។ ក្នុងនាមជាអ្នកប្រឹក្សាណែនាំអាជីវកម្ម និងគ្រូបណ្តុះបណ្តាលសហគ្រិនភាព លោកស្រីបានចែករំលែកចំណេះដឹង និងបទពិសោធន៍លើការលក់ ការធ្វើទីផ្សារ ការអភិវឌ្ឍអាជីវកម្ម និងការគ្រប់គ្រងអាជីវកម្មថ្មី។'
+              : 'Her commitment to entrepreneurship and women’s economic empowerment was further demonstrated through her leadership as Executive Director of WECREATE Cambodia, where she contributed to supporting aspiring entrepreneurs and strengthening business capabilities. As an experienced Business Mentor and Entrepreneurship Trainer, she has shared her knowledge in sales, marketing, business development, and startup management.',
+            isKh
+              ? 'បទពិសោធន៍វិជ្ជាជីវៈរបស់លោកស្រីក៏បានពង្រីកទៅកាន់វិស័យអាជីវកម្មអន្តរជាតិ និងការអភិវឌ្ឍសុខុមាលភាព តាមរយៈការចូលរួមជាមួយស្ថាប័ន Elken International និង ZÉLL-V ដែលបានពង្រឹងចំណេះដឹង និងទស្សនវិស័យរបស់លោកស្រីលើសហគ្រិនភាព ភាពជាអ្នកដឹកនាំ ការអភិវឌ្ឍខ្លួន និងសុខុមាលភាពបែបរួម។'
+              : 'Her professional journey also extends to international business and wellness development through her engagement with Elken International and ZÉLL-V, further enriching her perspectives on entrepreneurship, leadership, personal development, and holistic well-being.',
+            isKh
+              ? 'លោកស្រីទទួលបាន ពានរង្វាន់សហគ្រិនឆ្នើមអាស៊ាន ឆ្នាំ២០២៤ (ASEAN Outstanding Entrepreneur Award 2024) ដែលឆ្លុះបញ្ចាំងពីការប្តេជ្ញាចិត្តយូរអង្វែងរបស់លោកស្រីចំពោះឧត្តមភាពអាជីវកម្ម ភាពជាអ្នកដឹកនាំ និងការចូលរួមអភិវឌ្ឍសហគមន៍។'
+              : 'Recognized with the ASEAN Outstanding Entrepreneur Award 2024, Davy has demonstrated a longstanding commitment to business excellence, leadership, and community development.'
+          ]
+        },
+        {
+          title: isKh ? 'កោះស្លាកែត ស្ទូឌីយោ និងស្មារតីសហគ្រិនជីវិត (Couplepreneurship)' : 'Koh Slaket Studios & Couplepreneurship',
+          paragraphs: [
+            isKh
+              ? 'ក្នុងនាមជា សហស្ថាបនិក និងនាយិកាគ្រប់គ្រងនៃ Koh Slaket Studios & Resort លោកស្រីបានដើរតួនាទីស្នូលក្នុងការអភិវឌ្ឍគោលដៅទេសចរណ៍ និងបដិសណ្ឋារកិច្ចដ៏មានអត្តសញ្ញាណមួយរបស់កម្ពុជា ដែលរួមបញ្ចូលធម្មជាតិ វប្បធម៌ បទពិសោធន៍ម្ហូបអាហារ ការកម្សាន្ត និងសុខុមាលភាព។'
+              : 'As Co-Founder and Managing Director of Koh Slaket Studios & Resort, she has played a central role in developing a distinctive Cambodian destination that integrates hospitality, nature, culture, culinary experiences, and wellness.',
+            isKh
+              ? 'ក្រៅពីសមិទ្ធផលក្នុងអាជីព និងអាជីវកម្ម លោកស្រី ដាវី ក៏មានភាពជាដៃគូដ៏រឹងមាំទាំងក្នុងជីវិតគ្រួសារ និងការងារជាមួយស្វាមី គឺ លោក ពេជ្រ ចិត្រា ដែលជាសហគ្រិន អ្នកជំនាញយុទ្ធសាស្ត្រម៉ាកយីហោ ផលិតករច្នៃប្រឌិត និងជាប្រធានក្រុមប្រឹក្សាភិបាលក្រុមហ៊ុន Koh Slaket Studios។'
+              : 'Beyond her corporate and entrepreneurial achievements, Davy shares a remarkable personal and professional partnership with her husband, Pich Chetra, an accomplished entrepreneur, branding strategist, creative producer, and Chairman of Koh Slaket Studios.',
+            isKh
+              ? 'អ្នកទាំងពីរបានរួមគ្នាកសាងអាជីវកម្មជាច្រើន ព្រមទាំងចិញ្ចឹមបីបាច់ និងអប់រំកូនចំនួនប្រាំមួយនាក់។ ដំណើរជីវិតរបស់អ្នកទាំងពីរឆ្លុះបញ្ចាំងពីស្មារតីពិតប្រាកដនៃ ភាពជាដៃគូសហគ្រិនរវាងស្វាមីភរិយា (Couplepreneurship) ដែលមនុស្សពីរនាក់បានរួមបញ្ចូលសមត្ថភាព ចែករំលែកការទទួលខុសត្រូវ ជម្នះឧបសគ្គ និងរីកចម្រើនជាមួយគ្នា ទាំងក្នុងជីវិតអាពាហ៍ពិពាហ៍ និងអាជីវកម្ម។'
+              : 'Together, they have built several businesses while raising a family of six children. Their journey embodies the true spirit of couplepreneurship—two individuals combining their strengths, sharing responsibilities, overcoming challenges, and growing together in both marriage and business.',
+            isKh
+              ? 'ខណៈដែលលោក ពេជ្រ ចិត្រា មានភាពលេចធ្លោលើចក្ខុវិស័យយុទ្ធសាស្ត្រ ការកសាងម៉ាកយីហោ និងការច្នៃប្រឌិត លោកស្រី ដាវី មានភាពរឹងមាំលើការដឹកនាំប្រតិបត្តិ ការគ្រប់គ្រងប្រតិបត្តិការ និងការអភិវឌ្ឍអាជីវកម្ម។ ភាពជាដៃគូរបស់អ្នកទាំងពីរត្រូវបានកសាងឡើងលើមូលដ្ឋាននៃការគោរពគ្នាទៅវិញទៅមក ទំនុកចិត្ត គុណតម្លៃរួម និងការប្តេជ្ញាចិត្តគាំទ្រក្តីប្រាថ្នា និងភាពជោគជ័យរបស់គ្នាទៅវិញទៅមក។'
+              : 'While Chetra contributes strategic vision, branding expertise, and creative innovation, Davy brings executive leadership, operational management, and business development experience. Their partnership is built upon mutual respect, trust, shared values, and a deep commitment to supporting one another’s aspirations and achievements.'
+          ]
+        },
+        {
+          title: isKh ? 'ការបង្កើតគូព្រេងព្រឹទ្ធ និងបេសកកម្មមជ្ឈមណ្ឌល HDC' : 'Kou Preng Pret & HDC Mission',
+          paragraphs: [
+            isKh
+              ? 'អ្នកទាំងពីរក៏ជាសហស្ថាបនិកនៃកម្មវិធី គូព្រេងព្រឹទ្ធ (Kou Preng Pret) ដែលជាកម្មវិធីអប់រំបែបកម្សាន្តរបស់កម្ពុជា មានគោលបំណងលើកកម្ពស់ទំនាក់ទំនងគូស្រករ ការរៀបអាពាហ៍ពិពាហ៍ប្រកបដោយការទទួលខុសត្រូវ និងសុខដុមរមនាក្នុងគ្រួសារ។'
+              : 'Together, they co-founded Kou Preng Pret, a Cambodian educational and entertainment program dedicated to promoting stronger relationships, responsible marriage, and family harmony.',
+            isKh
+              ? 'ក្នុងនាមជា សហស្ថាបនិក និងប្រធានមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC) លោកស្រី ដាវី បាននាំយកបទពិសោធន៍វិជ្ជាជីវៈដ៏ទូលំទូលាយ ចំណេះដឹងផ្នែកប្រឹក្សាអាជីវកម្ម និងបទពិសោធន៍ជីវិតផ្ទាល់ខ្លួន មករួមចំណែកអនុវត្តបេសកកម្មដ៏មានអត្ថន័យមួយ គឺការពង្រឹងសមត្ថភាពបុគ្គល ការកសាងទំនាក់ទំនងគូស្រករឱ្យរឹងមាំ ការលើកកម្ពស់សុខដុមរមនាគ្រួសារ និងការជំរុញទឹកចិត្តដល់មនុស្សជំនាន់ក្រោយ។'
+              : 'As Co-Founder and President of Harmony Development Center (HDC), Davy brings together her extensive professional experience, business mentorship, and personal journey to advance a meaningful mission: empowering individuals, strengthening couples, nurturing harmonious families, and inspiring future generations.'
+          ]
+        },
+        {
+          title: isKh ? 'ទស្សនវិជ្ជាដឹកនាំ និងជំនឿស្នូល' : 'Leadership Philosophy & Core Beliefs',
+          paragraphs: [
+            isKh
+              ? 'ទស្សនវិជ្ជាដឹកនាំរបស់លោកស្រីផ្អែកលើជំនឿថា ភាពជោគជ័យក្នុងអាជីព និងសុភមង្គលគ្រួសារ មិនគួរជាគោលដៅដែលប្រកួតប្រជែងគ្នានោះទេ ប៉ុន្តែគួរជាមូលដ្ឋានដែលបំពេញគ្នាទៅវិញទៅមក ដើម្បីបង្កើតជីវិតមួយប្រកបដោយអត្ថន័យ និងភាពពេញលេញ។'
+              : 'Her leadership philosophy reflects a belief that professional achievement and family happiness should not be competing priorities, but complementary foundations of a meaningful and fulfilling life.',
+            isKh
+              ? 'លោកស្រីជឿជាក់ថា ភាពជោគជ័យដែលមានតម្លៃ និងស្ថិតស្ថេរយូរអង្វែង មិនត្រូវបានវាស់វែងត្រឹមតែសមិទ្ធផលក្នុងអាជីព និងអាជីវកម្មប៉ុណ្ណោះទេ ប៉ុន្តែថែមទាំងត្រូវបានវាស់វែងតាមរយៈសេចក្តីស្រឡាញ់ ទំនុកចិត្ត ការគាំទ្រគ្នាទៅវិញទៅមក និងគោលបំណងរួមដែលបានកសាងឡើងក្នុងគ្រួសារ។'
+              : 'Her guiding belief is that lasting success is measured not only by professional achievements, but also by the love, trust, mutual support, and shared purpose cultivated within a family.'
           ]
         }
       ],
-      footer: isKh ? 'លោកស្រី ច័ន្ទ ដាវី | សហស្ថាបនិក និងអគ្គនាយិកា' : 'Mrs. CHAN DAVY | CO-FOUNDER & PRESIDENT'
+      footer: isKh ? 'លោកស្រី ចន្ទ័ ដាវី | សហស្ថាបនិក និងប្រធាន HDC' : 'CHAN DAVY | CO-FOUNDER & PRESIDENT, HDC'
     },
     {
       slug: 'board-sg-spokesperson',

@@ -160,12 +160,12 @@
           <div class="footer-col">
             <h4>{{ t.footer.quickLinks }}</h4>
             <ul class="footer-links">
-              <li><router-link to="/overview">A. {{ lang === 'km' ? 'អំពី HDC' : 'Overview' }}</router-link></li>
-              <li><router-link to="/pillars">B. {{ lang === 'km' ? 'សសរស្តម្ភទាំង ៣' : '3 Main Pillars' }}</router-link></li>
-              <li><router-link to="/revenue-streams">C. {{ lang === 'km' ? 'ប្រភពចំណូលទាំង ៥' : '5 Revenue Streams' }}</router-link></li>
-              <li><router-link to="/merchandise">D. {{ lang === 'km' ? 'ទំនិញ HDC' : 'Merchandise' }}</router-link></li>
-              <li><router-link to="/recognition">E. {{ lang === 'km' ? 'ការទទួលស្គាល់' : 'Recognition' }}</router-link></li>
-              <li><router-link to="/facilities">F. {{ lang === 'km' ? 'ហេដ្ឋារចនាសម្ព័ន្ធ' : 'Facilities' }}</router-link></li>
+              <li><router-link to="/overview">A. {{ lang === 'km' ? 'ទិដ្ឋភាពទូទៅ' : 'Overview' }}</router-link></li>
+              <li><router-link to="/pillars">B. {{ lang === 'km' ? 'សរសរស្ដម្ភទាំង ៣' : '3 Main Pillars' }}</router-link></li>
+              <li><router-link to="/services">C. {{ lang === 'km' ? 'សសរស្តម្ភសេវាកម្មសំខាន់ៗទាំង ៥' : '5 Core Service Areas' }}</router-link></li>
+              <li><router-link to="/recognition">D. {{ lang === 'km' ? 'ការទទួលស្គាល់ និងកិច្ចសហប្រតិបត្តិការ' : 'Recognition and Collaboration' }}</router-link></li>
+              <li><router-link to="/facilities">E. {{ lang === 'km' ? 'ហេដ្ឋារចនាសម្ព័ន្ធ' : 'Facilities' }}</router-link></li>
+              <li><router-link to="/facilities/restaurant-cafe/cc-mart">F. {{ lang === 'km' ? 'ការលក់រាយ' : 'Retail' }}</router-link></li>
             </ul>
           </div>
 
@@ -173,9 +173,12 @@
           <div class="footer-col">
             <h4>{{ lang === 'km' ? 'កម្មវិធី និងសមាជិកភាព' : 'Programs & Members' }}</h4>
             <ul class="footer-links">
-              <li><router-link to="/packages">G. {{ lang === 'km' ? 'កញ្ចប់សេវាកម្ម' : 'Package Product' }}</router-link></li>
-              <li><router-link to="/kou-prengpret/activities">H. {{ lang === 'km' ? 'សកម្មភាពគូព្រេងព្រឹទ្ធ' : 'Kou PrenGPret Activities' }}</router-link></li>
-              <li><router-link to="/events">I. {{ lang === 'km' ? 'កម្មវិធីធំៗ និងដំណឹង' : 'Main Events & News' }}</router-link></li>
+              <li><router-link to="/accommodation">G. {{ lang === 'km' ? 'ការស្នាក់នៅ' : 'Accommodation' }}</router-link></li>
+              <li><router-link to="/packages">H. {{ lang === 'km' ? 'កញ្ចប់ផលិតផល' : 'Package Products' }}</router-link></li>
+              <li><router-link to="/kou-prengpret">I. {{ lang === 'km' ? 'សកម្មភាពគូព្រេងព្រឹទ្ធ' : 'KouPrenGPret Activities' }}</router-link></li>
+              <li><router-link to="/products">J. {{ lang === 'km' ? 'ទំនិញអនុស្សាវរីយ៍ HDC' : 'HDC Merchandise' }}</router-link></li>
+              <li><router-link to="/events">K. {{ lang === 'km' ? 'កម្មវិធីធំៗ' : 'Main Events' }}</router-link></li>
+              <li><router-link to="/resource-center">L. {{ lang === 'km' ? 'បណ្តុះបណ្តាលសាធារណជន' : 'Public Training & Resources' }}</router-link></li>
               <li><router-link to="/contact">{{ lang === 'km' ? 'ទំនាក់ទំនង' : 'Contact Us' }}</router-link></li>
             </ul>
           </div>
