@@ -10,7 +10,7 @@
           <span class="crumb-sep">/</span>
           <router-link to="/accommodation">{{ lang === 'km' ? 'ការស្នាក់នៅ' : 'Accommodation' }}</router-link>
           <span class="crumb-sep">/</span>
-          <span class="active-crumb">{{ lang === 'km' ? 'តង់' : "Ten's Room" }}</span>
+          <span class="active-crumb">{{ lang === 'km' ? 'តង់' : "Tent's Room" }}</span>
         </nav>
 
         <!-- 2. Header Section -->
@@ -19,7 +19,7 @@
             <Tent size="14" />
             <span>{{ lang === 'km' ? 'ការស្នាក់នៅបែបធម្មជាតិ' : 'GLAMPING & NATURE RETREAT' }}</span>
           </div>
-          <h1 class="facility-title">{{ lang === 'km' ? 'តង់ (Tent\'s Room / Tent Room)' : "Ten's Room (Luxury Glamping Retreat)" }}</h1>
+          <h1 class="facility-title">{{ lang === 'km' ? 'តង់ (Tent\'s Room / Tent Room)' : "Tent's Room (Luxury Glamping Retreat)" }}</h1>
           <p class="facility-subtitle">
             {{ lang === 'km' 
               ? 'តង់សម្រាកលំហែកាយបែបប្រណីត (Glamping) ផ្តល់ជូននូវបទពិសោធន៍ស្នាក់នៅជិតស្និទ្ធជាមួយធម្មជាតិ ស្រូបយកខ្យល់អាកាសបរិសុទ្ធ ព្រមទាំងបំពាក់ដោយគ្រឿងសង្ហារិម និងផាសុកភាពកម្រិតខ្ពស់។' 
@@ -67,7 +67,7 @@
             >
               <img 
                 :src="img.src" 
-                :alt="`Ten's Room Photo ${idx + 1}`" 
+                :alt="`Tent's Room Photo ${idx + 1}`" 
                 class="gallery-photo-img" 
                 :loading="idx < 2 ? 'eager' : 'lazy'"
                 :fetchpriority="idx === 0 ? 'high' : 'auto'"
@@ -84,7 +84,7 @@
         <!-- 5. Inquiry Action Box -->
         <div class="booking-inquiry-box">
           <div class="booking-text">
-            <h3>{{ lang === 'km' ? 'កក់តង់ស្នាក់នៅ (Tent\'s Room)?' : "Reserve Your Stay at Ten's Room?" }}</h3>
+            <h3>{{ lang === 'km' ? 'កក់តង់ស្នាក់នៅ (Tent\'s Room)?' : "Reserve Your Stay at Tent's Room?" }}</h3>
             <p>{{ lang === 'km' ? 'ទាក់ទងមកកាន់យើងខ្ញុំដើម្បីជ្រើសរើសទីតាំងតង់ល្អបំផុត និងកញ្ចប់ស្នាក់នៅចុងសប្តាហ៍។' : "Contact our reservations team to secure the best tent location and weekend retreat packages." }}</p>
           </div>
           <button 
