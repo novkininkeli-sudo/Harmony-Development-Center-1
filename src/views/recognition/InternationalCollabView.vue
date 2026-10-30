@@ -39,7 +39,6 @@
         <!-- 4. Section 1: Eight Main Ideas -->
         <section class="content-block">
           <div class="section-heading-wrap">
-            <div class="section-num-pill">01</div>
             <h2 class="section-block-title">{{ currentData.eightMainIdeas.title }}</h2>
           </div>
 
@@ -70,7 +69,6 @@
         <!-- 5. Section 2: Five Strategic Priorities -->
         <section class="content-block">
           <div class="section-heading-wrap">
-            <div class="section-num-pill">02</div>
             <h2 class="section-block-title">{{ currentData.strategicPriorities.title }}</h2>
           </div>
 
@@ -92,7 +90,6 @@
         <!-- 6. Section 3: Potential International Partner Countries -->
         <section class="content-block">
           <div class="section-heading-wrap">
-            <div class="section-num-pill">03</div>
             <h2 class="section-block-title">{{ currentData.partnerCountries.title }}</h2>
           </div>
 
@@ -114,7 +111,6 @@
         <!-- 7. Section 4: Key Performance Indicators (KPIs) Table -->
         <section class="content-block">
           <div class="section-heading-wrap">
-            <div class="section-num-pill">04</div>
             <div class="heading-text-group">
               <h2 class="section-block-title">{{ currentData.kpi.title }}</h2>
               <span class="kpi-tag-planning">Proposed Annual Targets</span>
@@ -153,7 +149,6 @@
         <!-- 8. Section 5: HDC International Collaboration Motto -->
         <section class="content-block">
           <div class="section-heading-wrap">
-            <div class="section-num-pill">05</div>
             <h2 class="section-block-title">{{ currentData.motto.title }}</h2>
           </div>
 
@@ -175,7 +170,6 @@
         <!-- 9. Section 6: Expected Outcomes -->
         <section class="content-block">
           <div class="section-heading-wrap">
-            <div class="section-num-pill">06</div>
             <h2 class="section-block-title">{{ currentData.outcomes.title }}</h2>
           </div>
 
