@@ -1249,7 +1249,7 @@ export const overviewData = {
           "image": "/images/team/member3.webp"
         },
         {
-          "name": "Ms. SYNETH SOUM",
+          "name": "Ms. SOUM SYNETH",
           "position": "Board & Senior Business Advisor",
           "image": "/images/team/member4.webp"
         },
