@@ -457,6 +457,40 @@ const routes = [
     name: "EventsAnnouncements",
     component: () => import("../views/events/AnnouncementsView.vue"),
   },
+  {
+    path: "/events/mou",
+    alias: ["/mou", "/events/mou-partnerships"],
+    name: "EventsMOU",
+    redirect: "/events/mou/min-of-info-2025",
+  },
+  {
+    path: "/events/mou/min-of-info-2025",
+    alias: ["/events/mou/ministry-of-information-2025"],
+    name: "MouMinInfo2025",
+    component: () => import("../views/events/MouDetailView.vue"),
+    props: { slug: "min-of-info-2025" }
+  },
+  {
+    path: "/events/mou/min-of-culture-fine-arts",
+    alias: ["/events/mou/ministry-of-culture-fine-arts"],
+    name: "MouMinArt",
+    component: () => import("../views/events/MouDetailView.vue"),
+    props: { slug: "min-of-culture-fine-arts" }
+  },
+  {
+    path: "/events/mou/min-of-info-2022",
+    alias: ["/events/mou/ministry-of-information-2022"],
+    name: "MouMinInfo2022",
+    component: () => import("../views/events/MouDetailView.vue"),
+    props: { slug: "min-of-info-2022" }
+  },
+  {
+    path: "/events/mou/governor-of-mondulkiri",
+    alias: ["/events/mou/courtesy-visit-governor-of-mondulkiri", "/events/mou/mondulkiri"],
+    name: "MouMondulkiri",
+    component: () => import("../views/events/MouDetailView.vue"),
+    props: { slug: "governor-of-mondulkiri" }
+  },
 
   // Public Training & Learning Resources (Goal 4 & Goal 5)
   {
