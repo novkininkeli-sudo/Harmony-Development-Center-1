@@ -471,12 +471,7 @@
                 >
                   <span>{{ lang === 'km' ? 'សកម្មភាពអប់រំ និងបណ្តុះបណ្តាល' : 'Workshops & Training' }}</span>
                 </router-link>
-                <router-link 
-                  to="/kou-prengpret/sponsors" 
-                  :class="['acc-sub-link', { active: $route.path === '/kou-prengpret/sponsors' || $route.path === '/sponsors' || $route.path === '/partners' }]"
-                >
-                  <span>{{ lang === 'km' ? 'ដៃគូសហការ និងឧបត្ថម្ភផ្លូវការ' : 'Our Partners & Sponsors' }}</span>
-                </router-link>
+               
               </div>
             </transition>
           </div>
@@ -529,6 +524,50 @@
                 <router-link to="/events/announcements" class="acc-sub-link">
                   <span>{{ lang === 'km' ? 'សេចក្តីជូនដំណឹង' : 'Announcements' }}</span>
                 </router-link>
+
+                <!-- 11.3 MOU with Child Items -->
+                <div class="nested-sub-section">
+                  <button 
+                    type="button" 
+                    class="nested-sub-header" 
+                    :class="{ 'is-open': openSections.mou, 'is-active': isSectionActive('mou') }"
+                    @click="toggleSection('mou')"
+                    :aria-expanded="openSections.mou"
+                  >
+                    <div class="nested-header-left">
+                      <span class="nested-title-text">MOU</span>
+                    </div>
+                    <ChevronDown size="12" class="nested-chevron" :class="{ 'rotated': openSections.mou }" />
+                  </button>
+                  <transition name="accordion">
+                    <div v-show="openSections.mou" class="nested-group-items">
+                      <router-link 
+                        to="/events/mou/min-of-info-2025" 
+                        :class="['acc-nested-link', { active: $route.path === '/events/mou/min-of-info-2025' }]"
+                      >
+                        <span>Ministry of Information</span>
+                      </router-link>
+                      <router-link 
+                        to="/events/mou/min-of-culture-fine-arts" 
+                        :class="['acc-nested-link', { active: $route.path === '/events/mou/min-of-culture-fine-arts' }]"
+                      >
+                        <span>Ministry of Culture & Fine Arts</span>
+                      </router-link>
+                      <router-link 
+                        to="/events/mou/min-of-info-2022" 
+                        :class="['acc-nested-link', { active: $route.path === '/events/mou/min-of-info-2022' }]"
+                      >
+                        <span>Ministry of Information</span>
+                      </router-link>
+                      <router-link 
+                        to="/events/mou/governor-of-mondulkiri" 
+                        :class="['acc-nested-link', { active: $route.path === '/events/mou/governor-of-mondulkiri' }]"
+                      >
+                        <span>Courtesy Visit Governor of Mondulkiri</span>
+                      </router-link>
+                    </div>
+                  </transition>
+                </div>
               </div>
             </transition>
           </div>
@@ -702,6 +741,8 @@ const isSectionActive = (sectionKey) => {
       return path === '/kou-prengpret/activities' || path.startsWith('/kou-prengpret/role-models') || path.startsWith('/kou-prengpret/senior') || path.startsWith('/kou-prengpret/junior');
     case 'events':
       return path.startsWith('/events');
+    case 'mou':
+      return path.startsWith('/events/mou');
     case 'merchandise':
       return path.startsWith('/merchandise') || path.startsWith('/products');
     case 'training':
@@ -728,6 +769,7 @@ const openSections = ref({
   kouActivities: isSectionActive('kouActivities'),
   kouRoleModels: isSectionActive('kouRoleModels') || isSectionActive('kouActivities'),
   events: isSectionActive('events'),
+  mou: isSectionActive('mou') || isSectionActive('events'),
   merchandise: isSectionActive('merchandise'),
   training: isSectionActive('training'),
 });
@@ -774,7 +816,12 @@ const updateActiveSectionFromRoute = () => {
       openSections.value.kouRoleModels = true;
     }
   }
-  if (path.startsWith('/events')) openSections.value.events = true;
+  if (path.startsWith('/events')) {
+    openSections.value.events = true;
+    if (path.startsWith('/events/mou')) {
+      openSections.value.mou = true;
+    }
+  }
   if (path.startsWith('/merchandise') || path.startsWith('/products')) openSections.value.merchandise = true;
   if (path.startsWith('/training') || path.startsWith('/resource-center') || path.startsWith('/workshops')) openSections.value.training = true;
 };

@@ -32,6 +32,13 @@
               <small>{{ lang === 'km' ? 'សេចក្តីប្រកាសព័ត៌មានផ្លូវការ' : 'Official Announcements' }}</small>
             </div>
           </router-link>
+          <router-link to="/events/mou" class="sub-nav-card">
+            <FileSignature size="22" class="card-ico" />
+            <div class="card-info">
+              <strong>{{ lang === 'km' ? '៣. អនុស្សរណៈយោគយល់ (MOU)' : '3. MOU & Partnerships' }}</strong>
+              <small>{{ lang === 'km' ? 'ក្រសួងព័ត៌មាន វប្បធម៌ និងរដ្ឋបាលខេត្ត' : 'Ministries & Provincial Gov' }}</small>
+            </div>
+          </router-link>
         </div>
       </div>
 
@@ -100,7 +107,7 @@
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { Calendar, Bell } from 'lucide-vue-next';
+import { Calendar, Bell, FileSignature } from 'lucide-vue-next';
 
 const { t, lang, openInquiryModal } = useLanguage();
 </script>
@@ -122,7 +129,7 @@ const { t, lang, openInquiryModal } = useLanguage();
 }
 .sub-nav-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 14px;
 }
 .sub-nav-card {

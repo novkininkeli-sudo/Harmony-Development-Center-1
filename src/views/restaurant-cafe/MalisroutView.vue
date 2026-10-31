@@ -133,16 +133,16 @@ import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
 import { Sparkles, ZoomIn, X, ChevronUp, ChevronDown, CheckCircle2, Send } from 'lucide-vue-next';
 
 // 1. Bilingual posters (Khmer + English text)
-import posterBilingual1 from '../../assets/images/restaurant-cafe/malisrout/RJ0001-RodoulJasmine-Poster-04.png';
-import posterBilingual2 from '../../assets/images/restaurant-cafe/malisrout/RJ0001-RodoulJasmine-Poster2-A-04.png';
+import posterBilingual1 from '../../assets/images/restaurant-cafe/malisrout/RJ0001-RodoulJasmine-Poster-04.webp';
+import posterBilingual2 from '../../assets/images/restaurant-cafe/malisrout/RJ0001-RodoulJasmine-Poster2-A-04.webp';
 
 // 2. Khmer-only posters
-import posterKm1 from '../../assets/images/restaurant-cafe/malisrout/RJ0001-RodoulJasmine-Poster-05.png';
-import posterKm2 from '../../assets/images/restaurant-cafe/malisrout/RJ0001-RodoulJasmine-Poster2-A-05.png';
+import posterKm1 from '../../assets/images/restaurant-cafe/malisrout/RJ0001-RodoulJasmine-Poster-05.webp';
+import posterKm2 from '../../assets/images/restaurant-cafe/malisrout/RJ0001-RodoulJasmine-Poster2-A-05.webp';
 
 // 3. English-only posters
-import posterEn1 from '../../assets/images/restaurant-cafe/malisrout/RJ0001-RodoulJasmine-Poster-06.png';
-import posterEn2 from '../../assets/images/restaurant-cafe/malisrout/RJ0001-RodoulJasmine-Poster2-A-06.png';
+import posterEn1 from '../../assets/images/restaurant-cafe/malisrout/RJ0001-RodoulJasmine-Poster-06.webp';
+import posterEn2 from '../../assets/images/restaurant-cafe/malisrout/RJ0001-RodoulJasmine-Poster2-A-06.webp';
 
 const { t, lang, openInquiryModal } = useLanguage();
 

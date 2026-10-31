@@ -169,8 +169,8 @@ import pouyLerThumb from '../../assets/images/restaurant-cafe/komping-pouy-ler/s
 import pouyKromThumb from '../../assets/images/restaurant-cafe/komping-pouy-krom/slide-1.webp';
 import bokleakThumb from '../../assets/images/restaurant-cafe/tilean-bokleak/slide-1.webp';
 import ccMartThumb from '../../assets/images/restaurant-cafe/cc-mart/slide-1.webp';
-import malisroutThumbKm from '../../assets/images/restaurant-cafe/malisrout/RJ0001-RodoulJasmine-Poster-05.png';
-import malisroutThumbEn from '../../assets/images/restaurant-cafe/malisrout/RJ0001-RodoulJasmine-Poster-06.png';
+import malisroutThumbKm from '../../assets/images/restaurant-cafe/malisrout/RJ0001-RodoulJasmine-Poster-05.webp';
+import malisroutThumbEn from '../../assets/images/restaurant-cafe/malisrout/RJ0001-RodoulJasmine-Poster-06.webp';
 
 const { t, lang, openInquiryModal } = useLanguage();
 

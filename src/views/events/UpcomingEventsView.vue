@@ -225,6 +225,51 @@
                 </div>
               </div>
             </div>
+
+            <!-- Day Photo Gallery Section -->
+            <div class="day-gallery-card">
+              <div class="day-gallery-header">
+                <div class="gallery-title-group">
+                  <Camera size="16" class="gallery-icon" />
+                  <span class="gallery-title-text">
+                    {{ lang === 'km' ? `កម្រងរូបភាពសកម្មភាព ថ្ងៃទី ០${dayObj.day}` : `Day ${dayObj.day} Photo Highlights` }}
+                  </span>
+                  <span class="gallery-count-badge">
+                    {{ getPhotosForDay(dayObj.day).length }} {{ lang === 'km' ? 'សន្លឹក' : 'photos' }}
+                  </span>
+                </div>
+                <button 
+                  v-if="getPhotosForDay(dayObj.day).length > 8" 
+                  class="btn-view-all-photos"
+                  @click="openGalleryModal(dayObj.day, 0)"
+                >
+                  <Eye size="13" />
+                  <span>{{ lang === 'km' ? 'មើលទាំងអស់' : 'View All' }}</span>
+                </button>
+              </div>
+
+              <!-- Thumbnails Grid -->
+              <div class="day-gallery-grid">
+                <div 
+                  v-for="(photoUrl, pIdx) in getPhotosForDay(dayObj.day).slice(0, 8)" 
+                  :key="pIdx"
+                  class="gallery-thumb-item"
+                  @click="openGalleryModal(dayObj.day, pIdx)"
+                >
+                  <img :src="photoUrl" :alt="`Day ${dayObj.day} Photo ${pIdx + 1}`" loading="lazy" class="gallery-thumb-img" />
+                  <div class="thumb-hover-overlay">
+                    <Eye size="16" />
+                  </div>
+                  <!-- +More Badge on 8th item if more photos exist -->
+                  <div 
+                    v-if="pIdx === 7 && getPhotosForDay(dayObj.day).length > 8" 
+                    class="thumb-more-overlay"
+                  >
+                    <span>+{{ getPhotosForDay(dayObj.day).length - 8 }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -381,6 +426,16 @@
           </div>
         </div>
       </section>
+
+      <!-- Standard GalleryPhotoModal for Event Day Photos (Consistent with Facilities & Accommodation) -->
+      <GalleryPhotoModal
+        :is-open="isModalOpen"
+        :photos="modalPhotos"
+        v-model:current-index="currentPhotoIndex"
+        :title="modalTitle"
+        :subtitle="agenda.eventTitle"
+        @close="closeGalleryModal"
+      />
     </main>
 
     <RightSidebar />
@@ -392,7 +447,9 @@ import { ref, computed } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
+import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
 import { pricelessMemoriesAgenda } from '../../data/events.js';
+import { getEventPhotosByDay } from '../../assets/images/even/index.js';
 import { 
   Calendar, 
   Clock, 
@@ -402,12 +459,54 @@ import {
   Send, 
   Sparkles, 
   Shirt, 
-  CheckCircle2 
+  CheckCircle2,
+  Camera,
+  Eye
 } from 'lucide-vue-next';
 
 const { t, lang, openInquiryModal } = useLanguage();
 
 const selectedDayTab = ref(0); // 0 means all days, 1, 2, 3
+
+// Photo caching for each day
+const dayPhotosCache = {
+  1: getEventPhotosByDay(1),
+  2: getEventPhotosByDay(2),
+  3: getEventPhotosByDay(3)
+};
+
+const getPhotosForDay = (day) => {
+  return dayPhotosCache[day] || [];
+};
+
+// GalleryPhotoModal state
+const isModalOpen = ref(false);
+const activeModalDay = ref(1);
+const currentPhotoIndex = ref(0);
+
+const modalPhotos = computed(() => {
+  const list = getPhotosForDay(activeModalDay.value);
+  return list.map((src, idx) => ({
+    src,
+    alt: `Day 0${activeModalDay.value} Photo ${idx + 1}`
+  }));
+});
+
+const modalTitle = computed(() => {
+  return lang.value === 'km' 
+    ? `កម្រងរូបភាពសកម្មភាព ថ្ងៃទី ០${activeModalDay.value}` 
+    : `Day 0${activeModalDay.value} Photo Highlights`;
+});
+
+const openGalleryModal = (day, startIndex = 0) => {
+  activeModalDay.value = day;
+  currentPhotoIndex.value = startIndex;
+  isModalOpen.value = true;
+};
+
+const closeGalleryModal = () => {
+  isModalOpen.value = false;
+};
 
 const agenda = computed(() => {
   return pricelessMemoriesAgenda[lang.value] || pricelessMemoriesAgenda.km;
@@ -1219,5 +1318,155 @@ const getDressBadgeClass = (attire) => {
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+/* ====================================================
+   Day Event Photo Gallery Styling
+   ==================================================== */
+.day-gallery-card {
+  margin-top: 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.day-gallery-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gallery-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gallery-icon {
+  color: var(--primary);
+}
+
+.gallery-title-text {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.gallery-count-badge {
+  background: rgba(220, 38, 38, 0.1);
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(220, 38, 38, 0.2);
+}
+
+.btn-view-all-photos {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-view-all-photos:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* Grid of Thumbnails */
+.day-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 8px;
+}
+
+@media (max-width: 1100px) {
+  .day-gallery-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .day-gallery-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .day-gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.gallery-thumb-item {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #111827;
+  cursor: pointer;
+  border: 1px solid var(--border-color);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.gallery-thumb-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.gallery-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.gallery-thumb-item:hover .gallery-thumb-img {
+  transform: scale(1.08);
+}
+
+.thumb-hover-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.gallery-thumb-item:hover .thumb-hover-overlay {
+  opacity: 1;
+}
+
+.thumb-more-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  pointer-events: none;
 }
 </style>
