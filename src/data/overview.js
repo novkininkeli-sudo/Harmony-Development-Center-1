@@ -557,7 +557,7 @@ export const overviewData = {
         },
         {
           "name": "លោកស្រី ច័ន្ទ ដាវី",
-          "position": "សហស្ថាបនិក & ប្រធាន",
+          "position": "សហស្ថាបនិក & អគ្គនាយិកា",
           "image": "/images/team/member1.webp"
         },
         {
