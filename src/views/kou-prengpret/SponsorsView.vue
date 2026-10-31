@@ -341,6 +341,50 @@ const partnerBrands = [
     descEn: 'Digital technology and smart software infrastructure partner empowering seamless web platforms.',
     imageFile: 'image11.png',
     downloadFileName: 'LERTEK_Logo.png'
+  },
+  {
+    id: 12,
+    nameKm: 'កូនក្រមុំ ស្ទូឌីយោ (KounKromom Studio 1)',
+    nameEn: 'KounKromom Studio 1',
+    categoryKm: 'សេវាកម្មថតរូប សំអាងការ និងអាពាហ៍ពិពាហ៍',
+    categoryEn: 'Bridal, Wedding & Photography Studio',
+    descKm: 'សេវាកម្មថតរូបអាពាហ៍ពិពាហ៍ សំអាងការ និងការរៀបចំពិធីមង្គលការប្រកបដោយភាពប្រណីត និងកក់ក្តៅ',
+    descEn: 'Premier bridal and wedding photography studio capturing timeless memories and elegance.',
+    imageFile: 'image12.png',
+    downloadFileName: 'KounKromom_Studio_Logo.png'
+  },
+  {
+    id: 13,
+    nameKm: 'ស៊ី & ស៊ី ម៉ាត (C&C Mart)',
+    nameEn: 'C&C Mart',
+    categoryKm: 'ផ្សារទំនើប និងទំនិញប្រើប្រាស់ទូទៅ',
+    categoryEn: 'Supermarket, Retail & Family Essentials',
+    descKm: 'ការផ្គត់ផ្គង់ទំនិញប្រើប្រាស់ប្រចាំថ្ងៃ អាហារ និងសម្ភារៈគ្រួសារប្រកបដោយគុណភាពខ្ពស់',
+    descEn: 'One-stop retail supermarket providing quality everyday essentials and groceries for families.',
+    imageFile: 'image13.png',
+    downloadFileName: 'CC_Mart_Logo.png'
+  },
+  {
+    id: 14,
+    nameKm: 'ម៉ាក្សក្លឹប (Max\'s Club)',
+    nameEn: 'Max\'s Club',
+    categoryKm: 'កម្សាន្តកុមារ និងសកម្មភាពគ្រួសារ',
+    categoryEn: 'Children Entertainment & Family Fun Park',
+    descKm: 'មជ្ឈមណ្ឌលកម្សាន្តកុមារ និងសួនកម្សាន្តប្រកបដោយសុវត្ថិភាព ផ្ដល់នូវភាពរីករាយដល់ក្រុមគ្រួសារទាំងមូល',
+    descEn: 'Family amusement and children club offering fun, safe, and engaging recreation activities.',
+    imageFile: 'image14.png',
+    downloadFileName: 'Maxs_Club_Logo.png'
+  },
+  {
+    id: 15,
+    nameKm: 'ហួត ស្ទូឌីយោ (Hout Studio)',
+    nameEn: 'Hout Studio',
+    categoryKm: 'សិល្បៈថតរូប និងផលិតកម្មវីដេអូ',
+    categoryEn: 'Creative Photography & Media Studio',
+    descKm: 'ស្ទូឌីយោថតរូប និងផលិតកម្មរូបភាពស្តង់ដារខ្ពស់ ផ្ដោតលើការចងចាំដ៏មានតម្លៃសម្រាប់គូស្វាមីភរិយា និងគ្រួសារ',
+    descEn: 'Professional photography and creative media studio dedicated to memorable family milestones.',
+    imageFile: 'image15.png',
+    downloadFileName: 'Hout_Studio_Logo.png'
   }
 ];
 </script>
