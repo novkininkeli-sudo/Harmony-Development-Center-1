@@ -576,7 +576,7 @@ export const overviewData = {
           "image": "/images/team/member3.webp"
         },
         {
-          "name": "លោកស្រី សុំ ស៊ីណេត",
+          "name": "លោកស្រី ស៊ុំ ស៊ីណេត",
           "position": "សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាធុរកិច្ចជាន់ខ្ពស់",
           "image": "/images/team/member4.webp"
         },
@@ -1249,7 +1249,7 @@ export const overviewData = {
           "image": "/images/team/member3.webp"
         },
         {
-          "name": "Ms. SOUM SYNETH",
+          "name": "Ms. SYNETH SOUM ",
           "position": "Board & Senior Business Advisor",
           "image": "/images/team/member4.webp"
         },
