@@ -216,7 +216,7 @@
                 >
                   <div class="header-left">
                     <Columns size="15" class="acc-icon" />
-                    <span class="group-title-text">{{ lang === 'km' ? 'សរសរស្ដម្ភទាំង ៣' : 'Our Three Main Pillars' }}</span>
+                    <span class="group-title-text">{{ lang === 'km' ? 'សសរស្ដម្ភទាំង ៣' : 'Our Three Main Pillars' }}</span>
                   </div>
                   <ChevronDown size="14" class="acc-chevron" :class="{ 'rotated': isSectionOpen('pillars') }" />
                 </button>
