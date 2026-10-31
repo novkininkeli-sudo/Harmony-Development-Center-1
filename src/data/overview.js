@@ -556,13 +556,13 @@ export const overviewData = {
           "image": "/images/team/member7.webp"
         },
         {
-          "name": "លោកស្រី  ច័ន្ទ ដាវី",
-          "position": "សហស្ថាបនិក និងអគ្គនាយិកា",
+          "name": "លោកស្រី ច័ន្ទ ដាវី",
+          "position": "សហស្ថាបនិក & ប្រធាន",
           "image": "/images/team/member1.webp"
         },
         {
           "name": "លោកស្រី ឌុច លីនដា",
-          "position": "សមាជិកក្រុមប្រឹក្សាភិបាល អគ្គលេខាធិការ និងអ្នកនាំពាក្យ",
+          "position": "សមាជិកក្រុមប្រឹក្សាភិបាល និងអគ្គលេខាធិការ",
           "image": "/images/team/member6.webp"
         },
         {
@@ -582,7 +582,7 @@ export const overviewData = {
         },
         {
           "name": "លោកស្រី ពុធ មរកត",
-          "position": "សមាជិកក្រុមប្រឹក្សាភិបាល និងប្រធានផ្នែកអភិវឌ្ឍន៍សហគមន៍",
+          "position": "សមាជិកក្រុមប្រឹក្សាភិបាល និងប្រធានអភិវឌ្ឍន៍សហគមន៍",
           "image": "/images/team/member5.webp"
         }
       ]
@@ -855,7 +855,7 @@ export const overviewData = {
     "presidentMessage": {
       "title": "President’s Message",
       "welcome": "Welcome to KouPrenGPret, Harmony Development Center.",
-      "speaker": "Mrs. Chan Davy",
+      "speaker": "Ms. Chan Davy",
       "position": "President",
       "organization": "KouPrenGPret, Harmony Development Center",
       "signoffRole": "President, KouPrenGPret Harmony Development Center",
@@ -1225,17 +1225,17 @@ export const overviewData = {
       "levels": [
         {
           "name": "Mr. PICH CHETRA",
-          "position": "Founder & Board of Directors",
+          "position": "Founder & Chairman of the Board of Directors",
           "image": "/images/team/member7.webp"
         },
         {
-          "name": "Mrs. CHAN DAVY",
+          "name": "Ms. CHAN DAVY",
           "position": "Co-Founder & President",
           "image": "/images/team/member1.webp"
         },
         {
-          "name": "Mrs. DUCH LINDA",
-          "position": "Board & Secretary General & Spokesperson",
+          "name": "Ms. DUCH LINDA",
+          "position": "Board & Secretary General",
           "image": "/images/team/member6.webp"
         },
         {
@@ -1245,16 +1245,16 @@ export const overviewData = {
         },
         {
           "name": "H.E. DY RATHA",
-          "position": "Board & CEO",
+          "position": "Board & Chief Executive Officer",
           "image": "/images/team/member3.webp"
         },
         {
-          "name": "Mrs. SYNETH SOUM",
+          "name": "Ms. SYNETH SOUM",
           "position": "Board & Senior Business Advisor",
           "image": "/images/team/member4.webp"
         },
         {
-          "name": "Mrs. PUTH MORKOTH",
+          "name": "Ms. PUTH MORKOTH",
           "position": "Board & Director of Community Development",
           "image": "/images/team/member5.webp"
         }
