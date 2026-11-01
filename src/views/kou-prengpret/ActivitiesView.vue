@@ -33,6 +33,13 @@
             <span>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធ Junior (១០ គូ)' : 'Junior KouPrenGPret (10 Couples)' }}</span>
           </router-link>
           <router-link 
+            to="/kou-prengpret/what-we-have-done" 
+            class="tab-btn"
+          >
+            <CheckCircle2 size="15" />
+            <span>{{ lang === 'km' ? 'បេសកកម្មដែលបានធ្វើ' : 'What We Have Done' }}</span>
+          </router-link>
+          <router-link 
             to="/kou-prengpret/new-couples" 
             class="tab-btn"
           >
@@ -374,7 +381,7 @@ import CouplePhotoModal from '../../components/common/CouplePhotoModal.vue';
 import { getCouplePrimaryImage, getCoupleGalleryImages, hasCoupleQuote } from '../../assets/images/kou-prengpret/index.js';
 import { 
   Award, Sparkles, Calendar, Eye, Images, Heart, Maximize2,
-  Volume2, Play, Pause, X as CloseIcon, UserPlus, ArrowRight, BookOpen 
+  Volume2, Play, Pause, X as CloseIcon, UserPlus, ArrowRight, BookOpen, CheckCircle2 
 } from 'lucide-vue-next';
 
 const route = useRoute();

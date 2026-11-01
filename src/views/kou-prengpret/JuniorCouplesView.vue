@@ -50,6 +50,13 @@
             <span>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធ Junior (១០ គូ)' : 'Junior KouPrenGPret (10 Couples)' }}</span>
           </router-link>
           <router-link 
+            to="/kou-prengpret/what-we-have-done" 
+            class="tab-btn"
+          >
+            <CheckCircle2 size="15" />
+            <span>{{ lang === 'km' ? 'បេសកកម្មដែលបានធ្វើ' : 'What We Have Done' }}</span>
+          </router-link>
+          <router-link 
             to="/kou-prengpret/new-couples" 
             class="tab-btn"
           >
@@ -213,7 +220,7 @@ import {
 } from '../../assets/images/kou-prengpret-junior/index.js';
 import { 
   UserPlus, Sparkles, Award, Heart, Calendar, 
-  Eye, Images, Maximize2, ArrowRight 
+  Eye, Images, Maximize2, ArrowRight, CheckCircle2 
 } from 'lucide-vue-next';
 
 const { t, lang } = useLanguage();
