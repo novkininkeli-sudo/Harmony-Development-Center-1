@@ -267,9 +267,6 @@
                     <router-link to="/services/networking-events" class="acc-sub-link" @click="onNavClick">
                       <span>{{ lang === 'km' ? 'បណ្តាញទំនាក់ទំនង និងការរៀបចំព្រឹត្តិការណ៍' : 'Networking & Events' }}</span>
                     </router-link>
-                    <router-link to="/services/what-we-have-done" :class="['acc-sub-link', { active: $route.path.startsWith('/services/what-we-have-done') || $route.path.startsWith('/kou-prengpret/what-we-have-done') || $route.path.startsWith('/services/missions') }]" @click="onNavClick">
-                      <span>{{ lang === 'km' ? 'បេសកកម្មដែលបានធ្វើ' : 'What We Have Done' }}</span>
-                    </router-link>
                   </div>
                 </transition>
               </div>
@@ -588,12 +585,15 @@
                 >
                   <div class="header-left">
                     <Calendar size="15" class="acc-icon" />
-                    <span class="group-title-text">{{ lang === 'km' ? 'កម្មវិធីធំៗ' : 'Main Events' }}</span>
+                    <span class="group-title-text">{{ lang === 'km' ? 'កម្មវិធី' : 'Events' }}</span>
                   </div>
                   <ChevronDown size="14" class="acc-chevron" :class="{ 'rotated': isSectionOpen('events') }" />
                 </button>
                 <transition name="accordion">
                   <div v-show="isSectionOpen('events')" class="nav-group-items">
+                    <router-link to="/events/main-events" class="acc-sub-link" @click="onNavClick">
+                      <span>{{ lang === 'km' ? 'កម្មវិធីធំៗប្រចាំឆ្នាំ' : 'Main Events' }}</span>
+                    </router-link>
                     <router-link to="/events/upcoming-events" class="acc-sub-link" @click="onNavClick">
                       <span>{{ lang === 'km' ? 'កម្មវិធីខាងមុខ' : 'Upcoming Events' }}</span>
                     </router-link>
@@ -618,6 +618,20 @@
                       <transition name="accordion">
                         <div v-show="isSectionOpen('mou')" class="nested-group-items">
                           <router-link 
+                            to="/events/mou/governor-of-mondulkiri" 
+                            :class="['acc-nested-link', { active: $route.path === '/events/mou/governor-of-mondulkiri' }]"
+                            @click="onNavClick"
+                          >
+                            <span>Courtesy Visit Governor of Mondulkiri</span>
+                          </router-link>
+                          <router-link 
+                            to="/events/mou/min-of-culture-fine-arts" 
+                            :class="['acc-nested-link', { active: $route.path === '/events/mou/min-of-culture-fine-arts' }]"
+                            @click="onNavClick"
+                          >
+                            <span>Ministry of Culture & Fine Arts</span>
+                          </router-link>
+                          <router-link 
                             to="/events/mou/min-of-info-2025" 
                             :class="['acc-nested-link', { active: $route.path === '/events/mou/min-of-info-2025' }]"
                             @click="onNavClick"
@@ -638,13 +652,7 @@
                           >
                             <span>Ministry of Information</span>
                           </router-link>
-                          <router-link 
-                            to="/events/mou/governor-of-mondulkiri" 
-                            :class="['acc-nested-link', { active: $route.path === '/events/mou/governor-of-mondulkiri' }]"
-                            @click="onNavClick"
-                          >
-                            <span>Courtesy Visit Governor of Mondulkiri</span>
-                          </router-link>
+                         
                         </div>
                       </transition>
                     </div>
