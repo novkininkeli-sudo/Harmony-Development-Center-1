@@ -410,6 +410,16 @@ const routes = [
     component: () => import("../views/kou-prengpret/JuniorCouplesView.vue"),
   },
   {
+    path: "/kou-prengpret/what-we-have-done",
+    alias: [
+      "/kou-prengpret/missions",
+      "/kou-prengpret/role-models/what-we-have-done",
+      "/kou-prengpret/activities/what-we-have-done"
+    ],
+    name: "KouPrenGPretWhatWeHaveDone",
+    component: () => import("../views/kou-prengpret/WhatWeHaveDoneView.vue"),
+  },
+  {
     path: "/kou-prengpret/new-couples",
     alias: ["/kou-prengpret/activities/new-couples"],
     name: "KouPrenGPretNewCouples",

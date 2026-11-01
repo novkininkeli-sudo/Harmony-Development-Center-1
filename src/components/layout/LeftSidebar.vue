@@ -456,6 +456,12 @@
                       >
                         <span>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធ Junior' : 'Junior KouPrenGPret' }}</span>
                       </router-link>
+                      <router-link 
+                        to="/kou-prengpret/what-we-have-done" 
+                        :class="['acc-nested-link', { active: $route.path.startsWith('/kou-prengpret/what-we-have-done') || $route.path.startsWith('/kou-prengpret/missions') }]"
+                      >
+                        <span>{{ lang === 'km' ? 'បេសកកម្មដែលបានធ្វើ' : 'What We Have Done' }}</span>
+                      </router-link>
                     </div>
                   </transition>
                 </div>
@@ -738,7 +744,7 @@ const isSectionActive = (sectionKey) => {
     case 'kouActivities':
       return path.startsWith('/kou-prengpret');
     case 'kouRoleModels':
-      return path === '/kou-prengpret/activities' || path.startsWith('/kou-prengpret/role-models') || path.startsWith('/kou-prengpret/senior') || path.startsWith('/kou-prengpret/junior');
+      return path === '/kou-prengpret/activities' || path.startsWith('/kou-prengpret/role-models') || path.startsWith('/kou-prengpret/senior') || path.startsWith('/kou-prengpret/junior') || path.startsWith('/kou-prengpret/what-we-have-done') || path.startsWith('/kou-prengpret/missions');
     case 'events':
       return path.startsWith('/events');
     case 'mou':
@@ -812,7 +818,7 @@ const updateActiveSectionFromRoute = () => {
   }
   if (path.startsWith('/kou-prengpret')) {
     openSections.value.kouActivities = true;
-    if (path.startsWith('/kou-prengpret/activities') || path.startsWith('/kou-prengpret/role-models') || path.startsWith('/kou-prengpret/senior') || path.startsWith('/kou-prengpret/junior')) {
+    if (path.startsWith('/kou-prengpret/activities') || path.startsWith('/kou-prengpret/role-models') || path.startsWith('/kou-prengpret/senior') || path.startsWith('/kou-prengpret/junior') || path.startsWith('/kou-prengpret/what-we-have-done') || path.startsWith('/kou-prengpret/missions')) {
       openSections.value.kouRoleModels = true;
     }
   }

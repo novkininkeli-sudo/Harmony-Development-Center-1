@@ -62,7 +62,7 @@ export const commonData = {
         "Head Office៖ កោះស្លាកែត ស្ទូឌីយោ ផ្លូវជាតិលេខ ១ ភូមិដីឥដ្ឋកោះផុស ឃុំដីឥដ្ឋ ស្រុកកៀនស្វាយ ខេត្តកណ្តាល ព្រះរាជាណាចក្រកម្ពុជា",
         "“A Destination Blending Culture, Nature and Diverse Culinary Experiences.”"
       ],
-      "copyright": "រក្សាសិទ្ធិគ្រប់យ៉ាង © ០១​. ០១. ២០២៣ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា ( KouPrenGPret Harmony Development Center )។ យកលំនាំតាមរចនាបថស្ថាប័នស្តង់ដារ។"
+      "copyright": "រក្សាសិទ្ធិគ្រប់យ៉ាង ដាវិត្រា © ០១​. ០១. ២០២៣ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា ( KouPrenGPret Harmony Development Center )។ យកលំនាំតាមរចនាបថស្ថាប័នស្តង់ដារ។"
     }
   },
   "en": {
@@ -128,7 +128,7 @@ export const commonData = {
         "Head Office: Koh Slaket Studios, National Road 1, Phum Dey Eth Koh Phos, Khum Dey Eth, Kien Svay District, Kandal Province, Cambodia.",
         "“A Destination Blending Culture, Nature and Diverse Culinary Experiences.”"
       ],
-      "copyright": "All Rights Reserved © 01. 01. 2023 KouPrenGPret Harmony Development Center. Inspired by standard academic portal excellence."
+      "copyright": "All Rights Reserved Davitra © 01. 01. 2023 KouPrenGPret Harmony Development Center. Inspired by standard academic portal excellence."
     }
   }
 };
