@@ -161,8 +161,7 @@ const routes = [
       "/kou-prengpret/what-we-have-done",
       "/kou-prengpret/missions"
     ],
-    name: "ServiceWhatWeHaveDone",
-    component: () => import("../views/services/WhatWeHaveDoneView.vue"),
+    redirect: "/services/coaching-counselling",
   },
 
   // C. HDC Merchandise & Products
@@ -457,8 +456,13 @@ const routes = [
     component: () => import("../views/events/index.vue"),
   },
   {
+    path: "/events/main-events",
+    alias: ["/main-events"],
+    name: "MainEvents",
+    component: () => import("../views/events/MainEventsView.vue"),
+  },
+  {
     path: "/events/upcoming-events",
-    alias: ["/events/main-events"],
     name: "EventsUpcoming",
     component: () => import("../views/events/UpcomingEventsView.vue"),
   },

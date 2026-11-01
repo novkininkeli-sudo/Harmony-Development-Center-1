@@ -743,9 +743,28 @@ onUnmounted(() => {
 
 /* Responsive adjustments */
 @media (max-width: 640px) {
+  .gallery-modal-content {
+    gap: 0;
+  }
   .gallery-photo-stage.tiktok-stage {
-    height: calc(100dvh - 170px);
-    border-radius: 8px;
+    height: calc(100dvh - 120px);
+    border-radius: 0;
+  }
+  .tiktok-photo-slide {
+    padding: 0;
+  }
+  .tiktok-slide-inner {
+    width: 100%;
+    height: 100%;
+  }
+  .tiktok-photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 0;
+  }
+  .gallery-thumbs-strip {
+    display: none;
   }
   .tiktok-floating-controls {
     right: 8px;
