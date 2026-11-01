@@ -48,13 +48,6 @@
             <span>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធ Junior (១០ គូ)' : 'Junior KouPrenGPret (10 Couples)' }}</span>
           </router-link>
           <router-link 
-            to="/kou-prengpret/what-we-have-done" 
-            class="tab-btn"
-          >
-            <CheckCircle2 size="15" />
-            <span>{{ lang === 'km' ? 'បេសកកម្មដែលបានធ្វើ' : 'What We Have Done' }}</span>
-          </router-link>
-          <router-link 
             to="/kou-prengpret/new-couples" 
             class="tab-btn active"
           >

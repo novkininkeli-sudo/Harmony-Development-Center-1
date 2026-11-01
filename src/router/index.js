@@ -154,6 +154,16 @@ const routes = [
     name: "ServiceNetworkingEvents",
     component: () => import("../views/services/NetworkingEventsView.vue"),
   },
+  {
+    path: "/services/what-we-have-done",
+    alias: [
+      "/services/missions",
+      "/kou-prengpret/what-we-have-done",
+      "/kou-prengpret/missions"
+    ],
+    name: "ServiceWhatWeHaveDone",
+    component: () => import("../views/services/WhatWeHaveDoneView.vue"),
+  },
 
   // C. HDC Merchandise & Products
   {
@@ -408,16 +418,6 @@ const routes = [
     ],
     name: "KouPrenGPretJuniorCouples",
     component: () => import("../views/kou-prengpret/JuniorCouplesView.vue"),
-  },
-  {
-    path: "/kou-prengpret/what-we-have-done",
-    alias: [
-      "/kou-prengpret/missions",
-      "/kou-prengpret/role-models/what-we-have-done",
-      "/kou-prengpret/activities/what-we-have-done"
-    ],
-    name: "KouPrenGPretWhatWeHaveDone",
-    component: () => import("../views/kou-prengpret/WhatWeHaveDoneView.vue"),
   },
   {
     path: "/kou-prengpret/new-couples",

@@ -8,9 +8,7 @@
         <nav class="breadcrumb-trail" aria-label="Breadcrumb">
           <router-link to="/">{{ t.nav.home }}</router-link>
           <span class="crumb-sep">/</span>
-          <router-link to="/kou-prengpret">{{ t.kouPrenGPret.title }}</router-link>
-          <span class="crumb-sep">/</span>
-          <router-link to="/kou-prengpret/activities">{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធគំរូ' : 'Role Models' }}</router-link>
+          <router-link to="/services">{{ t.revenue.title }}</router-link>
           <span class="crumb-sep">/</span>
           <span class="active-crumb">{{ lang === 'km' ? 'បេសកកម្មដែលបានធ្វើ' : 'What We Have Done' }}</span>
         </nav>
@@ -19,7 +17,7 @@
         <header class="page-header-section">
           <div class="header-badge">
             <CheckCircle2 size="14" />
-            <span>{{ lang === 'km' ? 'បេសកកម្ម និងសមិទ្ធផល' : 'MISSIONS & ACCOMPLISHMENTS' }}</span>
+            <span>{{ lang === 'km' ? 'សសរស្តម្ភសេវាកម្មសំខាន់ៗទាំង ៥ • សមិទ្ធផល' : '5 CORE SERVICE AREAS • ACCOMPLISHMENTS' }}</span>
           </div>
           <h1 class="page-main-title">
             {{ lang === 'km' ? 'បេសកកម្មដែលបានធ្វើ (What We Have Done)' : 'What We Have Done' }}
@@ -32,38 +30,6 @@
           </p>
           <div class="gold-divider"></div>
         </header>
-
-        <!-- Role Model Quick Tabs / Navigation Switcher -->
-        <div class="role-models-nav-tabs">
-          <router-link 
-            to="/kou-prengpret/activities" 
-            class="tab-btn"
-          >
-            <Award size="15" />
-            <span>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធ Senior (៣៨ គូ)' : 'Senior KouPrenGPret (38 Couples)' }}</span>
-          </router-link>
-          <router-link 
-            to="/kou-prengpret/junior-couples" 
-            class="tab-btn"
-          >
-            <Sparkles size="15" />
-            <span>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធ Junior (១០ គូ)' : 'Junior KouPrenGPret (10 Couples)' }}</span>
-          </router-link>
-          <router-link 
-            to="/kou-prengpret/what-we-have-done" 
-            class="tab-btn active"
-          >
-            <CheckCircle2 size="15" />
-            <span>{{ lang === 'km' ? 'បេសកកម្មដែលបានធ្វើ' : 'What We Have Done' }}</span>
-          </router-link>
-          <router-link 
-            to="/kou-prengpret/new-couples" 
-            class="tab-btn"
-          >
-            <UserPlus size="15" />
-            <span>{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធថ្មីៗ (ចុះឈ្មោះ)' : 'New Couples (Join)' }}</span>
-          </router-link>
-        </div>
 
         <!-- Featured Mission Story Box -->
         <div class="mission-story-banner">
@@ -301,69 +267,20 @@ const closeModal = () => {
   border-radius: 2px;
 }
 
-/* Role Model Tabs */
-.role-models-nav-tabs {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 18px 0 24px;
-  padding: 6px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  flex-wrap: wrap;
-}
 
-.tab-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: #64748b;
-  background: transparent;
-  border-radius: 6px;
-  text-decoration: none;
-  transition: all 0.15s ease;
-}
-
-.tab-btn:hover {
-  color: var(--primary-blue, #002d5c);
-  background: #ffffff;
-}
-
-.tab-btn.active {
-  color: var(--primary-blue, #002d5c) !important;
-  background: #ffffff !important;
-  font-weight: 700;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-  border: 1px solid #e2e8f0;
-}
 
 /* Featured Mission Story Banner */
 .mission-story-banner {
-  background: linear-gradient(135deg, #0b2240 0%, #173863 100%);
+  background: #ffffff;
   border-radius: 16px;
-  padding: 26px 28px;
+  padding: 28px 30px;
   margin-bottom: 30px;
-  color: #ffffff;
-  box-shadow: 0 6px 20px rgba(11, 34, 64, 0.15);
+  color: var(--text-dark, #1e293b);
+  box-shadow: 0 4px 20px rgba(0, 45, 92, 0.08);
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(230, 202, 101, 0.25);
-}
-
-.mission-story-banner::after {
-  content: '';
-  position: absolute;
-  top: -50px;
-  right: -50px;
-  width: 180px;
-  height: 180px;
-  background: radial-gradient(circle, rgba(230, 202, 101, 0.15) 0%, transparent 70%);
-  border-radius: 50%;
-  pointer-events: none;
+  border: 1px solid #e2e8f0;
+  border-left: 5px solid #b8860b;
 }
 
 .story-badge-row {
@@ -378,12 +295,12 @@ const closeModal = () => {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(230, 202, 101, 0.2);
-  color: #f7e7a9;
-  border: 1px solid rgba(230, 202, 101, 0.4);
+  background: #fef9c3;
+  color: #854d0e;
+  border: 1px solid #fde047;
   padding: 4px 12px;
   border-radius: 20px;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 700;
 }
 
@@ -391,66 +308,68 @@ const closeModal = () => {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: rgba(255, 255, 255, 0.12);
-  color: #e2e8f0;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
   padding: 4px 12px;
   border-radius: 20px;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 600;
 }
 
 .story-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.48;
-  color: #ffffff;
-  margin: 0 0 12px;
+  font-size: 1.32rem;
+  font-weight: 800;
+  line-height: 1.55;
+  color: #0b2240 !important;
+  margin: 0 0 14px;
   letter-spacing: -0.01em;
 }
 
 .story-desc {
-  font-size: 0.92rem;
-  line-height: 1.65;
-  color: #cbd5e1;
-  margin: 0 0 20px;
+  font-size: 1.05rem !important;
+  line-height: 1.85 !important;
+  color: #334155 !important;
+  margin: 0 0 22px !important;
+  font-weight: 400;
 }
 
 .story-meta-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 14px;
-  background: rgba(255, 255, 255, 0.06);
-  padding: 14px 18px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #f8fafc;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
 }
 
 .meta-item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .meta-icon {
-  color: #e6ca65;
+  color: #b8860b;
   flex-shrink: 0;
 }
 
 .meta-label {
   display: block;
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   text-transform: uppercase;
-  color: #94a3b8;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  color: #64748b;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   margin-bottom: 2px;
 }
 
 .meta-val {
   display: block;
-  font-size: 0.85rem;
+  font-size: 0.92rem;
   font-weight: 700;
-  color: #f8fafc;
+  color: #0f172a;
 }
 
 /* Gallery Showcase */
