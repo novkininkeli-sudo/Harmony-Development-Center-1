@@ -551,17 +551,17 @@ export const overviewData = {
       "title": "រចនាសម្ព័ន្ធដឹកនាំ",
       "levels": [
         {
-          "name": "លោក ពេជ្រ ចិត្រា",
+          "name": "ពេជ្រ ចិត្រា",
           "position": "ស្ថាបនិក និងប្រធានក្រុមប្រឹក្សាភិបាល",
           "image": "/images/team/member7.webp"
         },
         {
-          "name": "លោកស្រី ច័ន្ទ ដាវី",
+          "name": "ច័ន្ទ ដាវី",
           "position": "សហស្ថាបនិក & អគ្គនាយិកា",
           "image": "/images/team/member1.webp"
         },
         {
-          "name": "លោកស្រី ឌុច លីនដា",
+          "name": "ឌុច លីនដា",
           "position": "សមាជិកក្រុមប្រឹក្សាភិបាល និងអគ្គលេខាធិការ",
           "image": "/images/team/member6.webp"
         },
@@ -576,13 +576,13 @@ export const overviewData = {
           "image": "/images/team/member3.webp"
         },
         {
-          "name": "លោកស្រី ស៊ុំ ស៊ីណេត",
-          "position": "សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាធុរកិច្ចជាន់ខ្ពស់",
+          "name": "ស៊ុំ ស៊ីណែត",
+          "position": "សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាជាន់ខ្ពស់ផ្នែកធុរកិច្ច",
           "image": "/images/team/member4.webp"
         },
         {
           "name": "លោកស្រី ពុធ មរកត",
-          "position": "សមាជិកក្រុមប្រឹក្សាភិបាល និងប្រធានអភិវឌ្ឍន៍សហគមន៍",
+          "position": "សមាជិកក្រុមប្រឹក្សាភិបាល និងនាយិកាអភិវឌ្ឍន៍សហគមន៍",
           "image": "/images/team/member5.webp"
         }
       ]
@@ -641,7 +641,7 @@ export const overviewData = {
       ]
     },
     "biography": {
-      "name": "លោក ពេជ្រ ចិត្រា",
+      "name": "ពេជ្រ ចិត្រា",
       "subtitle": "សហគ្រិន | ផលិតករ | អ្នកជំរុញការអភិវឌ្ឍសង្គម | ពិធីករ",
       "title": "ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប",
       "focusLabel": "វិស័យអាជីវកម្ម៖",
@@ -670,7 +670,7 @@ export const overviewData = {
           ]
         }
       ],
-      "footer": "លោក ពេជ្រ ចិត្រា | ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប"
+      "footer": "ពេជ្រ ចិត្រា | ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប"
     }
   },
   "en": {
@@ -1224,17 +1224,17 @@ export const overviewData = {
       "title": "Organizational Structure",
       "levels": [
         {
-          "name": "Mr. PICH CHETRA",
+          "name": "PICH CHETRA",
           "position": "Founder & Chairman of the Board of Directors",
           "image": "/images/team/member7.webp"
         },
         {
-          "name": "Ms. CHAN DAVY",
+          "name": "CHAN DAVY",
           "position": "Co-Founder & President",
           "image": "/images/team/member1.webp"
         },
         {
-          "name": "Ms. DUCH LINDA",
+          "name": "DUCH LINDA",
           "position": "Board & Secretary General",
           "image": "/images/team/member6.webp"
         },
@@ -1249,7 +1249,7 @@ export const overviewData = {
           "image": "/images/team/member3.webp"
         },
         {
-          "name": "Ms. SYNETH SOUM ",
+          "name": "SYNETH SOUM ",
           "position": "Board & Senior Business Advisor",
           "image": "/images/team/member4.webp"
         },
