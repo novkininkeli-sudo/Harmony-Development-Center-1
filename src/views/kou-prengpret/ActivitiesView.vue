@@ -809,11 +809,7 @@ function closeCoupleModal() {
   border: 1px solid rgba(212, 175, 55, 0.4);
 }
 .founder-photo-container {
-  aspect-ratio: 4 / 3.4;
-  background: #0b1329;
-}
-.founder-img {
-  object-position: center center;
+  background: #f8fafc;
 }
 .founder-chip {
   background: #fffbeb;
@@ -901,20 +897,14 @@ function closeCoupleModal() {
 .couple-photo-container {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3.2;
-  background: #0f172a;
+  background: #f8fafc;
   overflow: hidden;
   cursor: pointer;
 }
 .couple-img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  transition: transform 0.4s ease;
-}
-.couple-photo-container:hover .couple-img {
-  transform: scale(1.05);
+  height: auto;
 }
 .photo-overlay-actions {
   position: absolute;

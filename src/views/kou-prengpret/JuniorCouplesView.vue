@@ -495,22 +495,15 @@ function closeCoupleModal() {
 .couple-photo-container {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3.2;
-  background: #0f172a;
+  background: #f8fafc;
   overflow: hidden;
   cursor: pointer;
 }
 
 .couple-img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  transition: transform 0.4s ease;
-}
-
-.couple-photo-container:hover .couple-img {
-  transform: scale(1.05);
+  height: auto;
 }
 
 .photo-overlay-actions {
