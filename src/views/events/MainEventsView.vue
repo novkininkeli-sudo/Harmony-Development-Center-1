@@ -54,7 +54,7 @@
               :class="{ active: selectedCategory === 'drone' }"
               @click="selectedCategory = 'drone'"
             >
-              {{ lang === 'km' ? 'ទិដ្ឋភាពពីលើអាកាស (Drone)' : 'Drone / Aerial' }} (4)
+              {{ lang === 'km' ? 'ទិដ្ឋភាពពីលើអាកាស (Drone)' : 'Drone / Aerial' }} ({{ droneCount }})
             </button>
             <button 
               type="button" 
@@ -62,7 +62,7 @@
               :class="{ active: selectedCategory === 'ground' }"
               @click="selectedCategory = 'ground'"
             >
-              {{ lang === 'km' ? 'សកម្មភាពកម្មវិធី' : 'Ceremonies' }} (15)
+              {{ lang === 'km' ? 'សកម្មភាពកម្មវិធី' : 'Ceremonies' }} ({{ groundCount }})
             </button>
           </div>
         </div>
@@ -150,6 +150,8 @@ const photos = rawPhotoUrls.map((src, index) => {
 });
 
 const selectedCategory = ref('all');
+const droneCount = computed(() => photos.filter(p => p.isDrone).length);
+const groundCount = computed(() => photos.filter(p => !p.isDrone).length);
 
 const filteredPhotos = computed(() => {
   if (selectedCategory.value === 'drone') {
