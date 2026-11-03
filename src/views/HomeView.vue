@@ -2902,7 +2902,7 @@ p.impact-quote-khmer {
   position: absolute;
   top: 12px;
   right: 12px;
-  background: rgba(255,255,255,0.1);
+  background: #162646;
   border: 1px solid rgba(255,255,255,0.2);
   border-radius: 7px;
   color: #cbd5e1;
@@ -2914,7 +2914,7 @@ p.impact-quote-khmer {
   transition: all 0.2s;
   z-index: 2;
 }
-.esp-close-btn:hover { background: rgba(255,255,255,0.22); color: #ffffff; }
+.esp-close-btn:hover { background: #243b60; color: #ffffff; }
 .esp-top-bar {
   display: flex;
   align-items: center;
