@@ -254,13 +254,13 @@ export const eventsData = {
     "mainEvents": [
       {
         "id": 1,
-        "title": "កម្មវិធីគូព្រេងព្រឹទ្ធ The priceless memories",
-        "date": "ថ្ងៃទី ០១-០៣ ខែ កក្កដា ឆ្នាំ ២០២៦",
-        "time": "០១, ០២, ០៣ កក្កដា ២០២៦ (៣ ថ្ងៃ ២ យប់)",
+        "title": "ជំនួបជាមួយវិនិយោគិនជប៉ុននិងអាមេរិក",
+        "date": "ថ្ងៃទី ០១ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦",
+        "time": "០១ វិច្ឆិកា ២០២៦",
         "location": "កោះស្លាកែត ស្ទូឌីយោ និងរីសត (ផ្លូវជាតិលេខ១)",
         "tag": "កម្មវិធីពិសេស",
         "image": "/images/events/priceless-memories-cover.webp",
-        "desc": "កម្មវិធីជួបជុំគូព្រេងព្រឹទ្ធ រយៈពេល ៣ថ្ងៃ ២យប់ នៅកោះស្លាកែត ស្ទូឌីយោ និងរីសត៖ ថតចម្រៀងឆ្លងឆ្លើយ ថតកាយវិការ ផាត់មុខតុបតែងឈុតបុរាណសម័យលង្វែក កិច្ចសម្ភាសន៍គូព្រេងព្រឹទ្ធ និងរាត្រីសមោលសរដ៏ឱឡារិក។"
+        "desc": "ជំនួបពិភាក្សាការងារ និងស្វែងរកឱកាសវិនិយោគជាយុទ្ធសាស្ត្ររវាងថ្នាក់ដឹកនាំ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍ ហាម៉ូនី (HDC) ជាមួយដៃគូវិនិយោគិនមកពីប្រទេសជប៉ុន និងសហរដ្ឋអាមេរិក។"
       }
     ],
     "agenda": pricelessMemoriesAgenda.km,
@@ -294,13 +294,13 @@ export const eventsData = {
     "mainEvents": [
       {
         "id": 1,
-        "title": "Kou PrenGPret Program: 'The Priceless Memories'",
-        "date": "July 01-03, 2026",
-        "time": "July 01, 02, 03, 2026 (3 Days 2 Nights)",
+        "title": "Meeting with Japanese and American Investors",
+        "date": "November 01, 2026",
+        "time": "November 01, 2026",
         "location": "Koh Slaket Studios & Resort (National Road 1)",
         "tag": "Upcoming Highlight",
         "image": "/images/events/priceless-memories-cover.webp",
-        "desc": "A special 3-day 2-night retreat for Kou PrenGPret couples at Koh Slaket Studios & Resort: duet music video recording, traditional Longvek era attired interviews, keepsake photo/video production, and an elegant grand gala evening."
+        "desc": "A strategic meeting and investment dialogue between Harmony Development Center (HDC) leadership and distinguished investors from Japan and the United States."
       }
     ],
     "agenda": pricelessMemoriesAgenda.en,

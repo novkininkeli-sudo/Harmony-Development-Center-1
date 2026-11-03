@@ -83,8 +83,8 @@
                 >
                   <!-- date badge -->
                   <div class="ehub-date-badge">
-                    <span class="ehub-date-month">{{ lang === 'km' ? 'កក្កដា' : 'JUL' }}</span>
-                    <span class="ehub-date-day">០១–០៣</span>
+                    <span class="ehub-date-month">{{ lang === 'km' ? 'វិច្ឆិកា' : 'NOV' }}</span>
+                    <span class="ehub-date-day">០១</span>
                   </div>
                   <!-- info -->
                   <div class="ehub-event-info">
@@ -215,15 +215,15 @@
                   <!-- Top accent bar -->
                   <div class="esp-top-bar">
                     <span class="esp-live-dot"><span class="dot-pulse"></span>{{ lang === 'km' ? 'ខាងមុខ' : 'Upcoming' }}</span>
-                    <span class="esp-org-label">HDC × KouPrenGPret</span>
+                    <span class="esp-org-label">HDC</span>
                   </div>
 
                   <!-- Date block -->
                   <div class="esp-date-block">
                     <div class="esp-month-label">
-                      {{ lang === 'km' ? 'កក្កដា' : 'JULY' }}
+                      {{ lang === 'km' ? 'វិច្ឆិកា' : 'NOVEMBER' }}
                     </div>
-                    <div class="esp-day-range">០១ – ០៣</div>
+                    <div class="esp-day-range">០១</div>
                     <div class="esp-year-label">{{ lang === 'km' ? 'ឆ្នាំ ២០២៦' : '2026' }}</div>
                   </div>
 
@@ -235,9 +235,9 @@
                   <!-- Event info -->
                   <div class="esp-event-info">
                     <h2 class="esp-event-title">
-                      {{ lang === 'km' ? 'កម្មវិធីគូព្រេងព្រឹទ្ធ' : 'Kou PrenGPret Program' }}
+                      {{ lang === 'km' ? 'ជំនួបជាមួយវិនិយោគិនជប៉ុននិងអាមេរិក' : 'Meeting with Japanese & US Investors' }}
                     </h2>
-                    <p class="esp-event-subtitle">The Priceless Memories</p>
+                    <p class="esp-event-subtitle">{{ lang === 'km' ? 'កិច្ចសន្ទនាវិនិយោគជាយុទ្ធសាស្ត្រ' : 'Strategic Investment Dialogue' }}</p>
 
                     <div class="esp-location-row">
                       <MapPin size="13" class="esp-loc-ico" />
@@ -246,7 +246,7 @@
 
                     <div class="esp-duration-row">
                       <Clock size="13" class="esp-dur-ico" />
-                      <span>{{ lang === 'km' ? '៣ ថ្ងៃ ២ យប់' : '3 Days 2 Nights' }}</span>
+                      <span>{{ lang === 'km' ? '១ ថ្ងៃពេញ' : 'Full Day Event' }}</span>
                     </div>
                   </div>
 
@@ -2406,12 +2406,13 @@ p.impact-quote-khmer {
 }
 .events-badge {
   background: linear-gradient(90deg, #162646, #0d1a33);
-  color: #ffea79;
-  border: 1px solid rgba(229,169,27,0.3);
+  color: var(--hdc-gold, #BD9350);
+  border: 1px solid rgba(189, 147, 80, 0.4);
 }
 .anno-badge {
-  background: linear-gradient(90deg, #5b21b6, #4c1d95);
-  color: #e9d5ff;
+  background: linear-gradient(90deg, #162646, #0e192f);
+  color: var(--hdc-gold, #BD9350);
+  border: 1px solid rgba(189, 147, 80, 0.4);
 }
 
 /* ── Event rows ── */
@@ -2447,7 +2448,7 @@ p.impact-quote-khmer {
   font-family: var(--font-khmer-title);
   font-size: 0.62rem;
   font-weight: 700;
-  color: #ffea79;
+  color: var(--hdc-gold, #BD9350);
   letter-spacing: 0.5px;
   line-height: 1;
   margin-bottom: 2px;
@@ -2504,7 +2505,7 @@ p.impact-quote-khmer {
   transition: all 0.2s;
   text-decoration: none;
 }
-.ehub-row-arrow:hover { background: var(--primary-blue); color: #ffea79; border-color: var(--primary-blue); }
+.ehub-row-arrow:hover { background: var(--primary-blue); color: var(--hdc-gold, #BD9350); border-color: var(--primary-blue); }
 
 /* ── Announcement rows ── */
 .ehub-anno-list { display: flex; flex-direction: column; gap: 8px; flex: 1; }
@@ -2530,23 +2531,23 @@ p.impact-quote-khmer {
   flex-shrink: 0;
   margin-top: 5px;
 }
-.adot-1 { background: #7c3aed; }
-.adot-2 { background: #0284c7; }
-.adot-3 { background: #16a34a; }
-.adot-4 { background: #dc2626; }
+.adot-1 { background: var(--hdc-crimson, #81182F); }
+.adot-2 { background: var(--hdc-navy, #162646); }
+.adot-3 { background: var(--hdc-green, #125535); }
+.adot-4 { background: var(--hdc-gold, #BD9350); }
 
 .ehub-anno-content { flex: 1; min-width: 0; }
 .ehub-anno-cat {
   font-size: 0.66rem;
   font-weight: 800;
-  color: #7c3aed;
+  color: var(--hdc-crimson, #81182F);
   text-transform: uppercase;
   letter-spacing: 0.4px;
   display: block;
   margin-bottom: 2px;
 }
-.ehub-anno-row:nth-child(2) .ehub-anno-cat { color: #0284c7; }
-.ehub-anno-row:nth-child(3) .ehub-anno-cat { color: #16a34a; }
+.ehub-anno-row:nth-child(2) .ehub-anno-cat { color: var(--hdc-navy, #162646); }
+.ehub-anno-row:nth-child(3) .ehub-anno-cat { color: var(--hdc-green, #125535); }
 .ehub-anno-title {
   font-family: var(--font-khmer-title);
   font-size: 0.85rem;
@@ -2567,15 +2568,16 @@ p.impact-quote-khmer {
   color: #94a3b8;
 }
 .ehub-anno-chevron { color: #cbd5e1; flex-shrink: 0; margin-top: 3px; transition: transform 0.2s; }
-.ehub-anno-row:hover .ehub-anno-chevron { transform: translateX(3px); color: #7c3aed; }
+.ehub-anno-row:hover .ehub-anno-chevron { transform: translateX(3px); color: var(--hdc-gold, #BD9350); }
 
 /* view-all button */
 .ehub-view-all-btn {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: linear-gradient(135deg, #162646 0%, #0d3472 100%);
-  color: #ffea79;
+  background: linear-gradient(135deg, var(--hdc-navy, #162646) 0%, #0e192f 100%);
+  color: var(--hdc-gold, #BD9350);
+  border: 1px solid rgba(189, 147, 80, 0.4);
   text-decoration: none;
   font-family: var(--font-khmer-title);
   font-size: 0.82rem;
@@ -2583,14 +2585,14 @@ p.impact-quote-khmer {
   padding: 9px 14px;
   border-radius: 8px;
   transition: opacity 0.2s, transform 0.15s;
-  border: none;
   cursor: pointer;
   justify-content: center;
 }
 .ehub-view-all-btn:hover { opacity: 0.88; transform: translateY(-1px); }
 .anno-view-btn {
-  background: linear-gradient(135deg, #5b21b6 0%, #4c1d95 100%);
-  color: #e9d5ff;
+  background: linear-gradient(135deg, var(--hdc-navy, #162646) 0%, #0e192f 100%);
+  color: var(--hdc-gold, #BD9350);
+  border: 1px solid rgba(189, 147, 80, 0.4);
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -2674,7 +2676,7 @@ p.impact-quote-khmer {
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #ffea79;
+  color: var(--hdc-gold, #BD9350);
   font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.4px;
@@ -2717,7 +2719,7 @@ p.impact-quote-khmer {
   line-height: 1.7;
   margin: 0;
   background: #f8fafc;
-  border-left: 3px solid #7c3aed;
+  border-left: 3px solid var(--hdc-crimson, #81182F);
   padding: 12px 14px;
   border-radius: 0 8px 8px 0;
 }
@@ -2735,7 +2737,8 @@ p.impact-quote-khmer {
   align-items: center;
   gap: 6px;
   background: var(--primary-blue);
-  color: #ffea79;
+  color: var(--hdc-gold, #BD9350);
+  border: 1px solid rgba(189, 147, 80, 0.4);
   text-decoration: none;
   font-size: 0.83rem;
   font-weight: 700;
@@ -2876,12 +2879,13 @@ p.impact-quote-khmer {
    ═══════════════════════════════════════════════════════════════ */
 .event-spotlight-modal {
   max-width: 400px;
-  background: linear-gradient(160deg, #0d1a33 0%, #162646 50%, #1c3256 100%);
-  border: 1px solid rgba(229, 169, 27, 0.35);
+  background: linear-gradient(160deg, #0e192f 0%, var(--hdc-navy, #162646) 60%, #1f3661 100%);
+  border: 1px solid rgba(189, 147, 80, 0.45);
   border-radius: 20px;
   overflow: hidden;
   position: relative;
   text-align: center;
+  box-shadow: 0 16px 40px rgba(14, 25, 47, 0.45);
 }
 .event-spotlight-modal::before {
   content: '';
@@ -2891,7 +2895,7 @@ p.impact-quote-khmer {
   transform: translateX(-50%);
   width: 200px;
   height: 200px;
-  background: radial-gradient(circle, rgba(229, 169, 27, 0.18) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(189, 147, 80, 0.22) 0%, transparent 70%);
   pointer-events: none;
 }
 .esp-close-btn {
@@ -2925,14 +2929,18 @@ p.impact-quote-khmer {
   gap: 6px;
   font-size: 0.72rem;
   font-weight: 700;
-  color: #22c55e;
+  color: var(--hdc-green, #125535);
+  background: rgba(18, 85, 53, 0.15);
+  padding: 3px 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(18, 85, 53, 0.3);
   letter-spacing: 0.4px;
 }
 .esp-org-label {
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  color: rgba(229, 169, 27, 0.8);
-  letter-spacing: 0.5px;
+  color: var(--hdc-gold, #BD9350);
+  letter-spacing: 0.8px;
 }
 .esp-date-block {
   padding: 22px 24px 4px;
@@ -2941,10 +2949,10 @@ p.impact-quote-khmer {
 }
 .esp-month-label {
   font-family: var(--font-khmer-title);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  color: #ffea79;
-  letter-spacing: 3px;
+  color: var(--hdc-gold, #BD9350);
+  letter-spacing: 2px;
   text-transform: uppercase;
   margin-bottom: 4px;
 }
@@ -2954,12 +2962,12 @@ p.impact-quote-khmer {
   color: #ffffff;
   line-height: 1;
   letter-spacing: -2px;
-  text-shadow: 0 4px 20px rgba(229, 169, 27, 0.3);
+  text-shadow: 0 4px 20px rgba(189, 147, 80, 0.35);
 }
 .esp-year-label {
   font-family: var(--font-khmer-title);
-  font-size: 0.82rem;
-  color: #94a3b8;
+  font-size: 0.85rem;
+  color: #cbd5e1;
   margin-top: 4px;
 }
 .esp-divider {
@@ -2975,9 +2983,9 @@ p.impact-quote-khmer {
   content: '';
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(229, 169, 27, 0.4), transparent);
+  background: linear-gradient(90deg, transparent, rgba(189, 147, 80, 0.5), transparent);
 }
-.esp-divider-star { color: #e5a91b; font-size: 0.75rem; }
+.esp-divider-star { color: var(--hdc-gold, #BD9350); font-size: 0.8rem; }
 .esp-event-info {
   padding: 4px 24px 20px;
   position: relative;
@@ -2997,9 +3005,9 @@ p.impact-quote-khmer {
 }
 .esp-event-subtitle {
   font-family: var(--font-eng-title, serif);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-style: italic;
-  color: #ffea79;
+  color: var(--hdc-gold, #BD9350);
   margin: -4px 0 0;
   letter-spacing: 0.5px;
 }
@@ -3013,15 +3021,15 @@ p.impact-quote-khmer {
   color: #cbd5e1;
   line-height: 1.5;
   background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.08);
+  border: 1px solid rgba(189, 147, 80, 0.2);
   border-radius: 8px;
   padding: 9px 12px;
   width: 100%;
   box-sizing: border-box;
   text-align: left;
 }
-.esp-loc-ico { color: #ffea79; flex-shrink: 0; margin-top: 2px; }
-.esp-dur-ico { color: #93c5fd; flex-shrink: 0; margin-top: 2px; }
+.esp-loc-ico { color: var(--hdc-gold, #BD9350); flex-shrink: 0; margin-top: 2px; }
+.esp-dur-ico { color: var(--hdc-gold, #BD9350); flex-shrink: 0; margin-top: 2px; }
 .esp-actions {
   display: flex;
   gap: 10px;
@@ -3034,8 +3042,8 @@ p.impact-quote-khmer {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  background: linear-gradient(135deg, #e5a91b 0%, #c8860f 100%);
-  color: #162646;
+  background: linear-gradient(135deg, var(--hdc-gold, #BD9350) 0%, #a27a38 100%);
+  color: #ffffff;
   text-decoration: none;
   font-size: 0.85rem;
   font-weight: 800;
@@ -3044,12 +3052,13 @@ p.impact-quote-khmer {
   flex: 1;
   transition: opacity 0.2s, transform 0.15s;
   font-family: var(--font-khmer-title);
+  box-shadow: 0 4px 12px rgba(189, 147, 80, 0.3);
 }
-.esp-detail-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+.esp-detail-btn:hover { opacity: 0.95; transform: translateY(-1px); }
 .esp-dismiss-btn {
   background: rgba(255,255,255,0.07);
-  border: 1.5px solid rgba(255,255,255,0.14);
-  color: #94a3b8;
+  border: 1.5px solid rgba(189, 147, 80, 0.3);
+  color: #cbd5e1;
   font-family: var(--font-khmer-title);
   font-size: 0.84rem;
   font-weight: 700;
@@ -3058,7 +3067,7 @@ p.impact-quote-khmer {
   cursor: pointer;
   transition: all 0.2s;
 }
-.esp-dismiss-btn:hover { background: rgba(255,255,255,0.13); color: #e2e8f0; }
+.esp-dismiss-btn:hover { background: rgba(255,255,255,0.13); color: #ffffff; border-color: var(--hdc-gold, #BD9350); }
 
 /* Popup transitions */
 .popup-fade-enter-active { transition: opacity 0.3s ease, transform 0.3s ease; }
