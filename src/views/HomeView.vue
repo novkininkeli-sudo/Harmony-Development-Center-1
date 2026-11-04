@@ -83,15 +83,15 @@
                 >
                   <!-- date badge -->
                   <div class="ehub-date-badge">
-                    <span class="ehub-date-month">{{ lang === 'km' ? 'វិច្ឆិកា' : 'NOV' }}</span>
-                    <span class="ehub-date-day">០១</span>
+                    <span class="ehub-date-month">{{ formatEventDate(event.date).month }}</span>
+                    <span class="ehub-date-day">{{ formatEventDate(event.date).day }}</span>
                   </div>
                   <!-- info -->
                   <div class="ehub-event-info">
                     <div class="ehub-event-tag-row">
                       <span class="ehub-live-tag">
                         <span class="dot-pulse"></span>
-                        {{ lang === 'km' ? 'ខាងមុខ' : 'Upcoming' }}
+                        {{ event.tag || (lang === 'km' ? 'ខាងមុខ' : 'Upcoming') }}
                       </span>
                     </div>
                     <h4 class="ehub-event-title">{{ event.title }}</h4>
@@ -100,7 +100,7 @@
                     </div>
                   </div>
                   <!-- action -->
-                  <router-link to="/events" class="ehub-row-arrow">
+                  <router-link to="/events/main-events" class="ehub-row-arrow">
                     <ArrowRight size="15" />
                   </router-link>
                 </div>
@@ -214,16 +214,16 @@
 
                   <!-- Top accent bar -->
                   <div class="esp-top-bar">
-                    <span class="esp-live-dot"><span class="dot-pulse"></span>{{ lang === 'km' ? 'ខាងមុខ' : 'Upcoming' }}</span>
+                    <span class="esp-live-dot"><span class="dot-pulse"></span>{{ lang === 'km' ? 'កម្មវិធីពិសេស' : 'Featured Event' }}</span>
                     <span class="esp-org-label">HDC</span>
                   </div>
 
                   <!-- Date block -->
                   <div class="esp-date-block">
                     <div class="esp-month-label">
-                      {{ lang === 'km' ? 'វិច្ឆិកា' : 'NOVEMBER' }}
+                      {{ formatEventDate(t.events.mainEvents[0].date).month }}
                     </div>
-                    <div class="esp-day-range">០១</div>
+                    <div class="esp-day-range">{{ formatEventDate(t.events.mainEvents[0].date).day }}</div>
                     <div class="esp-year-label">{{ lang === 'km' ? 'ឆ្នាំ ២០២៦' : '2026' }}</div>
                   </div>
 
@@ -235,13 +235,15 @@
                   <!-- Event info -->
                   <div class="esp-event-info">
                     <h2 class="esp-event-title">
-                      {{ lang === 'km' ? 'ជំនួបជាមួយវិនិយោគិនជប៉ុននិងអាមេរិក' : 'Meeting with Japanese & US Investors' }}
+                      {{ t.events.mainEvents[0].title }}
                     </h2>
-                    <p class="esp-event-subtitle">{{ lang === 'km' ? 'កិច្ចសន្ទនាវិនិយោគជាយុទ្ធសាស្ត្រ' : 'Strategic Investment Dialogue' }}</p>
+                    <p class="esp-event-subtitle">
+                      {{ t.events.mainEvents[0].subtitle || (lang === 'km' ? 'រួមគ្នាពង្រឹងភាពជាដៃគូ ការទទួលខុសត្រូវ និងកិច្ចសហការ' : 'Strengthening Partnership, Accountability & Collaboration') }}
+                    </p>
 
                     <div class="esp-location-row">
                       <MapPin size="13" class="esp-loc-ico" />
-                      <span>{{ lang === 'km' ? 'កោះស្លាកែត ស្ទូឌីយោ និងរីសត (ផ្លូវជាតិលេខ១)' : 'Koh Slaket Studios & Resort (National Road 1)' }}</span>
+                      <span>{{ t.events.mainEvents[0].location }}</span>
                     </div>
 
                     <div class="esp-duration-row">
@@ -252,7 +254,7 @@
 
                   <!-- Actions -->
                   <div class="esp-actions">
-                    <router-link to="/events" class="esp-detail-btn" @click="dismissWelcome">
+                    <router-link to="/events/main-events" class="esp-detail-btn" @click="dismissWelcome">
                       <CalendarCheck size="14" />
                       <span>{{ lang === 'km' ? 'មើលកម្មវិធីលម្អិត' : 'View Full Program' }}</span>
                     </router-link>
@@ -727,6 +729,23 @@ import {
 } from 'lucide-vue-next';
 
 const { t, lang, openInquiryModal } = useLanguage();
+
+/* ── Format event date for badge/spotlight ── */
+const formatEventDate = (dateStr) => {
+  if (!dateStr) return { month: '2026', day: '03' };
+  if (lang.value === 'km') {
+    const parts = dateStr.split(' ');
+    const day = parts[1] || '០៣';
+    const month = parts[3] || 'វិច្ឆិកា';
+    return { month, day };
+  } else {
+    const parts = dateStr.replace(/,/g, '').split(' ');
+    const rawMonth = parts[0] || 'Nov';
+    const month = rawMonth.slice(0, 3).toUpperCase();
+    const day = parts[1] || '03';
+    return { month, day };
+  }
+};
 
 /* ── Announcement Pop-up ── */
 const showAnnouncementPopup = ref(false);

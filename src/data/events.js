@@ -254,7 +254,19 @@ export const eventsData = {
     "mainEvents": [
       {
         "id": 1,
+        "title": "កិច្ចប្រជុំក្រុមប្រឹក្សា និងនាយកផ្នែកទទួលបន្ទុក នៃគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា",
+        "subtitle": "រួមគ្នាពង្រឹងភាពជាដៃគូ ការទទួលខុសត្រូវ និងកិច្ចសហការ",
+        "date": "ថ្ងៃទី ០៣ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦",
+        "time": "០៣ វិច្ឆិកា ២០២៦",
+        "location": "កោះស្លាកែត ស្ទូឌីយោ និងរីសត (ផ្លូវជាតិលេខ១)",
+        "tag": "កិច្ចប្រជុំថ្នាក់ដឹកនាំ",
+        "image": "/images/events/board-meeting-03-nov-2026.webp",
+        "desc": "ថ្ងៃទី៣ ខែវិច្ឆិកា ឆ្នាំ២០២៦ លោកស្រី ច័ន្ទ ដាវី សហស្ថាបនិក និងអគ្គនាយិកា គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា បានអញ្ជើញដឹកនាំកិច្ចប្រជុំជាមួយសមាជិកក្រុមប្រឹក្សា ដែលជានាយកផ្នែកទទួលបន្ទុកនីមួយៗ។\n\nរួមគ្នាពង្រឹងភាពជាដៃគូ ការទទួលខុសត្រូវ និងកិច្ចសហការ ដើម្បីជំរុញបេសកកម្មលើសសរស្តម្ភទាំងបី៖ គូស្វាមីភរិយា • អាជីព • គ្រួសារ ឆ្ពោះទៅកាន់សហគមន៍ប្រកបដោយសុខដុមរមនា។"
+      },
+      {
+        "id": 2,
         "title": "ជំនួបជាមួយវិនិយោគិនជប៉ុននិងអាមេរិក",
+        "subtitle": "កិច្ចសន្ទនាវិនិយោគជាយុទ្ធសាស្ត្រ",
         "date": "ថ្ងៃទី ០១ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦",
         "time": "០១ វិច្ឆិកា ២០២៦",
         "location": "កោះស្លាកែត ស្ទូឌីយោ និងរីសត (ផ្លូវជាតិលេខ១)",
@@ -267,20 +279,27 @@ export const eventsData = {
     "announcements": [
       {
         "id": 1,
+        "title": "កិច្ចប្រជុំក្រុមប្រឹក្សា និងនាយកផ្នែកទទួលបន្ទុក នៃគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា",
+        "date": "ថ្ងៃទី ០៣ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦",
+        "category": "កិច្ចប្រជុំថ្នាក់ដឹកនាំ",
+        "desc": "លោកស្រី ច័ន្ទ ដាវី សហស្ថាបនិក និងអគ្គនាយិកា បានដឹកនាំកិច្ចប្រជុំជាមួយសមាជិកក្រុមប្រឹក្សា និងនាយកផ្នែក ដើម្បីរួមគ្នាពង្រឹងភាពជាដៃគូ ការទទួលខុសត្រូវ និងកិច្ចសហការ ជំរុញបេសកកម្មលើសសរស្តម្ភទាំងបី៖ គូស្វាមីភរិយា • អាជីព • គ្រួសារ ឆ្ពោះទៅកាន់សហគមន៍ប្រកបដោយសុខដុមរមនា។"
+      },
+      {
+        "id": 2,
         "title": "សេចក្តីជូនដំណឹងស្តីពីការបើកទទួលពាក្យសមាជិក «គូព្រេងព្រឹទ្ធ ជំនាន់ថ្មី»",
         "date": "ថ្ងៃទី ១៨ ខែ កញ្ញា ឆ្នាំ ២០២៦",
         "category": "សេចក្តីប្រកាស",
         "desc": "HDC សូមជម្រាបជូនសាធារណជនថា វគ្គចុះឈ្មោះថ្មីសម្រាប់កម្មវិធីផ្គូផ្គង និងបណ្តុះបណ្តាលបានបើកដំណើរការជាផ្លូវការហើយ។"
       },
       {
-        "id": 2,
+        "id": 3,
         "title": "ការសម្ពោធជាផ្លូវការនៃ Koh Slaket Recording Studios ទំនើប",
         "date": "ថ្ងៃទី ១០ ខែ កញ្ញា ឆ្នាំ ២០២៦",
         "category": "ព័ត៌មានស្ថាប័ន",
         "desc": "ស្ទូឌីយោថ្មីត្រូវបានបំពាក់បច្ចេកវិទ្យាថតសំឡេង និងវីដេអូកម្រិត 4K ត្រៀមបម្រើសេវាកម្មដល់សមាជិក និងសាធារណជន។"
       },
       {
-        "id": 3,
+        "id": 4,
         "title": "កិច្ចព្រមព្រៀងសហប្រតិបត្តិការអន្តរជាតិជាមួយស្ថាប័នអភិវឌ្ឍន៍គ្រួសារអាស៊ី",
         "date": "ថ្ងៃទី ០២ ខែ កញ្ញា ឆ្នាំ ២០២៦",
         "category": "កិច្ចសហការ",
@@ -294,7 +313,19 @@ export const eventsData = {
     "mainEvents": [
       {
         "id": 1,
+        "title": "Board of Directors & Department Heads Meeting — KouPrenGPret HDC",
+        "subtitle": "Strengthening Partnership, Accountability and Collaboration",
+        "date": "November 03, 2026",
+        "time": "November 03, 2026",
+        "location": "Koh Slaket Studios & Resort (National Road 1)",
+        "tag": "Leadership Summit",
+        "image": "/images/events/board-meeting-03-nov-2026.webp",
+        "desc": "On November 3, 2026, Ms. Chan Davy, Co-Founder and President of KouPrenGPret Harmony Development Center, convened and presided over a strategic meeting with the members of the Board and respective department directors. Together strengthening partnership, accountability, and collaboration to advance the mission across three key pillars: Couples • Career • Family towards a harmonious community."
+      },
+      {
+        "id": 2,
         "title": "Meeting with Japanese and American Investors",
+        "subtitle": "Strategic Investment Dialogue",
         "date": "November 01, 2026",
         "time": "November 01, 2026",
         "location": "Koh Slaket Studios & Resort (National Road 1)",
@@ -307,20 +338,27 @@ export const eventsData = {
     "announcements": [
       {
         "id": 1,
+        "title": "Board of Directors and Department Heads Meeting Convened",
+        "date": "November 03, 2026",
+        "category": "Leadership Notice",
+        "desc": "Ms. Chan Davy, Co-Founder & President, led a strategic meeting with Board members and department directors to strengthen partnership, accountability, and collaboration across the three pillars: Couples • Career • Family."
+      },
+      {
+        "id": 2,
         "title": "Official Announcement: Applications Open for 'New Kou PrenGPret Cohort'",
         "date": "September 18, 2026",
         "category": "Notice",
         "desc": "HDC officially commences intake for our verified matchmaking and couple development program."
       },
       {
-        "id": 2,
+        "id": 3,
         "title": "Grand Opening of the High-Tech Koh Slaket Recording Studios",
         "date": "September 10, 2026",
         "category": "Campus News",
         "desc": "Brand new 4K video and acoustic podcast facilities are now operational for public and member bookings."
       },
       {
-        "id": 3,
+        "id": 4,
         "title": "Strategic International Collaboration with Asian Family Development Alliance",
         "date": "September 02, 2026",
         "category": "Partnership",
