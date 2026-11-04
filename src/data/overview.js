@@ -651,7 +651,7 @@ export const overviewData = {
         {
           "title": "ការដឹកនាំអាជីវកម្ម",
           "paragraphs": [
-            "ក្នុងតួនាទីជាប្រធានក្រុមប្រឹក្សាភិបាលនៃ Koh Slaket Studios លោកដឹកនាំយុទ្ធសាស្ត្រអភិវឌ្ឍន៍គោលដៅនេះ ក្រោមគោលជំហរម៉ាកយីហោ «ការរួមបញ្ចូលវប្បធម៌ ធម្មជាតិ និងបទពិសោធន៍ម្ហូបអាហារដ៏សម្បូរបែប»។ អាជីវកម្មរបស់លោករួមមានក្រុមហ៊ុន Davitra Cambodia, ផលិតកម្មចម្រៀង Davitra Media, វិទ្យាស្ថាន Davitra Institute, ប្រព័ន្ធពាណិជ្ជកម្មអេឡិចត្រូនិក Shop&Luck និងកម្មវិធីភាពយន្ត និងតន្ត្រី Kon Pheek។ វិស័យអាជីវកម្មដែលលោកផ្តោតលើ រួមមានទេសចរណ៍ សុខុមាលភាព ការអប់រំ និងការកម្សាន្តឌីជីថល។"
+            "ក្នុងតួនាទីជាប្រធានក្រុមប្រឹក្សាភិបាលនៃ Koh Slaket Studios លោកដឹកនាំយុទ្ធសាស្ត្រអភិវឌ្ឍន៍គោលដៅនេះ ក្រោមគោលជំហរម៉ាកយីហោ «ការរួមបញ្ចូលវប្បធម៌ ធម្មជាតិ និងបទពិសោធន៍ម្ហូបអាហារដ៏សម្បូរបែប»។ អាជីវកម្មរបស់លោករួមមានក្រុមហ៊ុនកោះស្លាកែត ស្ទូឌីយោ ឯ.ក ក្រុមហ៊ុន ដាវីត្រា, ផលិតកម្មចម្រៀង ដាវីត្រា មីឌា, វិទ្យាស្ថាន ដាវីត្រា, ប្រព័ន្ធពាណិជ្ជកម្មអេឡិចត្រូនិក Shop&Luck និងកម្មវិធីភាពយន្ត និងតន្ត្រី Kon Pheek។ វិស័យអាជីវកម្មដែលលោកផ្តោតលើ រួមមានទេសចរណ៍ សុខុមាលភាព ការអប់រំ និងការកម្សាន្តឌីជីថល។"
           ]
         },
         {
@@ -1324,7 +1324,7 @@ export const overviewData = {
         {
           "title": "Business Leadership",
           "paragraphs": [
-            "As Chairman of Koh Slaket Studios, he guides the destination’s strategic development around its positioning, “Blending Culture, Nature and Diverse Culinary Experiences.” His entrepreneurial portfolio includes Davitra Cambodia, Davitra Media, Davitra Institute, the Shop&Luck e-commerce platform and KonPheek, a movie and music application. His business interests extend across tourism, wellness, education and digital entertainment."
+            "As Chairman of Koh Slaket Studios, he guides the destination’s strategic development around its positioning, “Blending Culture, Nature and Diverse Culinary Experiences.” His entrepreneurial portfolio includes Koh Slaket Studios Co.,Ltd. Davitra Cambodia, Davitra Media, Davitra Institute, the Shop&Luck e-commerce platform and KonPheek, a movie and music application. His business interests extend across tourism, wellness, education and digital entertainment."
           ]
         },
         {

@@ -66,9 +66,14 @@
                 <span>📍 {{ ev.location }}</span>
               </div>
               <p class="event-desc">{{ ev.desc }}</p>
-              <button @click="openInquiryModal({ title: ev.title, type: 'event' })" class="btn-register-event">
-                {{ lang === 'km' ? 'ចុះឈ្មោះចូលរួម' : 'Register for Event' }}
-              </button>
+              <div class="event-card-actions">
+                <router-link to="/events/main-events" class="btn-view-gallery">
+                  {{ lang === 'km' ? 'កម្រងរូបភាព & ព័ត៌មាន' : 'View Gallery & Details' }}
+                </router-link>
+                <button @click="openInquiryModal({ title: ev.title, type: 'event' })" class="btn-register-event">
+                  {{ lang === 'km' ? 'ចុះឈ្មោះចូលរួម' : 'Register for Event' }}
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -233,8 +238,34 @@ const { t, lang, openInquiryModal } = useLanguage();
   margin-bottom: 14px;
   flex: 1;
 }
+.event-card-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: auto;
+}
+.btn-view-gallery {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  background: #f1f5f9;
+  color: var(--primary-blue);
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+.btn-view-gallery:hover {
+  background: var(--primary-blue);
+  color: #fff;
+  border-color: var(--primary-blue);
+}
 .btn-register-event {
-  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
   padding: 6px 14px;
   background: var(--primary-blue);
   color: #fff;
