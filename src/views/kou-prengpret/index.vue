@@ -283,17 +283,59 @@
             {{ lang === 'km' ? 'ការទទួលស្គាល់ និងការពង្រីកទស្សនិកជន' : 'Recognition and a Wider Audience' }}
           </h3>
 
-          <!-- Ministry Endorsement Banner -->
+          <!-- Ministry Endorsement Banner & Official Ceremony Photos -->
           <div class="ministry-endorsement-banner">
-            <Building2 size="24" class="endorsement-ico" />
-            <div class="endorsement-text">
-              <strong>{{ lang === 'km' ? 'ការទទួលស្គាល់ និងគាំទ្រជាផ្លូវការពីរាជរដ្ឋាភិបាលកម្ពុជា' : 'Official Endorsement & Government Recognition' }}</strong>
-              <p>
-                {{ lang === 'km'
-                  ? 'កម្មវិធី «គូព្រេងព្រឹទ្ធ» ទទួលបានការទទួលស្គាល់ជាផ្លូវការពី ក្រសួងព័ត៌មាន និងការគាំទ្រពី ក្រសួងវប្បធម៌ និងវិចិត្រសិល្បៈ នៃព្រះរាជាណាចក្រកម្ពុជា។'
-                  : 'KouPrenGPret is officially recognised by Cambodia’s Ministry of Information and supported by the Ministry of Culture and Fine Arts.'
-                }}
-              </p>
+            <div class="endorsement-main-content">
+              <div class="endorsement-header-line">
+                <div class="endorsement-ico-box">
+                  <Building2 size="24" class="endorsement-ico" />
+                </div>
+                <div class="endorsement-text">
+                  <div class="endorsement-pill">
+                    <Award size="13" />
+                    <span>{{ lang === 'km' ? 'ក្រសួងព័ត៌មាន • Ministry of Information' : 'Official Recognition' }}</span>
+                  </div>
+                  <strong>{{ lang === 'km' ? 'ការទទួលស្គាល់ និងគាំទ្រជាផ្លូវការពីរាជរដ្ឋាភិបាលកម្ពុជា' : 'Official Endorsement & Government Recognition' }}</strong>
+                  <p>
+                    {{ lang === 'km'
+                      ? 'កម្មវិធី «គូព្រេងព្រឹទ្ធ» ទទួលបានការទទួលស្គាល់ជាផ្លូវការពី ក្រសួងព័ត៌មាន និងការគាំទ្រពី ក្រសួងវប្បធម៌ និងវិចិត្រសិល្បៈ នៃព្រះរាជាណាចក្រកម្ពុជា ក្នុងការលើកកម្ពស់តម្លៃគ្រួសារ សីលធម៌សង្គម និងចំណងអាពាហ៍ពិពាហ៍រឹងមាំ។'
+                      : 'KouPrenGPret is officially recognised by Cambodia’s Ministry of Information and supported by the Ministry of Culture and Fine Arts, honoring its mission in elevating family values and enduring marriage bonds.'
+                    }}
+                  </p>
+                </div>
+              </div>
+
+              <!-- Official Ceremony Photo Gallery Grid -->
+              <div class="endorsement-gallery-grid">
+                <div 
+                  v-for="(photo, pIdx) in recognitionPhotos" 
+                  :key="pIdx"
+                  class="endorsement-photo-card"
+                  role="button"
+                  tabindex="0"
+                  :title="lang === 'km' ? 'ចុចដើម្បីមើលរូបភាពធំ' : 'Click to view full image'"
+                  @click="openRecognitionModal(pIdx)"
+                  @keydown.enter="openRecognitionModal(pIdx)"
+                  @keydown.space.prevent="openRecognitionModal(pIdx)"
+                >
+                  <div class="photo-img-wrap">
+                    <img 
+                      :src="photo.src" 
+                      :alt="photo.alt" 
+                      class="endorsement-img" 
+                      loading="lazy" 
+                    />
+                    <div class="photo-zoom-overlay">
+                      <ZoomIn size="15" />
+                      <span>{{ lang === 'km' ? 'ពង្រីក' : 'View' }}</span>
+                    </div>
+                    <span class="photo-index-tag">#{{ pIdx + 1 }}</span>
+                  </div>
+                  <div class="photo-caption-bar">
+                    <p class="photo-caption-text">{{ photo.caption }}</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -615,16 +657,30 @@
     </main>
 
     <RightSidebar />
+
+    <!-- Lightbox Modal for Recognition Photos -->
+    <GalleryPhotoModal
+      :is-open="isRecognitionModalOpen"
+      :photos="recognitionPhotos"
+      v-model:current-index="activeRecognitionIdx"
+      :title="lang === 'km' ? 'ពិធីទទួលស្គាល់ជាផ្លូវការពីក្រសួងព័ត៌មាន' : 'Official Recognition Ceremony Photos'"
+      :subtitle="lang === 'km' ? 'កម្មវិធី «គូព្រេងព្រឹទ្ធ» ទទួលបានការទទួលស្គាល់ជាផ្លូវការពីរាជរដ្ឋាភិបាលកម្ពុជា' : 'Ministry of Information Official Recognition • KouPrenGPret'"
+      @close="isRecognitionModalOpen = false"
+    />
   </div>
 </template>
 
 <script setup>
-import { computed } from 'vue';
+import { ref, computed } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
+import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
 import { getCouplePrimaryImage } from '../../assets/images/kou-prengpret/index.js';
 import sponsorBannerImg from '@/assets/images/sponsor/P01@4x.png';
+import recImg1 from '../../assets/images/kou-prengpret/recognition/1.webp';
+import recImg2 from '../../assets/images/kou-prengpret/recognition/2.webp';
+import recImg3 from '../../assets/images/kou-prengpret/recognition/3.webp';
 import { 
   Activity, 
   Award, 
@@ -646,10 +702,50 @@ import {
   Globe2,
   Handshake,
   Download,
-  Send
+  Send,
+  ZoomIn
 } from 'lucide-vue-next';
 
 const { t, lang, openInquiryModal } = useLanguage();
+
+// Recognition Ceremony Photos
+const recognitionPhotos = computed(() => [
+  {
+    src: recImg1,
+    alt: lang.value === 'km' 
+      ? 'ពិធីប្រគល់លិខិតទទួលស្គាល់ជាផ្លូវការពីក្រសួងព័ត៌មាន' 
+      : 'Official Certificate Presentation Ceremony by Ministry of Information',
+    caption: lang.value === 'km'
+      ? 'ពិធីប្រគល់លិខិតទទួលស្គាល់ជាផ្លូវការ នៃកម្មវិធី «គូព្រេងព្រឹទ្ធ» ពីក្រសួងព័ត៌មាន ជូនដល់ថ្នាក់ដឹកនាំស្ថាបនិក'
+      : 'Official recognition certificate presentation ceremony from the Ministry of Information to KouPrenGPret founders'
+  },
+  {
+    src: recImg2,
+    alt: lang.value === 'km' 
+      ? 'គណៈប្រតិភូក្រសួងព័ត៌មាន និងថ្នាក់ដឹកនាំគូព្រេងព្រឹទ្ធ' 
+      : 'Ministry of Information Delegation & KouPrenGPret Leadership',
+    caption: lang.value === 'km'
+      ? 'គណៈប្រតិភូជាន់ខ្ពស់នៃក្រសួងព័ត៌មាន ថ្នាក់ដឹកនាំ និងក្រុមការងារគូព្រេងព្រឹទ្ធ នៅកោះស្លាកែតស្ទូឌីយោ'
+      : 'High-level delegation from the Ministry of Information with KouPrenGPret leadership at Koh Slaket Studio'
+  },
+  {
+    src: recImg3,
+    alt: lang.value === 'km' 
+      ? 'គូស្វាមីភរិយាគំរូទទួលប័ណ្ណសរសើរអនុស្សាវរីយ៍' 
+      : 'Couple Role Models with Commemorative Certificates',
+    caption: lang.value === 'km'
+      ? 'គូស្វាមីភរិយាគំរូ និងអ្នកចូលរួម ទទួលប័ណ្ណសរសើរអនុស្សាវរីយ៍ក្នុងពិធីទទួលស្គាល់ជាផ្លូវការ'
+      : 'Exemplary couple role models and participants proudly holding commemorative certificates of honor'
+  }
+]);
+
+const isRecognitionModalOpen = ref(false);
+const activeRecognitionIdx = ref(0);
+
+const openRecognitionModal = (index) => {
+  activeRecognitionIdx.value = index;
+  isRecognitionModalOpen.value = true;
+};
 
 const previewCouples = computed(() => {
   const list = t.value?.kouPrenGPret?.senior || [];
@@ -987,26 +1083,64 @@ const previewCouples = computed(() => {
 
 /* Chapter 4: Ministry Endorsement & Social Impact */
 .ministry-endorsement-banner {
+  display: block;
+  background: linear-gradient(180deg, #f0f7ff 0%, #e0effe 100%);
+  border: 1px solid #bae6fd;
+  border-radius: 14px;
+  padding: 22px 24px 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 4px 16px rgba(2, 132, 199, 0.08);
+}
+
+.endorsement-header-line {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
-  border-radius: 10px;
-  padding: 16px 20px;
+  gap: 16px;
   margin-bottom: 18px;
 }
+
+.endorsement-ico-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #bfdbfe;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(30, 58, 138, 0.08);
+}
+
 .endorsement-ico {
   color: #1d4ed8;
-  flex-shrink: 0;
-  margin-top: 2px;
 }
+
+.endorsement-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  background: #dbeafe;
+  color: #1e40af;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.endorsement-text {
+  flex: 1;
+}
+
 .endorsement-text strong {
   display: block;
-  font-size: 0.95rem;
-  color: #1e3a8a;
-  margin-bottom: 4px;
+  font-size: 1.05rem;
+  color: #0f2d59;
+  font-weight: 700;
+  margin-bottom: 6px;
 }
+
 .endorsement-text p {
   font-family: var(--font-khmer-body);
   font-size: 0.92rem;
@@ -1014,6 +1148,120 @@ const previewCouples = computed(() => {
   color: #1e40af;
   margin: 0;
   text-align: left !important;
+}
+
+/* 3-Photo Grid for Official Ceremony */
+.endorsement-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.endorsement-photo-card {
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.endorsement-photo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(29, 78, 216, 0.16);
+  border-color: #3b82f6;
+}
+
+.photo-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.endorsement-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.endorsement-photo-card:hover .endorsement-img {
+  transform: scale(1.05);
+}
+
+.photo-zoom-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.endorsement-photo-card:hover .photo-zoom-overlay {
+  opacity: 1;
+}
+
+.photo-index-tag {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(15, 23, 42, 0.75);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.photo-caption-bar {
+  padding: 10px 12px;
+  background: #ffffff;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid #f1f5f9;
+}
+
+.photo-caption-text {
+  font-family: var(--font-khmer-body);
+  font-size: 0.78rem;
+  color: #334155;
+  line-height: 1.5;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .endorsement-gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .endorsement-header-line {
+    flex-direction: column;
+    gap: 12px;
+  }
 }
 
 .social-impact-grid {
