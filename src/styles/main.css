@@ -713,6 +713,10 @@ html[lang="en"] .ws-card-desc {
 .content-box .milestone-inscription-card p,
 .content-box .booking-inquiry-box p,
 .content-box .booking-text p,
+.content-box .wedding-talk-banner p,
+.content-box .wedding-talk-banner .talk-banner-desc,
+.wedding-talk-banner p,
+.wedding-talk-banner .talk-banner-desc,
 .booking-inquiry-box p,
 .booking-text p {
   color: #e2e8f0 !important;
@@ -1262,6 +1266,9 @@ blockquote.default-quote,
   .journey-cta-banner .cta-text-group p,
   .pillar-cta-banner p,
   .pillar-cta-banner .cta-content p,
+  /* Dark container paragraphs must stay crisp white/light */
+  .wedding-talk-banner p,
+  .wedding-talk-banner .talk-banner-desc,
   .wellness-intro-banner p,
   .wellness-intro-banner .intro-desc,
   .purpose-grand-banner p,

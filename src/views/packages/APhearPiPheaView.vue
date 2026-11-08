@@ -27,12 +27,115 @@
 
         <!-- 3. Main Content -->
         <section class="package-content-section">
-          <p class="package-desc-text">
-            {{ lang === 'km' 
-              ? 'មង្គលការខ្នាតតូច (Small Wedding): ពិធីមង្គលការដែលមានចំនួនភ្ញៀវចូលរួមមានកម្រិត ឬតិចជាងពិធីមង្គលការធម្មតា។' 
-              : 'Small Wedding: A wedding with a limited number of guests.' 
-            }}
-          </p>
+          <!-- Overview Intro Card -->
+          <div class="wedding-intro-hero">
+            <div class="intro-headline-wrap">
+              <span class="sub-motto">{{ lang === 'km' ? 'រក្សាស្នេហ៍អមតៈ' : 'Everlasting Love' }}</span>
+              <h2 class="intro-title">
+                {{ lang === 'km' 
+                  ? 'មង្គលការគូរព្រេងព្រឹទ្ធ (KouPrenGPret Wedding Packages)' 
+                  : 'KouPrenGPret Wedding Packages' 
+                }}
+              </h2>
+              <p class="intro-tagline">
+                {{ lang === 'km'
+                  ? '«ថ្ងៃមង្គលការដ៏ស្រស់ស្អាត ជាជំហានដំបូងនៃជីវិតគូដែលមនុស្សពីរនាក់រួមគ្នាកសាង»'
+                  : '«Your wedding planner. Your partner in building a happy, long-lasting marriage.»'
+                }}
+              </p>
+            </div>
+
+            <div class="intro-body-text">
+              <p v-if="lang === 'km'">
+                ពិធីមង្គលការជាពេលវេលាដ៏មានអត្ថន័យក្នុងជីវិតមនុស្សពីរនាក់។ ចាប់ពីថ្ងៃនោះ អ្នកទាំងពីរនឹងចាប់ផ្តើមដំណើរថ្មី ដោយរួមគ្នាកសាងជីវិតគ្រួសារដែលអ្នកប្រាថ្នាចង់បាន។
+              </p>
+              <p v-else>
+                Imagine looking around on your wedding day and seeing the people you love, all there to celebrate the two of you. Whether you picture an intimate ceremony or a grand reception, the day should feel like yours.
+              </p>
+
+              <p v-if="lang === 'km'">
+                ដោយផ្តល់តម្លៃដល់ថ្ងៃដ៏ពិសេសនេះ និងជីវិតគូបន្ទាប់ពីថ្ងៃនោះ <strong>គូព្រេងព្រឹទ្ធ</strong> នៃមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា បានបង្កើតកញ្ចប់រៀបចំមង្គលការគូព្រេងព្រឹទ្ធ <strong>KouPrenGPret Wedding Packages</strong>។ រួមបញ្ចូលទាំងសេវារៀបចំពិធីមង្គលការប្រកបដោយសោភ័ណភាព និងវិជ្ជាជីវៈ និងកិត្តិយសជាមួយកម្មវិធីអភិវឌ្ឍជីវិតគូទាំងមុន និងក្រោយរៀបការ។ គោលបំណងរបស់មជ្ឈមណ្ឌល គឺជួយឱ្យគូស្នេហ៍មានថ្ងៃមង្គលការដ៏ស្រស់ស្អាត ព្រមទាំងមានចំណេះដឹង ជំនាញ និងការត្រៀមខ្លួនសម្រាប់កសាងគ្រួសាររួមគ្នា។
+              </p>
+              <p v-else>
+                At KouPrenGPret, planning for happiness means making room for both the celebration and the life you’ll share. Through the Harmony Development Center, we bring professional wedding planning together with practical programmes that help you prepare for marriage and grow together after the big day.
+              </p>
+            </div>
+          </div>
+
+          <!-- Small Wedding Scope Section -->
+          <div class="small-scope-box">
+            <div class="section-subtitle-bar">
+              <h3 class="box-heading">
+                {{ lang === 'km' ? 'ជម្រើសកញ្ចប់មង្គលការគូព្រេងព្រឹទ្ធ ៖ ខ្នាតតូច (Small Wedding)' : 'Find the wedding that feels like you: Small Wedding' }}
+              </h3>
+            </div>
+            <p class="package-desc-text">
+              {{ lang === 'km' 
+                ? 'មង្គលការខ្នាតតូច (Small Wedding): ពិធីមង្គលការដែលមានចំនួនភ្ញៀវចូលរួមមានកម្រិត ឬតិចជាងពិធីមង្គលការធម្មតា ដោយផ្តល់នូវភាពស្និទ្ធស្នាល និងការយកចិត្តទុកដាក់ខ្ពស់ចំពោះភ្ញៀវកិត្តិយសទាំងអស់។' 
+                : 'Small Wedding: A wedding with a limited number of guests, designed to be intimate, meaningful, and deeply personal for families and loved ones.' 
+              }}
+            </p>
+          </div>
+
+          <!-- Package Details: Mlis Ruot (Double Jasmine) -->
+          <div class="package-tier-card">
+            <div class="tier-card-header">
+              <div class="tier-badge">
+                <Sparkles size="15" />
+                <span>{{ lang === 'km' ? 'កញ្ចប់ទី ០២' : 'PACKAGE 02' }}</span>
+              </div>
+              <h2 class="tier-title">
+                {{ lang === 'km' ? '០២ | កញ្ចប់ម្លិះរួត · Small wedding' : '02 | Mlis Ruot · Double Jasmine · Small Wedding' }}
+              </h2>
+              <div class="flower-subtitle">
+                <Flower2 size="18" class="flower-icon" />
+                <span class="flower-name">MLIS RUOT – DOUBLE JASMINE</span>
+              </div>
+              <p class="tier-concept">
+                « {{ lang === 'km' ? 'ភាពស្រស់ស្អាត និងភាពកក់ក្តៅ' : 'Elegance & Warmth' }} »
+              </p>
+            </div>
+
+            <div class="tier-card-body">
+              <div class="tier-highlight-box">
+                <p class="tier-summary-text">
+                  {{ lang === 'km' 
+                    ? 'ស័ក្តិសមសម្រាប់គូស្វាមីភរិយាដែលចង់ប្រារព្ធពិធីមង្គលការក្នុងបរិយាកាសស្រស់ស្អាត ទន់ភ្លន់ និងកក់ក្តៅ ដើម្បីចែករំលែកក្តីរីករាយ និងបង្កើតអនុស្សាវរីយ៍ដ៏មានតម្លៃជាមួយមនុស្សជាទីស្រឡាញ់។' 
+                    : 'An elegant celebration with room for both families and your closest friends. If you picture laughter, shared stories and a reception that still feels personal, Mlis Ruot is for you.' 
+                  }}
+                </p>
+              </div>
+
+              <div class="package-features-block">
+                <h4 class="features-heading">
+                  {{ lang === 'km' ? 'ចំនុចពិសេសនៃកញ្ចប់ម្លិះរួត (Double Jasmine Package Highlights) ៖' : 'Key Highlights of Mlis Ruot Package:' }}
+                </h4>
+                <div class="features-columns">
+                  <div class="feature-item">
+                    <div class="feat-bullet"><Check size="16" /></div>
+                    <div class="feat-content">
+                      <strong>{{ lang === 'km' ? 'ភាពស្រស់ស្អាត និងសោភ័ណភាពទន់ភ្លន់' : 'Elegance & Refined Aesthetics' }}</strong>
+                      <p>{{ lang === 'km' ? 'ការរចនា និងតុបតែងលម្អផ្កាស្រស់ម្លិះរួតដ៏ក្រអូបប្រណីត បង្កើតបរិយាកាសដ៏ស្រស់បំព្រង។' : 'Carefully curated floral arrangements and styling reflecting pure Cambodian warmth and grace.' }}</p>
+                    </div>
+                  </div>
+                  <div class="feature-item">
+                    <div class="feat-bullet"><Check size="16" /></div>
+                    <div class="feat-content">
+                      <strong>{{ lang === 'km' ? 'បរិយាកាសកក់ក្តៅសម្រាប់គ្រួសារទាំងសងខាង' : 'Spacious yet Deeply Personal' }}</strong>
+                      <p>{{ lang === 'km' ? 'រៀបចំទីកន្លែងទទួលភ្ញៀវយ៉ាងស័ក្តិសមសម្រាប់សាច់ញាតិគ្រួសារទាំងសងខាង និងមិត្តភក្តិជិតស្និទ្ធ។' : 'Enough room for both extended families and close friends to connect, laugh, and celebrate together.' }}</p>
+                    </div>
+                  </div>
+                  <div class="feature-item">
+                    <div class="feat-bullet"><Check size="16" /></div>
+                    <div class="feat-content">
+                      <strong>{{ lang === 'km' ? 'កម្មវិធីអភិវឌ្ឍជីវិតគូពេញលេញ' : 'Marriage Enrichment Programmes' }}</strong>
+                      <p>{{ lang === 'km' ? 'រួមបញ្ចូលវគ្គបណ្តុះបណ្តាល និងប្រឹក្សាត្រៀមជីវិតអាពាហ៍ពិពាហ៍ប្រកបដោយសុភមង្គលយូរអង្វែង។' : 'Comprehensive pre-marital counseling and couple development journeys by Harmony Development Center.' }}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </section>
       </article>
     </main>
@@ -45,7 +148,7 @@
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import { HeartHandshake } from 'lucide-vue-next';
+import { HeartHandshake, Sparkles, Flower2, Check } from 'lucide-vue-next';
 
 const { t, lang } = useLanguage();
 </script>
@@ -118,7 +221,84 @@ const { t, lang } = useLanguage();
 }
 
 .package-content-section {
-  margin-top: 22px;
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.wedding-intro-hero {
+  background: linear-gradient(135deg, #fbfdff 0%, #f4f8fd 100%);
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-sm);
+  padding: 26px 28px;
+  box-shadow: 0 4px 16px rgba(0, 45, 92, 0.04);
+}
+
+.intro-headline-wrap {
+  margin-bottom: 20px;
+  border-bottom: 1px dashed #cbd5e1;
+  padding-bottom: 16px;
+}
+
+.sub-motto {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-red);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.intro-title {
+  font-family: var(--font-khmer-title);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin: 0 0 8px 0;
+  line-height: 1.4;
+}
+
+.intro-tagline {
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 600;
+  color: #b8860b;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.intro-body-text {
+  font-size: 1rem;
+  line-height: 1.9;
+  color: #334155;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.intro-body-text p {
+  margin: 0;
+}
+
+.small-scope-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section-subtitle-bar {
+  display: flex;
+  align-items: center;
+}
+
+.box-heading {
+  font-family: var(--font-khmer-title);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin: 0;
 }
 
 .package-desc-text {
@@ -133,6 +313,150 @@ const { t, lang } = useLanguage();
   box-shadow: 0 1px 4px rgba(0, 45, 92, 0.03);
 }
 
+/* Package Tier Card: Double Jasmine */
+.package-tier-card {
+  margin-top: 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #d4af37;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 4px 18px rgba(0, 45, 92, 0.05);
+  overflow: hidden;
+}
+
+.tier-card-header {
+  padding: 26px 28px 20px;
+  background: linear-gradient(180deg, #fffcf5 0%, #ffffff 100%);
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.tier-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #d4af37;
+  color: #ffffff;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  margin-bottom: 12px;
+}
+
+.tier-title {
+  font-family: var(--font-khmer-title);
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin: 0 0 8px 0;
+  line-height: 1.4;
+}
+
+.flower-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.flower-icon {
+  color: #d4af37;
+}
+
+.flower-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #856404;
+  letter-spacing: 1px;
+}
+
+.tier-concept {
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--accent-red);
+  margin: 0;
+}
+
+.tier-card-body {
+  padding: 24px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.tier-highlight-box {
+  background: #fdfaf3;
+  border-left: 3px solid #d4af37;
+  padding: 16px 20px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.tier-summary-text {
+  font-size: 1.02rem;
+  line-height: 1.85;
+  color: #334155;
+  margin: 0;
+}
+
+.package-features-block {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.features-heading {
+  font-family: var(--font-khmer-title);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin: 0;
+}
+
+.features-columns {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  background: #f8fafc;
+  border: 1px solid #edf2f7;
+  border-radius: var(--radius-sm);
+}
+
+.feat-bullet {
+  background: #002d5c;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.feat-content strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--primary-blue);
+  margin-bottom: 4px;
+}
+
+.feat-content p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #475569;
+  margin: 0;
+}
+
 @media (max-width: 768px) {
   .package-main-card {
     padding: 20px 18px 26px;
@@ -140,6 +464,27 @@ const { t, lang } = useLanguage();
 
   .package-title {
     font-size: 1.25rem;
+  }
+
+  .intro-title {
+    font-size: 1.15rem;
+  }
+
+  .intro-tagline {
+    font-size: 0.95rem;
+  }
+
+  .wedding-intro-hero {
+    padding: 18px 16px;
+  }
+
+  .tier-card-header,
+  .tier-card-body {
+    padding: 18px 16px;
+  }
+
+  .tier-title {
+    font-size: 1.18rem;
   }
 
   .package-desc-text {

@@ -23,9 +23,9 @@
             :class="{ active: currentEventId === ev.id }"
             @click="switchEvent(ev.id)"
           >
-            <component :is="ev.id === '03-nov-2026' ? Sparkles : Calendar" size="14" class="tab-ico" />
+            <component :is="ev.id === '07-nov-2026' ? Sparkles : Calendar" size="14" class="tab-ico" />
             <span class="tab-date">{{ ev.tabLabel }}</span>
-            <span class="tab-badge-pill" :class="{ 'badge-today': ev.id === '03-nov-2026' }">{{ ev.tabBadge }}</span>
+            <span class="tab-badge-pill" :class="{ 'badge-today': ev.id === '07-nov-2026' }">{{ ev.tabBadge }}</span>
             <span class="tab-photo-count">({{ ev.photos.length }})</span>
           </button>
         </div>
@@ -87,7 +87,7 @@
         </div>
 
         <!-- Photos Grid -->
-        <div class="photos-grid">
+        <div v-if="filteredPhotos.length > 0" class="photos-grid">
           <div 
             v-for="(photo, idx) in filteredPhotos" 
             :key="photo.id"
@@ -116,6 +116,21 @@
               </div>
             </div>
           </div>
+        </div>
+
+        <!-- Empty state placeholder when photos are pending upload -->
+        <div v-else class="event-photos-pending-card">
+          <div class="pending-icon-circle">
+            <Camera size="28" class="pending-ico" />
+          </div>
+          <h4 class="pending-title">
+            {{ lang === 'km' ? 'កម្រងរូបភាពសកម្មភាពកំពុងរៀបចំ និងត្រៀមបញ្ចូល' : 'Event Photos Coming Soon' }}
+          </h4>
+          <p class="pending-desc">
+            {{ lang === 'km' 
+              ? 'រូបភាពសកម្មភាពជាក់ស្តែងនៃព្រឹត្តិការណ៍ «Run for the Future» កំពុងស្ថិតក្រោមការរៀបចំ និងបង្រួមទំហំដើម្បីបង្ហាញជូនឆាប់ៗនេះ។' 
+              : 'Official photo highlights and gallery from the "Run for the Future" event are currently being processed and will be available shortly.' }}
+          </p>
         </div>
       </section>
 
@@ -187,7 +202,7 @@ import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
-import { getMainEventPhotos, getTodayEventPhotos } from '../../assets/images/main events/index.js';
+import { getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos } from '../../assets/images/main events/index.js';
 import { 
   Calendar, 
   MapPin, 
@@ -202,26 +217,48 @@ import {
 
 const { t, lang } = useLanguage();
 
-// Current active event selection (defaults to Today's Event: 03.11.2026)
-const currentEventId = ref('03-nov-2026');
+// Current active event selection (defaults to Latest/Today's Event: 07.11.2026)
+const currentEventId = ref('07-nov-2026');
 
 // Load photos from assets
-const todayRawUrls = getTodayEventPhotos();
+const nov07RawUrls = getNov07EventPhotos();
+const nov03RawUrls = getTodayEventPhotos();
 const nov01RawUrls = getMainEventPhotos();
 
 const eventsList = computed(() => [
   {
-    id: '03-nov-2026',
-    dateLabel: lang.value === 'km' ? '០៣ វិច្ឆិកា ២០២៦ (ថ្ងៃនេះ)' : '03 November 2026 (Today)',
-    tabLabel: lang.value === 'km' ? '០៣ វិច្ឆិកា ២០២៦' : '03 Nov 2026',
+    id: '07-nov-2026',
+    dateLabel: lang.value === 'km' ? '០៧ វិច្ឆិកា ២០២៦ (ថ្ងៃនេះ)' : '07 November 2026 (Today)',
+    tabLabel: lang.value === 'km' ? '០៧ វិច្ឆិកា ២០២៦' : '07 Nov 2026',
     tabBadge: lang.value === 'km' ? 'ថ្ងៃនេះ' : 'Today',
+    title: lang.value === 'km'
+      ? 'ព្រឹត្តិការណ៍ «Run for the Future» ដើម្បីកុមារកម្ពុជា'
+      : 'Participation in "Run for the Future" for Cambodian Children',
+    desc: lang.value === 'km'
+      ? `គូព្រេងព្រឹទ្ធ – មជ្ឈមណ្ឌលអភិវឌ្ឍសុខដុមរមនា (KouPrenGPret – HDC) មានកិត្តិយស និងសេចក្តីសោមនស្សរីករាយ ដែលបានចូលរួមក្នុងព្រឹត្តិការណ៍ «Run for the Future» ដើម្បីរួមចំណែកជួយដល់កុមារកម្ពុជាឱ្យមានអនាគតកាន់តែប្រសើរ។\n\nការចូលរួមរត់នៅថ្ងៃនេះ មិនមែនគ្រាន់តែជាសកម្មភាពកីឡាដើម្បីសុខភាពប៉ុណ្ណោះទេ ប៉ុន្តែជាការបង្ហាញពីស្មារតីសាមគ្គីភាព មនុស្សធម៌ សេចក្តីស្រឡាញ់ និងការចែករំលែកក្តីសង្ឃឹមដល់កុមារកម្ពុជា។\n\nយើងជឿជាក់ថា ការវិនិយោគលើកុមារនៅថ្ងៃនេះ គឺជាការកសាងអនាគតដ៏ភ្លឺស្វាងសម្រាប់សង្គមជាតិនៅថ្ងៃស្អែក។ គូព្រេងព្រឹទ្ធ – មជ្ឈមណ្ឌលអភិវឌ្ឍសុខដុមរមនា ប្តេជ្ញាចិត្តបន្តចូលរួមក្នុងសកម្មភាពសង្គម និងការងារមនុស្សធម៌ ដើម្បីរួមគ្នាកសាងសហគមន៍មួយដែលពោរពេញដោយសុខដុមរមនា ឱកាស និងសេចក្តីស្រឡាញ់។\n\nរត់ដើម្បីសុខភាព រត់ដើម្បីក្តីសង្ឃឹម រត់ដើម្បីអនាគតកុមារកម្ពុជា! ០៧-១១-២០២៦`
+      : `KouPrenGPret Harmony Development Center (HDC) is honored and delighted to participate in the "Run for the Future" event, contributing to a brighter future for Cambodian children.\n\nRunning today is not merely a sporting activity for health, but a demonstration of solidarity, humanity, love, and sharing hope with the children of Cambodia.\n\nWe firmly believe that investing in children today builds a bright future for our society tomorrow. KouPrenGPret Harmony Development Center is committed to continuing our involvement in social activities and humanitarian work to jointly build a community filled with harmony, opportunity, and love.\n\nRun for health, run for hope, run for the future of Cambodian children! 07-11-2026`,
+    photos: nov07RawUrls.map((src, index) => ({
+      id: index,
+      src,
+      isDrone: false,
+      originalIndex: index,
+      alt: `07 Nov 2026 Run for the Future Photo ${index + 1}`
+    })),
+    hasCategories: false,
+    hasVideo: false
+  },
+  {
+    id: '03-nov-2026',
+    dateLabel: lang.value === 'km' ? '០៣ វិច្ឆិកា ២០២៦' : '03 November 2026',
+    tabLabel: lang.value === 'km' ? '០៣ វិច្ឆិកា ២០២៦' : '03 Nov 2026',
+    tabBadge: lang.value === 'km' ? 'កិច្ចប្រជុំ' : 'Summit',
     title: lang.value === 'km'
       ? 'កិច្ចប្រជុំក្រុមប្រឹក្សា និងនាយកផ្នែកទទួលបន្ទុក នៃគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា'
       : 'Board of Directors & Department Heads Meeting of KouPrenGPret Harmony Development Center',
     desc: lang.value === 'km'
       ? `ថ្ងៃទី៣ ខែវិច្ឆិកា ឆ្នាំ២០២៦ លោកស្រី ច័ន្ទ ដាវី សហស្ថាបនិក និងអគ្គនាយិកា គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា បានអញ្ជើញដឹកនាំកិច្ចប្រជុំជាមួយសមាជិកក្រុមប្រឹក្សា ដែលជានាយកផ្នែកទទួលបន្ទុកនីមួយៗ។\n\nរួមគ្នាពង្រឹងភាពជាដៃគូ ការទទួលខុសត្រូវ និងកិច្ចសហការ ដើម្បីជំរុញបេសកកម្មលើសសរស្តម្ភទាំងបី៖ គូស្វាមីភរិយា • អាជីព • គ្រួសារ ឆ្ពោះទៅកាន់សហគមន៍ប្រកបដោយសុខដុមរមនា។`
       : `On November 3, 2026, Ms. Chan Davy, Co-Founder and President of KouPrenGPret Harmony Development Center, led a strategic meeting with the members of the Board and respective department directors.\n\nTogether strengthening partnership, accountability, and collaboration to advance the mission across three key pillars: Couples • Career • Family towards a harmonious community.`,
-    photos: todayRawUrls.map((src, index) => ({
+    photos: nov03RawUrls.map((src, index) => ({
       id: index,
       src,
       isDrone: false,
@@ -746,5 +783,48 @@ const closeGalleryModal = () => {
     flex-shrink: 0;
     white-space: nowrap;
   }
+}
+
+/* Empty State Card for Pending Event Photos */
+.event-photos-pending-card {
+  padding: 48px 24px;
+  text-align: center;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  margin: 10px 0;
+}
+
+.pending-icon-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.pending-ico {
+  color: #1d4ed8;
+}
+
+.pending-title {
+  font-family: var(--font-khmer-title, var(--font-eng-title));
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 8px;
+}
+
+.pending-desc {
+  font-family: var(--font-khmer-body, sans-serif);
+  font-size: 0.92rem;
+  color: #64748b;
+  max-width: 620px;
+  margin: 0 auto;
+  line-height: 1.7;
 }
 </style>

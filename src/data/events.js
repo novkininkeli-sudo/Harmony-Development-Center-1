@@ -254,6 +254,17 @@ export const eventsData = {
     "mainEvents": [
       {
         "id": 1,
+        "title": "ព្រឹត្តិការណ៍ «Run for the Future» ដើម្បីកុមារកម្ពុជា",
+        "subtitle": "រត់ដើម្បីសុខភាព រត់ដើម្បីក្តីសង្ឃឹម រត់ដើម្បីអនាគតកុមារកម្ពុជា",
+        "date": "ថ្ងៃទី ០៧ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦",
+        "time": "០៧ វិច្ឆិកា ២០២៦",
+        "location": "រាជធានីភ្នំពេញ (Phnom Penh)",
+        "tag": "កម្មវិធីមនុស្សធម៌",
+        "image": "/images/events/board-meeting-03-nov-2026.webp",
+        "desc": "គូព្រេងព្រឹទ្ធ – មជ្ឈមណ្ឌលអភិវឌ្ឍសុខដុមរមនា (KouPrenGPret – HDC) មានកិត្តិយស និងសេចក្តីសោមនស្សរីករាយ ដែលបានចូលរួមក្នុងព្រឹត្តិការណ៍ «Run for the Future» ដើម្បីរួមចំណែកជួយដល់កុមារកម្ពុជាឱ្យមានអនាគតកាន់តែប្រសើរ។\n\nការចូលរួមរត់នៅថ្ងៃនេះ មិនមែនគ្រាន់តែជាសកម្មភាពកីឡាដើម្បីសុខភាពប៉ុណ្ណោះទេ ប៉ុន្តែជាការបង្ហាញពីស្មារតីសាមគ្គីភាព មនុស្សធម៌ សេចក្តីស្រឡាញ់ និងការចែករំលែកក្តីសង្ឃឹមដល់កុមារកម្ពុជា។\n\nយើងជឿជាក់ថា ការវិនិយោគលើកុមារនៅថ្ងៃនេះ គឺជាការកសាងអនាគតដ៏ភ្លឺស្វាងសម្រាប់សង្គមជាតិនៅថ្ងៃស្អែក។ គូព្រេងព្រឹទ្ធ – មជ្ឈមណ្ឌលអភិវឌ្ឍសុខដុមរមនា ប្តេជ្ញាចិត្តបន្តចូលរួមក្នុងសកម្មភាពសង្គម និងការងារមនុស្សធម៌ ដើម្បីរួមគ្នាកសាងសហគមន៍មួយដែលពោរពេញដោយសុខដុមរមនា ឱកាស និងសេចក្តីស្រឡាញ់។\n\nរត់ដើម្បីសុខភាព រត់ដើម្បីក្តីសង្ឃឹម រត់ដើម្បីអនាគតកុមារកម្ពុជា! ០៧-១១-២០២៦"
+      },
+      {
+        "id": 2,
         "title": "កិច្ចប្រជុំក្រុមប្រឹក្សា និងនាយកផ្នែកទទួលបន្ទុក នៃគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា",
         "subtitle": "រួមគ្នាពង្រឹងភាពជាដៃគូ ការទទួលខុសត្រូវ និងកិច្ចសហការ",
         "date": "ថ្ងៃទី ០៣ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦",
@@ -264,7 +275,7 @@ export const eventsData = {
         "desc": "ថ្ងៃទី៣ ខែវិច្ឆិកា ឆ្នាំ២០២៦ លោកស្រី ច័ន្ទ ដាវី សហស្ថាបនិក និងអគ្គនាយិកា គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា បានអញ្ជើញដឹកនាំកិច្ចប្រជុំជាមួយសមាជិកក្រុមប្រឹក្សា ដែលជានាយកផ្នែកទទួលបន្ទុកនីមួយៗ។\n\nរួមគ្នាពង្រឹងភាពជាដៃគូ ការទទួលខុសត្រូវ និងកិច្ចសហការ ដើម្បីជំរុញបេសកកម្មលើសសរស្តម្ភទាំងបី៖ គូស្វាមីភរិយា • អាជីព • គ្រួសារ ឆ្ពោះទៅកាន់សហគមន៍ប្រកបដោយសុខដុមរមនា។"
       },
       {
-        "id": 2,
+        "id": 3,
         "title": "ជំនួបជាមួយវិនិយោគិនជប៉ុននិងអាមេរិក",
         "subtitle": "កិច្ចសន្ទនាវិនិយោគជាយុទ្ធសាស្ត្រ",
         "date": "ថ្ងៃទី ០១ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦",
@@ -279,27 +290,34 @@ export const eventsData = {
     "announcements": [
       {
         "id": 1,
+        "title": "គូព្រេងព្រឹទ្ធ (HDC) ចូលរួមក្នុងព្រឹត្តិការណ៍ «Run for the Future» ដើម្បីកុមារកម្ពុជា",
+        "date": "ថ្ងៃទី ០៧ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦",
+        "category": "សកម្មភាពមនុស្សធម៌",
+        "desc": "គូព្រេងព្រឹទ្ធ – មជ្ឈមណ្ឌលអភិវឌ្ឍសុខដុមរមនា (KouPrenGPret – HDC) បានចូលរួមក្នុងព្រឹត្តិការណ៍ «Run for the Future» រត់ដើម្បីសុខភាព រត់ដើម្បីក្តីសង្ឃឹម រត់ដើម្បីអនាគតកុមារកម្ពុជា ០៧-១១-២០២៦។"
+      },
+      {
+        "id": 2,
         "title": "កិច្ចប្រជុំក្រុមប្រឹក្សា និងនាយកផ្នែកទទួលបន្ទុក នៃគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា",
         "date": "ថ្ងៃទី ០៣ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦",
         "category": "កិច្ចប្រជុំថ្នាក់ដឹកនាំ",
         "desc": "លោកស្រី ច័ន្ទ ដាវី សហស្ថាបនិក និងអគ្គនាយិកា បានដឹកនាំកិច្ចប្រជុំជាមួយសមាជិកក្រុមប្រឹក្សា និងនាយកផ្នែក ដើម្បីរួមគ្នាពង្រឹងភាពជាដៃគូ ការទទួលខុសត្រូវ និងកិច្ចសហការ ជំរុញបេសកកម្មលើសសរស្តម្ភទាំងបី៖ គូស្វាមីភរិយា • អាជីព • គ្រួសារ ឆ្ពោះទៅកាន់សហគមន៍ប្រកបដោយសុខដុមរមនា។"
       },
       {
-        "id": 2,
+        "id": 3,
         "title": "សេចក្តីជូនដំណឹងស្តីពីការបើកទទួលពាក្យសមាជិក «គូព្រេងព្រឹទ្ធ ជំនាន់ថ្មី»",
         "date": "ថ្ងៃទី ១៨ ខែ កញ្ញា ឆ្នាំ ២០២៦",
         "category": "សេចក្តីប្រកាស",
         "desc": "HDC សូមជម្រាបជូនសាធារណជនថា វគ្គចុះឈ្មោះថ្មីសម្រាប់កម្មវិធីផ្គូផ្គង និងបណ្តុះបណ្តាលបានបើកដំណើរការជាផ្លូវការហើយ។"
       },
       {
-        "id": 3,
+        "id": 4,
         "title": "ការសម្ពោធជាផ្លូវការនៃ Koh Slaket Recording Studios ទំនើប",
         "date": "ថ្ងៃទី ១០ ខែ កញ្ញា ឆ្នាំ ២០២៦",
         "category": "ព័ត៌មានស្ថាប័ន",
         "desc": "ស្ទូឌីយោថ្មីត្រូវបានបំពាក់បច្ចេកវិទ្យាថតសំឡេង និងវីដេអូកម្រិត 4K ត្រៀមបម្រើសេវាកម្មដល់សមាជិក និងសាធារណជន។"
       },
       {
-        "id": 4,
+        "id": 5,
         "title": "កិច្ចព្រមព្រៀងសហប្រតិបត្តិការអន្តរជាតិជាមួយស្ថាប័នអភិវឌ្ឍន៍គ្រួសារអាស៊ី",
         "date": "ថ្ងៃទី ០២ ខែ កញ្ញា ឆ្នាំ ២០២៦",
         "category": "កិច្ចសហការ",
@@ -313,6 +331,17 @@ export const eventsData = {
     "mainEvents": [
       {
         "id": 1,
+        "title": "Participation in 'Run for the Future' for Cambodian Children",
+        "subtitle": "Run for health, run for hope, run for the future of Cambodian children",
+        "date": "November 07, 2026",
+        "time": "November 07, 2026",
+        "location": "Phnom Penh Capital City",
+        "tag": "Social & Humanitarian",
+        "image": "/images/events/board-meeting-03-nov-2026.webp",
+        "desc": "KouPrenGPret Harmony Development Center (HDC) is honored and delighted to participate in the 'Run for the Future' event, contributing to a brighter future for Cambodian children.\n\nRunning today is not merely a sporting activity for health, but a demonstration of solidarity, humanity, love, and sharing hope with the children of Cambodia.\n\nWe firmly believe that investing in children today builds a bright future for our society tomorrow. KouPrenGPret Harmony Development Center is committed to continuing our involvement in social activities and humanitarian work to jointly build a community filled with harmony, opportunity, and love.\n\nRun for health, run for hope, run for the future of Cambodian children! 07-11-2026"
+      },
+      {
+        "id": 2,
         "title": "Board of Directors & Department Heads Meeting — KouPrenGPret HDC",
         "subtitle": "Strengthening Partnership, Accountability and Collaboration",
         "date": "November 03, 2026",
@@ -323,7 +352,7 @@ export const eventsData = {
         "desc": "On November 3, 2026, Ms. Chan Davy, Co-Founder and President of KouPrenGPret Harmony Development Center, convened and presided over a strategic meeting with the members of the Board and respective department directors. Together strengthening partnership, accountability, and collaboration to advance the mission across three key pillars: Couples • Career • Family towards a harmonious community."
       },
       {
-        "id": 2,
+        "id": 3,
         "title": "Meeting with Japanese and American Investors",
         "subtitle": "Strategic Investment Dialogue",
         "date": "November 01, 2026",
@@ -338,27 +367,34 @@ export const eventsData = {
     "announcements": [
       {
         "id": 1,
+        "title": "KouPrenGPret (HDC) Participated in 'Run for the Future' for Cambodian Children",
+        "date": "November 07, 2026",
+        "category": "Humanitarian Notice",
+        "desc": "KouPrenGPret Harmony Development Center (HDC) participated in the 'Run for the Future' event. Run for health, run for hope, run for the future of Cambodian children! 07-11-2026"
+      },
+      {
+        "id": 2,
         "title": "Board of Directors and Department Heads Meeting Convened",
         "date": "November 03, 2026",
         "category": "Leadership Notice",
         "desc": "Ms. Chan Davy, Co-Founder & President, led a strategic meeting with Board members and department directors to strengthen partnership, accountability, and collaboration across the three pillars: Couples • Career • Family."
       },
       {
-        "id": 2,
+        "id": 3,
         "title": "Official Announcement: Applications Open for 'New Kou PrenGPret Cohort'",
         "date": "September 18, 2026",
         "category": "Notice",
         "desc": "HDC officially commences intake for our verified matchmaking and couple development program."
       },
       {
-        "id": 3,
+        "id": 4,
         "title": "Grand Opening of the High-Tech Koh Slaket Recording Studios",
         "date": "September 10, 2026",
         "category": "Campus News",
         "desc": "Brand new 4K video and acoustic podcast facilities are now operational for public and member bookings."
       },
       {
-        "id": 4,
+        "id": 5,
         "title": "Strategic International Collaboration with Asian Family Development Alliance",
         "date": "September 02, 2026",
         "category": "Partnership",

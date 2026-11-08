@@ -1,6 +1,7 @@
 // Dynamic image loader for Main Events photo gallery
 const nov01EventImages = import.meta.glob('./01.11.2026/*.webp', { eager: true, import: 'default' });
 const nov03EventImages = import.meta.glob('./03.11.2026/*.webp', { eager: true, import: 'default' });
+const nov07EventImages = import.meta.glob('./07.11.2026/*.webp', { eager: true, import: 'default' });
 
 /**
  * Get all compressed WebP photos for Main Events (01.11.2026)
@@ -13,13 +14,28 @@ export function getMainEventPhotos() {
 }
 
 /**
- * Get all compressed WebP photos for Today's Event (03.11.2026)
+ * Get all compressed WebP photos for 03.11.2026
  * @returns {string[]} Array of image URLs
  */
-export function getTodayEventPhotos() {
+export function getNov03EventPhotos() {
   return Object.keys(nov03EventImages)
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))
     .map(k => nov03EventImages[k]);
+}
+
+/**
+ * Legacy alias for 03.11.2026
+ */
+export const getTodayEventPhotos = getNov03EventPhotos;
+
+/**
+ * Get all compressed WebP photos for 07.11.2026 (Run for the Future)
+ * @returns {string[]} Array of image URLs
+ */
+export function getNov07EventPhotos() {
+  return Object.keys(nov07EventImages)
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))
+    .map(k => nov07EventImages[k]);
 }
 
 /**
@@ -41,7 +57,9 @@ export function getMainEventPhotoCount() {
 
 export default {
   getMainEventPhotos,
+  getNov03EventPhotos,
   getTodayEventPhotos,
+  getNov07EventPhotos,
   getMainEventCover,
   getMainEventPhotoCount
 };

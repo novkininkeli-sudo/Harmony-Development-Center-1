@@ -435,7 +435,7 @@
                 </transition>
               </div>
 
-              <!-- 8. Package Products -->
+              <!-- 8. Product Packages -->
               <div v-show="matchesSection('packages')" class="nav-group-section">
                 <button 
                   type="button" 
@@ -446,30 +446,69 @@
                 >
                   <div class="header-left">
                     <Package size="15" class="acc-icon" />
-                    <span class="group-title-text">{{ lang === 'km' ? 'កញ្ចប់ផលិតផល' : 'Package Products' }}</span>
+                    <span class="group-title-text">{{ lang === 'km' ? 'កញ្ចប់ផលិតផល' : 'Product Packages' }}</span>
                   </div>
                   <ChevronDown size="14" class="acc-chevron" :class="{ 'rotated': isSectionOpen('packages') }" />
                 </button>
                 <transition name="accordion">
                   <div v-show="isSectionOpen('packages')" class="nav-group-items">
-                    <router-link to="/packages/micro-wedding" class="acc-sub-link" @click="onNavClick">
-                      <span>{{ lang === 'km' ? 'មង្គលការខ្នាតតូចបំផុត' : 'Micro Wedding' }}</span>
-                    </router-link>
-                    <router-link to="/packages/a-phear-pi-phea-kou-pren-pret" class="acc-sub-link" @click="onNavClick">
-                      <span>{{ lang === 'km' ? 'មង្គលការខ្នាតតូច' : 'Small Wedding' }}</span>
-                    </router-link>
-                    <router-link to="/packages/large-wedding" class="acc-sub-link" @click="onNavClick">
-                      <span>{{ lang === 'km' ? 'មង្គលការខ្នាតធំ' : 'Large-Scale Wedding' }}</span>
-                    </router-link>
-                    <router-link to="/packages/macro-wedding" class="acc-sub-link" @click="onNavClick">
-                      <span>{{ lang === 'km' ? 'មង្គលការដ៏អធិកអធម' : 'Grand Wedding' }}</span>
-                    </router-link>
-                    <router-link to="/packages/mean-sambok-tae-rongiea" class="acc-sub-link" @click="onNavClick">
-                      <span>{{ lang === 'km' ? 'មានសំបុកតែរងារ' : 'Having a Nest, but Feeling Cold' }}</span>
-                    </router-link>
-                    <router-link to="/packages/liberation-package" class="acc-sub-link" @click="onNavClick">
-                      <span>{{ lang === 'km' ? 'រំដោះខ្លួនចេញពីភាពកំសាក' : 'Free yourself From Cowardice' }}</span>
-                    </router-link>
+                    <!-- 8.1 KouPrenGPret Wedding Packages (Parent) -->
+                    <div class="nested-sub-section">
+                      <button 
+                        type="button" 
+                        class="nested-sub-header" 
+                        :class="{ 'is-open': isSectionOpen('weddingPackages'), 'is-active': isSectionActive('weddingPackages') }"
+                        @click="toggleSection('weddingPackages')"
+                        :aria-expanded="isSectionOpen('weddingPackages')"
+                      >
+                        <div class="nested-header-left">
+                          <span class="nested-title-text">{{ lang === 'km' ? 'កញ្ចប់អាពាហ៍ពិពាហ៍ គូព្រេងព្រឹទ្ធ' : 'KouPrenGPret Wedding Packages' }}</span>
+                        </div>
+                        <ChevronDown size="12" class="nested-chevron" :class="{ 'rotated': isSectionOpen('weddingPackages') }" />
+                      </button>
+                      <transition name="accordion">
+                        <div v-show="isSectionOpen('weddingPackages')" class="nested-group-items">
+                          <router-link to="/packages/micro-wedding" class="acc-nested-link" @click="onNavClick">
+                            <span>{{ lang === 'km' ? 'មង្គលការខ្នាតតូចបំផុត (Micro)' : 'Micro Wedding' }}</span>
+                          </router-link>
+                          <router-link to="/packages/a-phear-pi-phea-kou-pren-pret" class="acc-nested-link" @click="onNavClick">
+                            <span>{{ lang === 'km' ? 'មង្គលការខ្នាតតូច (Small)' : 'Small Wedding' }}</span>
+                          </router-link>
+                          <router-link to="/packages/large-wedding" class="acc-nested-link" @click="onNavClick">
+                            <span>{{ lang === 'km' ? 'មង្គលការខ្នាតធំ (Large)' : 'Large Wedding' }}</span>
+                          </router-link>
+                          <router-link to="/packages/macro-wedding" class="acc-nested-link" @click="onNavClick">
+                            <span>{{ lang === 'km' ? 'មង្គលការដ៏អធិកអធម (Grand)' : 'Grand Wedding' }}</span>
+                          </router-link>
+                        </div>
+                      </transition>
+                    </div>
+
+                    <!-- 8.2 Harmony Development Package (Parent) -->
+                    <div class="nested-sub-section">
+                      <button 
+                        type="button" 
+                        class="nested-sub-header" 
+                        :class="{ 'is-open': isSectionOpen('harmonyPackages'), 'is-active': isSectionActive('harmonyPackages') }"
+                        @click="toggleSection('harmonyPackages')"
+                        :aria-expanded="isSectionOpen('harmonyPackages')"
+                      >
+                        <div class="nested-header-left">
+                          <span class="nested-title-text">{{ lang === 'km' ? 'កញ្ចប់អភិវឌ្ឍន៍សុខដុមរមនា' : 'Harmony Development Package' }}</span>
+                        </div>
+                        <ChevronDown size="12" class="nested-chevron" :class="{ 'rotated': isSectionOpen('harmonyPackages') }" />
+                      </button>
+                      <transition name="accordion">
+                        <div v-show="isSectionOpen('harmonyPackages')" class="nested-group-items">
+                          <router-link to="/packages/mean-sambok-tae-rongiea" class="acc-nested-link" @click="onNavClick">
+                            <span>{{ lang === 'km' ? 'មានសំបុកតែរងារ' : 'Having a Nest, but Feeling Cold' }}</span>
+                          </router-link>
+                          <router-link to="/packages/liberation-package" class="acc-nested-link" @click="onNavClick">
+                            <span>{{ lang === 'km' ? 'រំដោះខ្លួនចេញពីភាពកំសាក' : 'Free yourself From Cowardice' }}</span>
+                          </router-link>
+                        </div>
+                      </transition>
+                    </div>
                   </div>
                 </transition>
               </div>
@@ -835,6 +874,15 @@ const isSectionActive = (sectionKey) => {
       return path.startsWith('/accommodation');
     case 'packages':
       return path.startsWith('/packages');
+    case 'weddingPackages':
+      return path.startsWith('/packages/micro-wedding') || 
+             path.startsWith('/packages/a-phear-pi-phea') || 
+             path.startsWith('/packages/large-wedding') || 
+             path.startsWith('/packages/macro-wedding');
+    case 'harmonyPackages':
+      return path.startsWith('/packages/mean-sambok') || 
+             path.startsWith('/packages/liberation') || 
+             path.startsWith('/packages/transforming-lives');
     case 'kouActivities':
       return path.startsWith('/kou-prengpret');
     case 'kouRoleModels':
@@ -864,6 +912,8 @@ const openSections = ref({
   retail: isSectionActive('retail'),
   accommodation: isSectionActive('accommodation'),
   packages: isSectionActive('packages'),
+  weddingPackages: isSectionActive('weddingPackages') || isSectionActive('packages'),
+  harmonyPackages: isSectionActive('harmonyPackages') || isSectionActive('packages'),
   kouActivities: isSectionActive('kouActivities'),
   kouRoleModels: isSectionActive('kouRoleModels') || isSectionActive('kouActivities'),
   merchandise: isSectionActive('merchandise'),
@@ -874,6 +924,10 @@ const openSections = ref({
 
 const toggleSection = (sectionKey) => {
   openSections.value[sectionKey] = !openSections.value[sectionKey];
+  if (sectionKey === 'packages' && openSections.value.packages) {
+    openSections.value.weddingPackages = true;
+    openSections.value.harmonyPackages = true;
+  }
   if (sectionKey === 'kouActivities' && openSections.value.kouActivities) {
     openSections.value.kouRoleModels = true;
   }
@@ -906,7 +960,15 @@ const updateActiveSectionFromRoute = () => {
     }
   }
   if (path.startsWith('/accommodation')) openSections.value.accommodation = true;
-  if (path.startsWith('/packages')) openSections.value.packages = true;
+  if (path.startsWith('/packages')) {
+    openSections.value.packages = true;
+    if (path.startsWith('/packages/micro-wedding') || path.startsWith('/packages/a-phear-pi-phea') || path.startsWith('/packages/large-wedding') || path.startsWith('/packages/macro-wedding')) {
+      openSections.value.weddingPackages = true;
+    }
+    if (path.startsWith('/packages/mean-sambok') || path.startsWith('/packages/liberation') || path.startsWith('/packages/transforming-lives')) {
+      openSections.value.harmonyPackages = true;
+    }
+  }
   if (path.startsWith('/kou-prengpret')) {
     openSections.value.kouActivities = true;
     if (path.startsWith('/kou-prengpret/activities') || path.startsWith('/kou-prengpret/role-models') || path.startsWith('/kou-prengpret/senior') || path.startsWith('/kou-prengpret/junior')) {

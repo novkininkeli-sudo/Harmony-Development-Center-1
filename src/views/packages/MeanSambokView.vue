@@ -141,7 +141,110 @@
           </div>
         </section>
 
-        <!-- 5. Bottom Call to Action -->
+        <!-- 5. Pre & Post Marriage Life Section -->
+        <section class="marriage-stages-section">
+          <div class="stages-header-card">
+            <span class="sub-motto">{{ lang === 'km' ? 'មង្គលការគូព្រេងព្រឹទ្ធ · KOU PRENG PRET' : 'WEDDING CELEBRATION & MARRIAGE ENRICHMENT' }}</span>
+            <h2 class="stages-main-title">
+              {{ lang === 'km' 
+                ? 'ពីការត្រៀមលក្ខណៈមុនថ្ងៃរៀបការ ថ្ងៃមង្គលការ ដល់ការកសាងជីវិតគូក្រោយថ្ងៃមង្គលការ' 
+                : 'Wedding Celebration & Marriage Enrichment' 
+              }}
+            </h2>
+            <p class="stages-intro-desc">
+              {{ lang === 'km'
+                ? 'លក្ខណៈពិសេសរបស់មង្គលការគូព្រេងព្រឹទ្ធ KouPrenGPret Wedding Collection គឺការភ្ជាប់សេវារៀបចំពិធីមង្គលការជាមួយកម្មវិធីអភិវឌ្ឍជីវិតគូ ដែលមានការរៀបចំពិសេសពីរដំណាក់កាល គឺមុនថ្ងៃរៀបការ និងក្រោយថ្ងៃរៀបការ។'
+                : 'The early years of marriage bring plenty of firsts, from finding a routine at home to making bigger decisions about money, family and the future. Our programmes give you space to have those conversations and practise handling those decisions together.'
+              }}
+            </p>
+          </div>
+
+          <!-- Dual Columns: Pre & Post Marriage -->
+          <div class="stages-grid">
+            <!-- Stage 1: Pre-Marriage -->
+            <div class="stage-card pre-stage">
+              <div class="stage-card-top">
+                <span class="stage-tag">{{ lang === 'km' ? 'ដំណាក់កាលទី ១' : 'STAGE 1' }}</span>
+                <h3 class="stage-title">
+                  {{ lang === 'km' ? 'ក. ការបណ្តុះបណ្តាលមុនរៀបការ' : 'Before the wedding' }}
+                </h3>
+                <span class="stage-subtitle">{{ lang === 'km' ? 'Pre-Marriage Preparation' : 'Prepare for marriage' }}</span>
+              </div>
+              <ul class="stage-checklist">
+                <li v-if="lang === 'km'"><Check size="16" class="bullet-ico" /><span>ស្វែងយល់ពីខ្លួនឯង និងដៃគូឱ្យកាន់តែច្បាស់។</span></li>
+                <li v-else><Check size="16" class="bullet-ico" /><span>Get to know each other better by talking about what you value and what you each expect from married life.</span></li>
+
+                <li v-if="lang === 'km'"><Check size="16" class="bullet-ico" /><span>ហ្វឹកហាត់ការប្រាស្រ័យទាក់ទង និងការស្តាប់គ្នាដោយយល់ចិត្ត។</span></li>
+                <li v-else><Check size="16" class="bullet-ico" /><span>Practise speaking openly, listening with empathy and managing emotions during difficult conversations.</span></li>
+
+                <li v-if="lang === 'km'"><Check size="16" class="bullet-ico" /><span>សិក្សាអំពីតួនាទី និងការទទួលខុសត្រូវក្នុងជីវិតអាពាហ៍ពិពាហ៍ ឬ វិជ្ជាមេផ្ទះ។</span></li>
+                <li v-else><Check size="16" class="bullet-ico" /><span>Agree on how you’ll share household responsibilities and support each other.</span></li>
+
+                <li v-if="lang === 'km'"><Check size="16" class="bullet-ico" /><span>រៀនគ្រប់គ្រងអារម្មណ៍ និងដោះស្រាយការខ្វែងគំនិតដោយការគោរពគ្នា។</span></li>
+                <li v-else><Check size="16" class="bullet-ico" /><span>Talk about money, make a financial plan and set goals for your family.</span></li>
+
+                <li v-if="lang === 'km'"><Check size="16" class="bullet-ico" /><span>រៀបចំផែនការហិរញ្ញវត្ថុ និងកំណត់គោលដៅគ្រួសាររួមគ្នា។</span></li>
+                <li v-else><Check size="16" class="bullet-ico" /><span>Recognise early signs of strain and learn how to raise concerns before they build.</span></li>
+
+                <li v-if="lang === 'km'"><Check size="16" class="bullet-ico" /><span>ស្វែងយល់ពីសញ្ញាគ្រោះថ្នាក់នៃជីវិតគូ និងចៀសផុតពីហានិភ័យនៃការបែកបាក់ លែងលះ។</span></li>
+              </ul>
+            </div>
+
+            <!-- Stage 2: Post-Marriage -->
+            <div class="stage-card post-stage">
+              <div class="stage-card-top">
+                <span class="stage-tag post-tag">{{ lang === 'km' ? 'ដំណាក់កាលទី ២' : 'STAGE 2' }}</span>
+                <h3 class="stage-title">
+                  {{ lang === 'km' ? 'ខ. ការបន្តអភិវឌ្ឍជីវិតគូក្រោយរៀបការ' : 'After the wedding' }}
+                </h3>
+                <span class="stage-subtitle">{{ lang === 'km' ? 'Post-Marriage Enrichment' : 'Grow together' }}</span>
+              </div>
+              <ul class="stage-checklist">
+                <li v-if="lang === 'km'"><Check size="16" class="bullet-ico" /><span>ពង្រឹងទំនាក់ទំនង និងថែរក្សាចំណងស្នេហា។</span></li>
+                <li v-else><Check size="16" class="bullet-ico" /><span>Make time for each other as life gets busier.</span></li>
+
+                <li v-if="lang === 'km'"><Check size="16" class="bullet-ico" /><span>សម្របខ្លួនក្នុងការរស់នៅរួមគ្នាដោយការយោគយល់។</span></li>
+                <li v-else><Check size="16" class="bullet-ico" /><span>Find routines that work for both of you as you settle into married life.</span></li>
+
+                <li v-if="lang === 'km'"><Check size="16" class="bullet-ico" /><span>ដោះស្រាយបញ្ហាប្រចាំថ្ងៃដោយភាពចាស់ទុំ និងការគោរពគ្នា។</span></li>
+                <li v-else><Check size="16" class="bullet-ico" /><span>Work through everyday disagreements with patience and mutual respect.</span></li>
+
+                <li v-if="lang === 'km'"><Check size="16" class="bullet-ico" /><span>រួមគ្នាគ្រប់គ្រងកិច្ចការគ្រួសារ និងហិរញ្ញវត្ថុ។</span></li>
+                <li v-else><Check size="16" class="bullet-ico" /><span>Share household responsibilities and manage your finances as circumstances change.</span></li>
+
+                <li v-if="lang === 'km'"><Check size="16" class="bullet-ico" /><span>កំណត់គោលដៅ និងរៀបចំផែនការអនាគតរួមគ្នា។</span></li>
+                <li v-else><Check size="16" class="bullet-ico" /><span>Revisit your goals and make plans for the future you both want.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Consultation & Contact Info Box -->
+          <div class="wedding-talk-banner">
+            <div class="talk-banner-content">
+              <h4 class="talk-banner-title">
+                {{ lang === 'km' ? 'រៀបចំថ្ងៃមង្គលការ និងជីវិតគូរបស់អ្នកជាមួយយើង' : 'Let’s talk about your wedding' }}
+              </h4>
+              <p class="talk-banner-desc">
+                {{ lang === 'km'
+                  ? 'សម្រាប់ព័ត៌មានបន្ថែម សូមទំនាក់ទំនងលេខទូរស័ព្ទ ឬ មកសាកសួរព័ត៌មានដោយផ្ទាល់នៅកោះស្លាកែត ស្ទូឌីយោ ឬ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)។ យើងរីករាយជួយអ្នករៀបចំពិធីមង្គលការដ៏ស្រស់ស្អាត និងការកសាងគ្រួសារដ៏កក់ក្តៅ។'
+                  : 'Have a date in mind? Still deciding who to invite? Tell us what you’re picturing. We’ll help you explore the package options and explain how our programmes can support you before and after the wedding. Call our team or visit us at Koh Slaket Studios or the Harmony Development Center.'
+                }}
+              </p>
+            </div>
+            <div class="talk-banner-actions">
+              <a href="tel:012759972" class="phone-call-btn">
+                <PhoneCall size="16" />
+                <span>012 759 972</span>
+              </a>
+              <router-link to="/contact" class="visit-btn">
+                <MapPin size="16" />
+                <span>{{ lang === 'km' ? 'ទាក់ទងមកយើង' : 'Contact Us' }}</span>
+              </router-link>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Bottom Call to Action -->
         <section class="package-cta-box">
           <div>
             <h4>{{ lang === 'km' ? '«មានសំបុក តែរងារ»' : '«Having a Nest, but Feeling Cold»' }}</h4>
@@ -169,7 +272,10 @@ import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { 
   Heart, 
   Sparkles, 
-  Send 
+  Send,
+  Check,
+  PhoneCall,
+  MapPin
 } from 'lucide-vue-next';
 
 const { t, lang, openInquiryModal } = useLanguage();
@@ -367,27 +473,249 @@ const { t, lang, openInquiryModal } = useLanguage();
   font-style: italic;
 }
 
+/* Marriage Stages & Enrichment Section */
+.marriage-stages-section {
+  margin-bottom: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.stages-header-card {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid var(--primary-blue);
+  border-radius: var(--radius-sm);
+  padding: 24px 26px;
+}
+
+.stages-header-card .sub-motto {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-red);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.stages-main-title {
+  font-family: var(--font-khmer-title);
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  line-height: 1.45;
+  margin: 0 0 10px 0;
+}
+
+.stages-intro-desc {
+  font-size: 0.98rem;
+  line-height: 1.85;
+  color: #334155;
+  margin: 0;
+}
+
+.stages-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.stage-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-sm);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 2px 8px rgba(0, 45, 92, 0.04);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.stage-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 45, 92, 0.08);
+}
+
+.pre-stage {
+  border-top: 4px solid #0284c7;
+}
+
+.post-stage {
+  border-top: 4px solid #10b981;
+}
+
+.stage-card-top {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 12px;
+}
+
+.stage-tag {
+  align-self: flex-start;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 12px;
+  background: #e0f2fe;
+  color: #0369a1;
+  letter-spacing: 0.5px;
+}
+
+.post-tag {
+  background: #d1fae5;
+  color: #047857;
+}
+
+.stage-title {
+  font-family: var(--font-khmer-title);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.stage-subtitle {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.stage-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stage-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: #334155;
+}
+
+.bullet-ico {
+  color: #10b981;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.pre-stage .bullet-ico {
+  color: #0284c7;
+}
+
+/* Consultation & Contact Info Banner */
+.wedding-talk-banner {
+  background: linear-gradient(135deg, #002d5c 0%, #001f3f 100%);
+  color: #ffffff;
+  border-radius: var(--radius-sm);
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.talk-banner-content {
+  flex: 1;
+  min-width: 280px;
+}
+
+.talk-banner-title {
+  font-family: var(--font-khmer-title);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 8px 0;
+}
+
+.talk-banner-desc {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: #f1f5f9 !important;
+  opacity: 1 !important;
+  margin: 0;
+}
+
+.talk-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.phone-call-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #d4af37;
+  color: #002d5c;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: background var(--transition-fast);
+}
+
+.phone-call-btn:hover {
+  background: #b8860b;
+  color: #ffffff;
+}
+
+.visit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: background var(--transition-fast);
+}
+
+.visit-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
 /* Bottom CTA */
 .package-cta-box {
-  padding: 20px 24px;
-  background: linear-gradient(135deg, #eff6ff 0%, #ecfdf5 100%);
+  padding: 22px 26px;
+  background: #ffffff;
   border-radius: var(--radius-sm);
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 16px;
-  border: 1px solid #e0f2fe;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid var(--accent-red);
+  box-shadow: 0 2px 10px rgba(0, 45, 92, 0.05);
 }
 .package-cta-box h4 {
-  font-size: 1.05rem;
+  font-size: 1.15rem;
   color: var(--primary-blue);
-  margin: 0 0 4px 0;
+  margin: 0 0 6px 0;
   font-weight: 700;
 }
 .package-cta-box p {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
+  font-size: 0.92rem;
+  color: #334155 !important;
+  opacity: 1 !important;
   margin: 0;
 }
 .cta-enroll-btn {
@@ -410,6 +738,22 @@ const { t, lang, openInquiryModal } = useLanguage();
 }
 
 @media (max-width: 768px) {
+  .stages-grid {
+    grid-template-columns: 1fr;
+  }
+  .wedding-talk-banner {
+    padding: 20px 18px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .talk-banner-actions {
+    width: 100%;
+  }
+  .phone-call-btn,
+  .visit-btn {
+    flex: 1;
+    justify-content: center;
+  }
   .mottos-grid {
     grid-template-columns: 1fr;
   }
