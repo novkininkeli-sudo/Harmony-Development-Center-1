@@ -254,6 +254,17 @@ export const eventsData = {
     "mainEvents": [
       {
         "id": 1,
+        "title": "ការចូលរួមក្នុងពិធីបើក «មហោស្រពសិល្បៈដំណើរខ្មែរ»",
+        "subtitle": "បេសកកម្មអភិរក្ស លើកតម្កើង និងផ្សព្វផ្សាយនូវសិល្បៈ វប្បធម៌ អរិយធម៌ និងអត្តសញ្ញាណជាតិខ្មែរ",
+        "date": "ថ្ងៃទី ១៤ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦",
+        "time": "១៤ វិច្ឆិកា ២០២៦",
+        "location": "អគារខេមរវិទូ នៃរាជបណ្ឌិត្យសភាកម្ពុជា រាជធានីភ្នំពេញ",
+        "tag": "មហោស្រពសិល្បៈ",
+        "image": "/images/events/khmer-journey-arts-festival-14-nov-2026.webp",
+        "desc": "ដោយមានការគាំទ្រពី លោកស្រី ច័ន្ទ ដាវី សហស្ថាបនិក និងជាអគ្គនាយិកានៃ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា សមាជិកក្រុមប្រឹក្សាភិបាល មានសេចក្តីសោមនស្សរីករាយ និងមោទនភាពយ៉ាងក្រៃលែង ដែលបានចូលរួមជាកិត្តិយសក្នុងពិធីបើក «មហោស្រពសិល្បៈដំណើរខ្មែរ» ដែលបានប្រព្រឹត្តទៅនៅអគារខេមរវិទូ នៃរាជបណ្ឌិត្យសភាកម្ពុជា រាជធានីភ្នំពេញ កាលពីថ្ងៃទី១៤ ខែវិច្ឆិកា ឆ្នាំ២០២៦។\n\nវត្តមានក្នុងកម្មវិធីដ៏មានសារៈសំខាន់នេះ បានឆ្លុះបញ្ចាំងយ៉ាងច្បាស់ពីការយកចិត្តទុកដាក់ខ្ពស់ និងការគាំទ្រយ៉ាងពេញទំហឹងចំពោះបេសកកម្មអភិរក្ស លើកតម្កើង និងផ្សព្វផ្សាយនូវសិល្បៈ វប្បធម៌ អរិយធម៌ និងអត្តសញ្ញាណជាតិខ្មែរ ព្រមទាំងជាការរួមចំណែកលើកកម្ពស់តម្លៃមរតកវប្បធម៌ជាតិឱ្យកាន់តែរីកចម្រើន និងមាននិរន្តរភាពតទៅអនាគត។\n\nគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា ប្រកាន់ខ្ជាប់នូវទស្សនវិស័យថា ការអភិវឌ្ឍសង្គមប្រកបដោយចីរភាព គឺត្រូវដើរទន្ទឹមគ្នាជាមួយនឹងការអភិរក្សតម្លៃវប្បធម៌ ប្រពៃណី និងអត្តសញ្ញាណជាតិ។\n\nសូមចូលរួមអបអរសាទរ និងជូនពរឱ្យមហោស្រពសិល្បៈដ៏មានអត្ថន័យនេះ ទទួលបានជោគជ័យយ៉ាងត្រចះត្រចង់!"
+      },
+      {
+        "id": 2,
         "title": "ដំណើរទស្សនកិច្ចរបស់ ឧកញ៉ា ស្រី ចាន់ថន និងសហការី នៅគូព្រេងព្រិទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខុមរមនា",
         "subtitle": "កិច្ចពិភាក្សាឱកាសសហប្រតិបត្តិការ និងលើកកម្ពស់វិស័យសិល្បៈ ភាពយន្ត និងវប្បធម៌ជាតិ",
         "date": "ថ្ងៃទី ១២ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦",
@@ -264,7 +275,7 @@ export const eventsData = {
         "desc": "គូព្រេងព្រិទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខុមរមនា មានសេចក្តីសោមនស្សរីករាយ និងកិត្តិយសយ៉ាងក្រៃលែង ដែលបានទទួលស្វាគមន៍ដំណើរទស្សនកិច្ចរបស់ ឧកញ៉ា ស្រី ចាន់ថន និងសហការី ដោយមានការទទួលបដិសណ្ឋារកិច្ចផ្ទាល់ពី លោក ពេជ្រ ចិត្រា ស្ថាបនិក និងប្រធានក្រុមប្រឹក្សាភិបាល «គូព្រេងព្រិទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខុមរមនា ” កាលពីថ្ងៃទី១២ ខែវិច្ឆិកា ឆ្នាំ២០២៦។\n\nក្នុងឱកាសដ៏មានអត្ថន័យនេះ ឧកញ៉ា ស្រី ចាន់ថន បានសម្តែងនូវការពេញចិត្តចំពោះទិដ្ឋភាព សោភ័ណភាព ការរៀបចំ និងសក្តានុពលរបស់គូព្រេងព្រិទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខុមរមនា។ ជាមួយគ្នានេះ លោកឧកញ៉ា និងលោក ពេជ្រ ចិត្រា ក៏បានជួបពិភាក្សាគ្នាប្រកបដោយភាពស្និទ្ធស្នាល និងផ្លែផ្កា ដោយផ្តោតលើឱកាសនៃកិច្ចសហប្រតិបត្តិការនាពេលអនាគត ក្នុងគោលបំណងរួមចំណែកលើកកម្ពស់វិស័យសិល្បៈ និងភាពយន្ត ការអភិរក្ស និងផ្សព្វផ្សាយវប្បធម៌ជាតិ ព្រមទាំងជំរុញការអភិវឌ្ឍលើវិស័យពាក់ព័ន្ធផ្សេងៗទៀត។\n\nស្នាមញញឹម ការពេញចិត្ត និងការចែករំលែកទស្សនៈដ៏មានតម្លៃក្នុងដំណើរទស្សនកិច្ចនេះ គឺជាកម្លាំងចិត្ត និងជាការលើកទឹកចិត្តដ៏មានអត្ថន័យសម្រាប់ក្រុមការងាររបស់យើងខ្ញុំ ក្នុងការបន្តអភិវឌ្ឍន៍ គូព្រេងព្រិទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខុមរមនា ឱ្យកាន់តែមានសក្តានុពល និងក្លាយជាទីកន្លែងដ៏មានតម្លៃសម្រាប់សិល្បៈ វប្បធម៌ និងការច្នៃប្រឌិត។\n\nសូមថ្លែងអំណរគុណយ៉ាងជ្រាលជ្រៅចំពោះឧកញ៉ា និងសហការី ដែលបានចំណាយពេលវេលាដ៏មានតម្លៃក្នុងការអញ្ជើញមកទស្សនា និងចែករំលែកនូវគំនិត ទស្សនៈ និងចក្ខុវិស័យល្អៗ។\n\nយើងខ្ញុំសង្ឃឹមយ៉ាងមុតមាំថា ដំណើរទស្សនកិច្ចនេះនឹងក្លាយជាចំណុចចាប់ផ្តើមនៃកិច្ចសហប្រតិបត្តិការដ៏ល្អប្រសើរ និងប្រកបដោយផ្លែផ្កានាពេលអនាគត។"
       },
       {
-        "id": 2,
+        "id": 3,
         "title": "ព្រឹត្តិការណ៍ «Run for the Future» ដើម្បីកុមារកម្ពុជា",
         "subtitle": "រត់ដើម្បីសុខភាព រត់ដើម្បីក្តីសង្ឃឹម រត់ដើម្បីអនាគតកុមារកម្ពុជា",
         "date": "ថ្ងៃទី ០៧ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦",
@@ -275,7 +286,7 @@ export const eventsData = {
         "desc": "គូព្រេងព្រឹទ្ធ – មជ្ឈមណ្ឌលអភិវឌ្ឍសុខដុមរមនា (KouPrenGPret – HDC) មានកិត្តិយស និងសេចក្តីសោមនស្សរីករាយ ដែលបានចូលរួមក្នុងព្រឹត្តិការណ៍ «Run for the Future» ដើម្បីរួមចំណែកជួយដល់កុមារកម្ពុជាឱ្យមានអនាគតកាន់តែប្រសើរ។\n\nការចូលរួមរត់នៅថ្ងៃនេះ មិនមែនគ្រាន់តែជាសកម្មភាពកីឡាដើម្បីសុខភាពប៉ុណ្ណោះទេ ប៉ុន្តែជាការបង្ហាញពីស្មារតីសាមគ្គីភាព មនុស្សធម៌ សេចក្តីស្រឡាញ់ និងការចែករំលែកក្តីសង្ឃឹមដល់កុមារកម្ពុជា។\n\nយើងជឿជាក់ថា ការវិនិយោគលើកុមារនៅថ្ងៃនេះ គឺជាការកសាងអនាគតដ៏ភ្លឺស្វាងសម្រាប់សង្គមជាតិនៅថ្ងៃស្អែក។ គូព្រេងព្រឹទ្ធ – មជ្ឈមណ្ឌលអភិវឌ្ឍសុខដុមរមនា ប្តេជ្ញាចិត្តបន្តចូលរួមក្នុងសកម្មភាពសង្គម និងការងារមនុស្សធម៌ ដើម្បីរួមគ្នាកសាងសហគមន៍មួយដែលពោរពេញដោយសុខដុមរមនា ឱកាស និងសេចក្តីស្រឡាញ់។\n\nរត់ដើម្បីសុខភាព រត់ដើម្បីក្តីសង្ឃឹម រត់ដើម្បីអនាគតកុមារកម្ពុជា! ០៧-១១-២០២៦"
       },
       {
-        "id": 3,
+        "id": 4,
         "title": "កិច្ចប្រជុំក្រុមប្រឹក្សា និងនាយកផ្នែកទទួលបន្ទុក នៃគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា",
         "subtitle": "រួមគ្នាពង្រឹងភាពជាដៃគូ ការទទួលខុសត្រូវ និងកិច្ចសហការ",
         "date": "ថ្ងៃទី ០៣ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦",
@@ -286,7 +297,7 @@ export const eventsData = {
         "desc": "ថ្ងៃទី៣ ខែវិច្ឆិកា ឆ្នាំ២០២៦ លោកស្រី ច័ន្ទ ដាវី សហស្ថាបនិក និងអគ្គនាយិកា គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា បានអញ្ជើញដឹកនាំកិច្ចប្រជុំជាមួយសមាជិកក្រុមប្រឹក្សា ដែលជានាយកផ្នែកទទួលបន្ទុកនីមួយៗ។\n\nរួមគ្នាពង្រឹងភាពជាដៃគូ ការទទួលខុសត្រូវ និងកិច្ចសហការ ដើម្បីជំរបេសកកម្មលើសសរស្តម្ភទាំងបី៖ គូស្វាមីភរិយា • អាជីព • គ្រួសារ ឆ្ពោះទៅកាន់សហគមន៍ប្រកបដោយសុខដុមរមនា។"
       },
       {
-        "id": 4,
+        "id": 5,
         "title": "ជំនួបជាមួយវិនិយោគិនជប៉ុននិងអាមេរិក",
         "subtitle": "កិច្ចសន្ទនាវិនិយោគជាយុទ្ធសាស្ត្រ",
         "date": "ថ្ងៃទី ០១ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦",
@@ -342,6 +353,17 @@ export const eventsData = {
     "mainEvents": [
       {
         "id": 1,
+        "title": "Participation in the Opening Ceremony of the “Khmer Journey Arts Festival”",
+        "subtitle": "Preserving, Promoting, and Showcasing Khmer Arts, Culture, Civilization, and National Identity",
+        "date": "November 14, 2026",
+        "time": "November 14, 2026",
+        "location": "Khemara Vitou Building, Royal Academy of Cambodia, Phnom Penh",
+        "tag": "Arts Festival",
+        "image": "/images/events/khmer-journey-arts-festival-14-nov-2026.webp",
+        "desc": "With the support of Ms. Chan Davy, Co-Founder and President of Kou Pren Gpret Harmony Development Center, members of the Board of Directors were deeply honored and delighted to attend the opening ceremony of the “Khmer Journey Arts Festival,” held at the Khemara Vitou Building of the Royal Academy of Cambodia in Phnom Penh on November 14, 2026.\n\nThis participation reflects our strong commitment and support toward preserving, promoting, and showcasing Khmer arts, culture, civilization, and national identity, while contributing to the sustainable growth and enduring value of Cambodia’s cultural heritage.\n\nKou Pren Gpret Harmony Development Center firmly believes that sustainable social development must go hand in hand with the preservation of cultural values, traditions, and national identity.\n\nWe extend our warmest congratulations and best wishes for the resounding success of this meaningful arts festival!"
+      },
+      {
+        "id": 2,
         "title": "Official Visit of Oknha Srey Chanthorn & Delegation to KouPrenGPret HDC",
         "subtitle": "Exploring Strategic Collaboration in Arts, Film, and Cultural Heritage Preservation",
         "date": "November 12, 2026",
@@ -352,7 +374,7 @@ export const eventsData = {
         "desc": "KouPrenGPret Harmony Development Center was delighted and deeply honored to welcome Oknha Srey Chanthorn and his delegation on an official visit, graciously hosted by Mr. Pich Cheatra, Founder & Chairman of the Board of Directors of “KouPrenGPret Harmony Development Center,” on November 12, 2026.\n\nOn this meaningful occasion, Oknha Srey Chanthorn expressed his appreciation for the scenery, aesthetic appeal, overall arrangements, and development potential of KouPrenGPret Harmony Development Center.\n\nDuring the visit, Oknha Srey Chanthorn and Mr. Pich Cheatra also held a warm and productive discussion, exploring potential opportunities for future collaboration. The discussions focused on contributing to the advancement of the arts and film industry, preserving and promoting Cambodian national culture, and supporting development in other related sectors.\n\nThe smiles, positive impressions, and valuable exchange of ideas and perspectives during this visit have provided great encouragement and motivation to our Team. They inspire us to continue developing KouPrenGPret Harmony Development Center into an increasingly dynamic and meaningful destination for arts, culture, and creativity.\n\nWe would like to express our sincere gratitude to Oknha Srey Chanthorn and his delegation for taking the time to visit KouPrenGPret Harmony Development Center and for sharing their valuable ideas, perspectives, and inspiring vision.\n\nWe sincerely hope that this visit will mark the beginning of a strong, meaningful, and fruitful partnership in the near future."
       },
       {
-        "id": 2,
+        "id": 3,
         "title": "Participation in 'Run for the Future' for Cambodian Children",
         "subtitle": "Run for health, run for hope, run for the future of Cambodian children",
         "date": "November 07, 2026",
@@ -363,7 +385,7 @@ export const eventsData = {
         "desc": "KouPrenGPret Harmony Development Center (HDC) is honored and delighted to participate in the 'Run for the Future' event, contributing to a brighter future for Cambodian children.\n\nRunning today is not merely a sporting activity for health, but a demonstration of solidarity, humanity, love, and sharing hope with the children of Cambodia.\n\nWe firmly believe that investing in children today builds a bright future for our society tomorrow. KouPrenGPret Harmony Development Center is committed to continuing our involvement in social activities and humanitarian work to jointly build a community filled with harmony, opportunity, and love.\n\nRun for health, run for hope, run for the future of Cambodian children! 07-11-2026"
       },
       {
-        "id": 3,
+        "id": 4,
         "title": "Board of Directors & Department Heads Meeting — KouPrenGPret HDC",
         "subtitle": "Strengthening Partnership, Accountability and Collaboration",
         "date": "November 03, 2026",
@@ -374,7 +396,7 @@ export const eventsData = {
         "desc": "On November 3, 2026, Ms. Chan Davy, Co-Founder and President of KouPrenGPret Harmony Development Center, convened and presided over a strategic meeting with the members of the Board and respective department directors. Together strengthening partnership, accountability, and collaboration to advance the mission across three key pillars: Couples • Career • Family towards a harmonious community."
       },
       {
-        "id": 4,
+        "id": 5,
         "title": "Meeting with Japanese and American Investors",
         "subtitle": "Strategic Investment Dialogue",
         "date": "November 01, 2026",

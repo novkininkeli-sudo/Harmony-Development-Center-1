@@ -1,8 +1,19 @@
 // Dynamic image loader for Main Events photo gallery
+const nov14EventImages = import.meta.glob('./14.11.2026/*.webp', { eager: true, import: 'default' });
 const nov12EventImages = import.meta.glob('./12.11.2026/*.webp', { eager: true, import: 'default' });
 const nov01EventImages = import.meta.glob('./01.11.2026/*.webp', { eager: true, import: 'default' });
 const nov03EventImages = import.meta.glob('./03.11.2026/*.webp', { eager: true, import: 'default' });
 const nov07EventImages = import.meta.glob('./07.11.2026/*.webp', { eager: true, import: 'default' });
+
+/**
+ * Get all compressed WebP photos for 14.11.2026 (Khmer Journey Arts Festival)
+ * @returns {string[]} Array of image URLs
+ */
+export function getNov14EventPhotos() {
+  return Object.keys(nov14EventImages)
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))
+    .map(k => nov14EventImages[k]);
+}
 
 /**
  * Get all compressed WebP photos for 12.11.2026 (Oknha Srey Chanthorn Visit)
@@ -67,6 +78,7 @@ export function getMainEventPhotoCount() {
 }
 
 export default {
+  getNov14EventPhotos,
   getNov12EventPhotos,
   getMainEventPhotos,
   getNov03EventPhotos,

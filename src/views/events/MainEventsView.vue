@@ -23,9 +23,9 @@
             :class="{ active: currentEventId === ev.id }"
             @click="switchEvent(ev.id)"
           >
-            <component :is="ev.id === '12-nov-2026' || ev.id === '07-nov-2026' ? Sparkles : Calendar" size="14" class="tab-ico" />
+            <component :is="ev.id === '14-nov-2026' || ev.id === '12-nov-2026' || ev.id === '07-nov-2026' ? Sparkles : Calendar" size="14" class="tab-ico" />
             <span class="tab-date">{{ ev.tabLabel }}</span>
-            <span class="tab-badge-pill" :class="{ 'badge-today': ev.id === '12-nov-2026' }">{{ ev.tabBadge }}</span>
+            <span class="tab-badge-pill" :class="{ 'badge-today': ev.id === '14-nov-2026' }">{{ ev.tabBadge }}</span>
             <span class="tab-photo-count">({{ ev.photos.length }})</span>
           </button>
         </div>
@@ -202,7 +202,7 @@ import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
-import { getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos } from '../../assets/images/main events/index.js';
+import { getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos } from '../../assets/images/main events/index.js';
 import { 
   Calendar, 
   MapPin, 
@@ -217,10 +217,11 @@ import {
 
 const { t, lang } = useLanguage();
 
-// Current active event selection (defaults to Latest Event: 12-nov-2026)
-const currentEventId = ref('12-nov-2026');
+// Current active event selection (defaults to Latest Event: 14-nov-2026)
+const currentEventId = ref('14-nov-2026');
 
 // Load photos from assets
+const nov14RawUrls = getNov14EventPhotos();
 const nov12RawUrls = getNov12EventPhotos();
 const nov07RawUrls = getNov07EventPhotos();
 const nov03RawUrls = getTodayEventPhotos();
@@ -228,10 +229,31 @@ const nov01RawUrls = getMainEventPhotos();
 
 const eventsList = computed(() => [
   {
-    id: '12-nov-2026',
-    dateLabel: lang.value === 'km' ? '១២ វិច្ឆិកា ២០២៦ (ថ្មី)' : '12 November 2026 (Latest)',
-    tabLabel: lang.value === 'km' ? '១២ វិច្ឆិកា ២០២៦' : '12 Nov 2026',
+    id: '14-nov-2026',
+    dateLabel: lang.value === 'km' ? '១៤ វិច្ឆិកា ២០២៦ (ថ្មី)' : '14 November 2026 (Latest)',
+    tabLabel: lang.value === 'km' ? '១៤ វិច្ឆិកា ២០២៦' : '14 Nov 2026',
     tabBadge: lang.value === 'km' ? 'ថ្មី' : 'Latest',
+    title: lang.value === 'km'
+      ? 'ការចូលរួមក្នុងពិធីបើក «មហោស្រពសិល្បៈដំណើរខ្មែរ»'
+      : 'Participation in the Opening Ceremony of the “Khmer Journey Arts Festival”',
+    desc: lang.value === 'km'
+      ? `ដោយមានការគាំទ្រពី លោកស្រី ច័ន្ទ ដាវី សហស្ថាបនិក និងជាអគ្គនាយិកានៃ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា សមាជិកក្រុមប្រឹក្សាភិបាល មានសេចក្តីសោមនស្សរីករាយ និងមោទនភាពយ៉ាងក្រៃលែង ដែលបានចូលរួមជាកិត្តិយសក្នុងពិធីបើក «មហោស្រពសិល្បៈដំណើរខ្មែរ» ដែលបានប្រព្រឹត្តទៅនៅអគារខេមរវិទូ នៃរាជបណ្ឌិត្យសភាកម្ពុជា រាជធានីភ្នំពេញ កាលពីថ្ងៃទី១៤ ខែវិច្ឆិកា ឆ្នាំ២០២៦។\n\nវត្តមានក្នុងកម្មវិធីដ៏មានសារៈសំខាន់នេះ បានឆ្លុះបញ្ចាំងយ៉ាងច្បាស់ពីការយកចិត្តទុកដាក់ខ្ពស់ និងការគាំទ្រយ៉ាងពេញទំហឹងចំពោះបេសកកម្មអភិរក្ស លើកតម្កើង និងផ្សព្វផ្សាយនូវសិល្បៈ វប្បធម៌ អរិយធម៌ និងអត្តសញ្ញាណជាតិខ្មែរ ព្រមទាំងជាការរួមចំណែកលើកកម្ពស់តម្លៃមរតកវប្បធម៌ជាតិឱ្យកាន់តែរីកចម្រើន និងមាននិរន្តរភាពតទៅអនាគត។\n\nគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា ប្រកាន់ខ្ជាប់នូវទស្សនវិស័យថា ការអភិវឌ្ឍសង្គមប្រកបដោយចីរភាព គឺត្រូវដើរទន្ទឹមគ្នាជាមួយនឹងការអភិរក្សតម្លៃវប្បធម៌ ប្រពៃណី និងអត្តសញ្ញាណជាតិ។\n\nសូមចូលរួមអបអរសាទរ និងជូនពរឱ្យមហោស្រពសិល្បៈដ៏មានអត្ថន័យនេះ ទទួលបានជោគជ័យយ៉ាងត្រចះត្រចង់!`
+      : `With the support of Ms. Chan Davy, Co-Founder and President of Kou Pren Gpret Harmony Development Center, members of the Board of Directors were deeply honored and delighted to attend the opening ceremony of the “Khmer Journey Arts Festival,” held at the Khemara Vitou Building of the Royal Academy of Cambodia in Phnom Penh on November 14, 2026.\n\nThis participation reflects our strong commitment and support toward preserving, promoting, and showcasing Khmer arts, culture, civilization, and national identity, while contributing to the sustainable growth and enduring value of Cambodia’s cultural heritage.\n\nKou Pren Gpret Harmony Development Center firmly believes that sustainable social development must go hand in hand with the preservation of cultural values, traditions, and national identity.\n\nWe extend our warmest congratulations and best wishes for the resounding success of this meaningful arts festival!`,
+    photos: nov14RawUrls.map((src, index) => ({
+      id: index,
+      src,
+      isDrone: false,
+      originalIndex: index,
+      alt: `14 Nov 2026 Khmer Journey Arts Festival Photo ${index + 1}`
+    })),
+    hasCategories: false,
+    hasVideo: false
+  },
+  {
+    id: '12-nov-2026',
+    dateLabel: lang.value === 'km' ? '១២ វិច្ឆិកា ២០២៦' : '12 November 2026',
+    tabLabel: lang.value === 'km' ? '១២ វិច្ឆិកា ២០២៦' : '12 Nov 2026',
+    tabBadge: lang.value === 'km' ? 'ទស្សនកិច្ច' : 'Visit',
     title: lang.value === 'km'
       ? 'ដំណើរទស្សនកិច្ចរបស់ ឧកញ៉ា ស្រី ចាន់ថន និងសហការី នៅគូព្រេងព្រិទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខុមរមនា'
       : 'Official Visit of Oknha Srey Chanthorn & Delegation to KouPrenGPret HDC',
