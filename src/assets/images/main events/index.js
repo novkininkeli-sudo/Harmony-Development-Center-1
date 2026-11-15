@@ -1,7 +1,18 @@
 // Dynamic image loader for Main Events photo gallery
+const nov12EventImages = import.meta.glob('./12.11.2026/*.webp', { eager: true, import: 'default' });
 const nov01EventImages = import.meta.glob('./01.11.2026/*.webp', { eager: true, import: 'default' });
 const nov03EventImages = import.meta.glob('./03.11.2026/*.webp', { eager: true, import: 'default' });
 const nov07EventImages = import.meta.glob('./07.11.2026/*.webp', { eager: true, import: 'default' });
+
+/**
+ * Get all compressed WebP photos for 12.11.2026 (Oknha Srey Chanthorn Visit)
+ * @returns {string[]} Array of image URLs
+ */
+export function getNov12EventPhotos() {
+  return Object.keys(nov12EventImages)
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))
+    .map(k => nov12EventImages[k]);
+}
 
 /**
  * Get all compressed WebP photos for Main Events (01.11.2026)
@@ -56,6 +67,7 @@ export function getMainEventPhotoCount() {
 }
 
 export default {
+  getNov12EventPhotos,
   getMainEventPhotos,
   getNov03EventPhotos,
   getTodayEventPhotos,

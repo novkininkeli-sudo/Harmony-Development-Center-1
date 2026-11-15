@@ -23,9 +23,9 @@
             :class="{ active: currentEventId === ev.id }"
             @click="switchEvent(ev.id)"
           >
-            <component :is="ev.id === '07-nov-2026' ? Sparkles : Calendar" size="14" class="tab-ico" />
+            <component :is="ev.id === '12-nov-2026' || ev.id === '07-nov-2026' ? Sparkles : Calendar" size="14" class="tab-ico" />
             <span class="tab-date">{{ ev.tabLabel }}</span>
-            <span class="tab-badge-pill" :class="{ 'badge-today': ev.id === '07-nov-2026' }">{{ ev.tabBadge }}</span>
+            <span class="tab-badge-pill" :class="{ 'badge-today': ev.id === '12-nov-2026' }">{{ ev.tabBadge }}</span>
             <span class="tab-photo-count">({{ ev.photos.length }})</span>
           </button>
         </div>
@@ -128,8 +128,8 @@
           </h4>
           <p class="pending-desc">
             {{ lang === 'km' 
-              ? 'រូបភាពសកម្មភាពជាក់ស្តែងនៃព្រឹត្តិការណ៍ «Run for the Future» កំពុងស្ថិតក្រោមការរៀបចំ និងបង្រួមទំហំដើម្បីបង្ហាញជូនឆាប់ៗនេះ។' 
-              : 'Official photo highlights and gallery from the "Run for the Future" event are currently being processed and will be available shortly.' }}
+              ? 'រូបភាពសកម្មភាពជាក់ស្តែងនៃកម្មវិធីនេះ កំពុងស្ថិតក្រោមការរៀបចំ និងបង្រួមទំហំដើម្បីបង្ហាញជូនឆាប់ៗនេះ។' 
+              : 'Official photo highlights and gallery from this event are currently being processed and will be available shortly.' }}
           </p>
         </div>
       </section>
@@ -202,7 +202,7 @@ import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
-import { getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos } from '../../assets/images/main events/index.js';
+import { getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos } from '../../assets/images/main events/index.js';
 import { 
   Calendar, 
   MapPin, 
@@ -217,20 +217,42 @@ import {
 
 const { t, lang } = useLanguage();
 
-// Current active event selection (defaults to Latest/Today's Event: 07.11.2026)
-const currentEventId = ref('07-nov-2026');
+// Current active event selection (defaults to Latest Event: 12-nov-2026)
+const currentEventId = ref('12-nov-2026');
 
 // Load photos from assets
+const nov12RawUrls = getNov12EventPhotos();
 const nov07RawUrls = getNov07EventPhotos();
 const nov03RawUrls = getTodayEventPhotos();
 const nov01RawUrls = getMainEventPhotos();
 
 const eventsList = computed(() => [
   {
+    id: '12-nov-2026',
+    dateLabel: lang.value === 'km' ? '១២ វិច្ឆិកា ២០២៦ (ថ្មី)' : '12 November 2026 (Latest)',
+    tabLabel: lang.value === 'km' ? '១២ វិច្ឆិកា ២០២៦' : '12 Nov 2026',
+    tabBadge: lang.value === 'km' ? 'ថ្មី' : 'Latest',
+    title: lang.value === 'km'
+      ? 'ដំណើរទស្សនកិច្ចរបស់ ឧកញ៉ា ស្រី ចាន់ថន និងសហការី នៅគូព្រេងព្រិទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខុមរមនា'
+      : 'Official Visit of Oknha Srey Chanthorn & Delegation to KouPrenGPret HDC',
+    desc: lang.value === 'km'
+      ? `គូព្រេងព្រិទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខុមរមនា មានសេចក្តីសោមនស្សរីករាយ និងកិត្តិយសយ៉ាងក្រៃលែង ដែលបានទទួលស្វាគមន៍ដំណើរទស្សនកិច្ចរបស់ ឧកញ៉ា ស្រី ចាន់ថន និងសហការី ដោយមានការទទួលបដិសណ្ឋារកិច្ចផ្ទាល់ពី លោក ពេជ្រ ចិត្រា ស្ថាបនិក និងប្រធានក្រុមប្រឹក្សាភិបាល «គូព្រេងព្រិទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខុមរមនា ” កាលពីថ្ងៃទី១២ ខែវិច្ឆិកា ឆ្នាំ២០២៦។\n\nក្នុងឱកាសដ៏មានអត្ថន័យនេះ ឧកញ៉ា ស្រី ចាន់ថន បានសម្តែងនូវការពេញចិត្តចំពោះទិដ្ឋភាព សោភ័ណភាព ការរៀបចំ និងសក្តានុពលរបស់គូព្រេងព្រិទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខុមរមនា។ ជាមួយគ្នានេះ លោកឧកញ៉ា និងលោក ពេជ្រ ចិត្រា ក៏បានជួបពិភាក្សាគ្នាប្រកបដោយភាពស្និទ្ធស្នាល និងផ្លែផ្កា ដោយផ្តោតលើឱកាសនៃកិច្ចសហប្រតិបត្តិការនាពេលអនាគត ក្នុងគោលបំណងរួមចំណែកលើកកម្ពស់វិស័យសិល្បៈ និងភាពយន្ត ការអភិរក្ស និងផ្សព្វផ្សាយវប្បធម៌ជាតិ ព្រមទាំងជំរុញការអភិវឌ្ឍលើវិស័យពាក់ព័ន្ធផ្សេងៗទៀត។\n\nស្នាមញញឹម ការពេញចិត្ត និងការចែករំលែកទស្សនៈដ៏មានតម្លៃក្នុងដំណើរទស្សនកិច្ចនេះ គឺជាកម្លាំងចិត្ត និងជាការលើកទឹកចិត្តដ៏មានអត្ថន័យសម្រាប់ក្រុមការងាររបស់យើងខ្ញុំ ក្នុងការបន្តអភិវឌ្ឍន៍ គូព្រេងព្រិទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខុមរមនា ឱ្យកាន់តែមានសក្តានុពល និងក្លាយជាទីកន្លែងដ៏មានតម្លៃសម្រាប់សិល្បៈ វប្បធម៌ និងការច្នៃប្រឌិត។\n\nសូមថ្លែងអំណរគុណយ៉ាងជ្រាលជ្រៅចំពោះឧកញ៉ា និងសហការី ដែលបានចំណាយពេលវេលាដ៏មានតម្លៃក្នុងការអញ្ជើញមកទស្សនា និងចែករំលែកនូវគំនិត ទស្សនៈ និងចក្ខុវិស័យល្អៗ។\n\nយើងខ្ញុំសង្ឃឹមយ៉ាងមុតមាំថា ដំណើរទស្សនកិច្ចនេះនឹងក្លាយជាចំណុចចាប់ផ្តើមនៃកិច្ចសហប្រតិបត្តិការដ៏ល្អប្រសើរ និងប្រកបដោយផ្លែផ្កានាពេលអនាគត។`
+      : `KouPrenGPret Harmony Development Center was delighted and deeply honored to welcome Oknha Srey Chanthorn and his delegation on an official visit, graciously hosted by Mr. Pich Cheatra, Founder & Chairman of the Board of Directors of “KouPrenGPret Harmony Development Center,” on November 12, 2026.\n\nOn this meaningful occasion, Oknha Srey Chanthorn expressed his appreciation for the scenery, aesthetic appeal, overall arrangements, and development potential of KouPrenGPret Harmony Development Center.\n\nDuring the visit, Oknha Srey Chanthorn and Mr. Pich Cheatra also held a warm and productive discussion, exploring potential opportunities for future collaboration. The discussions focused on contributing to the advancement of the arts and film industry, preserving and promoting Cambodian national culture, and supporting development in other related sectors.\n\nThe smiles, positive impressions, and valuable exchange of ideas and perspectives during this visit have provided great encouragement and motivation to our Team. They inspire us to continue developing KouPrenGPret Harmony Development Center into an increasingly dynamic and meaningful destination for arts, culture, and creativity.\n\nWe would like to express our sincere gratitude to Oknha Srey Chanthorn and his delegation for taking the time to visit KouPrenGPret Harmony Development Center and for sharing their valuable ideas, perspectives, and inspiring vision.\n\nWe sincerely hope that this visit will mark the beginning of a strong, meaningful, and fruitful partnership in the near future.`,
+    photos: nov12RawUrls.map((src, index) => ({
+      id: index,
+      src,
+      isDrone: false,
+      originalIndex: index,
+      alt: `12 Nov 2026 Oknha Srey Chanthorn Visit Photo ${index + 1}`
+    })),
+    hasCategories: false,
+    hasVideo: false
+  },
+  {
     id: '07-nov-2026',
-    dateLabel: lang.value === 'km' ? '០៧ វិច្ឆិកា ២០២៦ (ថ្ងៃនេះ)' : '07 November 2026 (Today)',
+    dateLabel: lang.value === 'km' ? '០៧ វិច្ឆិកា ២០២៦' : '07 November 2026',
     tabLabel: lang.value === 'km' ? '០៧ វិច្ឆិកា ២០២៦' : '07 Nov 2026',
-    tabBadge: lang.value === 'km' ? 'ថ្ងៃនេះ' : 'Today',
+    tabBadge: lang.value === 'km' ? 'កម្មវិធីមនុស្សធម៌' : 'Charity',
     title: lang.value === 'km'
       ? 'ព្រឹត្តិការណ៍ «Run for the Future» ដើម្បីកុមារកម្ពុជា'
       : 'Participation in "Run for the Future" for Cambodian Children',

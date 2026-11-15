@@ -250,6 +250,16 @@
                       <Clock size="13" class="esp-dur-ico" />
                       <span>{{ lang === 'km' ? '១ ថ្ងៃពេញ' : 'Full Day Event' }}</span>
                     </div>
+
+                    <!-- Event Spotlight Image (Nov 12, 2026) -->
+                    <div v-if="t.events.mainEvents[0].image" class="esp-image-wrap">
+                      <img 
+                        :src="t.events.mainEvents[0].image" 
+                        :alt="t.events.mainEvents[0].title" 
+                        class="esp-thumb-img" 
+                        loading="lazy" 
+                      />
+                    </div>
                   </div>
 
                   <!-- Actions -->
@@ -3049,6 +3059,24 @@ p.impact-quote-khmer {
 }
 .esp-loc-ico { color: var(--hdc-gold, #BD9350); flex-shrink: 0; margin-top: 2px; }
 .esp-dur-ico { color: var(--hdc-gold, #BD9350); flex-shrink: 0; margin-top: 2px; }
+.esp-image-wrap {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(189, 147, 80, 0.35);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  margin-top: 4px;
+}
+.esp-thumb-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+.esp-image-wrap:hover .esp-thumb-img {
+  transform: scale(1.03);
+}
 .esp-actions {
   display: flex;
   gap: 10px;
