@@ -1363,10 +1363,10 @@ onUnmounted(() => {
   position: relative;
   display: flex;
   flex-direction: column;
-  background: #09121f;
+  background: #125535;
   border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 12px 36px rgba(4, 28, 51, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 36px rgba(18, 85, 53, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.15);
   flex: 1 1 auto;
   min-height: 0;
   height: calc(84vh - 140px);
@@ -1384,6 +1384,7 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   scrollbar-width: none;
+  background: #125535;
 }
 
 .tiktok-scroll-feed::-webkit-scrollbar {
@@ -1404,7 +1405,7 @@ onUnmounted(() => {
   justify-content: center;
   position: relative;
   overflow: hidden;
-  background: radial-gradient(circle at center, rgba(30, 41, 59, 0.5) 0%, rgba(9, 18, 31, 0.98) 100%);
+  background: linear-gradient(180deg, #196f46 0%, #125535 35%, #125535 65%, #196f46 100%);
 }
 
 .tiktok-slide-inner {
