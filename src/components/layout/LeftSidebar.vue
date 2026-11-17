@@ -669,7 +669,7 @@
     <div class="sidebar-card">
       <div class="sidebar-card-header">
         <UserCheck size="16" style="flex-shrink: 0;" />
-        <h4>{{ lang === 'km' ? 'អគ្គនាយិការ' : 'President' }}</h4>
+        <h4>{{ lang === 'km' ? 'អគ្គនាយិកា' : 'President' }}</h4>
       </div>
       <div class="sidebar-card-body president-widget">
         <img 
@@ -679,7 +679,7 @@
           loading="lazy"
         />
         <h5 class="president-name">{{ lang === 'km' ? 'លោកស្រី  ច័ន្ទ ដាវី' : 'Mrs. Chan Davy' }}</h5>
-        <p class="president-title">{{ lang === 'km' ? 'អគ្គនាយិការ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' : 'President, KouPrenGPret Harmony Development Center' }}</p>
+        <p class="president-title">{{ lang === 'km' ? 'អគ្គនាយិកា គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' : 'President, KouPrenGPret Harmony Development Center' }}</p>
         <p class="president-quote">
           {{ lang === 'km' 
             ? '«ស្វាមីភរិយារឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា»' 

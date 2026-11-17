@@ -428,3 +428,4 @@ const formatEventDate = (dateStr) => {
   transform: translateY(-1px);
 }
 </style>
+

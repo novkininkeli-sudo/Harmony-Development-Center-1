@@ -29,8 +29,8 @@
           <router-link to="/overview/president" class="sub-nav-card">
             <Award size="20" class="card-ico" />
             <div class="card-info">
-              <strong>{{ lang === 'km' ? '០២. សារស្វាគមន៍របស់អគ្គនាយិការ' : "02. President’s Message" }}</strong>
-              <small>{{ lang === 'km' ? 'សារស្វាគមន៍របស់អគ្គនាយិការ' : 'Welcome message' }}</small>
+              <strong>{{ lang === 'km' ? '០២. សារស្វាគមន៍របស់អគ្គនាយិកា' : "02. President’s Message" }}</strong>
+              <small>{{ lang === 'km' ? 'សារស្វាគមន៍របស់អគ្គនាយិកា' : 'Welcome message' }}</small>
             </div>
           </router-link>
           <router-link to="/overview/purpose" class="sub-nav-card">
@@ -134,7 +134,7 @@
       <section id="president" class="content-box section-anchor">
         <div class="detail-header">
           <Award size="20" class="header-icon" />
-          <h3>{{ lang === 'km' ? '០២. សារស្វាគមន៍របស់អគ្គនាយិការ' : "02. President’s Message" }}</h3>
+          <h3>{{ lang === 'km' ? '០២. សារស្វាគមន៍របស់អគ្គនាយិកា' : "02. President’s Message" }}</h3>
           <router-link to="/overview/president" class="view-detail-link">
             <span>{{ lang === 'km' ? 'មើលទំព័រដាច់ដោយឡែក' : 'View Page' }} &rarr;</span>
           </router-link>
@@ -149,7 +149,7 @@
             />
             <div class="pres-speech-caption">
               <strong>{{ t.overview.presidentMessage.speaker }}</strong>
-              <span>{{ lang === 'km' ? 'អគ្គនាយិការ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' : 'President, KouPrenGPret Harmony Development Center' }}</span>
+              <span>{{ lang === 'km' ? 'អគ្គនាយិកា គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' : 'President, KouPrenGPret Harmony Development Center' }}</span>
             </div>
           </div>
 
