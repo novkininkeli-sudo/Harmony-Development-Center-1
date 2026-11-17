@@ -254,6 +254,17 @@ export const eventsData = {
     "mainEvents": [
       {
         "id": 1,
+        "title": "ការចូលរួមក្នុងព្រឹត្តិការណ៍ FrancoTech 2026",
+        "subtitle": "ការស្វែងយល់ពីបច្ចេកវិទ្យា នវានុវត្តន៍ និងពង្រីកបណ្តាញកិច្ចសហប្រតិបត្តិការ",
+        "date": "ថ្ងៃទី ១៦ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦",
+        "time": "១៦ វិច្ឆិកា ២០២៦",
+        "location": "មជ្ឈមណ្ឌលពិព័រណ៍ និងសន្និបាតកោះពេជ្រ រាជធានីភ្នំពេញ",
+        "tag": "ពិព័រណ៍បច្ចេកវិទ្យា",
+        "image": "/images/events/francotech-16-nov-2026.webp",
+        "desc": "នាថ្ងៃទី១៦ ខែវិច្ឆិកា ឆ្នាំ២០២៦ សមាជិកក្រុមប្រឹក្សាភិបាល និងសមាជិកគូព្រេងព្រឹទ្ធជាច្រើនរូប បានអញ្ជើញចូលរួមក្នុងព្រឹត្តិការណ៍ FrancoTech 2026 ដែលប្រារព្ធឡើងនៅមជ្ឈមណ្ឌលពិព័រណ៍ និងសន្និបាតកោះពេជ្រ រាជធានីភ្នំពេញ។\n\nការចូលរួមនេះ គឺជាឱកាសដ៏មានតម្លៃក្នុងការស្វែងយល់ពីបច្ចេកវិទ្យា នវានុវត្តន៍ និងនិន្នាការអភិវឌ្ឍថ្មីៗ ព្រមទាំងបង្កើតទំនាក់ទំនង និងពង្រីកបណ្តាញកិច្ចសហប្រតិបត្តិការជាមួយស្ថាប័ន អង្គភាព និងដៃគូពាក់ព័ន្ធ។\n\nគូព្រេងព្រឹទ្ធ បន្តប្តេជ្ញាចិត្តលើកកម្ពស់ការសិក្សាស្វែងយល់ ការតភ្ជាប់ និងការអភិវឌ្ឍសមត្ថភាព ដើម្បីរួមចំណែកកសាងសុខដុមរមនាក្នុងជីវិត និងសង្គម។\n\nសុខដុមរមនាក្នុងជីវិត\nHarmony in Life."
+      },
+      {
+        "id": 2,
         "title": "ការចូលរួមក្នុងពិធីបើក «មហោស្រពសិល្បៈដំណើរខ្មែរ»",
         "subtitle": "បេសកកម្មអភិរក្ស លើកតម្កើង និងផ្សព្វផ្សាយនូវសិល្បៈ វប្បធម៌ អរិយធម៌ និងអត្តសញ្ញាណជាតិខ្មែរ",
         "date": "ថ្ងៃទី ១៤ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦",
@@ -264,7 +275,7 @@ export const eventsData = {
         "desc": "ដោយមានការគាំទ្រពី លោកស្រី ច័ន្ទ ដាវី សហស្ថាបនិក និងជាអគ្គនាយិកានៃ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា សមាជិកក្រុមប្រឹក្សាភិបាល មានសេចក្តីសោមនស្សរីករាយ និងមោទនភាពយ៉ាងក្រៃលែង ដែលបានចូលរួមជាកិត្តិយសក្នុងពិធីបើក «មហោស្រពសិល្បៈដំណើរខ្មែរ» ដែលបានប្រព្រឹត្តទៅនៅអគារខេមរវិទូ នៃរាជបណ្ឌិត្យសភាកម្ពុជា រាជធានីភ្នំពេញ កាលពីថ្ងៃទី១៤ ខែវិច្ឆិកា ឆ្នាំ២០២៦។\n\nវត្តមានក្នុងកម្មវិធីដ៏មានសារៈសំខាន់នេះ បានឆ្លុះបញ្ចាំងយ៉ាងច្បាស់ពីការយកចិត្តទុកដាក់ខ្ពស់ និងការគាំទ្រយ៉ាងពេញទំហឹងចំពោះបេសកកម្មអភិរក្ស លើកតម្កើង និងផ្សព្វផ្សាយនូវសិល្បៈ វប្បធម៌ អរិយធម៌ និងអត្តសញ្ញាណជាតិខ្មែរ ព្រមទាំងជាការរួមចំណែកលើកកម្ពស់តម្លៃមរតកវប្បធម៌ជាតិឱ្យកាន់តែរីកចម្រើន និងមាននិរន្តរភាពតទៅអនាគត។\n\nគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា ប្រកាន់ខ្ជាប់នូវទស្សនវិស័យថា ការអភិវឌ្ឍសង្គមប្រកបដោយចីរភាព គឺត្រូវដើរទន្ទឹមគ្នាជាមួយនឹងការអភិរក្សតម្លៃវប្បធម៌ ប្រពៃណី និងអត្តសញ្ញាណជាតិ។\n\nសូមចូលរួមអបអរសាទរ និងជូនពរឱ្យមហោស្រពសិល្បៈដ៏មានអត្ថន័យនេះ ទទួលបានជោគជ័យយ៉ាងត្រចះត្រចង់!"
       },
       {
-        "id": 2,
+        "id": 3,
         "title": "ដំណើរទស្សនកិច្ចរបស់ ឧកញ៉ា ស្រី ចាន់ថន និងសហការី នៅគូព្រេងព្រិទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខុមរមនា",
         "subtitle": "កិច្ចពិភាក្សាឱកាសសហប្រតិបត្តិការ និងលើកកម្ពស់វិស័យសិល្បៈ ភាពយន្ត និងវប្បធម៌ជាតិ",
         "date": "ថ្ងៃទី ១២ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦",
@@ -353,6 +364,17 @@ export const eventsData = {
     "mainEvents": [
       {
         "id": 1,
+        "title": "Participation in FrancoTech 2026",
+        "subtitle": "Exploring Technology Innovations and Expanding Strategic Partnerships",
+        "date": "November 16, 2026",
+        "time": "November 16, 2026",
+        "location": "Koh Pich Exhibition and Convention Centre, Phnom Penh",
+        "tag": "Tech Expo",
+        "image": "/images/events/francotech-16-nov-2026.webp",
+        "desc": "On November 16, 2026, several members of the Board of Directors and members of KouPrenGPret attended FrancoTech 2026, held at the Koh Pich Exhibition and Convention Centre in Phnom Penh, Cambodia.\n\nThe event provided a valuable opportunity to explore technological advancements, innovation, and emerging development trends, while fostering meaningful connections and expanding networks for potential collaboration with relevant institutions, organizations, and partners.\n\nKouPrenGPret remains committed to promoting continuous learning, meaningful connections, and capacity development, contributing to the advancement of harmony in life and society.\n\nHarmony in Life."
+      },
+      {
+        "id": 2,
         "title": "Participation in the Opening Ceremony of the “Khmer Journey Arts Festival”",
         "subtitle": "Preserving, Promoting, and Showcasing Khmer Arts, Culture, Civilization, and National Identity",
         "date": "November 14, 2026",
@@ -363,7 +385,7 @@ export const eventsData = {
         "desc": "With the support of Ms. Chan Davy, Co-Founder and President of Kou Pren Gpret Harmony Development Center, members of the Board of Directors were deeply honored and delighted to attend the opening ceremony of the “Khmer Journey Arts Festival,” held at the Khemara Vitou Building of the Royal Academy of Cambodia in Phnom Penh on November 14, 2026.\n\nThis participation reflects our strong commitment and support toward preserving, promoting, and showcasing Khmer arts, culture, civilization, and national identity, while contributing to the sustainable growth and enduring value of Cambodia’s cultural heritage.\n\nKou Pren Gpret Harmony Development Center firmly believes that sustainable social development must go hand in hand with the preservation of cultural values, traditions, and national identity.\n\nWe extend our warmest congratulations and best wishes for the resounding success of this meaningful arts festival!"
       },
       {
-        "id": 2,
+        "id": 3,
         "title": "Official Visit of Oknha Srey Chanthorn & Delegation to KouPrenGPret HDC",
         "subtitle": "Exploring Strategic Collaboration in Arts, Film, and Cultural Heritage Preservation",
         "date": "November 12, 2026",

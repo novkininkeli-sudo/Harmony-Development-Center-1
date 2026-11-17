@@ -23,9 +23,9 @@
             :class="{ active: currentEventId === ev.id }"
             @click="switchEvent(ev.id)"
           >
-            <component :is="ev.id === '14-nov-2026' || ev.id === '12-nov-2026' || ev.id === '07-nov-2026' ? Sparkles : Calendar" size="14" class="tab-ico" />
+            <component :is="ev.id === '16-nov-2026' || ev.id === '14-nov-2026' || ev.id === '12-nov-2026' || ev.id === '07-nov-2026' ? Sparkles : Calendar" size="14" class="tab-ico" />
             <span class="tab-date">{{ ev.tabLabel }}</span>
-            <span class="tab-badge-pill" :class="{ 'badge-today': ev.id === '14-nov-2026' }">{{ ev.tabBadge }}</span>
+            <span class="tab-badge-pill" :class="{ 'badge-today': ev.id === '16-nov-2026' }">{{ ev.tabBadge }}</span>
             <span class="tab-photo-count">({{ ev.photos.length }})</span>
           </button>
         </div>
@@ -202,7 +202,7 @@ import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
-import { getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos } from '../../assets/images/main events/index.js';
+import { getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov16EventPhotos } from '../../assets/images/main events/index.js';
 import { 
   Calendar, 
   MapPin, 
@@ -217,10 +217,11 @@ import {
 
 const { t, lang } = useLanguage();
 
-// Current active event selection (defaults to Latest Event: 14-nov-2026)
-const currentEventId = ref('14-nov-2026');
+// Current active event selection (defaults to Latest Event: 16-nov-2026)
+const currentEventId = ref('16-nov-2026');
 
 // Load photos from assets
+const nov16RawUrls = getNov16EventPhotos();
 const nov14RawUrls = getNov14EventPhotos();
 const nov12RawUrls = getNov12EventPhotos();
 const nov07RawUrls = getNov07EventPhotos();
@@ -229,10 +230,31 @@ const nov01RawUrls = getMainEventPhotos();
 
 const eventsList = computed(() => [
   {
-    id: '14-nov-2026',
-    dateLabel: lang.value === 'km' ? '១៤ វិច្ឆិកា ២០២៦ (ថ្មី)' : '14 November 2026 (Latest)',
-    tabLabel: lang.value === 'km' ? '១៤ វិច្ឆិកា ២០២៦' : '14 Nov 2026',
+    id: '16-nov-2026',
+    dateLabel: lang.value === 'km' ? '១៦ វិច្ឆិកា ២០២៦ (ថ្មី)' : '16 November 2026 (Latest)',
+    tabLabel: lang.value === 'km' ? '១៦ វិច្ឆិកា ២០២៦' : '16 Nov 2026',
     tabBadge: lang.value === 'km' ? 'ថ្មី' : 'Latest',
+    title: lang.value === 'km'
+      ? 'ការចូលរួមក្នុងព្រឹត្តិការណ៍ FrancoTech 2026'
+      : 'Participation in FrancoTech 2026',
+    desc: lang.value === 'km'
+      ? `នាថ្ងៃទី១៦ ខែវិច្ឆិកា ឆ្នាំ២០២៦ សមាជិកក្រុមប្រឹក្សាភិបាល និងសមាជិកគូព្រេងព្រឹទ្ធជាច្រើនរូប បានអញ្ជើញចូលរួមក្នុងព្រឹត្តិការណ៍ FrancoTech 2026 ដែលប្រារព្ធឡើងនៅមជ្ឈមណ្ឌលពិព័រណ៍ និងសន្និបាតកោះពេជ្រ រាជធានីភ្នំពេញ។\n\nការចូលរួមនេះ គឺជាឱកាសដ៏មានតម្លៃក្នុងការស្វែងយល់ពីបច្ចេកវិទ្យា នវានុវត្តន៍ និងនិន្នាការអភិវឌ្ឍថ្មីៗ ព្រមទាំងបង្កើតទំនាក់ទំនង និងពង្រីកបណ្តាញកិច្ចសហប្រតិបត្តិការជាមួយស្ថាប័ន អង្គភាព និងដៃគូពាក់ព័ន្ធ។\n\nគូព្រេងព្រឹទ្ធ បន្តប្តេជ្ញាចិត្តលើកកម្ពស់ការសិក្សាស្វែងយល់ ការតភ្ជាប់ និងការអភិវឌ្ឍសមត្ថភាព ដើម្បីរួមចំណែកកសាងសុខដុមរមនាក្នុងជីវិត និងសង្គម។\n\nសុខដុមរមនាក្នុងជីវិត\nHarmony in Life.`
+      : `On November 16, 2026, several members of the Board of Directors and members of KouPrenGPret attended FrancoTech 2026, held at the Koh Pich Exhibition and Convention Centre in Phnom Penh, Cambodia.\n\nThe event provided a valuable opportunity to explore technological advancements, innovation, and emerging development trends, while fostering meaningful connections and expanding networks for potential collaboration with relevant institutions, organizations, and partners.\n\nKouPrenGPret remains committed to promoting continuous learning, meaningful connections, and capacity development, contributing to the advancement of harmony in life and society.\n\nHarmony in Life.`,
+    photos: nov16RawUrls.map((src, index) => ({
+      id: index,
+      src,
+      isDrone: false,
+      originalIndex: index,
+      alt: `16 Nov 2026 FrancoTech 2026 Photo ${index + 1}`
+    })),
+    hasCategories: false,
+    hasVideo: false
+  },
+  {
+    id: '14-nov-2026',
+    dateLabel: lang.value === 'km' ? '១៤ វិច្ឆិកា ២០២៦' : '14 November 2026',
+    tabLabel: lang.value === 'km' ? '១៤ វិច្ឆិកា ២០២៦' : '14 Nov 2026',
+    tabBadge: lang.value === 'km' ? 'មហោស្រព' : 'Festival',
     title: lang.value === 'km'
       ? 'ការចូលរួមក្នុងពិធីបើក «មហោស្រពសិល្បៈដំណើរខ្មែរ»'
       : 'Participation in the Opening Ceremony of the “Khmer Journey Arts Festival”',

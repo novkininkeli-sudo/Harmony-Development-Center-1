@@ -1,9 +1,20 @@
 // Dynamic image loader for Main Events photo gallery
+const nov16EventImages = import.meta.glob('./16.11.2026/*.webp', { eager: true, import: 'default' });
 const nov14EventImages = import.meta.glob('./14.11.2026/*.webp', { eager: true, import: 'default' });
 const nov12EventImages = import.meta.glob('./12.11.2026/*.webp', { eager: true, import: 'default' });
 const nov01EventImages = import.meta.glob('./01.11.2026/*.webp', { eager: true, import: 'default' });
 const nov03EventImages = import.meta.glob('./03.11.2026/*.webp', { eager: true, import: 'default' });
 const nov07EventImages = import.meta.glob('./07.11.2026/*.webp', { eager: true, import: 'default' });
+
+/**
+ * Get all compressed WebP photos for 16.11.2026 (FrancoTech 2026)
+ * @returns {string[]} Array of image URLs
+ */
+export function getNov16EventPhotos() {
+  return Object.keys(nov16EventImages)
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))
+    .map(k => nov16EventImages[k]);
+}
 
 /**
  * Get all compressed WebP photos for 14.11.2026 (Khmer Journey Arts Festival)
@@ -78,6 +89,7 @@ export function getMainEventPhotoCount() {
 }
 
 export default {
+  getNov16EventPhotos,
   getNov14EventPhotos,
   getNov12EventPhotos,
   getMainEventPhotos,
