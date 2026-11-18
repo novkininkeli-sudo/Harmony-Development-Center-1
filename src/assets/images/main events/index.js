@@ -1,5 +1,6 @@
 // Dynamic image loader for Main Events photo gallery
 const nov16EventImages = import.meta.glob('./16.11.2026/*.webp', { eager: true, import: 'default' });
+const nov15EventImages = import.meta.glob('./15.11.2026/*.webp', { eager: true, import: 'default' });
 const nov14EventImages = import.meta.glob('./14.11.2026/*.webp', { eager: true, import: 'default' });
 const nov12EventImages = import.meta.glob('./12.11.2026/*.webp', { eager: true, import: 'default' });
 const nov01EventImages = import.meta.glob('./01.11.2026/*.webp', { eager: true, import: 'default' });
@@ -14,6 +15,16 @@ export function getNov16EventPhotos() {
   return Object.keys(nov16EventImages)
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))
     .map(k => nov16EventImages[k]);
+}
+
+/**
+ * Get all compressed WebP photos for 15.11.2026 (Board of Directors Meeting)
+ * @returns {string[]} Array of image URLs
+ */
+export function getNov15EventPhotos() {
+  return Object.keys(nov15EventImages)
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))
+    .map(k => nov15EventImages[k]);
 }
 
 /**
@@ -90,6 +101,7 @@ export function getMainEventPhotoCount() {
 
 export default {
   getNov16EventPhotos,
+  getNov15EventPhotos,
   getNov14EventPhotos,
   getNov12EventPhotos,
   getMainEventPhotos,

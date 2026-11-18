@@ -23,7 +23,7 @@
             :class="{ active: currentEventId === ev.id }"
             @click="switchEvent(ev.id)"
           >
-            <component :is="ev.id === '16-nov-2026' || ev.id === '14-nov-2026' || ev.id === '12-nov-2026' || ev.id === '07-nov-2026' ? Sparkles : Calendar" size="14" class="tab-ico" />
+            <component :is="ev.id === '16-nov-2026' || ev.id === '15-nov-2026' || ev.id === '14-nov-2026' || ev.id === '12-nov-2026' || ev.id === '07-nov-2026' ? Sparkles : Calendar" size="14" class="tab-ico" />
             <span class="tab-date">{{ ev.tabLabel }}</span>
             <span class="tab-badge-pill" :class="{ 'badge-today': ev.id === '16-nov-2026' }">{{ ev.tabBadge }}</span>
             <span class="tab-photo-count">({{ ev.photos.length }})</span>
@@ -202,7 +202,7 @@ import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
-import { getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov16EventPhotos } from '../../assets/images/main events/index.js';
+import { getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos } from '../../assets/images/main events/index.js';
 import { 
   Calendar, 
   MapPin, 
@@ -222,6 +222,7 @@ const currentEventId = ref('16-nov-2026');
 
 // Load photos from assets
 const nov16RawUrls = getNov16EventPhotos();
+const nov15RawUrls = getNov15EventPhotos();
 const nov14RawUrls = getNov14EventPhotos();
 const nov12RawUrls = getNov12EventPhotos();
 const nov07RawUrls = getNov07EventPhotos();
@@ -246,6 +247,27 @@ const eventsList = computed(() => [
       isDrone: false,
       originalIndex: index,
       alt: `16 Nov 2026 FrancoTech 2026 Photo ${index + 1}`
+    })),
+    hasCategories: false,
+    hasVideo: false
+  },
+  {
+    id: '15-nov-2026',
+    dateLabel: lang.value === 'km' ? '១៥ វិច្ឆិកា ២០២៦' : '15 November 2026',
+    tabLabel: lang.value === 'km' ? '១៥ វិច្ឆិកា ២០២៦' : '15 Nov 2026',
+    tabBadge: lang.value === 'km' ? 'កិច្ចប្រជុំ' : 'Meeting',
+    title: lang.value === 'km'
+      ? 'កិច្ចប្រជុំក្រុមប្រឹក្សាភិបាល៖ ការតម្រង់ទិសផែនការយុទ្ធសាស្ត្រ ៩ កម្រិត ផែនការឆ្នាំ២០២៧ និងគម្រោងប្រចាំត្រីមាស'
+      : 'Board of Directors Meeting: Strategic Alignment of the Nine-Level Strategic Plan, 2027 Annual Plan, and Quarterly Projects',
+    desc: lang.value === 'km'
+      ? `នៅថ្ងៃទី១៥ ខែវិច្ឆិកា ឆ្នាំ២០២៦ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា បានរៀបចំកិច្ចប្រជុំក្រុមប្រឹក្សាភិបាល ក្រោមការដឹកនាំកិច្ចប្រជុំដោយ លោកស្រី ច័ន្ទ ដាវី សហស្ថាបនិក និងជាអគ្គនាយិកាមជ្ឈមណ្ឌល ដោយមានការចូលរួមពិភាក្សាយ៉ាងស៊ីជម្រៅពីសំណាក់សមាជិកក្រុមប្រឹក្សាភិបាល។\n\nកិច្ចប្រជុំនេះបានផ្តោតសំខាន់លើការត្រួសត្រាយ និងអនុម័តលើចំណុចយុទ្ធសាស្ត្រស្នូលចំនួន ៣៖\n\n១. ពង្រឹងផែនការយុទ្ធសាស្ត្រ ៩ កម្រិត៖ ចាក់គ្រឹះប្រព័ន្ធដឹកនាំ និងគ្រប់គ្រងប្រកបដោយវិជ្ជាជីវៈ ដើម្បីធានាបាននូវប្រសិទ្ធភាពការងារ គុណភាព និងនិរន្តរភាពយូរអង្វែង។\n\n២. តម្រង់ទិសផែនការឆ្នាំ២០២៧៖ កំណត់ចក្ខុវិស័យ និងគោលដៅអាទិភាព ដើម្បីពង្រីកវិសាលភាពនៃការអភិវឌ្ឍសុខដុមរមនាឱ្យកាន់តែទូលំទូលាយ និងឆ្លើយតបទៅនឹងតម្រូវការសង្គម។\n\n៣. រៀបចំគម្រោងប្រចាំត្រីមាស៖ បំបែកផែនការមេឱ្យទៅជាសកម្មភាពជាក់ស្តែង មានសូចនាករវាស់វែងច្បាស់លាស់ ដើម្បីងាយស្រួលតាមដាន និងវាយតម្លៃលទ្ធផល។\n\nតាមរយៈកិច្ចប្រជុំនេះ ក្រុមប្រឹក្សាភិបាលបានបង្ហាញពីឆន្ទៈរួមគ្នា ក្នុងការជំរុញឱ្យមជ្ឈមណ្ឌលក្លាយជាស្ថាប័នគំរូ ដែលរួមចំណែកយ៉ាងសកម្មក្នុងការកសាងសុខុមាលភាពផ្លូវចិត្ត និងភាពសុខដុមរមនាក្នុងសង្គម。\n\nសុខដុមរមនាក្នុងជីវិត\nHarmony in life.`
+      : `On November 15, 2026, KouPrenGPret – Harmony Development Center convened a Board of Directors Meeting, led & chaired by Mrs. Chan Davy, Co-Founder and President of the Kou PrenGPret Development Center, with in-depth discussions and active participation from the Board members.\n\nThe meeting focused on reviewing, aligning, and approving three key strategic priorities:\n\n1. Strengthening the Nine-Level Strategic Plan\nEstablishing a solid foundation for professional leadership and management systems to ensure operational effectiveness, quality, and long-term sustainability.\n\n2. Aligning the 2027 Annual Plan\nDefining the vision and strategic priorities to expand the reach of harmony development initiatives and respond effectively to the evolving needs of society.\n\n3. Developing Quarterly Projects\nTranslating the master plan into concrete, actionable projects with clear and measurable performance indicators to facilitate effective monitoring and evaluation of outcomes.\n\nThrough this meeting, the Board of Directors reaffirmed its shared commitment to advancing KouPrenGPret as a model center, making meaningful contributions to psychological well-being and the promotion of harmony within society.\n\nHarmony in life.`,
+    photos: nov15RawUrls.map((src, index) => ({
+      id: index,
+      src,
+      isDrone: false,
+      originalIndex: index,
+      alt: `15 Nov 2026 Board of Directors Meeting Photo ${index + 1}`
     })),
     hasCategories: false,
     hasVideo: false
