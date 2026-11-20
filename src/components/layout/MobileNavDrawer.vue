@@ -94,6 +94,9 @@
                 </button>
                 <transition name="accordion">
                   <div v-show="isSectionOpen('overview')" class="nav-group-items">
+                    <router-link to="/overview/at-a-glance" class="acc-sub-link" @click="onNavClick">
+                      <span>{{ lang === 'km' ? 'ស្វែងយល់ក្នុងមួយភ្លែត' : 'At a Glance' }}</span>
+                    </router-link>
                     <router-link to="/overview/logo" class="acc-sub-link" @click="onNavClick">
                       <span>{{ lang === 'km' ? 'អត្ថន័យនៃនិមិត្តសញ្ញា' : 'Our Logo & Its Meaning' }}</span>
                     </router-link>

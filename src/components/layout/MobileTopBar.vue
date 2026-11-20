@@ -26,11 +26,11 @@ const { isDrawerOpen, toggleDrawer } = useMobileNav();
 <style scoped>
 .mobile-floating-menu-wrapper {
   display: none;
-  position: fixed;
+  position: absolute;
   top: 10px;
   left: 12px;
   right: auto;
-  z-index: 1050;
+  z-index: 100;
   pointer-events: auto;
 }
 

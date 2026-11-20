@@ -640,6 +640,59 @@ export const overviewData = {
         }
       ]
     },
+    "atAGlance": {
+      "badge": "ស្វែងយល់ក្នុងមួយភ្លែត",
+      "title": "គូព្រេងព្រឹទ្ធ៖ ស្វែងយល់ក្នុងមួយភ្លែត",
+      "motto": "ស្វាមីភរិយារឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា",
+      "intro": "គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា ជួយដល់គូស្វាមីភរិយា អ្នកប្រកបវិជ្ជាជីវៈ និងក្រុមគ្រួសារ ឱ្យរីកចម្រើនតាមរយៈកម្មវិធីបណ្តុះបណ្តាល ដំណើរដកឃ្លាសម្រាកលម្ហែកាយ ព្រឹត្តិការណ៍ និងបទពិសោធន៍អាពាហ៍ពិពាហ៍។",
+      "services": [
+        {
+          "id": "training",
+          "number": "០១",
+          "title": "ការបណ្តុះបណ្តាល (TRAINING)",
+          "tagline": "Practical Learning & Development",
+          "desc": "ការរៀនសូត្រជាក់ស្តែងសម្រាប់ការកសាងទំនាក់ទំនង អាជីព ជីវិតគ្រួសារ និងភាពជាអ្នកដឹកនាំ។",
+          "link": "/resource-center",
+          "linkText": "ស្វែងយល់ពីកម្មវិធីបណ្តុះបណ្តាល",
+          "color": "crimson"
+        },
+        {
+          "id": "retreats",
+          "number": "០២",
+          "title": "ដំណើរដកឃ្លាសម្រាកលម្ហែកាយ (RETREATS)",
+          "tagline": "Connect, Reflect & Grow",
+          "desc": "ដំណើរដកឃ្លាសម្រាប់ក្រុមគ្រួសារ និងថ្នាក់ដឹកនាំ ដើម្បីភ្ជាប់ទំនាក់ទំនង ឆ្លុះបញ្ចាំង និងរីកចម្រើនជាមួយគ្នា។",
+          "link": "/facilities/koh-slaket",
+          "linkText": "ស្វែងយល់ពីទីតាំង និងដំណើរដកឃ្លា",
+          "color": "navy"
+        },
+        {
+          "id": "mice",
+          "number": "០៣",
+          "title": "កិច្ចប្រជុំ និងព្រឹត្តិការណ៍ (MICE)",
+          "tagline": "Meetings, Incentives, Conferences & Events",
+          "desc": "ការរៀបចំកិច្ចប្រជុំ កម្មវិធីលើកទឹកចិត្ត សន្និសីទ និងព្រឹត្តិការណ៍សាជីវកម្ម សម្រាប់ស្ថាប័ន និងក្រុមការងារ។",
+          "link": "/services/networking-events",
+          "linkText": "ស្វែងយល់ពីសេវាកម្មព្រឹត្តិការណ៍",
+          "color": "gold"
+        },
+        {
+          "id": "weddings",
+          "number": "០៤",
+          "title": "អាពាហ៍ពិពាហ៍ (WEDDINGS)",
+          "tagline": "Micro Weddings & Thoughtful Planning",
+          "desc": "អាពាហ៍ពិពាហ៍ខ្នាតតូច (Micro Weddings) ជាមួយនឹងការរៀបចំផែនការយ៉ាងយកចិត្តទុកដាក់ និងការត្រៀមខ្លួនសម្រាប់ជីវិតអាពាហ៍ពិពាហ៍។",
+          "link": "/packages/micro-wedding",
+          "linkText": "មើលកញ្ចប់អាពាហ៍ពិពាហ៍",
+          "color": "green"
+        }
+      ],
+      "quickActions": [
+        { "label": "ស្វែងយល់ពីសេវាកម្មរបស់យើង", "link": "/services" },
+        { "label": "មើលកញ្ចប់អាពាហ៍ពិពាហ៍", "link": "/packages/micro-wedding" },
+        { "label": "ទាក់ទងមកយើង", "link": "/contact" }
+      ]
+    },
     "biography": {
       "name": "ពេជ្រ ចិត្រា",
       "subtitle": "សហគ្រិន | ផលិតករ | អ្នកជំរុញការអភិវឌ្ឍសង្គម | ពិធីករ",
@@ -1311,6 +1364,59 @@ export const overviewData = {
           "title": "Seasoned Expert Mentors & Consultants",
           "desc": "Certified psychological counselors, executive career mentors, and respected relationship advisors."
         }
+      ]
+    },
+    "atAGlance": {
+      "badge": "AT A GLANCE",
+      "title": "KouPrenGPret at a Glance",
+      "motto": "Strong Couples. Thriving Careers. Prosperous Families. Harmonious Communities.",
+      "intro": "KouPrenGPret Harmony Development Center helps couples, professionals, and families grow through training, retreats, events, and wedding experiences.",
+      "services": [
+        {
+          "id": "training",
+          "number": "01",
+          "title": "TRAINING",
+          "tagline": "Practical Learning & Development",
+          "desc": "Practical learning for relationships, careers, family life, and leadership.",
+          "link": "/resource-center",
+          "linkText": "Explore Training Programs",
+          "color": "crimson"
+        },
+        {
+          "id": "retreats",
+          "number": "02",
+          "title": "RETREATS",
+          "tagline": "Connect, Reflect & Grow",
+          "desc": "Family and leadership retreats to connect, reflect, and grow together.",
+          "link": "/facilities/koh-slaket",
+          "linkText": "Explore Retreat Destinations",
+          "color": "navy"
+        },
+        {
+          "id": "mice",
+          "number": "03",
+          "title": "MICE",
+          "tagline": "Meetings, Incentives, Conferences & Events",
+          "desc": "Meetings, incentives, conferences, and events for organizations and groups.",
+          "link": "/services/networking-events",
+          "linkText": "Explore MICE & Events",
+          "color": "gold"
+        },
+        {
+          "id": "weddings",
+          "number": "04",
+          "title": "WEDDINGS",
+          "tagline": "Micro Weddings & Thoughtful Planning",
+          "desc": "Micro weddings with thoughtful planning and preparation for married life.",
+          "link": "/packages/micro-wedding",
+          "linkText": "View Wedding Packages",
+          "color": "green"
+        }
+      ],
+      "quickActions": [
+        { "label": "Explore our services", "link": "/services" },
+        { "label": "View wedding packages", "link": "/packages/micro-wedding" },
+        { "label": "Contact us", "link": "/contact" }
       ]
     },
     "biography": {

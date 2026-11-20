@@ -64,7 +64,7 @@
               :title="lang === 'km' ? 'ចុចដើម្បីមើលរូបភាពពេញ' : 'Click to view full infographic'"
             >
               <img 
-                :src="pillarsBannerImg" 
+                :src="currentPillarsBanner" 
                 :alt="lang === 'km' ? 'សសរស្តម្ភនៃសុខដុមរមនា HDC' : 'Three Main Pillars & Core Values HDC'" 
                 class="pillars-infographic-img"
                 loading="lazy"
@@ -260,7 +260,7 @@
           </div>
           <div class="pillars-modal-body">
             <img 
-              :src="pillarsBannerImg" 
+              :src="currentPillarsBanner" 
               :alt="lang === 'km' ? 'ផ្ទាំងរូបភាព សសរស្តម្ភនៃសុខដុមរមនា' : 'HDC Pillars Infographic'"
               class="pillars-modal-img" 
             />
@@ -282,7 +282,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
@@ -298,10 +298,12 @@ import {
   Quote,
   X
 } from 'lucide-vue-next';
-import pillarsBannerImg from '../../assets/images/five-pillars-harmony.webp';
+import pillarsBannerImgKm from '../../assets/images/five-pillars-harmony.webp';
+import pillarsBannerImgEn from '../../assets/images/five-pillars-harmony-en.webp';
 
 const { t, lang, openInquiryModal } = useLanguage();
 const showPillarsModal = ref(false);
+const currentPillarsBanner = computed(() => lang.value === 'km' ? pillarsBannerImgKm : pillarsBannerImgEn);
 
 const getPillarRoute = (id) => {
   if (id === 'couples') return '/pillars/priceless-couples';

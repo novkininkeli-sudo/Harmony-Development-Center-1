@@ -15,6 +15,12 @@ const routes = [
     component: () => import("../views/overview/index.vue"),
   },
   {
+    path: "/overview/at-a-glance",
+    alias: ["/at-a-glance", "/glance", "/overview/glance"],
+    name: "OverviewAtAGlance",
+    component: () => import("../views/overview/AtAGlanceView.vue"),
+  },
+  {
     path: "/overview/logo",
     name: "OverviewLogo",
     component: () => import("../views/overview/LogoMeaningView.vue"),
@@ -554,6 +560,7 @@ const router = createRouter({
 const routeTitles = {
   Home: 'HDC | Harmony Development Center',
   Overview: 'Overview | HDC',
+  OverviewAtAGlance: 'KouPrenGPret at a Glance | HDC',
   OverviewLogo: 'KouPrenGPret Symbol Meaning | HDC',
   OverviewPresident: "President's Message | HDC",
   OverviewPurpose: 'Purpose | HDC',

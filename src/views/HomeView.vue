@@ -61,6 +61,100 @@
 
 
           <!-- ══════════════════════════════════════════════════════
+               KouPrenGPret AT A GLANCE — Collapsible Overview
+               ══════════════════════════════════════════════════════ -->
+          <section v-if="t.overview && t.overview.atAGlance" class="content-box home-glance-section">
+            <div class="home-glance-header">
+              <div class="home-glance-header-left">
+                <div class="glance-mini-badge">
+                  <Eye size="13" />
+                  <span>{{ t.overview.atAGlance.badge }}</span>
+                </div>
+                <h3 class="home-glance-heading">{{ t.overview.atAGlance.title }}</h3>
+              </div>
+              <div class="home-glance-header-right">
+                <router-link to="/overview/at-a-glance" class="glance-view-page-link">
+                  <span>{{ lang === 'km' ? 'ទំព័រលម្អិត' : 'Full Page' }}</span>
+                  <ArrowRight size="12" />
+                </router-link>
+                <button 
+                  type="button" 
+                  class="glance-toggle-main-btn" 
+                  @click="isGlanceBoxOpen = !isGlanceBoxOpen"
+                  :aria-expanded="isGlanceBoxOpen"
+                  :title="isGlanceBoxOpen ? (lang === 'km' ? 'បង្រួម' : 'Collapse') : (lang === 'km' ? 'ពង្រីក' : 'Expand')"
+                >
+                  <ChevronDown size="16" :class="{ 'rotated': isGlanceBoxOpen }" />
+                </button>
+              </div>
+            </div>
+
+            <!-- Motto & Intro Strip -->
+            <div class="home-glance-motto-strip">
+              <p class="home-glance-motto">“{{ t.overview.atAGlance.motto }}”</p>
+              <p class="home-glance-intro">{{ t.overview.atAGlance.intro }}</p>
+            </div>
+
+            <!-- Collapsible Service Cards (TRAINING, RETREATS, MICE, WEDDINGS) -->
+            <transition name="glance-box-slide">
+              <div v-show="isGlanceBoxOpen" class="home-glance-accordion">
+                <div 
+                  v-for="(service, sIdx) in t.overview.atAGlance.services" 
+                  :key="service.id"
+                  class="home-glance-card"
+                  :class="[`theme-${service.color}`, { 'is-active': openGlanceItems[service.id] }]"
+                >
+                  <button 
+                    type="button" 
+                    class="home-glance-row-header"
+                    @click="toggleGlanceItem(service.id)"
+                    :aria-expanded="openGlanceItems[service.id]"
+                  >
+                    <div class="row-header-left">
+                      <div class="service-color-pill" :class="`pill-${service.color}`">
+                        <component :is="getGlanceIcon(service.id)" size="15" />
+                      </div>
+                      <div class="service-title-wrap">
+                        <strong class="service-name">{{ service.title }}</strong>
+                        <span class="service-tagline-text">{{ service.tagline }}</span>
+                      </div>
+                    </div>
+                    <div class="row-header-right">
+                      <ChevronDown size="14" class="row-chevron" :class="{ 'rotated': openGlanceItems[service.id] }" />
+                    </div>
+                  </button>
+
+                  <transition name="glance-row-expand">
+                    <div v-show="openGlanceItems[service.id]" class="home-glance-row-body">
+                      <p class="service-desc-para">{{ service.desc }}</p>
+                      <router-link :to="service.link" class="service-row-link">
+                        <span>{{ service.linkText }}</span>
+                        <ArrowRight size="13" />
+                      </router-link>
+                    </div>
+                  </transition>
+                </div>
+
+                <!-- Quick Action Footer Links -->
+                <div class="home-glance-footer-actions">
+                  <span class="footer-actions-label">{{ lang === 'km' ? 'សកម្មភាពរហ័ស៖' : 'Quick Links:' }}</span>
+                  <div class="footer-pills-list">
+                    <router-link 
+                      v-for="(qa, qaIdx) in t.overview.atAGlance.quickActions" 
+                      :key="qaIdx"
+                      :to="qa.link"
+                      class="footer-qa-pill"
+                    >
+                      <span>{{ qa.label }}</span>
+                      <ArrowRight size="11" />
+                    </router-link>
+                  </div>
+                </div>
+              </div>
+            </transition>
+          </section>
+
+          <!-- ══════════════════════════════════════════════════════
                EVENTS & ANNOUNCEMENTS — animated section
                ══════════════════════════════════════════════════════ -->
           <section class="hdc-events-hub-section">
@@ -404,33 +498,6 @@
                 </div>
               </router-link>
             </div>
-
-            <!-- Measurable Positive Impact Counter Strip (ផលប៉ះពាល់វិជ្ជមានដែលអាចវាស់វែងបាន) -->
-            <div class="measurable-impact-container">
-              <div class="impact-header-strip">
-                <div class="impact-badge">
-                  <ShieldCheck size="15" />
-                  <span>{{ t.publicTraining.measurableImpact.badge }}</span>
-                </div>
-                <h3 class="impact-main-heading">{{ t.publicTraining.measurableImpact.title }}</h3>
-                <p class="impact-sub-heading">{{ t.publicTraining.measurableImpact.subtitle }}</p>
-              </div>
-
-              <div class="impact-stats-grid">
-                <div 
-                  v-for="(stat, sIdx) in t.publicTraining.measurableImpact.stats" 
-                  :key="sIdx" 
-                  class="impact-stat-card"
-                >
-                  <div class="impact-icon-circle">
-                    <component :is="getStatIcon(stat.icon)" size="22" />
-                  </div>
-                  <span class="impact-big-number">{{ stat.number }}</span>
-                  <strong class="impact-stat-title">{{ stat.label }}</strong>
-                  <span class="impact-stat-sub">{{ stat.sub }}</span>
-                </div>
-              </div>
-            </div>
           </section>
 
           <!-- 3. Section B: 3 Main Pillars with 3 Sub-Pillars -->
@@ -733,6 +800,7 @@ import {
   Clock,
   Calendar,
   ChevronRight,
+  ChevronDown,
   Megaphone,
   Star,
   Zap
@@ -742,14 +810,33 @@ const { t, lang, openInquiryModal } = useLanguage();
 
 /* ── Format event date for badge/spotlight ── */
 const formatEventDate = (dateStr) => {
-  if (!dateStr) return { month: '2026', day: '03' };
+  if (!dateStr) return { month: 'វិច្ឆិកា', day: '០៣' };
   if (lang.value === 'km') {
-    const parts = dateStr.split(' ');
-    const day = parts[1] || '០៣';
-    const month = parts[3] || 'វិច្ឆិកា';
+    // Robust extraction for Khmer formats like "ថ្ងៃទី ០៧ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦" or "០៧ វិច្ឆិកា ២០២៦"
+    let day = '';
+    let month = '';
+    const dayMatch = dateStr.match(/ថ្ងៃទី\s*([^\s]+)/);
+    const monthMatch = dateStr.match(/ខែ\s*([^\s]+)/);
+    if (dayMatch && dayMatch[1]) {
+      day = dayMatch[1];
+    }
+    if (monthMatch && monthMatch[1]) {
+      month = monthMatch[1];
+    }
+    if (!day || !month) {
+      const parts = dateStr.replace(/,/g, '').trim().split(/\s+/);
+      // If starts with "ថ្ងៃទី"
+      if (parts[0] === 'ថ្ងៃទី') {
+        day = parts[1] || '០១';
+        month = parts[3] || 'វិច្ឆិកា';
+      } else {
+        day = parts[0] || '០១';
+        month = parts[1] || 'វិច្ឆិកា';
+      }
+    }
     return { month, day };
   } else {
-    const parts = dateStr.replace(/,/g, '').split(' ');
+    const parts = dateStr.replace(/,/g, '').trim().split(/\s+/);
     const rawMonth = parts[0] || 'Nov';
     const month = rawMonth.slice(0, 3).toUpperCase();
     const day = parts[1] || '03';
@@ -770,6 +857,27 @@ const closeAnnouncementPopup = () => {
   showAnnouncementPopup.value = false;
   selectedAnnouncement.value = null;
   document.body.style.overflow = '';
+};
+
+/* ── At a Glance Collapsible State ── */
+const isGlanceBoxOpen = ref(true);
+const openGlanceItems = ref({
+  training: true,
+  retreats: false,
+  mice: false,
+  weddings: false
+});
+const toggleGlanceItem = (id) => {
+  openGlanceItems.value[id] = !openGlanceItems.value[id];
+};
+const getGlanceIcon = (id) => {
+  switch (id) {
+    case 'training': return GraduationCap;
+    case 'retreats': return Compass;
+    case 'mice': return Users;
+    case 'weddings': return HeartHandshake;
+    default: return Sparkles;
+  }
 };
 
 /* ── Ticker animation index ── */
@@ -2394,6 +2502,331 @@ p.impact-quote-khmer {
 }
 
 /* ═══════════════════════════════════════════════════════════════
+   KouPrenGPret AT A GLANCE — Compact Collapsible Box
+   ═══════════════════════════════════════════════════════════════ */
+.home-glance-section {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 18px 20px 20px;
+  box-shadow: 0 4px 18px rgba(0, 45, 92, 0.05);
+  margin-bottom: 18px;
+  border-left: 4px solid var(--hdc-gold, #BD9350);
+}
+
+.home-glance-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.home-glance-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.glance-mini-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(189, 147, 80, 0.12);
+  border: 1px solid rgba(189, 147, 80, 0.4);
+  color: #936a24;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.home-glance-heading {
+  font-family: var(--font-khmer-title);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.home-glance-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.glance-view-page-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: var(--primary-blue);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-family: var(--font-khmer-title);
+  transition: all 0.2s ease;
+}
+
+.glance-view-page-link:hover {
+  background: var(--primary-blue);
+  color: #ffffff;
+  border-color: var(--primary-blue);
+}
+
+.glance-toggle-main-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.glance-toggle-main-btn:hover {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.glance-toggle-main-btn .rotated {
+  transform: rotate(180deg);
+}
+
+.home-glance-motto-strip {
+  background: #f8fafc;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border: 1px solid #eef2f6;
+}
+
+.home-glance-motto {
+  font-family: var(--font-khmer-title);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--hdc-navy, #162646);
+  margin: 0 0 4px;
+  line-height: 1.4;
+}
+
+.home-glance-intro {
+  font-size: 0.82rem;
+  color: #475569;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.home-glance-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.home-glance-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.home-glance-card:hover {
+  border-color: #cbd5e1;
+}
+
+.home-glance-card.is-active {
+  box-shadow: 0 2px 8px rgba(0, 45, 92, 0.05);
+}
+
+.home-glance-card.theme-crimson.is-active { border-color: rgba(129, 24, 47, 0.4); }
+.home-glance-card.theme-navy.is-active    { border-color: rgba(22, 38, 70, 0.4); }
+.home-glance-card.theme-gold.is-active    { border-color: rgba(189, 147, 80, 0.45); }
+.home-glance-card.theme-green.is-active   { border-color: rgba(18, 85, 53, 0.4); }
+
+.home-glance-row-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.18s ease;
+}
+
+.home-glance-row-header:hover {
+  background: #f8fafc;
+}
+
+.row-header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.service-color-pill {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.pill-crimson { background: linear-gradient(135deg, #a31d1d, #81182F); }
+.pill-navy    { background: linear-gradient(135deg, #162646, #0d3472); }
+.pill-gold    { background: linear-gradient(135deg, #BD9350, #966f2a); }
+.pill-green   { background: linear-gradient(135deg, #16a34a, #125535); }
+
+.service-title-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.service-name {
+  font-family: var(--font-khmer-title);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.3;
+}
+
+.service-tagline-text {
+  font-size: 0.7rem;
+  color: #64748b;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.row-chevron {
+  color: #94a3b8;
+  transition: transform 0.2s ease, color 0.2s;
+  flex-shrink: 0;
+}
+
+.row-chevron.rotated {
+  transform: rotate(180deg);
+  color: var(--primary-blue);
+}
+
+.home-glance-row-body {
+  padding: 10px 14px 14px 48px;
+  background: #fcfcfd;
+  border-top: 1px solid #f1f5f9;
+}
+
+.service-desc-para {
+  font-size: 0.84rem;
+  color: #334155;
+  line-height: 1.6;
+  margin: 0 0 10px;
+}
+
+.service-row-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  text-decoration: none;
+  font-family: var(--font-khmer-title);
+  transition: all 0.2s ease;
+}
+
+.service-row-link:hover {
+  color: var(--accent-red);
+  transform: translateX(2px);
+}
+
+.home-glance-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed #e2e8f0;
+  flex-wrap: wrap;
+}
+
+.footer-actions-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #64748b;
+  font-family: var(--font-khmer-title);
+}
+
+.footer-pills-list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.footer-qa-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-decoration: none;
+  font-family: var(--font-khmer-title);
+  transition: all 0.18s ease;
+}
+
+.footer-qa-pill:hover {
+  background: var(--primary-blue);
+  color: #ffffff;
+  border-color: var(--primary-blue);
+}
+
+/* Transitions */
+.glance-box-slide-enter-active,
+.glance-box-slide-leave-active,
+.glance-row-expand-enter-active,
+.glance-row-expand-leave-active {
+  transition: all 0.25s ease;
+}
+
+.glance-box-slide-enter-from,
+.glance-box-slide-leave-to,
+.glance-row-expand-enter-from,
+.glance-row-expand-leave-to {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+}
+
+/* ═══════════════════════════════════════════════════════════════
    EVENTS & ANNOUNCEMENTS HUB — compact animated
    ═══════════════════════════════════════════════════════════════ */
 .hdc-events-hub-section {
@@ -2469,24 +2902,32 @@ p.impact-quote-khmer {
   justify-content: center;
   background: linear-gradient(135deg, #162646, #0d3472);
   border-radius: 8px;
-  padding: 6px 10px;
-  min-width: 48px;
+  padding: 6px 4px;
+  width: 58px;
+  min-width: 58px;
   flex-shrink: 0;
+  text-align: center;
+  border: 1px solid rgba(189, 147, 80, 0.35);
+  box-shadow: 0 2px 6px rgba(22, 38, 70, 0.12);
 }
 .ehub-date-month {
   font-family: var(--font-khmer-title);
-  font-size: 0.62rem;
+  font-size: 0.68rem;
   font-weight: 700;
   color: var(--hdc-gold, #BD9350);
-  letter-spacing: 0.5px;
-  line-height: 1;
+  line-height: 1.2;
   margin-bottom: 2px;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .ehub-date-day {
-  font-size: 0.95rem;
+  font-family: var(--font-khmer-title);
+  font-size: 1.15rem;
   font-weight: 900;
   color: #ffffff;
-  line-height: 1;
+  line-height: 1.1;
 }
 .ehub-event-info { flex: 1; min-width: 0; }
 .ehub-event-tag-row { margin-bottom: 3px; }
@@ -2504,10 +2945,14 @@ p.impact-quote-khmer {
   font-weight: 800;
   color: #1e293b;
   margin: 0 0 4px;
-  line-height: 1.35;
-  white-space: nowrap;
+  line-height: 1.45;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
+  word-break: break-word;
+  overflow-wrap: break-word;
 }
 .ehub-event-meta {
   display: flex;

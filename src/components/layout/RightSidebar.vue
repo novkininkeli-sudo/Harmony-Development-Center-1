@@ -112,14 +112,27 @@ import {
 const { t, lang, setLanguage, openInquiryModal } = useLanguage();
 
 const formatEventDate = (dateStr) => {
-  if (!dateStr) return { month: '2026', day: '25' };
+  if (!dateStr) return { month: 'វិច្ឆិកា', day: '២៥' };
   if (lang.value === 'km') {
-    const parts = dateStr.split(' ');
-    const day = parts[1] || '២៥';
-    const month = parts[3] || 'វិច្ឆិកា';
+    let day = '';
+    let month = '';
+    const dayMatch = dateStr.match(/ថ្ងៃទី\s*([^\s]+)/);
+    const monthMatch = dateStr.match(/ខែ\s*([^\s]+)/);
+    if (dayMatch && dayMatch[1]) day = dayMatch[1];
+    if (monthMatch && monthMatch[1]) month = monthMatch[1];
+    if (!day || !month) {
+      const parts = dateStr.replace(/,/g, '').trim().split(/\s+/);
+      if (parts[0] === 'ថ្ងៃទី') {
+        day = parts[1] || '០១';
+        month = parts[3] || 'វិច្ឆិកា';
+      } else {
+        day = parts[0] || '០១';
+        month = parts[1] || 'វិច្ឆិកា';
+      }
+    }
     return { month, day };
   } else {
-    const parts = dateStr.replace(/,/g, '').split(' ');
+    const parts = dateStr.replace(/,/g, '').trim().split(/\s+/);
     const rawMonth = parts[0] || 'Oct';
     const month = rawMonth.slice(0, 3).toUpperCase();
     const day = parts[1] || '25';

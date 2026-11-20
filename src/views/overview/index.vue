@@ -19,6 +19,13 @@
       <!-- Overview Quick Navigation Sub-grid (01 to 11) -->
       <div class="content-box sub-nav-grid-box">
         <div class="sub-nav-grid">
+          <router-link to="/overview/at-a-glance" class="sub-nav-card glance-highlight-nav">
+            <Eye size="20" class="card-ico" />
+            <div class="card-info">
+              <strong>{{ lang === 'km' ? 'ស្វែងយល់ក្នុងមួយភ្លែត' : 'KouPrenGPret at a Glance' }}</strong>
+              <small>{{ lang === 'km' ? 'សេចក្តីសង្ខេបស្ថាប័ន' : 'Institutional summary' }}</small>
+            </div>
+          </router-link>
           <router-link to="/overview/logo" class="sub-nav-card">
             <Sparkles size="20" class="card-ico" />
             <div class="card-info">
