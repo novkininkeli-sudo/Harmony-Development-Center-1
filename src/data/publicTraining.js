@@ -236,6 +236,67 @@ export const publicTrainingData = {
         { name: "បណ្តាញសហគ្រិន និងធុរកិច្ចសុខដុមរមនា", type: "វិស័យឯកជន" },
         { name: "អង្គការសង្គមស៊ីវិលគាំពារសុខុមាលភាពគ្រួសារ", type: "សង្គមស៊ីវិល" }
       ]
+    },
+
+    // កម្មវិធីបណ្តុះបណ្តាល សុខដុមរមនា (Harmony Training Program)
+    harmonyProgram: {
+      badge: "កម្មវិធីបណ្តុះបណ្តាលថ្មី",
+      title: "កម្មវិធីបណ្តុះបណ្តាល សុខដុមរមនា",
+      englishTitle: "HARMONY TRAINING PROGRAM",
+      slogan: "«ស្វាមីភរិយារឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា»",
+      englishSlogan: "\"Strong Couples, Thriving Careers, Prosperous Families, and a Harmonious Community\"",
+      introHeadline: "កម្មវិធីបណ្តុះបណ្តាលថ្មី សម្រាប់គ្រប់ដំណាក់កាលនៃជីវិតគូ",
+      introQuestion: "តើអ្នកកំពុងត្រៀមរៀបការ? ទើបចាប់ផ្តើមជីវិតអាពាហ៍ពិពាហ៍? ឬរស់នៅជាគ្រួសារយូរឆ្នាំ ប៉ុន្តែចង់ស្តារភាពកក់ក្តៅ និងសុភមង្គលឡើងវិញ?",
+      introPhilosophy: "គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា ជឿជាក់ថា គ្រួសាររឹងមាំចាប់ផ្តើមពីការយល់ចិត្ត ការគោរពគ្នា និងការរីកចម្រើនជាមួយគ្នា។",
+      callToAction: "ចាប់ផ្តើមថ្ងៃនេះ ដើម្បីអនាគតដ៏ល្អប្រសើរជាមួយគ្នា!",
+      chooseStageText: "ជ្រើសរើសកម្មវិធីដែលសមស្របនឹងដំណាក់កាលជីវិតរបស់អ្នក។",
+      stages: [
+        {
+          id: "pre-marriage",
+          number: "០១",
+          title: "ត្រៀមរៀបការ",
+          englishTitle: "PRE-MARRIAGE TRAINING",
+          subtitle: "ត្រៀមថ្ងៃមង្គលការ និងត្រៀមអនាគតរួមគ្នា",
+          targetAudience: "សម្រាប់គូស្នេហ៍ និងគូដណ្ដឹងដែលចង់ត្រៀមខ្លួនឱ្យបានល្អមុនចាប់ផ្តើមជីវិតអាពាហ៍ពិពាហ៍។",
+          points: [
+            "ស្វែងយល់ពីចរិត តម្លៃ និងការរំពឹងទុករបស់គ្នា។",
+            "បង្កើនជំនាញទំនាក់ទំនង ការស្តាប់ និងការដោះស្រាយជម្លោះ។",
+            "រៀបចំផែនការហិរញ្ញវត្ថុ អាជីព និងជីវិតគ្រួសារ។"
+          ],
+          accentColor: "var(--hdc-crimson)",
+          badge: "ដំណាក់កាលទី ១"
+        },
+        {
+          id: "newlywed",
+          number: "០២",
+          title: "ជីវិតគូថ្មោងថ្មី",
+          englishTitle: "NEWLYWED TRAINING",
+          subtitle: "កសាងជីវិតគូ និងអនាគតរួមគ្នា",
+          targetAudience: "សម្រាប់ស្វាមីភរិយាថ្មោងថ្មី ដែលចង់សម្របខ្លួន និងកសាងមូលដ្ឋានគ្រួសារឱ្យរឹងមាំ។",
+          points: [
+            "រៀនបង្ហាញអារម្មណ៍ និងតម្រូវការដោយការយោគយល់។",
+            "ចែករំលែកកិច្ចការផ្ទះ និងគ្រប់គ្រងហិរញ្ញវត្ថុគ្រួសារ។",
+            "រក្សាតុល្យភាពរវាងការងារ ជីវិតគ្រួសារ និងពេលវេលាសម្រាប់គ្នា។"
+          ],
+          accentColor: "var(--hdc-navy)",
+          badge: "ដំណាក់កាលទី ២"
+        },
+        {
+          id: "marriage-reconnection",
+          number: "០៣",
+          title: "ភ្ជាប់ចិត្ត បង្កើតភាពកក់ក្តៅឡើងវិញ",
+          englishTitle: "MARRIAGE RECONNECTION TRAINING",
+          subtitle: "ទោះមមាញឹកប៉ុនណា ក៏យើងនៅតែត្រូវការគ្នា",
+          targetAudience: "សម្រាប់គូស្វាមីភរិយាដែលមានគ្រួសារ និងកូន ហើយចង់ពង្រឹងចំណងស្នេហា កាត់បន្ថយភាពឃ្លាតឆ្ងាយ និងស្តារភាពកក់ក្តៅឡើងវិញ។",
+          points: [
+            "បើកចិត្តនិយាយ និងស្តាប់តម្រូវការរបស់គ្នា។",
+            "សហការដោះស្រាយបញ្ហា និងចែករំលែកបន្ទុកគ្រួសារ។",
+            "រួមគ្នាចិញ្ចឹមកូន និងបង្កើតពេលវេលាដ៏មានន័យសម្រាប់គ្នា។"
+          ],
+          accentColor: "var(--hdc-gold)",
+          badge: "ដំណាក់កាលទី ៣"
+        }
+      ]
     }
   },
 
@@ -469,6 +530,67 @@ export const publicTrainingData = {
         { name: "Asian Family Development Alliance (AFDA)", type: "International" },
         { name: "Harmonious Entrepreneur & Leadership Network", type: "Private Sector" },
         { name: "Community Well-being & Family Preservation NGOs", type: "Civil Society" }
+      ]
+    },
+
+    // HARMONY TRAINING PROGRAM
+    harmonyProgram: {
+      badge: "NEW TRAINING PROGRAM",
+      title: "HARMONY TRAINING PROGRAM",
+      englishTitle: "KouPrenGPret Harmony Development Center",
+      slogan: "\"Strong Couples, Thriving Careers, Prosperous Families, and a Harmonious Community\"",
+      englishSlogan: "\"Strong Couples, Thriving Careers, Prosperous Families, and a Harmonious Community\"",
+      introHeadline: "A New Training Program for Every Stage of Couple Life",
+      introQuestion: "Are you preparing to get married? Just starting your married life? Or have you been married for many years and want to restore warmth and happiness?",
+      introPhilosophy: "At KouPrenGPret Harmony Development Center, we believe that a strong family begins with mutual understanding, respect, and growing together.",
+      callToAction: "Start today for a better future together!",
+      chooseStageText: "Choose the program that best fits your current stage of life.",
+      stages: [
+        {
+          id: "pre-marriage",
+          number: "01",
+          title: "PRE-MARRIAGE TRAINING",
+          englishTitle: "Pre-Marriage Readiness",
+          subtitle: "Prepare for Your Wedding Day and Your Future Together",
+          targetAudience: "For dating and engaged couples who want to prepare well before starting married life.",
+          points: [
+            "Understand each other’s personality, values, and expectations.",
+            "Improve communication, active listening, and conflict resolution skills.",
+            "Plan your finances, careers, and future family life together."
+          ],
+          accentColor: "var(--hdc-crimson)",
+          badge: "Stage 01"
+        },
+        {
+          id: "newlywed",
+          number: "02",
+          title: "NEWLYWED TRAINING",
+          englishTitle: "Newlywed Adaptation & Growth",
+          subtitle: "Build Your Partnership and Shared Future",
+          targetAudience: "For newlyweds who want to adapt smoothly and build a strong foundation for their family.",
+          points: [
+            "Learn to express feelings and needs with empathy and understanding.",
+            "Share household responsibilities and manage family finances.",
+            "Maintain a healthy balance between work, family life, and quality time together."
+          ],
+          accentColor: "var(--hdc-navy)",
+          badge: "Stage 02"
+        },
+        {
+          id: "marriage-reconnection",
+          number: "03",
+          title: "MARRIAGE RECONNECTION TRAINING",
+          englishTitle: "Rekindling Intimacy & Bond",
+          subtitle: "No Matter How Busy Life Gets, We Still Need Each Other",
+          targetAudience: "For married couples with families and children who want to strengthen their bond, bridge emotional distance, and rekindle warmth.",
+          points: [
+            "Open up, communicate honestly, and listen to each other’s needs.",
+            "Collaborate to solve problems and share family responsibilities.",
+            "Parent together and create meaningful quality time for one another."
+          ],
+          accentColor: "var(--hdc-gold)",
+          badge: "Stage 03"
+        }
       ]
     }
   }

@@ -53,6 +53,33 @@
           <div class="intro-mission-box">
             <p>{{ t.pillars.introMission }}</p>
           </div>
+
+          <!-- Featured Infographic Banner with Lightbox -->
+          <div class="pillars-infographic-wrapper">
+            <div 
+              class="pillars-infographic-container" 
+              @click="showPillarsModal = true" 
+              role="button" 
+              tabindex="0" 
+              :title="lang === 'km' ? 'ចុចដើម្បីមើលរូបភាពពេញ' : 'Click to view full infographic'"
+            >
+              <img 
+                :src="pillarsBannerImg" 
+                :alt="lang === 'km' ? 'សសរស្តម្ភនៃសុខដុមរមនា HDC' : 'Three Main Pillars & Core Values HDC'" 
+                class="pillars-infographic-img"
+                loading="lazy"
+              />
+              <div class="pillars-zoom-overlay">
+                <div class="pillars-zoom-pill">
+                  <Sparkles size="15" />
+                  <span>{{ lang === 'km' ? 'ចុចដើម្បីមើលផ្ទាំងរូបភាពពេញ' : 'Click to View Full Infographic' }}</span>
+                </div>
+              </div>
+            </div>
+            <div class="pillars-infographic-caption">
+              <span>{{ lang === 'km' ? 'រូបភាពតំណាង៖ សសរស្តម្ភគ្រឹះ និងគោលដៅនៃសុខដុមរមនា HDC' : 'Infographic: Foundations & Core Pillars of HDC Harmony' }}</span>
+            </div>
+          </div>
         </section>
 
         <!-- 4. The 3 Grand Pillar Cards -->
@@ -210,10 +237,52 @@
     </main>
 
     <RightSidebar />
+
+    <!-- Infographic Lightbox Modal -->
+    <Teleport to="body">
+      <div 
+        v-if="showPillarsModal" 
+        class="pillars-modal-backdrop" 
+        @click.self="showPillarsModal = false"
+      >
+        <div class="pillars-modal-card">
+          <button 
+            type="button" 
+            class="pillars-modal-close" 
+            @click="showPillarsModal = false"
+            aria-label="Close"
+          >
+            <X size="20" />
+          </button>
+          <div class="pillars-modal-header">
+            <h4>{{ lang === 'km' ? 'សសរស្តម្ភនៃសុខដុមរមនា HDC' : 'Three Main Pillars & Harmony Foundations' }}</h4>
+            <span class="pillars-modal-sub">{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' : 'KouPrenGPret Harmony Development Center' }}</span>
+          </div>
+          <div class="pillars-modal-body">
+            <img 
+              :src="pillarsBannerImg" 
+              :alt="lang === 'km' ? 'ផ្ទាំងរូបភាព សសរស្តម្ភនៃសុខដុមរមនា' : 'HDC Pillars Infographic'"
+              class="pillars-modal-img" 
+            />
+          </div>
+          <div class="pillars-modal-footer">
+            <button 
+              type="button" 
+              class="pillars-modal-action-btn"
+              @click="showPillarsModal = false; openInquiryModal({ title: 'THREE CORE PILLARS OF A HARMONIOUS LIFE', type: 'pillars' })"
+            >
+              <Send size="14" />
+              <span>{{ lang === 'km' ? 'ទាក់ទងមកយើងខ្ញុំ' : 'Connect with HDC' }}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </Teleport>
   </div>
 </template>
 
 <script setup>
+import { ref } from 'vue';
 import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
@@ -226,10 +295,13 @@ import {
   UserCheck, 
   Send, 
   ArrowRight,
-  Quote
+  Quote,
+  X
 } from 'lucide-vue-next';
+import pillarsBannerImg from '../../assets/images/five-pillars-harmony.webp';
 
 const { t, lang, openInquiryModal } = useLanguage();
+const showPillarsModal = ref(false);
 
 const getPillarRoute = (id) => {
   if (id === 'couples') return '/pillars/priceless-couples';
@@ -386,6 +458,211 @@ const getPillarRoute = (id) => {
   line-height: 1.75;
   margin: 0;
   font-weight: 500;
+}
+
+/* Featured Infographic Banner */
+.pillars-infographic-wrapper {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pillars-infographic-container {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 26px rgba(0, 45, 92, 0.12);
+  border: 2px solid rgba(212, 175, 55, 0.4);
+  cursor: pointer;
+  background: #ffffff;
+  max-width: 780px;
+  width: 100%;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.pillars-infographic-container:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 34px rgba(0, 45, 92, 0.2);
+  border-color: #d4af37;
+}
+
+.pillars-infographic-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.pillars-zoom-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 25, 47, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  backdrop-filter: blur(2px);
+}
+
+.pillars-infographic-container:hover .pillars-zoom-overlay {
+  opacity: 1;
+}
+
+.pillars-zoom-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  color: var(--primary-blue);
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 9px 18px;
+  border-radius: 9999px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  transform: translateY(6px);
+  transition: transform 0.2s ease;
+}
+
+.pillars-infographic-container:hover .pillars-zoom-pill {
+  transform: translateY(0);
+}
+
+.pillars-infographic-caption {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: #64748b;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Modal Lightbox for Pillars Infographic */
+.pillars-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 18, 34, 0.82);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(4px);
+}
+
+.pillars-modal-card {
+  background: #ffffff;
+  border-radius: 16px;
+  max-width: 820px;
+  width: 100%;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  animation: pillarModalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes pillarModalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.pillars-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--primary-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: background 0.2s, transform 0.2s;
+}
+
+.pillars-modal-close:hover {
+  background: var(--accent-red);
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+
+.pillars-modal-header {
+  padding: 16px 20px;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: center;
+}
+
+.pillars-modal-header h4 {
+  font-family: var(--font-khmer-title);
+  font-size: 1.25rem;
+  color: var(--primary-blue);
+  margin-bottom: 2px;
+}
+
+.pillars-modal-sub {
+  font-size: 0.82rem;
+  color: #d4af37;
+  font-weight: 600;
+}
+
+.pillars-modal-body {
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  background: #0f172a;
+}
+
+.pillars-modal-img {
+  max-width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+}
+
+.pillars-modal-footer {
+  padding: 14px 20px;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: center;
+}
+
+.pillars-modal-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--primary-blue);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pillars-modal-action-btn:hover {
+  background: var(--accent-red);
+  transform: translateY(-1px);
 }
 
 /* 4. Grand Pillar Cards */
@@ -687,13 +964,13 @@ const getPillarRoute = (id) => {
 .synthesis-sub {
   font-size: 1rem;
   font-weight: 600;
-  color: #cbd5e1;
+  color: #cbd5e1 !important;
   margin: 0 0 10px 0;
   letter-spacing: 0.5px;
 }
 .synthesis-premise {
   font-size: 0.95rem;
-  color: #e2e8f0;
+  color: #e2e8f0 !important;
   line-height: 1.6;
   margin: 0;
 }
@@ -708,7 +985,7 @@ const getPillarRoute = (id) => {
 .dimension-card {
   background: rgba(255, 255, 255, 0.08);
   border-radius: 12px;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   padding: 18px 20px;
   backdrop-filter: blur(8px);
   transition: all var(--transition-fast);
@@ -726,21 +1003,21 @@ const getPillarRoute = (id) => {
 .dim-index {
   font-size: 1.1rem;
   font-weight: 800;
-  color: var(--accent-gold);
+  color: var(--accent-gold) !important;
 }
 .dim-icon {
-  color: #93c5fd;
+  color: #93c5fd !important;
 }
 .dim-name {
   font-family: var(--font-khmer-title);
   font-size: 1.05rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #ffffff !important;
   margin: 0 0 6px 0;
 }
 .dim-desc {
   font-size: 0.88rem;
-  color: #e2e8f0;
+  color: #e2e8f0 !important;
   line-height: 1.55;
   margin: 0;
 }
@@ -750,13 +1027,13 @@ const getPillarRoute = (id) => {
   background: rgba(255, 255, 255, 0.06);
   border-radius: 10px;
   padding: 16px 20px;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   margin-bottom: 22px;
   text-align: center;
 }
 .synthesis-mission p {
   font-size: 0.95rem;
-  color: #f1f5f9;
+  color: #f1f5f9 !important;
   line-height: 1.7;
   margin: 0;
   font-weight: 500;
@@ -776,14 +1053,30 @@ const getPillarRoute = (id) => {
   background: rgba(255, 255, 255, 0.1);
   padding: 10px 12px;
   border-radius: 8px;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.15);
   font-size: 0.84rem;
-  color: #ffffff;
+  color: #ffffff !important;
   font-weight: 600;
 }
+.callout-pill span {
+  color: #ffffff !important;
+}
 .callout-icon {
-  color: var(--accent-gold);
+  color: var(--accent-gold) !important;
   flex-shrink: 0;
+}
+
+/* Force high contrast text inside dark synthesis banner */
+.synthesis-grand-banner p,
+.synthesis-grand-banner span:not(.dim-index):not(.dim-icon):not(.callout-icon):not(.slogan-lead):not(.synthesis-badge) {
+  color: #ffffff !important;
+}
+.synthesis-grand-banner .dim-desc,
+.synthesis-grand-banner .synthesis-premise {
+  color: #f1f5f9 !important;
+}
+.synthesis-grand-banner .synthesis-sub {
+  color: #cbd5e1 !important;
 }
 
 /* Synthesis Footer */

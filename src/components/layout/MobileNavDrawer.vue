@@ -222,6 +222,9 @@
                 </button>
                 <transition name="accordion">
                   <div v-show="isSectionOpen('pillars')" class="nav-group-items">
+                    <router-link to="/pillars" class="acc-sub-link" exact @click="onNavClick">
+                      <span>{{ lang === 'km' ? 'ទិដ្ឋភាពទូទៅនៃសសរស្ដម្ភទាំង ៣' : 'Overview of 3 Main Pillars' }}</span>
+                    </router-link>
                     <router-link to="/pillars/priceless-couples" class="acc-sub-link" @click="onNavClick">
                       <span>{{ lang === 'km' ? 'គូជីវិត' : 'Couple' }}</span>
                     </router-link>
