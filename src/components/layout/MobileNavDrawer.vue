@@ -1009,7 +1009,7 @@ const matchesSection = (section) => {
   const q = searchFilter.value.toLowerCase().trim();
   const sectionKeywords = {
     overview: 'overview ទិដ្ឋភាពទូទៅ អំពី ប្រធាន គោលបំណង vmg គុណតម្លៃ ប្រវត្តិ ទីតាំង រចនាសម្ព័ន្ធ why hdc president purpose mission values history structure biography ជីវប្រវត្តិ និមិត្តសញ្ញា logo csr',
-    pillars: 'pillars សរសរស្ដម្ភ គូជីវិត priceless couples អាជីព great careers គ្រួសារ wonderful families',
+    pillars: 'pillars សសរស្ដម្ភ គូជីវិត priceless couples អាជីព great careers គ្រួសារ wonderful families',
     services: 'services revenue សេវាកម្ម សសរស្តម្ភសេវាកម្មសំខាន់ៗទាំង ៥ coaching counselling ប្រឹក្សា recruitment capacity building matchmaking ផ្គូផ្គង networking events បណ្តាញ',
     recognition: 'recognition ទទួលស្គាល់ national international កិច្ចសហការ ជាតិ អន្តរជាតិ collaboration',
     facilities: 'facilities ហេដ្ឋារចនាសម្ព័ន្ធ កោះស្លាកែត koh slaket pool gym swimming restaurant សាលប្រជុំ meeting cafe ស្ទូឌីយោ shore lotus pond komping pouy bokleak cc mart malisrout ម្លិះរួត recording studio twin columns ផ្ទះឈើ wellness',

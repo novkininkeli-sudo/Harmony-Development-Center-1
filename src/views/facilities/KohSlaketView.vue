@@ -71,6 +71,52 @@
           </div>
         </section>
 
+        <!-- 3.5 Featured Facebook Video Section -->
+        <section class="section-block video-feature-section">
+          <div class="video-section-header">
+            <div class="video-header-left">
+              <div class="video-icon-wrap">
+                <Film size="18" class="gold-ico" />
+              </div>
+              <div>
+                <h3 class="video-section-heading">
+                  {{ lang === 'km' ? 'វីដេអូណែនាំពី កោះស្លាកែត ស្ទូឌីយោ' : 'Featured Video: Discover Koh Slaket Studios' }}
+                </h3>
+                <span class="video-sub-desc">
+                  {{ lang === 'km' 
+                    ? 'ទស្សនាទិដ្ឋភាពជាក់ស្តែង វប្បធម៌ ធម្មជាតិ និងម្ហូបអាហារសម្បូរបែប' 
+                    : 'Experience the culture, lush nature, and diverse culinary offerings' }}
+                </span>
+              </div>
+            </div>
+
+            <a 
+              href="https://www.facebook.com/share/v/14vojAuHAkD/" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="fb-watch-btn"
+            >
+              <Play size="13" />
+              <span>{{ lang === 'km' ? 'មើលនៅលើ Facebook' : 'Watch on Facebook' }}</span>
+              <ExternalLink size="13" />
+            </a>
+          </div>
+
+          <div class="video-player-wrapper">
+            <iframe 
+              src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FKohSlaketStudios%2Fvideos%2F1855042635513670%2F&show_text=false&t=0" 
+              class="fb-video-iframe"
+              scrolling="no" 
+              frameborder="0" 
+              allowfullscreen="true" 
+              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+              loading="lazy"
+              title="Koh Slaket Studios Video"
+            ></iframe>
+          </div>
+
+        </section>
+
         <!-- 4. Discover Flavour & Identity Section -->
         <section class="section-block flavour-identity-block">
           <div class="section-title-wrap">
@@ -474,7 +520,10 @@ import {
   Phone,
   Mail,
   Globe,
-  Send
+  Send,
+  Film,
+  ExternalLink,
+  Play
 } from 'lucide-vue-next';
 
 import imgDJI0048 from '../../assets/images/korsala/DJI_0048.webp';
@@ -1112,4 +1161,108 @@ onUnmounted(() => {
     grid-template-columns: 1fr;
   }
 }
+
+/* Video Feature Section */
+.video-feature-section {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  padding: 22px 24px;
+  box-shadow: 0 4px 16px rgba(0, 45, 92, 0.04);
+  margin-bottom: 28px;
+}
+
+.video-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.video-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.video-icon-wrap {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #fff8e7;
+  border: 1px solid #f0d58a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.gold-ico {
+  color: var(--accent-gold, #c89d34);
+}
+
+.video-section-heading {
+  font-family: var(--font-khmer-title);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  margin: 0 0 2px 0;
+  line-height: 1.35;
+}
+
+.video-sub-desc {
+  font-size: 0.82rem;
+  color: #64748b;
+  display: block;
+}
+
+.fb-watch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #1877f2;
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  box-shadow: 0 2px 8px rgba(24, 119, 242, 0.25);
+}
+
+.fb-watch-btn:hover {
+  background: #166fe5;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(24, 119, 242, 0.35);
+  color: #ffffff;
+}
+
+.video-player-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  background: #0f172a;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  border: 1px solid #e2e8f0;
+}
+
+.fb-video-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+
 </style>

@@ -24,6 +24,49 @@
 
         <!-- 3. Intro Philosophy Hero Box -->
         <section class="intro-hero-box">
+          <!-- Featured Infographic Banner with Lightbox -->
+          <div class="pillars-infographic-wrapper">
+            <h2 class="pillars-infographic-title">
+              {{ lang === 'km' ? 'គម្រូគ្រឹះ និងសសរស្តម្ភទាំង៥ សម្រាប់ការកសាងភាពសុខដុមរមនាគ្រួសារ' : 'The Foundational Models and 5 Pillars for Building Family Harmony' }}
+            </h2>
+
+            <!-- 5 Core Pillars List / Badges above image -->
+            <div class="five-pillars-pills-list">
+              <div 
+                v-for="item in fivePillarsItems" 
+                :key="item.num" 
+                class="five-pillar-pill-item"
+                :class="`accent-${item.accent}`"
+              >
+                <span class="five-pillar-pill-num">{{ item.num }}</span>
+                <span class="five-pillar-pill-text">{{ item.label }}</span>
+              </div>
+            </div>
+
+            <div 
+              class="pillars-infographic-container" 
+              @click="showPillarsModal = true" 
+              role="button" 
+              tabindex="0" 
+              :title="lang === 'km' ? 'ចុចដើម្បីមើលរូបភាពពេញ' : 'Click to view full infographic'"
+            >
+              <img 
+                :src="currentPillarsBanner" 
+                :alt="lang === 'km' ? 'គម្រូគ្រឹះ និងសសរស្តម្ភទាំង៥ សម្រាប់ការកសាងភាពសុខដុមរមនាគ្រួសារ' : 'The Foundational Models and 5 Pillars for Building Family Harmony'" 
+                class="pillars-infographic-img"
+                loading="lazy"
+              />
+              <div class="pillars-zoom-overlay">
+                <div class="pillars-zoom-pill">
+                  <Sparkles size="15" />
+                  <span>{{ lang === 'km' ? 'ចុចដើម្បីមើលផ្ទាំងរូបភាពពេញ' : 'Click to View Full Infographic' }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="intro-section-divider"></div>
+
           <h2 class="intro-heading">{{ t.pillars.introHeading }}</h2>
           <p class="intro-subtext">{{ t.pillars.introText1 }}</p>
 
@@ -52,33 +95,6 @@
           <!-- Mission Narrative -->
           <div class="intro-mission-box">
             <p>{{ t.pillars.introMission }}</p>
-          </div>
-
-          <!-- Featured Infographic Banner with Lightbox -->
-          <div class="pillars-infographic-wrapper">
-            <div 
-              class="pillars-infographic-container" 
-              @click="showPillarsModal = true" 
-              role="button" 
-              tabindex="0" 
-              :title="lang === 'km' ? 'ចុចដើម្បីមើលរូបភាពពេញ' : 'Click to view full infographic'"
-            >
-              <img 
-                :src="currentPillarsBanner" 
-                :alt="lang === 'km' ? 'សសរស្តម្ភនៃសុខដុមរមនា HDC' : 'Three Main Pillars & Core Values HDC'" 
-                class="pillars-infographic-img"
-                loading="lazy"
-              />
-              <div class="pillars-zoom-overlay">
-                <div class="pillars-zoom-pill">
-                  <Sparkles size="15" />
-                  <span>{{ lang === 'km' ? 'ចុចដើម្បីមើលផ្ទាំងរូបភាពពេញ' : 'Click to View Full Infographic' }}</span>
-                </div>
-              </div>
-            </div>
-            <div class="pillars-infographic-caption">
-              <span>{{ lang === 'km' ? 'រូបភាពតំណាង៖ សសរស្តម្ភគ្រឹះ និងគោលដៅនៃសុខដុមរមនា HDC' : 'Infographic: Foundations & Core Pillars of HDC Harmony' }}</span>
-            </div>
           </div>
         </section>
 
@@ -255,13 +271,13 @@
             <X size="20" />
           </button>
           <div class="pillars-modal-header">
-            <h4>{{ lang === 'km' ? 'សសរស្តម្ភនៃសុខដុមរមនា HDC' : 'Three Main Pillars & Harmony Foundations' }}</h4>
+            <h4>{{ lang === 'km' ? 'គម្រូគ្រឹះ និងសសរស្តម្ភទាំង៥ សម្រាប់ការកសាងភាពសុខដុមរមនាគ្រួសារ' : 'The Foundational Models and 5 Pillars for Building Family Harmony' }}</h4>
             <span class="pillars-modal-sub">{{ lang === 'km' ? 'គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' : 'KouPrenGPret Harmony Development Center' }}</span>
           </div>
           <div class="pillars-modal-body">
             <img 
               :src="currentPillarsBanner" 
-              :alt="lang === 'km' ? 'ផ្ទាំងរូបភាព សសរស្តម្ភនៃសុខដុមរមនា' : 'HDC Pillars Infographic'"
+              :alt="lang === 'km' ? 'គម្រូគ្រឹះ និងសសរស្តម្ភទាំង៥ សម្រាប់ការកសាងភាពសុខដុមរមនាគ្រួសារ' : 'The Foundational Models and 5 Pillars for Building Family Harmony'"
               class="pillars-modal-img" 
             />
           </div>
@@ -304,6 +320,22 @@ import pillarsBannerImgEn from '../../assets/images/five-pillars-harmony-en.webp
 const { t, lang, openInquiryModal } = useLanguage();
 const showPillarsModal = ref(false);
 const currentPillarsBanner = computed(() => lang.value === 'km' ? pillarsBannerImgKm : pillarsBannerImgEn);
+
+const fivePillarsItems = computed(() => {
+  return lang.value === 'km' ? [
+    { num: '១', label: 'ចក្ខុវិស័យ និងគោលដៅ', accent: 'p1' },
+    { num: '២', label: 'ចំណេះដឹង និងជំនាញ', accent: 'p2' },
+    { num: '៣', label: 'វិន័យ និងសុចរិតភាព', accent: 'p3' },
+    { num: '៤', label: 'ការប្រាស្រ័យទាក់ទង និងការដោះស្រាយជម្លោះ', accent: 'p4' },
+    { num: '៥', label: 'សុខុមាលភាព និងសុខដុមរមនា', accent: 'p5' }
+  ] : [
+    { num: '1', label: 'Vision and Goals', accent: 'p1' },
+    { num: '2', label: 'Knowledge and Skills', accent: 'p2' },
+    { num: '3', label: 'Discipline and Integrity', accent: 'p3' },
+    { num: '4', label: 'Communication and Conflict Resolution', accent: 'p4' },
+    { num: '5', label: 'Well-being and Harmony', accent: 'p5' }
+  ];
+});
 
 const getPillarRoute = (id) => {
   if (id === 'couples') return '/pillars/priceless-couples';
@@ -462,12 +494,129 @@ const getPillarRoute = (id) => {
   font-weight: 500;
 }
 
+/* Intro Section Divider */
+.intro-section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.45) 50%, transparent 100%);
+  margin: 26px 0 22px;
+}
+
 /* Featured Infographic Banner */
 .pillars-infographic-wrapper {
-  margin-top: 22px;
+  margin-top: 4px;
+  margin-bottom: 6px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 100%;
+}
+
+.pillars-infographic-title {
+  font-family: var(--font-khmer-title);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--primary-blue);
+  text-align: center;
+  margin: 0 0 14px 0;
+  line-height: 1.5;
+  letter-spacing: 0.2px;
+}
+
+/* 5 Pillars Badges / List above image */
+.five-pillars-pills-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px 12px;
+  max-width: 780px;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.five-pillar-pill-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 9999px;
+  padding: 6px 15px 6px 7px;
+  box-shadow: 0 3px 10px rgba(0, 45, 92, 0.08);
+  transition: all 0.22s ease;
+  border: 1px solid transparent;
+}
+
+.five-pillar-pill-item:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 6px 18px rgba(0, 45, 92, 0.16);
+}
+
+.five-pillar-pill-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  font-family: var(--font-khmer-title);
+  flex-shrink: 0;
+  background: #ffffff;
+}
+
+.five-pillar-pill-text {
+  font-family: var(--font-khmer-title);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.35;
+}
+
+/* Official HDC Brand Logo Palette Fills (Crimson, Navy, Green) */
+.five-pillar-pill-item.accent-p1 {
+  background: linear-gradient(135deg, #991c37 0%, var(--hdc-crimson, #81182F) 100%);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 3px 10px rgba(129, 24, 47, 0.25);
+}
+.five-pillar-pill-item.accent-p1 .five-pillar-pill-num {
+  color: var(--hdc-crimson, #81182F);
+}
+
+.five-pillar-pill-item.accent-p2 {
+  background: linear-gradient(135deg, #1f3661 0%, var(--hdc-navy, #162646) 100%);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 3px 10px rgba(22, 38, 70, 0.25);
+}
+.five-pillar-pill-item.accent-p2 .five-pillar-pill-num {
+  color: var(--hdc-navy, #162646);
+}
+
+.five-pillar-pill-item.accent-p3 {
+  background: linear-gradient(135deg, #176b43 0%, var(--hdc-green, #125535) 100%);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 3px 10px rgba(18, 85, 53, 0.25);
+}
+.five-pillar-pill-item.accent-p3 .five-pillar-pill-num {
+  color: var(--hdc-green, #125535);
+}
+
+.five-pillar-pill-item.accent-p4 {
+  background: linear-gradient(135deg, #1f3661 0%, var(--hdc-navy, #162646) 100%);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 3px 10px rgba(22, 38, 70, 0.25);
+}
+.five-pillar-pill-item.accent-p4 .five-pillar-pill-num {
+  color: var(--hdc-navy, #162646);
+}
+
+.five-pillar-pill-item.accent-p5 {
+  background: linear-gradient(135deg, #991c37 0%, var(--hdc-crimson, #81182F) 100%);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 3px 10px rgba(129, 24, 47, 0.25);
+}
+.five-pillar-pill-item.accent-p5 .five-pillar-pill-num {
+  color: var(--hdc-crimson, #81182F);
 }
 
 .pillars-infographic-container {

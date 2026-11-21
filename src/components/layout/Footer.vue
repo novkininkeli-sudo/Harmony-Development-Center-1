@@ -161,7 +161,7 @@
             <h4>{{ t.footer.quickLinks }}</h4>
             <ul class="footer-links">
               <li><router-link to="/overview">A. {{ lang === 'km' ? 'ទិដ្ឋភាពទូទៅ' : 'Overview' }}</router-link></li>
-              <li><router-link to="/pillars">B. {{ lang === 'km' ? 'សរសរស្ដម្ភទាំង ៣' : '3 Main Pillars' }}</router-link></li>
+              <li><router-link to="/pillars">B. {{ lang === 'km' ? 'សសរស្ដម្ភទាំង ៣' : '3 Main Pillars' }}</router-link></li>
               <li><router-link to="/services">C. {{ lang === 'km' ? 'សសរស្តម្ភសេវាកម្មសំខាន់ៗទាំង ៥' : '5 Core Service Areas' }}</router-link></li>
               <li><router-link to="/recognition">D. {{ lang === 'km' ? 'ការទទួលស្គាល់ និងកិច្ចសហប្រតិបត្តិការ' : 'Recognition and Collaboration' }}</router-link></li>
               <li><router-link to="/facilities">E. {{ lang === 'km' ? 'ហេដ្ឋារចនាសម្ព័ន្ធ' : 'Facilities' }}</router-link></li>
