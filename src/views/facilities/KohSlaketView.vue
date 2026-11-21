@@ -113,6 +113,24 @@
               loading="lazy"
               title="Koh Slaket Studios Video"
             ></iframe>
+
+            <!-- Direct Tap / Play Overlay for Mobile & Fallback -->
+            <a 
+              href="https://www.facebook.com/share/v/14vojAuHAkD/" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="video-play-tap-overlay"
+              :aria-label="lang === 'km' ? 'ចុចដើម្បីទស្សនាវីដេអូនៅលើ Facebook' : 'Tap to watch video on Facebook'"
+            >
+              <div class="play-action-badge">
+                <div class="play-icon-circle">
+                  <Play size="26" class="play-icon-svg" />
+                </div>
+                <span class="play-action-text">
+                  {{ lang === 'km' ? 'ចុចដើម្បីទស្សនាវីដេអូ' : 'Tap to Watch Video' }}
+                </span>
+              </div>
+            </a>
           </div>
 
         </section>
@@ -1262,6 +1280,83 @@ onUnmounted(() => {
   width: 100%;
   height: 100%;
   border: none;
+}
+
+.video-play-tap-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background: rgba(15, 23, 42, 0.2);
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.25s ease;
+}
+
+.video-play-tap-overlay:hover {
+  background: rgba(15, 23, 42, 0.35);
+}
+
+.play-action-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(8px);
+  padding: 14px 22px;
+  border-radius: 50px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  transform: scale(1);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.video-play-tap-overlay:hover .play-action-badge,
+.video-play-tap-overlay:active .play-action-badge {
+  transform: scale(1.06);
+  background: rgba(129, 24, 47, 0.95);
+  border-color: #BD9350;
+}
+
+.play-icon-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #1877F2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(24, 119, 242, 0.5);
+  padding-left: 3px;
+}
+
+.play-action-text {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .play-action-badge {
+    padding: 10px 18px;
+    gap: 8px;
+  }
+  .play-icon-circle {
+    width: 44px;
+    height: 44px;
+  }
+  .play-action-text {
+    font-size: 0.84rem;
+  }
 }
 
 
