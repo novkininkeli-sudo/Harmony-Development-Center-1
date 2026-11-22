@@ -254,6 +254,17 @@ export const eventsData = {
     "mainEvents": [
       {
         "id": 1,
+        "title": "ការចូលរួមក្នុងព្រឹត្តិការណ៍ Francophonie នៅកម្ពុជា",
+        "subtitle": "បង្ហាញពីភាពសម្បូរបែបនៃប្រពៃណី វប្បធម៌ អរិយធម៌ អត្តសញ្ញាណជាតិខ្មែរ និងម្ហូបអាហារខ្មែរ",
+        "date": "ថ្ងៃទី ១៧ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦",
+        "time": "១៧ វិច្ឆិកា ២០២៦",
+        "location": "រាជធានីភ្នំពេញ ព្រះរាជាណាចក្រកម្ពុជា",
+        "tag": "Francophonie",
+        "image": "/images/events/francophonie-17-nov-2026.webp",
+        "desc": "លោកស្រី ឌុច លីនដា អគ្គលេខា និងជាអ្នកនាំពាក្យ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា បានអញ្ជើញចូលរួមទាំងក្នុងពិធីបើក និងពិធីបិទព្រឹត្តិការណ៍ Francophonie ក្នុងនាមជាតំណាងលោកស្រី ច័ន្ទ ដាវី សហស្ថាបនិក និងអគ្គនាយិកា គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា។\n\nព្រឹត្តិការណ៍ Francophonie នេះ គឺជាព្រឹត្តិការណ៍ដ៏មានសារៈសំខាន់ជាប្រវត្តិសាស្ត្រមួយសម្រាប់កម្ពុជា ក្នុងនាមជាប្រទេសម្ចាស់ផ្ទះ ដែលបានទទួលស្វាគមន៍បណ្តាប្រទេសនិយាយភាសាបារាំងជាច្រើនមកចូលរួម។ ក្នុងឱកាសដ៏វិសេសវិសាលនេះ កម្ពុជាបានបង្ហាញជូនភ្ញៀវជាតិ និងអន្តរជាតិនូវភាពសម្បូរបែបនៃប្រពៃណី វប្បធម៌ អរិយធម៌ និងអត្តសញ្ញាណជាតិខ្មែរ ព្រមទាំងសក្តានុពលនៃការរួមរស់ និងកិច្ចសហប្រតិបត្តិការជាមួយសហគមន៍អន្តរជាតិ។\n\nជាមួយគ្នានេះ កោះស្លាកែតស្ទូឌីយោ ក៏បានចូលរួមចំណែកក្នុងការផ្សព្វផ្សាយអត្តសញ្ញាណម្ហូបអាហារខ្មែរ ដោយបាននាំយកមុខម្ហូបខ្មែរជាច្រើនមុខ រួមមាននំបញ្ចុកដ៏មានឱជារសឈ្ងុយឆ្ងាញ់ ទៅដាក់តាំងបង្ហាញ និងដាក់លក់ជូនភ្ញៀវជាតិ និងអន្តរជាតិ ដែលជាឱកាសមួយក្នុងការបង្ហាញពីរសជាតិ និងវប្បធម៌ម្ហូបអាហារខ្មែរទៅកាន់ភ្ញៀវមកពីបណ្តាប្រទេសនានា។\n\nលើសពីនេះ ព្រឹត្តិការណ៍នេះក៏បានក្លាយជាវេទិកាដ៏មានតម្លៃសម្រាប់ការផ្លាស់ប្តូរបទពិសោធន៍ ចំណេះដឹង និងទស្សនៈរវាងប្រទេសនានា ការពង្រឹងចំណងមិត្តភាព ការយោគយល់គ្នាទៅវិញទៅមក និងការពង្រីកកិច្ចសហប្រតិបត្តិការអន្តរជាតិ។\n\nគូព្រេងព្រឹទ្ធ\nសុខដុមរមនាក្នុងជីវិត"
+      },
+      {
+        "id": 2,
         "title": "ការចូលរួមក្នុងព្រឹត្តិការណ៍ FrancoTech 2026",
         "subtitle": "ការស្វែងយល់ពីបច្ចេកវិទ្យា នវានុវត្តន៍ និងពង្រីកបណ្តាញកិច្ចសហប្រតិបត្តិការ",
         "date": "ថ្ងៃទី ១៦ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦",
@@ -261,7 +272,7 @@ export const eventsData = {
         "location": "មជ្ឈមណ្ឌលពិព័រណ៍ និងសន្និបាតកោះពេជ្រ រាជធានីភ្នំពេញ",
         "tag": "ពិព័រណ៍បច្ចេកវិទ្យា",
         "image": "/images/events/francotech-16-nov-2026.webp",
-        "desc": "នាថ្ងៃទី១៦ ខែវិច្ឆិកា ឆ្នាំ២០២៦ សមាជិកក្រុមប្រឹក្សាភិបាល និងសមាជិកគូព្រេងព្រឹទ្ធជាច្រើនរូប បានអញ្ជើញចូលរួមក្នុងព្រឹត្តិការណ៍ FrancoTech 2026 ដែលប្រារព្ធឡើងនៅមជ្ឈមណ្ឌលពិព័រណ៍ និងសន្និបាតកោះពេជ្រ រាជធានីភ្នំពេញ។\n\nការចូលរួមនេះ គឺជាឱកាសដ៏មានតម្លៃក្នុងការស្វែងយល់ពីបច្ចេកវិទ្យា នវានុវត្តន៍ និងនិន្នាការអភិវឌ្ឍថ្មីៗ ព្រមទាំងបង្កើតទំនាក់ទំនង និងពង្រីកបណ្តាញកិច្ចសហប្រតិបត្តិការជាមួយស្ថាប័ន អង្គភាព និងដៃគូពាក់ព័ន្ធ។\n\nគូព្រេងព្រឹទ្ធ បន្តប្តេជ្ញាចិត្តលើកកម្ពស់ការសិក្សាស្វែងយល់ ការតភ្ជាប់ និងការអភិវឌ្ឍសមត្ថភាព ដើម្បីរួមចំណែកកសាងសុខដុមរមនាក្នុងជីវិត និងសង្គម។\n\nសុខដុមរមនាក្នុងជីវិត\nHarmony in Life."
+        "desc": "នាថ្ងៃទី១៦ ខែវិច្ឆិកា ឆ្នាំ២០២៦ លោកស្រី ឌុច លីនដា អគ្គលេខាធិការ និងជាអ្នកនាំពាក្យ គូព្រេងព្រឹទ្ធមជ្ឈមណ្ឌលសុខដុមរមនា តំណាងលោកស្រី ច័ន្ទ ដាវី អគ្គនាយិកា បានដឹកនាំសមាជិកក្រុមប្រឹក្សាភិបាល និងសមាជិកគូព្រេងព្រឹទ្ធជាច្រើនរូប ចូលរួមក្នុងព្រឹត្តិការណ៍ FrancoTech 2026 ដែលប្រារព្ធឡើងនៅមជ្ឈមណ្ឌលពិព័រណ៍ និងសន្និបាតកោះពេជ្រ រាជធានីភ្នំពេញ។\n\nការចូលរួមនេះ គឺជាឱកាសដ៏មានតម្លៃក្នុងការស្វែងយល់ពីបច្ចេកវិទ្យា នវានុវត្តន៍ និងនិន្នាការអភិវឌ្ឍថ្មីៗ ព្រមទាំងបង្កើតទំនាក់ទំនង និងពង្រីកបណ្តាញកិច្ចសហប្រតិបត្តិការជាមួយស្ថាប័ន អង្គភាព និងដៃគូពាក់ព័ន្ធ។\n\nគូព្រេងព្រឹទ្ធ បន្តប្តេជ្ញាចិត្តលើកកម្ពស់ការសិក្សាស្វែងយល់ ការតភ្ជាប់ និងការអភិវឌ្ឍសមត្ថភាព ដើម្បីរួមចំណែកកសាងសុខដុមរមនាក្នុងជីវិត និងសង្គម។\n\nសុខដុមរមនាក្នុងជីវិត\nHarmony in Life."
       },
       {
         "id": 2,
@@ -375,6 +386,17 @@ export const eventsData = {
     "mainEvents": [
       {
         "id": 1,
+        "title": "Participation in the Francophonie Event in Cambodia",
+        "subtitle": "Showcasing Cambodia's Rich Cultural Heritage, Traditions, and Culinary Identity",
+        "date": "November 17, 2026",
+        "time": "November 17, 2026",
+        "location": "Phnom Penh, Kingdom of Cambodia",
+        "tag": "Francophonie",
+        "image": "/images/events/francophonie-17-nov-2026.webp",
+        "desc": "Mrs. Duch Linda, Secretary General and Spokesperson of KouPrenGPret – Harmony Development Center, attended both the Opening and Closing Ceremonies of the Francophonie event, representing Mrs. Chan Davy, Co-Founder and President of KouPrenGPret – Harmony Development Center.\n\nThe Francophonie event marked a historically significant occasion for Cambodia as the host country, welcoming numerous French-speaking nations to participate. This distinguished event provided Cambodia with a valuable opportunity to showcase its rich traditions, culture, civilization, and national identity to both local and international guests, while highlighting the country's potential for peaceful coexistence and international cooperation.\n\nIn addition, Koh Slaket Studios contributed to promoting Cambodia's culinary heritage by presenting and offering a variety of traditional Khmer dishes, including the delicious and distinctive Cambodian rice noodle dish, Nom Banh Chok, to local and international guests. This participation provided an opportunity to share the authentic flavors of Cambodian cuisine and introduce the richness of Khmer culinary culture to visitors from different countries.\n\nFurthermore, the event served as a valuable platform for countries to exchange experiences, knowledge, and perspectives, while strengthening friendship, mutual understanding, and international cooperation.\n\nKouPrenGPret\nHarmony in Life"
+      },
+      {
+        "id": 2,
         "title": "Participation in FrancoTech 2026",
         "subtitle": "Exploring Technology Innovations and Expanding Strategic Partnerships",
         "date": "November 16, 2026",

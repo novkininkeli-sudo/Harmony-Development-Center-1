@@ -23,9 +23,9 @@
             :class="{ active: currentEventId === ev.id }"
             @click="switchEvent(ev.id)"
           >
-            <component :is="ev.id === '16-nov-2026' || ev.id === '15-nov-2026' || ev.id === '14-nov-2026' || ev.id === '12-nov-2026' || ev.id === '07-nov-2026' ? Sparkles : Calendar" size="14" class="tab-ico" />
+            <component :is="ev.id === '17-nov-2026' || ev.id === '16-nov-2026' || ev.id === '15-nov-2026' || ev.id === '14-nov-2026' || ev.id === '12-nov-2026' || ev.id === '07-nov-2026' ? Sparkles : Calendar" size="14" class="tab-ico" />
             <span class="tab-date">{{ ev.tabLabel }}</span>
-            <span class="tab-badge-pill" :class="{ 'badge-today': ev.id === '16-nov-2026' }">{{ ev.tabBadge }}</span>
+            <span class="tab-badge-pill" :class="{ 'badge-today': ev.id === '17-nov-2026' || ev.id === '16-nov-2026' }">{{ ev.tabBadge }}</span>
             <span class="tab-photo-count">({{ ev.photos.length }})</span>
           </button>
         </div>
@@ -202,7 +202,7 @@ import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
-import { getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos } from '../../assets/images/main events/index.js';
+import { getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos } from '../../assets/images/main events/index.js';
 import { 
   Calendar, 
   MapPin, 
@@ -217,10 +217,11 @@ import {
 
 const { t, lang } = useLanguage();
 
-// Current active event selection (defaults to Latest Event: 16-nov-2026)
-const currentEventId = ref('16-nov-2026');
+// Current active event selection (defaults to Latest Event: 17-nov-2026)
+const currentEventId = ref('17-nov-2026');
 
 // Load photos from assets
+const nov17RawUrls = getNov17EventPhotos();
 const nov16RawUrls = getNov16EventPhotos();
 const nov15RawUrls = getNov15EventPhotos();
 const nov14RawUrls = getNov14EventPhotos();
@@ -231,15 +232,36 @@ const nov01RawUrls = getMainEventPhotos();
 
 const eventsList = computed(() => [
   {
-    id: '16-nov-2026',
-    dateLabel: lang.value === 'km' ? '១៦ វិច្ឆិកា ២០២៦ (ថ្មី)' : '16 November 2026 (Latest)',
-    tabLabel: lang.value === 'km' ? '១៦ វិច្ឆិកា ២០២៦' : '16 Nov 2026',
+    id: '17-nov-2026',
+    dateLabel: lang.value === 'km' ? '១៧ វិច្ឆិកា ២០២៦ (ថ្មី)' : '17 November 2026 (Latest)',
+    tabLabel: lang.value === 'km' ? '១៧ វិច្ឆិកា ២០២៦' : '17 Nov 2026',
     tabBadge: lang.value === 'km' ? 'ថ្មី' : 'Latest',
+    title: lang.value === 'km'
+      ? 'ការចូលរួមក្នុងព្រឹត្តិការណ៍ Francophonie នៅកម្ពុជា'
+      : 'Participation in the Francophonie Event in Cambodia',
+    desc: lang.value === 'km'
+      ? `លោកស្រី ឌុច លីនដា អគ្គលេខា និងជាអ្នកនាំពាក្យ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា បានអញ្ជើញចូលរួមទាំងក្នុងពិធីបើក និងពិធីបិទព្រឹត្តិការណ៍ Francophonie ក្នុងនាមជាតំណាងលោកស្រី ច័ន្ទ ដាវី សហស្ថាបនិក និងអគ្គនាយិកា គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា។\n\nព្រឹត្តិការណ៍ Francophonie នេះ គឺជាព្រឹត្តិការណ៍ដ៏មានសារៈសំខាន់ជាប្រវត្តិសាស្ត្រមួយសម្រាប់កម្ពុជា ក្នុងនាមជាប្រទេសម្ចាស់ផ្ទះ ដែលបានទទួលស្វាគមន៍បណ្តាប្រទេសនិយាយភាសាបារាំងជាច្រើនមកចូលរួម។ ក្នុងឱកាសដ៏វិសេសវិសាលនេះ កម្ពុជាបានបង្ហាញជូនភ្ញៀវជាតិ និងអន្តរជាតិនូវភាពសម្បូរបែបនៃប្រពៃណី វប្បធម៌ អរិយធម៌ និងអត្តសញ្ញាណជាតិខ្មែរ ព្រមទាំងសក្តានុពលនៃការរួមរស់ និងកិច្ចសហប្រតិបត្តិការជាមួយសហគមន៍អន្តរជាតិ។\n\nជាមួយគ្នានេះ កោះស្លាកែតស្ទូឌីយោ ក៏បានចូលរួមចំណែកក្នុងការផ្សព្វផ្សាយអត្តសញ្ញាណម្ហូបអាហារខ្មែរ ដោយបាននាំយកមុខម្ហូបខ្មែរជាច្រើនមុខ រួមមាននំបញ្ចុកដ៏មានឱជារសឈ្ងុយឆ្ងាញ់ ទៅដាក់តាំងបង្ហាញ និងដាក់លក់ជូនភ្ញៀវជាតិ និងអន្តរជាតិ ដែលជាឱកាសមួយក្នុងការបង្ហាញពីរសជាតិ និងវប្បធម៌ម្ហូបអាហារខ្មែរទៅកាន់ភ្ញៀវមកពីបណ្តាប្រទេសនានា។\n\nលើសពីនេះ ព្រឹត្តិការណ៍នេះក៏បានក្លាយជាវេទិកាដ៏មានតម្លៃសម្រាប់ការផ្លាស់ប្តូរបទពិសោធន៍ ចំណេះដឹង និងទស្សនៈរវាងប្រទេសនានា ការពង្រឹងចំណងមិត្តភាព ការយោគយល់គ្នាទៅវិញទៅមក និងការពង្រីកកិច្ចសហប្រតិបត្តិការអន្តរជាតិ។\n\nគូព្រេងព្រឹទ្ធ\nសុខដុមរមនាក្នុងជីវិត`
+      : `Mrs. Duch Linda, Secretary General and Spokesperson of KouPrenGPret – Harmony Development Center, attended both the Opening and Closing Ceremonies of the Francophonie event, representing Mrs. Chan Davy, Co-Founder and President of KouPrenGPret – Harmony Development Center.\n\nThe Francophonie event marked a historically significant occasion for Cambodia as the host country, welcoming numerous French-speaking nations to participate. This distinguished event provided Cambodia with a valuable opportunity to showcase its rich traditions, culture, civilization, and national identity to both local and international guests, while highlighting the country's potential for peaceful coexistence and international cooperation.\n\nIn addition, Koh Slaket Studios contributed to promoting Cambodia's culinary heritage by presenting and offering a variety of traditional Khmer dishes, including the delicious and distinctive Cambodian rice noodle dish, Nom Banh Chok, to local and international guests. This participation provided an opportunity to share the authentic flavors of Cambodian cuisine and introduce the richness of Khmer culinary culture to visitors from different countries.\n\nFurthermore, the event served as a valuable platform for countries to exchange experiences, knowledge, and perspectives, while strengthening friendship, mutual understanding, and international cooperation.\n\nKouPrenGPret\nHarmony in Life`,
+    photos: nov17RawUrls.map((src, index) => ({
+      id: index,
+      src,
+      isDrone: false,
+      originalIndex: index,
+      alt: `17 Nov 2026 Francophonie in Cambodia Photo ${index + 1}`
+    })),
+    hasCategories: false,
+    hasVideo: false
+  },
+  {
+    id: '16-nov-2026',
+    dateLabel: lang.value === 'km' ? '១៦ វិច្ឆិកា ២០២៦' : '16 November 2026',
+    tabLabel: lang.value === 'km' ? '១៦ វិច្ឆិកា ២០២៦' : '16 Nov 2026',
+    tabBadge: lang.value === 'km' ? 'FrancoTech' : 'FrancoTech',
     title: lang.value === 'km'
       ? 'ការចូលរួមក្នុងព្រឹត្តិការណ៍ FrancoTech 2026'
       : 'Participation in FrancoTech 2026',
     desc: lang.value === 'km'
-      ? `នាថ្ងៃទី១៦ ខែវិច្ឆិកា ឆ្នាំ២០២៦ សមាជិកក្រុមប្រឹក្សាភិបាល និងសមាជិកគូព្រេងព្រឹទ្ធជាច្រើនរូប បានអញ្ជើញចូលរួមក្នុងព្រឹត្តិការណ៍ FrancoTech 2026 ដែលប្រារព្ធឡើងនៅមជ្ឈមណ្ឌលពិព័រណ៍ និងសន្និបាតកោះពេជ្រ រាជធានីភ្នំពេញ។\n\nការចូលរួមនេះ គឺជាឱកាសដ៏មានតម្លៃក្នុងការស្វែងយល់ពីបច្ចេកវិទ្យា នវានុវត្តន៍ និងនិន្នាការអភិវឌ្ឍថ្មីៗ ព្រមទាំងបង្កើតទំនាក់ទំនង និងពង្រីកបណ្តាញកិច្ចសហប្រតិបត្តិការជាមួយស្ថាប័ន អង្គភាព និងដៃគូពាក់ព័ន្ធ។\n\nគូព្រេងព្រឹទ្ធ បន្តប្តេជ្ញាចិត្តលើកកម្ពស់ការសិក្សាស្វែងយល់ ការតភ្ជាប់ និងការអភិវឌ្ឍសមត្ថភាព ដើម្បីរួមចំណែកកសាងសុខដុមរមនាក្នុងជីវិត និងសង្គម។\n\nសុខដុមរមនាក្នុងជីវិត\nHarmony in Life.`
+      ? `នាថ្ងៃទី១៦ ខែវិច្ឆិកា ឆ្នាំ២០២៦ លោកស្រី ឌុច លីនដា អគ្គលេខាធិការ និងជាអ្នកនាំពាក្យ គូព្រេងព្រឹទ្ធមជ្ឈមណ្ឌលសុខដុមរមនា តំណាងលោកស្រី ច័ន្ទ ដាវី អគ្គនាយិកា បានដឹកនាំសមាជិកក្រុមប្រឹក្សាភិបាល និងសមាជិកគូព្រេងព្រឹទ្ធជាច្រើនរូប ចូលរួមក្នុងព្រឹត្តិការណ៍ FrancoTech 2026 ដែលប្រារព្ធឡើងនៅមជ្ឈមណ្ឌលពិព័រណ៍ និងសន្និបាតកោះពេជ្រ រាជធានីភ្នំពេញ។\n\nការចូលរួមនេះ គឺជាឱកាសដ៏មានតម្លៃក្នុងការស្វែងយល់ពីបច្ចេកវិទ្យា នវានុវត្តន៍ និងនិន្នាការអភិវឌ្ឍថ្មីៗ ព្រមទាំងបង្កើតទំនាក់ទំនង និងពង្រីកបណ្តាញកិច្ចសហប្រតិបត្តិការជាមួយស្ថាប័ន អង្គភាព និងដៃគូពាក់ព័ន្ធ។\n\nគូព្រេងព្រឹទ្ធ បន្តប្តេជ្ញាចិត្តលើកកម្ពស់ការសិក្សាស្វែងយល់ ការតភ្ជាប់ និងការអភិវឌ្ឍសមត្ថភាព ដើម្បីរួមចំណែកកសាងសុខដុមរមនាក្នុងជីវិត និងសង្គម។\n\nសុខដុមរមនាក្នុងជីវិត`
       : `On November 16, 2026, several members of the Board of Directors and members of KouPrenGPret attended FrancoTech 2026, held at the Koh Pich Exhibition and Convention Centre in Phnom Penh, Cambodia.\n\nThe event provided a valuable opportunity to explore technological advancements, innovation, and emerging development trends, while fostering meaningful connections and expanding networks for potential collaboration with relevant institutions, organizations, and partners.\n\nKouPrenGPret remains committed to promoting continuous learning, meaningful connections, and capacity development, contributing to the advancement of harmony in life and society.\n\nHarmony in Life.`,
     photos: nov16RawUrls.map((src, index) => ({
       id: index,
