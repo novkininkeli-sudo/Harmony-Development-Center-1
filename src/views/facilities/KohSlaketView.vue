@@ -71,7 +71,7 @@
           </div>
         </section>
 
-        <!-- 3.5 Featured Facebook Video Section -->
+        <!-- 3.5 Featured Video Section -->
         <section class="section-block video-feature-section">
           <div class="video-section-header">
             <div class="video-header-left">
@@ -89,21 +89,9 @@
                 </span>
               </div>
             </div>
-
-            <a 
-              href="https://www.facebook.com/share/v/14vojAuHAkD/" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              class="fb-watch-btn"
-              :title="lang === 'km' ? 'បើកមើលលើ Facebook ផ្ទាល់' : 'Open in Facebook'"
-            >
-              <Play size="13" />
-              <span>{{ lang === 'km' ? 'មើលនៅលើ Facebook' : 'Watch on Facebook' }}</span>
-              <ExternalLink size="13" />
-            </a>
           </div>
 
-          <!-- Video Player (Direct interactive embedded player) -->
+          <!-- Video Player (Plays directly in website) -->
           <div class="video-player-wrapper">
             <iframe 
               src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FKohSlaketStudios%2Fvideos%2F1855042635513670%2F&show_text=false&t=0" 
@@ -116,25 +104,6 @@
               title="Koh Slaket Studios Video"
             ></iframe>
           </div>
-
-          <!-- Helper / Alternative option bar -->
-          <div class="video-bottom-actions">
-            <span class="video-helper-note">
-              {{ lang === 'km'
-                ? '💡 ចុចប៊ូតុង Play ដើម្បីទស្សនាផ្ទាល់ក្នុងវេបសាយនេះ'
-                : '💡 Click Play to watch directly within the website' }}
-            </span>
-            <a 
-              href="https://www.facebook.com/share/v/14vojAuHAkD/" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              class="video-sub-link"
-            >
-              <span>{{ lang === 'km' ? 'ឬចុចទីនេះ ដើម្បីទៅកាន់វីដេអូក្នុង Facebook' : 'Or open video directly on Facebook' }}</span>
-              <ExternalLink size="12" />
-            </a>
-          </div>
-
         </section>
 
         <!-- 4. Discover Flavour & Identity Section -->
