@@ -30,6 +30,70 @@
           <div class="gold-divider"></div>
         </header>
 
+        <!-- 2.5 Featured Video Section (Directly under short description of Koh Slaket Studios - Overview) -->
+        <section class="section-block video-feature-section">
+          <div class="video-section-header">
+            <div class="video-header-left">
+              <div class="video-icon-wrap">
+                <Film size="18" class="gold-ico" />
+              </div>
+              <div>
+                <h3 class="video-section-heading">
+                  {{ lang === 'km' ? 'វីដេអូណែនាំពី កោះស្លាកែត ស្ទូឌីយោ' : 'Featured Video: Discover Koh Slaket Studios' }}
+                </h3>
+                <span class="video-sub-desc">
+                  {{ lang === 'km' 
+                    ? 'ទស្សនាទិដ្ឋភាពជាក់ស្តែង វប្បធម៌ ធម្មជាតិ និងម្ហូបអាហារសម្បូរបែប' 
+                    : 'Experience the culture, lush nature, and diverse culinary offerings' }}
+                </span>
+              </div>
+            </div>
+
+            <a 
+              href="https://www.facebook.com/share/v/14vojAuHAkD/" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="fb-watch-btn"
+            >
+              <span>{{ lang === 'km' ? 'មើលនៅលើ Facebook' : 'Watch on Facebook' }}</span>
+              <ExternalLink size="14" />
+            </a>
+          </div>
+
+          <!-- Direct Native HTML5 Video Player (Plays smoothly on Mobile & All Devices) -->
+          <div class="video-player-wrapper">
+            <video 
+              class="html5-video-player"
+              controls
+              playsinline
+              webkit-playsinline
+              preload="metadata"
+              :poster="imgDJI0048"
+            >
+              <source src="/videos/koh-slaket-intro.mp4" type="video/mp4" />
+              <!-- Fallback to embedded Facebook player if browser does not support HTML5 video -->
+              <iframe 
+                src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FKohSlaketStudios%2Fvideos%2F1855042635513670%2F&show_text=false&t=0" 
+                class="fb-video-iframe"
+                scrolling="no" 
+                frameborder="0" 
+                allowfullscreen="true" 
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                loading="lazy"
+                title="Koh Slaket Studios Video"
+              ></iframe>
+            </video>
+          </div>
+
+          <div class="video-helper-bar">
+            <span class="video-helper-text">
+              {{ lang === 'km' 
+                ? 'លោកអ្នកអាចចុចទស្សនាផ្ទាល់នៅលើទូរស័ព្ទដៃ និងកុំព្យូទ័របានយ៉ាងរលូន ឬចុច "មើលនៅលើ Facebook" ខាងលើ។' 
+                : 'Watch directly on mobile phones, tablets, or computers, or click "Watch on Facebook" above.' }}
+            </span>
+          </div>
+        </section>
+
         <!-- 3. Overview Intro Banner -->
         <section class="overview-intro-card">
           <div class="intro-content">
@@ -68,59 +132,6 @@
               <span class="chip"><Trees size="13" /> {{ lang === 'km' ? 'ធម្មជាតិមាត់ទឹក' : 'Riverside Nature' }}</span>
               <span class="chip"><Utensils size="13" /> {{ lang === 'km' ? 'ភោជនីយដ្ឋានចម្រុះ' : 'Multi-Venue Dining' }}</span>
             </div>
-          </div>
-        </section>
-
-        <!-- 3.5 Featured Video Section -->
-        <section class="section-block video-feature-section">
-          <div class="video-section-header">
-            <div class="video-header-left">
-              <div class="video-icon-wrap">
-                <Film size="18" class="gold-ico" />
-              </div>
-              <div>
-                <h3 class="video-section-heading">
-                  {{ lang === 'km' ? 'វីដេអូណែនាំពី កោះស្លាកែត ស្ទូឌីយោ' : 'Featured Video: Discover Koh Slaket Studios' }}
-                </h3>
-                <span class="video-sub-desc">
-                  {{ lang === 'km' 
-                    ? 'ទស្សនាទិដ្ឋភាពជាក់ស្តែង វប្បធម៌ ធម្មជាតិ និងម្ហូបអាហារសម្បូរបែប' 
-                    : 'Experience the culture, lush nature, and diverse culinary offerings' }}
-                </span>
-              </div>
-            </div>
-
-            <a 
-              href="https://www.facebook.com/share/v/14vojAuHAkD/" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              class="fb-watch-btn"
-            >
-              <span>{{ lang === 'km' ? 'មើលនៅលើ Facebook' : 'Watch on Facebook' }}</span>
-              <ExternalLink size="14" />
-            </a>
-          </div>
-
-          <!-- Video Player (Direct interactive embedded player) -->
-          <div class="video-player-wrapper">
-            <iframe 
-              src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FKohSlaketStudios%2Fvideos%2F1855042635513670%2F&show_text=false&t=0" 
-              class="fb-video-iframe"
-              scrolling="no" 
-              frameborder="0" 
-              allowfullscreen="true" 
-              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-              loading="lazy"
-              title="Koh Slaket Studios Video"
-            ></iframe>
-          </div>
-
-          <div class="video-helper-bar">
-            <span class="video-helper-text">
-              {{ lang === 'km' 
-                ? 'ប្រសិនបើវីដេអូមិនបង្ហាញដោយសារគោលការណ៍ Privacy/Cookie របស់ Facebook សូមចុចប៊ូតុង "មើលនៅលើ Facebook" ខាងលើ។' 
-                : 'If the Facebook video is blocked by browser cookie policies, click "Watch on Facebook" above.' }}
-            </span>
           </div>
         </section>
 
@@ -1260,6 +1271,14 @@ onUnmounted(() => {
   overflow: hidden;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
   border: 1px solid #e2e8f0;
+}
+
+.html5-video-player {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #0f172a;
 }
 
 .fb-video-iframe {
