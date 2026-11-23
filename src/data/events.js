@@ -254,6 +254,17 @@ export const eventsData = {
     "mainEvents": [
       {
         "id": 1,
+        "title": "ដំណើរទស្សនកិច្ច និងការផ្លាស់ប្តូរចំណេះដឹងនៅ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា",
+        "subtitle": "ដំណើរទស្សនកិច្ចរបស់ថ្នាក់ដឹកនាំ នៃវិទ្យាស្ថានស៊ីអ៊ីអូ (CEO Institute)",
+        "date": "ថ្ងៃទី ២២ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦",
+        "time": "២២ វិច្ឆិកា ២០២៦",
+        "location": "គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា",
+        "tag": "ទស្សនកិច្ច",
+        "image": "/images/events/ceo-institute-visit-22-nov-2026.webp",
+        "desc": "ថ្ងៃទី២២ ខែវិច្ឆិកា ឆ្នាំ២០២៦\n\nដំណើរទស្សនកិច្ច និងការផ្លាស់ប្តូរចំណេះដឹងនៅ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា\n\nគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា មានកិត្តិយស និងសេចក្តីសោមនស្សរីករាយ ដែលបានទទួលស្វាគមន៍ដំណើរទស្សនកិច្ចរបស់ថ្នាក់ដឹកនាំ នៃវិទ្យាស្ថានស៊ីអ៊ីអូ។\n\nដំណើរទស្សនកិច្ចនេះ គឺជាឱកាសដ៏មានតម្លៃសម្រាប់ការផ្លាស់ប្តូរចំណេះដឹង បទពិសោធន៍ និងទស្សនវិស័យ ព្រមទាំងការពិភាក្សាស្វែងរកលទ្ធភាពនៃកិច្ចសហប្រតិបត្តិការនាពេលអនាគត ក្នុងវិស័យអភិវឌ្ឍភាពជាអ្នកដឹកនាំ ការគ្រប់គ្រងស្ថាប័ន ការអភិវឌ្ឍធនធានមនុស្ស និងការរួមចំណែកបង្កើតតម្លៃជាវិជ្ជមានសម្រាប់សង្គម។\n\nយើងខ្ញុំជឿជាក់ថា ការចែករំលែកចំណេះដឹង ការផ្លាស់ប្តូរបទពិសោធន៍ និងការកសាងភាពជាដៃគូប្រកបដោយទំនុកចិត្ត គឺជាមូលដ្ឋានដ៏សំខាន់ក្នុងការជំរុញការអភិវឌ្ឍ និងបង្កើតភាពរីកចម្រើនប្រកបដោយចីរភាព។\n\nគូព្រេងព្រឹទ្ធ សូមសម្តែងនូវការថ្លែងអំណរគុណយ៉ាងជ្រាលជ្រៅចំពោះថ្នាក់ដឹកនាំ នៃវិទ្យាស្ថានស៊ីអ៊ីអូ ដែលបានចំណាយពេលវេលាដ៏មានតម្លៃ និងផ្តល់កិត្តិយសមកកាន់មជ្ឈមណ្ឌលរបស់យើង។ យើងខ្ញុំសង្ឃឹមថា ជំនួបដ៏មានអត្ថន័យនេះ នឹងក្លាយជាចំណុចចាប់ផ្តើមនៃទំនាក់ទំនងល្អ និងកិច្ចសហប្រតិបត្តិការប្រកបដោយផ្លែផ្កានាពេលអនាគត។\n\nHarmony in Life\nសុខដុមរមនាក្នុងជីវិត"
+      },
+      {
+        "id": 2,
         "title": "ការចូលរួមក្នុងព្រឹត្តិការណ៍ Francophonie នៅកម្ពុជា",
         "subtitle": "បង្ហាញពីភាពសម្បូរបែបនៃប្រពៃណី វប្បធម៌ អរិយធម៌ អត្តសញ្ញាណជាតិខ្មែរ និងម្ហូបអាហារខ្មែរ",
         "date": "ថ្ងៃទី ១៧ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦",
@@ -386,6 +397,17 @@ export const eventsData = {
     "mainEvents": [
       {
         "id": 1,
+        "title": "A Visit and Knowledge Exchange at KouPrenGPret Harmony Development Center",
+        "subtitle": "Welcoming the Leadership Team of CEO Institute",
+        "date": "November 22, 2026",
+        "time": "November 22, 2026",
+        "location": "KouPrenGPret Harmony Development Center",
+        "tag": "Official Visit",
+        "image": "/images/events/ceo-institute-visit-22-nov-2026.webp",
+        "desc": "On the 22nd November 2026\n\nA Visit and Knowledge Exchange at KouPrenGPret Harmony Development Center\n\nKouPrenGPret Harmony Development Center is honored and delighted to have welcomed the leadership team of CEO Institute for a visit to our Center.\n\nThis visit provided a valuable opportunity to exchange knowledge, experiences, and perspectives, while exploring potential areas of future collaboration in leadership development, institutional management, human resource development, and creating shared value for society.\n\nWe firmly believe that knowledge sharing, the exchange of experiences, and building partnerships based on mutual trust are essential foundations for fostering development and achieving sustainable growth.\n\nKouPrenGPret would like to express its sincere appreciation to the leadership team of CEO Institute for their valuable time and for honoring our Center with their visit. We hope that this meaningful engagement will mark the beginning of a positive relationship and fruitful collaboration in the future.\n\nHarmony in Life\nសុខដុមរមនាក្នុងជីវិត"
+      },
+      {
+        "id": 2,
         "title": "Participation in the Francophonie Event in Cambodia",
         "subtitle": "Showcasing Cambodia's Rich Cultural Heritage, Traditions, and Culinary Identity",
         "date": "November 17, 2026",

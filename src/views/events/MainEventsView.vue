@@ -23,9 +23,9 @@
             :class="{ active: currentEventId === ev.id }"
             @click="switchEvent(ev.id)"
           >
-            <component :is="ev.id === '17-nov-2026' || ev.id === '16-nov-2026' || ev.id === '15-nov-2026' || ev.id === '14-nov-2026' || ev.id === '12-nov-2026' || ev.id === '07-nov-2026' ? Sparkles : Calendar" size="14" class="tab-ico" />
+            <component :is="ev.id === '22-nov-2026' || ev.id === '17-nov-2026' || ev.id === '16-nov-2026' || ev.id === '15-nov-2026' || ev.id === '14-nov-2026' || ev.id === '12-nov-2026' || ev.id === '07-nov-2026' ? Sparkles : Calendar" size="14" class="tab-ico" />
             <span class="tab-date">{{ ev.tabLabel }}</span>
-            <span class="tab-badge-pill" :class="{ 'badge-today': ev.id === '17-nov-2026' || ev.id === '16-nov-2026' }">{{ ev.tabBadge }}</span>
+            <span class="tab-badge-pill" :class="{ 'badge-today': ev.id === '22-nov-2026' || ev.id === '17-nov-2026' || ev.id === '16-nov-2026' }">{{ ev.tabBadge }}</span>
             <span class="tab-photo-count">({{ ev.photos.length }})</span>
           </button>
         </div>
@@ -202,7 +202,7 @@ import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
-import { getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos } from '../../assets/images/main events/index.js';
+import { getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos } from '../../assets/images/main events/index.js';
 import { 
   Calendar, 
   MapPin, 
@@ -217,10 +217,11 @@ import {
 
 const { t, lang } = useLanguage();
 
-// Current active event selection (defaults to Latest Event: 17-nov-2026)
-const currentEventId = ref('17-nov-2026');
+// Current active event selection (defaults to Latest Event: 22-nov-2026)
+const currentEventId = ref('22-nov-2026');
 
 // Load photos from assets
+const nov22RawUrls = getNov22EventPhotos();
 const nov17RawUrls = getNov17EventPhotos();
 const nov16RawUrls = getNov16EventPhotos();
 const nov15RawUrls = getNov15EventPhotos();
@@ -231,6 +232,25 @@ const nov03RawUrls = getTodayEventPhotos();
 const nov01RawUrls = getMainEventPhotos();
 
 const eventsList = computed(() => [
+  {
+    id: '22-nov-2026',
+    dateLabel: lang.value === 'km' ? '២២ វិច្ឆិកា ២០២៦ (ថ្មី)' : '22 November 2026 (Latest)',
+    tabLabel: lang.value === 'km' ? '២២ វិច្ឆិកា ២០២៦' : '22 Nov 2026',
+    tabBadge: lang.value === 'km' ? 'ថ្មី' : 'Latest',
+    title: lang.value === 'km'
+      ? 'ដំណើរទស្សនកិច្ច និងការផ្លាស់ប្តូរចំណេះដឹងនៅ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា'
+      : 'A Visit and Knowledge Exchange at KouPrenGPret Harmony Development Center',
+    desc: lang.value === 'km'
+      ? `ថ្ងៃទី២២ ខែវិច្ឆិកា ឆ្នាំ២០២៦\n\nដំណើរទស្សនកិច្ច និងការផ្លាស់ប្តូរចំណេះដឹងនៅ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា\n\nគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា មានកិត្តិយស និងសេចក្តីសោមនស្សរីករាយ ដែលបានទទួលស្វាគមន៍ដំណើរទស្សនកិច្ចរបស់ថ្នាក់ដឹកនាំ នៃវិទ្យាស្ថានស៊ីអ៊ីអូ។\n\nដំណើរទស្សនកិច្ចនេះ គឺជាឱកាសដ៏មានតម្លៃសម្រាប់ការផ្លាស់ប្តូរចំណេះដឹង បទពិសោធន៍ និងទស្សនវិស័យ ព្រមទាំងការពិភាក្សាស្វែងរកលទ្ធភាពនៃកិច្ចសហប្រតិបត្តិការនាពេលអនាគត ក្នុងវិស័យអភិវឌ្ឍភាពជាអ្នកដឹកនាំ ការគ្រប់គ្រងស្ថាប័ន ការអភិវឌ្ឍធនធានមនុស្ស និងការរួមចំណែកបង្កើតតម្លៃជាវិជ្ជមានសម្រាប់សង្គម។\n\nយើងខ្ញុំជឿជាក់ថា ការចែករំលែកចំណេះដឹង ការផ្លាស់ប្តូរបទពិសោធន៍ និងការកសាងភាពជាដៃគូប្រកបដោយទំនុកចិត្ត គឺជាមូលដ្ឋានដ៏សំខាន់ក្នុងការជំរុញការអភិវឌ្ឍ និងបង្កើតភាពរីកចម្រើនប្រកបដោយចីរភាព។\n\nគូព្រេងព្រឹទ្ធ សូមសម្តែងនូវការថ្លែងអំណរគុណយ៉ាងជ្រាលជ្រៅចំពោះថ្នាក់ដឹកនាំ នៃវិទ្យាស្ថានស៊ីអ៊ីអូ ដែលបានចំណាយពេលវេលាដ៏មានតម្លៃ និងផ្តល់កិត្តិយសមកកាន់មជ្ឈមណ្ឌលរបស់យើង។ យើងខ្ញុំសង្ឃឹមថា ជំនួបដ៏មានអត្ថន័យនេះ នឹងក្លាយជាចំណុចចាប់ផ្តើមនៃទំនាក់ទំនងល្អ និងកិច្ចសហប្រតិបត្តិការប្រកបដោយផ្លែផ្កានាពេលអនាគត។\n\nHarmony in Life\nសុខដុមរមនាក្នុងជីវិត`
+      : `On the 22nd November 2026\n\nA Visit and Knowledge Exchange at KouPrenGPret Harmony Development Center\n\nKouPrenGPret Harmony Development Center is honored and delighted to have welcomed the leadership team of CEO Institute for a visit to our Center.\n\nThis visit provided a valuable opportunity to exchange knowledge, experiences, and perspectives, while exploring potential areas of future collaboration in leadership development, institutional management, human resource development, and creating shared value for society.\n\nWe firmly believe that knowledge sharing, the exchange of experiences, and building partnerships based on mutual trust are essential foundations for fostering development and achieving sustainable growth.\n\nKouPrenGPret would like to express its sincere appreciation to the leadership team of CEO Institute for their valuable time and for honoring our Center with their visit. We hope that this meaningful engagement will mark the beginning of a positive relationship and fruitful collaboration in the future.\n\nHarmony in Life\nសុខដុមរមនាក្នុងជីវិត`,
+    photos: nov22RawUrls.map((src, index) => ({
+      id: index,
+      src,
+      isDrone: false,
+      originalIndex: index,
+      alt: `22 Nov 2026 CEO Institute Visit Photo ${index + 1}`
+    }))
+  },
   {
     id: '17-nov-2026',
     dateLabel: lang.value === 'km' ? '១៧ វិច្ឆិកា ២០២៦ (ថ្មី)' : '17 November 2026 (Latest)',
