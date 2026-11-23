@@ -89,9 +89,19 @@
                 </span>
               </div>
             </div>
+
+            <a 
+              href="https://www.facebook.com/share/v/14vojAuHAkD/" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="fb-watch-btn"
+            >
+              <span>{{ lang === 'km' ? 'មើលនៅលើ Facebook' : 'Watch on Facebook' }}</span>
+              <ExternalLink size="14" />
+            </a>
           </div>
 
-          <!-- Video Player (Plays directly in website) -->
+          <!-- Video Player (Direct interactive embedded player) -->
           <div class="video-player-wrapper">
             <iframe 
               src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FKohSlaketStudios%2Fvideos%2F1855042635513670%2F&show_text=false&t=0" 
@@ -103,6 +113,14 @@
               loading="lazy"
               title="Koh Slaket Studios Video"
             ></iframe>
+          </div>
+
+          <div class="video-helper-bar">
+            <span class="video-helper-text">
+              {{ lang === 'km' 
+                ? 'ប្រសិនបើវីដេអូមិនបង្ហាញដោយសារគោលការណ៍ Privacy/Cookie របស់ Facebook សូមចុចប៊ូតុង "មើលនៅលើ Facebook" ខាងលើ។' 
+                : 'If the Facebook video is blocked by browser cookie policies, click "Watch on Facebook" above.' }}
+            </span>
           </div>
         </section>
 
@@ -1253,21 +1271,20 @@ onUnmounted(() => {
   border: none;
 }
 
-.video-bottom-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px dashed #e2e8f0;
+.video-helper-bar {
+  max-width: 860px;
+  margin: 12px auto 0;
+  padding: 10px 16px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px dashed #cbd5e1;
+  text-align: center;
 }
 
-.video-helper-note {
-  font-size: 0.82rem;
+.video-helper-text {
+  font-size: 0.85rem;
   color: #64748b;
-  font-weight: 500;
+  line-height: 1.5;
 }
 
 .video-sub-link {
