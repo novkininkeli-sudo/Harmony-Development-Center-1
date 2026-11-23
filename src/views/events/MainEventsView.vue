@@ -149,7 +149,7 @@
           </div>
 
           <a 
-            href="https://www.facebook.com/kouprengpret/videos/2375841119822345/" 
+            :href="activeEvent.videoUrl || 'https://www.facebook.com/share/r/1FUSR4VBsr/'" 
             target="_blank" 
             rel="noopener noreferrer" 
             class="fb-watch-btn"
@@ -161,7 +161,7 @@
 
         <div class="video-player-wrapper">
           <iframe 
-            src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fkouprengpret%2Fvideos%2F2375841119822345%2F&show_text=false&t=0" 
+            :src="activeEvent.videoIframeUrl || 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fwatch%2F%3Fv%3D1397829662280718&show_text=false&t=0'" 
             class="fb-video-iframe"
             scrolling="no" 
             frameborder="0" 
@@ -249,7 +249,11 @@ const eventsList = computed(() => [
       isDrone: false,
       originalIndex: index,
       alt: `22 Nov 2026 CEO Institute Visit Photo ${index + 1}`
-    }))
+    })),
+    hasCategories: false,
+    hasVideo: true,
+    videoUrl: 'https://www.facebook.com/share/r/1FUSR4VBsr/',
+    videoIframeUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fwatch%2F%3Fv%3D1397829662280718&show_text=false&t=0'
   },
   {
     id: '17-nov-2026',
@@ -422,7 +426,9 @@ const eventsList = computed(() => [
       };
     }),
     hasCategories: true,
-    hasVideo: true
+    hasVideo: true,
+    videoUrl: 'https://www.facebook.com/kouprengpret/videos/2375841119822345/',
+    videoIframeUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fkouprengpret%2Fvideos%2F2375841119822345%2F&show_text=false&t=0'
   }
 ]);
 
