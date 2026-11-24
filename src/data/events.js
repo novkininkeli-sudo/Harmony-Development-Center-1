@@ -254,6 +254,17 @@ export const eventsData = {
     "mainEvents": [
       {
         "id": 1,
+        "title": "អបអរសាទរ ពិធីបើកសម្ពោធជាផ្លូវការភោជនីយដ្ឋាន លឺទឹក (LerTeuk Restaurant)",
+        "subtitle": "កន្លែងជួបជុំប្រកបដោយរសជាតិអាហារ បរិយាកាសកក់ក្តៅ និងភាពសុខដុមរមនា",
+        "date": "ថ្ងៃទី ២៣ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦",
+        "time": "២៣ វិច្ឆិកា ២០២៦",
+        "location": "កោះស្លាកែត ស្ទូឌីយោ និងរីសត",
+        "tag": "ពិធីសម្ពោធផ្លូវការ",
+        "image": "/images/events/ler-teuk-restaurant-23-nov-2026.webp",
+        "desc": "អបអរសាទរ ពិធីបើកសម្ពោធជាផ្លូវការភោជនីយដ្ឋាន លឺទឹក (LerTeuk Restaurant)\n\nថ្ងៃទី២៣ ខែវិច្ឆិកា ឆ្នាំ២០២៦\n\nថ្ងៃនេះ គឺជាព្រឹត្តិការណ៍ដ៏មានអត្ថន័យមួយទៀតរបស់ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍ គូព្រេងព្រឹទ្ធ (KouPrenGPret Harmony Development Center) ក្នុងការបង្កើតទីតាំងមួយដែលផ្តល់ជូននូវរសជាតិអាហារ បរិយាកាសកក់ក្តៅ និងឱកាសនៃការជួបជុំប្រកបដោយភាពសុខដុមរមនា។\n\nLerTeuk Restaurant មិនត្រឹមតែជាកន្លែងទទួលទានអាហារប៉ុណ្ណោះទេ ប៉ុន្តែជាកន្លែងសម្រាប់៖\n\n- ជួបជុំគ្រួសារ និងមនុស្សជាទីស្រឡាញ់។\n- បង្កើតមិត្តភាព និងពង្រឹងទំនាក់ទំនង។\n- ចែករំលែកគំនិត បទពិសោធន៍ និងឱកាសអាជីវកម្ម។\n\nរីករាយជាមួយម្ហូបអាហារ និងសេវាកម្មប្រកបដោយភាពកក់ក្តៅ។\n\nយើងជឿជាក់ថា ការបង្កើតកន្លែងជួបជុំដ៏ល្អមួយ គឺជាផ្នែកមួយនៃការកសាងគ្រួសារ សហគមន៍ និងសង្គមប្រកបដោយសុខដុមរមនា។\n\nសូមថ្លែងអំណរគុណយ៉ាងជ្រាលជ្រៅចំពោះថ្នាក់ដឹកនាំ ក្រុមការងារ ដៃគូសហការ និងភ្ញៀវកិត្តិយសទាំងអស់ ដែលបានចូលរួមគាំទ្រ និងធ្វើឱ្យព្រឹត្តិការណ៍នេះប្រព្រឹត្តទៅដោយជោគជ័យ។\n\nសូមស្វាគមន៍មកកាន់ LerTeuk Restaurant!\nLerTeuk — ទីកន្លែងដែលរសជាតិ ភាពកក់ក្តៅ និងមិត្តភាព ជួបគ្នាក្នុងភាពសុខដុមរមនា។"
+      },
+      {
+        "id": 2,
         "title": "ដំណើរទស្សនកិច្ច និងការផ្លាស់ប្តូរចំណេះដឹងនៅ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា",
         "subtitle": "ដំណើរទស្សនកិច្ចរបស់ថ្នាក់ដឹកនាំ នៃវិទ្យាស្ថានស៊ីអ៊ីអូ (CEO Institute)",
         "date": "ថ្ងៃទី ២២ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦",
@@ -397,6 +408,17 @@ export const eventsData = {
     "mainEvents": [
       {
         "id": 1,
+        "title": "Official Grand Opening of LerTeuk Restaurant",
+        "subtitle": "Where Flavor, Warmth, and Friendship Come Together in Harmony",
+        "date": "November 23, 2026",
+        "time": "November 23, 2026",
+        "location": "Koh Slaket Studios & Resort",
+        "tag": "Grand Opening",
+        "image": "/images/events/ler-teuk-restaurant-23-nov-2026.webp",
+        "desc": "Congratulations on the Official Grand Opening of LerTeuk Restaurant\n\nNovember 23, 2026\n\nToday marks another meaningful milestone for the KouPrenGPret Harmony Development Center in creating a space that offers delicious flavors, a warm atmosphere, and opportunities for harmonious gatherings.\n\nLerTeuk Restaurant is not only a place to dine, but also a space to:\n\n- Gather with family and loved ones.\n- Build friendships and strengthen relationships.\n- Share ideas, experiences, and business opportunities.\n- Enjoy delicious food and warm, welcoming service.\n\nWe believe that creating a great gathering place is part of building harmonious families, communities, and society.\n\nWe extend our deepest gratitude to the leadership, team members, partners, and all distinguished guests who participated, supported, and made this event a great success.\n\nWelcome to LerTeuk Restaurant!\n\nLerTeuk — Where flavor, warmth, and friendship come together in harmony."
+      },
+      {
+        "id": 2,
         "title": "A Visit and Knowledge Exchange at KouPrenGPret Harmony Development Center",
         "subtitle": "Welcoming the Leadership Team of CEO Institute",
         "date": "November 22, 2026",
