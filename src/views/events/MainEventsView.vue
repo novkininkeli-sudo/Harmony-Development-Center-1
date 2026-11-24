@@ -23,9 +23,9 @@
             :class="{ active: currentEventId === ev.id }"
             @click="switchEvent(ev.id)"
           >
-            <component :is="ev.id === '17-nov-2026' || ev.id === '16-nov-2026' || ev.id === '15-nov-2026' || ev.id === '14-nov-2026' || ev.id === '12-nov-2026' || ev.id === '07-nov-2026' ? Sparkles : Calendar" size="14" class="tab-ico" />
+            <component :is="ev.id === '23-nov-2026' || ev.id === '22-nov-2026' || ev.id === '17-nov-2026' || ev.id === '16-nov-2026' || ev.id === '15-nov-2026' || ev.id === '14-nov-2026' || ev.id === '12-nov-2026' || ev.id === '07-nov-2026' ? Sparkles : Calendar" size="14" class="tab-ico" />
             <span class="tab-date">{{ ev.tabLabel }}</span>
-            <span class="tab-badge-pill" :class="{ 'badge-today': ev.id === '17-nov-2026' || ev.id === '16-nov-2026' }">{{ ev.tabBadge }}</span>
+            <span class="tab-badge-pill" :class="{ 'badge-today': ev.id === '23-nov-2026' || ev.id === '22-nov-2026' || ev.id === '17-nov-2026' || ev.id === '16-nov-2026' }">{{ ev.tabBadge }}</span>
             <span class="tab-photo-count">({{ ev.photos.length }})</span>
           </button>
         </div>
@@ -134,7 +134,7 @@
         </div>
       </section>
 
-      <!-- Video Highlights Section (Facebook Video) -->
+      <!-- Video Highlights Section (YouTube or Facebook Video) -->
       <section v-if="activeEvent.hasVideo" class="content-box video-section-card">
         <div class="video-header">
           <div class="header-left">
@@ -142,27 +142,55 @@
             <h3 class="video-heading">
               {{ lang === 'km' ? 'វីដេអូសកម្មភាពកម្មវិធី (Event Video)' : 'Event Highlights Video' }}
             </h3>
-            <span class="video-badge-pill">
+            <span class="video-badge-pill" :class="{ 'youtube-badge': activeEvent.videoType === 'youtube' }">
               <Play size="11" />
-              <span>Facebook Video</span>
+              <span>{{ activeEvent.videoType === 'youtube' ? 'YouTube' : 'Facebook Video' }}</span>
             </span>
           </div>
 
-          <a 
-            href="https://www.facebook.com/kouprengpret/videos/2375841119822345/" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            class="fb-watch-btn"
-          >
-            <span>{{ lang === 'km' ? 'មើលនៅលើ Facebook' : 'Watch on Facebook' }}</span>
-            <ExternalLink size="14" />
-          </a>
+          <div class="header-video-actions">
+            <a 
+              v-if="activeEvent.youtubeUrl"
+              :href="activeEvent.youtubeUrl" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="yt-watch-btn"
+            >
+              <span>{{ lang === 'km' ? 'មើលនៅលើ YouTube' : 'Watch on YouTube' }}</span>
+              <ExternalLink size="14" />
+            </a>
+
+            <a 
+              v-if="activeEvent.facebookUrl || (!activeEvent.youtubeUrl && activeEvent.videoUrl)"
+              :href="activeEvent.facebookUrl || activeEvent.videoUrl" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="fb-watch-btn"
+            >
+              <span>{{ lang === 'km' ? 'មើលនៅលើ Facebook' : 'Watch on Facebook' }}</span>
+              <ExternalLink size="14" />
+            </a>
+          </div>
         </div>
 
-        <div class="video-player-wrapper">
+        <div class="video-player-wrapper" :class="{ 'video-short-wrapper': activeEvent.isShort }">
+          <!-- YouTube Embedded Player (Smooth & Direct on all mobile phones & PCs) -->
           <iframe 
-            src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fkouprengpret%2Fvideos%2F2375841119822345%2F&show_text=false&t=0" 
-            class="fb-video-iframe"
+            v-if="activeEvent.videoType === 'youtube'"
+            :src="activeEvent.videoIframeUrl" 
+            class="video-iframe-player"
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+            allowfullscreen
+            loading="lazy"
+            title="Event Highlights Video"
+          ></iframe>
+
+          <!-- Facebook Embedded Player fallback -->
+          <iframe 
+            v-else
+            :src="activeEvent.videoIframeUrl" 
+            class="video-iframe-player fb-video-iframe"
             scrolling="no" 
             frameborder="0" 
             allowfullscreen="true" 
@@ -175,8 +203,8 @@
         <div class="video-helper-bar">
           <span class="video-helper-text">
             {{ lang === 'km' 
-              ? 'ប្រសិនបើវីដេអូមិនបង្ហាញដោយសារគោលការណ៍ Privacy/Cookie របស់ Facebook សូមចុចប៊ូតុង "មើលនៅលើ Facebook" ខាងលើ។' 
-              : 'If the Facebook video is blocked by browser cookie policies, click "Watch on Facebook" above.' }}
+              ? 'លោកអ្នកអាចទស្សនាវីដេអូដោយផ្ទាល់នៅលើគេហទំព័រ ឬចុចប៊ូតុងខាងលើដើម្បីទស្សនានៅលើ YouTube / Facebook។' 
+              : 'You can watch the video directly on the website or click above to watch on YouTube / Facebook.' }}
           </span>
         </div>
       </section>
@@ -202,7 +230,7 @@ import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
-import { getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos } from '../../assets/images/main events/index.js';
+import { getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos, getNov23EventPhotos } from '../../assets/images/main events/index.js';
 import { 
   Calendar, 
   MapPin, 
@@ -217,10 +245,12 @@ import {
 
 const { t, lang } = useLanguage();
 
-// Current active event selection (defaults to Latest Event: 17-nov-2026)
-const currentEventId = ref('17-nov-2026');
+// Current active event selection (defaults to Latest Event: 23-nov-2026)
+const currentEventId = ref('23-nov-2026');
 
 // Load photos from assets
+const nov23RawUrls = getNov23EventPhotos();
+const nov22RawUrls = getNov22EventPhotos();
 const nov17RawUrls = getNov17EventPhotos();
 const nov16RawUrls = getNov16EventPhotos();
 const nov15RawUrls = getNov15EventPhotos();
@@ -231,6 +261,53 @@ const nov03RawUrls = getTodayEventPhotos();
 const nov01RawUrls = getMainEventPhotos();
 
 const eventsList = computed(() => [
+  {
+    id: '23-nov-2026',
+    dateLabel: lang.value === 'km' ? '២៣ វិច្ឆិកា ២០២៦ (ថ្មី)' : '23 November 2026 (Latest)',
+    tabLabel: lang.value === 'km' ? '២៣ វិច្ឆិកា ២០២៦' : '23 Nov 2026',
+    tabBadge: lang.value === 'km' ? 'ថ្មី' : 'Latest',
+    title: lang.value === 'km'
+      ? 'អបអរសាទរ ពិធីបើកសម្ពោធជាផ្លូវការភោជនីយដ្ឋាន លឺទឹក (LerTeuk Restaurant)'
+      : 'Official Grand Opening of LerTeuk Restaurant',
+    desc: lang.value === 'km'
+      ? `អបអរសាទរ ពិធីបើកសម្ពោធជាផ្លូវការភោជនីយដ្ឋាន លឺទឹក (LerTeuk Restaurant)\n\nថ្ងៃទី២៣ ខែវិច្ឆិកា ឆ្នាំ២០២៦\n\nថ្ងៃនេះ គឺជាព្រឹត្តិការណ៍ដ៏មានអត្ថន័យមួយទៀតរបស់ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍ គូព្រេងព្រឹទ្ធ (KouPrenGPret Harmony Development Center) ក្នុងការបង្កើតទីតាំងមួយដែលផ្តល់ជូននូវរសជាតិអាហារ បរិយាកាសកក់ក្តៅ និងឱកាសនៃការជួបជុំប្រកបដោយភាពសុខដុមរមនា។\n\nLerTeuk Restaurant មិនត្រឹមតែជាកន្លែងទទួលទានអាហារប៉ុណ្ណោះទេ ប៉ុន្តែជាកន្លែងសម្រាប់៖\n\n- ជួបជុំគ្រួសារ និងមនុស្សជាទីស្រឡាញ់។\n- បង្កើតមិត្តភាព និងពង្រឹងទំនាក់ទំនង។\n- ចែករំលែកគំនិត បទពិសោធន៍ និងឱកាសអាជីវកម្ម។\n\nរីករាយជាមួយម្ហូបអាហារ និងសេវាកម្មប្រកបដោយភាពកក់ក្តៅ។\n\nយើងជឿជាក់ថា ការបង្កើតកន្លែងជួបជុំដ៏ល្អមួយ គឺជាផ្នែកមួយនៃការកសាងគ្រួសារ សហគមន៍ និងសង្គមប្រកបដោយសុខដុមរមនា។\n\nសូមថ្លែងអំណរគុណយ៉ាងជ្រាលជ្រៅចំពោះថ្នាក់ដឹកនាំ ក្រុមការងារ ដៃគូសហការ និងភ្ញៀវកិត្តិយសទាំងអស់ ដែលបានចូលរួមគាំទ្រ និងធ្វើឱ្យព្រឹត្តិការណ៍នេះប្រព្រឹត្តទៅដោយជោគជ័យ。\n\nសូមស្វាគមន៍មកកាន់ LerTeuk Restaurant!\nLerTeuk — ទីកន្លែងដែលរសជាតិ ភាពកក់ក្តៅ និងមិត្តភាព ជួបគ្នាក្នុងភាពសុខដុមរមនា។`
+      : `Congratulations on the Official Grand Opening of LerTeuk Restaurant\n\nNovember 23, 2026\n\nToday marks another meaningful milestone for the KouPrenGPret Harmony Development Center in creating a space that offers delicious flavors, a warm atmosphere, and opportunities for harmonious gatherings.\n\nLerTeuk Restaurant is not only a place to dine, but also a space to:\n\n- Gather with family and loved ones.\n- Build friendships and strengthen relationships.\n- Share ideas, experiences, and business opportunities.\n- Enjoy delicious food and warm, welcoming service.\n\nWe believe that creating a great gathering place is part of building harmonious families, communities, and society.\n\nWe extend our deepest gratitude to the leadership, team members, partners, and all distinguished guests who participated, supported, and made this event a great success.\n\nWelcome to LerTeuk Restaurant!\n\nLerTeuk — Where flavor, warmth, and friendship come together in harmony.`,
+    photos: nov23RawUrls.map((src, index) => ({
+      id: index,
+      src,
+      isDrone: false,
+      originalIndex: index,
+      alt: `23 Nov 2026 LerTeuk Restaurant Grand Opening Photo ${index + 1}`
+    })),
+    hasCategories: false,
+    hasVideo: false
+  },
+  {
+    id: '22-nov-2026',
+    dateLabel: lang.value === 'km' ? '២២ វិច្ឆិកា ២០២៦' : '22 November 2026',
+    tabLabel: lang.value === 'km' ? '២២ វិច្ឆិកា ២០២៦' : '22 Nov 2026',
+    tabBadge: lang.value === 'km' ? 'CEO Visit' : 'CEO Visit',
+    title: lang.value === 'km'
+      ? 'ដំណើរទស្សនកិច្ច និងការផ្លាស់ប្តូរចំណេះដឹងនៅ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា'
+      : 'A Visit and Knowledge Exchange at KouPrenGPret Harmony Development Center',
+    desc: lang.value === 'km'
+      ? `ថ្ងៃទី២២ ខែវិច្ឆិកា ឆ្នាំ២០២៦\n\nដំណើរទស្សនកិច្ច និងការផ្លាស់ប្តូរចំណេះដឹងនៅ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា\n\nគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា មានកិត្តិយស និងសេចក្តីសោមនស្សរីករាយ ដែលបានទទួលស្វាគមន៍ដំណើរទស្សនកិច្ចរបស់ថ្នាក់ដឹកនាំ នៃវិទ្យាស្ថានស៊ីអ៊ីអូ។\n\nដំណើរទស្សនកិច្ចនេះ គឺជាឱកាសដ៏មានតម្លៃសម្រាប់ការផ្លាស់ប្តូរចំណេះដឹង បទពិសោធន៍ និងទស្សនវិស័យ ព្រមទាំងការពិភាក្សាស្វែងរកលទ្ធភាពនៃកិច្ចសហប្រតិបត្តិការនាពេលអនាគត ក្នុងវិស័យអភិវឌ្ឍភាពជាអ្នកដឹកនាំ ការគ្រប់គ្រងស្ថាប័ន ការអភិវឌ្ឍធនធានមនុស្ស និងការរួមចំណែកបង្កើតតម្លៃជាវិជ្ជមានសម្រាប់សង្គម។\n\nយើងខ្ញុំជឿជាក់ថា ការចែករំលែកចំណេះដឹង ការផ្លាស់ប្តូរបទពិសោធន៍ និងការកសាងភាពជាដៃគូប្រកបដោយទំនុកចិត្ត គឺជាមូលដ្ឋានដ៏សំខាន់ក្នុងការជំរុញការអភិវឌ្ឍ និងបង្កើតភាពរីកចម្រើនប្រកបដោយចីរភាព។\n\nគូព្រេងព្រឹទ្ធ សូមសម្តែងនូវការថ្លែងអំណរគុណយ៉ាងជ្រាលជ្រៅចំពោះថ្នាក់ដឹកនាំ នៃវិទ្យាស្ថានស៊ីអ៊ីអូ ដែលបានចំណាយពេលវេលាដ៏មានតម្លៃ និងផ្តល់កិត្តិយសមកកាន់មជ្ឈមណ្ឌលរបស់យើង។ យើងខ្ញុំសង្ឃឹមថា ជំនួបដ៏មានអត្ថន័យនេះ នឹងក្លាយជាចំណុចចាប់ផ្តើមនៃទំនាក់ទំនងល្អ និងកិច្ចសហប្រតិបត្តិការប្រកបដោយផ្លែផ្កានាពេលអនាគត។\n\nHarmony in Life\nសុខដុមរមនាក្នុងជីវិត`
+      : `On the 22nd November 2026\n\nA Visit and Knowledge Exchange at KouPrenGPret Harmony Development Center\n\nKouPrenGPret Harmony Development Center is honored and delighted to have welcomed the leadership team of CEO Institute for a visit to our Center.\n\nThis visit provided a valuable opportunity to exchange knowledge, experiences, and perspectives, while exploring potential areas of future collaboration in leadership development, institutional management, human resource development, and creating shared value for society.\n\nWe firmly believe that knowledge sharing, the exchange of experiences, and building partnerships based on mutual trust are essential foundations for fostering development and achieving sustainable growth.\n\nKouPrenGPret would like to express its sincere appreciation to the leadership team of CEO Institute for their valuable time and for honoring our Center with their visit. We hope that this meaningful engagement will mark the beginning of a positive relationship and fruitful collaboration in the future.\n\nHarmony in Life\nសុខដុមរមនាក្នុងជីវិត`,
+    photos: nov22RawUrls.map((src, index) => ({
+      id: index,
+      src,
+      isDrone: false,
+      originalIndex: index,
+      alt: `22 Nov 2026 CEO Institute Visit Photo ${index + 1}`
+    })),
+    hasCategories: false,
+    hasVideo: true,
+    videoType: 'youtube',
+    isShort: true,
+    youtubeUrl: 'https://youtube.com/shorts/1462ImxCE7A',
+    facebookUrl: 'https://www.facebook.com/share/r/1FUSR4VBsr/',
+    videoIframeUrl: 'https://www.youtube.com/embed/1462ImxCE7A?rel=0&modestbranding=1&playsinline=1'
+  },
   {
     id: '17-nov-2026',
     dateLabel: lang.value === 'km' ? '១៧ វិច្ឆិកា ២០២៦ (ថ្មី)' : '17 November 2026 (Latest)',
@@ -402,7 +479,9 @@ const eventsList = computed(() => [
       };
     }),
     hasCategories: true,
-    hasVideo: true
+    hasVideo: true,
+    videoUrl: 'https://www.facebook.com/kouprengpret/videos/2375841119822345/',
+    videoIframeUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fkouprengpret%2Fvideos%2F2375841119822345%2F&show_text=false&t=0'
   }
 ]);
 
@@ -767,6 +846,56 @@ const closeGalleryModal = () => {
   border-radius: 12px;
 }
 
+.header-video-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.yt-watch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: #ff0000;
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(255, 0, 0, 0.25);
+}
+
+.yt-watch-btn:hover {
+  background: #cc0000;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 0, 0, 0.35);
+  color: #ffffff;
+}
+
+.youtube-badge {
+  background: #fee2e2 !important;
+  color: #dc2626 !important;
+  border-color: #fca5a5 !important;
+}
+
+.video-short-wrapper {
+  max-width: 420px !important;
+  aspect-ratio: 9 / 16 !important;
+  margin: 0 auto;
+}
+
+.video-iframe-player {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
 .fb-watch-btn {
   display: inline-flex;
   align-items: center;
@@ -867,7 +996,57 @@ const closeGalleryModal = () => {
     gap: 12px;
   }
 
-  .fb-watch-btn {
+  .header-video-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.yt-watch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: #ff0000;
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(255, 0, 0, 0.25);
+}
+
+.yt-watch-btn:hover {
+  background: #cc0000;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 0, 0, 0.35);
+  color: #ffffff;
+}
+
+.youtube-badge {
+  background: #fee2e2 !important;
+  color: #dc2626 !important;
+  border-color: #fca5a5 !important;
+}
+
+.video-short-wrapper {
+  max-width: 420px !important;
+  aspect-ratio: 9 / 16 !important;
+  margin: 0 auto;
+}
+
+.video-iframe-player {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.fb-watch-btn {
     width: 100%;
     justify-content: center;
   }

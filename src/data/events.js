@@ -254,6 +254,28 @@ export const eventsData = {
     "mainEvents": [
       {
         "id": 1,
+        "title": "អបអរសាទរ ពិធីបើកសម្ពោធជាផ្លូវការភោជនីយដ្ឋាន លឺទឹក (LerTeuk Restaurant)",
+        "subtitle": "កន្លែងជួបជុំប្រកបដោយរសជាតិអាហារ បរិយាកាសកក់ក្តៅ និងភាពសុខដុមរមនា",
+        "date": "ថ្ងៃទី ២៣ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦",
+        "time": "២៣ វិច្ឆិកា ២០២៦",
+        "location": "កោះស្លាកែត ស្ទូឌីយោ និងរីសត",
+        "tag": "ពិធីសម្ពោធផ្លូវការ",
+        "image": "/images/events/ler-teuk-restaurant-23-nov-2026.webp",
+        "desc": "អបអរសាទរ ពិធីបើកសម្ពោធជាផ្លូវការភោជនីយដ្ឋាន លឺទឹក (LerTeuk Restaurant)\n\nថ្ងៃទី២៣ ខែវិច្ឆិកា ឆ្នាំ២០២៦\n\nថ្ងៃនេះ គឺជាព្រឹត្តិការណ៍ដ៏មានអត្ថន័យមួយទៀតរបស់ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍ គូព្រេងព្រឹទ្ធ (KouPrenGPret Harmony Development Center) ក្នុងការបង្កើតទីតាំងមួយដែលផ្តល់ជូននូវរសជាតិអាហារ បរិយាកាសកក់ក្តៅ និងឱកាសនៃការជួបជុំប្រកបដោយភាពសុខដុមរមនា។\n\nLerTeuk Restaurant មិនត្រឹមតែជាកន្លែងទទួលទានអាហារប៉ុណ្ណោះទេ ប៉ុន្តែជាកន្លែងសម្រាប់៖\n\n- ជួបជុំគ្រួសារ និងមនុស្សជាទីស្រឡាញ់។\n- បង្កើតមិត្តភាព និងពង្រឹងទំនាក់ទំនង។\n- ចែករំលែកគំនិត បទពិសោធន៍ និងឱកាសអាជីវកម្ម។\n\nរីករាយជាមួយម្ហូបអាហារ និងសេវាកម្មប្រកបដោយភាពកក់ក្តៅ។\n\nយើងជឿជាក់ថា ការបង្កើតកន្លែងជួបជុំដ៏ល្អមួយ គឺជាផ្នែកមួយនៃការកសាងគ្រួសារ សហគមន៍ និងសង្គមប្រកបដោយសុខដុមរមនា។\n\nសូមថ្លែងអំណរគុណយ៉ាងជ្រាលជ្រៅចំពោះថ្នាក់ដឹកនាំ ក្រុមការងារ ដៃគូសហការ និងភ្ញៀវកិត្តិយសទាំងអស់ ដែលបានចូលរួមគាំទ្រ និងធ្វើឱ្យព្រឹត្តិការណ៍នេះប្រព្រឹត្តទៅដោយជោគជ័យ។\n\nសូមស្វាគមន៍មកកាន់ LerTeuk Restaurant!\nLerTeuk — ទីកន្លែងដែលរសជាតិ ភាពកក់ក្តៅ និងមិត្តភាព ជួបគ្នាក្នុងភាពសុខដុមរមនា។"
+      },
+      {
+        "id": 2,
+        "title": "ដំណើរទស្សនកិច្ច និងការផ្លាស់ប្តូរចំណេះដឹងនៅ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា",
+        "subtitle": "ដំណើរទស្សនកិច្ចរបស់ថ្នាក់ដឹកនាំ នៃវិទ្យាស្ថានស៊ីអ៊ីអូ (CEO Institute)",
+        "date": "ថ្ងៃទី ២២ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦",
+        "time": "២២ វិច្ឆិកា ២០២៦",
+        "location": "គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា",
+        "tag": "ទស្សនកិច្ច",
+        "image": "/images/events/ceo-institute-visit-22-nov-2026.webp",
+        "desc": "ថ្ងៃទី២២ ខែវិច្ឆិកា ឆ្នាំ២០២៦\n\nដំណើរទស្សនកិច្ច និងការផ្លាស់ប្តូរចំណេះដឹងនៅ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា\n\nគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា មានកិត្តិយស និងសេចក្តីសោមនស្សរីករាយ ដែលបានទទួលស្វាគមន៍ដំណើរទស្សនកិច្ចរបស់ថ្នាក់ដឹកនាំ នៃវិទ្យាស្ថានស៊ីអ៊ីអូ។\n\nដំណើរទស្សនកិច្ចនេះ គឺជាឱកាសដ៏មានតម្លៃសម្រាប់ការផ្លាស់ប្តូរចំណេះដឹង បទពិសោធន៍ និងទស្សនវិស័យ ព្រមទាំងការពិភាក្សាស្វែងរកលទ្ធភាពនៃកិច្ចសហប្រតិបត្តិការនាពេលអនាគត ក្នុងវិស័យអភិវឌ្ឍភាពជាអ្នកដឹកនាំ ការគ្រប់គ្រងស្ថាប័ន ការអភិវឌ្ឍធនធានមនុស្ស និងការរួមចំណែកបង្កើតតម្លៃជាវិជ្ជមានសម្រាប់សង្គម។\n\nយើងខ្ញុំជឿជាក់ថា ការចែករំលែកចំណេះដឹង ការផ្លាស់ប្តូរបទពិសោធន៍ និងការកសាងភាពជាដៃគូប្រកបដោយទំនុកចិត្ត គឺជាមូលដ្ឋានដ៏សំខាន់ក្នុងការជំរុញការអភិវឌ្ឍ និងបង្កើតភាពរីកចម្រើនប្រកបដោយចីរភាព។\n\nគូព្រេងព្រឹទ្ធ សូមសម្តែងនូវការថ្លែងអំណរគុណយ៉ាងជ្រាលជ្រៅចំពោះថ្នាក់ដឹកនាំ នៃវិទ្យាស្ថានស៊ីអ៊ីអូ ដែលបានចំណាយពេលវេលាដ៏មានតម្លៃ និងផ្តល់កិត្តិយសមកកាន់មជ្ឈមណ្ឌលរបស់យើង។ យើងខ្ញុំសង្ឃឹមថា ជំនួបដ៏មានអត្ថន័យនេះ នឹងក្លាយជាចំណុចចាប់ផ្តើមនៃទំនាក់ទំនងល្អ និងកិច្ចសហប្រតិបត្តិការប្រកបដោយផ្លែផ្កានាពេលអនាគត។\n\nHarmony in Life\nសុខដុមរមនាក្នុងជីវិត"
+      },
+      {
+        "id": 2,
         "title": "ការចូលរួមក្នុងព្រឹត្តិការណ៍ Francophonie នៅកម្ពុជា",
         "subtitle": "បង្ហាញពីភាពសម្បូរបែបនៃប្រពៃណី វប្បធម៌ អរិយធម៌ អត្តសញ្ញាណជាតិខ្មែរ និងម្ហូបអាហារខ្មែរ",
         "date": "ថ្ងៃទី ១៧ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦",
@@ -386,6 +408,28 @@ export const eventsData = {
     "mainEvents": [
       {
         "id": 1,
+        "title": "Official Grand Opening of LerTeuk Restaurant",
+        "subtitle": "Where Flavor, Warmth, and Friendship Come Together in Harmony",
+        "date": "November 23, 2026",
+        "time": "November 23, 2026",
+        "location": "Koh Slaket Studios & Resort",
+        "tag": "Grand Opening",
+        "image": "/images/events/ler-teuk-restaurant-23-nov-2026.webp",
+        "desc": "Congratulations on the Official Grand Opening of LerTeuk Restaurant\n\nNovember 23, 2026\n\nToday marks another meaningful milestone for the KouPrenGPret Harmony Development Center in creating a space that offers delicious flavors, a warm atmosphere, and opportunities for harmonious gatherings.\n\nLerTeuk Restaurant is not only a place to dine, but also a space to:\n\n- Gather with family and loved ones.\n- Build friendships and strengthen relationships.\n- Share ideas, experiences, and business opportunities.\n- Enjoy delicious food and warm, welcoming service.\n\nWe believe that creating a great gathering place is part of building harmonious families, communities, and society.\n\nWe extend our deepest gratitude to the leadership, team members, partners, and all distinguished guests who participated, supported, and made this event a great success.\n\nWelcome to LerTeuk Restaurant!\n\nLerTeuk — Where flavor, warmth, and friendship come together in harmony."
+      },
+      {
+        "id": 2,
+        "title": "A Visit and Knowledge Exchange at KouPrenGPret Harmony Development Center",
+        "subtitle": "Welcoming the Leadership Team of CEO Institute",
+        "date": "November 22, 2026",
+        "time": "November 22, 2026",
+        "location": "KouPrenGPret Harmony Development Center",
+        "tag": "Official Visit",
+        "image": "/images/events/ceo-institute-visit-22-nov-2026.webp",
+        "desc": "On the 22nd November 2026\n\nA Visit and Knowledge Exchange at KouPrenGPret Harmony Development Center\n\nKouPrenGPret Harmony Development Center is honored and delighted to have welcomed the leadership team of CEO Institute for a visit to our Center.\n\nThis visit provided a valuable opportunity to exchange knowledge, experiences, and perspectives, while exploring potential areas of future collaboration in leadership development, institutional management, human resource development, and creating shared value for society.\n\nWe firmly believe that knowledge sharing, the exchange of experiences, and building partnerships based on mutual trust are essential foundations for fostering development and achieving sustainable growth.\n\nKouPrenGPret would like to express its sincere appreciation to the leadership team of CEO Institute for their valuable time and for honoring our Center with their visit. We hope that this meaningful engagement will mark the beginning of a positive relationship and fruitful collaboration in the future.\n\nHarmony in Life\nសុខដុមរមនាក្នុងជីវិត"
+      },
+      {
+        "id": 2,
         "title": "Participation in the Francophonie Event in Cambodia",
         "subtitle": "Showcasing Cambodia's Rich Cultural Heritage, Traditions, and Culinary Identity",
         "date": "November 17, 2026",
