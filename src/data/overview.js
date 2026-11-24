@@ -695,7 +695,7 @@ export const overviewData = {
     },
     "biography": {
       "name": "ពេជ្រ ចិត្រា",
-      "subtitle": "សហគ្រិន | ផលិតករ | អ្នកជំរុញការអភិវឌ្ឍសង្គម | ពិធីករ",
+      "subtitle": "ស្ថាបនិក និងប្រធានក្រុមប្រឹក្សាភិបាល",
       "title": "ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប",
       "focusLabel": "វិស័យអាជីវកម្ម៖",
       "focus": "នវានុវត្តន៍ផ្នែកបដិសណ្ឋារកិច្ច និងទេសចរណ៍ | សុខុមាលភាព | ការអប់រំ | ភាពយន្ត ប្រព័ន្ធផ្សព្វផ្សាយ និងការកម្សាន្ត",
@@ -1421,7 +1421,7 @@ export const overviewData = {
     },
     "biography": {
       "name": "PICH CHETRA",
-      "subtitle": "Entrepreneur | Producer | Advocate | Host",
+      "subtitle": "Founder & Chairman of the Board of Directors",
       "title": "Professional Biography",
       "focusLabel": "Business Focus:",
       "focus": "Hospitality & Tourism Innovation | Wellness | Education | Film, Media & Entertainment",
