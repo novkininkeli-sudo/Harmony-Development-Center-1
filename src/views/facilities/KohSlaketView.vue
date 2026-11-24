@@ -70,7 +70,7 @@
               preload="metadata"
               :poster="imgDJI0048"
             >
-              <source src="/videos/koh-slaket-intro.mp4" type="video/mp4" />
+              <source :src="videoSrc" type="video/mp4" />
               <!-- Fallback to embedded Facebook player if browser does not support HTML5 video -->
               <iframe 
                 src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FKohSlaketStudios%2Fvideos%2F1855042635513670%2F&show_text=false&t=0" 
@@ -551,6 +551,9 @@ import imgCapture2 from '../../assets/images/korsala/capture_1772950058522.webp'
 import img0323 from '../../assets/images/korsala/IMG_0323.webp';
 
 const { t, lang, openInquiryModal } = useLanguage();
+
+// Video source resolved via dynamic URL so Vite build does not fail on Vercel deployment
+const videoSrc = ref('/videos/koh-slaket-intro.mp4');
 
 const galleryImages = [
   { src: imgDJI0048 },
