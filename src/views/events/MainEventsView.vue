@@ -134,7 +134,7 @@
         </div>
       </section>
 
-      <!-- Video Highlights Section (Facebook Video) -->
+      <!-- Video Highlights Section (YouTube or Facebook Video) -->
       <section v-if="activeEvent.hasVideo" class="content-box video-section-card">
         <div class="video-header">
           <div class="header-left">
@@ -142,27 +142,55 @@
             <h3 class="video-heading">
               {{ lang === 'km' ? 'វីដេអូសកម្មភាពកម្មវិធី (Event Video)' : 'Event Highlights Video' }}
             </h3>
-            <span class="video-badge-pill">
+            <span class="video-badge-pill" :class="{ 'youtube-badge': activeEvent.videoType === 'youtube' }">
               <Play size="11" />
-              <span>Facebook Video</span>
+              <span>{{ activeEvent.videoType === 'youtube' ? 'YouTube' : 'Facebook Video' }}</span>
             </span>
           </div>
 
-          <a 
-            :href="activeEvent.videoUrl || 'https://www.facebook.com/share/r/1FUSR4VBsr/'" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            class="fb-watch-btn"
-          >
-            <span>{{ lang === 'km' ? 'មើលនៅលើ Facebook' : 'Watch on Facebook' }}</span>
-            <ExternalLink size="14" />
-          </a>
+          <div class="header-video-actions">
+            <a 
+              v-if="activeEvent.youtubeUrl"
+              :href="activeEvent.youtubeUrl" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="yt-watch-btn"
+            >
+              <span>{{ lang === 'km' ? 'មើលនៅលើ YouTube' : 'Watch on YouTube' }}</span>
+              <ExternalLink size="14" />
+            </a>
+
+            <a 
+              v-if="activeEvent.facebookUrl || (!activeEvent.youtubeUrl && activeEvent.videoUrl)"
+              :href="activeEvent.facebookUrl || activeEvent.videoUrl" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="fb-watch-btn"
+            >
+              <span>{{ lang === 'km' ? 'មើលនៅលើ Facebook' : 'Watch on Facebook' }}</span>
+              <ExternalLink size="14" />
+            </a>
+          </div>
         </div>
 
-        <div class="video-player-wrapper">
+        <div class="video-player-wrapper" :class="{ 'video-short-wrapper': activeEvent.isShort }">
+          <!-- YouTube Embedded Player (Smooth & Direct on all mobile phones & PCs) -->
           <iframe 
-            :src="activeEvent.videoIframeUrl || 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fwatch%2F%3Fv%3D1397829662280718&show_text=false&t=0'" 
-            class="fb-video-iframe"
+            v-if="activeEvent.videoType === 'youtube'"
+            :src="activeEvent.videoIframeUrl" 
+            class="video-iframe-player"
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+            allowfullscreen
+            loading="lazy"
+            title="Event Highlights Video"
+          ></iframe>
+
+          <!-- Facebook Embedded Player fallback -->
+          <iframe 
+            v-else
+            :src="activeEvent.videoIframeUrl" 
+            class="video-iframe-player fb-video-iframe"
             scrolling="no" 
             frameborder="0" 
             allowfullscreen="true" 
@@ -175,8 +203,8 @@
         <div class="video-helper-bar">
           <span class="video-helper-text">
             {{ lang === 'km' 
-              ? 'ប្រសិនបើវីដេអូមិនបង្ហាញដោយសារគោលការណ៍ Privacy/Cookie របស់ Facebook សូមចុចប៊ូតុង "មើលនៅលើ Facebook" ខាងលើ។' 
-              : 'If the Facebook video is blocked by browser cookie policies, click "Watch on Facebook" above.' }}
+              ? 'លោកអ្នកអាចទស្សនាវីដេអូដោយផ្ទាល់នៅលើគេហទំព័រ ឬចុចប៊ូតុងខាងលើដើម្បីទស្សនានៅលើ YouTube / Facebook។' 
+              : 'You can watch the video directly on the website or click above to watch on YouTube / Facebook.' }}
           </span>
         </div>
       </section>
@@ -252,8 +280,11 @@ const eventsList = computed(() => [
     })),
     hasCategories: false,
     hasVideo: true,
-    videoUrl: 'https://www.facebook.com/share/r/1FUSR4VBsr/',
-    videoIframeUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fwatch%2F%3Fv%3D1397829662280718&show_text=false&t=0'
+    videoType: 'youtube',
+    isShort: true,
+    youtubeUrl: 'https://youtube.com/shorts/1462ImxCE7A',
+    facebookUrl: 'https://www.facebook.com/share/r/1FUSR4VBsr/',
+    videoIframeUrl: 'https://www.youtube.com/embed/1462ImxCE7A?rel=0&modestbranding=1&playsinline=1'
   },
   {
     id: '17-nov-2026',
@@ -793,6 +824,56 @@ const closeGalleryModal = () => {
   border-radius: 12px;
 }
 
+.header-video-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.yt-watch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: #ff0000;
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(255, 0, 0, 0.25);
+}
+
+.yt-watch-btn:hover {
+  background: #cc0000;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 0, 0, 0.35);
+  color: #ffffff;
+}
+
+.youtube-badge {
+  background: #fee2e2 !important;
+  color: #dc2626 !important;
+  border-color: #fca5a5 !important;
+}
+
+.video-short-wrapper {
+  max-width: 420px !important;
+  aspect-ratio: 9 / 16 !important;
+  margin: 0 auto;
+}
+
+.video-iframe-player {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
 .fb-watch-btn {
   display: inline-flex;
   align-items: center;
@@ -893,7 +974,57 @@ const closeGalleryModal = () => {
     gap: 12px;
   }
 
-  .fb-watch-btn {
+  .header-video-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.yt-watch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: #ff0000;
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(255, 0, 0, 0.25);
+}
+
+.yt-watch-btn:hover {
+  background: #cc0000;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 0, 0, 0.35);
+  color: #ffffff;
+}
+
+.youtube-badge {
+  background: #fee2e2 !important;
+  color: #dc2626 !important;
+  border-color: #fca5a5 !important;
+}
+
+.video-short-wrapper {
+  max-width: 420px !important;
+  aspect-ratio: 9 / 16 !important;
+  margin: 0 auto;
+}
+
+.video-iframe-player {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.fb-watch-btn {
     width: 100%;
     justify-content: center;
   }
