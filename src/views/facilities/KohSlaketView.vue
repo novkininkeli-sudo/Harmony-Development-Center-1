@@ -49,47 +49,47 @@
               </div>
             </div>
 
-            <a 
-              href="https://www.facebook.com/share/v/14vojAuHAkD/" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              class="fb-watch-btn"
-            >
-              <span>{{ lang === 'km' ? 'មើលនៅលើ Facebook' : 'Watch on Facebook' }}</span>
-              <ExternalLink size="14" />
-            </a>
+            <div class="header-video-actions">
+              <a 
+                href="https://youtu.be/-z5v5fLMQac" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="yt-watch-btn"
+              >
+                <span>{{ lang === 'km' ? 'មើលនៅលើ YouTube' : 'Watch on YouTube' }}</span>
+                <ExternalLink size="14" />
+              </a>
+
+              <a 
+                href="https://www.facebook.com/share/v/14vojAuHAkD/" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="fb-watch-btn"
+              >
+                <span>{{ lang === 'km' ? 'មើលនៅលើ Facebook' : 'Watch on Facebook' }}</span>
+                <ExternalLink size="14" />
+              </a>
+            </div>
           </div>
 
-          <!-- Direct Native HTML5 Video Player (Plays smoothly on Mobile & All Devices) -->
+          <!-- YouTube Embedded Video Player (Plays smoothly on Mobile & All Devices) -->
           <div class="video-player-wrapper">
-            <video 
-              class="html5-video-player"
-              controls
-              playsinline
-              webkit-playsinline
-              preload="metadata"
-              :poster="imgDJI0048"
-            >
-              <source :src="videoSrc" type="video/mp4" />
-              <!-- Fallback to embedded Facebook player if browser does not support HTML5 video -->
-              <iframe 
-                src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FKohSlaketStudios%2Fvideos%2F1855042635513670%2F&show_text=false&t=0" 
-                class="fb-video-iframe"
-                scrolling="no" 
-                frameborder="0" 
-                allowfullscreen="true" 
-                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                loading="lazy"
-                title="Koh Slaket Studios Video"
-              ></iframe>
-            </video>
+            <iframe 
+              src="https://www.youtube.com/embed/-z5v5fLMQac?rel=0&modestbranding=1&playsinline=1" 
+              class="video-iframe-player"
+              frameborder="0" 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+              allowfullscreen
+              loading="lazy"
+              title="Koh Slaket Studios Video"
+            ></iframe>
           </div>
 
           <div class="video-helper-bar">
             <span class="video-helper-text">
               {{ lang === 'km' 
-                ? 'លោកអ្នកអាចចុចទស្សនាផ្ទាល់នៅលើទូរស័ព្ទដៃ និងកុំព្យូទ័របានយ៉ាងរលូន ឬចុច "មើលនៅលើ Facebook" ខាងលើ។' 
-                : 'Watch directly on mobile phones, tablets, or computers, or click "Watch on Facebook" above.' }}
+                ? 'លោកអ្នកអាចចុចទស្សនាផ្ទាល់នៅលើទូរស័ព្ទដៃ និងកុំព្យូទ័របានយ៉ាងរលូន ឬចុចប៊ូតុងខាងលើដើម្បីទស្សនានៅលើ YouTube / Facebook។' 
+                : 'Watch directly on mobile phones, tablets, or computers, or click above to watch on YouTube / Facebook.' }}
             </span>
           </div>
         </section>
@@ -1239,6 +1239,44 @@ onUnmounted(() => {
   font-size: 0.82rem;
   color: #64748b;
   display: block;
+}
+
+.header-video-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.yt-watch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #ff0000;
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  box-shadow: 0 2px 8px rgba(255, 0, 0, 0.25);
+}
+
+.yt-watch-btn:hover {
+  background: #cc0000;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 0, 0, 0.35);
+  color: #ffffff;
+}
+
+.video-iframe-player {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
 }
 
 .fb-watch-btn {
