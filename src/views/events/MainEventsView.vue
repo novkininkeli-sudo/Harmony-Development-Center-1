@@ -23,9 +23,9 @@
             :class="{ active: currentEventId === ev.id }"
             @click="switchEvent(ev.id)"
           >
-            <component :is="ev.id === '23-nov-2026' || ev.id === '22-nov-2026' || ev.id === '17-nov-2026' || ev.id === '16-nov-2026' || ev.id === '15-nov-2026' || ev.id === '14-nov-2026' || ev.id === '12-nov-2026' || ev.id === '07-nov-2026' ? Sparkles : Calendar" size="14" class="tab-ico" />
+            <component :is="ev.id === '24-nov-2026' || ev.id === '23-nov-2026' || ev.id === '22-nov-2026' || ev.id === '17-nov-2026' || ev.id === '16-nov-2026' || ev.id === '15-nov-2026' || ev.id === '14-nov-2026' || ev.id === '12-nov-2026' || ev.id === '07-nov-2026' ? Sparkles : Calendar" size="14" class="tab-ico" />
             <span class="tab-date">{{ ev.tabLabel }}</span>
-            <span class="tab-badge-pill" :class="{ 'badge-today': ev.id === '23-nov-2026' || ev.id === '22-nov-2026' || ev.id === '17-nov-2026' || ev.id === '16-nov-2026' }">{{ ev.tabBadge }}</span>
+            <span class="tab-badge-pill" :class="{ 'badge-today': ev.id === '24-nov-2026' || ev.id === '23-nov-2026' || ev.id === '22-nov-2026' || ev.id === '17-nov-2026' || ev.id === '16-nov-2026' }">{{ ev.tabBadge }}</span>
             <span class="tab-photo-count">({{ ev.photos.length }})</span>
           </button>
         </div>
@@ -230,25 +230,26 @@ import { useLanguage } from '../../composables/useLanguage';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
-import { getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos, getNov23EventPhotos } from '../../assets/images/main events/index.js';
+import { getNov24EventPhotos, getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos, getNov23EventPhotos } from '../../assets/images/main events/index.js';
 import { 
   Calendar, 
   MapPin, 
   Building, 
   Sparkles, 
   Camera, 
-  ZoomIn,
-  Film,
-  Play,
+  ZoomIn, 
+  Film, 
+  Play, 
   ExternalLink 
 } from 'lucide-vue-next';
 
 const { t, lang } = useLanguage();
 
-// Current active event selection (defaults to Latest Event: 23-nov-2026)
-const currentEventId = ref('23-nov-2026');
+// Current active event selection (defaults to Latest Event: 24-nov-2026)
+const currentEventId = ref('24-nov-2026');
 
 // Load photos from assets
+const nov24RawUrls = getNov24EventPhotos();
 const nov23RawUrls = getNov23EventPhotos();
 const nov22RawUrls = getNov22EventPhotos();
 const nov17RawUrls = getNov17EventPhotos();
@@ -262,10 +263,31 @@ const nov01RawUrls = getMainEventPhotos();
 
 const eventsList = computed(() => [
   {
-    id: '23-nov-2026',
-    dateLabel: lang.value === 'km' ? '២៣ វិច្ឆិកា ២០២៦ (ថ្មី)' : '23 November 2026 (Latest)',
-    tabLabel: lang.value === 'km' ? '២៣ វិច្ឆិកា ២០២៦' : '23 Nov 2026',
+    id: '24-nov-2026',
+    dateLabel: lang.value === 'km' ? '២៤ វិច្ឆិកា ២០២៦ (ថ្មី)' : '24 November 2026 (Latest)',
+    tabLabel: lang.value === 'km' ? '២៤ វិច្ឆិកា ២០២៦' : '24 Nov 2026',
     tabBadge: lang.value === 'km' ? 'ថ្មី' : 'Latest',
+    title: lang.value === 'km'
+      ? 'ការចូលរួមអបអរសាទរ ក្នុងពិធីបញ្ចុះបឋមសិលា សាងសង់រូបសំណាកព្រះបរមរូបព្រះវិស្ណុ'
+      : 'Participation in the Groundbreaking Ceremony for the Construction of the Monumental Statue of Lord Vishnu',
+    desc: lang.value === 'km'
+      ? `នាព្រឹកថ្ងៃអង្គារ ទី២៤ ខែវិច្ឆិកា ឆ្នាំ២០២៦ លោកស្រី ច័ន្ទ ដាវី សហស្ថាបនិក និងអគ្គនាយិកាគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា រួមជាមួយសមាជិកក្រុមប្រឹក្សាភិបាល និងសមាជិកគូព្រេងព្រឹទ្ធប្រមាណ ២០ រូប បានអញ្ជើញចូលរួមក្នុងពិធីបញ្ចុះបឋមសិលា សាងសង់រូបសំណាកព្រះបរមរូបព្រះវិស្ណុ ក្រោមអធិបតីភាពដ៏ខ្ពង់ខ្ពស់របស់ សម្ដេចកិត្តិសង្គហបណ្ឌិត ម៉ែន សំអន ឧត្តមប្រឹក្សាផ្ទាល់ព្រះមហាក្សត្រ។\n\nពិធីដ៏មានអត្ថន័យនេះ បានប្រារព្ធឡើងនៅវត្តតេជោសម្មាទិដ្ឋិ ហៅវត្តឳសុច ស្ថិតក្នុងតំបន់អភិវឌ្ឍន៍ ៩អិនជី ភូមិវិហារសួគ៌ជើង ឃុំវិហារសួគ៌ ស្រុកខ្សាច់កណ្តាល ខេត្តកណ្តាល ដោយមានការអញ្ជើញចូលរួមពីសំណាក់ថ្នាក់ដឹកនាំជាន់ខ្ពស់ មន្ត្រីរាជការ ឧកញ៉ា លោកជំទាវ ព្រមទាំងភ្ញៀវកិត្តិយសជាតិ និងអន្តរជាតិជាច្រើនរូប។\n\nព្រះវិស្ណុ៖ និមិត្តរូបនៃការថែរក្សា ការការពារ និងសុខដុមរមនានៃលោក\n\nក្នុងជំនឿព្រហ្មញ្ញសាសនា ព្រះវិស្ណុ ឬព្រះនារាយណ៍ គឺជាទេពសំខាន់មួយអង្គក្នុងចំណោមព្រះត្រៃមូរតិ ដែលត្រូវបានគោរពក្នុងនាមជាទេពថែរក្សា និងការពារលោក ព្រមទាំងជានិមិត្តរូបនៃការរក្សាលំនឹង សណ្តាប់ធ្នាប់ និងសុខដុមរមនានៃចក្រវាល។\n\nជំនឿលើព្រះវិស្ណុមានឫសគល់យ៉ាងជ្រាលជ្រៅក្នុងប្រវត្តិសាស្ត្រ និងអរិយធម៌ខ្មែរ។ ចាប់តាំងពីសម័យមុនអង្គរ រហូតដល់សម័យអង្គរ ព្រះវិស្ណុត្រូវបានបង្ហាញតាមរយៈចម្លាក់បុរាណ សិល្បៈសាសនា និងស្ថាបត្យកម្មប្រាសាទខ្មែរ។ ជាពិសេស ប្រាសាទអង្គរវត្ត ដែលត្រូវបានកសាងឡើងក្នុងរាជ្យព្រះបាទសូរ្យវរ្ម័នទី២ ក៏មានទំនាក់ទំនងយ៉ាងសំខាន់ជាមួយជំនឿលើព្រះវិស្ណុផងដែរ។\n\nមរតកទាំងនេះមិនត្រឹមតែបង្ហាញពីជំនឿសាសនារបស់បុព្វបុរសខ្មែរប៉ុណ្ណោះទេ ប៉ុន្តែថែមទាំងឆ្លុះបញ្ចាំងពីប្រាជ្ញា សិល្បៈ ស្នាដៃស្ថាបត្យកម្ម និងអត្តសញ្ញាណអរិយធម៌ជាតិ ដែលបានបន្តបន្សល់ទុកពីមួយជំនាន់ទៅមួយជំនាន់។ ទោះបីជាកម្ពុជាបច្ចុប្បន្នជាប្រទេសដែលប្រជាជនភាគច្រើនកាន់ព្រះពុទ្ធសាសនាក៏ដោយ ក៏ស្រទាប់ជំនឿព្រហ្មញ្ញសាសនាបានបន្សល់នូវឥទ្ធិពលយ៉ាងសំខាន់ក្នុងវប្បធម៌ ប្រពៃណី និងស្មារតីអរិយធម៌ខ្មែរ។\n\nរូបសំណាកព្រះបរមរូបព្រះវិស្ណុ ដែលសាងសង់ឡើងពីស្ពាន់ មានកម្ពស់ ១៥ ម៉ែត្រ គឺជាសមិទ្ធផលដ៏មានអត្ថន័យនៃកិច្ចសហប្រតិបត្តិការកម្ពុជា-ឥណ្ឌា ដែលមានគោលបំណងលើកតម្កើងតម្លៃជំនឿសាសនា ថែរក្សាអត្តសញ្ញាណជាតិ និងរួមចំណែកអភិរក្សបេតិកភណ្ឌវប្បធម៌ខ្មែរ ឱ្យបន្តរស់រវើក និងមានតម្លៃសម្រាប់កូនចៅជំនាន់ក្រោយ។\n\nសម្រាប់គូព្រេងព្រឹទ្ធ ការចូលរួមក្នុងពិធីដ៏មានអត្ថន័យនេះ មិនត្រឹមតែជាការបង្ហាញនូវការគោរព និងការគាំទ្រចំពោះសកម្មភាពអភិរក្សបេតិកភណ្ឌវប្បធម៌ជាតិប៉ុណ្ណោះទេ ប៉ុន្តែថែមទាំងជាការបង្ហាញពីការយល់ដឹង និងការឱ្យតម្លៃចំពោះឫសគល់ប្រវត្តិសាស្ត្រ ជំនឿ ប្រពៃណី និងមរតកអរិយធម៌របស់ដូនតាខ្មែរ។\n\nយើងជឿជាក់ថា ការថែរក្សាមរតកអតីតកាល គឺជាការរក្សាអត្តសញ្ញាណបច្ចុប្បន្ន និងជាការបណ្តុះគ្រឹះដ៏រឹងមាំសម្រាប់អនាគត។ ការគោរពជំនឿ ការផ្តល់តម្លៃដល់វប្បធម៌ និងការរស់នៅដោយសាមគ្គីភាព និងការយោគយល់គ្នា គឺជាកម្លាំងសំខាន់ក្នុងការរួមចំណែកកសាងសង្គមមួយប្រកបដោយសុខដុមរមនា សន្តិភាព និងការគោរពតម្លៃមនុស្សជាតិ។\n\nកសាងភាពសុខដុមរមនា ថែរក្សាមរតកវប្បធម៌ និងរួមចំណែកផ្លាស់ប្តូរជីវិត និងសង្គមឱ្យកាន់តែប្រសើរ។\n\nសុខដុមរមនាក្នុងជីវិត\nHarmony in Life`
+      : `Participation in the Groundbreaking Ceremony for the Construction of the Monumental Statue of Lord Vishnu\n\nOn the morning of Tuesday, 24 November 2026, Ms. Chan Davy, Co-Founder and President of KouPrenGPret Harmony Development Center, together with members of the Board of Directors and approximately 20 KouPrenGPret members, attended the groundbreaking ceremony for the construction of the monumental statue of Lord Vishnu, held under the distinguished presidency of Samdech Kittisangahabandit Men Sam An, Supreme Advisor to His Majesty the King.\n\nThe meaningful ceremony took place at Techo Samadhi Ditthi Pagoda, also known as Wat Ou Soche, located in the 9NG Development Zone, Vihear Suork Cheung Village, Vihear Suork Commune, Ksach Kandal District, Kandal Province. The event was attended by senior leaders, government officials, Oknhas, Lok Chumteavs, and numerous distinguished guests from Cambodia and abroad.\n\nLord Vishnu: A Symbol of Preservation, Protection, and Cosmic Harmony\n\nIn Hinduism, Lord Vishnu, also known as Narayana, is one of the principal deities of the Trimurti. He is revered as the preserver and protector of the universe, symbolizing the maintenance of cosmic balance, order, and harmony.\n\nThe worship of Lord Vishnu is deeply rooted in Cambodia's history and civilization. From the pre-Angkorian period through the Angkorian era, Vishnu has been represented in ancient sculptures, religious art, and Khmer temple architecture. Most notably, Angkor Wat, constructed during the reign of King Suryavarman II, has a significant historical and religious association with the worship of Lord Vishnu.\n\nThese cultural and religious legacies reflect not only the spiritual beliefs of our Khmer ancestors but also their wisdom, artistic excellence, architectural achievements, and national civilizational identity, passed down through generations. Although Buddhism is the predominant religion in present-day Cambodia, the influence of Hindu traditions remains deeply embedded in Khmer culture, customs, and civilizational heritage.\n\nThe 15-metre-tall bronze statue of Lord Vishnu represents a meaningful achievement of Cambodia–India cooperation. The initiative aims to promote religious values, preserve national identity, and contribute to the conservation of Khmer cultural heritage, ensuring that this legacy remains vibrant and meaningful for future generations.\n\nFor KouPrenGPret, participation in this significant ceremony represents more than an expression of respect and support for the preservation of national cultural heritage. It also reflects our appreciation of the historical roots, beliefs, traditions, and civilizational legacy of our Khmer ancestors.\n\nWe firmly believe that preserving the heritage of the past is essential to safeguarding our identity in the present and laying a strong foundation for the future. Respect for beliefs, appreciation of cultural values, solidarity, and mutual understanding are vital forces in contributing to a society founded on harmony, peace, and respect for human dignity.\n\nBuilding Harmony. Preserving Cultural Heritage. Contributing to Better Lives and a Better Society.\n\nHarmony in Life`,
+    photos: nov24RawUrls.map((src, index) => ({
+      id: index,
+      src,
+      isDrone: false,
+      originalIndex: index,
+      alt: `24 Nov 2026 Lord Vishnu Statue Ceremony Photo ${index + 1}`
+    })),
+    hasCategories: false,
+    hasVideo: false
+  },
+  {
+    id: '23-nov-2026',
+    dateLabel: lang.value === 'km' ? '២៣ វិច្ឆិកា ២០២៦' : '23 November 2026',
+    tabLabel: lang.value === 'km' ? '២៣ វិច្ឆិកា ២០២៦' : '23 Nov 2026',
+    tabBadge: lang.value === 'km' ? 'LerTeuk' : 'LerTeuk',
     title: lang.value === 'km'
       ? 'អបអរសាទរ ពិធីបើកសម្ពោធជាផ្លូវការភោជនីយដ្ឋាន លឺទឹក (LerTeuk Restaurant)'
       : 'Official Grand Opening of LerTeuk Restaurant',
