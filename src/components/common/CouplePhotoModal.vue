@@ -222,8 +222,8 @@
 
 <script setup>
 import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue';
-import { useLanguage } from '../../composables/useLanguage';
-import { useCoupleAudio } from '../../composables/useCoupleAudio';
+import { useLanguage } from '../../composables/useLanguage.js';
+import { useCoupleAudio } from '../../composables/useCoupleAudio.js';
 import BaseModal from './BaseModal.vue';
 import { ChevronUp, ChevronDown, Heart, X, Volume2, Play, Pause, BookOpen } from 'lucide-vue-next';
 import { getCouplePrimaryImage, getCoupleGalleryImages } from '../../assets/images/kou-prengpret/index.js';

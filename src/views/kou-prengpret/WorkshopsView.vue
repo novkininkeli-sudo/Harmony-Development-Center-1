@@ -429,12 +429,12 @@
 
 <script setup>
 import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue';
-import { useLanguage } from '../../composables/useLanguage';
+import { useLanguage } from '../../composables/useLanguage.js';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import BaseModal from '../../components/common/BaseModal.vue';
-import { workshopEvents } from '../../data/workshopsData';
-import { seminarProgramEvents } from '../../data/seminarProgramData';
+import { workshopEvents } from '../../data/workshopsData.js';
+import { seminarProgramEvents } from '../../data/seminarProgramData.js';
 import { getWorkshopPhotos, getWorkshopCover } from '../../assets/images/Workshop/index.js';
 import { getSeminarPhotos, getSeminarCover } from '../../assets/images/Seminar-Program-Kou Preng Pret/index.js';
 import { 

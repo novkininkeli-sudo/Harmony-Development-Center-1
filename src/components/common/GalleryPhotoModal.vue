@@ -147,7 +147,7 @@
 <script setup>
 import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue';
 import { ChevronUp, ChevronDown } from 'lucide-vue-next';
-import { useLanguage } from '../../composables/useLanguage';
+import { useLanguage } from '../../composables/useLanguage.js';
 import BaseModal from './BaseModal.vue';
 
 const { lang } = useLanguage();

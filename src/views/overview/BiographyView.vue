@@ -151,7 +151,7 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { useRoute } from 'vue-router';
-import { useLanguage } from '../../composables/useLanguage';
+import { useLanguage } from '../../composables/useLanguage.js';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import LeaderPhotoModal from '../../components/common/LeaderPhotoModal.vue';

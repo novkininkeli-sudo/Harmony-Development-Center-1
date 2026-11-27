@@ -57,7 +57,7 @@
 
 <script setup>
 import { computed } from 'vue';
-import { useLanguage } from '../../composables/useLanguage';
+import { useLanguage } from '../../composables/useLanguage.js';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { 

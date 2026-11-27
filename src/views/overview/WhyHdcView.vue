@@ -67,7 +67,7 @@
 <script setup>
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
-import { useLanguage } from '../../composables/useLanguage';
+import { useLanguage } from '../../composables/useLanguage.js';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { CheckCircle2, HelpCircle } from 'lucide-vue-next';

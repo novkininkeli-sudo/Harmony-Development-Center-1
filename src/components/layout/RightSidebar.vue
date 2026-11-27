@@ -46,14 +46,14 @@
         <h4>{{ lang === 'km' ? 'កម្មវិធីធំៗខាងមុខ' : 'Upcoming Summits' }}</h4>
       </div>
       <div class="sidebar-card-body events-body-box">
-        <div v-for="event in t.events.mainEvents" :key="event.id" class="event-side-item">
+        <div v-for="event in t.events.mainEvents.slice(0, 3)" :key="event.id" class="event-side-item">
           <div class="event-date-badge">
             <div class="date-badge-top">{{ formatEventDate(event.date).month }}</div>
             <div class="date-badge-bottom">{{ formatEventDate(event.date).day }}</div>
           </div>
           <div class="event-side-info">
-            <h6>{{ event.title }}</h6>
-            <span class="event-loc"><MapPin size="11" /> {{ event.location }}</span>
+            <h6 :title="event.title">{{ event.title }}</h6>
+            <span class="event-loc" :title="event.location"><MapPin size="11" /> <span class="event-loc-text">{{ event.location }}</span></span>
           </div>
         </div>
         <router-link to="/events" class="side-view-all">
@@ -299,25 +299,35 @@ const formatEventDate = (dateStr) => {
 }
 
 .event-side-info h6 {
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 600;
   line-height: 1.4;
   color: #0f172a;
   margin-bottom: 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .event-loc {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: #64748b;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 4px;
   line-height: 1.35;
 }
 
+.event-loc-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .event-loc svg {
   color: #94a3b8;
-  margin-top: 2px;
   flex-shrink: 0;
 }
 

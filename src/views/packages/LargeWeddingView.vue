@@ -145,7 +145,7 @@
 </template>
 
 <script setup>
-import { useLanguage } from '../../composables/useLanguage';
+import { useLanguage } from '../../composables/useLanguage.js';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { HeartHandshake, Sparkles, Flower2, Check } from 'lucide-vue-next';

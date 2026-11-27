@@ -13,28 +13,87 @@
           <span class="active-crumb">{{ lang === 'km' ? 'កម្មវិធីធំៗប្រចាំឆ្នាំ' : 'Main Events' }}</span>
         </div>
 
-        <!-- Event Date Switcher Tabs -->
-        <div class="event-nav-tabs-wrapper">
-          <button 
-            v-for="ev in eventsList" 
-            :key="ev.id"
-            type="button" 
-            class="event-nav-tab" 
-            :class="{ active: currentEventId === ev.id }"
-            @click="switchEvent(ev.id)"
-          >
-            <component :is="ev.id === '23-nov-2026' || ev.id === '22-nov-2026' || ev.id === '17-nov-2026' || ev.id === '16-nov-2026' || ev.id === '15-nov-2026' || ev.id === '14-nov-2026' || ev.id === '12-nov-2026' || ev.id === '07-nov-2026' ? Sparkles : Calendar" size="14" class="tab-ico" />
-            <span class="tab-date">{{ ev.tabLabel }}</span>
-            <span class="tab-badge-pill" :class="{ 'badge-today': ev.id === '23-nov-2026' || ev.id === '22-nov-2026' || ev.id === '17-nov-2026' || ev.id === '16-nov-2026' }">{{ ev.tabBadge }}</span>
-            <span class="tab-photo-count">({{ ev.photos.length }})</span>
-          </button>
+        <!-- Event Switcher Bar (Dropdown + Prev/Next) -->
+        <div class="event-switcher-bar" ref="dropdownRef">
+          <div class="event-dropdown-container">
+            <button
+              type="button"
+              class="event-dropdown-trigger"
+              :class="{ open: isDropdownOpen }"
+              :aria-expanded="isDropdownOpen"
+              aria-haspopup="listbox"
+              @click="isDropdownOpen = !isDropdownOpen"
+            >
+              <div class="trigger-main">
+                <component :is="isFeaturedEvent(activeEvent.id) ? Sparkles : Calendar" size="15" class="trigger-ico" />
+                <span class="trigger-date">{{ activeEvent.tabLabel }}</span>
+                <span class="tab-badge-pill" :class="{ 'badge-today': isRecentEvent(activeEvent.id) }">
+                  {{ activeEvent.tabBadge }}
+                </span>
+                <span class="trigger-count">({{ activeEvent.photos.length }})</span>
+              </div>
+              <div class="trigger-right">
+                <span class="event-position-tag">{{ currentEventIndex + 1 }} / {{ eventsList.length }}</span>
+                <ChevronDown size="16" class="chevron-ico" :class="{ rotated: isDropdownOpen }" />
+              </div>
+            </button>
+
+            <Transition name="dropdown-fade">
+              <div v-if="isDropdownOpen" class="event-dropdown-menu" role="listbox">
+                <button
+                  v-for="(ev, idx) in eventsList"
+                  :key="ev.id"
+                  type="button"
+                  role="option"
+                  :aria-selected="currentEventId === ev.id"
+                  class="event-dropdown-item"
+                  :class="{ active: currentEventId === ev.id }"
+                  @click="selectEvent(ev.id)"
+                >
+                  <div class="dropdown-item-top">
+                    <div class="dropdown-item-meta">
+                      <component :is="isFeaturedEvent(ev.id) ? Sparkles : Calendar" size="13" class="item-ico" />
+                      <span class="item-date">{{ ev.tabLabel }}</span>
+                      <span class="tab-badge-pill" :class="{ 'badge-today': isRecentEvent(ev.id) }">
+                        {{ ev.tabBadge }}
+                      </span>
+                    </div>
+                    <div class="dropdown-item-right">
+                      <span class="item-photo-count">({{ ev.photos.length }})</span>
+                      <Check v-if="currentEventId === ev.id" size="14" class="item-check-ico" />
+                    </div>
+                  </div>
+                  <div class="dropdown-item-title">{{ ev.title }}</div>
+                </button>
+              </div>
+            </Transition>
+          </div>
+
+          <div class="event-nav-arrows">
+            <button
+              type="button"
+              class="nav-arrow-btn"
+              :disabled="currentEventIndex <= 0"
+              :title="lang === 'km' ? 'កម្មវិធីថ្មីជាងនេះ' : 'Newer Event'"
+              @click="goToPrevEvent"
+            >
+              <ChevronLeft size="16" />
+              <span class="arrow-label">{{ lang === 'km' ? 'មុន' : 'Prev' }}</span>
+            </button>
+            <button
+              type="button"
+              class="nav-arrow-btn"
+              :disabled="currentEventIndex >= eventsList.length - 1"
+              :title="lang === 'km' ? 'កម្មវិធីបន្ទាប់' : 'Older Event'"
+              @click="goToNextEvent"
+            >
+              <span class="arrow-label">{{ lang === 'km' ? 'បន្ទាប់' : 'Next' }}</span>
+              <ChevronRight size="16" />
+            </button>
+          </div>
         </div>
 
-        <div class="section-title-box" style="margin-top: 14px;">
-          <div class="event-date-flag">
-            <Calendar size="13" />
-            <span>{{ activeEvent.dateLabel }}</span>
-          </div>
+        <div class="section-title-box" style="margin-top: 22px;">
           <h1 class="section-main-title">
             {{ activeEvent.title }}
           </h1>
@@ -225,8 +284,8 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue';
-import { useLanguage } from '../../composables/useLanguage';
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
+import { useLanguage } from '../../composables/useLanguage.js';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
@@ -240,7 +299,11 @@ import {
   ZoomIn,
   Film,
   Play,
-  ExternalLink 
+  ExternalLink,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Check
 } from 'lucide-vue-next';
 
 const { t, lang } = useLanguage();
@@ -489,12 +552,65 @@ const activeEvent = computed(() => {
   return eventsList.value.find(e => e.id === currentEventId.value) || eventsList.value[0];
 });
 
+const currentEventIndex = computed(() => {
+  const idx = eventsList.value.findIndex(e => e.id === currentEventId.value);
+  return idx >= 0 ? idx : 0;
+});
+
+const isDropdownOpen = ref(false);
+const dropdownRef = ref(null);
+
+const featuredIds = new Set(['23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026', '15-nov-2026', '14-nov-2026', '12-nov-2026', '07-nov-2026']);
+const recentIds = new Set(['23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026']);
+
+const isFeaturedEvent = (id) => featuredIds.has(id);
+const isRecentEvent = (id) => recentIds.has(id);
+
 const selectedCategory = ref('all');
 
 const switchEvent = (eventId) => {
   currentEventId.value = eventId;
   selectedCategory.value = 'all';
 };
+
+const selectEvent = (eventId) => {
+  switchEvent(eventId);
+  isDropdownOpen.value = false;
+};
+
+const goToPrevEvent = () => {
+  if (currentEventIndex.value > 0) {
+    selectEvent(eventsList.value[currentEventIndex.value - 1].id);
+  }
+};
+
+const goToNextEvent = () => {
+  if (currentEventIndex.value < eventsList.value.length - 1) {
+    selectEvent(eventsList.value[currentEventIndex.value + 1].id);
+  }
+};
+
+const handleOutsideClick = (e) => {
+  if (dropdownRef.value && !dropdownRef.value.contains(e.target)) {
+    isDropdownOpen.value = false;
+  }
+};
+
+const handleKeydown = (e) => {
+  if (e.key === 'Escape' && isDropdownOpen.value) {
+    isDropdownOpen.value = false;
+  }
+};
+
+onMounted(() => {
+  document.addEventListener('click', handleOutsideClick);
+  document.addEventListener('keydown', handleKeydown);
+});
+
+onBeforeUnmount(() => {
+  document.removeEventListener('click', handleOutsideClick);
+  document.removeEventListener('keydown', handleKeydown);
+});
 
 const droneCount = computed(() => activeEvent.value.photos.filter(p => p.isDrone).length);
 const groundCount = computed(() => activeEvent.value.photos.filter(p => !p.isDrone).length);
@@ -546,48 +662,225 @@ const closeGalleryModal = () => {
   font-weight: 600;
 }
 
-/* Event Switcher Navigation */
-.event-nav-tabs-wrapper {
+/* Event Switcher Bar (Dropdown + Prev/Next) */
+.event-switcher-bar {
   display: flex;
+  align-items: center;
   gap: 10px;
-  margin-top: 14px;
+  margin: 18px 0 22px;
+  position: relative;
+}
+
+.event-dropdown-container {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.event-dropdown-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--primary-blue);
+  color: #ffffff;
+  border: 1.5px solid var(--primary-blue);
+  border-radius: 12px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: 0 4px 12px rgba(0, 45, 92, 0.14);
+}
+
+.event-dropdown-trigger:hover,
+.event-dropdown-trigger.open {
+  background: #003a75;
+  border-color: #003a75;
+}
+
+.trigger-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
   flex-wrap: wrap;
 }
 
-.event-nav-tab {
-  display: inline-flex;
+.trigger-ico {
+  color: #fde68a;
+  flex-shrink: 0;
+}
+
+.trigger-date {
+  white-space: nowrap;
+}
+
+.trigger-count {
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
+.trigger-right {
+  display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 16px;
+  flex-shrink: 0;
+}
+
+.event-position-tag {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #e2e8f0;
+}
+
+.chevron-ico {
+  transition: transform 0.2s ease;
+  color: #cbd5e1;
+}
+
+.chevron-ico.rotated {
+  transform: rotate(180deg);
+}
+
+.event-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 6px;
+}
+
+.event-dropdown-item {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #334155;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.event-dropdown-item:hover {
+  background: #f1f5f9;
+}
+
+.event-dropdown-item.active {
+  background: #eff6ff;
+  color: var(--primary-blue);
+}
+
+.dropdown-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.dropdown-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.item-ico {
+  color: var(--accent-gold);
+  flex-shrink: 0;
+}
+
+.dropdown-item-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.item-photo-count {
+  font-size: 0.75rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.item-check-ico {
+  color: var(--primary-blue);
+}
+
+.dropdown-item-title {
+  font-size: 0.8rem;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-left: 19px;
+}
+
+.event-dropdown-item.active .dropdown-item-title {
+  color: #1e40af;
+  font-weight: 500;
+}
+
+.event-nav-arrows {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.nav-arrow-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 12px;
   background: #f8fafc;
   border: 1.5px solid #e2e8f0;
-  border-radius: 24px;
-  color: #475569;
-  font-size: 0.84rem;
+  border-radius: 10px;
+  color: #334155;
+  font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
   transition: all var(--transition-fast);
 }
 
-.event-nav-tab:hover {
+.nav-arrow-btn:hover:not(:disabled) {
   background: #f1f5f9;
   color: var(--primary-blue);
   border-color: #cbd5e1;
 }
 
-.event-nav-tab.active {
-  background: var(--primary-blue);
-  color: #ffffff;
-  border-color: var(--primary-blue);
-  box-shadow: 0 4px 12px rgba(0, 45, 92, 0.18);
+.nav-arrow-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
-.tab-ico {
-  color: var(--accent-gold);
+.dropdown-fade-enter-active,
+.dropdown-fade-leave-active {
+  transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
-.event-nav-tab.active .tab-ico {
-  color: #fde68a;
+.dropdown-fade-enter-from,
+.dropdown-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
 }
 
 .tab-badge-pill {
@@ -599,7 +892,7 @@ const closeGalleryModal = () => {
   font-weight: 700;
 }
 
-.event-nav-tab.active .tab-badge-pill {
+.event-dropdown-trigger .tab-badge-pill {
   background: rgba(255, 255, 255, 0.22);
   color: #ffffff;
 }
@@ -609,28 +902,25 @@ const closeGalleryModal = () => {
   color: #92400e;
 }
 
-.event-nav-tab.active .tab-badge-pill.badge-today {
+.event-dropdown-trigger .tab-badge-pill.badge-today {
   background: #fde68a;
   color: #78350f;
 }
 
-.tab-photo-count {
-  font-size: 0.76rem;
-  opacity: 0.85;
-}
+@media (max-width: 640px) {
+  .event-switcher-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
 
-.event-date-flag {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: var(--accent-gold);
-  background: #fff8e7;
-  border: 1px solid #f0d58a;
-  padding: 3px 10px;
-  border-radius: 14px;
-  margin-bottom: 8px;
+  .event-nav-arrows {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .nav-arrow-btn {
+    justify-content: center;
+  }
 }
 
 /* Gallery Section */

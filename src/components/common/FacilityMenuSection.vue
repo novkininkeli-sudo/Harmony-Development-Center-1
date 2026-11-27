@@ -70,7 +70,7 @@
 
 <script setup>
 import { ref, watch, onMounted, onBeforeUnmount } from 'vue';
-import { useLanguage } from '../../composables/useLanguage';
+import { useLanguage } from '../../composables/useLanguage.js';
 import GalleryPhotoModal from './GalleryPhotoModal.vue';
 import { 
   BookOpen, ChevronUp, ChevronDown, Maximize2, 

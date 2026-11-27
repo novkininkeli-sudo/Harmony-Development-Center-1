@@ -366,8 +366,8 @@
 <script setup>
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue';
 import { useRoute } from 'vue-router';
-import { useLanguage } from '../../composables/useLanguage';
-import { useCoupleAudio } from '../../composables/useCoupleAudio';
+import { useLanguage } from '../../composables/useLanguage.js';
+import { useCoupleAudio } from '../../composables/useCoupleAudio.js';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import CouplePhotoModal from '../../components/common/CouplePhotoModal.vue';

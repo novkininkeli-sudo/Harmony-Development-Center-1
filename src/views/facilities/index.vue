@@ -94,7 +94,7 @@
 </template>
 
 <script setup>
-import { useLanguage } from '../../composables/useLanguage';
+import { useLanguage } from '../../composables/useLanguage.js';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import { Building, Activity, Utensils, Users, Coffee, Mic, BedDouble } from 'lucide-vue-next';
