@@ -212,8 +212,20 @@
                       <span>{{ lang === 'km' ? '១ ថ្ងៃពេញ' : 'Full Day Event' }}</span>
                     </div>
 
-                    <!-- Event Spotlight Image (Nov 12, 2026) -->
-                    <div v-if="t.events.mainEvents[0].image" class="esp-image-wrap">
+                    <!-- Event Spotlight Image / Video -->
+                    <div v-if="t.events.mainEvents[0].videoIframeUrl" class="esp-video-wrap">
+                      <iframe 
+                        :src="t.events.mainEvents[0].videoIframeUrl" 
+                        class="esp-fb-iframe"
+                        scrolling="no" 
+                        frameborder="0" 
+                        allowfullscreen="true" 
+                        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                        loading="lazy"
+                        title="Event Video Highlight"
+                      ></iframe>
+                    </div>
+                    <div v-else-if="t.events.mainEvents[0].image" class="esp-image-wrap">
                       <img 
                         :src="t.events.mainEvents[0].image" 
                         :alt="t.events.mainEvents[0].title" 
@@ -225,10 +237,20 @@
 
                   <!-- Actions -->
                   <div class="esp-actions">
-                    <router-link to="/events/main-events" class="esp-detail-btn" @click="dismissWelcome">
+                    <router-link :to="t.events.mainEvents[0].link || '/events/main-events'" class="esp-detail-btn" @click="dismissWelcome">
                       <CalendarCheck size="14" />
                       <span>{{ lang === 'km' ? 'មើលកម្មវិធីលម្អិត' : 'View Full Program' }}</span>
                     </router-link>
+                    <a 
+                      v-if="t.events.mainEvents[0].videoUrl"
+                      :href="t.events.mainEvents[0].videoUrl" 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      class="esp-video-btn"
+                    >
+                      <Play size="14" />
+                      <span>Facebook</span>
+                    </a>
                     <button type="button" class="esp-dismiss-btn" @click="dismissWelcome">
                       {{ lang === 'km' ? 'យល់ហើយ' : 'Got it' }}
                     </button>
@@ -3359,6 +3381,45 @@ p.impact-quote-khmer {
 }
 .esp-loc-ico { color: var(--hdc-gold, #BD9350); flex-shrink: 0; }
 .esp-dur-ico { color: var(--hdc-gold, #BD9350); flex-shrink: 0; }
+.esp-video-wrap {
+  width: 100%;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px solid rgba(189, 147, 80, 0.35);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  margin-top: 3px;
+  background: #000000;
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+}
+.esp-fb-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+.esp-video-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: #1877f2;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: all 0.2s;
+  font-family: var(--font-khmer-title);
+  box-shadow: 0 3px 10px rgba(24, 119, 242, 0.3);
+}
+.esp-video-btn:hover {
+  background: #1464cc;
+}
 .esp-image-wrap {
   width: 100%;
   border-radius: 9px;

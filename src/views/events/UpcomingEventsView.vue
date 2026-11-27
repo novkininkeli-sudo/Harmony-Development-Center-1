@@ -130,6 +130,15 @@
                 <Phone size="15" />
                 <span>{{ lang === 'km' ? 'សាកសួរព័ត៌មានបន្ថែម' : 'Inquire More Info' }}</span>
               </button>
+              <button 
+                v-if="agenda.videoHighlight"
+                type="button" 
+                class="btn-trailer-highlight" 
+                @click="openUpcomingPopupManually"
+              >
+                <Film size="15" />
+                <span>{{ lang === 'km' ? 'ទស្សនាវីដេអូ Pre-Wedding' : 'Watch Pre-Wedding Trailer' }}</span>
+              </button>
             </div>
           </div>
         </div>
@@ -436,6 +445,105 @@
         :subtitle="agenda.eventTitle"
         @close="closeGalleryModal"
       />
+
+      <!-- ══════════════════════════════════════════════════════
+           UPCOMING EVENT PRE-WEDDING POPUP (Trailer & Highlights)
+           ══════════════════════════════════════════════════════ -->
+      <Teleport to="body">
+        <transition name="popup-fade">
+          <div
+            v-if="showUpcomingPopup && agenda.videoHighlight"
+            class="hdc-popup-overlay"
+            @click.self="dismissUpcomingPopup"
+            role="dialog"
+            aria-modal="true"
+          >
+            <div class="hdc-popup-modal upcoming-spotlight-modal">
+              <!-- Close Button -->
+              <button type="button" class="uep-close-btn" @click="dismissUpcomingPopup" aria-label="Close">
+                <X size="16" />
+              </button>
+
+              <!-- Top Header Pill -->
+              <div class="uep-top-bar">
+                <div class="uep-live-pill">
+                  <span class="dot-pulse"></span>
+                  <Heart size="13" class="heart-ico" />
+                  <span>{{ lang === 'km' ? 'កម្មវិធី Pre-Wedding ខាងមុខ' : 'Upcoming Pre-Wedding Event' }}</span>
+                </div>
+                <span class="uep-org-tag">KouPrenGPret</span>
+              </div>
+
+              <!-- Media Showcase (Facebook Embed or High-Res Cover with Direct Watch Action) -->
+              <div class="uep-media-box">
+                <div class="uep-video-container">
+                  <iframe 
+                    :src="agenda.videoHighlight.videoIframeUrl" 
+                    class="uep-fb-iframe"
+                    scrolling="no" 
+                    frameborder="0" 
+                    allowfullscreen="true" 
+                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                    loading="lazy"
+                    title="Pre-Wedding Ceremony Highlights"
+                  ></iframe>
+                </div>
+              </div>
+
+              <!-- Content Body -->
+              <div class="uep-body">
+                <div class="uep-badge-date-row">
+                  <span class="uep-badge">{{ lang === 'km' ? 'ឆាប់ៗនេះ (Coming Soon)' : 'Coming Soon' }}</span>
+                  <span class="uep-dates">
+                    <Calendar size="13" />
+                    <span>{{ agenda.dates }}</span>
+                  </span>
+                </div>
+
+                <h3 class="uep-title">
+                  {{ agenda.videoHighlight.title }}
+                </h3>
+
+                <p class="uep-desc">
+                  {{ agenda.videoHighlight.subtitle }}
+                </p>
+
+                <div class="uep-venue-row">
+                  <MapPin size="14" class="uep-venue-ico" />
+                  <span>{{ agenda.venue }} — {{ agenda.address }}</span>
+                </div>
+              </div>
+
+              <!-- Action Footer Buttons -->
+              <div class="uep-actions">
+                <a 
+                  :href="agenda.videoHighlight.facebookUrl" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  class="uep-fb-btn"
+                >
+                  <Play size="14" />
+                  <span>{{ lang === 'km' ? 'ទស្សនានៅលើ Facebook' : 'Watch on Facebook' }}</span>
+                  <ExternalLink size="13" />
+                </a>
+
+                <button 
+                  type="button" 
+                  class="uep-register-btn" 
+                  @click="dismissUpcomingPopup(); openInquiryModal({ title: agenda.eventTitle, type: 'event' })"
+                >
+                  <Send size="14" />
+                  <span>{{ lang === 'km' ? 'ចុះឈ្មោះឥឡូវនេះ' : 'Register / Inquire' }}</span>
+                </button>
+
+                <button type="button" class="uep-dismiss-btn" @click="dismissUpcomingPopup">
+                  {{ lang === 'km' ? 'បិទ' : 'Close' }}
+                </button>
+              </div>
+            </div>
+          </div>
+        </transition>
+      </Teleport>
     </main>
 
     <RightSidebar />
@@ -461,7 +569,12 @@ import {
   Shirt, 
   CheckCircle2,
   Camera,
-  Eye
+  Eye,
+  Film,
+  Play,
+  ExternalLink,
+  X,
+  Heart
 } from 'lucide-vue-next';
 
 const { t, lang, openInquiryModal } = useLanguage();
@@ -533,6 +646,26 @@ const getDressBadgeClass = (attire) => {
   }
   return 'badge-dress-modern';
 };
+
+/* ── Pre-Wedding Upcoming Event Popup Spotlight ── */
+const showUpcomingPopup = ref(false);
+const dismissUpcomingPopup = () => {
+  showUpcomingPopup.value = false;
+  sessionStorage.setItem('hdc_upcoming_event_popup_seen', '1');
+};
+
+const openUpcomingPopupManually = () => {
+  showUpcomingPopup.value = true;
+};
+
+// Auto show on view mount once per session or on load
+if (typeof window !== 'undefined') {
+  if (!sessionStorage.getItem('hdc_upcoming_event_popup_seen')) {
+    setTimeout(() => {
+      showUpcomingPopup.value = true;
+    }, 800);
+  }
+}
 </script>
 
 <style scoped>
@@ -1468,5 +1601,299 @@ const getDressBadgeClass = (attire) => {
   font-size: 1rem;
   font-weight: 700;
   pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PRE-WEDDING TRAILER BUTTON & UPCOMING EVENT SPOTLIGHT POPUP
+   ═══════════════════════════════════════════════════════════════ */
+.btn-trailer-highlight {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: linear-gradient(135deg, #81182F 0%, #a01d3b 100%);
+  color: #ffffff;
+  border: 1px solid rgba(189, 147, 80, 0.4);
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: 0 4px 14px rgba(129, 24, 47, 0.25);
+  font-family: var(--font-khmer-title);
+}
+
+.btn-trailer-highlight:hover {
+  background: linear-gradient(135deg, #991c37 0%, #bd2547 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(129, 24, 47, 0.35);
+  border-color: var(--hdc-gold, #BD9350);
+}
+
+/* Modal Popup Container */
+.upcoming-spotlight-modal {
+  max-width: 480px;
+  background: linear-gradient(165deg, #180509 0%, #3d0a15 45%, #22060c 100%);
+  border: 1.5px solid rgba(189, 147, 80, 0.5);
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  text-align: left;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 25px rgba(189, 147, 80, 0.2);
+  color: #ffffff;
+}
+
+.uep-close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 7px;
+  color: #e2e8f0;
+  padding: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  z-index: 5;
+}
+
+.uep-close-btn:hover {
+  background: #81182F;
+  color: #ffffff;
+  border-color: var(--hdc-gold, #BD9350);
+}
+
+.uep-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px 10px;
+  border-bottom: 1px solid rgba(189, 147, 80, 0.2);
+}
+
+.uep-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(189, 147, 80, 0.15);
+  border: 1px solid rgba(189, 147, 80, 0.4);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #ffe6aa;
+  font-family: var(--font-khmer-title);
+}
+
+.uep-live-pill .heart-ico {
+  color: #f43f5e;
+}
+
+.dot-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f43f5e;
+  box-shadow: 0 0 0 rgba(244, 63, 94, 0.7);
+  animation: pulse-red 1.6s infinite;
+}
+
+@keyframes pulse-red {
+  0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7); }
+  70% { transform: scale(1.1); box-shadow: 0 0 0 7px rgba(244, 63, 94, 0); }
+  100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+}
+
+.uep-org-tag {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--hdc-gold, #BD9350);
+  letter-spacing: 0.8px;
+}
+
+/* Video Wrapper */
+.uep-media-box {
+  width: 100%;
+  background: #000000;
+  position: relative;
+  border-bottom: 1px solid rgba(189, 147, 80, 0.25);
+}
+
+.uep-video-container {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 ratio */
+  height: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.uep-fb-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Content Body */
+.uep-body {
+  padding: 16px 20px;
+}
+
+.uep-badge-date-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.uep-badge {
+  background: linear-gradient(135deg, var(--hdc-gold, #BD9350) 0%, #8e6828 100%);
+  color: #1a0f00;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.uep-dates {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #e2e8f0;
+  font-size: 0.78rem;
+  font-family: var(--font-khmer-title);
+}
+
+.uep-title {
+  font-family: var(--font-khmer-title);
+  font-size: 1.05rem;
+  color: #ffffff;
+  line-height: 1.45;
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.uep-desc {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+
+.uep-venue-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  color: #ffd992;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 7px 11px;
+  border-radius: 7px;
+  border: 1px solid rgba(189, 147, 80, 0.2);
+}
+
+.uep-venue-ico {
+  color: var(--hdc-gold, #BD9350);
+  flex-shrink: 0;
+}
+
+/* Actions */
+.uep-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: wrap;
+}
+
+.uep-fb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #1877f2;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 9px 14px;
+  border-radius: 8px;
+  transition: all 0.2s;
+  box-shadow: 0 3px 10px rgba(24, 119, 242, 0.3);
+  font-family: var(--font-khmer-title);
+}
+
+.uep-fb-btn:hover {
+  background: #1464cc;
+  transform: translateY(-1px);
+}
+
+.uep-register-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: linear-gradient(135deg, var(--hdc-gold, #BD9350) 0%, #9e7530 100%);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 3px 10px rgba(189, 147, 80, 0.3);
+  font-family: var(--font-khmer-title);
+  flex: 1;
+}
+
+.uep-register-btn:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+
+.uep-dismiss-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 9px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font-khmer-title);
+}
+
+.uep-dismiss-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .upcoming-spotlight-modal {
+    max-height: calc(100dvh - 20px);
+    border-radius: 14px;
+  }
+  .uep-actions {
+    flex-direction: column;
+  }
+  .uep-fb-btn,
+  .uep-register-btn,
+  .uep-dismiss-btn {
+    width: 100%;
+    justify-content: center;
+  }
 }
 </style>
