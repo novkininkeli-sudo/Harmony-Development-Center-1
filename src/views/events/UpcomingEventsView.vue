@@ -517,13 +517,26 @@
               <!-- Action Footer Buttons -->
               <div class="uep-actions">
                 <a 
+                  v-if="agenda.videoHighlight.youtubeUrl || agenda.videoHighlight.videoType === 'youtube'"
+                  :href="agenda.videoHighlight.youtubeUrl || agenda.videoHighlight.videoUrl" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  class="uep-yt-btn"
+                >
+                  <Play size="14" />
+                  <span>{{ lang === 'km' ? 'ទស្សនានៅលើ YouTube' : 'Watch on YouTube' }}</span>
+                  <ExternalLink size="13" />
+                </a>
+
+                <a 
+                  v-if="agenda.videoHighlight.facebookUrl" 
                   :href="agenda.videoHighlight.facebookUrl" 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   class="uep-fb-btn"
                 >
                   <Play size="14" />
-                  <span>{{ lang === 'km' ? 'ទស្សនានៅលើ Facebook' : 'Watch on Facebook' }}</span>
+                  <span>{{ lang === 'km' ? 'Facebook' : 'Facebook' }}</span>
                   <ExternalLink size="13" />
                 </a>
 
@@ -1815,6 +1828,28 @@ if (typeof window !== 'undefined') {
   padding: 12px 20px 18px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   flex-wrap: wrap;
+}
+
+.uep-yt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #dc2626;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 9px 14px;
+  border-radius: 8px;
+  transition: all 0.2s;
+  box-shadow: 0 3px 10px rgba(220, 38, 38, 0.35);
+  font-family: var(--font-khmer-title);
+}
+
+.uep-yt-btn:hover {
+  background: #b91c1c;
+  transform: translateY(-1px);
 }
 
 .uep-fb-btn {

@@ -242,7 +242,17 @@
                       <span>{{ lang === 'km' ? 'មើលកម្មវិធីលម្អិត' : 'View Full Program' }}</span>
                     </router-link>
                     <a 
-                      v-if="t.events.mainEvents[0].videoUrl"
+                      v-if="t.events.mainEvents[0].youtubeUrl || (t.events.mainEvents[0].videoType === 'youtube' && t.events.mainEvents[0].videoUrl)"
+                      :href="t.events.mainEvents[0].youtubeUrl || t.events.mainEvents[0].videoUrl" 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      class="esp-youtube-btn"
+                    >
+                      <Play size="14" />
+                      <span>YouTube</span>
+                    </a>
+                    <a 
+                      v-else-if="t.events.mainEvents[0].videoUrl"
                       :href="t.events.mainEvents[0].videoUrl" 
                       target="_blank" 
                       rel="noopener noreferrer" 
@@ -3419,6 +3429,25 @@ p.impact-quote-khmer {
 }
 .esp-video-btn:hover {
   background: #1464cc;
+}
+.esp-youtube-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: #dc2626;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: all 0.2s;
+  font-family: var(--font-khmer-title);
+  box-shadow: 0 3px 10px rgba(220, 38, 38, 0.35);
+}
+.esp-youtube-btn:hover {
+  background: #b91c1c;
 }
 .esp-image-wrap {
   width: 100%;
