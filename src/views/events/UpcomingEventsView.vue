@@ -37,9 +37,54 @@
         </div>
 
         <div class="hero-event-grid">
-          <!-- Left: Event Cover Photography -->
+          <!-- Left: Event Video or Cover Photography -->
           <div class="hero-media-wrapper">
-            <div class="hero-cover-card">
+            <!-- Embedded Video Spotlight (Plays Directly on Page) -->
+            <div v-if="agenda.videoHighlight && agenda.videoHighlight.videoIframeUrl" class="hero-video-card">
+              <div class="hero-video-responsive">
+                <iframe 
+                  :src="agenda.videoHighlight.videoIframeUrl" 
+                  class="hero-video-iframe"
+                  scrolling="no" 
+                  frameborder="0" 
+                  allowfullscreen="true" 
+                  allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                  loading="lazy"
+                  title="Upcoming Event Video Highlight"
+                ></iframe>
+              </div>
+              <div class="hero-video-footer">
+                <span class="video-label-tag">
+                  <Play size="12" />
+                  <span>{{ lang === 'km' ? 'វីដេអូសកម្មភាព' : 'Event Video' }}</span>
+                </span>
+                <div class="hero-video-actions">
+                  <a 
+                    v-if="agenda.videoHighlight.youtubeUrl || agenda.videoHighlight.videoType === 'youtube'"
+                    :href="agenda.videoHighlight.youtubeUrl || agenda.videoHighlight.videoUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hero-link-btn yt-link"
+                  >
+                    <span>YouTube</span>
+                    <ExternalLink size="11" />
+                  </a>
+                  <a 
+                    v-if="agenda.videoHighlight.facebookUrl"
+                    :href="agenda.videoHighlight.facebookUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hero-link-btn fb-link"
+                  >
+                    <span>Facebook</span>
+                    <ExternalLink size="11" />
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fallback Cover Photo if no video -->
+            <div v-else class="hero-cover-card">
               <img 
                 :src="agenda.coverImage" 
                 :alt="agenda.eventTitle" 
@@ -742,10 +787,95 @@ if (typeof window !== 'undefined') {
   align-items: stretch;
 }
 
-/* Cover Image Card */
+/* Cover Image & Video Card */
 .hero-media-wrapper {
   display: flex;
   flex-direction: column;
+}
+
+.hero-video-card {
+  position: relative;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  border: 1px solid var(--border-color);
+  background: #000000;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-video-responsive {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  height: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.hero-video-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.hero-video-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: #0f172a;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.video-label-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #fbbf24;
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-family: var(--font-khmer-title);
+}
+
+.hero-video-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: all 0.2s;
+  font-family: var(--font-khmer-title);
+}
+
+.hero-link-btn.yt-link {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.hero-link-btn.yt-link:hover {
+  background: #b91c1c;
+}
+
+.hero-link-btn.fb-link {
+  background: #1877f2;
+  color: #ffffff;
+}
+
+.hero-link-btn.fb-link:hover {
+  background: #1464cc;
 }
 
 .hero-cover-card {
