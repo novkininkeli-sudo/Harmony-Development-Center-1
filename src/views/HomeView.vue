@@ -252,8 +252,8 @@
                       <span>YouTube</span>
                     </a>
                     <a 
-                      v-else-if="t.events.mainEvents[0].videoUrl"
-                      :href="t.events.mainEvents[0].videoUrl" 
+                      v-if="t.events.mainEvents[0].facebookUrl || (t.events.mainEvents[0].videoType === 'facebook' && t.events.mainEvents[0].videoUrl)"
+                      :href="t.events.mainEvents[0].facebookUrl || t.events.mainEvents[0].videoUrl" 
                       target="_blank" 
                       rel="noopener noreferrer" 
                       class="esp-video-btn"
