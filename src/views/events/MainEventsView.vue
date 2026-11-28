@@ -376,8 +376,9 @@ const eventsList = computed(() => [
     hasVideo: true,
     videoType: 'youtube',
     youtubeUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
-    facebookUrl: 'https://www.facebook.com/share/v/19wCUns8yi/',
+    facebookUrl: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr',
     facebookLinks: [
+      { title: lang.value === 'km' ? 'វីដេអូពិធីកាត់ផ្កាស្លា (Reel)' : 'Phka Sla Ceremony (Reel)', url: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr' },
       { title: lang.value === 'km' ? 'ពិធីមង្គលការ (វីដេអូពេញ)' : 'Grand Wedding (Full Video)', url: 'https://www.facebook.com/share/v/19wCUns8yi/' },
       { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 1' : 'Wedding Reel 1', url: 'https://www.facebook.com/share/r/1D3rhC4X6a/' },
       { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 2' : 'Wedding Reel 2', url: 'https://www.facebook.com/share/r/1KtHgUr2pZ/' },
