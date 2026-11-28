@@ -212,8 +212,16 @@
                       <span>{{ lang === 'km' ? '១ ថ្ងៃពេញ' : 'Full Day Event' }}</span>
                     </div>
 
-                    <!-- Event Spotlight Image / Video -->
-                    <div v-if="t.events.mainEvents[0].videoIframeUrl" class="esp-video-wrap">
+                    <!-- Event Spotlight Media (Image and/or Video) -->
+                    <div v-if="t.events.mainEvents[0].image" class="esp-image-wrap">
+                      <img 
+                        :src="t.events.mainEvents[0].image" 
+                        :alt="t.events.mainEvents[0].title" 
+                        class="esp-thumb-img" 
+                        loading="eager" 
+                      />
+                    </div>
+                    <div v-else-if="t.events.mainEvents[0].videoIframeUrl" class="esp-video-wrap">
                       <iframe 
                         :src="t.events.mainEvents[0].videoIframeUrl" 
                         class="esp-fb-iframe"
@@ -224,14 +232,6 @@
                         loading="lazy"
                         title="Event Video Highlight"
                       ></iframe>
-                    </div>
-                    <div v-else-if="t.events.mainEvents[0].image" class="esp-image-wrap">
-                      <img 
-                        :src="t.events.mainEvents[0].image" 
-                        :alt="t.events.mainEvents[0].title" 
-                        class="esp-thumb-img" 
-                        loading="lazy" 
-                      />
                     </div>
                   </div>
 
@@ -776,12 +776,13 @@ const startTicker = () => {
 onMounted(() => startTicker());
 onUnmounted(() => { if (tickerTimer) clearInterval(tickerTimer); document.body.style.overflow = ''; });
 
-/* ── Dismiss welcome popup (shown once per session) ── */
-const showWelcomePopup = ref(true);
+/* ── Dismiss welcome popup (shown once per session per event) ── */
+const showWelcomePopup = ref(false);
 const welcomeDismissed = ref(false);
+const POPUP_STORAGE_KEY = 'hdc_event_popup_seen_28nov2026_v2';
 onMounted(() => {
-  if (!sessionStorage.getItem('hdc_event_popup_seen')) {
-    setTimeout(() => { showWelcomePopup.value = true; }, 1200);
+  if (!sessionStorage.getItem(POPUP_STORAGE_KEY)) {
+    setTimeout(() => { showWelcomePopup.value = true; }, 800);
   } else {
     showWelcomePopup.value = false;
   }
@@ -789,7 +790,7 @@ onMounted(() => {
 const dismissWelcome = () => {
   showWelcomePopup.value = false;
   welcomeDismissed.value = true;
-  sessionStorage.setItem('hdc_event_popup_seen', '1');
+  sessionStorage.setItem(POPUP_STORAGE_KEY, '1');
 };
 
 const packageList = computed(() => {
