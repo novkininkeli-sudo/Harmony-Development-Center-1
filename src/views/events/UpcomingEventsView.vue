@@ -81,6 +81,24 @@
                   </a>
                 </div>
               </div>
+
+              <!-- Facebook Reels Bar (if available) -->
+              <div v-if="agenda.videoHighlight.facebookLinks && agenda.videoHighlight.facebookLinks.length" class="hero-reels-pills">
+                <span class="reels-pills-label">{{ lang === 'km' ? 'វីដេអូខ្លីៗ Reels:' : 'Reels:' }}</span>
+                <div class="reels-pill-items">
+                  <a 
+                    v-for="(rLink, rIdx) in agenda.videoHighlight.facebookLinks.slice(1)" 
+                    :key="rIdx"
+                    :href="rLink.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="reels-mini-pill"
+                  >
+                    <span>{{ lang === 'km' ? `Reel ${rIdx + 1}` : `Reel ${rIdx + 1}` }}</span>
+                    <ExternalLink size="10" />
+                  </a>
+                </div>
+              </div>
             </div>
 
             <!-- Fallback Cover Photo if no video -->
@@ -833,6 +851,50 @@ if (typeof window !== 'undefined') {
   flex-shrink: 0;
   min-height: 44px;
   box-sizing: border-box;
+}
+
+.hero-reels-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 14px 10px;
+  background: #09101d;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.reels-pills-label {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  font-weight: 700;
+  font-family: var(--font-khmer-title);
+}
+
+.reels-pill-items {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.reels-mini-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  background: rgba(24, 119, 242, 0.2);
+  border: 1px solid rgba(24, 119, 242, 0.4);
+  color: #93c5fd;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.reels-mini-pill:hover {
+  background: #1877f2;
+  color: #ffffff;
 }
 
 .video-label-tag {

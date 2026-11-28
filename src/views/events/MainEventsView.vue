@@ -232,6 +232,32 @@
           </div>
         </div>
 
+        <!-- Multiple Facebook Links / Reels Section -->
+        <div v-if="activeEvent.facebookLinks && activeEvent.facebookLinks.length" class="fb-links-container">
+          <div class="fb-links-header">
+            <span class="fb-links-title">
+              <Play size="13" />
+              <span>{{ lang === 'km' ? 'វីដេអូខ្លីៗ (Facebook Reels & Highlights) សម្រាប់ពិធីនេះ៖' : 'Short Clips & Highlights (Facebook Reels):' }}</span>
+            </span>
+          </div>
+          <div class="fb-reels-grid">
+            <a 
+              v-for="(link, lIdx) in activeEvent.facebookLinks" 
+              :key="lIdx"
+              :href="link.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="fb-reel-pill"
+            >
+              <div class="reel-pill-left">
+                <span class="reel-dot"></span>
+                <span class="reel-title">{{ link.title }}</span>
+              </div>
+              <ExternalLink size="12" class="reel-ico" />
+            </a>
+          </div>
+        </div>
+
         <div class="video-player-wrapper" :class="{ 'video-short-wrapper': activeEvent.isShort }">
           <!-- YouTube Embedded Player (Smooth & Direct on all mobile phones & PCs) -->
           <iframe 
@@ -350,6 +376,14 @@ const eventsList = computed(() => [
     videoType: 'youtube',
     youtubeUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
     facebookUrl: 'https://www.facebook.com/share/v/19wCUns8yi/',
+    facebookLinks: [
+      { title: lang.value === 'km' ? 'ពិធីមង្គលការ (វីដេអូពេញ)' : 'Grand Wedding (Full Video)', url: 'https://www.facebook.com/share/v/19wCUns8yi/' },
+      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 1' : 'Wedding Reel 1', url: 'https://www.facebook.com/share/r/1D3rhC4X6a/' },
+      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 2' : 'Wedding Reel 2', url: 'https://www.facebook.com/share/r/1KtHgUr2pZ/' },
+      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 3' : 'Wedding Reel 3', url: 'https://www.facebook.com/share/r/1EGUY3EE9U/' },
+      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 4' : 'Wedding Reel 4', url: 'https://www.facebook.com/share/r/1EHkE5NWWp/' },
+      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 5' : 'Wedding Reel 5', url: 'https://www.facebook.com/share/r/1A1g3CBt6L/' }
+    ],
     videoIframeUrl: 'https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1'
   },
   {
@@ -375,6 +409,14 @@ const eventsList = computed(() => [
     videoType: 'youtube',
     youtubeUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
     facebookUrl: 'https://www.facebook.com/share/v/19wCUns8yi/',
+    facebookLinks: [
+      { title: lang.value === 'km' ? 'ពិធីមង្គលការ (វីដេអូពេញ)' : 'Grand Wedding (Full Video)', url: 'https://www.facebook.com/share/v/19wCUns8yi/' },
+      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 1' : 'Wedding Reel 1', url: 'https://www.facebook.com/share/r/1D3rhC4X6a/' },
+      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 2' : 'Wedding Reel 2', url: 'https://www.facebook.com/share/r/1KtHgUr2pZ/' },
+      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 3' : 'Wedding Reel 3', url: 'https://www.facebook.com/share/r/1EGUY3EE9U/' },
+      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 4' : 'Wedding Reel 4', url: 'https://www.facebook.com/share/r/1EHkE5NWWp/' },
+      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 5' : 'Wedding Reel 5', url: 'https://www.facebook.com/share/r/1A1g3CBt6L/' }
+    ],
     videoIframeUrl: 'https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1'
   },
   {
@@ -1318,6 +1360,101 @@ const closeGalleryModal = () => {
   font-size: 0.85rem;
   color: #64748b;
   line-height: 1.5;
+}
+
+/* Facebook Multiple Reels Section */
+.fb-links-container {
+  max-width: 860px;
+  margin: 0 auto 16px;
+  padding: 12px 16px;
+  background: #f0f7ff;
+  border: 1px solid #c7e0ff;
+  border-radius: 10px;
+}
+
+.fb-links-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.fb-links-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0b57d0;
+  font-family: var(--font-khmer-title);
+}
+
+.fb-reels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 8px;
+}
+
+.fb-reel-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 12px;
+  background: #ffffff;
+  border: 1px solid #d0e2ff;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #1e3a8a;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: var(--font-khmer-title);
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.fb-reel-pill:hover {
+  background: #1877f2;
+  border-color: #1877f2;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(24, 119, 242, 0.25);
+}
+
+.fb-reel-pill:hover .reel-dot {
+  background: #ffffff;
+}
+
+.fb-reel-pill:hover .reel-ico {
+  color: #ffffff;
+}
+
+.reel-pill-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reel-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1877f2;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.reel-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reel-ico {
+  color: #94a3b8;
+  flex-shrink: 0;
+  transition: color 0.2s;
 }
 
 /* Responsive */
