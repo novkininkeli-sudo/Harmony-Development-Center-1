@@ -289,7 +289,7 @@ import { useLanguage } from '../../composables/useLanguage.js';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
-import { getNov28EventPhotos, getNov24EventPhotos, getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos, getNov23EventPhotos } from '../../assets/images/main events/index.js';
+import { getNov28HairStylingPhotos, getNov28EventPhotos, getNov24EventPhotos, getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos, getNov23EventPhotos } from '../../assets/images/main events/index.js';
 import { 
   Calendar, 
   MapPin, 
@@ -308,10 +308,11 @@ import {
 
 const { t, lang } = useLanguage();
 
-// Current active event selection (defaults to Latest Event: 28-nov-2026)
-const currentEventId = ref('28-nov-2026');
+// Current active event selection (defaults to Latest Event: 28-nov-2026-hair-styling)
+const currentEventId = ref('28-nov-2026-hair-styling');
 
 // Load photos from assets
+const nov28HairStylingRawUrls = getNov28HairStylingPhotos();
 const nov28RawUrls = getNov28EventPhotos();
 const nov24RawUrls = getNov24EventPhotos();
 const nov23RawUrls = getNov23EventPhotos();
@@ -327,10 +328,35 @@ const nov01RawUrls = getMainEventPhotos();
 
 const eventsList = computed(() => [
   {
-    id: '28-nov-2026',
+    id: '28-nov-2026-hair-styling',
     dateLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា ២០២៦ (ថ្មី)' : '28 November 2026 (Latest)',
-    tabLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា ២០២៦' : '28 Nov 2026',
-    tabBadge: lang.value === 'km' ? 'ថ្មី' : 'Latest',
+    tabLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា - សម្អាងកេសា' : '28 Nov - Hair-Styling',
+    tabBadge: lang.value === 'km' ? 'សម្អាងកេសា' : 'Hair-Styling',
+    title: lang.value === 'km'
+      ? 'អបអរសាទរ និងចូលរួមក្នុងពិធីសម្អាងកេសា នៃមង្គលការដ៏មហោឡារិក នៅគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែតស្ទូឌីយោ'
+      : 'Congratulations and Participation in the Grand Wedding Hair-Styling Ceremony at KouPrenGPret Harmony Development Center – Koh Slaket Studio',
+    desc: lang.value === 'km'
+      ? `នាថ្ងៃទី២៨ ខែវិច្ឆិកា ឆ្នាំ២០២៦ លោកស្រី ច័ន្ទ ដាវី អគ្គនាយិកា នៃមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា គូព្រេងព្រឹទ្ធ (KouPrenGPret Harmony Development Center) រួមជាមួយក្រុមប្រឹក្សាភិបាល (BOD) និងសមាជិកជាទីស្រឡាញ់នៃគូព្រេងព្រឹទ្ធ បានអញ្ជើញចូលរួមក្នុងពិធីសម្អាងកេសា នៃមង្គលការដ៏មហោឡារិក នៅគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែតស្ទូឌីយោ ប្រកបដោយបរិយាកាសស្និទ្ធស្នាល កក់ក្តៅ និងពោរពេញដោយក្តីសោមនស្សរីករាយ។\n\nក្នុងឱកាសដ៏វិសេសវិសាលនេះ យើងខ្ញុំសូមចូលរួមអបអរសាទរ និងប្រសិទ្ធពរជ័យជូនដល់គូស្វាមីភរិយាថ្មី ឱ្យមានសេចក្តីស្រឡាញ់ដ៏ជ្រាលជ្រៅ ភាពស្មោះត្រង់ ការគោរព និងយោគយល់គ្នាទៅវិញទៅមក ព្រមទាំងទទួលបានសុភមង្គល សុខភាពល្អ ភាពរុងរឿង និងសុខដុមរមនាក្នុងជីវិតគូជារៀងរហូត។`
+      : `On November 28, 2026, Ms. Chan Davy, Executive Director of KouPrenGPret Harmony Development Center, together with the Board of Directors (BOD) and beloved members of KouPrenGPret, had the pleasure of attending the Hair-Styling Ceremony as part of a grand wedding celebration at KouPrenGPret Harmony Development Center – Koh Slaket Studio.\n\nThe occasion was filled with warmth, friendship, happiness, and joyful moments, reflecting the spirit of togetherness and family harmony.\n\nOn this special and memorable occasion, we would like to extend our heartfelt congratulations and best wishes to the newlyweds. May their journey together be blessed with everlasting love, faithfulness, mutual respect, understanding, happiness, good health, prosperity, and lifelong harmony.\n\nKouPrenGPret — Building Strong Couples, Growing Careers, and Creating Wonderful Families.`,
+    photos: nov28HairStylingRawUrls.map((src, index) => ({
+      id: index,
+      src,
+      isDrone: false,
+      originalIndex: index,
+      alt: `28 Nov 2026 Hair-Styling Ceremony Photo ${index + 1}`
+    })),
+    hasCategories: false,
+    hasVideo: true,
+    videoType: 'youtube',
+    youtubeUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
+    facebookUrl: 'https://www.facebook.com/share/v/19wCUns8yi/',
+    videoIframeUrl: 'https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1'
+  },
+  {
+    id: '28-nov-2026',
+    dateLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា ២០២៦' : '28 November 2026',
+    tabLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា - មង្គលការ' : '28 Nov - Grand Wedding',
+    tabBadge: lang.value === 'km' ? 'មង្គលការ' : 'Wedding',
     title: lang.value === 'km'
       ? 'អបអរសាទរ និងចូលរួមក្នុងពិធីមង្គលការដ៏មហោឡារិក នៅគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែតស្ទូឌីយោ'
       : 'Congratulations and Participation in the Grand Wedding Ceremony at KouPrenGPret Harmony Development Center – Koh Slaket Studio',
@@ -608,8 +634,8 @@ const currentEventIndex = computed(() => {
 const isDropdownOpen = ref(false);
 const dropdownRef = ref(null);
 
-const featuredIds = new Set(['28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026', '15-nov-2026', '14-nov-2026', '12-nov-2026', '07-nov-2026']);
-const recentIds = new Set(['28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026']);
+const featuredIds = new Set(['28-nov-2026-hair-styling', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026', '15-nov-2026', '14-nov-2026', '12-nov-2026', '07-nov-2026']);
+const recentIds = new Set(['28-nov-2026-hair-styling', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026']);
 
 const isFeaturedEvent = (id) => featuredIds.has(id);
 const isRecentEvent = (id) => recentIds.has(id);
