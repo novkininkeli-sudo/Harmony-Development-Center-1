@@ -282,13 +282,13 @@ export const eventsData = {
         "time": "២៨ វិច្ឆិកា ២០២៦",
         "location": "កោះស្លាកែត ស្ទូឌីយោ និងរីសត (ផ្លូវជាតិលេខ១)",
         "tag": "ពិធីមង្គលការដ៏មហោឡារិក",
-        "image": "/images/events/pre-wedding-upcoming-event.webp",
+        "image": "/images/events/grand-wedding-28-nov-2026.webp",
         "videoType": "youtube",
         "videoUrl": "https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk",
         "youtubeUrl": "https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk",
         "facebookUrl": "https://www.facebook.com/share/v/19wCUns8yi/",
         "videoIframeUrl": "https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1",
-        "link": "/events/upcoming-events",
+        "link": "/events/main-events",
         "desc": "កាលពីថ្ងៃទី២៨ ខែវិច្ឆិកា ឆ្នាំ២០២៦ លោកស្រី ច័ន្ទ ដាវី អគ្គនាយិកា មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា គូព្រេងព្រឹទ្ធ (KouPrenGPret Harmony Development Center) រួមជាមួយក្រុមប្រឹក្សាភិបាល (BOD) និងសមាជិកជាទីស្រឡាញ់នៃគូព្រេងព្រឹទ្ធ បានអញ្ជើញចូលរួមក្នុងពិធីមង្គលការដ៏មហោឡារិក នៅគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែតស្ទូឌីយោប្រកបដោយភាពស្និទ្ធស្នាល និងក្តីសោមនស្សរីករាយ។\n\nក្នុងឱកាសដ៏ពិសេសនេះ យើងខ្ញុំសូមចូលរួមអបអរសាទរ និងជូនពរគូស្វាមីភរិយាថ្មី ឱ្យមានសេចក្តីស្រឡាញ់ ភាពស្មោះត្រង់ ការយោគយល់ សុភមង្គល និងសុខដុមរមនាក្នុងជីវិតគូជារៀងរហូត។"
       },
       {
@@ -464,13 +464,13 @@ export const eventsData = {
         "time": "November 28, 2026",
         "location": "Koh Slaket Studios & Resort (National Road 1)",
         "tag": "Grand Wedding Ceremony",
-        "image": "/images/events/pre-wedding-upcoming-event.webp",
+        "image": "/images/events/grand-wedding-28-nov-2026.webp",
         "videoType": "youtube",
         "videoUrl": "https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk",
         "youtubeUrl": "https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk",
         "facebookUrl": "https://www.facebook.com/share/v/19wCUns8yi/",
         "videoIframeUrl": "https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1",
-        "link": "/events/upcoming-events",
+        "link": "/events/main-events",
         "desc": "On November 28, 2026, Ms. Chan Davy, Director General of KouPrenGPret Harmony Development Center, together with the Board of Directors (BOD) and beloved members of KouPrenGPret, had the great honor and pleasure of attending the grand wedding ceremony at KouPrenGPret Harmony Development Center – Koh Slaket Studio, in a warm and joyful atmosphere.\n\nOn this special occasion, we would like to extend our heartfelt congratulations and best wishes to the newlywed couple. May their married life be filled with everlasting love, faithfulness, mutual understanding, happiness, and family harmony."
       },
       {

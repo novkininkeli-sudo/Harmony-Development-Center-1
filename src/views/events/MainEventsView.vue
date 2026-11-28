@@ -289,7 +289,7 @@ import { useLanguage } from '../../composables/useLanguage.js';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
-import { getNov24EventPhotos, getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos, getNov23EventPhotos } from '../../assets/images/main events/index.js';
+import { getNov28EventPhotos, getNov24EventPhotos, getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos, getNov23EventPhotos } from '../../assets/images/main events/index.js';
 import { 
   Calendar, 
   MapPin, 
@@ -308,10 +308,11 @@ import {
 
 const { t, lang } = useLanguage();
 
-// Current active event selection (defaults to Latest Event: 24-nov-2026)
-const currentEventId = ref('24-nov-2026');
+// Current active event selection (defaults to Latest Event: 28-nov-2026)
+const currentEventId = ref('28-nov-2026');
 
 // Load photos from assets
+const nov28RawUrls = getNov28EventPhotos();
 const nov24RawUrls = getNov24EventPhotos();
 const nov23RawUrls = getNov23EventPhotos();
 const nov22RawUrls = getNov22EventPhotos();
@@ -326,10 +327,35 @@ const nov01RawUrls = getMainEventPhotos();
 
 const eventsList = computed(() => [
   {
-    id: '24-nov-2026',
-    dateLabel: lang.value === 'km' ? '២៤ វិច្ឆិកា ២០២៦ (ថ្មី)' : '24 November 2026 (Latest)',
-    tabLabel: lang.value === 'km' ? '២៤ វិច្ឆិកា ២០២៦' : '24 Nov 2026',
+    id: '28-nov-2026',
+    dateLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា ២០២៦ (ថ្មី)' : '28 November 2026 (Latest)',
+    tabLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា ២០២៦' : '28 Nov 2026',
     tabBadge: lang.value === 'km' ? 'ថ្មី' : 'Latest',
+    title: lang.value === 'km'
+      ? 'អបអរសាទរ និងចូលរួមក្នុងពិធីមង្គលការដ៏មហោឡារិក នៅគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែតស្ទូឌីយោ'
+      : 'Congratulations and Participation in the Grand Wedding Ceremony at KouPrenGPret Harmony Development Center – Koh Slaket Studio',
+    desc: lang.value === 'km'
+      ? `កាលពីថ្ងៃទី២៨ ខែវិច្ឆិកា ឆ្នាំ២០២៦ លោកស្រី ច័ន្ទ ដាវី អគ្គនាយិកា មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា គូព្រេងព្រឹទ្ធ (KouPrenGPret Harmony Development Center) រួមជាមួយក្រុមប្រឹក្សាភិបាល (BOD) និងសមាជិកជាទីស្រឡាញ់នៃគូព្រេងព្រឹទ្ធ បានអញ្ជើញចូលរួមក្នុងពិធីមង្គលការដ៏មហោឡារិក នៅគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែតស្ទូឌីយោប្រកបដោយភាពស្និទ្ធស្នាល និងក្តីសោមនស្សរីករាយ។\n\nក្នុងឱកាសដ៏ពិសេសនេះ យើងខ្ញុំសូមចូលរួមអបអរសាទរ និងជូនពរគូស្វាមីភរិយាថ្មី ឱ្យមានសេចក្តីស្រឡាញ់ ភាពស្មោះត្រង់ ការយោគយល់ សុភមង្គល និងសុខដុមរមនាក្នុងជីវិតគូជារៀងរហូត។`
+      : `On November 28, 2026, Ms. Chan Davy, Director General of KouPrenGPret Harmony Development Center, together with the Board of Directors (BOD) and beloved members of KouPrenGPret, had the great honor and pleasure of attending the grand wedding ceremony at KouPrenGPret Harmony Development Center – Koh Slaket Studio, in a warm and joyful atmosphere.\n\nOn this special occasion, we would like to extend our heartfelt congratulations and best wishes to the newlywed couple. May their married life be filled with everlasting love, faithfulness, mutual understanding, happiness, and family harmony.`,
+    photos: nov28RawUrls.map((src, index) => ({
+      id: index,
+      src,
+      isDrone: false,
+      originalIndex: index,
+      alt: `28 Nov 2026 Grand Wedding Ceremony Photo ${index + 1}`
+    })),
+    hasCategories: false,
+    hasVideo: true,
+    videoType: 'youtube',
+    youtubeUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
+    facebookUrl: 'https://www.facebook.com/share/v/19wCUns8yi/',
+    videoIframeUrl: 'https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1'
+  },
+  {
+    id: '24-nov-2026',
+    dateLabel: lang.value === 'km' ? '២៤ វិច្ឆិកា ២០២៦' : '24 November 2026',
+    tabLabel: lang.value === 'km' ? '២៤ វិច្ឆិកា ២០២៦' : '24 Nov 2026',
+    tabBadge: lang.value === 'km' ? 'ព្រះវិស្ណុ' : 'Lord Vishnu',
     title: lang.value === 'km'
       ? 'ការចូលរួមអបអរសាទរ ក្នុងពិធីបញ្ចុះបឋមសិលា សាងសង់រូបសំណាកព្រះបរមរូបព្រះវិស្ណុ'
       : 'Participation in the Groundbreaking Ceremony for the Construction of the Monumental Statue of Lord Vishnu',
@@ -582,8 +608,8 @@ const currentEventIndex = computed(() => {
 const isDropdownOpen = ref(false);
 const dropdownRef = ref(null);
 
-const featuredIds = new Set(['23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026', '15-nov-2026', '14-nov-2026', '12-nov-2026', '07-nov-2026']);
-const recentIds = new Set(['23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026']);
+const featuredIds = new Set(['28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026', '15-nov-2026', '14-nov-2026', '12-nov-2026', '07-nov-2026']);
+const recentIds = new Set(['28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026']);
 
 const isFeaturedEvent = (id) => featuredIds.has(id);
 const isRecentEvent = (id) => recentIds.has(id);
