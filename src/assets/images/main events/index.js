@@ -1,4 +1,5 @@
 // Dynamic image loader for Main Events photo gallery
+const nov28PhkaSlaImages = import.meta.glob('./28.11.2026-phka-sla/*.webp', { eager: true, import: 'default' });
 const nov28HairStylingImages = import.meta.glob('./28.11.2026-hair-styling/*.webp', { eager: true, import: 'default' });
 const nov28EventImages = import.meta.glob('./28.11.2026/*.webp', { eager: true, import: 'default' });
 const nov24EventImages = import.meta.glob('./24.11.2026/*.webp', { eager: true, import: 'default' });
@@ -12,6 +13,16 @@ const nov12EventImages = import.meta.glob('./12.11.2026/*.webp', { eager: true, 
 const nov01EventImages = import.meta.glob('./01.11.2026/*.webp', { eager: true, import: 'default' });
 const nov03EventImages = import.meta.glob('./03.11.2026/*.webp', { eager: true, import: 'default' });
 const nov07EventImages = import.meta.glob('./07.11.2026/*.webp', { eager: true, import: 'default' });
+
+/**
+ * Get all compressed WebP photos for 28.11.2026 (Phka Sla Ceremony - ពិធីកាត់ផ្កាស្លា)
+ * @returns {string[]} Array of image URLs
+ */
+export function getNov28PhkaSlaPhotos() {
+  return Object.keys(nov28PhkaSlaImages)
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))
+    .map(k => nov28PhkaSlaImages[k]);
+}
 
 /**
  * Get all compressed WebP photos for 28.11.2026 (Hair-Styling Ceremony - ពិធីសម្អាងកេសា)

@@ -300,6 +300,31 @@ export const eventsData = {
     "mainEvents": [
       {
         "id": 1,
+        "title": "អបអរសាទរ និងចូលរួមក្នុងពិធីកាត់ផ្កាស្លា នៃមង្គលការដ៏មហោឡារិក នៅគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែតស្ទូឌីយោ",
+        "subtitle": "កាលពីថ្ងៃទី២៨ ខែវិច្ឆិកា ឆ្នាំ២០២៦ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែតស្ទូឌីយោ",
+        "date": "ថ្ងៃទី ២៨ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦",
+        "time": "២៨ វិច្ឆិកា ២០២៦",
+        "location": "កោះស្លាកែត ស្ទូឌីយោ និងរីសត (ផ្លូវជាតិលេខ១)",
+        "tag": "ពិធីកាត់ផ្កាស្លា",
+        "image": "/images/events/phka-sla-28-nov-2026.webp",
+        "videoType": "youtube",
+        "videoUrl": "https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk",
+        "youtubeUrl": "https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk",
+        "facebookUrl": "https://www.facebook.com/share/v/19wCUns8yi/",
+        "facebookLinks": [
+          { "title": "ពិធីមង្គលការ (វីដេអូពេញ)", "url": "https://www.facebook.com/share/v/19wCUns8yi/" },
+          { "title": "វីដេអូខ្លី Reel 1", "url": "https://www.facebook.com/share/r/1D3rhC4X6a/" },
+          { "title": "វីដេអូខ្លី Reel 2", "url": "https://www.facebook.com/share/r/1KtHgUr2pZ/" },
+          { "title": "វីដេអូខ្លី Reel 3", "url": "https://www.facebook.com/share/r/1EGUY3EE9U/" },
+          { "title": "វីដេអូខ្លី Reel 4", "url": "https://www.facebook.com/share/r/1EHkE5NWWp/" },
+          { "title": "វីដេអូខ្លី Reel 5", "url": "https://www.facebook.com/share/r/1A1g3CBt6L/" }
+        ],
+        "videoIframeUrl": "https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1",
+        "link": "/events/main-events",
+        "desc": "នាថ្ងៃទី២៨ ខែវិច្ឆិកា ឆ្នាំ២០២៦ លោកស្រី ច័ន្ទ ដាវី អគ្គនាយិកា នៃមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា គូព្រេងព្រឹទ្ធ (KouPrenGPret Harmony Development Center) រួមជាមួយក្រុមប្រឹក្សាភិបាល (BOD) និងសមាជិកជាទីស្រឡាញ់នៃគូព្រេងព្រឹទ្ធ បានអញ្ជើញចូលរួមក្នុងពិធីកាត់ផ្កាស្លា ដែលជាពិធីប្រពៃណីដ៏មានអត្ថន័យមួយក្នុងពិធីមង្គលការដ៏មហោឡារិក នៅគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែតស្ទូឌីយោ ប្រកបដោយបរិយាកាសស្និទ្ធស្នាល កក់ក្តៅ និងពោរពេញដោយក្តីសោមនស្សរីករាយ។\n\nពិធីនេះបានឆ្លុះបញ្ចាំងពីភាពកក់ក្តៅ មិត្តភាព សេចក្តីស្រឡាញ់ និងស្មារតីនៃការរួបរួមគ្នា ដែលជាគ្រឹះដ៏សំខាន់ក្នុងការកសាងសុខដុមរមនាក្នុងជីវិតគូ និងគ្រួសារ។\n\nក្នុងឱកាសដ៏វិសេសវិសាលនេះ យើងខ្ញុំសូមចូលរួមអបអរសាទរ និងប្រសិទ្ធពរជ័យជូនដល់គូស្វាមីភរិយាថ្មី ឱ្យមានសេចក្តីស្រឡាញ់ដ៏ជ្រាលជ្រៅ ភាពស្មោះត្រង់ ការគោរព និងការយោគយល់គ្នាទៅវិញទៅមក ព្រមទាំងទទួលបានសុភមង្គល សុខភាពល្អ ភាពរុងរឿង និងសុខដុមរមនាក្នុងជីវិតគូជារៀងរហូត។"
+      },
+      {
+        "id": 102,
         "title": "អបអរសាទរ និងចូលរួមក្នុងពិធីសម្អាងកេសា នៃមង្គលការដ៏មហោឡារិក នៅគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែតស្ទូឌីយោ",
         "subtitle": "កាលពីថ្ងៃទី២៨ ខែវិច្ឆិកា ឆ្នាំ២០២៦ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែតស្ទូឌីយោ",
         "date": "ថ្ងៃទី ២៨ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦",
@@ -515,6 +540,31 @@ export const eventsData = {
     "mainEvents": [
       {
         "id": 1,
+        "title": "Congratulations and Participation in the Phka Sla (Betel Flower) Ceremony of a Grand Wedding at KouPrenGPret Harmony Development Center – Koh Slaket Studio",
+        "subtitle": "On November 28, 2026, Ms. Chan Davy, Executive Director, together with the Board of Directors (BOD)",
+        "date": "November 28, 2026",
+        "time": "November 28, 2026",
+        "location": "Koh Slaket Studios & Resort (National Road 1)",
+        "tag": "Phka Sla Ceremony",
+        "image": "/images/events/phka-sla-28-nov-2026.webp",
+        "videoType": "youtube",
+        "videoUrl": "https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk",
+        "youtubeUrl": "https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk",
+        "facebookUrl": "https://www.facebook.com/share/v/19wCUns8yi/",
+        "facebookLinks": [
+          { "title": "Wedding Video (Full)", "url": "https://www.facebook.com/share/v/19wCUns8yi/" },
+          { "title": "Wedding Reel 1", "url": "https://www.facebook.com/share/r/1D3rhC4X6a/" },
+          { "title": "Wedding Reel 2", "url": "https://www.facebook.com/share/r/1KtHgUr2pZ/" },
+          { "title": "Wedding Reel 3", "url": "https://www.facebook.com/share/r/1EGUY3EE9U/" },
+          { "title": "Wedding Reel 4", "url": "https://www.facebook.com/share/r/1EHkE5NWWp/" },
+          { "title": "Wedding Reel 5", "url": "https://www.facebook.com/share/r/1A1g3CBt6L/" }
+        ],
+        "videoIframeUrl": "https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1",
+        "link": "/events/main-events",
+        "desc": "On November 28, 2026, Ms. Chan Davy, Executive Director of KouPrenGPret Harmony Development Center, together with the Board of Directors (BOD) and beloved members of KouPrenGPret, had the pleasure of attending the traditional Phka Sla (Betel Flower) Ceremony as part of a grand wedding celebration at KouPrenGPret Harmony Development Center – Koh Slaket Studio.\n\nThe celebration was filled with warmth, friendship, happiness, and joyful moments, reflecting the spirit of togetherness and family harmony.\n\nOn this special and memorable occasion, we would like to extend our heartfelt congratulations and best wishes to the newlyweds. May their journey together be blessed with everlasting love, faithfulness, mutual respect, understanding, happiness, good health, prosperity, and lifelong harmony."
+      },
+      {
+        "id": 102,
         "title": "Congratulations and Participation in the Grand Wedding Hair-Styling Ceremony at KouPrenGPret Harmony Development Center – Koh Slaket Studio",
         "subtitle": "On November 28, 2026, Ms. Chan Davy, Executive Director, together with the Board of Directors (BOD)",
         "date": "November 28, 2026",
