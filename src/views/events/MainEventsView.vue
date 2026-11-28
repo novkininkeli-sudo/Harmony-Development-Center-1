@@ -315,7 +315,7 @@ import { useLanguage } from '../../composables/useLanguage.js';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
-import { getNov28PhkaSlaPhotos, getNov28HairStylingPhotos, getNov28EventPhotos, getNov24EventPhotos, getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos, getNov23EventPhotos } from '../../assets/images/main events/index.js';
+import { getNov28GateOpeningPhotos, getNov28PhkaSlaPhotos, getNov28HairStylingPhotos, getNov28EventPhotos, getNov24EventPhotos, getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos, getNov23EventPhotos } from '../../assets/images/main events/index.js';
 import { 
   Calendar, 
   MapPin, 
@@ -334,10 +334,11 @@ import {
 
 const { t, lang } = useLanguage();
 
-// Current active event selection (defaults to Latest Event: 28-nov-2026-phka-sla)
-const currentEventId = ref('28-nov-2026-phka-sla');
+// Current active event selection (defaults to Latest Event: 28-nov-2026-gate-opening)
+const currentEventId = ref('28-nov-2026-gate-opening');
 
 // Load photos from assets
+const nov28GateOpeningRawUrls = getNov28GateOpeningPhotos();
 const nov28PhkaSlaRawUrls = getNov28PhkaSlaPhotos();
 const nov28HairStylingRawUrls = getNov28HairStylingPhotos();
 const nov28RawUrls = getNov28EventPhotos();
@@ -355,8 +356,43 @@ const nov01RawUrls = getMainEventPhotos();
 
 const eventsList = computed(() => [
   {
-    id: '28-nov-2026-phka-sla',
+    id: '28-nov-2026-gate-opening',
     dateLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា ២០២៦ (ថ្មី)' : '28 November 2026 (Latest)',
+    tabLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា - បើករបងដំរី' : '28 Nov - Gate Opening',
+    tabBadge: lang.value === 'km' ? 'បើករបងដំរី' : 'Gate Opening',
+    title: lang.value === 'km'
+      ? 'ការចូលរួមអបអរសាទរ និងប្រសិទ្ធពរជ័យក្នុងពិធីបើករបងរមាស និងរបងដំរី នៃមង្គលការដ៏មហោឡារិក នៅគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែតស្ទូឌីយោ'
+      : 'Celebrating and Extending Blessings at the Traditional Rhinoceros and Elephant Gate-Opening Ceremony of a Grand Khmer Wedding at KouPrenGPret Harmony Development Center – Koh Slaket Studio',
+    desc: lang.value === 'km'
+      ? `នាថ្ងៃទី២៨ ខែវិច្ឆិកា ឆ្នាំ២០២៦ លោកស្រី ច័ន្ទ ដាវី សហស្ថាបនិក និងអគ្គនាយិកា នៃមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា គូព្រេងព្រឹទ្ធ (KouPrenGPret Harmony Development Center) រួមជាមួយសមាជិកក្រុមប្រឹក្សាភិបាល និងសមាជិកគូព្រេងព្រឹទ្ធ បានអញ្ជើញចូលរួមក្នុងពិធីបើករបងរមាស និងរបងដំរី ដែលជាផ្នែកមួយនៃពិធីប្រពៃណីអាពាហ៍ពិពាហ៍ខ្មែរដ៏មានអត្ថន័យ ក្នុងឱកាសមង្គលការដ៏មហោឡារិក ដែលបានប្រារព្ធឡើងនៅកោះស្លាកែតស្ទូឌីយោ ក្នុងបរិយាកាសប្រកបដោយភាពស្និទ្ធស្នាល កក់ក្តៅ និងពោរពេញដោយក្តីសោមនស្សរីករាយ។\n\nពិធីដ៏មានអត្ថន័យនេះ មិនត្រឹមតែបង្ហាញពីភាពស្រស់ស្អាតនៃប្រពៃណី និងទំនៀមទម្លាប់អាពាហ៍ពិពាហ៍ខ្មែរប៉ុណ្ណោះទេ ប៉ុន្តែថែមទាំងឆ្លុះបញ្ចាំងពីតម្លៃនៃការទទួលស្វាគមន៍ ការគោរព សេចក្តីស្រឡាញ់ និងស្មារតីនៃការរួបរួមគ្នា ដែលជាមូលដ្ឋានដ៏សំខាន់ក្នុងការកសាងជីវិតគូ និងគ្រួសារប្រកបដោយសុខដុមរមនា និងសុភមង្គលយូរអង្វែង។\n\nក្នុងឱកាសដ៏វិសេសវិសាលនេះ គូព្រេងព្រឹទ្ធ សូមចូលរួមអបអរសាទរ និងប្រសិទ្ធពរជ័យយ៉ាងស្មោះស្ម័គ្រជូនចំពោះគូស្វាមីភរិយាថ្មី ឱ្យមានសេចក្តីស្រឡាញ់ដ៏ជ្រាលជ្រៅ ភាពស្មោះត្រង់ ការយោគយល់គ្នា និងសុភមង្គលពេញលេញក្នុងជីវិតអាពាហ៍ពិពាហ៍ ព្រមទាំងទទួលបានជោគជ័យ សិរីសួស្តី និងសុខដុមរមនារួមគ្នារៀងរហូត។\n\nសុខដុមរមនាក្នុងជីវិត\nHarmony in Life`
+      : `On 28 November 2026, Mrs. Chan Davy, Co-Founder & President of KouPrenGPret Harmony Development Center, together with members of the Board of Directors (BOD) and fellow KouPrenGPret members, attended the traditional Rhinoceros and Elephant Gate-Opening Ceremony, a meaningful part of Khmer wedding traditions, during a grand wedding held at Koh Slaket Studio in an atmosphere of warmth, closeness, and joyful celebration.\n\nThis meaningful ceremony not only showcases the beauty of Khmer wedding customs and traditions, but also reflects the values of welcoming, respect, love, and unity, which form the essential foundation for building a harmonious and lasting family life.\n\nOn this auspicious occasion, KouPrenGPret warmly congratulates and extends its heartfelt blessings to the newlyweds, wishing them profound love, loyalty, mutual understanding, complete happiness in marriage, success, prosperity, and everlasting harmony.\n\nHarmony in Life\nសុខដុមរមនាក្នុងជីវិត`,
+    photos: nov28GateOpeningRawUrls.map((src, index) => ({
+      id: index,
+      src,
+      isDrone: false,
+      originalIndex: index,
+      alt: `28 Nov 2026 Gate Opening Ceremony Photo ${index + 1}`
+    })),
+    hasCategories: false,
+    hasVideo: true,
+    videoType: 'youtube',
+    videoUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
+    youtubeUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
+    facebookUrl: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr',
+    facebookLinks: [
+      { title: lang.value === 'km' ? 'វីដេអូពិធីកាត់ផ្កាស្លា (Reel)' : 'Phka Sla Ceremony (Reel)', url: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr' },
+      { title: lang.value === 'km' ? 'ពិធីមង្គលការ (វីដេអូពេញ)' : 'Grand Wedding (Full Video)', url: 'https://www.facebook.com/share/v/19wCUns8yi/' },
+      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 1' : 'Wedding Reel 1', url: 'https://www.facebook.com/share/r/1D3rhC4X6a/' },
+      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 2' : 'Wedding Reel 2', url: 'https://www.facebook.com/share/r/1KtHgUr2pZ/' },
+      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 3' : 'Wedding Reel 3', url: 'https://www.facebook.com/share/r/1EGUY3EE9U/' },
+      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 4' : 'Wedding Reel 4', url: 'https://www.facebook.com/share/r/1EHkE5NWWp/' },
+      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 5' : 'Wedding Reel 5', url: 'https://www.facebook.com/share/r/1A1g3CBt6L/' }
+    ],
+    videoIframeUrl: 'https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1'
+  },
+  {
+    id: '28-nov-2026-phka-sla',
+    dateLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា ២០២៦' : '28 November 2026',
     tabLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា - កាត់ផ្កាស្លា' : '28 Nov - Phka Sla',
     tabBadge: lang.value === 'km' ? 'កាត់ផ្កាស្លា' : 'Phka Sla',
     title: lang.value === 'km'
@@ -711,8 +747,8 @@ const currentEventIndex = computed(() => {
 const isDropdownOpen = ref(false);
 const dropdownRef = ref(null);
 
-const featuredIds = new Set(['28-nov-2026-phka-sla', '28-nov-2026-hair-styling', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026', '15-nov-2026', '14-nov-2026', '12-nov-2026', '07-nov-2026']);
-const recentIds = new Set(['28-nov-2026-phka-sla', '28-nov-2026-hair-styling', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026']);
+const featuredIds = new Set(['28-nov-2026-gate-opening', '28-nov-2026-phka-sla', '28-nov-2026-hair-styling', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026', '15-nov-2026', '14-nov-2026', '12-nov-2026', '07-nov-2026']);
+const recentIds = new Set(['28-nov-2026-gate-opening', '28-nov-2026-phka-sla', '28-nov-2026-hair-styling', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026']);
 
 const isFeaturedEvent = (id) => featuredIds.has(id);
 const isRecentEvent = (id) => recentIds.has(id);
