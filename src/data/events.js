@@ -300,6 +300,32 @@ export const eventsData = {
     "mainEvents": [
       {
         "id": 1,
+        "title": "អបអរសាទរ និងចូលរួមក្នុងពិធីប្រុងពាលី នៃមង្គលការដ៏មហោឡារិក នៅគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែត ស្ទូឌីយោ",
+        "subtitle": "កាលពីថ្ងៃទី២៨ ខែវិច្ឆិកា ឆ្នាំ២០២៦ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែត ស្ទូឌីយោ",
+        "date": "ថ្ងៃទី ២៨ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦",
+        "time": "២៨ វិច្ឆិកា ២០២៦",
+        "location": "កោះស្លាកែត ស្ទូឌីយោ និងរីសត (ផ្លូវជាតិលេខ១)",
+        "tag": "ពិធីប្រុងពាលី",
+        "image": "/images/events/kroung-pealy-28-nov-2026.webp",
+        "videoType": "youtube",
+        "videoUrl": "https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk",
+        "youtubeUrl": "https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk",
+        "facebookUrl": "https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr",
+        "facebookLinks": [
+          { "title": "វីដេអូពិធីកាត់ផ្កាស្លា (Reel)", "url": "https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr" },
+          { "title": "ពិធីមង្គលការ (វីដេអូពេញ)", "url": "https://www.facebook.com/share/v/19wCUns8yi/" },
+          { "title": "វីដេអូខ្លី Reel 1", "url": "https://www.facebook.com/share/r/1D3rhC4X6a/" },
+          { "title": "វីដេអូខ្លី Reel 2", "url": "https://www.facebook.com/share/r/1KtHgUr2pZ/" },
+          { "title": "វីដេអូខ្លី Reel 3", "url": "https://www.facebook.com/share/r/1EGUY3EE9U/" },
+          { "title": "វីដេអូខ្លី Reel 4", "url": "https://www.facebook.com/share/r/1EHkE5NWWp/" },
+          { "title": "វីដេអូខ្លី Reel 5", "url": "https://www.facebook.com/share/r/1A1g3CBt6L/" }
+        ],
+        "videoIframeUrl": "https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1",
+        "link": "/events/main-events",
+        "desc": "នាថ្ងៃទី២៨ ខែវិច្ឆិកា ឆ្នាំ២០២៦ លោកស្រី ច័ន្ទ ដាវី អគ្គនាយិកា នៃមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា គូព្រេងព្រឹទ្ធ (KouPrenGPret Harmony Development Center) រួមជាមួយក្រុមប្រឹក្សាភិបាល (BOD) និងសមាជិកជាទីស្រឡាញ់នៃគូព្រេងព្រឹទ្ធ បានអញ្ជើញចូលរួមក្នុងពិធីប្រុងពាលី ដែលជាផ្នែកមួយនៃពិធីប្រពៃណីដ៏មានអត្ថន័យក្នុងមង្គលការដ៏មហោឡារិក នៅគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែតស្ទូឌីយោ ប្រកបដោយបរិយាកាសស្និទ្ធស្នាល កក់ក្តៅ និងពោរពេញដោយក្តីសោមនស្សរីករាយ។\n\nពិធីដ៏មានអត្ថន័យនេះ មិនត្រឹមតែបង្ហាញពីភាពស្រស់ស្អាតនៃប្រពៃណី និងទំនៀមទម្លាប់ខ្មែរប៉ុណ្ណោះទេ ប៉ុន្តែថែមទាំងឆ្លុះបញ្ចាំងពីភាពកក់ក្តៅ មិត្តភាព សេចក្តីស្រឡាញ់ និងស្មារតីនៃការរួបរួមគ្នា ដែលជាគ្រឹះដ៏សំខាន់ក្នុងការកសាងជីវិតគូ និងគ្រួសារឱ្យមានសុខដុមរមនា និងសុភមង្គលយូរអង្វែង។\n\nក្នុងឱកាសដ៏វិសេសវិសាលនេះ យើងខ្ញុំសូមចូលរួមអបអរសាទរ និងប្រសិទ្ធពរជ័យជូនដល់គូស្វាមីភរិយាថ្មី សូមឱ្យមានសេចក្តីស្រឡាញ់ដ៏ជ្រាលជ្រៅ ភាពស្មោះត្រង់ ការគោរព និងការយោគយល់គ្នាទៅវិញទៅមក ព្រមទាំងទទួលបានសុភមង្គល សុខភាពល្អ ភាពរុងរឿង និងសុខដុមរមនាក្នុងជីវិតគូជារៀងរហូត។"
+      },
+      {
+        "id": 104,
         "title": "ពិធីបើករបងមាស របងដំរី (របងជ័យ) នៃមង្គលការដ៏មហោឡារិក នៅគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែតស្ទូឌីយោ",
         "subtitle": "កាលពីថ្ងៃទី២៨ ខែវិច្ឆិកា ឆ្នាំ២០២៦ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែតស្ទូឌីយោ",
         "date": "ថ្ងៃទី ២៨ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦",
@@ -569,6 +595,32 @@ export const eventsData = {
     "mainEvents": [
       {
         "id": 1,
+        "title": "Congratulations and Participation in the Traditional Kroung Pealy Ceremony of the Grand Wedding Celebration at KouPrenGPret Harmony Development Center, Slaket Studio Island",
+        "subtitle": "On November 28, 2026, Ms. Chan Davy, Executive Director, together with the Board of Directors (BOD)",
+        "date": "November 28, 2026",
+        "time": "November 28, 2026",
+        "location": "Koh Slaket Studios & Resort (National Road 1)",
+        "tag": "Kroung Pealy Ceremony",
+        "image": "/images/events/kroung-pealy-28-nov-2026.webp",
+        "videoType": "youtube",
+        "videoUrl": "https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk",
+        "youtubeUrl": "https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk",
+        "facebookUrl": "https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr",
+        "facebookLinks": [
+          { "title": "Gate-Opening Ceremony (Reel)", "url": "https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr" },
+          { "title": "Wedding Video (Full)", "url": "https://www.facebook.com/share/v/19wCUns8yi/" },
+          { "title": "Wedding Reel 1", "url": "https://www.facebook.com/share/r/1D3rhC4X6a/" },
+          { "title": "Wedding Reel 2", "url": "https://www.facebook.com/share/r/1KtHgUr2pZ/" },
+          { "title": "Wedding Reel 3", "url": "https://www.facebook.com/share/r/1EGUY3EE9U/" },
+          { "title": "Wedding Reel 4", "url": "https://www.facebook.com/share/r/1EHkE5NWWp/" },
+          { "title": "Wedding Reel 5", "url": "https://www.facebook.com/share/r/1A1g3CBt6L/" }
+        ],
+        "videoIframeUrl": "https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1",
+        "link": "/events/main-events",
+        "desc": "On November 28, 2026, Ms. Chan Davy, Executive Director of KouPrenGPret Harmony Development Center, together with the Board of Directors (BOD) and beloved members of KouPrenGPret, attended the traditional Kroung Pealy Ceremony, an important and meaningful ritual held as part of the grand Cambodian wedding celebration at KouPrenGPret Harmony Development Center, Slaket Studio Island. The occasion was filled with warmth, friendship, happiness, and a joyful atmosphere.\n\nThis meaningful ceremony not only reflects the beauty of Cambodian traditions and cultural heritage but also symbolizes warmth, friendship, love, and unity, which serve as essential foundations for building harmonious relationships and happy families for generations to come.\n\nOn this special and memorable occasion, we would like to extend our heartfelt congratulations and best wishes to the newlyweds. May their marriage be blessed with deep and everlasting love, faithfulness, mutual respect, and understanding. May they enjoy lasting happiness, good health, prosperity, and lifelong harmony in their married life."
+      },
+      {
+        "id": 104,
         "title": "Celebrating and Extending Blessings at the Traditional Rhinoceros and Elephant Gate-Opening Ceremony of a Grand Khmer Wedding at KouPrenGPret Harmony Development Center – Koh Slaket Studio",
         "subtitle": "On November 28, 2026, Mrs. Chan Davy, Co-Founder & President, together with members of the Board of Directors (BOD)",
         "date": "November 28, 2026",
