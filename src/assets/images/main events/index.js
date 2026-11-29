@@ -1,4 +1,5 @@
 // Dynamic image loader for Main Events photo gallery
+const nov28KroungPealyImages = import.meta.glob('./28.11.2026-kroung-pealy/*.webp', { eager: true, import: 'default' });
 const nov28GateOpeningImages = import.meta.glob('./28.11.2026-gate-opening/*.webp', { eager: true, import: 'default' });
 const nov28PhkaSlaImages = import.meta.glob('./28.11.2026-phka-sla/*.webp', { eager: true, import: 'default' });
 const nov28HairStylingImages = import.meta.glob('./28.11.2026-hair-styling/*.webp', { eager: true, import: 'default' });
@@ -14,6 +15,16 @@ const nov12EventImages = import.meta.glob('./12.11.2026/*.webp', { eager: true, 
 const nov01EventImages = import.meta.glob('./01.11.2026/*.webp', { eager: true, import: 'default' });
 const nov03EventImages = import.meta.glob('./03.11.2026/*.webp', { eager: true, import: 'default' });
 const nov07EventImages = import.meta.glob('./07.11.2026/*.webp', { eager: true, import: 'default' });
+
+/**
+ * Get all compressed WebP photos for 28.11.2026 (Kroung Pealy Ceremony - ពិធីប្រុងពាលី)
+ * @returns {string[]} Array of image URLs
+ */
+export function getNov28KroungPealyPhotos() {
+  return Object.keys(nov28KroungPealyImages)
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))
+    .map(k => nov28KroungPealyImages[k]);
+}
 
 /**
  * Get all compressed WebP photos for 28.11.2026 (Gate-Opening Ceremony - ពិធីបើករបងមាស របងដំរី)

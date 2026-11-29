@@ -315,7 +315,7 @@ import { useLanguage } from '../../composables/useLanguage.js';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
-import { getNov28GateOpeningPhotos, getNov28PhkaSlaPhotos, getNov28HairStylingPhotos, getNov28EventPhotos, getNov24EventPhotos, getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos, getNov23EventPhotos } from '../../assets/images/main events/index.js';
+import { getNov28KroungPealyPhotos, getNov28GateOpeningPhotos, getNov28PhkaSlaPhotos, getNov28HairStylingPhotos, getNov28EventPhotos, getNov24EventPhotos, getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos, getNov23EventPhotos } from '../../assets/images/main events/index.js';
 import { 
   Calendar, 
   MapPin, 
@@ -338,6 +338,7 @@ const { t, lang } = useLanguage();
 const currentEventId = ref('28-nov-2026-kroung-pealy');
 
 // Load photos from assets
+const nov28KroungPealyRawUrls = getNov28KroungPealyPhotos();
 const nov28GateOpeningRawUrls = getNov28GateOpeningPhotos();
 const nov28PhkaSlaRawUrls = getNov28PhkaSlaPhotos();
 const nov28HairStylingRawUrls = getNov28HairStylingPhotos();
@@ -366,7 +367,7 @@ const eventsList = computed(() => [
     desc: lang.value === 'km'
       ? `នាថ្ងៃទី២៨ ខែវិច្ឆិកា ឆ្នាំ២០២៦ លោកស្រី ច័ន្ទ ដាវី អគ្គនាយិកា នៃមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា គូព្រេងព្រឹទ្ធ (KouPrenGPret Harmony Development Center) រួមជាមួយក្រុមប្រឹក្សាភិបាល (BOD) និងសមាជិកជាទីស្រឡាញ់នៃគូព្រេងព្រឹទ្ធ បានអញ្ជើញចូលរួមក្នុងពិធីប្រុងពាលី ដែលជាផ្នែកមួយនៃពិធីប្រពៃណីដ៏មានអត្ថន័យក្នុងមង្គលការដ៏មហោឡារិក នៅគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែតស្ទូឌីយោ ប្រកបដោយបរិយាកាសស្និទ្ធស្នាល កក់ក្តៅ និងពោរពេញដោយក្តីសោមនស្សរីករាយ។\n\nពិធីដ៏មានអត្ថន័យនេះ មិនត្រឹមតែបង្ហាញពីភាពស្រស់ស្អាតនៃប្រពៃណី និងទំនៀមទម្លាប់ខ្មែរប៉ុណ្ណោះទេ ប៉ុន្តែថែមទាំងឆ្លុះបញ្ចាំងពីភាពកក់ក្តៅ មិត្តភាព សេចក្តីស្រឡាញ់ និងស្មារតីនៃការរួបរួមគ្នា ដែលជាគ្រឹះដ៏សំខាន់ក្នុងការកសាងជីវិតគូ និងគ្រួសារឱ្យមានសុខដុមរមនា និងសុភមង្គលយូរអង្វែង។\n\nក្នុងឱកាសដ៏វិសេសវិសាលនេះ យើងខ្ញុំសូមចូលរួមអបអរសាទរ និងប្រសិទ្ធពរជ័យជូនដល់គូស្វាមីភរិយាថ្មី សូមឱ្យមានសេចក្តីស្រឡាញ់ដ៏ជ្រាលជ្រៅ ភាពស្មោះត្រង់ ការគោរព និងការយោគយល់គ្នាទៅវិញទៅមក ព្រមទាំងទទួលបានសុភមង្គល សុខភាពល្អ ភាពរុងរឿង និងសុខដុមរមនាក្នុងជីវិតគូជារៀងរហូត។`
       : `On November 28, 2026, Ms. Chan Davy, Executive Director of KouPrenGPret Harmony Development Center, together with the Board of Directors (BOD) and beloved members of KouPrenGPret, attended the traditional Kroung Pealy Ceremony, an important and meaningful ritual held as part of the grand Cambodian wedding celebration at KouPrenGPret Harmony Development Center, Slaket Studio Island. The occasion was filled with warmth, friendship, happiness, and a joyful atmosphere.\n\nThis meaningful ceremony not only reflects the beauty of Cambodian traditions and cultural heritage but also symbolizes warmth, friendship, love, and unity, which serve as essential foundations for building harmonious relationships and happy families for generations to come.\n\nOn this special and memorable occasion, we would like to extend our heartfelt congratulations and best wishes to the newlyweds. May their marriage be blessed with deep and everlasting love, faithfulness, mutual respect, and understanding. May they enjoy lasting happiness, good health, prosperity, and lifelong harmony in their married life.`,
-    photos: nov28RawUrls.map((src, index) => ({
+    photos: nov28KroungPealyRawUrls.map((src, index) => ({
       id: index,
       src,
       isDrone: false,
