@@ -235,26 +235,56 @@
         <!-- Multiple Facebook Links / Reels Section -->
         <div v-if="activeEvent.facebookLinks && activeEvent.facebookLinks.length" class="fb-links-container">
           <div class="fb-links-header">
-            <span class="fb-links-title">
-              <Play size="13" />
-              <span>{{ lang === 'km' ? 'វីដេអូខ្លីៗ (Facebook Reels & Highlights) សម្រាប់ពិធីនេះ៖' : 'Short Clips & Highlights (Facebook Reels):' }}</span>
-            </span>
+            <div class="fb-links-title-wrap">
+              <Play size="14" class="fb-title-icon" />
+              <span class="fb-links-title">{{ lang === 'km' ? 'វីដេអូខ្លីៗ (Facebook Reels & Highlights) សម្រាប់ពិធីនេះ៖' : 'Short Clips & Highlights (Facebook Reels):' }}</span>
+              <span class="fb-reels-count-pill">{{ activeEvent.facebookLinks.length }}</span>
+            </div>
+
+            <!-- TikTok Vertical Scroll View Mode Trigger Button -->
+            <button 
+              type="button" 
+              class="tiktok-play-mode-btn"
+              @click="openReelsModal(0)"
+              :title="lang === 'km' ? 'បើកទស្សនាវីដេអូទាំងអស់បញ្ឈរដូច TikTok' : 'Play all reels in vertical TikTok snap feed'"
+            >
+              <div class="tiktok-btn-icon-wrap">
+                <Play size="13" class="tiktok-btn-play-ico" />
+              </div>
+              <span class="tiktok-btn-label">
+                {{ lang === 'km' ? 'ទស្សនាជា TikTok Vertical View' : 'Play as TikTok Vertical View' }}
+              </span>
+            </button>
           </div>
+
           <div class="fb-reels-grid">
-            <a 
+            <button 
               v-for="(link, lIdx) in activeEvent.facebookLinks" 
               :key="lIdx"
-              :href="link.url"
-              target="_blank"
-              rel="noopener noreferrer"
+              type="button"
               class="fb-reel-pill"
+              @click="openReelsModal(lIdx)"
+              :title="lang === 'km' ? 'ចុចដើម្បីទស្សនាបញ្ឈរដូច TikTok' : 'Click to watch in vertical TikTok feed'"
             >
               <div class="reel-pill-left">
                 <span class="reel-dot"></span>
+                <span class="reel-order-badge">#{{ lIdx + 1 }}</span>
                 <span class="reel-title">{{ link.title }}</span>
               </div>
-              <ExternalLink size="12" class="reel-ico" />
-            </a>
+              <div class="reel-pill-right">
+                <span class="reel-view-tag">{{ lang === 'km' ? 'ទស្សនា' : 'Play' }}</span>
+                <a 
+                  :href="link.url" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  class="reel-external-icon-btn"
+                  @click.stop
+                  :title="lang === 'km' ? 'បើកមើលលើ Facebook' : 'Open in Facebook'"
+                >
+                  <ExternalLink size="12" />
+                </a>
+              </div>
+            </button>
           </div>
         </div>
 
@@ -306,6 +336,16 @@
       :subtitle="lang === 'km' ? 'កោះស្លាកែត ស្ទូឌីយោ និងរីសត • កម្រងរូបភាពគុណភាពខ្ពស់' : 'Koh Slaket Studios & Resort • Official High-Res Highlights'"
       @close="closeGalleryModal"
     />
+
+    <!-- TikTok Vertical Scroll Reels Modal -->
+    <TikTokReelsModal
+      :is-open="isReelsModalOpen"
+      :reels="activeEvent.facebookLinks || []"
+      :initial-index="activeReelIndex"
+      :event-title="activeEvent.title"
+      :lang="lang"
+      @close="closeReelsModal"
+    />
   </div>
 </template>
 
@@ -315,6 +355,7 @@ import { useLanguage } from '../../composables/useLanguage.js';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
+import TikTokReelsModal from '../../components/common/TikTokReelsModal.vue';
 import { getNov28SoatMonPhotos, getNov28KroungPealyPhotos, getNov28GateOpeningPhotos, getNov28PhkaSlaPhotos, getNov28HairStylingPhotos, getNov28EventPhotos, getNov24EventPhotos, getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos, getNov23EventPhotos } from '../../assets/images/main events/index.js';
 import { 
   Calendar, 
@@ -943,6 +984,19 @@ const openGalleryModal = (index) => {
 const closeGalleryModal = () => {
   isModalOpen.value = false;
 };
+
+// TikTok Vertical Reels Modal state
+const isReelsModalOpen = ref(false);
+const activeReelIndex = ref(0);
+
+const openReelsModal = (index = 0) => {
+  activeReelIndex.value = index;
+  isReelsModalOpen.value = true;
+};
+
+const closeReelsModal = () => {
+  isReelsModalOpen.value = false;
+};
 </script>
 
 <style scoped>
@@ -1563,24 +1617,93 @@ const closeGalleryModal = () => {
 .fb-links-header {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   margin-bottom: 12px;
-  padding-bottom: 8px;
+  padding-bottom: 10px;
   border-bottom: 1px solid #e0edff;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.fb-links-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.fb-title-icon {
+  color: #1d4ed8;
+  flex-shrink: 0;
 }
 
 .fb-links-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   font-weight: 700;
   color: #1d4ed8;
   font-family: var(--font-khmer-title);
 }
 
+.fb-reels-count-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  background: #dbeafe;
+  color: #1e40af;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 10px;
+}
+
+/* TikTok Play Mode Button */
+.tiktok-play-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  background: linear-gradient(135deg, #000000 0%, #1e1e24 100%);
+  border: 1px solid #334155;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-family: var(--font-khmer-title);
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tiktok-play-mode-btn:hover {
+  background: linear-gradient(135deg, #fe2c55 0%, #25f4ee 100%);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(254, 44, 85, 0.35);
+  border-color: transparent;
+}
+
+.tiktok-btn-icon-wrap {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tiktok-btn-play-ico {
+  fill: currentColor;
+  stroke: none;
+  margin-left: 1px;
+}
+
 .fb-reels-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 10px;
 }
 
@@ -1588,15 +1711,16 @@ const closeGalleryModal = () => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 9px 13px;
+  padding: 8px 12px;
   background: #ffffff;
   border: 1px solid #cfe2ff;
-  border-radius: 9px;
-  text-decoration: none;
+  border-radius: 10px;
   color: #1e3a8a;
   font-size: 0.82rem;
   font-weight: 600;
   font-family: var(--font-khmer-title);
+  cursor: pointer;
+  text-align: left;
   transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
@@ -1606,7 +1730,7 @@ const closeGalleryModal = () => {
   border-color: #1877f2;
   color: #ffffff;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(24, 119, 242, 0.28);
+  box-shadow: 0 4px 14px rgba(24, 119, 242, 0.28);
 }
 
 .fb-reel-pill:hover .reel-dot {
@@ -1614,9 +1738,19 @@ const closeGalleryModal = () => {
   box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
 }
 
-.fb-reel-pill:hover .reel-ico {
+.fb-reel-pill:hover .reel-order-badge {
+  background: rgba(255, 255, 255, 0.2);
   color: #ffffff;
-  transform: translateX(1px);
+}
+
+.fb-reel-pill:hover .reel-view-tag {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.fb-reel-pill:hover .reel-external-icon-btn {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.25);
 }
 
 .reel-pill-left {
@@ -1626,13 +1760,25 @@ const closeGalleryModal = () => {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  flex: 1;
 }
 
 .reel-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: #2563eb;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.reel-order-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  background: #eff6ff;
+  color: #3b82f6;
+  border-radius: 4px;
   flex-shrink: 0;
   transition: all 0.2s;
 }
@@ -1643,10 +1789,41 @@ const closeGalleryModal = () => {
   white-space: nowrap;
 }
 
-.reel-ico {
-  color: #64748b;
+.reel-pill-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   flex-shrink: 0;
+  margin-left: 8px;
+}
+
+.reel-view-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  background: #f1f5f9;
+  color: #475569;
+  border-radius: 6px;
   transition: all 0.2s;
+}
+
+.reel-external-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: #64748b;
+  background: #f8fafc;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.reel-external-icon-btn:hover {
+  background: #ffffff;
+  color: #1877f2;
+  transform: scale(1.15);
 }
 
 /* Responsive */
