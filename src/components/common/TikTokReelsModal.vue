@@ -44,9 +44,48 @@
             <div class="reel-embed-wrapper">
               <!-- Active Reel Player -->
               <template v-if="activeIndex === idx">
-                <!-- Primary: Facebook JS SDK Embedded Video Player (enables programmatic unmute + play) -->
+                <!-- Best: Direct MP4 / HTML5 Native Video (100% TikTok-style Autoplay on Mobile & Desktop) -->
                 <div
-                  v-if="sdkStatus === 'ready'"
+                  v-if="reel.videoSrc"
+                  :key="`native-video-wrap-${reel.id || idx}`"
+                  class="reel-native-video-wrap"
+                  @click="handleNativeVideoTap(idx)"
+                >
+                  <video
+                    :id="`reel-native-video-${idx}`"
+                    :src="reel.videoSrc"
+                    :poster="reel.poster"
+                    class="reel-native-video"
+                    autoplay
+                    playsinline
+                    webkit-playsinline="true"
+                    loop
+                    preload="metadata"
+                    :muted="isMuted"
+                    @play="isNativePaused = false"
+                    @pause="isNativePaused = true"
+                  ></video>
+
+                  <!-- Center Pause Indicator -->
+                  <div v-if="isNativePaused" class="native-pause-indicator">
+                    <Play :size="36" class="lazy-play-ico" />
+                  </div>
+
+                  <!-- Tap to Unmute Pill (only if browser forced muted autoplay) -->
+                  <button
+                    v-if="isMuted"
+                    type="button"
+                    class="native-unmute-pill"
+                    @click.stop="unmuteNativeVideo(idx)"
+                  >
+                    <VolumeX :size="15" />
+                    <span>{{ lang === 'km' ? 'ចុចដើម្បីបើកសំឡេង' : 'Tap for sound' }}</span>
+                  </button>
+                </div>
+
+                <!-- Fallback 1: Facebook JS SDK Embedded Video Player (when no videoSrc is set) -->
+                <div
+                  v-else-if="sdkStatus === 'ready'"
                   :key="`fb-sdk-${reel.id || idx}`"
                   :id="`fb-video-host-${idx}`"
                   class="reel-fb-sdk-host"
@@ -62,7 +101,7 @@
                   ></div>
                 </div>
 
-                <!-- Fallback Iframe if Facebook JS SDK is blocked (e.g. by Brave Shields / adblocker) -->
+                <!-- Fallback 2: Raw Iframe if Facebook JS SDK is blocked -->
                 <iframe
                   v-else-if="sdkStatus === 'failed'"
                   :key="`reel-iframe-${reel.id || idx}`"
@@ -111,6 +150,21 @@
                   <span>HDC</span>
                 </div>
               </div>
+
+              <!-- Mute / Unmute toggle for native MP4 reels -->
+              <button
+                v-if="reel.videoSrc"
+                type="button"
+                class="side-action-btn"
+                @click="toggleMute(idx)"
+                :title="isMuted ? (lang === 'km' ? 'បើកសំឡេង' : 'Unmute') : (lang === 'km' ? 'បិទសំឡេង' : 'Mute')"
+              >
+                <div class="action-icon-circle">
+                  <VolumeX v-if="isMuted" :size="18" />
+                  <Volume2 v-else :size="18" />
+                </div>
+                <span class="action-label">{{ isMuted ? (lang === 'km' ? 'បិទសំឡេង' : 'Muted') : (lang === 'km' ? 'សំឡេង' : 'Sound') }}</span>
+              </button>
 
               <a 
                 :href="reel.facebookUrl || reel.url" 
@@ -201,7 +255,9 @@ import {
   ExternalLink, 
   Play, 
   Share2, 
-  Sparkles 
+  Sparkles,
+  Volume2,
+  VolumeX
 } from 'lucide-vue-next';
 
 const props = defineProps({
@@ -234,9 +290,77 @@ const feedContainerRef = ref(null);
 const overlayRef = ref(null);
 const showHint = ref(true);
 const sdkStatus = ref('idle'); // 'idle' | 'loading' | 'ready' | 'failed'
+const isMuted = ref(false);
+const isNativePaused = ref(false);
 let scrollTimeout = null;
 let activeFbPlayer = null;
 let fbReadySubscribed = false;
+
+const getActiveNativeVideo = (idx = activeIndex.value) => {
+  return document.getElementById(`reel-native-video-${idx}`);
+};
+
+const playActiveNativeVideo = () => {
+  if (!props.isOpen) return;
+  const activeReel = props.reels[activeIndex.value];
+  if (!activeReel?.videoSrc) return;
+
+  isNativePaused.value = false;
+  nextTick(async () => {
+    const videoEl = getActiveNativeVideo(activeIndex.value);
+    if (!videoEl) return;
+    try {
+      videoEl.muted = isMuted.value;
+      await videoEl.play();
+    } catch (_) {
+      // Mobile browsers (iOS Safari / Android Chrome) block unmuted autoplay until first tap:
+      // fall back to muted autoplay so playback always starts immediately.
+      try {
+        isMuted.value = true;
+        videoEl.muted = true;
+        await videoEl.play();
+      } catch (__) {
+        isNativePaused.value = true;
+      }
+    }
+  });
+};
+
+const unmuteNativeVideo = (idx) => {
+  isMuted.value = false;
+  const videoEl = getActiveNativeVideo(idx);
+  if (videoEl) {
+    videoEl.muted = false;
+    if (videoEl.paused) {
+      videoEl.play().catch(() => {});
+    }
+  }
+};
+
+const toggleMute = (idx) => {
+  const videoEl = getActiveNativeVideo(idx);
+  isMuted.value = !isMuted.value;
+  if (videoEl) {
+    videoEl.muted = isMuted.value;
+    if (!isMuted.value && videoEl.paused) {
+      videoEl.play().catch(() => {});
+    }
+  }
+};
+
+const handleNativeVideoTap = (idx) => {
+  const videoEl = getActiveNativeVideo(idx);
+  if (!videoEl) return;
+  if (isMuted.value) {
+    unmuteNativeVideo(idx);
+    return;
+  }
+  if (videoEl.paused) {
+    videoEl.play().catch(() => {});
+  } else {
+    videoEl.pause();
+  }
+};
 
 const pauseActiveFbPlayer = () => {
   if (activeFbPlayer) {
@@ -424,6 +548,7 @@ watch(() => props.isOpen, (newVal) => {
         targetCard.scrollIntoView({ behavior: 'auto', block: 'start' });
       }
       parseActiveFbVideo();
+      playActiveNativeVideo();
     });
 
     showHint.value = true;
@@ -439,6 +564,7 @@ watch(() => props.isOpen, (newVal) => {
 watch(activeIndex, () => {
   if (props.isOpen) {
     parseActiveFbVideo();
+    playActiveNativeVideo();
   }
 });
 
@@ -638,6 +764,66 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   background: #000000;
+}
+
+.reel-native-video-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.reel-native-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000000;
+  display: block;
+}
+
+.native-pause-indicator {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+}
+
+.native-unmute-pill {
+  position: absolute;
+  top: 68px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 26;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  font-family: var(--font-khmer-title);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.native-unmute-pill:hover {
+  background: rgba(24, 119, 242, 0.85);
+  transform: translateX(-50%) scale(1.04);
 }
 
 .reel-fb-sdk-host {
