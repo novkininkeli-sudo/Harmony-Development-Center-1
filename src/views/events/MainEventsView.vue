@@ -233,12 +233,12 @@
         </div>
 
         <!-- Multiple Facebook Links / Reels Section -->
-        <div v-if="activeEvent.facebookLinks && activeEvent.facebookLinks.length" class="fb-links-container">
+        <div v-if="activeReelsList && activeReelsList.length" class="fb-links-container">
           <div class="fb-links-header">
             <div class="fb-links-title-wrap">
               <Play size="14" class="fb-title-icon" />
               <span class="fb-links-title">{{ lang === 'km' ? 'វីដេអូខ្លីៗ (Facebook Reels & Highlights) សម្រាប់ពិធីនេះ៖' : 'Short Clips & Highlights (Facebook Reels):' }}</span>
-              <span class="fb-reels-count-pill">{{ activeEvent.facebookLinks.length }}</span>
+              <span class="fb-reels-count-pill">{{ activeReelsList.length }}</span>
             </div>
 
             <!-- TikTok Vertical Scroll View Mode Trigger Button -->
@@ -257,34 +257,58 @@
             </button>
           </div>
 
-          <div class="fb-reels-grid">
-            <button 
-              v-for="(link, lIdx) in activeEvent.facebookLinks" 
-              :key="lIdx"
-              type="button"
-              class="fb-reel-pill"
+          <div class="fb-reels-cards-grid">
+            <div 
+              v-for="(link, lIdx) in activeReelsList" 
+              :key="link.id || lIdx"
+              class="reel-video-card"
               @click="openReelsModal(lIdx)"
-              :title="lang === 'km' ? 'ចុចដើម្បីទស្សនាបញ្ឈរដូច TikTok' : 'Click to watch in vertical TikTok feed'"
             >
-              <div class="reel-pill-left">
-                <span class="reel-dot"></span>
-                <span class="reel-order-badge">#{{ lIdx + 1 }}</span>
-                <span class="reel-title">{{ link.title }}</span>
+              <!-- Poster Thumbnail with Play Glow -->
+              <div class="reel-card-thumb-wrap">
+                <img 
+                  v-if="link.poster" 
+                  :src="link.poster" 
+                  :alt="link.title" 
+                  class="reel-card-thumb-img" 
+                  loading="lazy" 
+                />
+                <div v-else class="reel-card-thumb-fallback">
+                  <Film size="28" />
+                </div>
+                
+                <div class="reel-card-overlay">
+                  <div class="reel-play-circle">
+                    <Play size="18" class="reel-play-svg" />
+                  </div>
+                  <span class="reel-duration-tag">Reel</span>
+                </div>
+
+                <div class="reel-top-badges">
+                  <span class="reel-num-badge">#{{ lIdx + 1 }}</span>
+                  <span v-if="link.tag" class="reel-custom-tag">{{ link.tag }}</span>
+                </div>
               </div>
-              <div class="reel-pill-right">
-                <span class="reel-view-tag">{{ lang === 'km' ? 'ទស្សនា' : 'Play' }}</span>
-                <a 
-                  :href="link.url" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  class="reel-external-icon-btn"
-                  @click.stop
-                  :title="lang === 'km' ? 'បើកមើលលើ Facebook' : 'Open in Facebook'"
-                >
-                  <ExternalLink size="12" />
-                </a>
+
+              <!-- Card Content Info -->
+              <div class="reel-card-content">
+                <h4 class="reel-card-title">{{ link.title }}</h4>
+                <div class="reel-card-footer">
+                  <span class="reel-watch-hint">{{ lang === 'km' ? 'ចុចមើលវីដេអូ' : 'Watch Reel' }}</span>
+                  <a 
+                    :href="link.facebookUrl || link.url" 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    class="reel-card-fb-link"
+                    @click.stop
+                    :title="lang === 'km' ? 'បើកលើ Facebook' : 'Open in Facebook'"
+                  >
+                    <span>FB</span>
+                    <ExternalLink size="11" />
+                  </a>
+                </div>
               </div>
-            </button>
+            </div>
           </div>
         </div>
 
@@ -340,7 +364,7 @@
     <!-- TikTok Vertical Scroll Reels Modal -->
     <TikTokReelsModal
       :is-open="isReelsModalOpen"
-      :reels="activeEvent.facebookLinks || []"
+      :reels="activeReelsList"
       :initial-index="activeReelIndex"
       :event-title="activeEvent.title"
       :lang="lang"
@@ -356,6 +380,7 @@ import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
 import TikTokReelsModal from '../../components/common/TikTokReelsModal.vue';
+import { getNov28ReelsList } from '../../data/nov28Reels.js';
 import { getNov28SoatMonPhotos, getNov28KroungPealyPhotos, getNov28GateOpeningPhotos, getNov28PhkaSlaPhotos, getNov28HairStylingPhotos, getNov28EventPhotos, getNov24EventPhotos, getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos, getNov23EventPhotos } from '../../assets/images/main events/index.js';
 import { 
   Calendar, 
@@ -988,6 +1013,15 @@ const closeGalleryModal = () => {
 // TikTok Vertical Reels Modal state
 const isReelsModalOpen = ref(false);
 const activeReelIndex = ref(0);
+
+const nov28ReelsData = computed(() => getNov28ReelsList(lang.value));
+
+const activeReelsList = computed(() => {
+  if (activeEvent.value.id.startsWith('28-nov-2026')) {
+    return nov28ReelsData.value;
+  }
+  return activeEvent.value.facebookLinks || [];
+});
 
 const openReelsModal = (index = 0) => {
   activeReelIndex.value = index;
@@ -1701,6 +1735,200 @@ const closeReelsModal = () => {
   margin-left: 1px;
 }
 
+/* Modern Video Cards Grid for Reels */
+.fb-reels-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 6px;
+}
+
+.reel-video-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #dbeafe;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.reel-video-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 26px rgba(37, 99, 235, 0.2);
+  border-color: #3b82f6;
+}
+
+.reel-card-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 14;
+  background: #0f172a;
+  overflow: hidden;
+}
+
+.reel-card-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.reel-video-card:hover .reel-card-thumb-img {
+  transform: scale(1.06);
+}
+
+.reel-card-thumb-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  background: #1e293b;
+}
+
+.reel-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.7) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reel-play-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(24, 119, 242, 0.9);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(24, 119, 242, 0.7);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.reel-video-card:hover .reel-play-circle {
+  transform: scale(1.18);
+  background: #1877f2;
+  box-shadow: 0 0 28px rgba(24, 119, 242, 1);
+}
+
+.reel-play-svg {
+  fill: #ffffff;
+  stroke: none;
+  margin-left: 2px;
+}
+
+.reel-duration-tag {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  padding: 2px 7px;
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+}
+
+.reel-top-badges {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.reel-num-badge {
+  padding: 2px 8px;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.reel-custom-tag {
+  padding: 2px 8px;
+  background: rgba(37, 99, 235, 0.9);
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  font-family: var(--font-khmer-title);
+}
+
+.reel-card-content {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+  background: #ffffff;
+}
+
+.reel-card-title {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  font-family: var(--font-khmer-title);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.reel-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 6px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.reel-watch-hint {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #2563eb;
+  font-family: var(--font-khmer-title);
+}
+
+.reel-card-fb-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  font-size: 0.68rem;
+  font-weight: 800;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.reel-card-fb-link:hover {
+  background: #1877f2;
+  border-color: #1877f2;
+  color: #ffffff;
+}
+
+/* Fallback Grid pills */
 .fb-reels-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));

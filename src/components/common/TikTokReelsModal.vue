@@ -30,33 +30,53 @@
         ref="feedContainerRef" 
         class="tiktok-snap-viewport" 
         @scroll.passive="handleScroll"
-        @wheel.passive="handleWheel"
       >
         <div 
           v-for="(reel, idx) in reels" 
-          :key="idx" 
+          :key="reel.id || idx" 
           :id="`tiktok-card-${idx}`"
           class="tiktok-reel-card"
           :class="{ 'is-active-reel': activeIndex === idx }"
         >
           <!-- Phone Frame Container -->
           <div class="reel-phone-frame">
-            <!-- Facebook Player Embed / Iframe -->
+            <!-- Video Player Embed Area -->
             <div class="reel-embed-wrapper">
+              <!-- Active/Loaded Reel Iframe -->
               <iframe 
-                v-if="Math.abs(activeIndex - idx) <= 1"
-                :src="getEmbedUrl(reel.url)"
+                v-if="playedReels.has(idx) || activeIndex === idx"
+                :src="getEmbedUrl(reel)"
                 class="reel-facebook-iframe"
                 frameborder="0"
                 allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                allowfullscreen
-                loading="lazy"
+                allowfullscreen="true"
+                loading="eager"
                 :title="reel.title"
               ></iframe>
-              <div v-else class="reel-placeholder">
-                <div class="placeholder-loader">
-                  <Play :size="40" class="placeholder-ico" />
-                  <span>{{ reel.title }}</span>
+
+              <!-- High-Res Cover Poster & One-Click Instant Play Overlay -->
+              <div 
+                v-if="!playedReels.has(idx)" 
+                class="reel-cover-poster-wrap"
+                @click="playReelNow(idx)"
+              >
+                <img 
+                  :src="reel.poster" 
+                  :alt="reel.title" 
+                  class="reel-cover-poster-img"
+                  loading="lazy" 
+                />
+                <div class="poster-overlay-gradient"></div>
+
+                <!-- Big Center Play Button -->
+                <div class="poster-play-glow-btn">
+                  <Play :size="38" class="play-glow-ico" />
+                </div>
+
+                <div class="poster-bottom-badge">
+                  <span class="tap-hint-text">
+                    {{ lang === 'km' ? 'ចុចទីនេះដើម្បីទស្សនាវីដេអូ' : 'Tap to Play Reel' }}
+                  </span>
                 </div>
               </div>
             </div>
@@ -64,13 +84,13 @@
             <!-- TikTok Right Sidebar Overlay Actions -->
             <div class="tiktok-side-actions">
               <div class="side-action-item">
-                <div class="action-avatar-badge">
+                <div class="action-avatar-badge" title="KouPrenGPret Harmony Development Center">
                   <span>HDC</span>
                 </div>
               </div>
 
               <a 
-                :href="reel.url" 
+                :href="reel.facebookUrl || reel.url" 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 class="side-action-btn"
@@ -82,12 +102,12 @@
                 <span class="action-label">{{ lang === 'km' ? 'បើក' : 'Open' }}</span>
               </a>
 
-              <div class="side-action-btn" @click="shareReel(reel)">
+              <button type="button" class="side-action-btn" @click="shareReel(reel)">
                 <div class="action-icon-circle">
                   <Share2 :size="18" />
                 </div>
                 <span class="action-label">{{ lang === 'km' ? 'ចែករំលែក' : 'Share' }}</span>
-              </div>
+              </button>
 
               <!-- Counter pill -->
               <div class="reel-counter-badge">
@@ -101,9 +121,10 @@
             <div class="tiktok-bottom-meta">
               <div class="meta-tag">
                 <Sparkles :size="12" />
-                <span>28 NOV 2026</span>
+                <span>{{ reel.tag || '២៨ វិច្ឆិកា ២០២៦' }}</span>
               </div>
               <h3 class="meta-title">{{ reel.title }}</h3>
+              <p v-if="reel.subtitle" class="meta-subtitle">{{ reel.subtitle }}</p>
               <div class="meta-author-row">
                 <span class="author-tag">@KouPrenGPret</span>
                 <span class="bullet">•</span>
@@ -114,8 +135,8 @@
         </div>
       </div>
 
-      <!-- Floating TikTok Next / Prev Navigators (Desktop & Tablet) -->
-      <div class="tiktok-nav-pills">
+      <!-- Floating Up/Down Navigation Controls (Desktop & Mobile) -->
+      <div class="tiktok-nav-floating-panel">
         <button 
           type="button" 
           class="nav-pill-btn" 
@@ -186,17 +207,25 @@ const props = defineProps({
 const emit = defineEmits(['close', 'change']);
 
 const activeIndex = ref(0);
+const playedReels = ref(new Set());
 const feedContainerRef = ref(null);
 const overlayRef = ref(null);
 const showHint = ref(true);
 let scrollTimeout = null;
 
-// Convert Facebook URL into proper embed URL
-const getEmbedUrl = (rawUrl) => {
-  if (!rawUrl) return '';
-  const encoded = encodeURIComponent(rawUrl);
-  // Facebook official video/reel embed plugin endpoint
+// Convert Reel object into direct Facebook Embed Plugin URL
+const getEmbedUrl = (reel) => {
+  if (!reel) return '';
+  if (reel.embedUrl) {
+    return `${reel.embedUrl}&autoplay=1`;
+  }
+  const targetUrl = reel.facebookUrl || reel.url;
+  const encoded = encodeURIComponent(targetUrl);
   return `https://www.facebook.com/plugins/video.php?href=${encoded}&show_text=0&autoplay=1&mute=0&width=360`;
+};
+
+const playReelNow = (idx) => {
+  playedReels.value.add(idx);
 };
 
 const closeModal = () => {
@@ -206,6 +235,7 @@ const closeModal = () => {
 const goToReel = (index) => {
   if (index < 0 || index >= props.reels.length) return;
   activeIndex.value = index;
+  playedReels.value.add(index);
   const targetCard = document.getElementById(`tiktok-card-${index}`);
   if (targetCard) {
     targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -213,52 +243,95 @@ const goToReel = (index) => {
   emit('change', index);
 };
 
-const handleScroll = (e) => {
+const handleScroll = () => {
   if (scrollTimeout) clearTimeout(scrollTimeout);
   scrollTimeout = setTimeout(() => {
     if (!feedContainerRef.value) return;
     const scrollTop = feedContainerRef.value.scrollTop;
-    const cardHeight = feedContainerRef.value.clientHeight || window.innerHeight;
-    const newIdx = Math.round(scrollTop / cardHeight);
-    if (newIdx !== activeIndex.value && newIdx >= 0 && newIdx < props.reels.length) {
+    const viewportHeight = feedContainerRef.value.clientHeight;
+    const newIdx = Math.round(scrollTop / viewportHeight);
+    if (newIdx >= 0 && newIdx < props.reels.length && newIdx !== activeIndex.value) {
       activeIndex.value = newIdx;
+      playedReels.value.add(newIdx);
       emit('change', newIdx);
     }
-  }, 120);
+  }, 100);
 };
 
-const handleWheel = (e) => {
-  // Let default CSS snap scroll handle mouse wheel smoothly
+const shareReel = async (reel) => {
+  const shareData = {
+    title: reel.title,
+    text: `${reel.title} - KouPrenGPret Harmony Development Center`,
+    url: reel.facebookUrl || reel.url
+  };
+  try {
+    if (navigator.share) {
+      await navigator.share(shareData);
+    } else {
+      await navigator.clipboard.writeText(shareData.url);
+      alert(props.lang === 'km' ? 'បានចម្លងតំណភ្ជាប់ (Link) រួចរាល់!' : 'Link copied to clipboard!');
+    }
+  } catch (err) {
+    console.error('Error sharing:', err);
+  }
 };
 
-const shareReel = (reel) => {
-  if (navigator.share) {
-    navigator.share({
-      title: reel.title,
-      url: reel.url
-    }).catch(() => {});
-  } else {
-    navigator.clipboard?.writeText(reel.url);
-    alert(props.lang === 'km' ? 'បានចម្លងតំណភ្ជាប់ Reel រួចរាល់!' : 'Reel link copied to clipboard!');
+const handleGlobalKeydown = (e) => {
+  if (!props.isOpen) return;
+  if (e.key === 'Escape') {
+    closeModal();
+  } else if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    goToReel(activeIndex.value + 1);
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    goToReel(activeIndex.value - 1);
   }
 };
 
 watch(() => props.isOpen, (newVal) => {
   if (newVal) {
-    document.body.style.overflow = 'hidden';
     activeIndex.value = props.initialIndex || 0;
-    showHint.value = true;
-    setTimeout(() => { showHint.value = false; }, 3000);
+    playedReels.value.add(activeIndex.value);
+    document.body.style.overflow = 'hidden';
     nextTick(() => {
-      overlayRef.value?.focus();
-      goToReel(activeIndex.value);
+      if (overlayRef.value) {
+        overlayRef.value.focus();
+      }
+      const targetCard = document.getElementById(`tiktok-card-${activeIndex.value}`);
+      if (targetCard) {
+        targetCard.scrollIntoView({ behavior: 'auto', block: 'start' });
+      }
     });
+
+    showHint.value = true;
+    setTimeout(() => {
+      showHint.value = false;
+    }, 3800);
   } else {
     document.body.style.overflow = '';
   }
 });
 
+watch(() => props.initialIndex, (newIdx) => {
+  if (props.isOpen) {
+    activeIndex.value = newIdx;
+    playedReels.value.add(newIdx);
+    nextTick(() => {
+      const targetCard = document.getElementById(`tiktok-card-${newIdx}`);
+      if (targetCard) {
+        targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  }
+});
+
+onMounted(() => {
+  window.addEventListener('keydown', handleGlobalKeydown);
+});
+
 onUnmounted(() => {
+  window.removeEventListener('keydown', handleGlobalKeydown);
   document.body.style.overflow = '';
 });
 </script>
@@ -267,39 +340,34 @@ onUnmounted(() => {
 .tiktok-reels-overlay {
   position: fixed;
   inset: 0;
-  z-index: 99999;
+  z-index: 999999;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: rgba(0, 0, 0, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   outline: none;
+  overflow: hidden;
 }
 
 .tiktok-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(10, 15, 29, 0.94);
-  backdrop-filter: blur(12px);
+  cursor: pointer;
 }
 
 .tiktok-feed-modal-container {
   position: relative;
-  z-index: 10;
-  width: 100vw;
+  z-index: 2;
+  width: 100%;
+  max-width: 480px;
   height: 100vh;
-  max-width: 520px;
-  background: #000000;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
-}
-
-@media (min-width: 600px) {
-  .tiktok-feed-modal-container {
-    height: 94vh;
-    border-radius: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-  }
+  background: #000000;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.9);
 }
 
 /* Top Bar */
@@ -308,13 +376,13 @@ onUnmounted(() => {
   top: 0;
   left: 0;
   right: 0;
-  height: 60px;
   z-index: 30;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 16px;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 100%);
+  padding: 14px 16px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 70%, transparent 100%);
+  pointer-events: auto;
 }
 
 .top-bar-left {
@@ -322,64 +390,68 @@ onUnmounted(() => {
   align-items: center;
   gap: 10px;
   overflow: hidden;
+  max-width: calc(100% - 50px);
 }
 
 .tiktok-brand-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: #1877f2;
-  color: #ffffff;
   padding: 4px 10px;
-  border-radius: 12px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.3px;
-  flex-shrink: 0;
+  background: rgba(24, 119, 242, 0.25);
+  border: 1px solid rgba(24, 119, 242, 0.5);
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
 }
 
 .pulse-live-indicator {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 0 6px #ffffff;
-  animation: pulseLive 1.5s infinite;
+  background: #1877f2;
+  box-shadow: 0 0 10px #1877f2;
+  animation: pulseDot 1.6s infinite ease-in-out;
 }
 
-@keyframes pulseLive {
+@keyframes pulseDot {
   0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.4); opacity: 0.7; }
+  50% { transform: scale(1.35); opacity: 0.6; }
+}
+
+.brand-text {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #60a5fa;
+  letter-spacing: 0.5px;
 }
 
 .top-event-name {
+  font-size: 0.8rem;
   color: rgba(255, 255, 255, 0.85);
-  font-size: 0.85rem;
-  font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 280px;
+  font-family: var(--font-khmer-title);
 }
 
 .tiktok-close-btn {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.15);
-  border: none;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.2s ease;
   backdrop-filter: blur(8px);
 }
 
 .tiktok-close-btn:hover {
   background: rgba(255, 255, 255, 0.3);
-  transform: rotate(90deg);
+  transform: rotate(90deg) scale(1.08);
 }
 
 /* Snap Viewport */
@@ -388,19 +460,19 @@ onUnmounted(() => {
   height: 100%;
   overflow-y: scroll;
   scroll-snap-type: y mandatory;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
 }
 
 .tiktok-snap-viewport::-webkit-scrollbar {
   display: none;
 }
 
-/* Card */
 .tiktok-reel-card {
   width: 100%;
-  height: 100%;
+  height: 100vh;
+  height: 100dvh;
   scroll-snap-align: start;
   scroll-snap-stop: always;
   position: relative;
@@ -411,56 +483,128 @@ onUnmounted(() => {
 }
 
 .reel-phone-frame {
+  position: relative;
   width: 100%;
   height: 100%;
-  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #050505;
+  background: #000000;
+  overflow: hidden;
 }
 
+/* Video Player Wrapper */
 .reel-embed-wrapper {
+  position: relative;
   width: 100%;
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: #000000;
 }
 
 .reel-facebook-iframe {
   width: 100%;
   height: 100%;
-  max-height: 100%;
   border: none;
   background: #000000;
 }
 
-.reel-placeholder {
+/* Cover Poster & Instant Play Overlay */
+.reel-cover-poster-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  cursor: pointer;
+  overflow: hidden;
+  background: #000000;
+}
+
+.reel-cover-poster-img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.reel-cover-poster-wrap:hover .reel-cover-poster-img {
+  transform: scale(1.03);
+}
+
+.poster-overlay-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg, 
+    rgba(0, 0, 0, 0.4) 0%, 
+    rgba(0, 0, 0, 0.1) 40%, 
+    rgba(0, 0, 0, 0.75) 85%, 
+    rgba(0, 0, 0, 0.95) 100%
+  );
+}
+
+.poster-play-glow-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1877f2 0%, #0d65d9 100%);
+  border: 3px solid rgba(255, 255, 255, 0.9);
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #111827;
-  color: #94a3b8;
+  color: #ffffff;
+  box-shadow: 0 0 35px rgba(24, 119, 242, 0.8), 0 8px 25px rgba(0, 0, 0, 0.5);
+  transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: glowPulse 2s infinite;
 }
 
-.placeholder-loader {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  text-align: center;
-  padding: 20px;
+.reel-cover-poster-wrap:hover .poster-play-glow-btn {
+  transform: translate(-50%, -50%) scale(1.15);
+  box-shadow: 0 0 50px rgba(24, 119, 242, 1), 0 12px 30px rgba(0, 0, 0, 0.7);
 }
 
-.placeholder-ico {
-  color: #3b82f6;
-  animation: pulseLive 1.8s infinite;
+.play-glow-ico {
+  fill: #ffffff;
+  stroke: none;
+  margin-left: 4px;
 }
 
-/* Right Side Actions */
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 25px rgba(24, 119, 242, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 45px rgba(24, 119, 242, 0.95);
+  }
+}
+
+.poster-bottom-badge {
+  position: absolute;
+  bottom: 125px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  background: rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+.tap-hint-text {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #ffffff;
+  font-family: var(--font-khmer-title);
+  letter-spacing: 0.3px;
+}
+
+/* Right Sidebar Overlay */
 .tiktok-side-actions {
   position: absolute;
   right: 12px;
@@ -470,20 +614,21 @@ onUnmounted(() => {
   flex-direction: column;
   align-items: center;
   gap: 16px;
+  pointer-events: auto;
 }
 
 .action-avatar-badge {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
   border: 2px solid #ffffff;
-  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
+  font-size: 0.8rem;
   font-weight: 800;
-  font-size: 0.78rem;
+  color: #ffffff;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
@@ -492,12 +637,13 @@ onUnmounted(() => {
   flex-direction: column;
   align-items: center;
   gap: 4px;
+  background: transparent;
+  border: none;
   color: #ffffff;
   text-decoration: none;
   cursor: pointer;
-  background: none;
-  border: none;
-  transition: transform 0.2s;
+  padding: 0;
+  transition: transform 0.2s ease;
 }
 
 .side-action-btn:hover {
@@ -505,99 +651,101 @@ onUnmounted(() => {
 }
 
 .action-icon-circle {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
   color: #ffffff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s;
 }
 
-.action-icon-circle.fb-circle {
-  background: #1877f2;
+.fb-circle {
+  background: rgba(24, 119, 242, 0.65);
+  border-color: rgba(24, 119, 242, 0.9);
 }
 
 .action-label {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 600;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
 }
 
 .reel-counter-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 8px;
   background: rgba(0, 0, 0, 0.6);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(8px);
-  padding: 4px 8px;
   border-radius: 12px;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
   color: #ffffff;
-  display: flex;
-  align-items: center;
-  gap: 2px;
+  backdrop-filter: blur(8px);
 }
 
 .current-num {
   color: #60a5fa;
 }
 
-.total-num {
-  color: #cbd5e1;
+.divider {
+  opacity: 0.4;
+  line-height: 1;
 }
 
-/* Bottom Meta */
+/* Bottom Metadata Caption */
 .tiktok-bottom-meta {
   position: absolute;
-  left: 14px;
-  right: 76px;
-  bottom: 24px;
-  z-index: 25;
-  color: #ffffff;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  bottom: 0;
+  left: 0;
+  right: 65px;
+  z-index: 20;
+  padding: 20px 16px 24px;
+  background: linear-gradient(0deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.6) 60%, transparent 100%);
   pointer-events: none;
 }
 
 .meta-tag {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  background: rgba(24, 119, 242, 0.8);
-  backdrop-filter: blur(6px);
-  color: #ffffff;
-  padding: 3px 8px;
-  border-radius: 6px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  width: fit-content;
+  gap: 5px;
+  padding: 3px 9px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #fef08a;
+  margin-bottom: 6px;
 }
 
 .meta-title {
-  margin: 0;
-  font-size: 0.95rem;
+  margin: 0 0 4px;
+  font-size: 0.98rem;
   font-weight: 700;
-  line-height: 1.35;
   color: #ffffff;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
   font-family: var(--font-khmer-title);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  line-height: 1.4;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+}
+
+.meta-subtitle {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-family: var(--font-khmer-title);
 }
 
 .meta-author-row {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.78rem;
-  color: #e2e8f0;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.75);
 }
 
 .author-tag {
@@ -606,24 +754,28 @@ onUnmounted(() => {
 }
 
 .bullet {
-  opacity: 0.6;
+  opacity: 0.4;
 }
 
-/* Floating Navigation Controls for Desktop */
-.tiktok-nav-pills {
+.venue-tag {
+  color: #cbd5e1;
+}
+
+/* Floating Navigation Panel (Desktop side) */
+.tiktok-nav-floating-panel {
   position: absolute;
-  right: -68px;
+  right: -65px;
   top: 50%;
   transform: translateY(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   z-index: 40;
 }
 
-@media (max-width: 700px) {
-  .tiktok-nav-pills {
+@media (max-width: 640px) {
+  .tiktok-nav-floating-panel {
     display: none;
   }
 }
@@ -634,13 +786,13 @@ onUnmounted(() => {
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.2);
   border: 1px solid rgba(255, 255, 255, 0.3);
-  backdrop-filter: blur(10px);
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(10px);
 }
 
 .nav-pill-btn:hover:not(:disabled) {
@@ -655,51 +807,48 @@ onUnmounted(() => {
 }
 
 .nav-current-indicator {
-  font-size: 0.78rem;
-  color: #ffffff;
+  font-size: 0.75rem;
   font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
   background: rgba(0, 0, 0, 0.6);
   padding: 4px 8px;
-  border-radius: 8px;
-  white-space: nowrap;
+  border-radius: 12px;
 }
 
-/* Swipe Hint */
+/* Swipe Guide Hint */
 .tiktok-guide-hint {
   position: absolute;
-  bottom: 80px;
+  bottom: 24px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(0, 0, 0, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(8px);
-  color: #ffffff;
-  padding: 8px 16px;
-  border-radius: 20px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  display: flex;
+  z-index: 50;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
-  z-index: 50;
+  padding: 8px 16px;
+  background: rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-family: var(--font-khmer-title);
+  backdrop-filter: blur(8px);
   pointer-events: none;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
-  animation: bounceHint 2s infinite;
 }
 
 .swipe-arrow-icon {
-  color: #60a5fa;
-  font-size: 1rem;
+  font-size: 1.1rem;
+  animation: bounceArrow 1.4s infinite;
 }
 
-@keyframes bounceHint {
-  0%, 100% { transform: translate(-50%, 0); }
-  50% { transform: translate(-50%, -8px); }
+@keyframes bounceArrow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
 }
 
 .fade-hint-enter-active,
 .fade-hint-leave-active {
-  transition: opacity 0.5s;
+  transition: opacity 0.5s ease;
 }
 
 .fade-hint-enter-from,
