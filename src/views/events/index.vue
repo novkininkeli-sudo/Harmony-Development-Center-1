@@ -53,29 +53,29 @@
         </div>
 
         <div class="events-list-grid">
-          <div v-for="ev in t.events.mainEvents" :key="ev.id" class="event-featured-card">
+          <router-link
+            v-for="(ev, idx) in t.events.mainEvents"
+            :key="`${ev.id}-${idx}`"
+            :to="ev.link || '/events/main-events'"
+            class="event-featured-card"
+          >
             <div class="event-image-wrap">
-              <img :src="ev.image" :alt="ev.title" class="ev-img" />
-              <span class="ev-tag">{{ ev.tag }}</span>
+              <img :src="ev.image" :alt="ev.title" class="ev-img" loading="lazy" />
+              <span v-if="ev.tag" class="ev-tag">{{ ev.tag }}</span>
             </div>
             <div class="event-card-content">
-              <h4>{{ ev.title }}</h4>
+              <h4 class="event-card-title">{{ ev.title }}</h4>
               <div class="event-meta-info">
-                <span>📅 {{ ev.date }}</span>
-                <span>⏰ {{ ev.time }}</span>
-                <span>📍 {{ ev.location }}</span>
+                <span v-if="ev.date">📅 {{ ev.date }}</span>
+                <span v-if="ev.location">📍 {{ ev.location }}</span>
               </div>
-              <p class="event-desc">{{ ev.desc }}</p>
               <div class="event-card-actions">
-                <router-link to="/events/main-events" class="btn-view-gallery">
-                  {{ lang === 'km' ? 'កម្រងរូបភាព & ព័ត៌មាន' : 'View Gallery & Details' }}
-                </router-link>
-                <button @click="openInquiryModal({ title: ev.title, type: 'event' })" class="btn-register-event">
-                  {{ lang === 'km' ? 'ចុះឈ្មោះចូលរួម' : 'Register for Event' }}
-                </button>
+                <span class="btn-view-detail">
+                  {{ lang === 'km' ? 'មើលព័ត៌មានលម្អិត' : 'View Details' }} &rarr;
+                </span>
               </div>
             </div>
-          </div>
+          </router-link>
         </div>
       </section>
 
@@ -179,105 +179,101 @@ const { t, lang, openInquiryModal } = useLanguage();
 .events-list-grid {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 12px;
 }
 .event-featured-card {
   display: flex;
-  gap: 20px;
-  padding: 18px;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
   background: #f8fafc;
-  border: none;
+  border: 1px solid #e2e8f0;
   border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: inherit;
+  transition: all var(--transition-fast);
+}
+.event-featured-card:hover {
+  background: #ffffff;
+  border-color: var(--accent-gold);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
 }
 .event-image-wrap {
-  width: 220px;
-  height: 160px;
+  width: 150px;
+  height: 100px;
   flex-shrink: 0;
   position: relative;
   border-radius: var(--radius-sm);
   overflow: hidden;
+  background: #e2e8f0;
 }
 .ev-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.event-featured-card:hover .ev-img {
+  transform: scale(1.04);
 }
 .ev-tag {
   position: absolute;
-  top: 8px;
-  left: 8px;
+  top: 6px;
+  left: 6px;
   background: var(--accent-red);
   color: #fff;
-  font-size: 0.7rem;
+  font-size: 0.65rem;
   font-weight: 700;
-  padding: 2px 8px;
+  padding: 2px 7px;
   border-radius: 4px;
+  max-width: calc(100% - 12px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .event-card-content {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
+  gap: 6px;
 }
-.event-card-content h4 {
-  font-size: 1.05rem;
+.event-card-title {
+  font-size: 0.96rem;
+  font-weight: 700;
   color: var(--primary-blue);
-  margin-bottom: 8px;
+  margin: 0;
+  line-height: 1.5;
+  transition: color var(--transition-fast);
+}
+.event-featured-card:hover .event-card-title {
+  color: var(--accent-red);
 }
 .event-meta-info {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  font-size: 0.78rem;
+  gap: 10px;
+  font-size: 0.76rem;
   color: var(--text-muted);
-  margin-bottom: 10px;
-}
-.event-desc {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  line-height: 1.6;
-  margin-bottom: 14px;
-  flex: 1;
 }
 .event-card-actions {
   display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
   align-items: center;
-  margin-top: auto;
+  margin-top: 2px;
 }
-.btn-view-gallery {
+.btn-view-detail {
   display: inline-flex;
   align-items: center;
-  padding: 6px 14px;
-  background: #f1f5f9;
-  color: var(--primary-blue);
-  border: 1px solid #cbd5e1;
-  border-radius: var(--radius-sm);
+  gap: 4px;
   font-size: 0.8rem;
   font-weight: 700;
-  text-decoration: none;
-  transition: all var(--transition-fast);
+  color: var(--accent-gold);
+  transition: color var(--transition-fast), transform var(--transition-fast);
 }
-.btn-view-gallery:hover {
-  background: var(--primary-blue);
-  color: #fff;
-  border-color: var(--primary-blue);
-}
-.btn-register-event {
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 14px;
-  background: var(--primary-blue);
-  color: #fff;
-  border: none;
-  border-radius: var(--radius-sm);
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all var(--transition-fast);
-}
-.btn-register-event:hover {
-  background: var(--accent-red);
+.event-featured-card:hover .btn-view-detail {
+  color: var(--primary-blue);
+  transform: translateX(3px);
 }
 .announcements-list-wrap {
   display: flex;
@@ -326,6 +322,7 @@ const { t, lang, openInquiryModal } = useLanguage();
   }
   .event-featured-card {
     flex-direction: column;
+    align-items: stretch;
   }
   .event-image-wrap {
     width: 100%;
