@@ -1345,9 +1345,9 @@ p.impact-quote-khmer {
 
 .pillar-showcase-card {
   display: grid;
-  grid-template-columns: 190px 1fr;
+  grid-template-columns: 1fr;
   background: #ffffff;
-  border-radius: var(--radius-md, 10px);
+  border-radius: 12px;
   border: 1px solid #e2e8f0;
   overflow: hidden;
   box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
@@ -1357,14 +1357,15 @@ p.impact-quote-khmer {
 .pillar-showcase-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 10px 25px rgba(0, 45, 92, 0.09);
-  border-color: #cbd5e1;
+  border-color: var(--accent-gold, #cbd5e1);
 }
 
 .pillar-showcase-media {
   position: relative;
   overflow: hidden;
   background: #0f172a;
-  min-height: 160px;
+  height: 215px;
+  width: 100%;
 }
 
 .pillar-showcase-img {
@@ -1485,94 +1486,93 @@ p.impact-quote-khmer {
 
 .pillar-features-box {
   background: #f8fafc;
-  padding: 8px 12px;
-  border-radius: 6px;
-  border: 1px solid #f1f5f9;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
 }
 
 .features-grid-items {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 6px 14px;
+  grid-template-columns: 1fr;
+  gap: 10px;
 }
 
 .feature-bullet-item {
   display: flex;
   align-items: flex-start;
-  gap: 6px;
-  font-size: 0.84rem;
+  gap: 8px;
+  font-size: 0.86rem;
   color: #1e293b;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 .bullet-check-ico {
   color: #16a34a;
   flex-shrink: 0;
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
 @media (max-width: 900px) {
-  .pillar-showcase-card {
-    grid-template-columns: 1fr;
-  }
-  
   .pillar-showcase-media {
-    height: 160px;
-    min-height: 160px;
-  }
-  
-  .features-grid-items {
-    grid-template-columns: 1fr;
+    height: 185px;
   }
 }
 
-/* Revenue Streams */
+/* Revenue Streams / 5 Core Service Pillars */
 .revenue-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
+  grid-template-columns: 1fr;
+  gap: 12px;
 }
 
 .revenue-card {
   display: flex;
-  gap: 12px;
-  padding: 14px;
-  border: none;
-  border-radius: var(--radius-sm);
-  background: #f8fafc;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
   transition: all 0.2s ease;
 }
 
 .revenue-card:hover {
-  background: #fff;
-  box-shadow: 0 6px 18px rgba(0, 45, 92, 0.08);
+  background: #ffffff;
+  border-color: var(--accent-gold);
+  box-shadow: 0 8px 20px rgba(0, 45, 92, 0.08);
   transform: translateY(-2px);
 }
 
 .rev-icon-wrap {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   background: var(--primary-blue);
   color: var(--accent-gold);
-  border-radius: 50%;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 
+.rev-info {
+  flex: 1;
+  min-width: 0;
+}
+
 .rev-info h4 {
-  font-size: 0.98rem;
+  font-size: 1rem;
   color: var(--primary-blue);
-  margin-bottom: 4px;
+  margin: 0 0 6px;
+  line-height: 1.45;
 }
 
 .rev-info p {
   font-size: 0.88rem;
   color: #475569;
-  line-height: 1.5;
-  margin-bottom: 6px;
+  line-height: 1.65;
+  margin: 0 0 8px;
 }
 
 .rev-action-link {
@@ -1983,28 +1983,16 @@ p.impact-quote-khmer {
 
 .core-goals-cards-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  grid-template-columns: 1fr;
+  gap: 14px;
   margin-top: 18px;
-}
-
-@media (max-width: 900px) {
-  .core-goals-cards-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 600px) {
-  .core-goals-cards-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 .core-goal-card {
   background: #ffffff;
   border: 1px solid #e8e2d8;
   border-radius: 12px;
-  padding: 18px;
+  padding: 20px 22px;
   display: flex;
   flex-direction: column;
   transition: all 0.25s ease;
@@ -2066,18 +2054,22 @@ p.impact-quote-khmer {
 
 .goal-highlights-list {
   display: flex;
-  flex-direction: column;
-  gap: 5px;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: 14px;
   background: #fbf9f5;
-  padding: 10px;
+  padding: 10px 12px;
   border-radius: 8px;
 }
 
 .goal-hl-chip {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--hdc-navy);
+  background: #ffffff;
+  border: 1px solid #ece4d8;
+  padding: 4px 10px;
+  border-radius: 999px;
 }
 
 .goal-card-action {

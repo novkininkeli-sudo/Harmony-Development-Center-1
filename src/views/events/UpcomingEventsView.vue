@@ -800,24 +800,25 @@ if (typeof window !== 'undefined') {
 
 .hero-event-grid {
   display: grid;
-  grid-template-columns: 320px 1fr;
-  gap: 26px;
-  align-items: stretch;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  align-items: start;
 }
 
 /* Cover Image & Video Card */
 .hero-media-wrapper {
   display: flex;
   flex-direction: column;
+  width: 100%;
 }
 
 .hero-video-card {
   position: relative;
-  border-radius: var(--radius-sm);
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
-  border: 1px solid var(--border-color);
-  background: #000000;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  border: 1px solid rgba(189, 147, 80, 0.35);
+  background: #0f1b33;
   display: flex;
   flex-direction: column;
 }
@@ -844,12 +845,12 @@ if (typeof window !== 'undefined') {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 10px 14px;
-  background: #0f172a;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 11px 16px;
+  background: linear-gradient(135deg, #162646 0%, #0f1b33 100%);
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   flex-shrink: 0;
-  min-height: 44px;
   box-sizing: border-box;
 }
 
@@ -857,17 +858,18 @@ if (typeof window !== 'undefined') {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
-  padding: 8px 14px 10px;
-  background: #09101d;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  gap: 8px;
+  padding: 9px 16px 11px;
+  background: #f8fafc;
+  border-top: 1px solid var(--border-color);
 }
 
 .reels-pills-label {
-  font-size: 0.72rem;
-  color: #94a3b8;
+  font-size: 0.76rem;
+  color: var(--primary-blue);
   font-weight: 700;
   font-family: var(--font-khmer-title);
+  white-space: nowrap;
 }
 
 .reels-pill-items {
@@ -881,20 +883,22 @@ if (typeof window !== 'undefined') {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 8px;
-  background: rgba(24, 119, 242, 0.2);
-  border: 1px solid rgba(24, 119, 242, 0.4);
-  color: #93c5fd;
-  border-radius: 4px;
-  font-size: 0.72rem;
+  padding: 4px 11px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: var(--primary-blue);
+  border-radius: 999px;
+  font-size: 0.74rem;
   font-weight: 600;
   text-decoration: none;
-  transition: all 0.2s;
+  transition: all 0.2s ease;
 }
 
 .reels-mini-pill:hover {
   background: #1877f2;
+  border-color: #1877f2;
   color: #ffffff;
+  transform: translateY(-1px);
 }
 
 .video-label-tag {
