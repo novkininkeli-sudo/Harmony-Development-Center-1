@@ -117,7 +117,19 @@
           </div>
 
           <!-- Filter Category Tabs (for events with categories) -->
-          <div v-if="activeEvent.hasCategories" class="filter-tab-pills">
+          <div v-if="activeEvent.hasCategories && activeEvent.categories" class="filter-tab-pills">
+            <button 
+              v-for="cat in activeEvent.categories"
+              :key="cat.id"
+              type="button" 
+              class="tab-pill" 
+              :class="{ active: selectedCategory === cat.id }"
+              @click="selectedCategory = cat.id"
+            >
+              {{ cat.label }} ({{ getCategoryPhotoCount(cat.id) }})
+            </button>
+          </div>
+          <div v-else-if="activeEvent.hasCategories" class="filter-tab-pills">
             <button 
               type="button" 
               class="tab-pill" 
@@ -400,8 +412,8 @@ import {
 
 const { t, lang } = useLanguage();
 
-// Current active event selection (defaults to Latest Event: 28-nov-2026-soat-mon)
-const currentEventId = ref('28-nov-2026-soat-mon');
+// Current active event selection (defaults to Latest Event: 28-nov-2026)
+const currentEventId = ref('28-nov-2026');
 
 // Load photos from assets
 const nov28SoatMonRawUrls = getNov28SoatMonPhotos();
@@ -410,6 +422,81 @@ const nov28GateOpeningRawUrls = getNov28GateOpeningPhotos();
 const nov28PhkaSlaRawUrls = getNov28PhkaSlaPhotos();
 const nov28HairStylingRawUrls = getNov28HairStylingPhotos();
 const nov28RawUrls = getNov28EventPhotos();
+
+// Unified Nov 28 Photos with ceremony tags
+const allNov28Photos = computed(() => {
+  const combined = [];
+  let indexCounter = 0;
+
+  nov28RawUrls.forEach((src) => {
+    combined.push({
+      id: indexCounter,
+      src,
+      category: 'wedding',
+      isDrone: false,
+      originalIndex: indexCounter++,
+      alt: `28 Nov 2026 Grand Wedding Photo ${indexCounter}`
+    });
+  });
+
+  nov28SoatMonRawUrls.forEach((src) => {
+    combined.push({
+      id: indexCounter,
+      src,
+      category: 'soat-mon',
+      isDrone: false,
+      originalIndex: indexCounter++,
+      alt: `28 Nov 2026 Buddhist Blessing Ceremony (Soat Mon) Photo ${indexCounter}`
+    });
+  });
+
+  nov28KroungPealyRawUrls.forEach((src) => {
+    combined.push({
+      id: indexCounter,
+      src,
+      category: 'kroung-pealy',
+      isDrone: false,
+      originalIndex: indexCounter++,
+      alt: `28 Nov 2026 Kroung Pealy Ceremony Photo ${indexCounter}`
+    });
+  });
+
+  nov28GateOpeningRawUrls.forEach((src) => {
+    combined.push({
+      id: indexCounter,
+      src,
+      category: 'gate-opening',
+      isDrone: false,
+      originalIndex: indexCounter++,
+      alt: `28 Nov 2026 Gate Opening Ceremony Photo ${indexCounter}`
+    });
+  });
+
+  nov28PhkaSlaRawUrls.forEach((src) => {
+    combined.push({
+      id: indexCounter,
+      src,
+      category: 'phka-sla',
+      isDrone: false,
+      originalIndex: indexCounter++,
+      alt: `28 Nov 2026 Phka Sla Ceremony Photo ${indexCounter}`
+    });
+  });
+
+  nov28HairStylingRawUrls.forEach((src) => {
+    combined.push({
+      id: indexCounter,
+      src,
+      category: 'hair-styling',
+      isDrone: false,
+      originalIndex: indexCounter++,
+      alt: `28 Nov 2026 Hair-Styling Ceremony Photo ${indexCounter}`
+    });
+  });
+
+  return combined;
+});
+
 const nov24RawUrls = getNov24EventPhotos();
 const nov23RawUrls = getNov23EventPhotos();
 const nov22RawUrls = getNov22EventPhotos();
@@ -424,237 +511,33 @@ const nov01RawUrls = getMainEventPhotos();
 
 const eventsList = computed(() => [
   {
-    id: '28-nov-2026-soat-mon',
-    dateLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា ២០២៦ (ថ្មី)' : '28 November 2026 (Latest)',
-    tabLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា - សូត្រមន្ត' : '28 Nov - Soat Mon',
-    tabBadge: lang.value === 'km' ? 'សូត្រមន្ត' : 'Soat Mon',
-    title: lang.value === 'km'
-      ? 'អបអរសាទរ និងចូលរួមក្នុងពិធីសូត្រមន្ត នៃមង្គលការដ៏មហោឡារិក នៅគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែតស្ទូឌីយោ'
-      : 'Congratulations and Participation in the Buddhist Blessing Ceremony (Soat Mon) of a Grand Wedding at KouPrenGPret Harmony Development Center – Koh Slaket Studio',
-    desc: lang.value === 'km'
-      ? `នាថ្ងៃទី២៨ ខែវិច្ឆិកា ឆ្នាំ២០២៦ លោកស្រី ច័ន្ទ ដាវី អគ្គនាយិកា នៃមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា គូព្រេងព្រឹទ្ធ (KouPrenGPret Harmony Development Center) រួមជាមួយក្រុមប្រឹក្សាភិបាល (BOD) និងសមាជិកជាទីស្រឡាញ់នៃគូព្រេងព្រឹទ្ធ បានអញ្ជើញចូលរួមក្នុងពិធីសូត្រមន្ត ដែលជាពិធីប្រពៃណីព្រះពុទ្ធសាសនាដ៏មានអត្ថន័យមួយ ក្នុងឱកាសមង្គលការដ៏មហោឡារិក នៅគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែតស្ទូឌីយោ ប្រកបដោយបរិយាកាសស្និទ្ធស្នាល កក់ក្តៅ និងពោរពេញដោយក្តីសោមនស្សរីករាយ។\n\nពិធីដ៏មានអត្ថន័យនេះ មិនត្រឹមតែបង្ហាញពីភាពស្រស់ស្អាតនៃប្រពៃណី និងទំនៀមទម្លាប់ខ្មែរប៉ុណ្ណោះទេ ប៉ុន្តែថែមទាំងឆ្លុះបញ្ចាំងពីភាពកក់ក្តៅ មិត្តភាព សេចក្តីស្រឡាញ់ និងស្មារតីនៃការរួបរួមគ្នា ដែលជាគ្រឹះដ៏សំខាន់ក្នុងការកសាងជីវិតគូ និងគ្រួសារឱ្យមានសុខដុមរមនា និងសុភមង្គលយូរអង្វែង។\n\nក្នុងឱកាសដ៏វិសេសវិសាលនេះ យើងខ្ញុំសូមចូលរួមអបអរសាទរ និងប្រសិទ្ធពរជ័យជូនដល់គូស្វាមីភរិយាថ្មី សូមឱ្យមានសេចក្តីស្រឡាញ់ដ៏ជ្រាលជ្រៅ ភាពស្មោះត្រង់ ការគោរព និងការយោគយល់គ្នាទៅវិញទៅមក ព្រមទាំងទទួលបានសុភមង្គល សុខភាពល្អ ភាពរុងរឿង និងសុខដុមរមនាក្នុងជីវិតគូជារៀងរហូត។`
-      : `On November 28, 2026, Ms. Chan Davy, Executive Director of KouPrenGPret Harmony Development Center, together with the Board of Directors (BOD) and beloved members of KouPrenGPret, had the pleasure of attending the traditional Buddhist Blessing Ceremony (Soat Mon), an important and meaningful part of the grand Cambodian wedding celebration at KouPrenGPret Harmony Development Center – Koh Slaket Studio.\n\nThe occasion was filled with warmth, friendship, happiness, and joyful moments.\n\nThis meaningful ceremony not only showcases the beauty of Cambodian traditions and cultural heritage but also reflects warmth, friendship, love, and the spirit of togetherness, which are essential foundations for building harmonious and happy marriages and families that last a lifetime.\n\nOn this special and memorable occasion, we would like to extend our heartfelt congratulations and best wishes to the newlyweds. May their journey together be blessed with everlasting love, faithfulness, mutual respect, understanding, happiness, good health, prosperity, and lifelong harmony.`,
-    photos: nov28SoatMonRawUrls.map((src, index) => ({
-      id: index,
-      src,
-      isDrone: false,
-      originalIndex: index,
-      alt: `28 Nov 2026 Buddhist Blessing Ceremony Photo ${index + 1}`
-    })),
-    hasCategories: false,
-    hasVideo: true,
-    videoType: 'youtube',
-    videoUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
-    youtubeUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
-    facebookUrl: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr',
-        facebookLinks: [
-      { title: lang.value === 'km' ? 'ពិធីមង្គលការ (វីដេអូពេញ)' : 'Grand Wedding (Full Video)', url: 'https://www.facebook.com/share/v/19wCUns8yi/' },
-      { title: lang.value === 'km' ? 'ពិធីប្រុងពាលី (Reel)' : 'Kroung Pealy Ceremony (Reel)', url: 'https://www.facebook.com/share/r/1CgoSFeCwe/' },
-      { title: lang.value === 'km' ? 'ពិធីសូត្រមន្ត (វីដេអូ)' : 'Buddhist Blessing Ceremony (Video)', url: 'https://www.facebook.com/share/v/1JsRCdj6Ao/' },
-      { title: lang.value === 'km' ? 'ពិធីបើករបងមាស (Reel)' : 'Golden Gate Opening (Reel)', url: 'https://www.facebook.com/share/r/1F9um9uwif/' },
-      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ១ (Reel)' : 'Phka Sla Ceremony Part 1 (Reel)', url: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr' },
-      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ២ (Reel)' : 'Phka Sla Ceremony Part 2 (Reel)', url: 'https://www.facebook.com/share/r/1MsnK4xt6D/' },
-      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ៣ (Reel)' : 'Phka Sla Ceremony Part 3 (Reel)', url: 'https://www.facebook.com/share/r/1HZAs237oL/' },
-      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី១ (Reel)' : 'Hair-Styling Part 1 (Reel)', url: 'https://www.facebook.com/share/r/1D3rhC4X6a/' },
-      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី២ (Reel)' : 'Hair-Styling Part 2 (Reel)', url: 'https://www.facebook.com/share/r/1KtHgUr2pZ/' },
-      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៣ (Reel)' : 'Hair-Styling Part 3 (Reel)', url: 'https://www.facebook.com/share/r/1EGUY3EE9U/' },
-      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៤ (Reel)' : 'Hair-Styling Part 4 (Reel)', url: 'https://www.facebook.com/share/r/1EHkE5NWWp/' },
-      { title: lang.value === 'km' ? 'អាហារប៊ូហ្វេទទួលភ្ញៀវពេលព្រឹក (Reel)' : 'Morning Welcome Buffet (Reel)', url: 'https://www.facebook.com/share/r/1A5sXdTB3t/' },
-      { title: lang.value === 'km' ? 'រូបថតអនុស្សាវរិយ៍ (Reel)' : 'Memorial Photo Keepsake (Reel)', url: 'https://www.facebook.com/share/r/1ECb3q1gvU/' },
-      { title: lang.value === 'km' ? 'ការចូលរួមរបស់ស្ថាបនិកកោះស្លាកែត ស្ទូឌីយោ' : 'Founder of Koh Slaket Studio Attendance', url: 'https://www.facebook.com/share/r/1A1g3CBt6L/' }
-    ],
-    videoIframeUrl: 'https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1'
-  },
-  {
-    id: '28-nov-2026-kroung-pealy',
-    dateLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា ២០២៦' : '28 November 2026',
-    tabLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា - ប្រុងពាលី' : '28 Nov - Kroung Pealy',
-    tabBadge: lang.value === 'km' ? 'ប្រុងពាលី' : 'Kroung Pealy',
-    title: lang.value === 'km'
-      ? 'អបអរសាទរ និងចូលរួមក្នុងពិធីប្រុងពាលី នៃមង្គលការដ៏មហោឡារិក នៅគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែត ស្ទូឌីយោ'
-      : 'Congratulations and Participation in the Traditional Kroung Pealy Ceremony of the Grand Wedding Celebration at KouPrenGPret Harmony Development Center, Slaket Studio Island',
-    desc: lang.value === 'km'
-      ? `នាថ្ងៃទី២៨ ខែវិច្ឆិកា ឆ្នាំ២០២៦ លោកស្រី ច័ន្ទ ដាវី អគ្គនាយិកា នៃមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា គូព្រេងព្រឹទ្ធ (KouPrenGPret Harmony Development Center) រួមជាមួយក្រុមប្រឹក្សាភិបាល (BOD) និងសមាជិកជាទីស្រឡាញ់នៃគូព្រេងព្រឹទ្ធ បានអញ្ជើញចូលរួមក្នុងពិធីប្រុងពាលី ដែលជាផ្នែកមួយនៃពិធីប្រពៃណីដ៏មានអត្ថន័យក្នុងមង្គលការដ៏មហោឡារិក នៅគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែតស្ទូឌីយោ ប្រកបដោយបរិយាកាសស្និទ្ធស្នាល កក់ក្តៅ និងពោរពេញដោយក្តីសោមនស្សរីករាយ។\n\nពិធីដ៏មានអត្ថន័យនេះ មិនត្រឹមតែបង្ហាញពីភាពស្រស់ស្អាតនៃប្រពៃណី និងទំនៀមទម្លាប់ខ្មែរប៉ុណ្ណោះទេ ប៉ុន្តែថែមទាំងឆ្លុះបញ្ចាំងពីភាពកក់ក្តៅ មិត្តភាព សេចក្តីស្រឡាញ់ និងស្មារតីនៃការរួបរួមគ្នា ដែលជាគ្រឹះដ៏សំខាន់ក្នុងការកសាងជីវិតគូ និងគ្រួសារឱ្យមានសុខដុមរមនា និងសុភមង្គលយូរអង្វែង។\n\nក្នុងឱកាសដ៏វិសេសវិសាលនេះ យើងខ្ញុំសូមចូលរួមអបអរសាទរ និងប្រសិទ្ធពរជ័យជូនដល់គូស្វាមីភរិយាថ្មី សូមឱ្យមានសេចក្តីស្រឡាញ់ដ៏ជ្រាលជ្រៅ ភាពស្មោះត្រង់ ការគោរព និងការយោគយល់គ្នាទៅវិញទៅមក ព្រមទាំងទទួលបានសុភមង្គល សុខភាពល្អ ភាពរុងរឿង និងសុខដុមរមនាក្នុងជីវិតគូជារៀងរហូត។`
-      : `On November 28, 2026, Ms. Chan Davy, Executive Director of KouPrenGPret Harmony Development Center, together with the Board of Directors (BOD) and beloved members of KouPrenGPret, attended the traditional Kroung Pealy Ceremony, an important and meaningful ritual held as part of the grand Cambodian wedding celebration at KouPrenGPret Harmony Development Center, Slaket Studio Island. The occasion was filled with warmth, friendship, happiness, and a joyful atmosphere.\n\nThis meaningful ceremony not only reflects the beauty of Cambodian traditions and cultural heritage but also symbolizes warmth, friendship, love, and unity, which serve as essential foundations for building harmonious relationships and happy families for generations to come.\n\nOn this special and memorable occasion, we would like to extend our heartfelt congratulations and best wishes to the newlyweds. May their marriage be blessed with deep and everlasting love, faithfulness, mutual respect, and understanding. May they enjoy lasting happiness, good health, prosperity, and lifelong harmony in their married life.`,
-    photos: nov28KroungPealyRawUrls.map((src, index) => ({
-      id: index,
-      src,
-      isDrone: false,
-      originalIndex: index,
-      alt: `28 Nov 2026 Kroung Pealy Ceremony Photo ${index + 1}`
-    })),
-    hasCategories: false,
-    hasVideo: true,
-    videoType: 'youtube',
-    videoUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
-    youtubeUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
-    facebookUrl: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr',
-        facebookLinks: [
-      { title: lang.value === 'km' ? 'ពិធីមង្គលការ (វីដេអូពេញ)' : 'Grand Wedding (Full Video)', url: 'https://www.facebook.com/share/v/19wCUns8yi/' },
-      { title: lang.value === 'km' ? 'ពិធីប្រុងពាលី (Reel)' : 'Kroung Pealy Ceremony (Reel)', url: 'https://www.facebook.com/share/r/1CgoSFeCwe/' },
-      { title: lang.value === 'km' ? 'ពិធីសូត្រមន្ត (វីដេអូ)' : 'Buddhist Blessing Ceremony (Video)', url: 'https://www.facebook.com/share/v/1JsRCdj6Ao/' },
-      { title: lang.value === 'km' ? 'ពិធីបើករបងមាស (Reel)' : 'Golden Gate Opening (Reel)', url: 'https://www.facebook.com/share/r/1F9um9uwif/' },
-      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ១ (Reel)' : 'Phka Sla Ceremony Part 1 (Reel)', url: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr' },
-      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ២ (Reel)' : 'Phka Sla Ceremony Part 2 (Reel)', url: 'https://www.facebook.com/share/r/1MsnK4xt6D/' },
-      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ៣ (Reel)' : 'Phka Sla Ceremony Part 3 (Reel)', url: 'https://www.facebook.com/share/r/1HZAs237oL/' },
-      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី១ (Reel)' : 'Hair-Styling Part 1 (Reel)', url: 'https://www.facebook.com/share/r/1D3rhC4X6a/' },
-      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី២ (Reel)' : 'Hair-Styling Part 2 (Reel)', url: 'https://www.facebook.com/share/r/1KtHgUr2pZ/' },
-      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៣ (Reel)' : 'Hair-Styling Part 3 (Reel)', url: 'https://www.facebook.com/share/r/1EGUY3EE9U/' },
-      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៤ (Reel)' : 'Hair-Styling Part 4 (Reel)', url: 'https://www.facebook.com/share/r/1EHkE5NWWp/' },
-      { title: lang.value === 'km' ? 'អាហារប៊ូហ្វេទទួលភ្ញៀវពេលព្រឹក (Reel)' : 'Morning Welcome Buffet (Reel)', url: 'https://www.facebook.com/share/r/1A5sXdTB3t/' },
-      { title: lang.value === 'km' ? 'រូបថតអនុស្សាវរិយ៍ (Reel)' : 'Memorial Photo Keepsake (Reel)', url: 'https://www.facebook.com/share/r/1ECb3q1gvU/' },
-      { title: lang.value === 'km' ? 'ការចូលរួមរបស់ស្ថាបនិកកោះស្លាកែត ស្ទូឌីយោ' : 'Founder of Koh Slaket Studio Attendance', url: 'https://www.facebook.com/share/r/1A1g3CBt6L/' }
-    ],
-    videoIframeUrl: 'https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1'
-  },
-  {
-    id: '28-nov-2026-gate-opening',
-    dateLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា ២០២៦' : '28 November 2026',
-    tabLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា - បើករបងដំរី' : '28 Nov - Gate Opening',
-    tabBadge: lang.value === 'km' ? 'បើករបងដំរី' : 'Gate Opening',
-    title: lang.value === 'km'
-      ? 'ការចូលរួមអបអរសាទរ និងប្រសិទ្ធពរជ័យក្នុងពិធីបើករបងរមាស និងរបងដំរី នៃមង្គលការដ៏មហោឡារិក នៅគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែតស្ទូឌីយោ'
-      : 'Celebrating and Extending Blessings at the Traditional Rhinoceros and Elephant Gate-Opening Ceremony of a Grand Khmer Wedding at KouPrenGPret Harmony Development Center – Koh Slaket Studio',
-    desc: lang.value === 'km'
-      ? `នាថ្ងៃទី២៨ ខែវិច្ឆិកា ឆ្នាំ២០២៦ លោកស្រី ច័ន្ទ ដាវី សហស្ថាបនិក និងអគ្គនាយិកា នៃមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា គូព្រេងព្រឹទ្ធ (KouPrenGPret Harmony Development Center) រួមជាមួយសមាជិកក្រុមប្រឹក្សាភិបាល និងសមាជិកគូព្រេងព្រឹទ្ធ បានអញ្ជើញចូលរួមក្នុងពិធីបើករបងរមាស និងរបងដំរី ដែលជាផ្នែកមួយនៃពិធីប្រពៃណីអាពាហ៍ពិពាហ៍ខ្មែរដ៏មានអត្ថន័យ ក្នុងឱកាសមង្គលការដ៏មហោឡារិក ដែលបានប្រារព្ធឡើងនៅកោះស្លាកែតស្ទូឌីយោ ក្នុងបរិយាកាសប្រកបដោយភាពស្និទ្ធស្នាល កក់ក្តៅ និងពោរពេញដោយក្តីសោមនស្សរីករាយ។\n\nពិធីដ៏មានអត្ថន័យនេះ មិនត្រឹមតែបង្ហាញពីភាពស្រស់ស្អាតនៃប្រពៃណី និងទំនៀមទម្លាប់អាពាហ៍ពិពាហ៍ខ្មែរប៉ុណ្ណោះទេ ប៉ុន្តែថែមទាំងឆ្លុះបញ្ចាំងពីតម្លៃនៃការទទួលស្វាគមន៍ ការគោរព សេចក្តីស្រឡាញ់ និងស្មារតីនៃការរួបរួមគ្នា ដែលជាមូលដ្ឋានដ៏សំខាន់ក្នុងការកសាងជីវិតគូ និងគ្រួសារប្រកបដោយសុខដុមរមនា និងសុភមង្គលយូរអង្វែង។\n\nក្នុងឱកាសដ៏វិសេសវិសាលនេះ គូព្រេងព្រឹទ្ធ សូមចូលរួមអបអរសាទរ និងប្រសិទ្ធពរជ័យយ៉ាងស្មោះស្ម័គ្រជូនចំពោះគូស្វាមីភរិយាថ្មី ឱ្យមានសេចក្តីស្រឡាញ់ដ៏ជ្រាលជ្រៅ ភាពស្មោះត្រង់ ការយោគយល់គ្នា និងសុភមង្គលពេញលេញក្នុងជីវិតអាពាហ៍ពិពាហ៍ ព្រមទាំងទទួលបានជោគជ័យ សិរីសួស្តី និងសុខដុមរមនារួមគ្នារៀងរហូត។\n\nសុខដុមរមនាក្នុងជីវិត\nHarmony in Life`
-      : `On 28 November 2026, Mrs. Chan Davy, Co-Founder & President of KouPrenGPret Harmony Development Center, together with members of the Board of Directors (BOD) and fellow KouPrenGPret members, attended the traditional Rhinoceros and Elephant Gate-Opening Ceremony, a meaningful part of Khmer wedding traditions, during a grand wedding held at Koh Slaket Studio in an atmosphere of warmth, closeness, and joyful celebration.\n\nThis meaningful ceremony not only showcases the beauty of Khmer wedding customs and traditions, but also reflects the values of welcoming, respect, love, and unity, which form the essential foundation for building a harmonious and lasting family life.\n\nOn this auspicious occasion, KouPrenGPret warmly congratulates and extends its heartfelt blessings to the newlyweds, wishing them profound love, loyalty, mutual understanding, complete happiness in marriage, success, prosperity, and everlasting harmony.\n\nHarmony in Life\nសុខដុមរមនាក្នុងជីវិត`,
-    photos: nov28GateOpeningRawUrls.map((src, index) => ({
-      id: index,
-      src,
-      isDrone: false,
-      originalIndex: index,
-      alt: `28 Nov 2026 Gate Opening Ceremony Photo ${index + 1}`
-    })),
-    hasCategories: false,
-    hasVideo: true,
-    videoType: 'youtube',
-    videoUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
-    youtubeUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
-    facebookUrl: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr',
-        facebookLinks: [
-      { title: lang.value === 'km' ? 'ពិធីមង្គលការ (វីដេអូពេញ)' : 'Grand Wedding (Full Video)', url: 'https://www.facebook.com/share/v/19wCUns8yi/' },
-      { title: lang.value === 'km' ? 'ពិធីប្រុងពាលី (Reel)' : 'Kroung Pealy Ceremony (Reel)', url: 'https://www.facebook.com/share/r/1CgoSFeCwe/' },
-      { title: lang.value === 'km' ? 'ពិធីសូត្រមន្ត (វីដេអូ)' : 'Buddhist Blessing Ceremony (Video)', url: 'https://www.facebook.com/share/v/1JsRCdj6Ao/' },
-      { title: lang.value === 'km' ? 'ពិធីបើករបងមាស (Reel)' : 'Golden Gate Opening (Reel)', url: 'https://www.facebook.com/share/r/1F9um9uwif/' },
-      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ១ (Reel)' : 'Phka Sla Ceremony Part 1 (Reel)', url: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr' },
-      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ២ (Reel)' : 'Phka Sla Ceremony Part 2 (Reel)', url: 'https://www.facebook.com/share/r/1MsnK4xt6D/' },
-      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ៣ (Reel)' : 'Phka Sla Ceremony Part 3 (Reel)', url: 'https://www.facebook.com/share/r/1HZAs237oL/' },
-      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី១ (Reel)' : 'Hair-Styling Part 1 (Reel)', url: 'https://www.facebook.com/share/r/1D3rhC4X6a/' },
-      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី២ (Reel)' : 'Hair-Styling Part 2 (Reel)', url: 'https://www.facebook.com/share/r/1KtHgUr2pZ/' },
-      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៣ (Reel)' : 'Hair-Styling Part 3 (Reel)', url: 'https://www.facebook.com/share/r/1EGUY3EE9U/' },
-      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៤ (Reel)' : 'Hair-Styling Part 4 (Reel)', url: 'https://www.facebook.com/share/r/1EHkE5NWWp/' },
-      { title: lang.value === 'km' ? 'អាហារប៊ូហ្វេទទួលភ្ញៀវពេលព្រឹក (Reel)' : 'Morning Welcome Buffet (Reel)', url: 'https://www.facebook.com/share/r/1A5sXdTB3t/' },
-      { title: lang.value === 'km' ? 'រូបថតអនុស្សាវរិយ៍ (Reel)' : 'Memorial Photo Keepsake (Reel)', url: 'https://www.facebook.com/share/r/1ECb3q1gvU/' },
-      { title: lang.value === 'km' ? 'ការចូលរួមរបស់ស្ថាបនិកកោះស្លាកែត ស្ទូឌីយោ' : 'Founder of Koh Slaket Studio Attendance', url: 'https://www.facebook.com/share/r/1A1g3CBt6L/' }
-    ],
-    videoIframeUrl: 'https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1'
-  },
-  {
-    id: '28-nov-2026-phka-sla',
-    dateLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា ២០២៦' : '28 November 2026',
-    tabLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា - កាត់ផ្កាស្លា' : '28 Nov - Phka Sla',
-    tabBadge: lang.value === 'km' ? 'កាត់ផ្កាស្លា' : 'Phka Sla',
-    title: lang.value === 'km'
-      ? 'អបអរសាទរ និងចូលរួមក្នុងពិធីកាត់ផ្កាស្លា នៃមង្គលការដ៏មហោឡារិក នៅគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែតស្ទូឌីយោ'
-      : 'Congratulations and Participation in the Phka Sla (Betel Flower) Ceremony of a Grand Wedding at KouPrenGPret Harmony Development Center – Koh Slaket Studio',
-    desc: lang.value === 'km'
-      ? `នាថ្ងៃទី២៨ ខែវិច្ឆិកា ឆ្នាំ២០២៦ លោកស្រី ច័ន្ទ ដាវី អគ្គនាយិកា នៃមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា គូព្រេងព្រឹទ្ធ (KouPrenGPret Harmony Development Center) រួមជាមួយក្រុមប្រឹក្សាភិបាល (BOD) និងសមាជិកជាទីស្រឡាញ់នៃគូព្រេងព្រឹទ្ធ បានអញ្ជើញចូលរួមក្នុងពិធីកាត់ផ្កាស្លា ដែលជាពិធីប្រពៃណីដ៏មានអត្ថន័យមួយក្នុងពិធីមង្គលការដ៏មហោឡារិក នៅគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែតស្ទូឌីយោ ប្រកបដោយបរិយាកាសស្និទ្ធស្នាល កក់ក្តៅ និងពោរពេញដោយក្តីសោមនស្សរីករាយ។\n\nពិធីនេះបានឆ្លុះបញ្ចាំងពីភាពកក់ក្តៅ មិត្តភាព សេចក្តីស្រឡាញ់ និងស្មារតីនៃការរួបរួមគ្នា ដែលជាគ្រឹះដ៏សំខាន់ក្នុងការកសាងសុខដុមរមនាក្នុងជីវិតគូ និងគ្រួសារ។\n\nក្នុងឱកាសដ៏វិសេសវិសាលនេះ យើងខ្ញុំសូមចូលរួមអបអរសាទរ និងប្រសិទ្ធពរជ័យជូនដល់គូស្វាមីភរិយាថ្មី ឱ្យមានសេចក្តីស្រឡាញ់ដ៏ជ្រាលជ្រៅ ភាពស្មោះត្រង់ ការគោរព និងការយោគយល់គ្នាទៅវិញទៅមក ព្រមទាំងទទួលបានសុភមង្គល សុខភាពល្អ ភាពរុងរឿង និងសុខដុមរមនាក្នុងជីវិតគូជារៀងរហូត។`
-      : `On November 28, 2026, Ms. Chan Davy, Executive Director of KouPrenGPret Harmony Development Center, together with the Board of Directors (BOD) and beloved members of KouPrenGPret, had the pleasure of attending the traditional Phka Sla (Betel Flower) Ceremony as part of a grand wedding celebration at KouPrenGPret Harmony Development Center – Koh Slaket Studio.\n\nThe celebration was filled with warmth, friendship, happiness, and joyful moments, reflecting the spirit of togetherness and family harmony.\n\nOn this special and memorable occasion, we would like to extend our heartfelt congratulations and best wishes to the newlyweds. May their journey together be blessed with everlasting love, faithfulness, mutual respect, understanding, happiness, good health, prosperity, and lifelong harmony.`,
-    photos: nov28PhkaSlaRawUrls.map((src, index) => ({
-      id: index,
-      src,
-      isDrone: false,
-      originalIndex: index,
-      alt: `28 Nov 2026 Phka Sla Ceremony Photo ${index + 1}`
-    })),
-    hasCategories: false,
-    hasVideo: true,
-    videoType: 'youtube',
-    youtubeUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
-    facebookUrl: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr',
-        facebookLinks: [
-      { title: lang.value === 'km' ? 'ពិធីមង្គលការ (វីដេអូពេញ)' : 'Grand Wedding (Full Video)', url: 'https://www.facebook.com/share/v/19wCUns8yi/' },
-      { title: lang.value === 'km' ? 'ពិធីប្រុងពាលី (Reel)' : 'Kroung Pealy Ceremony (Reel)', url: 'https://www.facebook.com/share/r/1CgoSFeCwe/' },
-      { title: lang.value === 'km' ? 'ពិធីសូត្រមន្ត (វីដេអូ)' : 'Buddhist Blessing Ceremony (Video)', url: 'https://www.facebook.com/share/v/1JsRCdj6Ao/' },
-      { title: lang.value === 'km' ? 'ពិធីបើករបងមាស (Reel)' : 'Golden Gate Opening (Reel)', url: 'https://www.facebook.com/share/r/1F9um9uwif/' },
-      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ១ (Reel)' : 'Phka Sla Ceremony Part 1 (Reel)', url: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr' },
-      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ២ (Reel)' : 'Phka Sla Ceremony Part 2 (Reel)', url: 'https://www.facebook.com/share/r/1MsnK4xt6D/' },
-      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ៣ (Reel)' : 'Phka Sla Ceremony Part 3 (Reel)', url: 'https://www.facebook.com/share/r/1HZAs237oL/' },
-      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី១ (Reel)' : 'Hair-Styling Part 1 (Reel)', url: 'https://www.facebook.com/share/r/1D3rhC4X6a/' },
-      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី២ (Reel)' : 'Hair-Styling Part 2 (Reel)', url: 'https://www.facebook.com/share/r/1KtHgUr2pZ/' },
-      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៣ (Reel)' : 'Hair-Styling Part 3 (Reel)', url: 'https://www.facebook.com/share/r/1EGUY3EE9U/' },
-      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៤ (Reel)' : 'Hair-Styling Part 4 (Reel)', url: 'https://www.facebook.com/share/r/1EHkE5NWWp/' },
-      { title: lang.value === 'km' ? 'អាហារប៊ូហ្វេទទួលភ្ញៀវពេលព្រឹក (Reel)' : 'Morning Welcome Buffet (Reel)', url: 'https://www.facebook.com/share/r/1A5sXdTB3t/' },
-      { title: lang.value === 'km' ? 'រូបថតអនុស្សាវរិយ៍ (Reel)' : 'Memorial Photo Keepsake (Reel)', url: 'https://www.facebook.com/share/r/1ECb3q1gvU/' },
-      { title: lang.value === 'km' ? 'ការចូលរួមរបស់ស្ថាបនិកកោះស្លាកែត ស្ទូឌីយោ' : 'Founder of Koh Slaket Studio Attendance', url: 'https://www.facebook.com/share/r/1A1g3CBt6L/' }
-    ],
-    videoIframeUrl: 'https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1'
-  },
-  {
-    id: '28-nov-2026-hair-styling',
-    dateLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា ២០២៦' : '28 November 2026',
-    tabLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា - សម្អាងកេសា' : '28 Nov - Hair-Styling',
-    tabBadge: lang.value === 'km' ? 'សម្អាងកេសា' : 'Hair-Styling',
-    title: lang.value === 'km'
-      ? 'អបអរសាទរ និងចូលរួមក្នុងពិធីសម្អាងកេសា នៃមង្គលការដ៏មហោឡារិក នៅគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែតស្ទូឌីយោ'
-      : 'Congratulations and Participation in the Grand Wedding Hair-Styling Ceremony at KouPrenGPret Harmony Development Center – Koh Slaket Studio',
-    desc: lang.value === 'km'
-      ? `នាថ្ងៃទី២៨ ខែវិច្ឆិកា ឆ្នាំ២០២៦ លោកស្រី ច័ន្ទ ដាវី អគ្គនាយិកា នៃមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា គូព្រេងព្រឹទ្ធ (KouPrenGPret Harmony Development Center) រួមជាមួយក្រុមប្រឹក្សាភិបាល (BOD) និងសមាជិកជាទីស្រឡាញ់នៃគូព្រេងព្រឹទ្ធ បានអញ្ជើញចូលរួមក្នុងពិធីសម្អាងកេសា នៃមង្គលការដ៏មហោឡារិក នៅគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែតស្ទូឌីយោ ប្រកបដោយបរិយាកាសស្និទ្ធស្នាល កក់ក្តៅ និងពោរពេញដោយក្តីសោមនស្សរីករាយ។\n\nក្នុងឱកាសដ៏វិសេសវិសាលនេះ យើងខ្ញុំសូមចូលរួមអបអរសាទរ និងប្រសិទ្ធពរជ័យជូនដល់គូស្វាមីភរិយាថ្មី ឱ្យមានសេចក្តីស្រឡាញ់ដ៏ជ្រាលជ្រៅ ភាពស្មោះត្រង់ ការគោរព និងយោគយល់គ្នាទៅវិញទៅមក ព្រមទាំងទទួលបានសុភមង្គល សុខភាពល្អ ភាពរុងរឿង និងសុខដុមរមនាក្នុងជីវិតគូជារៀងរហូត។`
-      : `On November 28, 2026, Ms. Chan Davy, Executive Director of KouPrenGPret Harmony Development Center, together with the Board of Directors (BOD) and beloved members of KouPrenGPret, had the pleasure of attending the Hair-Styling Ceremony as part of a grand wedding celebration at KouPrenGPret Harmony Development Center – Koh Slaket Studio.\n\nThe occasion was filled with warmth, friendship, happiness, and joyful moments, reflecting the spirit of togetherness and family harmony.\n\nOn this special and memorable occasion, we would like to extend our heartfelt congratulations and best wishes to the newlyweds. May their journey together be blessed with everlasting love, faithfulness, mutual respect, understanding, happiness, good health, prosperity, and lifelong harmony.\n\nKouPrenGPret — Building Strong Couples, Growing Careers, and Creating Wonderful Families.`,
-    photos: nov28HairStylingRawUrls.map((src, index) => ({
-      id: index,
-      src,
-      isDrone: false,
-      originalIndex: index,
-      alt: `28 Nov 2026 Hair-Styling Ceremony Photo ${index + 1}`
-    })),
-    hasCategories: false,
-    hasVideo: true,
-    videoType: 'youtube',
-    youtubeUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
-    facebookUrl: 'https://www.facebook.com/share/v/19wCUns8yi/',
-        facebookLinks: [
-      { title: lang.value === 'km' ? 'ពិធីមង្គលការ (វីដេអូពេញ)' : 'Grand Wedding (Full Video)', url: 'https://www.facebook.com/share/v/19wCUns8yi/' },
-      { title: lang.value === 'km' ? 'ពិធីប្រុងពាលី (Reel)' : 'Kroung Pealy Ceremony (Reel)', url: 'https://www.facebook.com/share/r/1CgoSFeCwe/' },
-      { title: lang.value === 'km' ? 'ពិធីសូត្រមន្ត (វីដេអូ)' : 'Buddhist Blessing Ceremony (Video)', url: 'https://www.facebook.com/share/v/1JsRCdj6Ao/' },
-      { title: lang.value === 'km' ? 'ពិធីបើករបងមាស (Reel)' : 'Golden Gate Opening (Reel)', url: 'https://www.facebook.com/share/r/1F9um9uwif/' },
-      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ១ (Reel)' : 'Phka Sla Ceremony Part 1 (Reel)', url: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr' },
-      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ២ (Reel)' : 'Phka Sla Ceremony Part 2 (Reel)', url: 'https://www.facebook.com/share/r/1MsnK4xt6D/' },
-      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ៣ (Reel)' : 'Phka Sla Ceremony Part 3 (Reel)', url: 'https://www.facebook.com/share/r/1HZAs237oL/' },
-      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី១ (Reel)' : 'Hair-Styling Part 1 (Reel)', url: 'https://www.facebook.com/share/r/1D3rhC4X6a/' },
-      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី២ (Reel)' : 'Hair-Styling Part 2 (Reel)', url: 'https://www.facebook.com/share/r/1KtHgUr2pZ/' },
-      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៣ (Reel)' : 'Hair-Styling Part 3 (Reel)', url: 'https://www.facebook.com/share/r/1EGUY3EE9U/' },
-      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៤ (Reel)' : 'Hair-Styling Part 4 (Reel)', url: 'https://www.facebook.com/share/r/1EHkE5NWWp/' },
-      { title: lang.value === 'km' ? 'អាហារប៊ូហ្វេទទួលភ្ញៀវពេលព្រឹក (Reel)' : 'Morning Welcome Buffet (Reel)', url: 'https://www.facebook.com/share/r/1A5sXdTB3t/' },
-      { title: lang.value === 'km' ? 'រូបថតអនុស្សាវរិយ៍ (Reel)' : 'Memorial Photo Keepsake (Reel)', url: 'https://www.facebook.com/share/r/1ECb3q1gvU/' },
-      { title: lang.value === 'km' ? 'ការចូលរួមរបស់ស្ថាបនិកកោះស្លាកែត ស្ទូឌីយោ' : 'Founder of Koh Slaket Studio Attendance', url: 'https://www.facebook.com/share/r/1A1g3CBt6L/' }
-    ],
-    videoIframeUrl: 'https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1'
-  },
-  {
     id: '28-nov-2026',
-    dateLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា ២០២៦' : '28 November 2026',
-    tabLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា - មង្គលការ' : '28 Nov - Grand Wedding',
-    tabBadge: lang.value === 'km' ? 'មង្គលការ' : 'Wedding',
+    dateLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា ២០២៦ (ថ្មី)' : '28 November 2026 (Latest)',
+    tabLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា ២០២៦' : '28 Nov 2026',
+    tabBadge: lang.value === 'km' ? 'មង្គលការធំ' : 'Grand Wedding',
     title: lang.value === 'km'
       ? 'អបអរសាទរ និងចូលរួមក្នុងពិធីមង្គលការដ៏មហោឡារិក នៅគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែតស្ទូឌីយោ'
       : 'Congratulations and Participation in the Grand Wedding Ceremony at KouPrenGPret Harmony Development Center – Koh Slaket Studio',
     desc: lang.value === 'km'
-      ? `កាលពីថ្ងៃទី២៨ ខែវិច្ឆិកា ឆ្នាំ២០២៦ លោកស្រី ច័ន្ទ ដាវី អគ្គនាយិកា មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា គូព្រេងព្រឹទ្ធ (KouPrenGPret Harmony Development Center) រួមជាមួយក្រុមប្រឹក្សាភិបាល (BOD) និងសមាជិកជាទីស្រឡាញ់នៃគូព្រេងព្រឹទ្ធ បានអញ្ជើញចូលរួមក្នុងពិធីមង្គលការដ៏មហោឡារិក នៅគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែតស្ទូឌីយោប្រកបដោយភាពស្និទ្ធស្នាល និងក្តីសោមនស្សរីករាយ។\n\nក្នុងឱកាសដ៏ពិសេសនេះ យើងខ្ញុំសូមចូលរួមអបអរសាទរ និងជូនពរគូស្វាមីភរិយាថ្មី ឱ្យមានសេចក្តីស្រឡាញ់ ភាពស្មោះត្រង់ ការយោគយល់ សុភមង្គល និងសុខដុមរមនាក្នុងជីវិតគូជារៀងរហូត។`
-      : `On November 28, 2026, Ms. Chan Davy, Director General of KouPrenGPret Harmony Development Center, together with the Board of Directors (BOD) and beloved members of KouPrenGPret, had the great honor and pleasure of attending the grand wedding ceremony at KouPrenGPret Harmony Development Center – Koh Slaket Studio, in a warm and joyful atmosphere.\n\nOn this special occasion, we would like to extend our heartfelt congratulations and best wishes to the newlywed couple. May their married life be filled with everlasting love, faithfulness, mutual understanding, happiness, and family harmony.`,
-    photos: nov28RawUrls.map((src, index) => ({
-      id: index,
-      src,
-      isDrone: false,
-      originalIndex: index,
-      alt: `28 Nov 2026 Grand Wedding Ceremony Photo ${index + 1}`
-    })),
-    hasCategories: false,
+      ? `នាថ្ងៃទី២៨ ខែវិច្ឆិកា ឆ្នាំ២០២៦ លោកស្រី ច័ន្ទ ដាវី សហស្ថាបនិក និងអគ្គនាយិកា នៃមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា គូព្រេងព្រឹទ្ធ (KouPrenGPret Harmony Development Center) រួមជាមួយសមាជិកក្រុមប្រឹក្សាភិបាល (BOD) និងសមាជិកជាទីស្រឡាញ់នៃគូព្រេងព្រឹទ្ធ បានអញ្ជើញចូលរួមក្នុងពិធីមង្គលការដ៏មហោឡារិក ព្រមទាំងគ្រប់ពិធីប្រពៃណីខ្មែរដ៏មានអត្ថន័យ រួមមាន៖ ពិធីសូត្រមន្ត ពិធីប្រុងពាលី ពិធីបើករបងមាសរបងដំរី ពិធីកាត់ផ្កាស្លា និងពិធីសម្អាងកេសា ដែលបានប្រារព្ធឡើងនៅកោះស្លាកែតស្ទូឌីយោ ក្នុងបរិយាកាសប្រកបដោយភាពស្និទ្ធស្នាល កក់ក្តៅ និងពោរពេញដោយក្តីសោមនស្សរីករាយ។\n\nពិធីដ៏មានអត្ថន័យនេះ មិនត្រឹមតែបង្ហាញពីភាពស្រស់ស្អាតនៃប្រពៃណី និងទំនៀមទម្លាប់ខ្មែរប៉ុណ្ណោះទេ ប៉ុន្តែថែមទាំងឆ្លុះបញ្ចាំងពីភាពកក់ក្តៅ មិត្តភាព សេចក្តីស្រឡាញ់ និងស្មារតីនៃការរួបរួមគ្នា ដែលជាគ្រឹះដ៏សំខាន់ក្នុងការកសាងជីវិតគូ និងគ្រួសារឱ្យមានសុខដុមរមនា និងសុភមង្គលយូរអង្វែង។\n\nក្នុងឱកាសដ៏វិសេសវិសាលនេះ យើងខ្ញុំសូមចូលរួមអបអរសាទរ និងប្រសិទ្ធពរជ័យជូនដល់គូស្វាមីភរិយាថ្មី សូមឱ្យមានសេចក្តីស្រឡាញ់ដ៏ជ្រាលជ្រៅ ភាពស្មោះត្រង់ ការគោរព និងការយោគយល់គ្នាទៅវិញទៅមក ព្រមទាំងទទួលបានសុភមង្គល សុខភាពល្អ ភាពរុងរឿង និងសុខដុមរមនាក្នុងជីវិតគូជារៀងរហូត។`
+      : `On November 28, 2026, Ms. Chan Davy, Co-Founder and Executive Director of KouPrenGPret Harmony Development Center, together with the Board of Directors (BOD) and beloved members of KouPrenGPret, attended the grand wedding celebration including all sacred traditional Khmer rituals: Buddhist Blessing (Soat Mon), Kroung Pealy, Golden & Elephant Gate Opening, Phka Sla, and Hair-Styling ceremonies held at Koh Slaket Studio in an atmosphere of warmth, closeness, and joyful celebration.\n\nThis meaningful ceremony not only showcases the beauty of Cambodian traditions and cultural heritage but also reflects warmth, friendship, love, and the spirit of togetherness, which are essential foundations for building harmonious and happy marriages and families that last a lifetime.\n\nOn this special and memorable occasion, we would like to extend our heartfelt congratulations and best wishes to the newlyweds. May their journey together be blessed with everlasting love, faithfulness, mutual respect, understanding, happiness, good health, prosperity, and lifelong harmony.`,
+    photos: allNov28Photos.value,
+    hasCategories: true,
+    categories: [
+      { id: 'all', label: lang.value === 'km' ? 'ទាំងអស់' : 'All' },
+      { id: 'wedding', label: lang.value === 'km' ? 'មង្គលការ' : 'Wedding' },
+      { id: 'soat-mon', label: lang.value === 'km' ? 'សូត្រមន្ត' : 'Soat Mon' },
+      { id: 'kroung-pealy', label: lang.value === 'km' ? 'ប្រុងពាលី' : 'Kroung Pealy' },
+      { id: 'gate-opening', label: lang.value === 'km' ? 'បើករបងមាស' : 'Gate Opening' },
+      { id: 'phka-sla', label: lang.value === 'km' ? 'កាត់ផ្កាស្លា' : 'Phka Sla' },
+      { id: 'hair-styling', label: lang.value === 'km' ? 'សម្អាងកេសា' : 'Hair-Styling' }
+    ],
     hasVideo: true,
     videoType: 'youtube',
+    videoUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
     youtubeUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
     facebookUrl: 'https://www.facebook.com/share/v/19wCUns8yi/',
-        facebookLinks: [
+    facebookLinks: [
       { title: lang.value === 'km' ? 'ពិធីមង្គលការ (វីដេអូពេញ)' : 'Grand Wedding (Full Video)', url: 'https://www.facebook.com/share/v/19wCUns8yi/' },
       { title: lang.value === 'km' ? 'ពិធីប្រុងពាលី (Reel)' : 'Kroung Pealy Ceremony (Reel)', url: 'https://www.facebook.com/share/r/1CgoSFeCwe/' },
       { title: lang.value === 'km' ? 'ពិធីសូត្រមន្ត (វីដេអូ)' : 'Buddhist Blessing Ceremony (Video)', url: 'https://www.facebook.com/share/v/1JsRCdj6Ao/' },
@@ -929,8 +812,8 @@ const currentEventIndex = computed(() => {
 const isDropdownOpen = ref(false);
 const dropdownRef = ref(null);
 
-const featuredIds = new Set(['28-nov-2026-soat-mon', '28-nov-2026-kroung-pealy', '28-nov-2026-gate-opening', '28-nov-2026-phka-sla', '28-nov-2026-hair-styling', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026', '15-nov-2026', '14-nov-2026', '12-nov-2026', '07-nov-2026']);
-const recentIds = new Set(['28-nov-2026-soat-mon', '28-nov-2026-kroung-pealy', '28-nov-2026-gate-opening', '28-nov-2026-phka-sla', '28-nov-2026-hair-styling', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026']);
+const featuredIds = new Set(['28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026', '15-nov-2026', '14-nov-2026', '12-nov-2026', '07-nov-2026']);
+const recentIds = new Set(['28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026']);
 
 const isFeaturedEvent = (id) => featuredIds.has(id);
 const isRecentEvent = (id) => recentIds.has(id);
@@ -984,10 +867,20 @@ onBeforeUnmount(() => {
 const droneCount = computed(() => activeEvent.value.photos.filter(p => p.isDrone).length);
 const groundCount = computed(() => activeEvent.value.photos.filter(p => !p.isDrone).length);
 
+const getCategoryPhotoCount = (categoryId) => {
+  if (categoryId === 'all') return activeEvent.value.photos.length;
+  return activeEvent.value.photos.filter(p => p.category === categoryId).length;
+};
+
 const filteredPhotos = computed(() => {
   if (!activeEvent.value.hasCategories || selectedCategory.value === 'all') {
     return activeEvent.value.photos;
   }
+  // Support custom ceremony categories for Nov 28
+  if (activeEvent.value.categories && activeEvent.value.categories.length > 0) {
+    return activeEvent.value.photos.filter(p => p.category === selectedCategory.value);
+  }
+  // Fallback for drone / ground events
   if (selectedCategory.value === 'drone') {
     return activeEvent.value.photos.filter(p => p.isDrone);
   }
