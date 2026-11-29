@@ -334,8 +334,8 @@ import {
 
 const { t, lang } = useLanguage();
 
-// Current active event selection (defaults to Latest Event: 28-nov-2026-kroung-pealy)
-const currentEventId = ref('28-nov-2026-kroung-pealy');
+// Current active event selection (defaults to Latest Event: 28-nov-2026-soat-mon)
+const currentEventId = ref('28-nov-2026-soat-mon');
 
 // Load photos from assets
 const nov28KroungPealyRawUrls = getNov28KroungPealyPhotos();
@@ -357,8 +357,43 @@ const nov01RawUrls = getMainEventPhotos();
 
 const eventsList = computed(() => [
   {
-    id: '28-nov-2026-kroung-pealy',
+    id: '28-nov-2026-soat-mon',
     dateLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា ២០២៦ (ថ្មី)' : '28 November 2026 (Latest)',
+    tabLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា - សូត្រមន្ត' : '28 Nov - Soat Mon',
+    tabBadge: lang.value === 'km' ? 'សូត្រមន្ត' : 'Soat Mon',
+    title: lang.value === 'km'
+      ? 'អបអរសាទរ និងចូលរួមក្នុងពិធីសូត្រមន្ត នៃមង្គលការដ៏មហោឡារិក នៅគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែតស្ទូឌីយោ'
+      : 'Congratulations and Participation in the Buddhist Blessing Ceremony (Soat Mon) of a Grand Wedding at KouPrenGPret Harmony Development Center – Koh Slaket Studio',
+    desc: lang.value === 'km'
+      ? `នាថ្ងៃទី២៨ ខែវិច្ឆិកា ឆ្នាំ២០២៦ លោកស្រី ច័ន្ទ ដាវី អគ្គនាយិកា នៃមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា គូព្រេងព្រឹទ្ធ (KouPrenGPret Harmony Development Center) រួមជាមួយក្រុមប្រឹក្សាភិបាល (BOD) និងសមាជិកជាទីស្រឡាញ់នៃគូព្រេងព្រឹទ្ធ បានអញ្ជើញចូលរួមក្នុងពិធីសូត្រមន្ត ដែលជាពិធីប្រពៃណីព្រះពុទ្ធសាសនាដ៏មានអត្ថន័យមួយ ក្នុងឱកាសមង្គលការដ៏មហោឡារិក នៅគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែតស្ទូឌីយោ ប្រកបដោយបរិយាកាសស្និទ្ធស្នាល កក់ក្តៅ និងពោរពេញដោយក្តីសោមនស្សរីករាយ។\n\nពិធីដ៏មានអត្ថន័យនេះ មិនត្រឹមតែបង្ហាញពីភាពស្រស់ស្អាតនៃប្រពៃណី និងទំនៀមទម្លាប់ខ្មែរប៉ុណ្ណោះទេ ប៉ុន្តែថែមទាំងឆ្លុះបញ្ចាំងពីភាពកក់ក្តៅ មិត្តភាព សេចក្តីស្រឡាញ់ និងស្មារតីនៃការរួបរួមគ្នា ដែលជាគ្រឹះដ៏សំខាន់ក្នុងការកសាងជីវិតគូ និងគ្រួសារឱ្យមានសុខដុមរមនា និងសុភមង្គលយូរអង្វែង។\n\nក្នុងឱកាសដ៏វិសេសវិសាលនេះ យើងខ្ញុំសូមចូលរួមអបអរសាទរ និងប្រសិទ្ធពរជ័យជូនដល់គូស្វាមីភរិយាថ្មី សូមឱ្យមានសេចក្តីស្រឡាញ់ដ៏ជ្រាលជ្រៅ ភាពស្មោះត្រង់ ការគោរព និងការយោគយល់គ្នាទៅវិញទៅមក ព្រមទាំងទទួលបានសុភមង្គល សុខភាពល្អ ភាពរុងរឿង និងសុខដុមរមនាក្នុងជីវិតគូជារៀងរហូត។`
+      : `On November 28, 2026, Ms. Chan Davy, Executive Director of KouPrenGPret Harmony Development Center, together with the Board of Directors (BOD) and beloved members of KouPrenGPret, had the pleasure of attending the traditional Buddhist Blessing Ceremony (Soat Mon), an important and meaningful part of the grand Cambodian wedding celebration at KouPrenGPret Harmony Development Center – Koh Slaket Studio.\n\nThe occasion was filled with warmth, friendship, happiness, and joyful moments.\n\nThis meaningful ceremony not only showcases the beauty of Cambodian traditions and cultural heritage but also reflects warmth, friendship, love, and the spirit of togetherness, which are essential foundations for building harmonious and happy marriages and families that last a lifetime.\n\nOn this special and memorable occasion, we would like to extend our heartfelt congratulations and best wishes to the newlyweds. May their journey together be blessed with everlasting love, faithfulness, mutual respect, understanding, happiness, good health, prosperity, and lifelong harmony.`,
+    photos: nov28RawUrls.map((src, index) => ({
+      id: index,
+      src,
+      isDrone: false,
+      originalIndex: index,
+      alt: `28 Nov 2026 Buddhist Blessing Ceremony Photo ${index + 1}`
+    })),
+    hasCategories: false,
+    hasVideo: true,
+    videoType: 'youtube',
+    videoUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
+    youtubeUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
+    facebookUrl: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr',
+    facebookLinks: [
+      { title: lang.value === 'km' ? 'វីដេអូពិធីកាត់ផ្កាស្លា (Reel)' : 'Phka Sla Ceremony (Reel)', url: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr' },
+      { title: lang.value === 'km' ? 'ពិធីមង្គលការ (វីដេអូពេញ)' : 'Grand Wedding (Full Video)', url: 'https://www.facebook.com/share/v/19wCUns8yi/' },
+      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 1' : 'Wedding Reel 1', url: 'https://www.facebook.com/share/r/1D3rhC4X6a/' },
+      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 2' : 'Wedding Reel 2', url: 'https://www.facebook.com/share/r/1KtHgUr2pZ/' },
+      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 3' : 'Wedding Reel 3', url: 'https://www.facebook.com/share/r/1EGUY3EE9U/' },
+      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 4' : 'Wedding Reel 4', url: 'https://www.facebook.com/share/r/1EHkE5NWWp/' },
+      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 5' : 'Wedding Reel 5', url: 'https://www.facebook.com/share/r/1A1g3CBt6L/' }
+    ],
+    videoIframeUrl: 'https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1'
+  },
+  {
+    id: '28-nov-2026-kroung-pealy',
+    dateLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា ២០២៦' : '28 November 2026',
     tabLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា - ប្រុងពាលី' : '28 Nov - Kroung Pealy',
     tabBadge: lang.value === 'km' ? 'ប្រុងពាលី' : 'Kroung Pealy',
     title: lang.value === 'km'
@@ -783,8 +818,8 @@ const currentEventIndex = computed(() => {
 const isDropdownOpen = ref(false);
 const dropdownRef = ref(null);
 
-const featuredIds = new Set(['28-nov-2026-kroung-pealy', '28-nov-2026-gate-opening', '28-nov-2026-phka-sla', '28-nov-2026-hair-styling', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026', '15-nov-2026', '14-nov-2026', '12-nov-2026', '07-nov-2026']);
-const recentIds = new Set(['28-nov-2026-kroung-pealy', '28-nov-2026-gate-opening', '28-nov-2026-phka-sla', '28-nov-2026-hair-styling', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026']);
+const featuredIds = new Set(['28-nov-2026-soat-mon', '28-nov-2026-kroung-pealy', '28-nov-2026-gate-opening', '28-nov-2026-phka-sla', '28-nov-2026-hair-styling', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026', '15-nov-2026', '14-nov-2026', '12-nov-2026', '07-nov-2026']);
+const recentIds = new Set(['28-nov-2026-soat-mon', '28-nov-2026-kroung-pealy', '28-nov-2026-gate-opening', '28-nov-2026-phka-sla', '28-nov-2026-hair-styling', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026']);
 
 const isFeaturedEvent = (id) => featuredIds.has(id);
 const isRecentEvent = (id) => recentIds.has(id);
