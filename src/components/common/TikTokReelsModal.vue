@@ -42,19 +42,54 @@
           <div class="reel-phone-frame">
             <!-- Video Player Embed Area -->
             <div class="reel-embed-wrapper">
-              <!-- Active/Loaded Reel Iframe with autoplay -->
-              <iframe 
-                v-if="Math.abs(activeIndex - idx) <= 1"
-                :src="getEmbedUrl(reel, activeIndex === idx)"
-                class="reel-facebook-iframe"
-                frameborder="0"
-                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                allowfullscreen="true"
-                loading="eager"
-                :title="reel.title"
-              ></iframe>
+              <!-- Active Reel Player -->
+              <template v-if="activeIndex === idx">
+                <!-- Primary: Facebook JS SDK Embedded Video Player (enables programmatic unmute + play) -->
+                <div
+                  v-if="sdkStatus === 'ready'"
+                  :key="`fb-sdk-${reel.id || idx}`"
+                  :id="`fb-video-host-${idx}`"
+                  class="reel-fb-sdk-host"
+                >
+                  <div
+                    class="fb-video"
+                    :data-href="reel.facebookUrl || reel.url"
+                    data-width="480"
+                    data-autoplay="true"
+                    data-allowfullscreen="true"
+                    data-show-text="false"
+                    data-lazy="false"
+                  ></div>
+                </div>
 
-              <!-- Fallback Loading/Placeholder when far away in feed -->
+                <!-- Fallback Iframe if Facebook JS SDK is blocked (e.g. by Brave Shields / adblocker) -->
+                <iframe
+                  v-else-if="sdkStatus === 'failed'"
+                  :key="`reel-iframe-${reel.id || idx}`"
+                  :src="getEmbedUrl(reel, true)"
+                  class="reel-facebook-iframe"
+                  frameborder="0"
+                  allow="autoplay; fullscreen; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                  allowfullscreen="true"
+                  loading="eager"
+                  :title="reel.title"
+                ></iframe>
+
+                <!-- Brief poster placeholder while SDK initializes -->
+                <div v-else class="reel-lazy-placeholder">
+                  <img
+                    v-if="reel.poster"
+                    :src="reel.poster"
+                    :alt="reel.title"
+                    class="reel-lazy-poster-img"
+                  />
+                  <div class="reel-lazy-loader">
+                    <Play :size="36" class="lazy-play-ico" />
+                  </div>
+                </div>
+              </template>
+
+              <!-- Fallback Loading/Placeholder when not active in feed -->
               <div v-else class="reel-lazy-placeholder">
                 <img 
                   v-if="reel.poster"
@@ -198,12 +233,116 @@ const activeIndex = ref(0);
 const feedContainerRef = ref(null);
 const overlayRef = ref(null);
 const showHint = ref(true);
+const sdkStatus = ref('idle'); // 'idle' | 'loading' | 'ready' | 'failed'
 let scrollTimeout = null;
+let activeFbPlayer = null;
+let fbReadySubscribed = false;
 
-// Convert Reel object into direct Facebook Embed Plugin URL with autoplay
+const pauseActiveFbPlayer = () => {
+  if (activeFbPlayer) {
+    try {
+      activeFbPlayer.pause();
+    } catch (_) {}
+    activeFbPlayer = null;
+  }
+};
+
+const subscribeFbReady = () => {
+  if (fbReadySubscribed || !window.FB?.Event) return;
+  fbReadySubscribed = true;
+  window.FB.Event.subscribe('xfbml.ready', (msg) => {
+    if (msg.type === 'video' && msg.instance && props.isOpen) {
+      activeFbPlayer = msg.instance;
+      try {
+        activeFbPlayer.unmute();
+        activeFbPlayer.setVolume(1);
+        activeFbPlayer.play();
+      } catch (_) {
+        try {
+          activeFbPlayer.play();
+        } catch (__) {}
+      }
+    }
+  });
+};
+
+const parseActiveFbVideo = () => {
+  if (!props.isOpen || sdkStatus.value !== 'ready' || !window.FB?.XFBML) return;
+  pauseActiveFbPlayer();
+  nextTick(() => {
+    const hostEl = document.getElementById(`fb-video-host-${activeIndex.value}`);
+    if (!hostEl || !window.FB?.XFBML) return;
+    const fbVideoEl = hostEl.querySelector('.fb-video');
+    const state = fbVideoEl?.getAttribute('fb-xfbml-state');
+    if (state === 'rendered' || state === 'rendering') return;
+    window.FB.XFBML.parse(hostEl);
+  });
+};
+
+const ensureFacebookSdk = () => {
+  if (typeof window === 'undefined') return;
+  if (window.FB) {
+    subscribeFbReady();
+    sdkStatus.value = 'ready';
+    return;
+  }
+  if (sdkStatus.value === 'loading' || sdkStatus.value === 'failed') return;
+
+  sdkStatus.value = 'loading';
+
+  if (!document.getElementById('fb-root')) {
+    const fbRoot = document.createElement('div');
+    fbRoot.id = 'fb-root';
+    document.body.prepend(fbRoot);
+  }
+
+  let settled = false;
+  const fallbackTimer = setTimeout(() => {
+    if (!settled && !window.FB) {
+      settled = true;
+      sdkStatus.value = 'failed';
+    }
+  }, 3000);
+
+  const prevInit = window.fbAsyncInit;
+  window.fbAsyncInit = function () {
+    if (typeof prevInit === 'function') {
+      try { prevInit(); } catch (_) {}
+    }
+    if (window.FB) {
+      window.FB.init({
+        xfbml: false,
+        version: 'v19.0'
+      });
+      subscribeFbReady();
+      settled = true;
+      clearTimeout(fallbackTimer);
+      sdkStatus.value = 'ready';
+    }
+  };
+
+  if (!document.getElementById('facebook-jssdk')) {
+    const script = document.createElement('script');
+    script.id = 'facebook-jssdk';
+    script.async = true;
+    script.defer = true;
+    script.crossOrigin = 'anonymous';
+    script.src = 'https://connect.facebook.net/en_US/sdk.js';
+    script.onerror = () => {
+      if (!settled) {
+        settled = true;
+        clearTimeout(fallbackTimer);
+        sdkStatus.value = 'failed';
+      }
+    };
+    document.head.appendChild(script);
+  }
+};
+
+// Fallback: Convert Reel object into direct Facebook Embed Plugin URL with autoplay (unmuted)
 const getEmbedUrl = (reel, shouldAutoplay = true) => {
   if (!reel) return '';
-  const autoplayParam = shouldAutoplay ? 'autoplay=1&mute=0' : 'autoplay=0';
+  const autoplayParam = shouldAutoplay ? 'autoplay=true&mute=0' : 'autoplay=false';
   if (reel.embedUrl) {
     return `${reel.embedUrl}&${autoplayParam}`;
   }
@@ -275,6 +414,7 @@ watch(() => props.isOpen, (newVal) => {
   if (newVal) {
     activeIndex.value = props.initialIndex || 0;
     document.body.style.overflow = 'hidden';
+    ensureFacebookSdk();
     nextTick(() => {
       if (overlayRef.value) {
         overlayRef.value.focus();
@@ -283,6 +423,7 @@ watch(() => props.isOpen, (newVal) => {
       if (targetCard) {
         targetCard.scrollIntoView({ behavior: 'auto', block: 'start' });
       }
+      parseActiveFbVideo();
     });
 
     showHint.value = true;
@@ -290,7 +431,20 @@ watch(() => props.isOpen, (newVal) => {
       showHint.value = false;
     }, 3800);
   } else {
+    pauseActiveFbPlayer();
     document.body.style.overflow = '';
+  }
+});
+
+watch(activeIndex, () => {
+  if (props.isOpen) {
+    parseActiveFbVideo();
+  }
+});
+
+watch(sdkStatus, (status) => {
+  if (status === 'ready' && props.isOpen) {
+    parseActiveFbVideo();
   }
 });
 
@@ -308,10 +462,12 @@ watch(() => props.initialIndex, (newIdx) => {
 
 onMounted(() => {
   window.addEventListener('keydown', handleGlobalKeydown);
+  ensureFacebookSdk();
 });
 
 onUnmounted(() => {
   window.removeEventListener('keydown', handleGlobalKeydown);
+  pauseActiveFbPlayer();
   document.body.style.overflow = '';
 });
 </script>
@@ -482,6 +638,23 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   background: #000000;
+}
+
+.reel-fb-sdk-host {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000000;
+}
+
+.reel-fb-sdk-host :deep(.fb-video),
+.reel-fb-sdk-host :deep(.fb-video > span),
+.reel-fb-sdk-host :deep(.fb-video iframe) {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
 }
 
 .reel-facebook-iframe {
