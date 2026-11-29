@@ -42,10 +42,10 @@
           <div class="reel-phone-frame">
             <!-- Video Player Embed Area -->
             <div class="reel-embed-wrapper">
-              <!-- Active/Loaded Reel Iframe -->
+              <!-- Active/Loaded Reel Iframe with autoplay -->
               <iframe 
-                v-if="playedReels.has(idx) || activeIndex === idx"
-                :src="getEmbedUrl(reel)"
+                v-if="Math.abs(activeIndex - idx) <= 1"
+                :src="getEmbedUrl(reel, activeIndex === idx)"
                 class="reel-facebook-iframe"
                 frameborder="0"
                 allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
@@ -54,29 +54,17 @@
                 :title="reel.title"
               ></iframe>
 
-              <!-- High-Res Cover Poster & One-Click Instant Play Overlay -->
-              <div 
-                v-if="!playedReels.has(idx)" 
-                class="reel-cover-poster-wrap"
-                @click="playReelNow(idx)"
-              >
+              <!-- Fallback Loading/Placeholder when far away in feed -->
+              <div v-else class="reel-lazy-placeholder">
                 <img 
+                  v-if="reel.poster"
                   :src="reel.poster" 
                   :alt="reel.title" 
-                  class="reel-cover-poster-img"
+                  class="reel-lazy-poster-img"
                   loading="lazy" 
                 />
-                <div class="poster-overlay-gradient"></div>
-
-                <!-- Big Center Play Button -->
-                <div class="poster-play-glow-btn">
-                  <Play :size="38" class="play-glow-ico" />
-                </div>
-
-                <div class="poster-bottom-badge">
-                  <span class="tap-hint-text">
-                    {{ lang === 'km' ? 'ចុចទីនេះដើម្បីទស្សនាវីដេអូ' : 'Tap to Play Reel' }}
-                  </span>
+                <div class="reel-lazy-loader">
+                  <Play :size="36" class="lazy-play-ico" />
                 </div>
               </div>
             </div>
@@ -207,25 +195,21 @@ const props = defineProps({
 const emit = defineEmits(['close', 'change']);
 
 const activeIndex = ref(0);
-const playedReels = ref(new Set());
 const feedContainerRef = ref(null);
 const overlayRef = ref(null);
 const showHint = ref(true);
 let scrollTimeout = null;
 
-// Convert Reel object into direct Facebook Embed Plugin URL
-const getEmbedUrl = (reel) => {
+// Convert Reel object into direct Facebook Embed Plugin URL with autoplay
+const getEmbedUrl = (reel, shouldAutoplay = true) => {
   if (!reel) return '';
+  const autoplayParam = shouldAutoplay ? 'autoplay=1&mute=0' : 'autoplay=0';
   if (reel.embedUrl) {
-    return `${reel.embedUrl}&autoplay=1`;
+    return `${reel.embedUrl}&${autoplayParam}`;
   }
   const targetUrl = reel.facebookUrl || reel.url;
   const encoded = encodeURIComponent(targetUrl);
-  return `https://www.facebook.com/plugins/video.php?href=${encoded}&show_text=0&autoplay=1&mute=0&width=360`;
-};
-
-const playReelNow = (idx) => {
-  playedReels.value.add(idx);
+  return `https://www.facebook.com/plugins/video.php?href=${encoded}&show_text=0&${autoplayParam}&width=360`;
 };
 
 const closeModal = () => {
@@ -235,7 +219,6 @@ const closeModal = () => {
 const goToReel = (index) => {
   if (index < 0 || index >= props.reels.length) return;
   activeIndex.value = index;
-  playedReels.value.add(index);
   const targetCard = document.getElementById(`tiktok-card-${index}`);
   if (targetCard) {
     targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -252,7 +235,6 @@ const handleScroll = () => {
     const newIdx = Math.round(scrollTop / viewportHeight);
     if (newIdx >= 0 && newIdx < props.reels.length && newIdx !== activeIndex.value) {
       activeIndex.value = newIdx;
-      playedReels.value.add(newIdx);
       emit('change', newIdx);
     }
   }, 100);
@@ -292,7 +274,6 @@ const handleGlobalKeydown = (e) => {
 watch(() => props.isOpen, (newVal) => {
   if (newVal) {
     activeIndex.value = props.initialIndex || 0;
-    playedReels.value.add(activeIndex.value);
     document.body.style.overflow = 'hidden';
     nextTick(() => {
       if (overlayRef.value) {
@@ -316,7 +297,6 @@ watch(() => props.isOpen, (newVal) => {
 watch(() => props.initialIndex, (newIdx) => {
   if (props.isOpen) {
     activeIndex.value = newIdx;
-    playedReels.value.add(newIdx);
     nextTick(() => {
       const targetCard = document.getElementById(`tiktok-card-${newIdx}`);
       if (targetCard) {
@@ -511,97 +491,39 @@ onUnmounted(() => {
   background: #000000;
 }
 
-/* Cover Poster & Instant Play Overlay */
-.reel-cover-poster-wrap {
+/* Fallback Lazy Placeholder */
+.reel-lazy-placeholder {
   position: absolute;
   inset: 0;
-  z-index: 10;
-  cursor: pointer;
-  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: #000000;
 }
 
-.reel-cover-poster-img {
+.reel-lazy-poster-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  opacity: 0.6;
 }
 
-.reel-cover-poster-wrap:hover .reel-cover-poster-img {
-  transform: scale(1.03);
-}
-
-.poster-overlay-gradient {
+.reel-lazy-loader {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg, 
-    rgba(0, 0, 0, 0.4) 0%, 
-    rgba(0, 0, 0, 0.1) 40%, 
-    rgba(0, 0, 0, 0.75) 85%, 
-    rgba(0, 0, 0, 0.95) 100%
-  );
-}
-
-.poster-play-glow-btn {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 74px;
-  height: 74px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #1877f2 0%, #0d65d9 100%);
-  border: 3px solid rgba(255, 255, 255, 0.9);
+  background: rgba(24, 119, 242, 0.85);
   display: flex;
   align-items: center;
   justify-content: center;
   color: #ffffff;
-  box-shadow: 0 0 35px rgba(24, 119, 242, 0.8), 0 8px 25px rgba(0, 0, 0, 0.5);
-  transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
-  animation: glowPulse 2s infinite;
 }
 
-.reel-cover-poster-wrap:hover .poster-play-glow-btn {
-  transform: translate(-50%, -50%) scale(1.15);
-  box-shadow: 0 0 50px rgba(24, 119, 242, 1), 0 12px 30px rgba(0, 0, 0, 0.7);
-}
-
-.play-glow-ico {
+.lazy-play-ico {
   fill: #ffffff;
   stroke: none;
-  margin-left: 4px;
-}
-
-@keyframes glowPulse {
-  0%, 100% {
-    box-shadow: 0 0 25px rgba(24, 119, 242, 0.6);
-  }
-  50% {
-    box-shadow: 0 0 45px rgba(24, 119, 242, 0.95);
-  }
-}
-
-.poster-bottom-badge {
-  position: absolute;
-  bottom: 125px;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 6px 14px;
-  background: rgba(0, 0, 0, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 999px;
-  backdrop-filter: blur(6px);
-  pointer-events: none;
-}
-
-.tap-hint-text {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: #ffffff;
-  font-family: var(--font-khmer-title);
-  letter-spacing: 0.3px;
+  margin-left: 2px;
 }
 
 /* Right Sidebar Overlay */
