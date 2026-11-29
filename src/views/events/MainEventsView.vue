@@ -384,11 +384,11 @@ const eventsList = computed(() => [
     facebookLinks: [
       { title: lang.value === 'km' ? 'វីដេអូពិធីកាត់ផ្កាស្លា (Reel)' : 'Phka Sla Ceremony (Reel)', url: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr' },
       { title: lang.value === 'km' ? 'ពិធីមង្គលការ (វីដេអូពេញ)' : 'Grand Wedding (Full Video)', url: 'https://www.facebook.com/share/v/19wCUns8yi/' },
-      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 1' : 'Wedding Reel 1', url: 'https://www.facebook.com/share/r/1D3rhC4X6a/' },
-      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 2' : 'Wedding Reel 2', url: 'https://www.facebook.com/share/r/1KtHgUr2pZ/' },
-      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 3' : 'Wedding Reel 3', url: 'https://www.facebook.com/share/r/1EGUY3EE9U/' },
-      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 4' : 'Wedding Reel 4', url: 'https://www.facebook.com/share/r/1EHkE5NWWp/' },
-      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 5' : 'Wedding Reel 5', url: 'https://www.facebook.com/share/r/1A1g3CBt6L/' }
+      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី១ (Reel)' : 'Hair-Styling Part 1 (Reel)', url: 'https://www.facebook.com/share/r/1D3rhC4X6a/' },
+      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី២ (Reel)' : 'Hair-Styling Part 2 (Reel)', url: 'https://www.facebook.com/share/r/1KtHgUr2pZ/' },
+      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៣ (Reel)' : 'Hair-Styling Part 3 (Reel)', url: 'https://www.facebook.com/share/r/1EGUY3EE9U/' },
+      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៤ (Reel)' : 'Hair-Styling Part 4 (Reel)', url: 'https://www.facebook.com/share/r/1EHkE5NWWp/' },
+      { title: lang.value === 'km' ? 'ការចូលរួមរបស់ស្ថាបនិកកោះស្លាកែត ស្ទូឌីយោ' : 'Founder of Koh Slaket Studio Attendance', url: 'https://www.facebook.com/share/r/1A1g3CBt6L/' }
     ],
     videoIframeUrl: 'https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1'
   },
@@ -419,11 +419,11 @@ const eventsList = computed(() => [
     facebookLinks: [
       { title: lang.value === 'km' ? 'វីដេអូពិធីកាត់ផ្កាស្លា (Reel)' : 'Phka Sla Ceremony (Reel)', url: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr' },
       { title: lang.value === 'km' ? 'ពិធីមង្គលការ (វីដេអូពេញ)' : 'Grand Wedding (Full Video)', url: 'https://www.facebook.com/share/v/19wCUns8yi/' },
-      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 1' : 'Wedding Reel 1', url: 'https://www.facebook.com/share/r/1D3rhC4X6a/' },
-      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 2' : 'Wedding Reel 2', url: 'https://www.facebook.com/share/r/1KtHgUr2pZ/' },
-      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 3' : 'Wedding Reel 3', url: 'https://www.facebook.com/share/r/1EGUY3EE9U/' },
-      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 4' : 'Wedding Reel 4', url: 'https://www.facebook.com/share/r/1EHkE5NWWp/' },
-      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 5' : 'Wedding Reel 5', url: 'https://www.facebook.com/share/r/1A1g3CBt6L/' }
+      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី១ (Reel)' : 'Hair-Styling Part 1 (Reel)', url: 'https://www.facebook.com/share/r/1D3rhC4X6a/' },
+      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី២ (Reel)' : 'Hair-Styling Part 2 (Reel)', url: 'https://www.facebook.com/share/r/1KtHgUr2pZ/' },
+      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៣ (Reel)' : 'Hair-Styling Part 3 (Reel)', url: 'https://www.facebook.com/share/r/1EGUY3EE9U/' },
+      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៤ (Reel)' : 'Hair-Styling Part 4 (Reel)', url: 'https://www.facebook.com/share/r/1EHkE5NWWp/' },
+      { title: lang.value === 'km' ? 'ការចូលរួមរបស់ស្ថាបនិកកោះស្លាកែត ស្ទូឌីយោ' : 'Founder of Koh Slaket Studio Attendance', url: 'https://www.facebook.com/share/r/1A1g3CBt6L/' }
     ],
     videoIframeUrl: 'https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1'
   },
@@ -454,11 +454,11 @@ const eventsList = computed(() => [
     facebookLinks: [
       { title: lang.value === 'km' ? 'វីដេអូពិធីកាត់ផ្កាស្លា (Reel)' : 'Phka Sla Ceremony (Reel)', url: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr' },
       { title: lang.value === 'km' ? 'ពិធីមង្គលការ (វីដេអូពេញ)' : 'Grand Wedding (Full Video)', url: 'https://www.facebook.com/share/v/19wCUns8yi/' },
-      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 1' : 'Wedding Reel 1', url: 'https://www.facebook.com/share/r/1D3rhC4X6a/' },
-      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 2' : 'Wedding Reel 2', url: 'https://www.facebook.com/share/r/1KtHgUr2pZ/' },
-      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 3' : 'Wedding Reel 3', url: 'https://www.facebook.com/share/r/1EGUY3EE9U/' },
-      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 4' : 'Wedding Reel 4', url: 'https://www.facebook.com/share/r/1EHkE5NWWp/' },
-      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 5' : 'Wedding Reel 5', url: 'https://www.facebook.com/share/r/1A1g3CBt6L/' }
+      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី១ (Reel)' : 'Hair-Styling Part 1 (Reel)', url: 'https://www.facebook.com/share/r/1D3rhC4X6a/' },
+      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី២ (Reel)' : 'Hair-Styling Part 2 (Reel)', url: 'https://www.facebook.com/share/r/1KtHgUr2pZ/' },
+      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៣ (Reel)' : 'Hair-Styling Part 3 (Reel)', url: 'https://www.facebook.com/share/r/1EGUY3EE9U/' },
+      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៤ (Reel)' : 'Hair-Styling Part 4 (Reel)', url: 'https://www.facebook.com/share/r/1EHkE5NWWp/' },
+      { title: lang.value === 'km' ? 'ការចូលរួមរបស់ស្ថាបនិកកោះស្លាកែត ស្ទូឌីយោ' : 'Founder of Koh Slaket Studio Attendance', url: 'https://www.facebook.com/share/r/1A1g3CBt6L/' }
     ],
     videoIframeUrl: 'https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1'
   },
@@ -488,11 +488,11 @@ const eventsList = computed(() => [
     facebookLinks: [
       { title: lang.value === 'km' ? 'វីដេអូពិធីកាត់ផ្កាស្លា (Reel)' : 'Phka Sla Ceremony (Reel)', url: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr' },
       { title: lang.value === 'km' ? 'ពិធីមង្គលការ (វីដេអូពេញ)' : 'Grand Wedding (Full Video)', url: 'https://www.facebook.com/share/v/19wCUns8yi/' },
-      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 1' : 'Wedding Reel 1', url: 'https://www.facebook.com/share/r/1D3rhC4X6a/' },
-      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 2' : 'Wedding Reel 2', url: 'https://www.facebook.com/share/r/1KtHgUr2pZ/' },
-      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 3' : 'Wedding Reel 3', url: 'https://www.facebook.com/share/r/1EGUY3EE9U/' },
-      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 4' : 'Wedding Reel 4', url: 'https://www.facebook.com/share/r/1EHkE5NWWp/' },
-      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 5' : 'Wedding Reel 5', url: 'https://www.facebook.com/share/r/1A1g3CBt6L/' }
+      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី១ (Reel)' : 'Hair-Styling Part 1 (Reel)', url: 'https://www.facebook.com/share/r/1D3rhC4X6a/' },
+      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី២ (Reel)' : 'Hair-Styling Part 2 (Reel)', url: 'https://www.facebook.com/share/r/1KtHgUr2pZ/' },
+      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៣ (Reel)' : 'Hair-Styling Part 3 (Reel)', url: 'https://www.facebook.com/share/r/1EGUY3EE9U/' },
+      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៤ (Reel)' : 'Hair-Styling Part 4 (Reel)', url: 'https://www.facebook.com/share/r/1EHkE5NWWp/' },
+      { title: lang.value === 'km' ? 'ការចូលរួមរបស់ស្ថាបនិកកោះស្លាកែត ស្ទូឌីយោ' : 'Founder of Koh Slaket Studio Attendance', url: 'https://www.facebook.com/share/r/1A1g3CBt6L/' }
     ],
     videoIframeUrl: 'https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1'
   },
@@ -521,11 +521,11 @@ const eventsList = computed(() => [
     facebookUrl: 'https://www.facebook.com/share/v/19wCUns8yi/',
     facebookLinks: [
       { title: lang.value === 'km' ? 'ពិធីមង្គលការ (វីដេអូពេញ)' : 'Grand Wedding (Full Video)', url: 'https://www.facebook.com/share/v/19wCUns8yi/' },
-      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 1' : 'Wedding Reel 1', url: 'https://www.facebook.com/share/r/1D3rhC4X6a/' },
-      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 2' : 'Wedding Reel 2', url: 'https://www.facebook.com/share/r/1KtHgUr2pZ/' },
-      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 3' : 'Wedding Reel 3', url: 'https://www.facebook.com/share/r/1EGUY3EE9U/' },
-      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 4' : 'Wedding Reel 4', url: 'https://www.facebook.com/share/r/1EHkE5NWWp/' },
-      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 5' : 'Wedding Reel 5', url: 'https://www.facebook.com/share/r/1A1g3CBt6L/' }
+      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី១ (Reel)' : 'Hair-Styling Part 1 (Reel)', url: 'https://www.facebook.com/share/r/1D3rhC4X6a/' },
+      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី២ (Reel)' : 'Hair-Styling Part 2 (Reel)', url: 'https://www.facebook.com/share/r/1KtHgUr2pZ/' },
+      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៣ (Reel)' : 'Hair-Styling Part 3 (Reel)', url: 'https://www.facebook.com/share/r/1EGUY3EE9U/' },
+      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៤ (Reel)' : 'Hair-Styling Part 4 (Reel)', url: 'https://www.facebook.com/share/r/1EHkE5NWWp/' },
+      { title: lang.value === 'km' ? 'ការចូលរួមរបស់ស្ថាបនិកកោះស្លាកែត ស្ទូឌីយោ' : 'Founder of Koh Slaket Studio Attendance', url: 'https://www.facebook.com/share/r/1A1g3CBt6L/' }
     ],
     videoIframeUrl: 'https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1'
   },
@@ -554,11 +554,11 @@ const eventsList = computed(() => [
     facebookUrl: 'https://www.facebook.com/share/v/19wCUns8yi/',
     facebookLinks: [
       { title: lang.value === 'km' ? 'ពិធីមង្គលការ (វីដេអូពេញ)' : 'Grand Wedding (Full Video)', url: 'https://www.facebook.com/share/v/19wCUns8yi/' },
-      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 1' : 'Wedding Reel 1', url: 'https://www.facebook.com/share/r/1D3rhC4X6a/' },
-      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 2' : 'Wedding Reel 2', url: 'https://www.facebook.com/share/r/1KtHgUr2pZ/' },
-      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 3' : 'Wedding Reel 3', url: 'https://www.facebook.com/share/r/1EGUY3EE9U/' },
-      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 4' : 'Wedding Reel 4', url: 'https://www.facebook.com/share/r/1EHkE5NWWp/' },
-      { title: lang.value === 'km' ? 'វីដេអូខ្លី Reel 5' : 'Wedding Reel 5', url: 'https://www.facebook.com/share/r/1A1g3CBt6L/' }
+      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី១ (Reel)' : 'Hair-Styling Part 1 (Reel)', url: 'https://www.facebook.com/share/r/1D3rhC4X6a/' },
+      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី២ (Reel)' : 'Hair-Styling Part 2 (Reel)', url: 'https://www.facebook.com/share/r/1KtHgUr2pZ/' },
+      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៣ (Reel)' : 'Hair-Styling Part 3 (Reel)', url: 'https://www.facebook.com/share/r/1EGUY3EE9U/' },
+      { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៤ (Reel)' : 'Hair-Styling Part 4 (Reel)', url: 'https://www.facebook.com/share/r/1EHkE5NWWp/' },
+      { title: lang.value === 'km' ? 'ការចូលរួមរបស់ស្ថាបនិកកោះស្លាកែត ស្ទូឌីយោ' : 'Founder of Koh Slaket Studio Attendance', url: 'https://www.facebook.com/share/r/1A1g3CBt6L/' }
     ],
     videoIframeUrl: 'https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1'
   },
@@ -1508,84 +1508,89 @@ const closeGalleryModal = () => {
 /* Facebook Multiple Reels Section */
 .fb-links-container {
   max-width: 860px;
-  margin: 0 auto 16px;
-  padding: 12px 16px;
-  background: #f0f7ff;
-  border: 1px solid #c7e0ff;
-  border-radius: 10px;
+  margin: 0 auto 18px;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #f8fbff 0%, #eef5ff 100%);
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.05);
 }
 
 .fb-links-header {
   display: flex;
   align-items: center;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e0edff;
 }
 
 .fb-links-title {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.82rem;
+  gap: 7px;
+  font-size: 0.86rem;
   font-weight: 700;
-  color: #0b57d0;
+  color: #1d4ed8;
   font-family: var(--font-khmer-title);
 }
 
 .fb-reels-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 10px;
 }
 
 .fb-reel-pill {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 7px 12px;
+  padding: 9px 13px;
   background: #ffffff;
-  border: 1px solid #d0e2ff;
-  border-radius: 8px;
+  border: 1px solid #cfe2ff;
+  border-radius: 9px;
   text-decoration: none;
   color: #1e3a8a;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 600;
   font-family: var(--font-khmer-title);
-  transition: all 0.2s ease;
+  transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
 .fb-reel-pill:hover {
-  background: #1877f2;
+  background: linear-gradient(135deg, #1877f2 0%, #0d65d9 100%);
   border-color: #1877f2;
   color: #ffffff;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(24, 119, 242, 0.25);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(24, 119, 242, 0.28);
 }
 
 .fb-reel-pill:hover .reel-dot {
   background: #ffffff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
 }
 
 .fb-reel-pill:hover .reel-ico {
   color: #ffffff;
+  transform: translateX(1px);
 }
 
 .reel-pill-left {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .reel-dot {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: #1877f2;
+  background: #2563eb;
   flex-shrink: 0;
-  transition: background 0.2s;
+  transition: all 0.2s;
 }
 
 .reel-title {
@@ -1595,9 +1600,9 @@ const closeGalleryModal = () => {
 }
 
 .reel-ico {
-  color: #94a3b8;
+  color: #64748b;
   flex-shrink: 0;
-  transition: color 0.2s;
+  transition: all 0.2s;
 }
 
 /* Responsive */
