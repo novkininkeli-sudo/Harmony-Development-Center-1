@@ -381,13 +381,20 @@ const eventsList = computed(() => [
     videoUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
     youtubeUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
     facebookUrl: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr',
-    facebookLinks: [
-      { title: lang.value === 'km' ? 'វីដេអូពិធីកាត់ផ្កាស្លា (Reel)' : 'Phka Sla Ceremony (Reel)', url: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr' },
+        facebookLinks: [
       { title: lang.value === 'km' ? 'ពិធីមង្គលការ (វីដេអូពេញ)' : 'Grand Wedding (Full Video)', url: 'https://www.facebook.com/share/v/19wCUns8yi/' },
+      { title: lang.value === 'km' ? 'ពិធីប្រុងពាលី (Reel)' : 'Kroung Pealy Ceremony (Reel)', url: 'https://www.facebook.com/share/r/1CgoSFeCwe/' },
+      { title: lang.value === 'km' ? 'ពិធីសូត្រមន្ត (វីដេអូ)' : 'Buddhist Blessing Ceremony (Video)', url: 'https://www.facebook.com/share/v/1JsRCdj6Ao/' },
+      { title: lang.value === 'km' ? 'ពិធីបើករបងមាស (Reel)' : 'Golden Gate Opening (Reel)', url: 'https://www.facebook.com/share/r/1F9um9uwif/' },
+      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ១ (Reel)' : 'Phka Sla Ceremony Part 1 (Reel)', url: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr' },
+      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ២ (Reel)' : 'Phka Sla Ceremony Part 2 (Reel)', url: 'https://www.facebook.com/share/r/1MsnK4xt6D/' },
+      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ៣ (Reel)' : 'Phka Sla Ceremony Part 3 (Reel)', url: 'https://www.facebook.com/share/r/1HZAs237oL/' },
       { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី១ (Reel)' : 'Hair-Styling Part 1 (Reel)', url: 'https://www.facebook.com/share/r/1D3rhC4X6a/' },
       { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី២ (Reel)' : 'Hair-Styling Part 2 (Reel)', url: 'https://www.facebook.com/share/r/1KtHgUr2pZ/' },
       { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៣ (Reel)' : 'Hair-Styling Part 3 (Reel)', url: 'https://www.facebook.com/share/r/1EGUY3EE9U/' },
       { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៤ (Reel)' : 'Hair-Styling Part 4 (Reel)', url: 'https://www.facebook.com/share/r/1EHkE5NWWp/' },
+      { title: lang.value === 'km' ? 'អាហារប៊ូហ្វេទទួលភ្ញៀវពេលព្រឹក (Reel)' : 'Morning Welcome Buffet (Reel)', url: 'https://www.facebook.com/share/r/1A5sXdTB3t/' },
+      { title: lang.value === 'km' ? 'រូបថតអនុស្សាវរិយ៍ (Reel)' : 'Memorial Photo Keepsake (Reel)', url: 'https://www.facebook.com/share/r/1ECb3q1gvU/' },
       { title: lang.value === 'km' ? 'ការចូលរួមរបស់ស្ថាបនិកកោះស្លាកែត ស្ទូឌីយោ' : 'Founder of Koh Slaket Studio Attendance', url: 'https://www.facebook.com/share/r/1A1g3CBt6L/' }
     ],
     videoIframeUrl: 'https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1'
@@ -416,13 +423,20 @@ const eventsList = computed(() => [
     videoUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
     youtubeUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
     facebookUrl: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr',
-    facebookLinks: [
-      { title: lang.value === 'km' ? 'វីដេអូពិធីកាត់ផ្កាស្លា (Reel)' : 'Phka Sla Ceremony (Reel)', url: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr' },
+        facebookLinks: [
       { title: lang.value === 'km' ? 'ពិធីមង្គលការ (វីដេអូពេញ)' : 'Grand Wedding (Full Video)', url: 'https://www.facebook.com/share/v/19wCUns8yi/' },
+      { title: lang.value === 'km' ? 'ពិធីប្រុងពាលី (Reel)' : 'Kroung Pealy Ceremony (Reel)', url: 'https://www.facebook.com/share/r/1CgoSFeCwe/' },
+      { title: lang.value === 'km' ? 'ពិធីសូត្រមន្ត (វីដេអូ)' : 'Buddhist Blessing Ceremony (Video)', url: 'https://www.facebook.com/share/v/1JsRCdj6Ao/' },
+      { title: lang.value === 'km' ? 'ពិធីបើករបងមាស (Reel)' : 'Golden Gate Opening (Reel)', url: 'https://www.facebook.com/share/r/1F9um9uwif/' },
+      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ១ (Reel)' : 'Phka Sla Ceremony Part 1 (Reel)', url: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr' },
+      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ២ (Reel)' : 'Phka Sla Ceremony Part 2 (Reel)', url: 'https://www.facebook.com/share/r/1MsnK4xt6D/' },
+      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ៣ (Reel)' : 'Phka Sla Ceremony Part 3 (Reel)', url: 'https://www.facebook.com/share/r/1HZAs237oL/' },
       { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី១ (Reel)' : 'Hair-Styling Part 1 (Reel)', url: 'https://www.facebook.com/share/r/1D3rhC4X6a/' },
       { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី២ (Reel)' : 'Hair-Styling Part 2 (Reel)', url: 'https://www.facebook.com/share/r/1KtHgUr2pZ/' },
       { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៣ (Reel)' : 'Hair-Styling Part 3 (Reel)', url: 'https://www.facebook.com/share/r/1EGUY3EE9U/' },
       { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៤ (Reel)' : 'Hair-Styling Part 4 (Reel)', url: 'https://www.facebook.com/share/r/1EHkE5NWWp/' },
+      { title: lang.value === 'km' ? 'អាហារប៊ូហ្វេទទួលភ្ញៀវពេលព្រឹក (Reel)' : 'Morning Welcome Buffet (Reel)', url: 'https://www.facebook.com/share/r/1A5sXdTB3t/' },
+      { title: lang.value === 'km' ? 'រូបថតអនុស្សាវរិយ៍ (Reel)' : 'Memorial Photo Keepsake (Reel)', url: 'https://www.facebook.com/share/r/1ECb3q1gvU/' },
       { title: lang.value === 'km' ? 'ការចូលរួមរបស់ស្ថាបនិកកោះស្លាកែត ស្ទូឌីយោ' : 'Founder of Koh Slaket Studio Attendance', url: 'https://www.facebook.com/share/r/1A1g3CBt6L/' }
     ],
     videoIframeUrl: 'https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1'
@@ -451,13 +465,20 @@ const eventsList = computed(() => [
     videoUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
     youtubeUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
     facebookUrl: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr',
-    facebookLinks: [
-      { title: lang.value === 'km' ? 'វីដេអូពិធីកាត់ផ្កាស្លា (Reel)' : 'Phka Sla Ceremony (Reel)', url: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr' },
+        facebookLinks: [
       { title: lang.value === 'km' ? 'ពិធីមង្គលការ (វីដេអូពេញ)' : 'Grand Wedding (Full Video)', url: 'https://www.facebook.com/share/v/19wCUns8yi/' },
+      { title: lang.value === 'km' ? 'ពិធីប្រុងពាលី (Reel)' : 'Kroung Pealy Ceremony (Reel)', url: 'https://www.facebook.com/share/r/1CgoSFeCwe/' },
+      { title: lang.value === 'km' ? 'ពិធីសូត្រមន្ត (វីដេអូ)' : 'Buddhist Blessing Ceremony (Video)', url: 'https://www.facebook.com/share/v/1JsRCdj6Ao/' },
+      { title: lang.value === 'km' ? 'ពិធីបើករបងមាស (Reel)' : 'Golden Gate Opening (Reel)', url: 'https://www.facebook.com/share/r/1F9um9uwif/' },
+      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ១ (Reel)' : 'Phka Sla Ceremony Part 1 (Reel)', url: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr' },
+      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ២ (Reel)' : 'Phka Sla Ceremony Part 2 (Reel)', url: 'https://www.facebook.com/share/r/1MsnK4xt6D/' },
+      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ៣ (Reel)' : 'Phka Sla Ceremony Part 3 (Reel)', url: 'https://www.facebook.com/share/r/1HZAs237oL/' },
       { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី១ (Reel)' : 'Hair-Styling Part 1 (Reel)', url: 'https://www.facebook.com/share/r/1D3rhC4X6a/' },
       { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី២ (Reel)' : 'Hair-Styling Part 2 (Reel)', url: 'https://www.facebook.com/share/r/1KtHgUr2pZ/' },
       { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៣ (Reel)' : 'Hair-Styling Part 3 (Reel)', url: 'https://www.facebook.com/share/r/1EGUY3EE9U/' },
       { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៤ (Reel)' : 'Hair-Styling Part 4 (Reel)', url: 'https://www.facebook.com/share/r/1EHkE5NWWp/' },
+      { title: lang.value === 'km' ? 'អាហារប៊ូហ្វេទទួលភ្ញៀវពេលព្រឹក (Reel)' : 'Morning Welcome Buffet (Reel)', url: 'https://www.facebook.com/share/r/1A5sXdTB3t/' },
+      { title: lang.value === 'km' ? 'រូបថតអនុស្សាវរិយ៍ (Reel)' : 'Memorial Photo Keepsake (Reel)', url: 'https://www.facebook.com/share/r/1ECb3q1gvU/' },
       { title: lang.value === 'km' ? 'ការចូលរួមរបស់ស្ថាបនិកកោះស្លាកែត ស្ទូឌីយោ' : 'Founder of Koh Slaket Studio Attendance', url: 'https://www.facebook.com/share/r/1A1g3CBt6L/' }
     ],
     videoIframeUrl: 'https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1'
@@ -485,13 +506,20 @@ const eventsList = computed(() => [
     videoType: 'youtube',
     youtubeUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
     facebookUrl: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr',
-    facebookLinks: [
-      { title: lang.value === 'km' ? 'វីដេអូពិធីកាត់ផ្កាស្លា (Reel)' : 'Phka Sla Ceremony (Reel)', url: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr' },
+        facebookLinks: [
       { title: lang.value === 'km' ? 'ពិធីមង្គលការ (វីដេអូពេញ)' : 'Grand Wedding (Full Video)', url: 'https://www.facebook.com/share/v/19wCUns8yi/' },
+      { title: lang.value === 'km' ? 'ពិធីប្រុងពាលី (Reel)' : 'Kroung Pealy Ceremony (Reel)', url: 'https://www.facebook.com/share/r/1CgoSFeCwe/' },
+      { title: lang.value === 'km' ? 'ពិធីសូត្រមន្ត (វីដេអូ)' : 'Buddhist Blessing Ceremony (Video)', url: 'https://www.facebook.com/share/v/1JsRCdj6Ao/' },
+      { title: lang.value === 'km' ? 'ពិធីបើករបងមាស (Reel)' : 'Golden Gate Opening (Reel)', url: 'https://www.facebook.com/share/r/1F9um9uwif/' },
+      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ១ (Reel)' : 'Phka Sla Ceremony Part 1 (Reel)', url: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr' },
+      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ២ (Reel)' : 'Phka Sla Ceremony Part 2 (Reel)', url: 'https://www.facebook.com/share/r/1MsnK4xt6D/' },
+      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ៣ (Reel)' : 'Phka Sla Ceremony Part 3 (Reel)', url: 'https://www.facebook.com/share/r/1HZAs237oL/' },
       { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី១ (Reel)' : 'Hair-Styling Part 1 (Reel)', url: 'https://www.facebook.com/share/r/1D3rhC4X6a/' },
       { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី២ (Reel)' : 'Hair-Styling Part 2 (Reel)', url: 'https://www.facebook.com/share/r/1KtHgUr2pZ/' },
       { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៣ (Reel)' : 'Hair-Styling Part 3 (Reel)', url: 'https://www.facebook.com/share/r/1EGUY3EE9U/' },
       { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៤ (Reel)' : 'Hair-Styling Part 4 (Reel)', url: 'https://www.facebook.com/share/r/1EHkE5NWWp/' },
+      { title: lang.value === 'km' ? 'អាហារប៊ូហ្វេទទួលភ្ញៀវពេលព្រឹក (Reel)' : 'Morning Welcome Buffet (Reel)', url: 'https://www.facebook.com/share/r/1A5sXdTB3t/' },
+      { title: lang.value === 'km' ? 'រូបថតអនុស្សាវរិយ៍ (Reel)' : 'Memorial Photo Keepsake (Reel)', url: 'https://www.facebook.com/share/r/1ECb3q1gvU/' },
       { title: lang.value === 'km' ? 'ការចូលរួមរបស់ស្ថាបនិកកោះស្លាកែត ស្ទូឌីយោ' : 'Founder of Koh Slaket Studio Attendance', url: 'https://www.facebook.com/share/r/1A1g3CBt6L/' }
     ],
     videoIframeUrl: 'https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1'
@@ -519,12 +547,20 @@ const eventsList = computed(() => [
     videoType: 'youtube',
     youtubeUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
     facebookUrl: 'https://www.facebook.com/share/v/19wCUns8yi/',
-    facebookLinks: [
+        facebookLinks: [
       { title: lang.value === 'km' ? 'ពិធីមង្គលការ (វីដេអូពេញ)' : 'Grand Wedding (Full Video)', url: 'https://www.facebook.com/share/v/19wCUns8yi/' },
+      { title: lang.value === 'km' ? 'ពិធីប្រុងពាលី (Reel)' : 'Kroung Pealy Ceremony (Reel)', url: 'https://www.facebook.com/share/r/1CgoSFeCwe/' },
+      { title: lang.value === 'km' ? 'ពិធីសូត្រមន្ត (វីដេអូ)' : 'Buddhist Blessing Ceremony (Video)', url: 'https://www.facebook.com/share/v/1JsRCdj6Ao/' },
+      { title: lang.value === 'km' ? 'ពិធីបើករបងមាស (Reel)' : 'Golden Gate Opening (Reel)', url: 'https://www.facebook.com/share/r/1F9um9uwif/' },
+      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ១ (Reel)' : 'Phka Sla Ceremony Part 1 (Reel)', url: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr' },
+      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ២ (Reel)' : 'Phka Sla Ceremony Part 2 (Reel)', url: 'https://www.facebook.com/share/r/1MsnK4xt6D/' },
+      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ៣ (Reel)' : 'Phka Sla Ceremony Part 3 (Reel)', url: 'https://www.facebook.com/share/r/1HZAs237oL/' },
       { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី១ (Reel)' : 'Hair-Styling Part 1 (Reel)', url: 'https://www.facebook.com/share/r/1D3rhC4X6a/' },
       { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី២ (Reel)' : 'Hair-Styling Part 2 (Reel)', url: 'https://www.facebook.com/share/r/1KtHgUr2pZ/' },
       { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៣ (Reel)' : 'Hair-Styling Part 3 (Reel)', url: 'https://www.facebook.com/share/r/1EGUY3EE9U/' },
       { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៤ (Reel)' : 'Hair-Styling Part 4 (Reel)', url: 'https://www.facebook.com/share/r/1EHkE5NWWp/' },
+      { title: lang.value === 'km' ? 'អាហារប៊ូហ្វេទទួលភ្ញៀវពេលព្រឹក (Reel)' : 'Morning Welcome Buffet (Reel)', url: 'https://www.facebook.com/share/r/1A5sXdTB3t/' },
+      { title: lang.value === 'km' ? 'រូបថតអនុស្សាវរិយ៍ (Reel)' : 'Memorial Photo Keepsake (Reel)', url: 'https://www.facebook.com/share/r/1ECb3q1gvU/' },
       { title: lang.value === 'km' ? 'ការចូលរួមរបស់ស្ថាបនិកកោះស្លាកែត ស្ទូឌីយោ' : 'Founder of Koh Slaket Studio Attendance', url: 'https://www.facebook.com/share/r/1A1g3CBt6L/' }
     ],
     videoIframeUrl: 'https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1'
@@ -552,12 +588,20 @@ const eventsList = computed(() => [
     videoType: 'youtube',
     youtubeUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
     facebookUrl: 'https://www.facebook.com/share/v/19wCUns8yi/',
-    facebookLinks: [
+        facebookLinks: [
       { title: lang.value === 'km' ? 'ពិធីមង្គលការ (វីដេអូពេញ)' : 'Grand Wedding (Full Video)', url: 'https://www.facebook.com/share/v/19wCUns8yi/' },
+      { title: lang.value === 'km' ? 'ពិធីប្រុងពាលី (Reel)' : 'Kroung Pealy Ceremony (Reel)', url: 'https://www.facebook.com/share/r/1CgoSFeCwe/' },
+      { title: lang.value === 'km' ? 'ពិធីសូត្រមន្ត (វីដេអូ)' : 'Buddhist Blessing Ceremony (Video)', url: 'https://www.facebook.com/share/v/1JsRCdj6Ao/' },
+      { title: lang.value === 'km' ? 'ពិធីបើករបងមាស (Reel)' : 'Golden Gate Opening (Reel)', url: 'https://www.facebook.com/share/r/1F9um9uwif/' },
+      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ១ (Reel)' : 'Phka Sla Ceremony Part 1 (Reel)', url: 'https://www.facebook.com/share/r/19cyeodshg/?mibextid=wwXIfr' },
+      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ២ (Reel)' : 'Phka Sla Ceremony Part 2 (Reel)', url: 'https://www.facebook.com/share/r/1MsnK4xt6D/' },
+      { title: lang.value === 'km' ? 'ពិធីកាត់ផ្កាស្លា វគ្គ៣ (Reel)' : 'Phka Sla Ceremony Part 3 (Reel)', url: 'https://www.facebook.com/share/r/1HZAs237oL/' },
       { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី១ (Reel)' : 'Hair-Styling Part 1 (Reel)', url: 'https://www.facebook.com/share/r/1D3rhC4X6a/' },
       { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី២ (Reel)' : 'Hair-Styling Part 2 (Reel)', url: 'https://www.facebook.com/share/r/1KtHgUr2pZ/' },
       { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៣ (Reel)' : 'Hair-Styling Part 3 (Reel)', url: 'https://www.facebook.com/share/r/1EGUY3EE9U/' },
       { title: lang.value === 'km' ? 'ពិធីសម្អាង ទី៤ (Reel)' : 'Hair-Styling Part 4 (Reel)', url: 'https://www.facebook.com/share/r/1EHkE5NWWp/' },
+      { title: lang.value === 'km' ? 'អាហារប៊ូហ្វេទទួលភ្ញៀវពេលព្រឹក (Reel)' : 'Morning Welcome Buffet (Reel)', url: 'https://www.facebook.com/share/r/1A5sXdTB3t/' },
+      { title: lang.value === 'km' ? 'រូបថតអនុស្សាវរិយ៍ (Reel)' : 'Memorial Photo Keepsake (Reel)', url: 'https://www.facebook.com/share/r/1ECb3q1gvU/' },
       { title: lang.value === 'km' ? 'ការចូលរួមរបស់ស្ថាបនិកកោះស្លាកែត ស្ទូឌីយោ' : 'Founder of Koh Slaket Studio Attendance', url: 'https://www.facebook.com/share/r/1A1g3CBt6L/' }
     ],
     videoIframeUrl: 'https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1'
