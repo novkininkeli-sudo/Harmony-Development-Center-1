@@ -786,7 +786,7 @@ onUnmounted(() => { if (tickerTimer) clearInterval(tickerTimer); document.body.s
 /* ── Dismiss welcome popup (shown once per session per event) ── */
 const showWelcomePopup = ref(false);
 const welcomeDismissed = ref(false);
-const POPUP_STORAGE_KEY = 'hdc_event_popup_seen_28nov2026_preahthong_v10';
+const POPUP_STORAGE_KEY = 'hdc_event_popup_seen_28nov2026_preahthong_v11';
 onMounted(() => {
   if (!sessionStorage.getItem(POPUP_STORAGE_KEY)) {
     setTimeout(() => { showWelcomePopup.value = true; }, 800);
@@ -3460,13 +3460,15 @@ p.impact-quote-khmer {
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
   margin-top: 2px;
   background: #2b060e;
-  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .esp-thumb-img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
+  height: auto;
+  max-height: 240px;
+  object-fit: contain;
   display: block;
   transition: transform 0.35s ease;
 }

@@ -1006,6 +1006,9 @@ onMounted(() => {
   document.addEventListener('keydown', handleKeydown);
 
   if (route.query.popup === 'preah-thong' || !sessionStorage.getItem(HERITAGE_POPUP_KEY)) {
+    if (route.query.popup === 'preah-thong') {
+      selectedCategory.value = 'preah-thong';
+    }
     setTimeout(() => {
       if (currentEventId.value === '28-nov-2026') {
         openHeritagePopup();
@@ -2438,17 +2441,19 @@ const closeReelsModal = () => {
 .heritage-popup-hero {
   position: relative;
   width: 100%;
-  height: 230px;
-  background: #1e293b;
+  height: 250px;
+  background: linear-gradient(135deg, #2b060e 0%, #430815 100%);
   flex-shrink: 0;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .heritage-popup-hero-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 30%;
+  object-fit: contain;
   display: block;
 }
 
