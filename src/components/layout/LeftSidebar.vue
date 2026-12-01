@@ -293,6 +293,12 @@
                 <router-link to="/facilities/wellness" class="acc-sub-link">
                   <span>{{ lang === 'km' ? 'មជ្ឈមណ្ឌលសុខុមាលភាព' : 'Wellness Facilities' }}</span>
                 </router-link>
+                <router-link to="/facilities/restaurant-cafe/lertek" class="acc-sub-link">
+                  <span>{{ lang === 'km' ? 'ភោជនីយដ្ឋាន លឺទឹក (LERTEK)' : 'LERTEK' }}</span>
+                </router-link>
+                <router-link to="/facilities/harmony-hall" class="acc-sub-link">
+                  <span>{{ lang === 'km' ? 'សាលសុខដុមរមនា (Harmony Hall)' : 'Harmony Hall' }}</span>
+                </router-link>
               </div>
             </transition>
           </div>

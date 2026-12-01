@@ -132,6 +132,23 @@
               <span class="venue-cta">{{ lang === 'km' ? 'ចូលមើលព័ត៌មានលម្អិត' : 'View Venue Details' }} &rarr;</span>
             </div>
           </router-link>
+
+          <!-- 8. LERTEK Restaurant -->
+          <router-link to="/facilities/restaurant-cafe/lertek" class="venue-card">
+            <div class="venue-img-wrap">
+              <img :src="lertekThumb" alt="LERTEK Restaurant" class="venue-img" />
+              <div class="venue-badge">8. LERTEK</div>
+            </div>
+            <div class="venue-body">
+              <h3>{{ lang === 'km' ? 'ភោជនីយដ្ឋាន លឺទឹក (LERTEK)' : 'LERTEK Restaurant' }}</h3>
+              <p>{{ lang === 'km' ? 'ទីកន្លែងដែលរសជាតិអាហារ ភាពកក់ក្តៅ និងមិត្តភាព ជួបគ្នាក្នុងភាពសុខដុមរមនា' : 'Signature waterside dining where fine cuisine, warmth, and friendship come together' }}</p>
+              <div class="card-menu-tag">
+                <BookOpen size="12" />
+                <span>{{ lang === 'km' ? 'បញ្ជីមុខម្ហូប LERTEK' : 'LERTEK Menu' }}</span>
+              </div>
+              <span class="venue-cta">{{ lang === 'km' ? 'ចូលមើលព័ត៌មានលម្អិត' : 'View Venue Details' }} &rarr;</span>
+            </div>
+          </router-link>
         </div>
 
         <!-- 4. Group Booking Action Box -->
@@ -168,6 +185,9 @@ import lotusThumb from '../../assets/images/restaurant-cafe/lotus-pond/slide-1.w
 import pouyLerThumb from '../../assets/images/restaurant-cafe/komping-pouy-ler/slide-1.webp';
 import pouyKromThumb from '../../assets/images/restaurant-cafe/komping-pouy-krom/slide-1.webp';
 import bokleakThumb from '../../assets/images/restaurant-cafe/tilean-bokleak/slide-1.webp';
+import { getNov23EventPhotos } from '../../assets/images/main events/index.js';
+
+const lertekThumb = getNov23EventPhotos()[0] || '';
 import ccMartThumb from '../../assets/images/restaurant-cafe/cc-mart/slide-1.webp';
 import malisroutThumbKm from '../../assets/images/restaurant-cafe/malisrout/RJ0001-RodoulJasmine-Poster-05.webp';
 import malisroutThumbEn from '../../assets/images/restaurant-cafe/malisrout/RJ0001-RodoulJasmine-Poster-06.webp';

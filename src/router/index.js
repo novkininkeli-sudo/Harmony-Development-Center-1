@@ -276,9 +276,20 @@ const routes = [
     component: () => import("../views/restaurant-cafe/MalisroutView.vue"),
   },
   {
+    path: "/facilities/restaurant-cafe/lertek",
+    alias: ["/facilities/lertek"],
+    name: "FacilityLertek",
+    component: () => import("../views/restaurant-cafe/LertekView.vue"),
+  },
+  {
     path: "/facilities/meeting-hall",
     name: "FacilityMeetingHall",
     component: () => import("../views/facilities/MeetingHallView.vue"),
+  },
+  {
+    path: "/facilities/harmony-hall",
+    name: "FacilityHarmonyHall",
+    component: () => import("../views/facilities/HarmonyHallView.vue"),
   },
   {
     path: "/facilities/recording-studios",
@@ -599,7 +610,9 @@ const routeTitles = {
   FacilityTileanBokleak: 'Tilean Bokleak Grounds | HDC',
   FacilityCCMart: 'C&C Mart | HDC',
   FacilityMalisrout: 'Malisrout ម្លិះរួត | HDC',
+  FacilityLertek: 'LERTEK | HDC',
   FacilityMeetingHall: 'Meeting Hall | HDC',
+  FacilityHarmonyHall: 'Harmony Hall | HDC',
   FacilityRecordingStudios: 'Recording Studios | HDC',
   Accommodation: 'Accommodation | HDC',
   AccommodationKhmerHouse: 'The Khmer House | HDC',

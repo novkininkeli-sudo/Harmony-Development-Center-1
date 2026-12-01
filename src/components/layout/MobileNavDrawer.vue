@@ -360,6 +360,12 @@
                     <router-link to="/facilities/wellness" class="acc-sub-link" @click="onNavClick">
                       <span>{{ lang === 'km' ? 'មជ្ឈមណ្ឌលសុខុមាលភាព' : 'Wellness Facilities' }}</span>
                     </router-link>
+                    <router-link to="/facilities/restaurant-cafe/lertek" class="acc-sub-link" @click="onNavClick">
+                      <span>{{ lang === 'km' ? 'ភោជនីយដ្ឋាន លឺទឹក (LERTEK)' : 'LERTEK' }}</span>
+                    </router-link>
+                    <router-link to="/facilities/harmony-hall" class="acc-sub-link" @click="onNavClick">
+                      <span>{{ lang === 'km' ? 'សាលសុខដុមរមនា (Harmony Hall)' : 'Harmony Hall' }}</span>
+                    </router-link>
                   </div>
                 </transition>
               </div>
@@ -1012,7 +1018,7 @@ const matchesSection = (section) => {
     pillars: 'pillars សសរស្ដម្ភ គូជីវិត priceless couples អាជីព great careers គ្រួសារ wonderful families',
     services: 'services revenue សេវាកម្ម សសរស្តម្ភសេវាកម្មសំខាន់ៗទាំង ៥ coaching counselling ប្រឹក្សា recruitment capacity building matchmaking ផ្គូផ្គង networking events បណ្តាញ',
     recognition: 'recognition ទទួលស្គាល់ national international កិច្ចសហការ ជាតិ អន្តរជាតិ collaboration',
-    facilities: 'facilities ហេដ្ឋារចនាសម្ព័ន្ធ កោះស្លាកែត koh slaket pool gym swimming restaurant សាលប្រជុំ meeting cafe ស្ទូឌីយោ shore lotus pond komping pouy bokleak cc mart malisrout ម្លិះរួត recording studio twin columns ផ្ទះឈើ wellness',
+    facilities: 'facilities ហេដ្ឋារចនាសម្ព័ន្ធ កោះស្លាកែត koh slaket pool gym swimming restaurant សាលប្រជុំ meeting harmony hall សាលសុខដុមរមនា lertek លឺទឹក cafe ស្ទូឌីយោ shore lotus pond komping pouy bokleak cc mart malisrout ម្លិះរួត recording studio twin columns ផ្ទះឈើ wellness',
     lotusPond: 'lotus pond ស្រះឈូក cc mart ម៉ាត c&c malisrout ម្លិះរួត restaurant ភោជនីយដ្ឋាន retail ការលក់រាយ លក់រាយ',
     retail: 'retail ការលក់រាយ លក់រាយ cc mart ម៉ាត c&c malisrout ម្លិះរួត store',
     lotusPondRetail: 'retail ការលក់រាយ លក់រាយ cc mart ម៉ាត c&c malisrout ម្លិះរួត',
