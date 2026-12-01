@@ -100,6 +100,32 @@
           <p class="section-sub-title" style="white-space: pre-line;">
             {{ activeEvent.desc }}
           </p>
+
+          <!-- Cultural Heritage Spotlight Card (Preah Thong Holding Neang Neak's Sbai) -->
+          <div v-if="activeEvent.heritageSpotlight" class="heritage-spotlight-banner" @click="openHeritagePopup">
+            <div class="heritage-banner-left">
+              <div class="heritage-thumb-box">
+                <img 
+                  :src="activeEvent.heritageSpotlight.image" 
+                  :alt="activeEvent.heritageSpotlight.title" 
+                  class="heritage-thumb-img" 
+                  loading="lazy" 
+                />
+              </div>
+              <div class="heritage-banner-info">
+                <span class="heritage-badge">
+                  <Sparkles size="12" />
+                  <span>{{ activeEvent.heritageSpotlight.badge }}</span>
+                </span>
+                <h3 class="heritage-banner-title">{{ activeEvent.heritageSpotlight.title }}</h3>
+                <p class="heritage-banner-excerpt">{{ activeEvent.heritageSpotlight.excerpt }}</p>
+              </div>
+            </div>
+            <button type="button" class="heritage-open-popup-btn" @click.stop="openHeritagePopup">
+              <BookOpen size="14" />
+              <span>{{ lang === 'km' ? 'អានអត្ថបទពេញ (Popup)' : 'Read Full Story (Popup)' }}</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -382,18 +408,78 @@
       :lang="lang"
       @close="closeReelsModal"
     />
+
+    <!-- Cultural Heritage Popup Event Modal (Preah Thong Holding Neang Neak's Sbai) -->
+    <Teleport to="body">
+      <Transition name="heritage-popup-fade">
+        <div 
+          v-if="isHeritagePopupOpen && activeEvent.heritageSpotlight" 
+          class="heritage-popup-overlay" 
+          @click.self="closeHeritagePopup"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div class="heritage-popup-modal">
+            <button type="button" class="heritage-popup-close" @click="closeHeritagePopup" :aria-label="lang === 'km' ? 'បិទ' : 'Close'">
+              <X size="18" />
+            </button>
+
+            <div class="heritage-popup-hero">
+              <img 
+                :src="activeEvent.heritageSpotlight.image" 
+                :alt="activeEvent.heritageSpotlight.title" 
+                class="heritage-popup-hero-img"
+              />
+              <div class="heritage-popup-hero-overlay"></div>
+              <div class="heritage-popup-hero-badges">
+                <span class="hp-date-badge">
+                  <Calendar size="12" />
+                  <span>{{ activeEvent.heritageSpotlight.dateLabel }}</span>
+                </span>
+                <span class="hp-tag-badge">
+                  <Sparkles size="12" />
+                  <span>{{ activeEvent.heritageSpotlight.badge }}</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="heritage-popup-body">
+              <h2 class="heritage-popup-title">{{ activeEvent.heritageSpotlight.title }}</h2>
+              <div class="heritage-popup-meta">
+                <span><MapPin size="13" /> {{ activeEvent.heritageSpotlight.location }}</span>
+              </div>
+              <div class="heritage-popup-divider"></div>
+              <div class="heritage-popup-text" style="white-space: pre-line;">
+                {{ activeEvent.heritageSpotlight.fullText }}
+              </div>
+            </div>
+
+            <div class="heritage-popup-footer">
+              <button type="button" class="hp-gallery-btn" @click="viewGateOpeningPhotos">
+                <Camera size="14" />
+                <span>{{ lang === 'km' ? 'ទស្សនារូបភាព «ព្រះថោងតោងស្បៃ»' : 'View Preah Thong Photos' }}</span>
+              </button>
+              <button type="button" class="hp-close-text-btn" @click="closeHeritagePopup">
+                {{ lang === 'km' ? 'បិទផ្ទាំងនេះ' : 'Close' }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </Transition>
+    </Teleport>
   </div>
 </template>
 
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
+import { useRoute } from 'vue-router';
 import { useLanguage } from '../../composables/useLanguage.js';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
 import TikTokReelsModal from '../../components/common/TikTokReelsModal.vue';
 import { getNov28ReelsList } from '../../data/nov28Reels.js';
-import { getNov28SoatMonPhotos, getNov28KroungPealyPhotos, getNov28GateOpeningPhotos, getNov28PhkaSlaPhotos, getNov28HairStylingPhotos, getNov28EventPhotos, getNov24EventPhotos, getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos, getNov23EventPhotos } from '../../assets/images/main events/index.js';
+import { getNov28PreahThongPhotos, getNov28SoatMonPhotos, getNov28KroungPealyPhotos, getNov28GateOpeningPhotos, getNov28PhkaSlaPhotos, getNov28HairStylingPhotos, getNov28EventPhotos, getNov24EventPhotos, getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos, getNov23EventPhotos } from '../../assets/images/main events/index.js';
 import { 
   Calendar, 
   MapPin, 
@@ -407,15 +493,19 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  Check
+  Check,
+  BookOpen,
+  X
 } from 'lucide-vue-next';
 
 const { t, lang } = useLanguage();
+const route = useRoute();
 
 // Current active event selection (defaults to Latest Event: 28-nov-2026)
 const currentEventId = ref('28-nov-2026');
 
 // Load photos from assets
+const nov28PreahThongRawUrls = getNov28PreahThongPhotos();
 const nov28SoatMonRawUrls = getNov28SoatMonPhotos();
 const nov28KroungPealyRawUrls = getNov28KroungPealyPhotos();
 const nov28GateOpeningRawUrls = getNov28GateOpeningPhotos();
@@ -427,6 +517,17 @@ const nov28RawUrls = getNov28EventPhotos();
 const allNov28Photos = computed(() => {
   const combined = [];
   let indexCounter = 0;
+
+  nov28PreahThongRawUrls.forEach((src) => {
+    combined.push({
+      id: indexCounter,
+      src,
+      category: 'preah-thong',
+      isDrone: false,
+      originalIndex: indexCounter++,
+      alt: `28 Nov 2026 Preah Thong Holding Neang Neak's Sbai Photo ${indexCounter}`
+    });
+  });
 
   nov28RawUrls.forEach((src) => {
     combined.push({
@@ -525,6 +626,7 @@ const eventsList = computed(() => [
     hasCategories: true,
     categories: [
       { id: 'all', label: lang.value === 'km' ? 'ទាំងអស់' : 'All' },
+      { id: 'preah-thong', label: lang.value === 'km' ? 'ព្រះថោងតោងស្បៃ' : 'Preah Thong' },
       { id: 'wedding', label: lang.value === 'km' ? 'មង្គលការ' : 'Wedding' },
       { id: 'soat-mon', label: lang.value === 'km' ? 'សូត្រមន្ត' : 'Soat Mon' },
       { id: 'kroung-pealy', label: lang.value === 'km' ? 'ប្រុងពាលី' : 'Kroung Pealy' },
@@ -537,6 +639,21 @@ const eventsList = computed(() => [
     videoUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
     youtubeUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
     facebookUrl: 'https://www.facebook.com/share/v/19wCUns8yi/',
+    heritageSpotlight: {
+      badge: lang.value === 'km' ? 'ព្រឹត្តិការណ៍វប្បធម៌ • «ព្រះថោងតោងស្បៃ»' : 'Cultural Heritage • “Preah Thong Holding Neang Neak’s Sbai”',
+      dateLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា ២០២៦' : '28 NOV 2026',
+      location: lang.value === 'km' ? 'កោះស្លាកែត ស្ទូឌីយោ និងរីសត' : 'Koh Slaket Studios & Resort',
+      image: '/images/events/preah-thong-28-nov-2026.webp',
+      title: lang.value === 'km'
+        ? 'គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា ចូលរួមថែរក្សា លើកតម្កើង និងអភិរក្សមរតកវប្បធម៌ខ្មែរ តាមរយៈប្រពៃណី «ព្រះថោងតោងស្បៃ»'
+        : 'KouPrenGPret Harmony Development Center Preserves and Promotes Khmer Cultural Heritage Through the Traditional Symbol of “Preah Thong Holding Neang Neak’s Sbai.”',
+      excerpt: lang.value === 'km'
+        ? 'នាថ្ងៃទី២៨ ខែវិច្ឆិកា ឆ្នាំ២០២៦ លោកស្រី ច័ន្ទ ដាវី បានចូលរួមអបអរសាទរក្នុងពិធីបើករបងរមាស និងរបងដំរី ក្រោមអធិបតីភាព ឯកឧត្តមកិត្តិសេដ្ឋាបណ្ឌិត ចម ប្រសិទ្ធ...'
+        : 'On November 28, 2026, Mrs. Chan Davy and the team celebrated the traditional Golden & Elephant Gate Opening ceremony...',
+      fullText: lang.value === 'km'
+        ? `នាថ្ងៃទី២៨ ខែវិច្ឆិកា ឆ្នាំ២០២៦ លោកស្រី ច័ន្ទ ដាវី សហស្ថាបនិក និងអគ្គនាយិកានៃ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា គូព្រេងព្រឹទ្ធ ព្រមទាំងក្រុមការងារ បានចូលរួមអបអរសាទរក្នុងពិធីបើករបងរមាស និងរបងដំរី នៃមង្គលការដ៏មហោឡារិក ក្រោមអធិបតីភាពដ៏ខ្ពង់ខ្ពស់របស់ ឯកឧត្តមកិត្តិសេដ្ឋាបណ្ឌិត ចម ប្រសិទ្ធ ឧត្តមប្រឹក្សាផ្ទាល់ព្រះមហាក្សត្រ នៃព្រះរាជាណាចក្រកម្ពុជា និងជា អ្នកតំណាងរាស្ត្រមណ្ឌលខេត្តកែប។\n\n«ព្រះថោងតោងស្បៃ» គឺជានិមិត្តរូបដ៏មានអត្ថន័យជ្រាលជ្រៅ ដែលផ្សារភ្ជាប់ទៅនឹងដំណាលរឿងព្រេងអំពីដើមកំណើតនគរខ្មែរ និងជាប្រពៃណីដ៏មានតម្លៃក្នុងពិធីអាពាហ៍ពិពាហ៍ខ្មែរ។\n\nតាមជំនឿ និងដំណាលរឿងព្រេងបុរាណ ព្រះថោងបានតោងស្បៃនាងនាគ ដើម្បីយាងទៅកាន់ឋានភុជង្គនាគ។ រូបភាពនេះបានក្លាយជានិមិត្តរូបនៃសេចក្តីស្រឡាញ់ ភាពស្មោះត្រង់ ការរួមរស់ជាធ្លុងមួយ និងចំណងអាពាហ៍ពិពាហ៍រវាងបុរស និងស្ត្រី។\n\nក្នុងស្មារតីនៃការអភិរក្សអត្តសញ្ញាណជាតិ និងការថែរក្សាមរតកវប្បធម៌ខ្មែរ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា ប្តេជ្ញាចូលរួមថែរក្សា លើកតម្កើង និងបន្តផ្សព្វផ្សាយប្រពៃណីដ៏ល្អផូរផង់នេះ ដល់កូនចៅជំនាន់ក្រោយ។\n\nយើងជឿជាក់ថា ការអភិវឌ្ឍគ្រួសារឱ្យមានសុខដុមរមនា មិនត្រឹមតែផ្អែកលើសេចក្តីស្រឡាញ់ និងការយោគយល់គ្នាប៉ុណ្ណោះទេ ប៉ុន្តែក៏ត្រូវផ្សារភ្ជាប់ជាមួយនឹងការគោរពតម្លៃប្រពៃណី វប្បធម៌ និងអត្តសញ្ញាណជាតិផងដែរ។\n\nថែរក្សាវប្បធម៌ខ្មែរ គឺថែរក្សាអត្តសញ្ញាណជាតិ។ បន្តប្រពៃណីខ្មែរ គឺបន្តមរតកពីបុព្វបុរសទៅកាន់អនាគត។`
+        : `On November 28, 2026, Mrs. Chan Davy, Co-Founder and President of KouPrenGPret Harmony Development Center, together with the working team, had the honor of attending and celebrating the traditional ceremony of opening the Golden and Elephant Gates as part of a grand Cambodian wedding celebration.\n\n“Preah Thong Holding Neang Neak’s Sbai” is a meaningful cultural symbol associated with the ancient Khmer origin legend and an important tradition in Cambodian wedding ceremonies.\n\nAccording to Khmer folklore, Preah Thong held onto Neang Neak’s sbai as he followed her to the underwater Naga Kingdom. This symbolic act represents love, loyalty, unity, mutual respect, and the sacred bond of marriage.\n\nWith a strong commitment to preserving national identity and cultural heritage, KouPrenGPret Harmony Development Center is dedicated to preserving, promoting, and passing down this beautiful Khmer tradition to future generations.\n\nWe believe that building harmonious couples and families is not only about love, understanding, and commitment, but also about respecting and embracing our cultural values, traditions, and national identity.\n\nPreserving Khmer Culture Means Preserving Our National Identity. Passing Down Our Traditions Means Connecting Our Ancestry with Future Generations.`
+    },
     facebookLinks: [
       { title: lang.value === 'km' ? 'ពិធីមង្គលការ (វីដេអូពេញ)' : 'Grand Wedding (Full Video)', url: 'https://www.facebook.com/share/v/19wCUns8yi/' },
       { title: lang.value === 'km' ? 'ពិធីប្រុងពាលី (Reel)' : 'Kroung Pealy Ceremony (Reel)', url: 'https://www.facebook.com/share/r/1CgoSFeCwe/' },
@@ -849,19 +966,58 @@ const handleOutsideClick = (e) => {
 };
 
 const handleKeydown = (e) => {
-  if (e.key === 'Escape' && isDropdownOpen.value) {
-    isDropdownOpen.value = false;
+  if (e.key === 'Escape') {
+    if (isHeritagePopupOpen.value) {
+      closeHeritagePopup();
+      return;
+    }
+    if (isDropdownOpen.value) {
+      isDropdownOpen.value = false;
+    }
+  }
+};
+
+// Cultural Heritage Popup Event State (28 Nov 2026 - Preah Thong Holding Neang Neak's Sbai)
+const isHeritagePopupOpen = ref(false);
+const HERITAGE_POPUP_KEY = 'hdc_mainevents_preahthong_popup_seen_v1';
+
+const openHeritagePopup = () => {
+  isHeritagePopupOpen.value = true;
+  document.body.style.overflow = 'hidden';
+};
+
+const closeHeritagePopup = () => {
+  isHeritagePopupOpen.value = false;
+  document.body.style.overflow = '';
+  sessionStorage.setItem(HERITAGE_POPUP_KEY, '1');
+};
+
+const viewGateOpeningPhotos = () => {
+  closeHeritagePopup();
+  selectedCategory.value = 'preah-thong';
+  const galleryEl = document.querySelector('.gallery-main-card');
+  if (galleryEl) {
+    galleryEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 };
 
 onMounted(() => {
   document.addEventListener('click', handleOutsideClick);
   document.addEventListener('keydown', handleKeydown);
+
+  if (route.query.popup === 'preah-thong' || !sessionStorage.getItem(HERITAGE_POPUP_KEY)) {
+    setTimeout(() => {
+      if (currentEventId.value === '28-nov-2026') {
+        openHeritagePopup();
+      }
+    }, 550);
+  }
 });
 
 onBeforeUnmount(() => {
   document.removeEventListener('click', handleOutsideClick);
   document.removeEventListener('keydown', handleKeydown);
+  document.body.style.overflow = '';
 });
 
 const droneCount = computed(() => activeEvent.value.photos.filter(p => p.isDrone).length);
@@ -2106,5 +2262,351 @@ const closeReelsModal = () => {
   max-width: 620px;
   margin: 0 auto;
   line-height: 1.7;
+}
+
+/* Cultural Heritage Spotlight Banner */
+.heritage-spotlight-banner {
+  margin-top: 20px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4b0d1b 0%, #81182f 65%, #9a1d39 100%);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  box-shadow: 0 8px 22px rgba(129, 24, 47, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.heritage-spotlight-banner:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(129, 24, 47, 0.26);
+}
+
+.heritage-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.heritage-thumb-box {
+  width: 82px;
+  height: 62px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1.5px solid rgba(243, 210, 122, 0.7);
+  flex-shrink: 0;
+}
+
+.heritage-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.heritage-banner-info {
+  min-width: 0;
+  text-align: left;
+}
+
+.heritage-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-khmer-title);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fde68a;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(253, 230, 138, 0.35);
+  margin-bottom: 5px;
+}
+
+.heritage-banner-title {
+  margin: 0 0 4px;
+  font-family: var(--font-khmer-title);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.38;
+}
+
+.heritage-banner-excerpt {
+  margin: 0;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.85);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.heritage-open-popup-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  background: linear-gradient(135deg, #d4af37 0%, #b68a24 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  font-family: var(--font-khmer-title);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.heritage-open-popup-btn:hover {
+  transform: scale(1.04);
+  opacity: 0.95;
+}
+
+@media (max-width: 768px) {
+  .heritage-spotlight-banner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .heritage-open-popup-btn {
+    justify-content: center;
+    width: 100%;
+  }
+}
+</style>
+
+<style>
+/* Unscoped styles for Teleported Cultural Heritage Popup Event Modal */
+.heritage-popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(10, 15, 28, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.heritage-popup-modal {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  max-height: 90dvh;
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(189, 147, 80, 0.55);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.heritage-popup-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.heritage-popup-close:hover {
+  background: #81182f;
+  transform: rotate(90deg);
+}
+
+.heritage-popup-hero {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  background: #1e293b;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.heritage-popup-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  display: block;
+}
+
+.heritage-popup-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(67, 8, 21, 0.78) 100%);
+}
+
+.heritage-popup-hero-badges {
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hp-date-badge,
+.hp-tag-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-family: var(--font-khmer-title, sans-serif);
+}
+
+.hp-date-badge {
+  background: rgba(255, 255, 255, 0.94);
+  color: #81182f;
+}
+
+.hp-tag-badge {
+  background: linear-gradient(135deg, #d4af37 0%, #b68a24 100%);
+  color: #ffffff;
+}
+
+.heritage-popup-body {
+  padding: 18px 22px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.heritage-popup-title {
+  margin: 0 0 8px;
+  font-family: var(--font-khmer-title, sans-serif);
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #81182f;
+  line-height: 1.48;
+}
+
+.heritage-popup-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: #64748b;
+  font-family: var(--font-khmer-title, sans-serif);
+}
+
+.heritage-popup-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.heritage-popup-divider {
+  height: 1px;
+  background: linear-gradient(90deg, #d4af37, #e2e8f0);
+  margin: 12px 0 14px;
+}
+
+.heritage-popup-text {
+  font-family: var(--font-khmer-body, sans-serif);
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: #334155;
+}
+
+.heritage-popup-footer {
+  padding: 12px 22px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hp-gallery-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  background: #002d5c;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-khmer-title, sans-serif);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.hp-gallery-btn:hover {
+  background: #004080;
+}
+
+.hp-close-text-btn {
+  padding: 9px 18px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+  border-radius: 8px;
+  font-family: var(--font-khmer-title, sans-serif);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hp-close-text-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.heritage-popup-fade-enter-active,
+.heritage-popup-fade-leave-active {
+  transition: opacity 0.25s ease;
+}
+
+.heritage-popup-fade-enter-from,
+.heritage-popup-fade-leave-to {
+  opacity: 0;
+}
+
+@media (max-width: 600px) {
+  .heritage-popup-hero {
+    height: 180px;
+  }
+  .heritage-popup-body {
+    padding: 14px 16px;
+  }
+  .heritage-popup-footer {
+    padding: 10px 16px;
+  }
+  .hp-gallery-btn,
+  .hp-close-text-btn {
+    flex: 1;
+    justify-content: center;
+  }
 }
 </style>
