@@ -38,32 +38,41 @@
           :menu-title="lang === 'km' ? 'បញ្ជីមុខម្ហូប និងភេសជ្ជៈប្រចាំភោជនីយដ្ឋាន លឺទឹក (LERTEK)' : 'LERTEK Official Signature Menu'"
         />
 
-        <!-- 5. Photo Gallery -->
+        <!-- 4. Photo Gallery (Full-Width Stack matching sibling Facilities) -->
         <section v-if="galleryImages.length" class="gallery-section">
           <div class="gallery-header">
             <h2>{{ lang === 'km' ? 'រូបភាពភោជនីយដ្ឋាន លឺទឹក (LERTEK)' : 'LERTEK Restaurant Gallery' }}</h2>
             <span class="photo-count">{{ galleryImages.length }} {{ lang === 'km' ? 'រូបភាព' : 'Photos' }}</span>
           </div>
 
-          <div class="gallery-grid">
-            <button
+          <div class="gallery-stack">
+            <div
               v-for="(imgUrl, idx) in galleryImages"
               :key="idx"
-              type="button"
-              class="gallery-thumb-btn"
-              @click="openModal(idx)"
-              :aria-label="`LERTEK photo ${idx + 1}`"
+              class="gallery-photo-card"
             >
-              <img
-                :src="imgUrl"
-                :alt="`LERTEK Restaurant - Photo ${idx + 1}`"
-                class="gallery-thumb-img"
-                loading="lazy"
-              />
-              <span class="thumb-hover-overlay">
-                <Maximize2 size="18" />
-              </span>
-            </button>
+              <div
+                class="photo-frame"
+                @click="openModal(idx)"
+                :title="lang === 'km' ? 'ចុចដើម្បីមើលរូបភាពធំ' : 'Click to view full image'"
+                role="button"
+                tabindex="0"
+                @keydown.enter="openModal(idx)"
+                @keydown.space.prevent="openModal(idx)"
+              >
+                <img
+                  :src="imgUrl"
+                  :alt="`LERTEK Restaurant - Photo ${idx + 1}`"
+                  class="gallery-photo-img"
+                  loading="lazy"
+                />
+
+                <div class="photo-hover-pill">
+                  <ZoomIn size="18" />
+                  <span>{{ lang === 'km' ? 'ពង្រីករូបភាពធំ' : 'View Full Image' }}</span>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -101,14 +110,13 @@
 
 <script setup>
 import { ref } from 'vue';
-import { Utensils, Send, Maximize2 } from 'lucide-vue-next';
+import { Utensils, Send, ZoomIn } from 'lucide-vue-next';
 import { useLanguage } from '../../composables/useLanguage.js';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import FacilityMenuSection from '../../components/common/FacilityMenuSection.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
 import { lertekMenu } from '../../data/facilityMenus.js';
-import { getNov23EventPhotos } from '../../assets/images/main events/index.js';
 
 const { t, lang, openInquiryModal } = useLanguage();
 
@@ -117,11 +125,9 @@ const lertekSlideGlob = import.meta.glob('../../assets/images/restaurant-cafe/le
   import: 'default'
 });
 
-const lertekSlides = Object.keys(lertekSlideGlob)
+const galleryImages = Object.keys(lertekSlideGlob)
   .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))
   .map((key) => lertekSlideGlob[key]);
-
-const galleryImages = [...lertekSlides, ...getNov23EventPhotos()];
 const isModalOpen = ref(false);
 const currentIdx = ref(0);
 
@@ -238,50 +244,76 @@ const openModal = (idx) => {
   flex-shrink: 0;
 }
 
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-
-.gallery-thumb-btn {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  border: none;
-  border-radius: 10px;
-  overflow: hidden;
-  padding: 0;
-  background: #f1f5f9;
-  cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0, 45, 92, 0.08);
-}
-
-.gallery-thumb-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.3s ease;
-}
-
-.thumb-hover-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 45, 92, 0.35);
-  color: #ffffff;
+.gallery-stack {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.gallery-photo-card {
+  width: 100%;
+}
+
+.photo-frame {
+  position: relative;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 45, 92, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  display: flex;
   justify-content: center;
+  align-items: center;
+}
+
+.photo-frame:hover {
+  transform: translateY(-2px);
+  border-color: #93c5fd;
+  box-shadow: 0 12px 28px rgba(8, 59, 102, 0.12);
+}
+
+.gallery-photo-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.photo-frame:hover .gallery-photo-img {
+  transform: scale(1.015);
+}
+
+.photo-hover-pill {
+  position: absolute;
+  bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(8, 59, 102, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   opacity: 0;
-  transition: opacity 0.25s ease;
+  transform: translateY(8px);
+  transition: all 0.25s ease;
+  pointer-events: none;
 }
 
-.gallery-thumb-btn:hover .gallery-thumb-img {
-  transform: scale(1.04);
-}
-
-.gallery-thumb-btn:hover .thumb-hover-overlay {
+.photo-frame:hover .photo-hover-pill {
   opacity: 1;
+  transform: translateY(0);
 }
 
 .booking-cta-box {
@@ -337,8 +369,12 @@ const openModal = (idx) => {
     padding: 20px 16px 26px;
   }
 
-  .gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .gallery-stack {
+    gap: 16px;
+  }
+
+  .photo-frame {
+    border-radius: 12px;
   }
 
   .booking-cta-box {
