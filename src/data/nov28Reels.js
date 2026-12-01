@@ -157,5 +157,93 @@ export const getNov28ReelsList = (lang = 'km') => [
     embedUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2233491277572912%2F&show_text=0&width=360',
     poster: reelsPosters[14],
     tag: lang === 'km' ? 'វីដេអូពេញ' : 'Full Video'
+  },
+  {
+    id: 15,
+    title: lang === 'km' ? 'ពិធីក្រុងពលី (វគ្គបន្ថែម)' : 'Kroung Pealy Ceremony (Extended Clip)',
+    subtitle: lang === 'km' ? 'មង្គលការ ២៨ វិច្ឆិកា ២០២៦' : 'Wedding 28 Nov 2026',
+    url: 'https://www.facebook.com/share/r/1CYnejiAYW/',
+    facebookUrl: 'https://www.facebook.com/KohSlaketStudios/videos/2238176980072264/',
+    videoId: '2238176980072264',
+    embedUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FKohSlaketStudios%2Fvideos%2F2238176980072264%2F&show_text=0&width=360',
+    poster: reelsPosters[15],
+    tag: lang === 'km' ? 'ក្រុងពលី' : 'Kroung Pealy'
+  },
+  {
+    id: 16,
+    title: lang === 'km' ? 'ពិធីសម្អាងកេសា (វីដេអូពិសេស)' : 'Hair-Styling Ceremony (Highlight Video)',
+    subtitle: lang === 'km' ? 'មង្គលការ ២៨ វិច្ឆិកា ២០២៦' : 'Wedding 28 Nov 2026',
+    url: 'https://www.facebook.com/share/v/1KEuiqr6kk/',
+    facebookUrl: 'https://www.facebook.com/KohSlaketStudios/videos/1529243192347854/',
+    videoId: '1529243192347854',
+    embedUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FKohSlaketStudios%2Fvideos%2F1529243192347854%2F&show_text=0&width=360',
+    poster: reelsPosters[16],
+    tag: lang === 'km' ? 'សម្អាងកេសា' : 'Hair-Styling'
+  },
+  {
+    id: 17,
+    title: lang === 'km' ? 'ពិធីព្រះពុទ្ធមន្ត (វគ្គទី១)' : 'Preah Puth Mon Blessing (Part 1)',
+    subtitle: lang === 'km' ? 'មង្គលការ ២៨ វិច្ឆិកា ២០២៦' : 'Wedding 28 Nov 2026',
+    url: 'https://www.facebook.com/share/r/1DjhJyw99j/',
+    facebookUrl: 'https://www.facebook.com/KohSlaketStudios/videos/1713453370428692/',
+    videoId: '1713453370428692',
+    embedUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FKohSlaketStudios%2Fvideos%2F1713453370428692%2F&show_text=0&width=360',
+    poster: reelsPosters[17],
+    tag: lang === 'km' ? 'ព្រះពុទ្ធមន្ត' : 'Buddhist Blessing'
+  },
+  {
+    id: 18,
+    title: lang === 'km' ? 'ពិធីព្រេនជីដូន-ជីតា' : 'Ancestors Offering Ceremony',
+    subtitle: lang === 'km' ? 'មង្គលការ ២៨ វិច្ឆិកា ២០២៦' : 'Wedding 28 Nov 2026',
+    url: 'https://www.facebook.com/share/r/1EQVo5dwis/',
+    facebookUrl: 'https://www.facebook.com/KohSlaketStudios/videos/1459597032301512/',
+    videoId: '1459597032301512',
+    embedUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FKohSlaketStudios%2Fvideos%2F1459597032301512%2F&show_text=0&width=360',
+    poster: reelsPosters[18],
+    tag: lang === 'km' ? 'ព្រេនជីដូន-ជីតា' : 'Ancestors Offering'
+  },
+  {
+    id: 19,
+    title: lang === 'km' ? 'ពិធីហែផ្កាស្លាចូលរោងជ័យ' : 'Phka Sla Procession to Ceremonial Hall',
+    subtitle: lang === 'km' ? 'មង្គលការ ២៨ វិច្ឆិកា ២០២៦' : 'Wedding 28 Nov 2026',
+    url: 'https://www.facebook.com/share/r/1E874v6ETf/',
+    facebookUrl: 'https://www.facebook.com/KohSlaketStudios/videos/1502680991711691/',
+    videoId: '1502680991711691',
+    embedUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FKohSlaketStudios%2Fvideos%2F1502680991711691%2F&show_text=0&width=360',
+    poster: reelsPosters[19],
+    tag: lang === 'km' ? 'ហែផ្កាស្លា' : 'Procession'
+  },
+  {
+    id: 20,
+    title: lang === 'km' ? 'ពិធីព្រះពុទ្ធមន្ត (វគ្គទី២)' : 'Preah Puth Mon Blessing (Part 2)',
+    subtitle: lang === 'km' ? 'មង្គលការ ២៨ វិច្ឆិកា ២០២៦' : 'Wedding 28 Nov 2026',
+    url: 'https://www.facebook.com/share/r/1DnwQmHwxG/',
+    facebookUrl: 'https://www.facebook.com/KohSlaketStudios/videos/1014021044459659/',
+    videoId: '1014021044459659',
+    embedUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FKohSlaketStudios%2Fvideos%2F1014021044459659%2F&show_text=0&width=360',
+    poster: reelsPosters[20],
+    tag: lang === 'km' ? 'ព្រះពុទ្ធមន្ត' : 'Buddhist Blessing'
+  },
+  {
+    id: 21,
+    title: lang === 'km' ? 'ពិធីកួចចំណងដៃតូច' : 'Wrist-Tying Blessing Ceremony',
+    subtitle: lang === 'km' ? 'មង្គលការ ២៨ វិច្ឆិកា ២០២៦' : 'Wedding 28 Nov 2026',
+    url: 'https://www.facebook.com/share/r/18Rvcw94Jx/',
+    facebookUrl: 'https://www.facebook.com/KohSlaketStudios/videos/894810157022703/',
+    videoId: '894810157022703',
+    embedUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FKohSlaketStudios%2Fvideos%2F894810157022703%2F&show_text=0&width=360',
+    poster: reelsPosters[21],
+    tag: lang === 'km' ? 'កួចចំណងដៃ' : 'Wrist-Tying'
+  },
+  {
+    id: 22,
+    title: lang === 'km' ? 'ពិធីបុកល័ក្ត (វីដេអូ)' : 'Traditional Bok Leak Ceremony (Video)',
+    subtitle: lang === 'km' ? 'មង្គលការ ២៨ វិច្ឆិកា ២០២៦' : 'Wedding 28 Nov 2026',
+    url: 'https://www.facebook.com/share/v/18T5KKzLoy/',
+    facebookUrl: 'https://www.facebook.com/KohSlaketStudios/videos/2078267026155607/',
+    videoId: '2078267026155607',
+    embedUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FKohSlaketStudios%2Fvideos%2F2078267026155607%2F&show_text=0&width=360',
+    poster: reelsPosters[22],
+    tag: lang === 'km' ? 'ពិធីបុកល័ក្ត' : 'Bok Leak'
   }
 ];
