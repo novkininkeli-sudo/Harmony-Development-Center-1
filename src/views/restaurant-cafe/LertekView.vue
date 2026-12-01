@@ -32,13 +32,7 @@
           <div class="gold-divider"></div>
         </header>
 
-        <!-- 3. Menu Viewer Section -->
-        <FacilityMenuSection
-          :pages="lertekMenu"
-          :menu-title="lang === 'km' ? 'បញ្ជីមុខម្ហូប និងភេសជ្ជៈប្រចាំភោជនីយដ្ឋាន លឺទឹក (LERTEK)' : 'LERTEK Official Signature Menu'"
-        />
-
-        <!-- 4. Photo Gallery (Full-Width Stack matching sibling Facilities) -->
+        <!-- 3. Photo Gallery (Full-Width Stack matching sibling Facilities) -->
         <section v-if="galleryImages.length" class="gallery-section">
           <div class="gallery-header">
             <h2>{{ lang === 'km' ? 'រូបភាពភោជនីយដ្ឋាន លឺទឹក (LERTEK)' : 'LERTEK Restaurant Gallery' }}</h2>
@@ -114,9 +108,7 @@ import { Utensils, Send, ZoomIn } from 'lucide-vue-next';
 import { useLanguage } from '../../composables/useLanguage.js';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
-import FacilityMenuSection from '../../components/common/FacilityMenuSection.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
-import { lertekMenu } from '../../data/facilityMenus.js';
 
 const { t, lang, openInquiryModal } = useLanguage();
 
