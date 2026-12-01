@@ -32,39 +32,7 @@
           <div class="gold-divider"></div>
         </header>
 
-        <!-- 3. Highlights Grid -->
-        <div class="venue-highlights-grid">
-          <div class="highlight-card">
-            <Users size="20" class="hi-icon" />
-            <div>
-              <strong>{{ lang === 'km' ? 'ជួបជុំគ្រួសារ និងមនុស្សជាទីស្រឡាញ់' : 'Family & Loved Ones' }}</strong>
-              <p>{{ lang === 'km' ? 'បរិយាកាសកក់ក្តៅ និងឯកជនភាពល្អសម្រាប់អាហារជួបជុំគ្រួសារប្រកបដោយសុភមង្គល' : 'Warm, welcoming setting crafted for joyful family meals and meaningful moments together' }}</p>
-            </div>
-          </div>
-          <div class="highlight-card">
-            <Sparkles size="20" class="hi-icon" />
-            <div>
-              <strong>{{ lang === 'km' ? 'រសជាតិអាហារពិសេសប្រចាំហាង' : 'Curated Signature Cuisine' }}</strong>
-              <p>{{ lang === 'km' ? 'ម្ហូបអាហារឈ្ងុយឆ្ងាញ់ ចម្រុះមុខ និងការរៀបចំប្រកបដោយភាពផ្ចិតផ្ចង់' : 'Thoughtfully prepared dishes and specialty beverages crafted with quality ingredients' }}</p>
-            </div>
-          </div>
-          <div class="highlight-card">
-            <Coffee size="20" class="hi-icon" />
-            <div>
-              <strong>{{ lang === 'km' ? 'បណ្តាញទំនាក់ទំនង និងធុរកិច្ច' : 'Business & Networking' }}</strong>
-              <p>{{ lang === 'km' ? 'ទីកន្លែងស័ក្តិសមសម្រាប់ជំនួបពិភាក្សា ចែករំលែកគំនិត និងពង្រឹងមិត្តភាព' : 'Ideal setting for executive luncheons, collaboration talks, and partner hospitality' }}</p>
-            </div>
-          </div>
-          <div class="highlight-card">
-            <MapPin size="20" class="hi-icon" />
-            <div>
-              <strong>{{ lang === 'km' ? 'ទេសភាពកោះស្លាកែត ស្ទូឌីយោ' : 'Koh Slaket Studios Campus' }}</strong>
-              <p>{{ lang === 'km' ? 'បរិយាកាសធម្មជាតិស្រស់បំព្រង ខ្យល់អាកាសបរិសុទ្ធ និងសេវាកម្មរួសរាយរាក់ទាក់' : 'Natural waterside serenity with attentive hospitality right within Koh Slaket Studios' }}</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 4. Menu Viewer Section -->
+        <!-- 3. Menu Viewer Section -->
         <FacilityMenuSection
           :pages="lertekMenu"
           :menu-title="lang === 'km' ? 'បញ្ជីមុខម្ហូប និងភេសជ្ជៈប្រចាំភោជនីយដ្ឋាន លឺទឹក (LERTEK)' : 'LERTEK Official Signature Menu'"
@@ -133,7 +101,7 @@
 
 <script setup>
 import { ref } from 'vue';
-import { Utensils, Users, Sparkles, Coffee, MapPin, Send, Maximize2 } from 'lucide-vue-next';
+import { Utensils, Send, Maximize2 } from 'lucide-vue-next';
 import { useLanguage } from '../../composables/useLanguage.js';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
@@ -238,43 +206,6 @@ const openModal = (idx) => {
   height: 2px;
   background: linear-gradient(90deg, #d4af37 0%, rgba(212, 175, 55, 0.25) 75%, transparent 100%);
   width: 100%;
-}
-
-.venue-highlights-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  margin-bottom: 26px;
-}
-
-.highlight-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 14px 16px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-}
-
-.hi-icon {
-  color: var(--accent-gold, #c5a059);
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-.highlight-card strong {
-  display: block;
-  font-size: 0.88rem;
-  color: var(--primary-blue);
-  margin-bottom: 4px;
-}
-
-.highlight-card p {
-  font-size: 0.8rem;
-  color: #64748b;
-  margin: 0;
-  line-height: 1.45;
 }
 
 .gallery-section {
@@ -404,10 +335,6 @@ const openModal = (idx) => {
 @media (max-width: 768px) {
   .facility-main-card {
     padding: 20px 16px 26px;
-  }
-
-  .venue-highlights-grid {
-    grid-template-columns: 1fr;
   }
 
   .gallery-grid {
