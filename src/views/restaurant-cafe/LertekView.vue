@@ -73,7 +73,7 @@
         <!-- 5. Photo Gallery -->
         <section v-if="galleryImages.length" class="gallery-section">
           <div class="gallery-header">
-            <h2>{{ lang === 'km' ? 'រូបភាពបរិយាកាស និងពិធីសម្ពោធភោជនីយដ្ឋាន LERTEK' : 'LERTEK Ambiance & Grand Opening Gallery' }}</h2>
+            <h2>{{ lang === 'km' ? 'រូបភាពភោជនីយដ្ឋាន លឺទឹក (LERTEK)' : 'LERTEK Restaurant Gallery' }}</h2>
             <span class="photo-count">{{ galleryImages.length }} {{ lang === 'km' ? 'រូបភាព' : 'Photos' }}</span>
           </div>
 
@@ -144,7 +144,16 @@ import { getNov23EventPhotos } from '../../assets/images/main events/index.js';
 
 const { t, lang, openInquiryModal } = useLanguage();
 
-const galleryImages = getNov23EventPhotos();
+const lertekSlideGlob = import.meta.glob('../../assets/images/restaurant-cafe/lertek/slide-*.webp', {
+  eager: true,
+  import: 'default'
+});
+
+const lertekSlides = Object.keys(lertekSlideGlob)
+  .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))
+  .map((key) => lertekSlideGlob[key]);
+
+const galleryImages = [...lertekSlides, ...getNov23EventPhotos()];
 const isModalOpen = ref(false);
 const currentIdx = ref(0);
 

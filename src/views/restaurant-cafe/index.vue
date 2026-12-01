@@ -185,9 +185,7 @@ import lotusThumb from '../../assets/images/restaurant-cafe/lotus-pond/slide-1.w
 import pouyLerThumb from '../../assets/images/restaurant-cafe/komping-pouy-ler/slide-1.webp';
 import pouyKromThumb from '../../assets/images/restaurant-cafe/komping-pouy-krom/slide-1.webp';
 import bokleakThumb from '../../assets/images/restaurant-cafe/tilean-bokleak/slide-1.webp';
-import { getNov23EventPhotos } from '../../assets/images/main events/index.js';
-
-const lertekThumb = getNov23EventPhotos()[0] || '';
+import lertekThumb from '../../assets/images/restaurant-cafe/lertek/slide-1.webp';
 import ccMartThumb from '../../assets/images/restaurant-cafe/cc-mart/slide-1.webp';
 import malisroutThumbKm from '../../assets/images/restaurant-cafe/malisrout/RJ0001-RodoulJasmine-Poster-05.webp';
 import malisroutThumbEn from '../../assets/images/restaurant-cafe/malisrout/RJ0001-RodoulJasmine-Poster-06.webp';
