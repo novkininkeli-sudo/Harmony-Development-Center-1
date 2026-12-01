@@ -168,24 +168,27 @@
                 aria-modal="true"
               >
                 <div class="hdc-popup-modal event-spotlight-modal">
-                  <!-- Close -->
-                  <button type="button" class="esp-close-btn" @click="dismissWelcome" aria-label="Close">
-                    <X size="16" />
-                  </button>
-
                   <!-- Top accent bar -->
                   <div class="esp-top-bar">
-                    <span class="esp-live-dot"><span class="dot-pulse"></span>{{ lang === 'km' ? 'កម្មវិធីពិសេស' : 'Featured Event' }}</span>
-                    <span class="esp-org-label">HDC</span>
+                    <span class="esp-live-dot">
+                      <span class="dot-pulse"></span>
+                      <span>{{ lang === 'km' ? 'កម្មវិធីពិសេស' : 'Featured Event' }}</span>
+                    </span>
+                    <div class="esp-top-right">
+                      <span class="esp-org-label">HDC</span>
+                      <button type="button" class="esp-close-btn" @click="dismissWelcome" aria-label="Close">
+                        <X size="15" />
+                      </button>
+                    </div>
                   </div>
 
                   <!-- Date block -->
                   <div class="esp-date-block">
-                    <div class="esp-month-label">
-                      {{ formatEventDate(t.events.mainEvents[0].date).month }}
+                    <div class="esp-date-pill">
+                      <span class="esp-month-label">{{ formatEventDate(t.events.mainEvents[0].date).month }}</span>
+                      <span class="esp-day-range">{{ formatEventDate(t.events.mainEvents[0].date).day }}</span>
+                      <span class="esp-year-label">{{ lang === 'km' ? 'ឆ្នាំ ២០២៦' : '2026' }}</span>
                     </div>
-                    <div class="esp-day-range">{{ formatEventDate(t.events.mainEvents[0].date).day }}</div>
-                    <div class="esp-year-label">{{ lang === 'km' ? 'ឆ្នាំ ២០២៦' : '2026' }}</div>
                   </div>
 
                   <!-- Divider -->
@@ -202,14 +205,15 @@
                       {{ t.events.mainEvents[0].subtitle || (lang === 'km' ? 'រួមគ្នាពង្រឹងភាពជាដៃគូ ការទទួលខុសត្រូវ និងកិច្ចសហការ' : 'Strengthening Partnership, Accountability & Collaboration') }}
                     </p>
 
-                    <div class="esp-location-row">
-                      <MapPin size="13" class="esp-loc-ico" />
-                      <span>{{ t.events.mainEvents[0].location }}</span>
-                    </div>
-
-                    <div class="esp-duration-row">
-                      <Clock size="13" class="esp-dur-ico" />
-                      <span>{{ lang === 'km' ? '១ ថ្ងៃពេញ' : 'Full Day Event' }}</span>
+                    <div class="esp-meta-strip">
+                      <div class="esp-meta-chip">
+                        <MapPin size="13" class="esp-loc-ico" />
+                        <span>{{ t.events.mainEvents[0].location }}</span>
+                      </div>
+                      <div class="esp-meta-chip esp-meta-chip-sm">
+                        <Clock size="13" class="esp-dur-ico" />
+                        <span>{{ lang === 'km' ? '១ ថ្ងៃពេញ' : 'Full Day Event' }}</span>
+                      </div>
                     </div>
 
                     <!-- Event Spotlight Media (Image and/or Video) -->
@@ -235,35 +239,38 @@
                     </div>
                   </div>
 
-                  <!-- Actions -->
+                  <!-- Actions (Clean 2-row hierarchy) -->
                   <div class="esp-actions">
                     <router-link :to="t.events.mainEvents[0].link || '/events/main-events'" class="esp-detail-btn" @click="dismissWelcome">
-                      <CalendarCheck size="14" />
+                      <CalendarCheck size="16" />
                       <span>{{ lang === 'km' ? 'មើលកម្មវិធីលម្អិត' : 'View Full Program' }}</span>
                     </router-link>
-                    <a 
-                      v-if="t.events.mainEvents[0].youtubeUrl || (t.events.mainEvents[0].videoType === 'youtube' && t.events.mainEvents[0].videoUrl)"
-                      :href="t.events.mainEvents[0].youtubeUrl || t.events.mainEvents[0].videoUrl" 
-                      target="_blank" 
-                      rel="noopener noreferrer" 
-                      class="esp-youtube-btn"
-                    >
-                      <Play size="14" />
-                      <span>YouTube</span>
-                    </a>
-                    <a 
-                      v-if="t.events.mainEvents[0].facebookUrl || (t.events.mainEvents[0].videoType === 'facebook' && t.events.mainEvents[0].videoUrl)"
-                      :href="t.events.mainEvents[0].facebookUrl || t.events.mainEvents[0].videoUrl" 
-                      target="_blank" 
-                      rel="noopener noreferrer" 
-                      class="esp-video-btn"
-                    >
-                      <Play size="14" />
-                      <span>Facebook</span>
-                    </a>
-                    <button type="button" class="esp-dismiss-btn" @click="dismissWelcome">
-                      {{ lang === 'km' ? 'យល់ហើយ' : 'Got it' }}
-                    </button>
+
+                    <div class="esp-secondary-actions">
+                      <a 
+                        v-if="t.events.mainEvents[0].youtubeUrl || (t.events.mainEvents[0].videoType === 'youtube' && t.events.mainEvents[0].videoUrl)"
+                        :href="t.events.mainEvents[0].youtubeUrl || t.events.mainEvents[0].videoUrl" 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        class="esp-youtube-btn"
+                      >
+                        <Play size="14" />
+                        <span>YouTube</span>
+                      </a>
+                      <a 
+                        v-if="t.events.mainEvents[0].facebookUrl || (t.events.mainEvents[0].videoType === 'facebook' && t.events.mainEvents[0].videoUrl)"
+                        :href="t.events.mainEvents[0].facebookUrl || t.events.mainEvents[0].videoUrl" 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        class="esp-video-btn"
+                      >
+                        <Play size="14" />
+                        <span>Facebook</span>
+                      </a>
+                      <button type="button" class="esp-dismiss-btn" @click="dismissWelcome">
+                        {{ lang === 'km' ? 'យល់ហើយ' : 'Got it' }}
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1338,9 +1345,9 @@ p.impact-quote-khmer {
 
 .pillar-showcase-card {
   display: grid;
-  grid-template-columns: 190px 1fr;
+  grid-template-columns: 1fr;
   background: #ffffff;
-  border-radius: var(--radius-md, 10px);
+  border-radius: 12px;
   border: 1px solid #e2e8f0;
   overflow: hidden;
   box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
@@ -1350,14 +1357,15 @@ p.impact-quote-khmer {
 .pillar-showcase-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 10px 25px rgba(0, 45, 92, 0.09);
-  border-color: #cbd5e1;
+  border-color: var(--accent-gold, #cbd5e1);
 }
 
 .pillar-showcase-media {
   position: relative;
   overflow: hidden;
   background: #0f172a;
-  min-height: 160px;
+  height: 215px;
+  width: 100%;
 }
 
 .pillar-showcase-img {
@@ -1478,94 +1486,93 @@ p.impact-quote-khmer {
 
 .pillar-features-box {
   background: #f8fafc;
-  padding: 8px 12px;
-  border-radius: 6px;
-  border: 1px solid #f1f5f9;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
 }
 
 .features-grid-items {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 6px 14px;
+  grid-template-columns: 1fr;
+  gap: 10px;
 }
 
 .feature-bullet-item {
   display: flex;
   align-items: flex-start;
-  gap: 6px;
-  font-size: 0.84rem;
+  gap: 8px;
+  font-size: 0.86rem;
   color: #1e293b;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 .bullet-check-ico {
   color: #16a34a;
   flex-shrink: 0;
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
 @media (max-width: 900px) {
-  .pillar-showcase-card {
-    grid-template-columns: 1fr;
-  }
-  
   .pillar-showcase-media {
-    height: 160px;
-    min-height: 160px;
-  }
-  
-  .features-grid-items {
-    grid-template-columns: 1fr;
+    height: 185px;
   }
 }
 
-/* Revenue Streams */
+/* Revenue Streams / 5 Core Service Pillars */
 .revenue-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
+  grid-template-columns: 1fr;
+  gap: 12px;
 }
 
 .revenue-card {
   display: flex;
-  gap: 12px;
-  padding: 14px;
-  border: none;
-  border-radius: var(--radius-sm);
-  background: #f8fafc;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
   transition: all 0.2s ease;
 }
 
 .revenue-card:hover {
-  background: #fff;
-  box-shadow: 0 6px 18px rgba(0, 45, 92, 0.08);
+  background: #ffffff;
+  border-color: var(--accent-gold);
+  box-shadow: 0 8px 20px rgba(0, 45, 92, 0.08);
   transform: translateY(-2px);
 }
 
 .rev-icon-wrap {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   background: var(--primary-blue);
   color: var(--accent-gold);
-  border-radius: 50%;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 
+.rev-info {
+  flex: 1;
+  min-width: 0;
+}
+
 .rev-info h4 {
-  font-size: 0.98rem;
+  font-size: 1rem;
   color: var(--primary-blue);
-  margin-bottom: 4px;
+  margin: 0 0 6px;
+  line-height: 1.45;
 }
 
 .rev-info p {
   font-size: 0.88rem;
   color: #475569;
-  line-height: 1.5;
-  margin-bottom: 6px;
+  line-height: 1.65;
+  margin: 0 0 8px;
 }
 
 .rev-action-link {
@@ -1976,28 +1983,16 @@ p.impact-quote-khmer {
 
 .core-goals-cards-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  grid-template-columns: 1fr;
+  gap: 14px;
   margin-top: 18px;
-}
-
-@media (max-width: 900px) {
-  .core-goals-cards-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 600px) {
-  .core-goals-cards-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 .core-goal-card {
   background: #ffffff;
   border: 1px solid #e8e2d8;
   border-radius: 12px;
-  padding: 18px;
+  padding: 20px 22px;
   display: flex;
   flex-direction: column;
   transition: all 0.25s ease;
@@ -2059,18 +2054,22 @@ p.impact-quote-khmer {
 
 .goal-highlights-list {
   display: flex;
-  flex-direction: column;
-  gap: 5px;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: 14px;
   background: #fbf9f5;
-  padding: 10px;
+  padding: 10px 12px;
   border-radius: 8px;
 }
 
 .goal-hl-chip {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--hdc-navy);
+  background: #ffffff;
+  border: 1px solid #ece4d8;
+  padding: 4px 10px;
+  border-radius: 999px;
 }
 
 .goal-card-action {
@@ -3239,103 +3238,132 @@ p.impact-quote-khmer {
    EVENT SPOTLIGHT POPUP
    ═══════════════════════════════════════════════════════════════ */
 .event-spotlight-modal {
-  max-width: 380px;
-  background: linear-gradient(160deg, #430815 0%, var(--hdc-crimson, #81182F) 55%, #991c37 100%);
-  border: 1px solid rgba(189, 147, 80, 0.45);
-  border-radius: 16px;
-  overflow: hidden;
+  max-width: 470px;
+  width: 100%;
+  background: linear-gradient(165deg, #4b0918 0%, var(--hdc-crimson, #7c142b) 50%, #5c0d1f 100%);
+  border: 1px solid rgba(212, 175, 106, 0.5);
+  border-radius: 20px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
   position: relative;
   text-align: center;
-  box-shadow: 0 16px 40px rgba(67, 8, 21, 0.5);
+  box-shadow:
+    0 24px 60px rgba(24, 3, 9, 0.65),
+    inset 0 1px 0 rgba(255, 232, 185, 0.22);
+}
+.event-spotlight-modal::-webkit-scrollbar {
+  display: none;
 }
 .event-spotlight-modal::before {
   content: '';
   position: absolute;
-  top: -40px;
+  top: -60px;
   left: 50%;
   transform: translateX(-50%);
-  width: 180px;
-  height: 180px;
-  background: radial-gradient(circle, rgba(189, 147, 80, 0.25) 0%, transparent 70%);
+  width: 260px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(212, 175, 106, 0.26) 0%, transparent 70%);
   pointer-events: none;
 }
-.esp-close-btn {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  background: rgba(67, 8, 21, 0.75);
-  border: 1px solid rgba(255,255,255,0.2);
-  border-radius: 6px;
-  color: #cbd5e1;
-  padding: 5px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s;
-  z-index: 2;
-}
-.esp-close-btn:hover { background: #81182F; color: #ffffff; }
 .esp-top-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 14px 0;
+  padding: 16px 18px 0;
   position: relative;
-  z-index: 1;
+  z-index: 2;
+}
+.esp-top-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.esp-close-btn {
+  width: 30px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+.esp-close-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  transform: rotate(90deg);
 }
 .esp-live-dot {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: var(--hdc-green, #125535);
-  background: rgba(18, 85, 53, 0.15);
-  padding: 2px 7px;
-  border-radius: 10px;
-  border: 1px solid rgba(18, 85, 53, 0.3);
-  letter-spacing: 0.3px;
-}
-.esp-org-label {
+  gap: 7px;
+  font-family: var(--font-khmer-title);
   font-size: 0.72rem;
   font-weight: 700;
-  color: var(--hdc-gold, #BD9350);
-  letter-spacing: 0.8px;
+  color: #fde68a;
+  background: rgba(212, 175, 106, 0.16);
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(253, 230, 138, 0.35);
+  letter-spacing: 0.3px;
+}
+.esp-live-dot .dot-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fbbf24;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.9);
+}
+.esp-org-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: rgba(253, 230, 138, 0.9);
+  letter-spacing: 1.4px;
 }
 .esp-date-block {
-  padding: 8px 16px 2px;
+  padding: 10px 20px 4px;
   position: relative;
   z-index: 1;
+  display: flex;
+  justify-content: center;
+}
+.esp-date-pill {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
 }
 .esp-month-label {
   font-family: var(--font-khmer-title);
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   font-weight: 700;
-  color: var(--hdc-gold, #BD9350);
-  letter-spacing: 2px;
+  color: #f3d08a;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
-  margin-bottom: 1px;
 }
 .esp-day-range {
-  font-size: 2.25rem;
+  font-size: 2.5rem;
   font-weight: 900;
   color: #ffffff;
-  line-height: 1;
-  letter-spacing: -1px;
-  text-shadow: 0 3px 14px rgba(189, 147, 80, 0.35);
+  line-height: 1.02;
+  letter-spacing: -0.5px;
+  text-shadow: 0 4px 18px rgba(212, 175, 106, 0.4);
 }
 .esp-year-label {
   font-family: var(--font-khmer-title);
-  font-size: 0.74rem;
-  color: #cbd5e1;
-  margin-top: 1px;
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.78);
+  margin-top: 2px;
 }
 .esp-divider {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 3px 20px;
+  gap: 10px;
+  padding: 6px 28px 8px;
   position: relative;
   z-index: 1;
 }
@@ -3344,61 +3372,73 @@ p.impact-quote-khmer {
   content: '';
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(189, 147, 80, 0.5), transparent);
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 106, 0.6), transparent);
 }
-.esp-divider-star { color: var(--hdc-gold, #BD9350); font-size: 0.75rem; }
+.esp-divider-star {
+  color: #f3d08a;
+  font-size: 0.8rem;
+}
 .esp-event-info {
-  padding: 2px 16px 10px;
+  padding: 2px 22px 14px;
   position: relative;
   z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 10px;
 }
 .esp-event-title {
   font-family: var(--font-khmer-title);
-  font-size: 0.98rem;
+  font-size: 1.05rem;
   font-weight: 800;
   color: #ffffff;
   margin: 0;
-  line-height: 1.3;
+  line-height: 1.58;
+  text-align: center;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
 }
 .esp-event-subtitle {
-  font-family: var(--font-eng-title, serif);
-  font-size: 0.76rem;
-  font-style: italic;
-  color: var(--hdc-gold, #BD9350);
+  font-family: var(--font-khmer-title);
+  font-size: 0.8rem;
+  font-style: normal;
+  color: rgba(254, 243, 199, 0.84);
   margin: -2px 0 0;
-  line-height: 1.25;
-  letter-spacing: 0.3px;
+  line-height: 1.55;
+  text-align: center;
 }
-.esp-location-row,
-.esp-duration-row {
+.esp-meta-strip {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+.esp-meta-chip {
+  display: inline-flex;
   align-items: center;
   gap: 6px;
   font-family: var(--font-khmer-title);
   font-size: 0.75rem;
-  color: #cbd5e1;
+  color: rgba(255, 255, 255, 0.92);
   line-height: 1.35;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(189, 147, 80, 0.2);
-  border-radius: 7px;
-  padding: 5px 9px;
-  width: 100%;
-  box-sizing: border-box;
-  text-align: left;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(212, 175, 106, 0.28);
+  border-radius: 999px;
+  padding: 5px 12px;
 }
-.esp-loc-ico { color: var(--hdc-gold, #BD9350); flex-shrink: 0; }
-.esp-dur-ico { color: var(--hdc-gold, #BD9350); flex-shrink: 0; }
+.esp-loc-ico,
+.esp-dur-ico {
+  color: #f3d08a;
+  flex-shrink: 0;
+}
 .esp-video-wrap {
   width: 100%;
-  border-radius: 9px;
+  border-radius: 12px;
   overflow: hidden;
-  border: 1px solid rgba(189, 147, 80, 0.35);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-  margin-top: 3px;
+  border: 1px solid rgba(212, 175, 106, 0.4);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  margin-top: 2px;
   background: #000000;
   position: relative;
   padding-bottom: 56.25%;
@@ -3412,73 +3452,32 @@ p.impact-quote-khmer {
   height: 100%;
   border: none;
 }
-.esp-video-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  background: #1877f2;
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 8px 12px;
-  border-radius: 8px;
-  transition: all 0.2s;
-  font-family: var(--font-khmer-title);
-  box-shadow: 0 3px 10px rgba(24, 119, 242, 0.3);
-}
-.esp-video-btn:hover {
-  background: #1464cc;
-}
-.esp-youtube-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  background: #dc2626;
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 8px 12px;
-  border-radius: 8px;
-  transition: all 0.2s;
-  font-family: var(--font-khmer-title);
-  box-shadow: 0 3px 10px rgba(220, 38, 38, 0.35);
-}
-.esp-youtube-btn:hover {
-  background: #b91c1c;
-}
 .esp-image-wrap {
   width: 100%;
-  border-radius: 9px;
+  border-radius: 12px;
   overflow: hidden;
-  border: 1px solid rgba(189, 147, 80, 0.35);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-  margin-top: 3px;
-  background: rgba(67, 8, 21, 0.65);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border: 1px solid rgba(212, 175, 106, 0.42);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+  margin-top: 2px;
+  background: #2b060e;
+  aspect-ratio: 16 / 9;
 }
 .esp-thumb-img {
   width: 100%;
-  height: auto;
-  max-height: 210px;
-  object-fit: contain;
-  object-position: center top;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
   display: block;
-  transition: transform 0.3s ease;
+  transition: transform 0.35s ease;
 }
 .esp-image-wrap:hover .esp-thumb-img {
   transform: scale(1.03);
 }
 .esp-actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 0 16px 14px;
+  flex-direction: column;
+  gap: 9px;
+  padding: 2px 22px 20px;
   position: relative;
   z-index: 1;
 }
@@ -3486,33 +3485,81 @@ p.impact-quote-khmer {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  background: linear-gradient(135deg, var(--hdc-gold, #BD9350) 0%, #a27a38 100%);
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #d4a657 0%, #b58435 100%);
   color: #ffffff;
   text-decoration: none;
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   font-weight: 800;
-  padding: 8px 12px;
-  border-radius: 8px;
-  flex: 1;
-  transition: opacity 0.2s, transform 0.15s;
+  padding: 11px 16px;
+  border-radius: 11px;
+  transition: all 0.2s ease;
   font-family: var(--font-khmer-title);
-  box-shadow: 0 3px 10px rgba(189, 147, 80, 0.3);
+  box-shadow: 0 6px 18px rgba(181, 132, 53, 0.38);
+  white-space: nowrap;
 }
-.esp-detail-btn:hover { opacity: 0.95; transform: translateY(-1px); }
+.esp-detail-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(181, 132, 53, 0.48);
+}
+.esp-secondary-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+.esp-youtube-btn,
+.esp-video-btn,
 .esp-dismiss-btn {
-  background: rgba(255,255,255,0.07);
-  border: 1.5px solid rgba(189, 147, 80, 0.3);
-  color: #cbd5e1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
   font-family: var(--font-khmer-title);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  padding: 8px 14px;
-  border-radius: 8px;
+  text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
 }
-.esp-dismiss-btn:hover { background: rgba(255,255,255,0.13); color: #ffffff; border-color: var(--hdc-gold, #BD9350); }
+.esp-youtube-btn {
+  background: #dc2626;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+}
+.esp-youtube-btn:hover {
+  background: #b91c1c;
+  transform: translateY(-1px);
+}
+.esp-video-btn {
+  background: #1877f2;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 4px 12px rgba(24, 119, 242, 0.3);
+}
+.esp-video-btn:hover {
+  background: #1464cc;
+  transform: translateY(-1px);
+}
+.esp-dismiss-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(212, 175, 106, 0.35);
+  color: rgba(255, 255, 255, 0.9);
+}
+.esp-dismiss-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border-color: #f3d08a;
+}
 
 /* Popup transitions */
 .popup-fade-enter-active { transition: opacity 0.3s ease, transform 0.3s ease; }
@@ -3529,14 +3576,21 @@ p.impact-quote-khmer {
   .anno-item-title { white-space: normal; }
   .welcome-popup-inner { padding: 28px 18px 22px; }
   .event-spotlight-modal {
-    max-height: calc(100dvh - 20px);
-    border-radius: 14px;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+    border-radius: 16px;
+  }
+  .esp-event-info {
+    padding: 2px 16px 12px;
+  }
+  .esp-actions {
+    padding: 2px 16px 16px;
   }
   .esp-day-range {
-    font-size: 2rem;
+    font-size: 2.1rem;
   }
-  .esp-thumb-img {
-    max-height: 195px;
+  .esp-event-title {
+    font-size: 0.96rem;
   }
 }
 </style>

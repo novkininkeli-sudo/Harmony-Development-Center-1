@@ -1,5 +1,8 @@
 import { reelsPosters } from '../assets/images/reels_poster/index.js';
 
+// Tip: Add optional `videoSrc: 'https://your-cdn/reel-1.mp4'` to any item below
+// to enable instant 100% TikTok-style native autoplay on mobile & desktop.
+// Items without `videoSrc` automatically fall back to the Facebook Reels embed.
 export const getNov28ReelsList = (lang = 'km') => [
   {
     id: 1,

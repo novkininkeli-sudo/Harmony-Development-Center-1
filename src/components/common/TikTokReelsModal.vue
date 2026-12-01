@@ -42,19 +42,93 @@
           <div class="reel-phone-frame">
             <!-- Video Player Embed Area -->
             <div class="reel-embed-wrapper">
-              <!-- Active/Loaded Reel Iframe with autoplay -->
-              <iframe 
-                v-if="Math.abs(activeIndex - idx) <= 1"
-                :src="getEmbedUrl(reel, activeIndex === idx)"
-                class="reel-facebook-iframe"
-                frameborder="0"
-                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                allowfullscreen="true"
-                loading="eager"
-                :title="reel.title"
-              ></iframe>
+              <!-- Active Reel Player -->
+              <template v-if="activeIndex === idx">
+                <!-- Best: Direct MP4 / HTML5 Native Video (100% TikTok-style Autoplay on Mobile & Desktop) -->
+                <div
+                  v-if="reel.videoSrc"
+                  :key="`native-video-wrap-${reel.id || idx}`"
+                  class="reel-native-video-wrap"
+                  @click="handleNativeVideoTap(idx)"
+                >
+                  <video
+                    :id="`reel-native-video-${idx}`"
+                    :src="reel.videoSrc"
+                    :poster="reel.poster"
+                    class="reel-native-video"
+                    autoplay
+                    playsinline
+                    webkit-playsinline="true"
+                    loop
+                    preload="metadata"
+                    :muted="isMuted"
+                    @play="isNativePaused = false"
+                    @pause="isNativePaused = true"
+                  ></video>
 
-              <!-- Fallback Loading/Placeholder when far away in feed -->
+                  <!-- Center Pause Indicator -->
+                  <div v-if="isNativePaused" class="native-pause-indicator">
+                    <Play :size="36" class="lazy-play-ico" />
+                  </div>
+
+                  <!-- Tap to Unmute Pill (only if browser forced muted autoplay) -->
+                  <button
+                    v-if="isMuted"
+                    type="button"
+                    class="native-unmute-pill"
+                    @click.stop="unmuteNativeVideo(idx)"
+                  >
+                    <VolumeX :size="15" />
+                    <span>{{ lang === 'km' ? 'ចុចដើម្បីបើកសំឡេង' : 'Tap for sound' }}</span>
+                  </button>
+                </div>
+
+                <!-- Fallback 1: Facebook JS SDK Embedded Video Player (when no videoSrc is set) -->
+                <div
+                  v-else-if="sdkStatus === 'ready'"
+                  :key="`fb-sdk-${reel.id || idx}`"
+                  :id="`fb-video-host-${idx}`"
+                  class="reel-fb-sdk-host"
+                >
+                  <div
+                    class="fb-video"
+                    :data-href="reel.facebookUrl || reel.url"
+                    data-width="480"
+                    data-autoplay="true"
+                    data-allowfullscreen="true"
+                    data-show-text="false"
+                    data-lazy="false"
+                  ></div>
+                </div>
+
+                <!-- Fallback 2: Raw Iframe if Facebook JS SDK is blocked -->
+                <iframe
+                  v-else-if="sdkStatus === 'failed'"
+                  :key="`reel-iframe-${reel.id || idx}`"
+                  :src="getEmbedUrl(reel, true)"
+                  class="reel-facebook-iframe"
+                  frameborder="0"
+                  allow="autoplay; fullscreen; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                  allowfullscreen="true"
+                  loading="eager"
+                  :title="reel.title"
+                ></iframe>
+
+                <!-- Brief poster placeholder while SDK initializes -->
+                <div v-else class="reel-lazy-placeholder">
+                  <img
+                    v-if="reel.poster"
+                    :src="reel.poster"
+                    :alt="reel.title"
+                    class="reel-lazy-poster-img"
+                  />
+                  <div class="reel-lazy-loader">
+                    <Play :size="36" class="lazy-play-ico" />
+                  </div>
+                </div>
+              </template>
+
+              <!-- Fallback Loading/Placeholder when not active in feed -->
               <div v-else class="reel-lazy-placeholder">
                 <img 
                   v-if="reel.poster"
@@ -76,6 +150,21 @@
                   <span>HDC</span>
                 </div>
               </div>
+
+              <!-- Mute / Unmute toggle for native MP4 reels -->
+              <button
+                v-if="reel.videoSrc"
+                type="button"
+                class="side-action-btn"
+                @click="toggleMute(idx)"
+                :title="isMuted ? (lang === 'km' ? 'បើកសំឡេង' : 'Unmute') : (lang === 'km' ? 'បិទសំឡេង' : 'Mute')"
+              >
+                <div class="action-icon-circle">
+                  <VolumeX v-if="isMuted" :size="18" />
+                  <Volume2 v-else :size="18" />
+                </div>
+                <span class="action-label">{{ isMuted ? (lang === 'km' ? 'បិទសំឡេង' : 'Muted') : (lang === 'km' ? 'សំឡេង' : 'Sound') }}</span>
+              </button>
 
               <a 
                 :href="reel.facebookUrl || reel.url" 
@@ -166,7 +255,9 @@ import {
   ExternalLink, 
   Play, 
   Share2, 
-  Sparkles 
+  Sparkles,
+  Volume2,
+  VolumeX
 } from 'lucide-vue-next';
 
 const props = defineProps({
@@ -198,12 +289,184 @@ const activeIndex = ref(0);
 const feedContainerRef = ref(null);
 const overlayRef = ref(null);
 const showHint = ref(true);
+const sdkStatus = ref('idle'); // 'idle' | 'loading' | 'ready' | 'failed'
+const isMuted = ref(false);
+const isNativePaused = ref(false);
 let scrollTimeout = null;
+let activeFbPlayer = null;
+let fbReadySubscribed = false;
 
-// Convert Reel object into direct Facebook Embed Plugin URL with autoplay
+const getActiveNativeVideo = (idx = activeIndex.value) => {
+  return document.getElementById(`reel-native-video-${idx}`);
+};
+
+const playActiveNativeVideo = () => {
+  if (!props.isOpen) return;
+  const activeReel = props.reels[activeIndex.value];
+  if (!activeReel?.videoSrc) return;
+
+  isNativePaused.value = false;
+  nextTick(async () => {
+    const videoEl = getActiveNativeVideo(activeIndex.value);
+    if (!videoEl) return;
+    try {
+      videoEl.muted = isMuted.value;
+      await videoEl.play();
+    } catch (_) {
+      // Mobile browsers (iOS Safari / Android Chrome) block unmuted autoplay until first tap:
+      // fall back to muted autoplay so playback always starts immediately.
+      try {
+        isMuted.value = true;
+        videoEl.muted = true;
+        await videoEl.play();
+      } catch (__) {
+        isNativePaused.value = true;
+      }
+    }
+  });
+};
+
+const unmuteNativeVideo = (idx) => {
+  isMuted.value = false;
+  const videoEl = getActiveNativeVideo(idx);
+  if (videoEl) {
+    videoEl.muted = false;
+    if (videoEl.paused) {
+      videoEl.play().catch(() => {});
+    }
+  }
+};
+
+const toggleMute = (idx) => {
+  const videoEl = getActiveNativeVideo(idx);
+  isMuted.value = !isMuted.value;
+  if (videoEl) {
+    videoEl.muted = isMuted.value;
+    if (!isMuted.value && videoEl.paused) {
+      videoEl.play().catch(() => {});
+    }
+  }
+};
+
+const handleNativeVideoTap = (idx) => {
+  const videoEl = getActiveNativeVideo(idx);
+  if (!videoEl) return;
+  if (isMuted.value) {
+    unmuteNativeVideo(idx);
+    return;
+  }
+  if (videoEl.paused) {
+    videoEl.play().catch(() => {});
+  } else {
+    videoEl.pause();
+  }
+};
+
+const pauseActiveFbPlayer = () => {
+  if (activeFbPlayer) {
+    try {
+      activeFbPlayer.pause();
+    } catch (_) {}
+    activeFbPlayer = null;
+  }
+};
+
+const subscribeFbReady = () => {
+  if (fbReadySubscribed || !window.FB?.Event) return;
+  fbReadySubscribed = true;
+  window.FB.Event.subscribe('xfbml.ready', (msg) => {
+    if (msg.type === 'video' && msg.instance && props.isOpen) {
+      activeFbPlayer = msg.instance;
+      try {
+        activeFbPlayer.unmute();
+        activeFbPlayer.setVolume(1);
+        activeFbPlayer.play();
+      } catch (_) {
+        try {
+          activeFbPlayer.play();
+        } catch (__) {}
+      }
+    }
+  });
+};
+
+const parseActiveFbVideo = () => {
+  if (!props.isOpen || sdkStatus.value !== 'ready' || !window.FB?.XFBML) return;
+  pauseActiveFbPlayer();
+  nextTick(() => {
+    const hostEl = document.getElementById(`fb-video-host-${activeIndex.value}`);
+    if (!hostEl || !window.FB?.XFBML) return;
+    const fbVideoEl = hostEl.querySelector('.fb-video');
+    const state = fbVideoEl?.getAttribute('fb-xfbml-state');
+    if (state === 'rendered' || state === 'rendering') return;
+    window.FB.XFBML.parse(hostEl);
+  });
+};
+
+const ensureFacebookSdk = () => {
+  if (typeof window === 'undefined') return;
+  if (window.FB) {
+    subscribeFbReady();
+    sdkStatus.value = 'ready';
+    return;
+  }
+  if (sdkStatus.value === 'loading' || sdkStatus.value === 'failed') return;
+
+  sdkStatus.value = 'loading';
+
+  if (!document.getElementById('fb-root')) {
+    const fbRoot = document.createElement('div');
+    fbRoot.id = 'fb-root';
+    document.body.prepend(fbRoot);
+  }
+
+  let settled = false;
+  const fallbackTimer = setTimeout(() => {
+    if (!settled && !window.FB) {
+      settled = true;
+      sdkStatus.value = 'failed';
+    }
+  }, 3000);
+
+  const prevInit = window.fbAsyncInit;
+  window.fbAsyncInit = function () {
+    if (typeof prevInit === 'function') {
+      try { prevInit(); } catch (_) {}
+    }
+    if (window.FB) {
+      window.FB.init({
+        xfbml: false,
+        version: 'v19.0'
+      });
+      subscribeFbReady();
+      settled = true;
+      clearTimeout(fallbackTimer);
+      sdkStatus.value = 'ready';
+    }
+  };
+
+  if (!document.getElementById('facebook-jssdk')) {
+    const script = document.createElement('script');
+    script.id = 'facebook-jssdk';
+    script.async = true;
+    script.defer = true;
+    script.crossOrigin = 'anonymous';
+    script.src = 'https://connect.facebook.net/en_US/sdk.js';
+    script.onerror = () => {
+      if (!settled) {
+        settled = true;
+        clearTimeout(fallbackTimer);
+        sdkStatus.value = 'failed';
+      }
+    };
+    document.head.appendChild(script);
+  }
+};
+
+// Fallback: Convert Reel object into direct Facebook Embed Plugin URL with autoplay (unmuted)
 const getEmbedUrl = (reel, shouldAutoplay = true) => {
   if (!reel) return '';
-  const autoplayParam = shouldAutoplay ? 'autoplay=1&mute=0' : 'autoplay=0';
+  const autoplayParam = shouldAutoplay ? 'autoplay=true&mute=0' : 'autoplay=false';
   if (reel.embedUrl) {
     return `${reel.embedUrl}&${autoplayParam}`;
   }
@@ -275,6 +538,7 @@ watch(() => props.isOpen, (newVal) => {
   if (newVal) {
     activeIndex.value = props.initialIndex || 0;
     document.body.style.overflow = 'hidden';
+    ensureFacebookSdk();
     nextTick(() => {
       if (overlayRef.value) {
         overlayRef.value.focus();
@@ -283,6 +547,8 @@ watch(() => props.isOpen, (newVal) => {
       if (targetCard) {
         targetCard.scrollIntoView({ behavior: 'auto', block: 'start' });
       }
+      parseActiveFbVideo();
+      playActiveNativeVideo();
     });
 
     showHint.value = true;
@@ -290,7 +556,21 @@ watch(() => props.isOpen, (newVal) => {
       showHint.value = false;
     }, 3800);
   } else {
+    pauseActiveFbPlayer();
     document.body.style.overflow = '';
+  }
+});
+
+watch(activeIndex, () => {
+  if (props.isOpen) {
+    parseActiveFbVideo();
+    playActiveNativeVideo();
+  }
+});
+
+watch(sdkStatus, (status) => {
+  if (status === 'ready' && props.isOpen) {
+    parseActiveFbVideo();
   }
 });
 
@@ -308,10 +588,12 @@ watch(() => props.initialIndex, (newIdx) => {
 
 onMounted(() => {
   window.addEventListener('keydown', handleGlobalKeydown);
+  ensureFacebookSdk();
 });
 
 onUnmounted(() => {
   window.removeEventListener('keydown', handleGlobalKeydown);
+  pauseActiveFbPlayer();
   document.body.style.overflow = '';
 });
 </script>
@@ -482,6 +764,83 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   background: #000000;
+}
+
+.reel-native-video-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.reel-native-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000000;
+  display: block;
+}
+
+.native-pause-indicator {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+}
+
+.native-unmute-pill {
+  position: absolute;
+  top: 68px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 26;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  font-family: var(--font-khmer-title);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.native-unmute-pill:hover {
+  background: rgba(24, 119, 242, 0.85);
+  transform: translateX(-50%) scale(1.04);
+}
+
+.reel-fb-sdk-host {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000000;
+}
+
+.reel-fb-sdk-host :deep(.fb-video),
+.reel-fb-sdk-host :deep(.fb-video > span),
+.reel-fb-sdk-host :deep(.fb-video iframe) {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
 }
 
 .reel-facebook-iframe {
