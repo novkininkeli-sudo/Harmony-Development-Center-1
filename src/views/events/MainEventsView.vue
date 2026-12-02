@@ -2397,10 +2397,12 @@ const closeReelsModal = () => {
   line-height: 1.38;
 }
 
-.heritage-banner-excerpt {
+.heritage-spotlight-banner .heritage-banner-excerpt {
   margin: 0;
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #fef3c7 !important;
+  opacity: 1 !important;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
