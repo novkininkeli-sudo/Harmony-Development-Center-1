@@ -457,7 +457,7 @@
             <div class="heritage-popup-footer">
               <button type="button" class="hp-gallery-btn" @click="viewGateOpeningPhotos">
                 <Camera size="14" />
-                <span>{{ lang === 'km' ? 'ទស្សនារូបភាព «ព្រះថោងតោងស្បៃ»' : 'View Preah Thong Photos' }}</span>
+                <span>{{ activeEvent.heritageSpotlight.ctaLabel || (lang === 'km' ? 'ទស្សនារូបភាព «ព្រះថោងតោងស្បៃ»' : 'View Preah Thong Photos') }}</span>
               </button>
               <button type="button" class="hp-close-text-btn" @click="closeHeritagePopup">
                 {{ lang === 'km' ? 'បិទផ្ទាំងនេះ' : 'Close' }}
@@ -501,8 +501,8 @@ import {
 const { t, lang } = useLanguage();
 const route = useRoute();
 
-// Current active event selection (defaults to Latest Event: 28-nov-2026)
-const currentEventId = ref('28-nov-2026');
+// Current active event selection (defaults to Latest Event: 02-dec-2026)
+const currentEventId = ref('02-dec-2026');
 
 // Load photos from assets
 const nov28PreahThongRawUrls = getNov28PreahThongPhotos();
@@ -612,8 +612,48 @@ const nov01RawUrls = getMainEventPhotos();
 
 const eventsList = computed(() => [
   {
+    id: '02-dec-2026',
+    dateLabel: lang.value === 'km' ? '០២ ធ្នូ ២០២៦ (ថ្មី)' : '02 December 2026 (Latest)',
+    tabLabel: lang.value === 'km' ? '០២ ធ្នូ ២០២៦' : '02 Dec 2026',
+    tabBadge: lang.value === 'km' ? 'UNESCO អាពាហ៍ពិពាហ៍ខ្មែរ' : 'UNESCO Khmer Wedding',
+    title: lang.value === 'km'
+      ? 'អបអរសាទរ «អាពាហ៍ពិពាហ៍ខ្មែរ» ដែលត្រូវបានចុះក្នុងបញ្ជីសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការយូណេស្កូ (UNESCO)✨'
+      : 'Congratulations on the Recognition of “Khmer Wedding” as an Intangible Cultural Heritage of Humanity by UNESCO!',
+    desc: lang.value === 'km'
+      ? `មជ្ឈមណ្ឌលសុខដុមរមនា គូព្រេងព្រឹទ្ធ សូមចូលរួមអបអរសាទរយ៉ាងក្លៀវក្លាចំពោះសមិទ្ធផលដ៏មានតម្លៃនេះ ដែលជាមោទនភាពដ៏ធំធេងរបស់ប្រជាជនកម្ពុជា និងជាការទទួលស្គាល់នូវតម្លៃដ៏វិសេសវិសាលនៃប្រពៃណី ទំនៀមទម្លាប់ ពិធីការដ៏ល្អផូរផង់ ព្រមទាំងអត្តសញ្ញាណវប្បធម៌ខ្មែរដែលបានបន្សល់ទុកពីដូនតា។\n\nក្នុងនាមជាមជ្ឈមណ្ឌលដែលលើកកម្ពស់សុខដុមរមនាក្នុងជីវិតគូ និងគ្រួសារ យើងខ្ញុំមានមោទនភាព និងប្តេជ្ញាចូលរួមថែរក្សា លើកតម្កើង និងបន្តផ្សព្វផ្សាយតម្លៃនៃអាពាហ៍ពិពាហ៍ខ្មែរ ដើម្បីឱ្យប្រពៃណីដ៏ផូរផង់នេះបន្តស្ថិតស្ថេរ និងត្រូវបានបន្តពីមួយជំនាន់ទៅមួយជំនាន់។\n\nអាពាហ៍ពិពាហ៍ខ្មែរ មិនត្រឹមតែជាពិធីបង្កើតគ្រួសារថ្មីប៉ុណ្ណោះទេ ប៉ុន្តែជាការបង្ហាញពីសេចក្តីស្រឡាញ់ ការគោរព ការផ្សារភ្ជាប់រវាងគ្រួសារ និងតម្លៃវប្បធម៌ជាតិខ្មែរ។\n\n❤️ គូព្រេងព្រឹទ្ធ – រួមគ្នាថែរក្សាតម្លៃស្នេហា គ្រួសារ និងវប្បធម៌ខ្មែរ។`
+      : `Kou Plerng Preth – Harmony Development Center proudly joins the Cambodian people in celebrating this remarkable achievement, which represents a great source of national pride and international recognition of Cambodia’s rich cultural heritage, beautiful traditions, customs, and unique national identity.\n\nAs a center dedicated to promoting harmony in couples and family life, we take great pride in supporting the preservation, promotion, and continuation of the beautiful values of Khmer marriage traditions, ensuring that this precious cultural heritage will be passed down from generation to generation.\n\nKhmer Wedding is more than just a ceremony marking the beginning of a new family; it symbolizes love, respect, family unity, commitment, and the precious cultural identity of the Khmer people.\n\n❤️ KouPrenGPret promoting Love, Family Harmony, and Khmer Cultural Heritage.`,
+    photos: [...nov28RawUrls, ...nov28PreahThongRawUrls].map((src, index) => ({
+      id: index,
+      src,
+      isDrone: false,
+      originalIndex: index,
+      alt: `02 Dec 2026 UNESCO Khmer Wedding Heritage Photo ${index + 1}`
+    })),
+    hasCategories: false,
+    hasVideo: true,
+    videoType: 'facebook',
+    videoUrl: 'https://www.facebook.com/share/v/1A5MP1Nm5x/',
+    facebookUrl: 'https://www.facebook.com/share/v/1A5MP1Nm5x/',
+    heritageSpotlight: {
+      badge: lang.value === 'km' ? 'បេតិកភណ្ឌវប្បធម៌អរូបី UNESCO • «អាពាហ៍ពិពាហ៍ខ្មែរ»' : 'UNESCO Intangible Cultural Heritage • “Khmer Wedding”',
+      dateLabel: lang.value === 'km' ? '០២ ធ្នូ ២០២៦' : '02 DEC 2026',
+      location: lang.value === 'km' ? 'គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' : 'KouPrenGPret Harmony Development Center',
+      image: '/images/events/grand-wedding-28-nov-2026.webp',
+      ctaLabel: lang.value === 'km' ? 'ទស្សនារូបភាព និងវីដេអូអាពាហ៍ពិពាហ៍ខ្មែរ' : 'View Khmer Wedding Gallery & Reels',
+      title: lang.value === 'km'
+        ? 'អបអរសាទរ «អាពាហ៍ពិពាហ៍ខ្មែរ» ដែលត្រូវបានចុះក្នុងបញ្ជីសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការយូណេស្កូ (UNESCO)✨'
+        : 'Congratulations on the Recognition of “Khmer Wedding” as an Intangible Cultural Heritage of Humanity by UNESCO!',
+      excerpt: lang.value === 'km'
+        ? 'មជ្ឈមណ្ឌលសុខដុមរមនា គូព្រេងព្រឹទ្ធ សូមចូលរួមអបអរសាទរយ៉ាងក្លៀវក្លាចំពោះសមិទ្ធផលដ៏មានតម្លៃនេះ ដែលជាមោទនភាពដ៏ធំធេងរបស់ប្រជាជនកម្ពុជា...'
+        : 'Kou Plerng Preth – Harmony Development Center proudly joins the Cambodian people in celebrating this remarkable achievement...',
+      fullText: lang.value === 'km'
+        ? `អបអរសាទរ «អាពាហ៍ពិពាហ៍ខ្មែរ» ដែលត្រូវបានចុះក្នុងបញ្ជីសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការយូណេស្កូ (UNESCO)✨\n\nមជ្ឈមណ្ឌលសុខដុមរមនា គូព្រេងព្រឹទ្ធ សូមចូលរួមអបអរសាទរយ៉ាងក្លៀវក្លាចំពោះសមិទ្ធផលដ៏មានតម្លៃនេះ ដែលជាមោទនភាពដ៏ធំធេងរបស់ប្រជាជនកម្ពុជា និងជាការទទួលស្គាល់នូវតម្លៃដ៏វិសេសវិសាលនៃប្រពៃណី ទំនៀមទម្លាប់ ពិធីការដ៏ល្អផូរផង់ ព្រមទាំងអត្តសញ្ញាណវប្បធម៌ខ្មែរដែលបានបន្សល់ទុកពីដូនតា។\n\nក្នុងនាមជាមជ្ឈមណ្ឌលដែលលើកកម្ពស់សុខដុមរមនាក្នុងជីវិតគូ និងគ្រួសារ យើងខ្ញុំមានមោទនភាព និងប្តេជ្ញាចូលរួមថែរក្សា លើកតម្កើង និងបន្តផ្សព្វផ្សាយតម្លៃនៃអាពាហ៍ពិពាហ៍ខ្មែរ ដើម្បីឱ្យប្រពៃណីដ៏ផូរផង់នេះបន្តស្ថិតស្ថេរ និងត្រូវបានបន្តពីមួយជំនាន់ទៅមួយជំនាន់។\n\nអាពាហ៍ពិពាហ៍ខ្មែរ មិនត្រឹមតែជាពិធីបង្កើតគ្រួសារថ្មីប៉ុណ្ណោះទេ ប៉ុន្តែជាការបង្ហាញពីសេចក្តីស្រឡាញ់ ការគោរព ការផ្សារភ្ជាប់រវាងគ្រួសារ និងតម្លៃវប្បធម៌ជាតិខ្មែរ។\n\n❤️ គូព្រេងព្រឹទ្ធ – រួមគ្នាថែរក្សាតម្លៃស្នេហា គ្រួសារ និងវប្បធម៌ខ្មែរ។`
+        : `Congratulations on the Recognition of “Khmer Wedding” as an Intangible Cultural Heritage of Humanity by UNESCO!\n\nKou Plerng Preth – Harmony Development Center proudly joins the Cambodian people in celebrating this remarkable achievement, which represents a great source of national pride and international recognition of Cambodia’s rich cultural heritage, beautiful traditions, customs, and unique national identity.\n\nAs a center dedicated to promoting harmony in couples and family life, we take great pride in supporting the preservation, promotion, and continuation of the beautiful values of Khmer marriage traditions, ensuring that this precious cultural heritage will be passed down from generation to generation.\n\nKhmer Wedding is more than just a ceremony marking the beginning of a new family; it symbolizes love, respect, family unity, commitment, and the precious cultural identity of the Khmer people.\n\n❤️ KouPrenGPret promoting Love, Family Harmony, and Khmer Cultural Heritage.`
+    }
+  },
+  {
     id: '28-nov-2026',
-    dateLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា ២០២៦ (ថ្មី)' : '28 November 2026 (Latest)',
+    dateLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា ២០២៦' : '28 November 2026',
     tabLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា ២០២៦' : '28 Nov 2026',
     tabBadge: lang.value === 'km' ? 'មង្គលការធំ' : 'Grand Wedding',
     title: lang.value === 'km'
@@ -939,8 +979,8 @@ const currentEventIndex = computed(() => {
 const isDropdownOpen = ref(false);
 const dropdownRef = ref(null);
 
-const featuredIds = new Set(['28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026', '15-nov-2026', '14-nov-2026', '12-nov-2026', '07-nov-2026']);
-const recentIds = new Set(['28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026']);
+const featuredIds = new Set(['02-dec-2026', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026', '15-nov-2026', '14-nov-2026', '12-nov-2026', '07-nov-2026']);
+const recentIds = new Set(['02-dec-2026', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026']);
 
 const isFeaturedEvent = (id) => featuredIds.has(id);
 const isRecentEvent = (id) => recentIds.has(id);
@@ -987,9 +1027,9 @@ const handleKeydown = (e) => {
   }
 };
 
-// Cultural Heritage Popup Event State (28 Nov 2026 - Preah Thong Holding Neang Neak's Sbai)
+// Cultural Heritage Popup Event State (02 Dec 2026 UNESCO Khmer Wedding & 28 Nov 2026 Preah Thong)
 const isHeritagePopupOpen = ref(false);
-const HERITAGE_POPUP_KEY = 'hdc_mainevents_preahthong_popup_seen_v1';
+const HERITAGE_POPUP_KEY = 'hdc_mainevents_unesco_02dec2026_popup_seen_v1';
 
 const openHeritagePopup = () => {
   isHeritagePopupOpen.value = true;
@@ -1004,7 +1044,7 @@ const closeHeritagePopup = () => {
 
 const viewGateOpeningPhotos = () => {
   closeHeritagePopup();
-  selectedCategory.value = 'preah-thong';
+  selectedCategory.value = currentEventId.value === '28-nov-2026' ? 'preah-thong' : 'all';
   const galleryEl = document.querySelector('.gallery-main-card');
   if (galleryEl) {
     galleryEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1015,14 +1055,16 @@ onMounted(() => {
   document.addEventListener('click', handleOutsideClick);
   document.addEventListener('keydown', handleKeydown);
 
-  if (route.query.popup === 'preah-thong' || !sessionStorage.getItem(HERITAGE_POPUP_KEY)) {
-    if (route.query.popup === 'preah-thong') {
-      selectedCategory.value = 'preah-thong';
-    }
+  if (route.query.popup === 'preah-thong') {
+    currentEventId.value = '28-nov-2026';
+    selectedCategory.value = 'preah-thong';
     setTimeout(() => {
-      if (currentEventId.value === '28-nov-2026') {
-        openHeritagePopup();
-      }
+      openHeritagePopup();
+    }, 550);
+  } else if (route.query.popup === 'unesco-khmer-wedding' || !sessionStorage.getItem(HERITAGE_POPUP_KEY)) {
+    currentEventId.value = '02-dec-2026';
+    setTimeout(() => {
+      openHeritagePopup();
     }, 550);
   }
 });
@@ -1081,6 +1123,9 @@ const nov28ReelsData = computed(() => getNov28ReelsList(lang.value));
 const activeReelsList = computed(() => {
   if (activeEvent.value.id.startsWith('28-nov-2026')) {
     return nov28ReelsData.value;
+  }
+  if (activeEvent.value.id === '02-dec-2026') {
+    return nov28ReelsData.value.slice(22);
   }
   return activeEvent.value.facebookLinks || [];
 });

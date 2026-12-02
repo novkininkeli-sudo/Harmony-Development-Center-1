@@ -786,7 +786,7 @@ onUnmounted(() => { if (tickerTimer) clearInterval(tickerTimer); document.body.s
 /* ── Dismiss welcome popup (shown once per session per event) ── */
 const showWelcomePopup = ref(false);
 const welcomeDismissed = ref(false);
-const POPUP_STORAGE_KEY = 'hdc_event_popup_seen_28nov2026_preahthong_v11';
+const POPUP_STORAGE_KEY = 'hdc_event_popup_seen_02dec2026_unesco_v12';
 onMounted(() => {
   if (!sessionStorage.getItem(POPUP_STORAGE_KEY)) {
     setTimeout(() => { showWelcomePopup.value = true; }, 800);

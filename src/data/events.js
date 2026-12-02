@@ -299,6 +299,25 @@ export const eventsData = {
     "subtitle": "តាមដានព័ត៌មានទាន់ហេតុការណ៍ កាលវិភាគកម្មវិធី និងសេចក្តីប្រកាសផ្លូវការរបស់ HDC",
     "mainEvents": [
       {
+        "id": 107,
+        "title": "អបអរសាទរ «អាពាហ៍ពិពាហ៍ខ្មែរ» ដែលត្រូវបានចុះក្នុងបញ្ជីសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការយូណេស្កូ (UNESCO)✨",
+        "subtitle": "❤️ គូព្រេងព្រឹទ្ធ – រួមគ្នាថែរក្សាតម្លៃស្នេហា គ្រួសារ និងវប្បធម៌ខ្មែរ",
+        "date": "ថ្ងៃទី ០២ ខែ ធ្នូ ឆ្នាំ ២០២៦",
+        "time": "០២ ធ្នូ ២០២៦",
+        "location": "គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (កោះស្លាកែត ស្ទូឌីយោ)",
+        "tag": "បេតិកភណ្ឌវប្បធម៌អរូបី UNESCO",
+        "image": "/images/events/grand-wedding-28-nov-2026.webp",
+        "videoType": "facebook",
+        "videoUrl": "https://www.facebook.com/share/v/1A5MP1Nm5x/",
+        "facebookUrl": "https://www.facebook.com/share/v/1A5MP1Nm5x/",
+        "facebookLinks": [
+          { "title": "អាពាហ៍ពិពាហ៍ខ្មែរ (វីដេអូ)", "url": "https://www.facebook.com/share/v/1A5MP1Nm5x/" },
+          { "title": "ព្រះថោងតោងស្បៃ (វីដេអូ)", "url": "https://www.facebook.com/share/v/1LR4ZdoC2A/" }
+        ],
+        "link": "/events/main-events?popup=unesco-khmer-wedding",
+        "desc": "អបអរសាទរ «អាពាហ៍ពិពាហ៍ខ្មែរ» ដែលត្រូវបានចុះក្នុងបញ្ជីសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការយូណេស្កូ (UNESCO)✨\n\nមជ្ឈមណ្ឌលសុខដុមរមនា គូព្រេងព្រឹទ្ធ សូមចូលរួមអបអរសាទរយ៉ាងក្លៀវក្លាចំពោះសមិទ្ធផលដ៏មានតម្លៃនេះ ដែលជាមោទនភាពដ៏ធំធេងរបស់ប្រជាជនកម្ពុជា និងជាការទទួលស្គាល់នូវតម្លៃដ៏វិសេសវិសាលនៃប្រពៃណី ទំនៀមទម្លាប់ ពិធីការដ៏ល្អផូរផង់ ព្រមទាំងអត្តសញ្ញាណវប្បធម៌ខ្មែរដែលបានបន្សល់ទុកពីដូនតា។\n\nក្នុងនាមជាមជ្ឈមណ្ឌលដែលលើកកម្ពស់សុខដុមរមនាក្នុងជីវិតគូ និងគ្រួសារ យើងខ្ញុំមានមោទនភាព និងប្តេជ្ញាចូលរួមថែរក្សា លើកតម្កើង និងបន្តផ្សព្វផ្សាយតម្លៃនៃអាពាហ៍ពិពាហ៍ខ្មែរ ដើម្បីឱ្យប្រពៃណីដ៏ផូរផង់នេះបន្តស្ថិតស្ថេរ និងត្រូវបានបន្តពីមួយជំនាន់ទៅមួយជំនាន់។\n\nអាពាហ៍ពិពាហ៍ខ្មែរ មិនត្រឹមតែជាពិធីបង្កើតគ្រួសារថ្មីប៉ុណ្ណោះទេ ប៉ុន្តែជាការបង្ហាញពីសេចក្តីស្រឡាញ់ ការគោរព ការផ្សារភ្ជាប់រវាងគ្រួសារ និងតម្លៃវប្បធម៌ជាតិខ្មែរ។\n\n❤️ គូព្រេងព្រឹទ្ធ – រួមគ្នាថែរក្សាតម្លៃស្នេហា គ្រួសារ និងវប្បធម៌ខ្មែរ។"
+      },
+      {
         "id": 106,
         "title": "គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា ចូលរួមថែរក្សា លើកតម្កើង និងអភិរក្សមរតកវប្បធម៌ខ្មែរ តាមរយៈប្រពៃណី «ព្រះថោងតោងស្បៃ»",
         "subtitle": "ពិធីបើករបងរមាស និងរបងដំរី ក្រោមអធិបតីភាព ឯកឧត្តមកិត្តិសេដ្ឋាបណ្ឌិត ចម ប្រសិទ្ធ",
@@ -704,6 +723,25 @@ export const eventsData = {
     "title": "Main Events & Announcement",
     "subtitle": "Stay informed with real-time news, upcoming summits, and official institutional notices.",
     "mainEvents": [
+      {
+        "id": 107,
+        "title": "Congratulations on the Recognition of “Khmer Wedding” as an Intangible Cultural Heritage of Humanity by UNESCO!",
+        "subtitle": "❤️ KouPrenGPret promoting Love, Family Harmony, and Khmer Cultural Heritage",
+        "date": "December 02, 2026",
+        "time": "December 02, 2026",
+        "location": "KouPrenGPret Harmony Development Center (Koh Slaket Studio)",
+        "tag": "UNESCO Intangible Cultural Heritage",
+        "image": "/images/events/grand-wedding-28-nov-2026.webp",
+        "videoType": "facebook",
+        "videoUrl": "https://www.facebook.com/share/v/1A5MP1Nm5x/",
+        "facebookUrl": "https://www.facebook.com/share/v/1A5MP1Nm5x/",
+        "facebookLinks": [
+          { "title": "Khmer Wedding Ceremony (Video)", "url": "https://www.facebook.com/share/v/1A5MP1Nm5x/" },
+          { "title": "Preah Thong Holding Neang Neak’s Sbai (Video)", "url": "https://www.facebook.com/share/v/1LR4ZdoC2A/" }
+        ],
+        "link": "/events/main-events?popup=unesco-khmer-wedding",
+        "desc": "Congratulations on the Recognition of “Khmer Wedding” as an Intangible Cultural Heritage of Humanity by UNESCO!\n\nKou Plerng Preth – Harmony Development Center proudly joins the Cambodian people in celebrating this remarkable achievement, which represents a great source of national pride and international recognition of Cambodia’s rich cultural heritage, beautiful traditions, customs, and unique national identity.\n\nAs a center dedicated to promoting harmony in couples and family life, we take great pride in supporting the preservation, promotion, and continuation of the beautiful values of Khmer marriage traditions, ensuring that this precious cultural heritage will be passed down from generation to generation.\n\nKhmer Wedding is more than just a ceremony marking the beginning of a new family; it symbolizes love, respect, family unity, commitment, and the precious cultural identity of the Khmer people.\n\n❤️ KouPrenGPret promoting Love, Family Harmony, and Khmer Cultural Heritage."
+      },
       {
         "id": 106,
         "title": "KouPrenGPret Harmony Development Center Preserves and Promotes Khmer Cultural Heritage Through the Traditional Symbol of “Preah Thong Holding Neang Neak’s Sbai.”",
