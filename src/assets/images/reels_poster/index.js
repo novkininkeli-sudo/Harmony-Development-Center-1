@@ -21,6 +21,8 @@ import reel19 from './reel-19.webp';
 import reel20 from './reel-20.webp';
 import reel21 from './reel-21.webp';
 import reel22 from './reel-22.webp';
+import reel23 from './reel-23.webp';
+import reel24 from './reel-24.webp';
 
 export const reelsPosters = {
   1: reel1,
@@ -44,7 +46,9 @@ export const reelsPosters = {
   19: reel19,
   20: reel20,
   21: reel21,
-  22: reel22
+  22: reel22,
+  23: reel23,
+  24: reel24
 };
 
 export const getReelPoster = (id) => reelsPosters[id] || reel1;

@@ -333,7 +333,9 @@ export const eventsData = {
           { "title": "ពិធីហែផ្កាស្លាចូលរោងជ័យ (Reel)", "url": "https://www.facebook.com/share/r/1E874v6ETf/" },
           { "title": "ពិធីព្រះពុទ្ធមន្ត (វគ្គទី២)", "url": "https://www.facebook.com/share/r/1DnwQmHwxG/" },
           { "title": "ពិធីកួចចំណងដៃតូច (Reel)", "url": "https://www.facebook.com/share/r/18Rvcw94Jx/" },
-          { "title": "ពិធីបុកល័ក្ត (វីដេអូ)", "url": "https://www.facebook.com/share/v/18T5KKzLoy/" }
+          { "title": "ពិធីបុកល័ក្ត (វីដេអូ)", "url": "https://www.facebook.com/share/v/18T5KKzLoy/" },
+          { "title": "អាពាហ៍ពិពាហ៍ខ្មែរ (វីដេអូ)", "url": "https://www.facebook.com/share/v/1A5MP1Nm5x/" },
+          { "title": "ព្រះថោងតោងស្បៃ (វីដេអូ)", "url": "https://www.facebook.com/share/v/1LR4ZdoC2A/" }
         ],
         "videoIframeUrl": "https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1",
         "link": "/events/main-events?popup=preah-thong",
@@ -737,7 +739,9 @@ export const eventsData = {
           { "title": "Phka Sla Procession (Reel)", "url": "https://www.facebook.com/share/r/1E874v6ETf/" },
           { "title": "Preah Puth Mon Blessing (Part 2)", "url": "https://www.facebook.com/share/r/1DnwQmHwxG/" },
           { "title": "Wrist-Tying Blessing Ceremony (Reel)", "url": "https://www.facebook.com/share/r/18Rvcw94Jx/" },
-          { "title": "Traditional Bok Leak Ceremony (Video)", "url": "https://www.facebook.com/share/v/18T5KKzLoy/" }
+          { "title": "Traditional Bok Leak Ceremony (Video)", "url": "https://www.facebook.com/share/v/18T5KKzLoy/" },
+          { "title": "Khmer Wedding Ceremony (Video)", "url": "https://www.facebook.com/share/v/1A5MP1Nm5x/" },
+          { "title": "Preah Thong Holding Neang Neak’s Sbai (Video)", "url": "https://www.facebook.com/share/v/1LR4ZdoC2A/" }
         ],
         "videoIframeUrl": "https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1",
         "link": "/events/main-events?popup=preah-thong",

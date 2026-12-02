@@ -245,5 +245,27 @@ export const getNov28ReelsList = (lang = 'km') => [
     embedUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FKohSlaketStudios%2Fvideos%2F2078267026155607%2F&show_text=0&width=360',
     poster: reelsPosters[22],
     tag: lang === 'km' ? 'ពិធីបុកល័ក្ត' : 'Bok Leak'
+  },
+  {
+    id: 23,
+    title: lang === 'km' ? 'អាពាហ៍ពិពាហ៍ខ្មែរ (វីដេអូ)' : 'Khmer Wedding Ceremony (Video)',
+    subtitle: lang === 'km' ? 'មង្គលការ ២៨ វិច្ឆិកា ២០២៦' : 'Wedding 28 Nov 2026',
+    url: 'https://www.facebook.com/share/v/1A5MP1Nm5x/',
+    facebookUrl: 'https://www.facebook.com/reel/1161433886258658/',
+    videoId: '1161433886258658',
+    embedUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1161433886258658%2F&show_text=0&width=360',
+    poster: reelsPosters[23],
+    tag: lang === 'km' ? 'អាពាហ៍ពិពាហ៍ខ្មែរ' : 'Khmer Wedding'
+  },
+  {
+    id: 24,
+    title: lang === 'km' ? 'ព្រះថោងតោងស្បៃ (វីដេអូ)' : 'Preah Thong Holding Neang Neak’s Sbai (Video)',
+    subtitle: lang === 'km' ? 'មង្គលការ ២៨ វិច្ឆិកា ២០២៦' : 'Wedding 28 Nov 2026',
+    url: 'https://www.facebook.com/share/v/1LR4ZdoC2A/',
+    facebookUrl: 'https://www.facebook.com/reel/1185537093809796/',
+    videoId: '1185537093809796',
+    embedUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1185537093809796%2F&show_text=0&width=360',
+    poster: reelsPosters[24],
+    tag: lang === 'km' ? 'ព្រះថោងតោងស្បៃ' : 'Preah Thong'
   }
 ];

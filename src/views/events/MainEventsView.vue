@@ -676,7 +676,9 @@ const eventsList = computed(() => [
       { title: lang.value === 'km' ? 'ពិធីហែផ្កាស្លាចូលរោងជ័យ (Reel)' : 'Phka Sla Procession (Reel)', url: 'https://www.facebook.com/share/r/1E874v6ETf/' },
       { title: lang.value === 'km' ? 'ពិធីព្រះពុទ្ធមន្ត (វគ្គទី២)' : 'Preah Puth Mon Blessing (Part 2)', url: 'https://www.facebook.com/share/r/1DnwQmHwxG/' },
       { title: lang.value === 'km' ? 'ពិធីកួចចំណងដៃតូច (Reel)' : 'Wrist-Tying Blessing Ceremony (Reel)', url: 'https://www.facebook.com/share/r/18Rvcw94Jx/' },
-      { title: lang.value === 'km' ? 'ពិធីបុកល័ក្ត (វីដេអូ)' : 'Traditional Bok Leak Ceremony (Video)', url: 'https://www.facebook.com/share/v/18T5KKzLoy/' }
+      { title: lang.value === 'km' ? 'ពិធីបុកល័ក្ត (វីដេអូ)' : 'Traditional Bok Leak Ceremony (Video)', url: 'https://www.facebook.com/share/v/18T5KKzLoy/' },
+      { title: lang.value === 'km' ? 'អាពាហ៍ពិពាហ៍ខ្មែរ (វីដេអូ)' : 'Khmer Wedding Ceremony (Video)', url: 'https://www.facebook.com/share/v/1A5MP1Nm5x/' },
+      { title: lang.value === 'km' ? 'ព្រះថោងតោងស្បៃ (វីដេអូ)' : 'Preah Thong Holding Neang Neak’s Sbai (Video)', url: 'https://www.facebook.com/share/v/1LR4ZdoC2A/' }
     ],
     videoIframeUrl: 'https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1'
   },
