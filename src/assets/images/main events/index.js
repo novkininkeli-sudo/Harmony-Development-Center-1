@@ -1,4 +1,5 @@
 // Dynamic image loader for Main Events photo gallery
+const dec03EventImages = import.meta.glob('./03.12.2026/*.webp', { eager: true, import: 'default' });
 const dec02EventImages = import.meta.glob('./02.12.2026/*.webp', { eager: true, import: 'default' });
 const nov28PreahThongImages = import.meta.glob('./28.11.2026-preah-thong/*.webp', { eager: true, import: 'default' });
 const nov28SoatMonImages = import.meta.glob('./28.11.2026-soat-mon/*.webp', { eager: true, import: 'default' });
@@ -18,6 +19,16 @@ const nov12EventImages = import.meta.glob('./12.11.2026/*.webp', { eager: true, 
 const nov01EventImages = import.meta.glob('./01.11.2026/*.webp', { eager: true, import: 'default' });
 const nov03EventImages = import.meta.glob('./03.11.2026/*.webp', { eager: true, import: 'default' });
 const nov07EventImages = import.meta.glob('./07.11.2026/*.webp', { eager: true, import: 'default' });
+
+/**
+ * Get all compressed WebP photos for 03.12.2026 (UNESCO Khmer Traditional Wedding Profile Frame Campaign)
+ * @returns {string[]} Array of image URLs
+ */
+export function getDec03EventPhotos() {
+  return Object.keys(dec03EventImages)
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))
+    .map(k => dec03EventImages[k]);
+}
 
 /**
  * Get all compressed WebP photos for 02.12.2026 (UNESCO Khmer Wedding Heritage Celebration)

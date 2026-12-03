@@ -455,6 +455,17 @@
             </div>
 
             <div class="heritage-popup-footer">
+              <a
+                v-if="activeEvent.heritageSpotlight.externalUrl"
+                :href="activeEvent.heritageSpotlight.externalUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hp-gallery-btn"
+                style="text-decoration: none;"
+              >
+                <ExternalLink size="14" />
+                <span>{{ activeEvent.heritageSpotlight.externalLabel || 'Facebook' }}</span>
+              </a>
               <button type="button" class="hp-gallery-btn" @click="viewGateOpeningPhotos">
                 <Camera size="14" />
                 <span>{{ activeEvent.heritageSpotlight.ctaLabel || (lang === 'km' ? 'ទស្សនារូបភាព «ព្រះថោងតោងស្បៃ»' : 'View Preah Thong Photos') }}</span>
@@ -479,7 +490,7 @@ import RightSidebar from '../../components/layout/RightSidebar.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
 import TikTokReelsModal from '../../components/common/TikTokReelsModal.vue';
 import { getNov28ReelsList } from '../../data/nov28Reels.js';
-import { getDec02EventPhotos, getNov28PreahThongPhotos, getNov28SoatMonPhotos, getNov28KroungPealyPhotos, getNov28GateOpeningPhotos, getNov28PhkaSlaPhotos, getNov28HairStylingPhotos, getNov28EventPhotos, getNov24EventPhotos, getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos, getNov23EventPhotos } from '../../assets/images/main events/index.js';
+import { getDec03EventPhotos, getDec02EventPhotos, getNov28PreahThongPhotos, getNov28SoatMonPhotos, getNov28KroungPealyPhotos, getNov28GateOpeningPhotos, getNov28PhkaSlaPhotos, getNov28HairStylingPhotos, getNov28EventPhotos, getNov24EventPhotos, getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos, getNov23EventPhotos } from '../../assets/images/main events/index.js';
 import { 
   Calendar, 
   MapPin, 
@@ -501,8 +512,8 @@ import {
 const { t, lang } = useLanguage();
 const route = useRoute();
 
-// Current active event selection (defaults to Latest Event: 02-dec-2026)
-const currentEventId = ref('02-dec-2026');
+// Current active event selection (defaults to Latest Event: 03-dec-2026)
+const currentEventId = ref('03-dec-2026');
 
 // Load photos from assets
 const nov28PreahThongRawUrls = getNov28PreahThongPhotos();
@@ -598,6 +609,7 @@ const allNov28Photos = computed(() => {
   return combined;
 });
 
+const dec03RawUrls = getDec03EventPhotos();
 const dec02RawUrls = getDec02EventPhotos();
 const nov24RawUrls = getNov24EventPhotos();
 const nov23RawUrls = getNov23EventPhotos();
@@ -613,8 +625,48 @@ const nov01RawUrls = getMainEventPhotos();
 
 const eventsList = computed(() => [
   {
+    id: '03-dec-2026',
+    dateLabel: lang.value === 'km' ? '០៣ ធ្នូ ២០២៦ (ថ្មី)' : '03 December 2026 (Latest)',
+    tabLabel: lang.value === 'km' ? '០៣ ធ្នូ ២០២៦' : '03 Dec 2026',
+    tabBadge: lang.value === 'km' ? 'ប្តូរប្រូហ្វាល់ UNESCO' : 'Profile Frame UNESCO',
+    title: lang.value === 'km'
+      ? 'តស់ៗ! នាំគ្នាប្តូរប្រូហ្វាល់ទាំងអស់គ្នាដើម្បីអបអរសាទរ ការដាក់បញ្ចូល “អាពាហ៍ពិពាហ៍ខ្មែរ” ជាសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ របស់អង្គការយូណេស្កូ នៅទីក្រុងXiamen សាធារណរដ្ឋប្រជាមានិតចិន នៅថ្ងៃទី២ ខែធ្នូ ឆ្នាំ២០២៦'
+      : 'Let’s all join together in changing our profile pictures to celebrate the inscription of “Khmer Traditional Wedding” on UNESCO’s Representative List of the Intangible Cultural Heritage of Humanity, announced in Xiamen, People’s Republic of China, on December 2, 2026.',
+    desc: lang.value === 'km'
+      ? `តស់ៗ! នាំគ្នាប្តូរប្រូហ្វាល់ទាំងអស់គ្នាដើម្បីអបអរសាទរ ការដាក់បញ្ចូល “អាពាហ៍ពិពាហ៍ខ្មែរ” ជាសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ របស់អង្គការយូណេស្កូ នៅទីក្រុងXiamen សាធារណរដ្ឋប្រជាមានិតចិន នៅថ្ងៃទី២ ខែធ្នូ ឆ្នាំ២០២៦\n\n>> តំណភ្ជាប់សម្រាប់បន្ថែមស៊ុមរូបភាពប្រវត្តិរូបនៅក្នុងមតិយោបល់ខាងក្រោម<<\n\nhttps://www.facebook.com/share/p/14zUgMzQrrf/`
+      : `Let’s all join together in changing our profile pictures to celebrate the inscription of “Khmer Traditional Wedding” on UNESCO’s Representative List of the Intangible Cultural Heritage of Humanity, announced in Xiamen, People’s Republic of China, on December 2, 2026.\n\n>> The link to add the profile frame is in the comments below.\n\nhttps://www.facebook.com/share/p/14zUgMzQrrf/`,
+    photos: dec03RawUrls.map((src, index) => ({
+      id: index,
+      src,
+      isDrone: false,
+      originalIndex: index,
+      alt: `03 Dec 2026 Khmer Traditional Wedding UNESCO Profile Frame Photo ${index + 1}`
+    })),
+    hasCategories: false,
+    hasVideo: false,
+    facebookUrl: 'https://www.facebook.com/share/p/14zUgMzQrrf/',
+    heritageSpotlight: {
+      badge: lang.value === 'km' ? 'យុទ្ធនាការស៊ុមប្រូហ្វាល់ UNESCO • ០៣ ធ្នូ ២០២៦' : 'UNESCO Profile Frame Campaign • 03 DEC 2026',
+      dateLabel: lang.value === 'km' ? '០៣ ធ្នូ ២០២៦' : '03 DEC 2026',
+      location: lang.value === 'km' ? 'គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' : 'KouPrenGPret Harmony Development Center',
+      image: '/images/events/khmer-wedding-profile-frame-03-dec-2026.webp',
+      externalUrl: 'https://www.facebook.com/share/p/14zUgMzQrrf/',
+      externalLabel: lang.value === 'km' ? 'បើកតំណប្តូរប្រូហ្វាល់ (Facebook)' : 'Open Profile Frame Link (Facebook)',
+      ctaLabel: lang.value === 'km' ? 'ទស្សនារូបភាពស៊ុមប្រូហ្វាល់' : 'View Frame Poster',
+      title: lang.value === 'km'
+        ? 'តស់ៗ! នាំគ្នាប្តូរប្រូហ្វាល់ទាំងអស់គ្នាដើម្បីអបអរសាទរ “អាពាហ៍ពិពាហ៍ខ្មែរ” របស់អង្គការយូណេស្កូ'
+        : 'Let’s Change Our Profile Pictures to Celebrate UNESCO Inscription of “Khmer Traditional Wedding”!',
+      excerpt: lang.value === 'km'
+        ? 'ប្រកាសនៅទីក្រុង Xiamen សាធារណរដ្ឋប្រជាមានិតចិន ថ្ងៃទី២ ខែធ្នូ ឆ្នាំ២០២៦ • ចុចបន្ថែមស៊ុមរូបភាព...'
+        : 'Announced in Xiamen, People’s Republic of China, on December 2, 2026 • Add the profile frame...',
+      fullText: lang.value === 'km'
+        ? `តស់ៗ! នាំគ្នាប្តូរប្រូហ្វាល់ទាំងអស់គ្នាដើម្បីអបអរសាទរ ការដាក់បញ្ចូល “អាពាហ៍ពិពាហ៍ខ្មែរ” ជាសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ របស់អង្គការយូណេស្កូ នៅទីក្រុងXiamen សាធារណរដ្ឋប្រជាមានិតចិន នៅថ្ងៃទី២ ខែធ្នូ ឆ្នាំ២០២៦\n\n>> តំណភ្ជាប់សម្រាប់បន្ថែមស៊ុមរូបភាពប្រវត្តិរូបនៅក្នុងមតិយោបល់ខាងក្រោម<<\n\nតំណភ្ជាប់ Facebook ៖ https://www.facebook.com/share/p/14zUgMzQrrf/`
+        : `Let’s all join together in changing our profile pictures to celebrate the inscription of “Khmer Traditional Wedding” on UNESCO’s Representative List of the Intangible Cultural Heritage of Humanity, announced in Xiamen, People’s Republic of China, on December 2, 2026.\n\n>> The link to add the profile frame is in the comments below.\n\nFacebook Post Link: https://www.facebook.com/share/p/14zUgMzQrrf/`
+    }
+  },
+  {
     id: '02-dec-2026',
-    dateLabel: lang.value === 'km' ? '០២ ធ្នូ ២០២៦ (ថ្មី)' : '02 December 2026 (Latest)',
+    dateLabel: lang.value === 'km' ? '០២ ធ្នូ ២០២៦' : '02 December 2026',
     tabLabel: lang.value === 'km' ? '០២ ធ្នូ ២០២៦' : '02 Dec 2026',
     tabBadge: lang.value === 'km' ? 'UNESCO អាពាហ៍ពិពាហ៍ខ្មែរ' : 'UNESCO Khmer Wedding',
     title: lang.value === 'km'
@@ -980,8 +1032,8 @@ const currentEventIndex = computed(() => {
 const isDropdownOpen = ref(false);
 const dropdownRef = ref(null);
 
-const featuredIds = new Set(['02-dec-2026', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026', '15-nov-2026', '14-nov-2026', '12-nov-2026', '07-nov-2026']);
-const recentIds = new Set(['02-dec-2026', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026']);
+const featuredIds = new Set(['03-dec-2026', '02-dec-2026', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026', '15-nov-2026', '14-nov-2026', '12-nov-2026', '07-nov-2026']);
+const recentIds = new Set(['03-dec-2026', '02-dec-2026', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026']);
 
 const isFeaturedEvent = (id) => featuredIds.has(id);
 const isRecentEvent = (id) => recentIds.has(id);
@@ -1028,9 +1080,9 @@ const handleKeydown = (e) => {
   }
 };
 
-// Cultural Heritage Popup Event State (02 Dec 2026 UNESCO Khmer Wedding & 28 Nov 2026 Preah Thong)
+// Cultural Heritage Popup Event State (03 Dec 2026 Profile Frame, 02 Dec 2026 UNESCO Khmer Wedding, 28 Nov 2026 Preah Thong)
 const isHeritagePopupOpen = ref(false);
-const HERITAGE_POPUP_KEY = 'hdc_mainevents_unesco_02dec2026_popup_seen_v1';
+const HERITAGE_POPUP_KEY = 'hdc_mainevents_03dec2026_profileframe_popup_seen_v1';
 
 const openHeritagePopup = () => {
   isHeritagePopupOpen.value = true;
@@ -1062,8 +1114,13 @@ onMounted(() => {
     setTimeout(() => {
       openHeritagePopup();
     }, 550);
-  } else if (route.query.popup === 'unesco-khmer-wedding' || !sessionStorage.getItem(HERITAGE_POPUP_KEY)) {
+  } else if (route.query.popup === 'unesco-khmer-wedding') {
     currentEventId.value = '02-dec-2026';
+    setTimeout(() => {
+      openHeritagePopup();
+    }, 550);
+  } else if (route.query.popup === 'profile-frame-03dec' || !sessionStorage.getItem(HERITAGE_POPUP_KEY)) {
+    currentEventId.value = '03-dec-2026';
     setTimeout(() => {
       openHeritagePopup();
     }, 550);

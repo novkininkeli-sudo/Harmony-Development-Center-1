@@ -299,6 +299,24 @@ export const eventsData = {
     "subtitle": "តាមដានព័ត៌មានទាន់ហេតុការណ៍ កាលវិភាគកម្មវិធី និងសេចក្តីប្រកាសផ្លូវការរបស់ HDC",
     "mainEvents": [
       {
+        "id": 108,
+        "title": "តស់ៗ! នាំគ្នាប្តូរប្រូហ្វាល់ទាំងអស់គ្នាដើម្បីអបអរសាទរ ការដាក់បញ្ចូល “អាពាហ៍ពិពាហ៍ខ្មែរ” ជាសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ របស់អង្គការយូណេស្កូ",
+        "subtitle": "ប្រកាសនៅទីក្រុង Xiamen សាធារណរដ្ឋប្រជាមានិតចិន ថ្ងៃទី២ ខែធ្នូ ឆ្នាំ២០២៦",
+        "date": "ថ្ងៃទី ០៣ ខែ ធ្នូ ឆ្នាំ ២០២៦",
+        "time": "០៣ ធ្នូ ២០២៦",
+        "location": "គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (ស៊ុមរូបភាពប្រវត្តិរូប UNESCO)",
+        "tag": "ប្តូរប្រូហ្វាល់អបអរ UNESCO",
+        "image": "/images/events/khmer-wedding-profile-frame-03-dec-2026.webp",
+        "videoType": "facebook",
+        "videoUrl": "https://www.facebook.com/share/p/14zUgMzQrrf/",
+        "facebookUrl": "https://www.facebook.com/share/p/14zUgMzQrrf/",
+        "facebookLinks": [
+          { "title": "តំណភ្ជាប់ផុស និងបន្ថែមស៊ុមប្រូហ្វាល់ (Facebook)", "url": "https://www.facebook.com/share/p/14zUgMzQrrf/" }
+        ],
+        "link": "/events/main-events?popup=profile-frame-03dec",
+        "desc": "តស់ៗ! នាំគ្នាប្តូរប្រូហ្វាល់ទាំងអស់គ្នាដើម្បីអបអរសាទរ ការដាក់បញ្ចូល “អាពាហ៍ពិពាហ៍ខ្មែរ” ជាសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ របស់អង្គការយូណេស្កូ នៅទីក្រុងXiamen សាធារណរដ្ឋប្រជាមានិតចិន នៅថ្ងៃទី២ ខែធ្នូ ឆ្នាំ២០២៦\n\n>> តំណភ្ជាប់សម្រាប់បន្ថែមស៊ុមរូបភាពប្រវត្តិរូបនៅក្នុងមតិយោបល់ខាងក្រោម<<\n\nhttps://www.facebook.com/share/p/14zUgMzQrrf/"
+      },
+      {
         "id": 107,
         "title": "អបអរសាទរ «អាពាហ៍ពិពាហ៍ខ្មែរ» ដែលត្រូវបានចុះក្នុងបញ្ជីសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការយូណេស្កូ (UNESCO)✨",
         "subtitle": "❤️ គូព្រេងព្រឹទ្ធ – រួមគ្នាថែរក្សាតម្លៃស្នេហា គ្រួសារ និងវប្បធម៌ខ្មែរ",
@@ -723,6 +741,24 @@ export const eventsData = {
     "title": "Main Events & Announcement",
     "subtitle": "Stay informed with real-time news, upcoming summits, and official institutional notices.",
     "mainEvents": [
+      {
+        "id": 108,
+        "title": "Let’s all join together in changing our profile pictures to celebrate the inscription of “Khmer Traditional Wedding” on UNESCO’s Intangible Cultural Heritage List!",
+        "subtitle": "Announced in Xiamen, People’s Republic of China, on December 2, 2026",
+        "date": "December 03, 2026",
+        "time": "December 03, 2026",
+        "location": "KouPrenGPret Harmony Development Center (UNESCO Profile Frame Campaign)",
+        "tag": "UNESCO Profile Frame Campaign",
+        "image": "/images/events/khmer-wedding-profile-frame-03-dec-2026.webp",
+        "videoType": "facebook",
+        "videoUrl": "https://www.facebook.com/share/p/14zUgMzQrrf/",
+        "facebookUrl": "https://www.facebook.com/share/p/14zUgMzQrrf/",
+        "facebookLinks": [
+          { "title": "Open Facebook Post & Profile Frame Link", "url": "https://www.facebook.com/share/p/14zUgMzQrrf/" }
+        ],
+        "link": "/events/main-events?popup=profile-frame-03dec",
+        "desc": "Let’s all join together in changing our profile pictures to celebrate the inscription of “Khmer Traditional Wedding” on UNESCO’s Representative List of the Intangible Cultural Heritage of Humanity, announced in Xiamen, People’s Republic of China, on December 2, 2026.\n\n>> The link to add the profile frame is in the comments below.\n\nhttps://www.facebook.com/share/p/14zUgMzQrrf/"
+      },
       {
         "id": 107,
         "title": "Congratulations on the Recognition of “Khmer Wedding” as an Intangible Cultural Heritage of Humanity by UNESCO!",
