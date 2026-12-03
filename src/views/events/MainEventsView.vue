@@ -104,35 +104,42 @@
           <div
             v-if="activeEvent.externalLink"
             class="twibbon-campaign-card"
-            style="margin-top: 18px; padding: 16px 18px; border-radius: 14px; background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border: 2px solid #d4af37; box-shadow: 0 8px 22px rgba(180, 130, 30, 0.14); display: flex; align-items: center; justify-content: space-between; gap: 16px;"
+            style="margin-top: 18px; padding: 24px 20px; border-radius: 16px; background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border: 2px solid #d4af37; box-shadow: 0 8px 24px rgba(180, 130, 30, 0.14); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px;"
           >
-            <div class="twibbon-card-left">
-              <div v-if="activeEvent.externalPreview" class="twibbon-preview-thumb">
-                <img
-                  :src="activeEvent.externalPreview"
-                  :alt="activeEvent.externalCardTitle || activeEvent.title"
-                  loading="lazy"
-                />
-              </div>
-              <div class="twibbon-card-info">
-                <span class="twibbon-pill">
-                  <Sparkles size="12" />
-                  <span>{{ activeEvent.externalBadge || 'UNESCO Campaign' }}</span>
-                </span>
-                <h3 class="twibbon-card-title">{{ activeEvent.externalCardTitle }}</h3>
-                <p class="twibbon-card-desc">{{ activeEvent.externalCardDesc }}</p>
-              </div>
+            <div
+              v-if="activeEvent.externalPreview"
+              class="twibbon-preview-thumb"
+              style="width: 100%; max-width: 340px; aspect-ratio: 1 / 1; border-radius: 16px; overflow: hidden; border: 3px solid #d4af37; box-shadow: 0 12px 28px rgba(129, 24, 47, 0.18); background: #ffffff; cursor: pointer;"
+              @click="openGalleryModal(0)"
+              :title="lang === 'km' ? 'ចុចដើម្បីពង្រីករូបភាពគំរូ' : 'Click to enlarge preview'"
+            >
+              <img
+                :src="activeEvent.externalPreview"
+                :alt="activeEvent.externalCardTitle || activeEvent.title"
+                style="width: 100%; height: 100%; object-fit: cover; display: block;"
+                loading="lazy"
+              />
             </div>
+
+            <div class="twibbon-card-info" style="max-width: 560px; text-align: center;">
+              <span class="twibbon-pill">
+                <Sparkles size="12" />
+                <span>{{ activeEvent.externalBadge || 'UNESCO Campaign' }}</span>
+              </span>
+              <h3 class="twibbon-card-title">{{ activeEvent.externalCardTitle }}</h3>
+              <p class="twibbon-card-desc">{{ activeEvent.externalCardDesc }}</p>
+            </div>
+
             <a
               :href="activeEvent.externalLink"
               target="_blank"
               rel="noopener noreferrer"
               class="twibbon-upload-btn"
-              style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 999px; background: linear-gradient(135deg, #9a1d39 0%, #c81e42 55%, #d97706 100%); color: #ffffff; border: 2px solid #fde68a; box-shadow: 0 6px 18px rgba(154, 29, 57, 0.34), 0 0 0 3px rgba(245, 158, 11, 0.25); text-decoration: none; font-weight: 700;"
+              style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 30px; border-radius: 999px; background: linear-gradient(135deg, #9a1d39 0%, #c81e42 55%, #d97706 100%); color: #ffffff; border: 2px solid #fde68a; box-shadow: 0 6px 18px rgba(154, 29, 57, 0.34), 0 0 0 3px rgba(245, 158, 11, 0.25); text-decoration: none; font-weight: 700;"
             >
-              <Upload size="16" />
+              <Upload size="17" />
               <span>{{ activeEvent.externalLinkLabel || 'Upload Photo' }}</span>
-              <ExternalLink size="14" />
+              <ExternalLink size="15" />
             </a>
           </div>
         </div>
@@ -2231,34 +2238,34 @@ const closeReelsModal = () => {
 /* Twibbonize Profile Frame Upload Card */
 .twibbon-campaign-card {
   margin-top: 18px;
-  padding: 16px 18px;
-  border-radius: 14px;
+  padding: 24px 20px;
+  border-radius: 16px;
   background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-  border: 1.5px solid rgba(212, 175, 55, 0.75);
-  box-shadow: 0 8px 22px rgba(180, 130, 30, 0.12);
+  border: 2px solid #d4af37;
+  box-shadow: 0 8px 24px rgba(180, 130, 30, 0.14);
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  text-align: center;
   gap: 16px;
 }
 
-.twibbon-card-left {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex: 1;
-  min-width: 0;
-}
-
 .twibbon-preview-thumb {
-  width: 68px;
-  height: 68px;
-  border-radius: 12px;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
   overflow: hidden;
-  border: 2px solid #d4af37;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  border: 3px solid #d4af37;
+  box-shadow: 0 12px 28px rgba(129, 24, 47, 0.18);
   flex-shrink: 0;
   background: #ffffff;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.twibbon-preview-thumb:hover {
+  transform: scale(1.02);
+  box-shadow: 0 16px 34px rgba(129, 24, 47, 0.24);
 }
 
 .twibbon-preview-thumb img {
@@ -2270,38 +2277,39 @@ const closeReelsModal = () => {
 
 .twibbon-card-info {
   min-width: 0;
-  text-align: left;
+  max-width: 560px;
+  text-align: center;
 }
 
 .twibbon-pill {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 3px 10px;
+  padding: 4px 12px;
   border-radius: 999px;
   background: #81182f;
   color: #fde68a;
   font-family: var(--font-khmer-title, sans-serif);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  margin-bottom: 5px;
+  margin-bottom: 8px;
 }
 
 .twibbon-card-title {
-  margin: 0 0 3px;
+  margin: 0 0 6px;
   font-family: var(--font-khmer-title, sans-serif);
-  font-size: 0.98rem;
+  font-size: 1.05rem;
   font-weight: 800;
   color: #002d5c;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .twibbon-campaign-card .twibbon-card-desc {
   margin: 0;
-  font-size: 0.83rem;
+  font-size: 0.88rem;
   color: #334155 !important;
   opacity: 1 !important;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 .section-title-box .twibbon-upload-btn {
@@ -2309,12 +2317,12 @@ const closeReelsModal = () => {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 12px 22px;
+  padding: 13px 30px;
   border-radius: 999px;
   background: linear-gradient(135deg, #9a1d39 0%, #c81e42 55%, #d97706 100%) !important;
   color: #ffffff !important;
   font-family: var(--font-khmer-title, sans-serif);
-  font-size: 0.88rem;
+  font-size: 0.94rem;
   font-weight: 700;
   text-decoration: none !important;
   white-space: nowrap;
@@ -2332,13 +2340,16 @@ const closeReelsModal = () => {
 
 @media (max-width: 768px) {
   .twibbon-campaign-card {
-    flex-direction: column !important;
-    align-items: stretch !important;
-    padding: 14px !important;
+    padding: 18px 14px !important;
+  }
+
+  .twibbon-preview-thumb {
+    max-width: 280px !important;
   }
 
   .section-title-box .twibbon-upload-btn {
     width: 100% !important;
+    max-width: 340px;
     box-sizing: border-box;
   }
 }
