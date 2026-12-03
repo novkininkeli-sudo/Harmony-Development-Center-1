@@ -146,7 +146,7 @@
       </div>
 
       <!-- Photo Gallery Section -->
-      <section class="content-box gallery-main-card">
+      <section v-if="!activeEvent.hideGallery" class="content-box gallery-main-card">
         <div class="gallery-controls-header">
           <div class="header-left">
             <Camera size="18" class="gold-ico" />
@@ -587,6 +587,7 @@ const eventsList = computed(() => [
     })),
     hasCategories: false,
     hasVideo: false,
+    hideGallery: true,
     externalLink: 'https://twb.nz/twb-1w91',
     externalPreview: dec03RawUrls[0] || '/images/events/khmer-wedding-profile-frame-03-dec-2026.webp',
     externalBadge: lang.value === 'km' ? 'គាំទ្រ «អាពាហ៍ពិពាហ៍ខ្មែរ» UNESCO' : 'Support Khmer Wedding • UNESCO',
