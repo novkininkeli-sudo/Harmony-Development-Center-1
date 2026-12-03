@@ -101,15 +101,33 @@
             {{ activeEvent.desc }}
           </p>
 
-          <div v-if="activeEvent.externalLink" class="event-inline-actions">
+          <div v-if="activeEvent.externalLink" class="twibbon-campaign-card">
+            <div class="twibbon-card-left">
+              <div v-if="activeEvent.externalPreview" class="twibbon-preview-thumb">
+                <img
+                  :src="activeEvent.externalPreview"
+                  :alt="activeEvent.externalCardTitle || activeEvent.title"
+                  loading="lazy"
+                />
+              </div>
+              <div class="twibbon-card-info">
+                <span class="twibbon-pill">
+                  <Sparkles size="12" />
+                  <span>{{ activeEvent.externalBadge || 'UNESCO Campaign' }}</span>
+                </span>
+                <h3 class="twibbon-card-title">{{ activeEvent.externalCardTitle }}</h3>
+                <p class="twibbon-card-desc">{{ activeEvent.externalCardDesc }}</p>
+              </div>
+            </div>
             <a
               :href="activeEvent.externalLink"
               target="_blank"
               rel="noopener noreferrer"
-              class="event-inline-fb-btn"
+              class="twibbon-upload-btn"
             >
-              <ExternalLink size="15" />
-              <span>{{ activeEvent.externalLinkLabel || 'Facebook' }}</span>
+              <Upload size="16" />
+              <span>{{ activeEvent.externalLinkLabel || 'Upload Photo' }}</span>
+              <ExternalLink size="14" />
             </a>
           </div>
         </div>
@@ -416,6 +434,7 @@ import {
   Film,
   Play,
   ExternalLink,
+  Upload,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -545,8 +564,8 @@ const eventsList = computed(() => [
       ? 'តស់ៗ! នាំគ្នាប្តូរប្រូហ្វាល់ទាំងអស់គ្នាដើម្បីអបអរសាទរ ការដាក់បញ្ចូល “អាពាហ៍ពិពាហ៍ខ្មែរ” ជាសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ របស់អង្គការយូណេស្កូ នៅទីក្រុងXiamen សាធារណរដ្ឋប្រជាមានិតចិន នៅថ្ងៃទី២ ខែធ្នូ ឆ្នាំ២០២៦'
       : 'Let’s all join together in changing our profile pictures to celebrate the inscription of “Khmer Traditional Wedding” on UNESCO’s Representative List of the Intangible Cultural Heritage of Humanity, announced in Xiamen, People’s Republic of China, on December 2, 2026.',
     desc: lang.value === 'km'
-      ? `តស់ៗ! នាំគ្នាប្តូរប្រូហ្វាល់ទាំងអស់គ្នាដើម្បីអបអរសាទរ ការដាក់បញ្ចូល “អាពាហ៍ពិពាហ៍ខ្មែរ” ជាសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ របស់អង្គការយូណេស្កូ នៅទីក្រុងXiamen សាធារណរដ្ឋប្រជាមានិតចិន នៅថ្ងៃទី២ ខែធ្នូ ឆ្នាំ២០២៦\n\n>> តំណភ្ជាប់សម្រាប់បន្ថែមស៊ុមរូបភាពប្រវត្តិរូបនៅក្នុងមតិយោបល់ខាងក្រោម<<\n\nhttps://www.facebook.com/share/p/14zUgMzQrrf/`
-      : `Let’s all join together in changing our profile pictures to celebrate the inscription of “Khmer Traditional Wedding” on UNESCO’s Representative List of the Intangible Cultural Heritage of Humanity, announced in Xiamen, People’s Republic of China, on December 2, 2026.\n\n>> The link to add the profile frame is in the comments below.\n\nhttps://www.facebook.com/share/p/14zUgMzQrrf/`,
+      ? `តស់ៗ! នាំគ្នាប្តូរប្រូហ្វាល់ទាំងអស់គ្នាដើម្បីអបអរសាទរ ការដាក់បញ្ចូល “អាពាហ៍ពិពាហ៍ខ្មែរ” ជាសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ របស់អង្គការយូណេស្កូ នៅទីក្រុង Xiamen សាធារណរដ្ឋប្រជាមានិតចិន នៅថ្ងៃទី២ ខែធ្នូ ឆ្នាំ២០២៦។\n\nសូមចូលរួមបង្ហោះរូបភាពរបស់អ្នកតាមរយៈតំណភ្ជាប់ខាងក្រោម ដើម្បីបង្កើតស៊ុមប្រូហ្វាល់អបអរសាទរ និងគាំទ្រ “អាពាហ៍ពិពាហ៍ខ្មែរ” ទាំងអស់គ្នា!`
+      : `Let’s all join together in changing our profile pictures to celebrate the inscription of “Khmer Traditional Wedding” on UNESCO’s Representative List of the Intangible Cultural Heritage of Humanity, announced in Xiamen, People’s Republic of China, on December 2, 2026.\n\nUpload your photo via the link below to generate your commemorative profile frame and show your support for Khmer Traditional Wedding!`,
     photos: dec03RawUrls.map((src, index) => ({
       id: index,
       src,
@@ -556,9 +575,16 @@ const eventsList = computed(() => [
     })),
     hasCategories: false,
     hasVideo: false,
-    facebookUrl: 'https://www.facebook.com/share/p/14zUgMzQrrf/',
-    externalLink: 'https://www.facebook.com/share/p/14zUgMzQrrf/',
-    externalLinkLabel: lang.value === 'km' ? 'បើកតំណប្តូរប្រូហ្វាល់ (Facebook)' : 'Open Profile Frame Link (Facebook)'
+    externalLink: 'https://twb.nz/twb-1w91',
+    externalPreview: dec03RawUrls[0] || '/images/events/khmer-wedding-profile-frame-03-dec-2026.webp',
+    externalBadge: lang.value === 'km' ? 'គាំទ្រ «អាពាហ៍ពិពាហ៍ខ្មែរ» UNESCO' : 'Support Khmer Wedding • UNESCO',
+    externalCardTitle: lang.value === 'km'
+      ? 'បង្ហោះរូបភាពរបស់អ្នក ដើម្បីបន្ថែមស៊ុមប្រូហ្វាល់'
+      : 'Upload Your Photo to Add the Profile Frame',
+    externalCardDesc: lang.value === 'km'
+      ? 'ជ្រើសរើសរូបភាពរបស់អ្នក រួចទាញយកមកប្តូរប្រូហ្វាល់ដើម្បីគាំទ្រ «អាពាហ៍ពិពាហ៍ខ្មែរ» ចុះបញ្ជី UNESCO'
+      : 'Upload a portrait on Twibbonize, preview it with the official golden UNESCO Khmer Wedding frame, and download.',
+    externalLinkLabel: lang.value === 'km' ? 'បង្ហោះរូបភាព (Upload Photo)' : 'Upload Photo & Add Frame'
   },
   {
     id: '02-dec-2026',
@@ -2197,32 +2223,117 @@ const closeReelsModal = () => {
   line-height: 1.7;
 }
 
-/* Inline Event External Action Link */
-.event-inline-actions {
-  margin-top: 16px;
+/* Twibbonize Profile Frame Upload Card */
+.twibbon-campaign-card {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.75);
+  box-shadow: 0 8px 22px rgba(180, 130, 30, 0.12);
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
-.event-inline-fb-btn {
+.twibbon-card-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.twibbon-preview-thumb {
+  width: 68px;
+  height: 68px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid #d4af37;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  flex-shrink: 0;
+  background: #ffffff;
+}
+
+.twibbon-preview-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.twibbon-card-info {
+  min-width: 0;
+  text-align: left;
+}
+
+.twibbon-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
+  gap: 5px;
+  padding: 3px 10px;
   border-radius: 999px;
-  background: #1877f2;
-  color: #ffffff;
+  background: #81182f;
+  color: #fde68a;
   font-family: var(--font-khmer-title, sans-serif);
-  font-size: 0.85rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  text-decoration: none;
-  box-shadow: 0 4px 12px rgba(24, 119, 242, 0.24);
-  transition: transform 0.2s ease, background 0.2s ease;
+  margin-bottom: 5px;
 }
 
-.event-inline-fb-btn:hover {
-  background: #0d65d9;
-  transform: translateY(-1px);
+.twibbon-card-title {
+  margin: 0 0 3px;
+  font-family: var(--font-khmer-title, sans-serif);
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #002d5c;
+  line-height: 1.4;
+}
+
+.twibbon-campaign-card .twibbon-card-desc {
+  margin: 0;
+  font-size: 0.83rem;
+  color: #334155 !important;
+  opacity: 1 !important;
+  line-height: 1.5;
+}
+
+.twibbon-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #81182f 0%, #a61e3c 100%);
+  color: #ffffff;
+  font-family: var(--font-khmer-title, sans-serif);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border: 1px solid rgba(253, 230, 138, 0.45);
+  box-shadow: 0 6px 16px rgba(129, 24, 47, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.twibbon-upload-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 8px 20px rgba(129, 24, 47, 0.32);
+}
+
+@media (max-width: 768px) {
+  .twibbon-campaign-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px;
+  }
+
+  .twibbon-upload-btn {
+    width: 100%;
+  }
 }
 </style>

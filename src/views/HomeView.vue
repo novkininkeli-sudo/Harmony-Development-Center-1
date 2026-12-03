@@ -247,6 +247,16 @@
                     </router-link>
 
                     <div class="esp-secondary-actions">
+                      <a
+                        v-if="t.events.mainEvents[0].externalUrl"
+                        :href="t.events.mainEvents[0].externalUrl"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="esp-frame-btn"
+                      >
+                        <Upload size="14" />
+                        <span>{{ t.events.mainEvents[0].externalLabel || (lang === 'km' ? 'បង្ហោះរូបភាព' : 'Upload Photo') }}</span>
+                      </a>
                       <a 
                         v-if="t.events.mainEvents[0].youtubeUrl || (t.events.mainEvents[0].videoType === 'youtube' && t.events.mainEvents[0].videoUrl)"
                         :href="t.events.mainEvents[0].youtubeUrl || t.events.mainEvents[0].videoUrl" 
@@ -709,7 +719,8 @@ import {
   ChevronDown,
   Megaphone,
   Star,
-  Zap
+  Zap,
+  Upload
 } from 'lucide-vue-next';
 
 const { t, lang, openInquiryModal } = useLanguage();
@@ -786,7 +797,7 @@ onUnmounted(() => { if (tickerTimer) clearInterval(tickerTimer); document.body.s
 /* ── Dismiss welcome popup (shown once per session per event) ── */
 const showWelcomePopup = ref(false);
 const welcomeDismissed = ref(false);
-const POPUP_STORAGE_KEY = 'hdc_event_popup_seen_03dec2026_profileframe_v13';
+const POPUP_STORAGE_KEY = 'hdc_event_popup_seen_03dec2026_twibbon_v14';
 onMounted(() => {
   if (!sessionStorage.getItem(POPUP_STORAGE_KEY)) {
     setTimeout(() => { showWelcomePopup.value = true; }, 800);
@@ -3515,6 +3526,7 @@ p.impact-quote-khmer {
 }
 .esp-youtube-btn,
 .esp-video-btn,
+.esp-frame-btn,
 .esp-dismiss-btn {
   display: inline-flex;
   align-items: center;
@@ -3550,6 +3562,17 @@ p.impact-quote-khmer {
 }
 .esp-video-btn:hover {
   background: #1464cc;
+  transform: translateY(-1px);
+}
+.esp-frame-btn {
+  background: #81182f;
+  color: #fde68a;
+  border: 1px solid rgba(253, 230, 138, 0.45);
+  box-shadow: 0 4px 12px rgba(129, 24, 47, 0.35);
+}
+.esp-frame-btn:hover {
+  background: #9a1d39;
+  color: #ffffff;
   transform: translateY(-1px);
 }
 .esp-dismiss-btn {
