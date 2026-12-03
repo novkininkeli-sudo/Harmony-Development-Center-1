@@ -101,7 +101,11 @@
             {{ activeEvent.desc }}
           </p>
 
-          <div v-if="activeEvent.externalLink" class="twibbon-campaign-card">
+          <div
+            v-if="activeEvent.externalLink"
+            class="twibbon-campaign-card"
+            style="margin-top: 18px; padding: 16px 18px; border-radius: 14px; background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border: 2px solid #d4af37; box-shadow: 0 8px 22px rgba(180, 130, 30, 0.14); display: flex; align-items: center; justify-content: space-between; gap: 16px;"
+          >
             <div class="twibbon-card-left">
               <div v-if="activeEvent.externalPreview" class="twibbon-preview-thumb">
                 <img
@@ -124,6 +128,7 @@
               target="_blank"
               rel="noopener noreferrer"
               class="twibbon-upload-btn"
+              style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 999px; background: linear-gradient(135deg, #9a1d39 0%, #c81e42 55%, #d97706 100%); color: #ffffff; border: 2px solid #fde68a; box-shadow: 0 6px 18px rgba(154, 29, 57, 0.34), 0 0 0 3px rgba(245, 158, 11, 0.25); text-decoration: none; font-weight: 700;"
             >
               <Upload size="16" />
               <span>{{ activeEvent.externalLinkLabel || 'Upload Photo' }}</span>
@@ -2299,41 +2304,42 @@ const closeReelsModal = () => {
   line-height: 1.5;
 }
 
-.twibbon-upload-btn {
+.section-title-box .twibbon-upload-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 11px 20px;
+  padding: 12px 22px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #81182f 0%, #a61e3c 100%);
-  color: #ffffff;
+  background: linear-gradient(135deg, #9a1d39 0%, #c81e42 55%, #d97706 100%) !important;
+  color: #ffffff !important;
   font-family: var(--font-khmer-title, sans-serif);
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   font-weight: 700;
-  text-decoration: none;
+  text-decoration: none !important;
   white-space: nowrap;
   flex-shrink: 0;
-  border: 1px solid rgba(253, 230, 138, 0.45);
-  box-shadow: 0 6px 16px rgba(129, 24, 47, 0.25);
+  border: 2px solid #fde68a !important;
+  box-shadow: 0 6px 18px rgba(154, 29, 57, 0.34), 0 0 0 3px rgba(245, 158, 11, 0.25);
   transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
-.twibbon-upload-btn:hover {
+.section-title-box .twibbon-upload-btn:hover {
   transform: translateY(-2px);
   filter: brightness(1.08);
-  box-shadow: 0 8px 20px rgba(129, 24, 47, 0.32);
+  box-shadow: 0 10px 24px rgba(154, 29, 57, 0.42), 0 0 0 4px rgba(245, 158, 11, 0.35);
 }
 
 @media (max-width: 768px) {
   .twibbon-campaign-card {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 14px;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 14px !important;
   }
 
-  .twibbon-upload-btn {
-    width: 100%;
+  .section-title-box .twibbon-upload-btn {
+    width: 100% !important;
+    box-sizing: border-box;
   }
 }
 </style>
