@@ -101,30 +101,16 @@
             {{ activeEvent.desc }}
           </p>
 
-          <!-- Cultural Heritage Spotlight Card (Preah Thong Holding Neang Neak's Sbai) -->
-          <div v-if="activeEvent.heritageSpotlight" class="heritage-spotlight-banner" @click="openHeritagePopup">
-            <div class="heritage-banner-left">
-              <div class="heritage-thumb-box">
-                <img 
-                  :src="activeEvent.heritageSpotlight.image" 
-                  :alt="activeEvent.heritageSpotlight.title" 
-                  class="heritage-thumb-img" 
-                  loading="lazy" 
-                />
-              </div>
-              <div class="heritage-banner-info">
-                <span class="heritage-badge">
-                  <Sparkles size="12" />
-                  <span>{{ activeEvent.heritageSpotlight.badge }}</span>
-                </span>
-                <h3 class="heritage-banner-title">{{ activeEvent.heritageSpotlight.title }}</h3>
-                <p class="heritage-banner-excerpt">{{ activeEvent.heritageSpotlight.excerpt }}</p>
-              </div>
-            </div>
-            <button type="button" class="heritage-open-popup-btn" @click.stop="openHeritagePopup">
-              <BookOpen size="14" />
-              <span>{{ lang === 'km' ? 'អានអត្ថបទពេញ (Popup)' : 'Read Full Story (Popup)' }}</span>
-            </button>
+          <div v-if="activeEvent.externalLink" class="event-inline-actions">
+            <a
+              :href="activeEvent.externalLink"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="event-inline-fb-btn"
+            >
+              <ExternalLink size="15" />
+              <span>{{ activeEvent.externalLinkLabel || 'Facebook' }}</span>
+            </a>
           </div>
         </div>
       </div>
@@ -408,82 +394,11 @@
       :lang="lang"
       @close="closeReelsModal"
     />
-
-    <!-- Cultural Heritage Popup Event Modal (Preah Thong Holding Neang Neak's Sbai) -->
-    <Teleport to="body">
-      <Transition name="heritage-popup-fade">
-        <div 
-          v-if="isHeritagePopupOpen && activeEvent.heritageSpotlight" 
-          class="heritage-popup-overlay" 
-          @click.self="closeHeritagePopup"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div class="heritage-popup-modal">
-            <button type="button" class="heritage-popup-close" @click="closeHeritagePopup" :aria-label="lang === 'km' ? 'បិទ' : 'Close'">
-              <X size="18" />
-            </button>
-
-            <div class="heritage-popup-hero">
-              <img 
-                :src="activeEvent.heritageSpotlight.image" 
-                :alt="activeEvent.heritageSpotlight.title" 
-                class="heritage-popup-hero-img"
-              />
-              <div class="heritage-popup-hero-overlay"></div>
-              <div class="heritage-popup-hero-badges">
-                <span class="hp-date-badge">
-                  <Calendar size="12" />
-                  <span>{{ activeEvent.heritageSpotlight.dateLabel }}</span>
-                </span>
-                <span class="hp-tag-badge">
-                  <Sparkles size="12" />
-                  <span>{{ activeEvent.heritageSpotlight.badge }}</span>
-                </span>
-              </div>
-            </div>
-
-            <div class="heritage-popup-body">
-              <h2 class="heritage-popup-title">{{ activeEvent.heritageSpotlight.title }}</h2>
-              <div class="heritage-popup-meta">
-                <span><MapPin size="13" /> {{ activeEvent.heritageSpotlight.location }}</span>
-              </div>
-              <div class="heritage-popup-divider"></div>
-              <div class="heritage-popup-text" style="white-space: pre-line;">
-                {{ activeEvent.heritageSpotlight.fullText }}
-              </div>
-            </div>
-
-            <div class="heritage-popup-footer">
-              <a
-                v-if="activeEvent.heritageSpotlight.externalUrl"
-                :href="activeEvent.heritageSpotlight.externalUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="hp-gallery-btn"
-                style="text-decoration: none;"
-              >
-                <ExternalLink size="14" />
-                <span>{{ activeEvent.heritageSpotlight.externalLabel || 'Facebook' }}</span>
-              </a>
-              <button type="button" class="hp-gallery-btn" @click="viewGateOpeningPhotos">
-                <Camera size="14" />
-                <span>{{ activeEvent.heritageSpotlight.ctaLabel || (lang === 'km' ? 'ទស្សនារូបភាព «ព្រះថោងតោងស្បៃ»' : 'View Preah Thong Photos') }}</span>
-              </button>
-              <button type="button" class="hp-close-text-btn" @click="closeHeritagePopup">
-                {{ lang === 'km' ? 'បិទផ្ទាំងនេះ' : 'Close' }}
-              </button>
-            </div>
-          </div>
-        </div>
-      </Transition>
-    </Teleport>
   </div>
 </template>
 
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
-import { useRoute } from 'vue-router';
 import { useLanguage } from '../../composables/useLanguage.js';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
@@ -504,13 +419,10 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  Check,
-  BookOpen,
-  X
+  Check
 } from 'lucide-vue-next';
 
 const { t, lang } = useLanguage();
-const route = useRoute();
 
 // Current active event selection (defaults to Latest Event: 03-dec-2026)
 const currentEventId = ref('03-dec-2026');
@@ -645,24 +557,8 @@ const eventsList = computed(() => [
     hasCategories: false,
     hasVideo: false,
     facebookUrl: 'https://www.facebook.com/share/p/14zUgMzQrrf/',
-    heritageSpotlight: {
-      badge: lang.value === 'km' ? 'យុទ្ធនាការស៊ុមប្រូហ្វាល់ UNESCO • ០៣ ធ្នូ ២០២៦' : 'UNESCO Profile Frame Campaign • 03 DEC 2026',
-      dateLabel: lang.value === 'km' ? '០៣ ធ្នូ ២០២៦' : '03 DEC 2026',
-      location: lang.value === 'km' ? 'គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' : 'KouPrenGPret Harmony Development Center',
-      image: '/images/events/khmer-wedding-profile-frame-03-dec-2026.webp',
-      externalUrl: 'https://www.facebook.com/share/p/14zUgMzQrrf/',
-      externalLabel: lang.value === 'km' ? 'បើកតំណប្តូរប្រូហ្វាល់ (Facebook)' : 'Open Profile Frame Link (Facebook)',
-      ctaLabel: lang.value === 'km' ? 'ទស្សនារូបភាពស៊ុមប្រូហ្វាល់' : 'View Frame Poster',
-      title: lang.value === 'km'
-        ? 'តស់ៗ! នាំគ្នាប្តូរប្រូហ្វាល់ទាំងអស់គ្នាដើម្បីអបអរសាទរ “អាពាហ៍ពិពាហ៍ខ្មែរ” របស់អង្គការយូណេស្កូ'
-        : 'Let’s Change Our Profile Pictures to Celebrate UNESCO Inscription of “Khmer Traditional Wedding”!',
-      excerpt: lang.value === 'km'
-        ? 'ប្រកាសនៅទីក្រុង Xiamen សាធារណរដ្ឋប្រជាមានិតចិន ថ្ងៃទី២ ខែធ្នូ ឆ្នាំ២០២៦ • ចុចបន្ថែមស៊ុមរូបភាព...'
-        : 'Announced in Xiamen, People’s Republic of China, on December 2, 2026 • Add the profile frame...',
-      fullText: lang.value === 'km'
-        ? `តស់ៗ! នាំគ្នាប្តូរប្រូហ្វាល់ទាំងអស់គ្នាដើម្បីអបអរសាទរ ការដាក់បញ្ចូល “អាពាហ៍ពិពាហ៍ខ្មែរ” ជាសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ របស់អង្គការយូណេស្កូ នៅទីក្រុងXiamen សាធារណរដ្ឋប្រជាមានិតចិន នៅថ្ងៃទី២ ខែធ្នូ ឆ្នាំ២០២៦\n\n>> តំណភ្ជាប់សម្រាប់បន្ថែមស៊ុមរូបភាពប្រវត្តិរូបនៅក្នុងមតិយោបល់ខាងក្រោម<<\n\nតំណភ្ជាប់ Facebook ៖ https://www.facebook.com/share/p/14zUgMzQrrf/`
-        : `Let’s all join together in changing our profile pictures to celebrate the inscription of “Khmer Traditional Wedding” on UNESCO’s Representative List of the Intangible Cultural Heritage of Humanity, announced in Xiamen, People’s Republic of China, on December 2, 2026.\n\n>> The link to add the profile frame is in the comments below.\n\nFacebook Post Link: https://www.facebook.com/share/p/14zUgMzQrrf/`
-    }
+    externalLink: 'https://www.facebook.com/share/p/14zUgMzQrrf/',
+    externalLinkLabel: lang.value === 'km' ? 'បើកតំណប្តូរប្រូហ្វាល់ (Facebook)' : 'Open Profile Frame Link (Facebook)'
   },
   {
     id: '02-dec-2026',
@@ -686,23 +582,7 @@ const eventsList = computed(() => [
     hasVideo: true,
     videoType: 'facebook',
     videoUrl: 'https://www.facebook.com/share/v/1A5MP1Nm5x/',
-    facebookUrl: 'https://www.facebook.com/share/v/1A5MP1Nm5x/',
-    heritageSpotlight: {
-      badge: lang.value === 'km' ? 'បេតិកភណ្ឌវប្បធម៌អរូបី UNESCO • «អាពាហ៍ពិពាហ៍ខ្មែរ»' : 'UNESCO Intangible Cultural Heritage • “Khmer Wedding”',
-      dateLabel: lang.value === 'km' ? '០២ ធ្នូ ២០២៦' : '02 DEC 2026',
-      location: lang.value === 'km' ? 'គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' : 'KouPrenGPret Harmony Development Center',
-      image: '/images/events/khmer-wedding-unesco-02-dec-2026.webp',
-      ctaLabel: lang.value === 'km' ? 'ទស្សនារូបភាព និងវីដេអូអាពាហ៍ពិពាហ៍ខ្មែរ' : 'View Khmer Wedding Gallery & Reels',
-      title: lang.value === 'km'
-        ? 'អបអរសាទរ «អាពាហ៍ពិពាហ៍ខ្មែរ» ដែលត្រូវបានចុះក្នុងបញ្ជីសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការយូណេស្កូ (UNESCO)✨'
-        : 'Congratulations on the Recognition of “Khmer Wedding” as an Intangible Cultural Heritage of Humanity by UNESCO!',
-      excerpt: lang.value === 'km'
-        ? 'មជ្ឈមណ្ឌលសុខដុមរមនា គូព្រេងព្រឹទ្ធ សូមចូលរួមអបអរសាទរយ៉ាងក្លៀវក្លាចំពោះសមិទ្ធផលដ៏មានតម្លៃនេះ ដែលជាមោទនភាពដ៏ធំធេងរបស់ប្រជាជនកម្ពុជា...'
-        : 'KouPrenGPret – Harmony Development Center proudly joins the Cambodian people in celebrating this remarkable achievement...',
-      fullText: lang.value === 'km'
-        ? `អបអរសាទរ «អាពាហ៍ពិពាហ៍ខ្មែរ» ដែលត្រូវបានចុះក្នុងបញ្ជីសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការយូណេស្កូ (UNESCO)✨\n\nមជ្ឈមណ្ឌលសុខដុមរមនា គូព្រេងព្រឹទ្ធ សូមចូលរួមអបអរសាទរយ៉ាងក្លៀវក្លាចំពោះសមិទ្ធផលដ៏មានតម្លៃនេះ ដែលជាមោទនភាពដ៏ធំធេងរបស់ប្រជាជនកម្ពុជា និងជាការទទួលស្គាល់នូវតម្លៃដ៏វិសេសវិសាលនៃប្រពៃណី ទំនៀមទម្លាប់ ពិធីការដ៏ល្អផូរផង់ ព្រមទាំងអត្តសញ្ញាណវប្បធម៌ខ្មែរដែលបានបន្សល់ទុកពីដូនតា។\n\nក្នុងនាមជាមជ្ឈមណ្ឌលដែលលើកកម្ពស់សុខដុមរមនាក្នុងជីវិតគូ និងគ្រួសារ យើងខ្ញុំមានមោទនភាព និងប្តេជ្ញាចូលរួមថែរក្សា លើកតម្កើង និងបន្តផ្សព្វផ្សាយតម្លៃនៃអាពាហ៍ពិពាហ៍ខ្មែរ ដើម្បីឱ្យប្រពៃណីដ៏ផូរផង់នេះបន្តស្ថិតស្ថេរ និងត្រូវបានបន្តពីមួយជំនាន់ទៅមួយជំនាន់។\n\nអាពាហ៍ពិពាហ៍ខ្មែរ មិនត្រឹមតែជាពិធីបង្កើតគ្រួសារថ្មីប៉ុណ្ណោះទេ ប៉ុន្តែជាការបង្ហាញពីសេចក្តីស្រឡាញ់ ការគោរព ការផ្សារភ្ជាប់រវាងគ្រួសារ និងតម្លៃវប្បធម៌ជាតិខ្មែរ។\n\n❤️ គូព្រេងព្រឹទ្ធ – រួមគ្នាថែរក្សាតម្លៃស្នេហា គ្រួសារ និងវប្បធម៌ខ្មែរ។`
-        : `Congratulations on the Recognition of “Khmer Wedding” as an Intangible Cultural Heritage of Humanity by UNESCO!\n\nKouPrenGPret – Harmony Development Center proudly joins the Cambodian people in celebrating this remarkable achievement, which represents a great source of national pride and international recognition of Cambodia’s rich cultural heritage, beautiful traditions, customs, and unique national identity.\n\nAs a center dedicated to promoting harmony in couples and family life, we take great pride in supporting the preservation, promotion, and continuation of the beautiful values of Khmer marriage traditions, ensuring that this precious cultural heritage will be passed down from generation to generation.\n\nKhmer Wedding is more than just a ceremony marking the beginning of a new family; it symbolizes love, respect, family unity, commitment, and the precious cultural identity of the Khmer people.\n\n❤️ KouPrenGPret promoting Love, Family Harmony, and Khmer Cultural Heritage.`
-    }
+    facebookUrl: 'https://www.facebook.com/share/v/1A5MP1Nm5x/'
   },
   {
     id: '28-nov-2026',
@@ -713,8 +593,8 @@ const eventsList = computed(() => [
       ? 'អបអរសាទរ និងចូលរួមក្នុងពិធីមង្គលការដ៏មហោឡារិក នៅគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា កោះស្លាកែតស្ទូឌីយោ'
       : 'Congratulations and Participation in the Grand Wedding Ceremony at KouPrenGPret Harmony Development Center – Koh Slaket Studio',
     desc: lang.value === 'km'
-      ? `នាថ្ងៃទី២៨ ខែវិច្ឆិកា ឆ្នាំ២០២៦ លោកស្រី ច័ន្ទ ដាវី សហស្ថាបនិក និងអគ្គនាយិកា នៃមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា គូព្រេងព្រឹទ្ធ (KouPrenGPret Harmony Development Center) រួមជាមួយសមាជិកក្រុមប្រឹក្សាភិបាល (BOD) និងសមាជិកជាទីស្រឡាញ់នៃគូព្រេងព្រឹទ្ធ បានអញ្ជើញចូលរួមក្នុងពិធីមង្គលការដ៏មហោឡារិក ព្រមទាំងគ្រប់ពិធីប្រពៃណីខ្មែរដ៏មានអត្ថន័យ រួមមាន៖ ពិធីសូត្រមន្ត ពិធីប្រុងពាលី ពិធីបើករបងមាសរបងដំរី ពិធីកាត់ផ្កាស្លា និងពិធីសម្អាងកេសា ដែលបានប្រារព្ធឡើងនៅកោះស្លាកែតស្ទូឌីយោ ក្នុងបរិយាកាសប្រកបដោយភាពស្និទ្ធស្នាល កក់ក្តៅ និងពោរពេញដោយក្តីសោមនស្សរីករាយ។\n\nពិធីដ៏មានអត្ថន័យនេះ មិនត្រឹមតែបង្ហាញពីភាពស្រស់ស្អាតនៃប្រពៃណី និងទំនៀមទម្លាប់ខ្មែរប៉ុណ្ណោះទេ ប៉ុន្តែថែមទាំងឆ្លុះបញ្ចាំងពីភាពកក់ក្តៅ មិត្តភាព សេចក្តីស្រឡាញ់ និងស្មារតីនៃការរួបរួមគ្នា ដែលជាគ្រឹះដ៏សំខាន់ក្នុងការកសាងជីវិតគូ និងគ្រួសារឱ្យមានសុខដុមរមនា និងសុភមង្គលយូរអង្វែង។\n\nក្នុងឱកាសដ៏វិសេសវិសាលនេះ យើងខ្ញុំសូមចូលរួមអបអរសាទរ និងប្រសិទ្ធពរជ័យជូនដល់គូស្វាមីភរិយាថ្មី សូមឱ្យមានសេចក្តីស្រឡាញ់ដ៏ជ្រាលជ្រៅ ភាពស្មោះត្រង់ ការគោរព និងការយោគយល់គ្នាទៅវិញទៅមក ព្រមទាំងទទួលបានសុភមង្គល សុខភាពល្អ ភាពរុងរឿង និងសុខដុមរមនាក្នុងជីវិតគូជារៀងរហូត។`
-      : `On November 28, 2026, Ms. Chan Davy, Co-Founder and Executive Director of KouPrenGPret Harmony Development Center, together with the Board of Directors (BOD) and beloved members of KouPrenGPret, attended the grand wedding celebration including all sacred traditional Khmer rituals: Buddhist Blessing (Soat Mon), Kroung Pealy, Golden & Elephant Gate Opening, Phka Sla, and Hair-Styling ceremonies held at Koh Slaket Studio in an atmosphere of warmth, closeness, and joyful celebration.\n\nThis meaningful ceremony not only showcases the beauty of Cambodian traditions and cultural heritage but also reflects warmth, friendship, love, and the spirit of togetherness, which are essential foundations for building harmonious and happy marriages and families that last a lifetime.\n\nOn this special and memorable occasion, we would like to extend our heartfelt congratulations and best wishes to the newlyweds. May their journey together be blessed with everlasting love, faithfulness, mutual respect, understanding, happiness, good health, prosperity, and lifelong harmony.`,
+      ? `នាថ្ងៃទី២៨ ខែវិច្ឆិកា ឆ្នាំ២០២៦ លោកស្រី ច័ន្ទ ដាវី សហស្ថាបនិក និងអគ្គនាយិកា នៃមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា គូព្រេងព្រឹទ្ធ (KouPrenGPret Harmony Development Center) រួមជាមួយក្រុមប្រឹក្សាភិបាល (BOD) ក្រុមការងារ និងសមាជិកជាទីស្រឡាញ់នៃគូព្រេងព្រឹទ្ធ បានអញ្ជើញចូលរួមអបអរសាទរក្នុងពិធីមង្គលការដ៏មហោឡារិក ក្រោមអធិបតីភាពដ៏ខ្ពង់ខ្ពស់របស់ ឯកឧត្តមកិត្តិសេដ្ឋាបណ្ឌិត ចម ប្រសិទ្ធ ឧត្តមប្រឹក្សាផ្ទាល់ព្រះមហាក្សត្រ ព្រមទាំងគ្រប់ពិធីប្រពៃណីខ្មែរដ៏មានអត្ថន័យ រួមមាន៖ ពិធីសូត្រមន្ត ពិធីប្រុងពាលី ពិធីបើករបងមាសរបងដំរី ពិធីកាត់ផ្កាស្លា ពិធីសម្អាងកេសា និងប្រពៃណី «ព្រះថោងតោងស្បៃ» ដែលបានប្រារព្ធឡើងនៅកោះស្លាកែតស្ទូឌីយោ ក្នុងបរិយាកាសប្រកបដោយភាពស្និទ្ធស្នាល កក់ក្តៅ និងពោរពេញដោយក្តីសោមនស្សរីករាយ។\n\n«ព្រះថោងតោងស្បៃ» គឺជានិមិត្តរូបដ៏មានអត្ថន័យជ្រាលជ្រៅ ដែលផ្សារភ្ជាប់ទៅនឹងដំណាលរឿងព្រេងអំពីដើមកំណើតនគរខ្មែរ តំណាងឱ្យសេចក្តីស្រឡាញ់ ភាពស្មោះត្រង់ ការរួមរស់ជាធ្លុងមួយ និងចំណងអាពាហ៍ពិពាហ៍។ ពិធីដ៏មានអត្ថន័យនេះ ក៏ជាការរួមចំណែកថែរក្សា លើកតម្កើង និងបន្តផ្សព្វផ្សាយមរតកវប្បធម៌ និងអត្តសញ្ញាណជាតិខ្មែរ ដល់កូនចៅជំនាន់ក្រោយ។\n\nក្នុងឱកាសដ៏វិសេសវិសាលនេះ យើងខ្ញុំសូមចូលរួមអបអរសាទរ និងប្រសិទ្ធពរជ័យជូនដល់គូស្វាមីភរិយាថ្មី សូមឱ្យមានសេចក្តីស្រឡាញ់ដ៏ជ្រាលជ្រៅ ភាពស្មោះត្រង់ ការគោរព និងការយោគយល់គ្នាទៅវិញទៅមក ព្រមទាំងទទួលបានសុភមង្គល សុខភាពល្អ ភាពរុងរឿង និងសុខដុមរមនាក្នុងជីវិតគូជារៀងរហូត។`
+      : `On November 28, 2026, Ms. Chan Davy, Co-Founder and Executive Director of KouPrenGPret Harmony Development Center, together with the Board of Directors (BOD), working team, and beloved members of KouPrenGPret, had the honor of attending and celebrating the grand Cambodian wedding under the high presidency of H.E. Kittisethabandit Cham Prasidh, Supreme Privy Counselor to His Majesty the King, encompassing all sacred Khmer traditions: Buddhist Blessing (Soat Mon), Kroung Pealy, Golden & Elephant Gate Opening, Phka Sla, Hair-Styling ceremonies, and the symbolic tradition of “Preah Thong Holding Neang Neak’s Sbai” held at Koh Slaket Studio in an atmosphere of warmth and joyful celebration.\n\n“Preah Thong Holding Neang Neak’s Sbai” symbolizes love, loyalty, unity, mutual respect, and the sacred bond of marriage rooted in ancient Khmer origin legend—reflecting KouPrenGPret’s enduring commitment to preserving and passing down Khmer cultural heritage and national identity to future generations.\n\nOn this special and memorable occasion, we extend our heartfelt congratulations and best wishes to the newlyweds for everlasting love, faithfulness, mutual respect, happiness, prosperity, and lifelong harmony.`,
     photos: allNov28Photos.value,
     hasCategories: true,
     categories: [
@@ -732,21 +612,6 @@ const eventsList = computed(() => [
     videoUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
     youtubeUrl: 'https://youtu.be/Eg1giVRpr0U?si=hITmZy-G2wcB0kUk',
     facebookUrl: 'https://www.facebook.com/share/v/19wCUns8yi/',
-    heritageSpotlight: {
-      badge: lang.value === 'km' ? 'ព្រឹត្តិការណ៍វប្បធម៌ • «ព្រះថោងតោងស្បៃ»' : 'Cultural Heritage • “Preah Thong Holding Neang Neak’s Sbai”',
-      dateLabel: lang.value === 'km' ? '២៨ វិច្ឆិកា ២០២៦' : '28 NOV 2026',
-      location: lang.value === 'km' ? 'កោះស្លាកែត ស្ទូឌីយោ និងរីសត' : 'Koh Slaket Studios & Resort',
-      image: '/images/events/preah-thong-28-nov-2026.webp',
-      title: lang.value === 'km'
-        ? 'គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា ចូលរួមថែរក្សា លើកតម្កើង និងអភិរក្សមរតកវប្បធម៌ខ្មែរ តាមរយៈប្រពៃណី «ព្រះថោងតោងស្បៃ»'
-        : 'KouPrenGPret Harmony Development Center Preserves and Promotes Khmer Cultural Heritage Through the Traditional Symbol of “Preah Thong Holding Neang Neak’s Sbai.”',
-      excerpt: lang.value === 'km'
-        ? 'នាថ្ងៃទី២៨ ខែវិច្ឆិកា ឆ្នាំ២០២៦ លោកស្រី ច័ន្ទ ដាវី បានចូលរួមអបអរសាទរក្នុងពិធីបើករបងរមាស និងរបងដំរី ក្រោមអធិបតីភាព ឯកឧត្តមកិត្តិសេដ្ឋាបណ្ឌិត ចម ប្រសិទ្ធ...'
-        : 'On November 28, 2026, Mrs. Chan Davy and the team celebrated the traditional Golden & Elephant Gate Opening ceremony...',
-      fullText: lang.value === 'km'
-        ? `នាថ្ងៃទី២៨ ខែវិច្ឆិកា ឆ្នាំ២០២៦ លោកស្រី ច័ន្ទ ដាវី សហស្ថាបនិក និងអគ្គនាយិកានៃ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា គូព្រេងព្រឹទ្ធ ព្រមទាំងក្រុមការងារ បានចូលរួមអបអរសាទរក្នុងពិធីបើករបងរមាស និងរបងដំរី នៃមង្គលការដ៏មហោឡារិក ក្រោមអធិបតីភាពដ៏ខ្ពង់ខ្ពស់របស់ ឯកឧត្តមកិត្តិសេដ្ឋាបណ្ឌិត ចម ប្រសិទ្ធ ឧត្តមប្រឹក្សាផ្ទាល់ព្រះមហាក្សត្រ នៃព្រះរាជាណាចក្រកម្ពុជា និងជា អ្នកតំណាងរាស្ត្រមណ្ឌលខេត្តកែប។\n\n«ព្រះថោងតោងស្បៃ» គឺជានិមិត្តរូបដ៏មានអត្ថន័យជ្រាលជ្រៅ ដែលផ្សារភ្ជាប់ទៅនឹងដំណាលរឿងព្រេងអំពីដើមកំណើតនគរខ្មែរ និងជាប្រពៃណីដ៏មានតម្លៃក្នុងពិធីអាពាហ៍ពិពាហ៍ខ្មែរ។\n\nតាមជំនឿ និងដំណាលរឿងព្រេងបុរាណ ព្រះថោងបានតោងស្បៃនាងនាគ ដើម្បីយាងទៅកាន់ឋានភុជង្គនាគ។ រូបភាពនេះបានក្លាយជានិមិត្តរូបនៃសេចក្តីស្រឡាញ់ ភាពស្មោះត្រង់ ការរួមរស់ជាធ្លុងមួយ និងចំណងអាពាហ៍ពិពាហ៍រវាងបុរស និងស្ត្រី។\n\nក្នុងស្មារតីនៃការអភិរក្សអត្តសញ្ញាណជាតិ និងការថែរក្សាមរតកវប្បធម៌ខ្មែរ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា ប្តេជ្ញាចូលរួមថែរក្សា លើកតម្កើង និងបន្តផ្សព្វផ្សាយប្រពៃណីដ៏ល្អផូរផង់នេះ ដល់កូនចៅជំនាន់ក្រោយ។\n\nយើងជឿជាក់ថា ការអភិវឌ្ឍគ្រួសារឱ្យមានសុខដុមរមនា មិនត្រឹមតែផ្អែកលើសេចក្តីស្រឡាញ់ និងការយោគយល់គ្នាប៉ុណ្ណោះទេ ប៉ុន្តែក៏ត្រូវផ្សារភ្ជាប់ជាមួយនឹងការគោរពតម្លៃប្រពៃណី វប្បធម៌ និងអត្តសញ្ញាណជាតិផងដែរ។\n\nថែរក្សាវប្បធម៌ខ្មែរ គឺថែរក្សាអត្តសញ្ញាណជាតិ។ បន្តប្រពៃណីខ្មែរ គឺបន្តមរតកពីបុព្វបុរសទៅកាន់អនាគត។`
-        : `On November 28, 2026, Mrs. Chan Davy, Co-Founder and President of KouPrenGPret Harmony Development Center, together with the working team, had the honor of attending and celebrating the traditional ceremony of opening the Golden and Elephant Gates as part of a grand Cambodian wedding celebration.\n\n“Preah Thong Holding Neang Neak’s Sbai” is a meaningful cultural symbol associated with the ancient Khmer origin legend and an important tradition in Cambodian wedding ceremonies.\n\nAccording to Khmer folklore, Preah Thong held onto Neang Neak’s sbai as he followed her to the underwater Naga Kingdom. This symbolic act represents love, loyalty, unity, mutual respect, and the sacred bond of marriage.\n\nWith a strong commitment to preserving national identity and cultural heritage, KouPrenGPret Harmony Development Center is dedicated to preserving, promoting, and passing down this beautiful Khmer tradition to future generations.\n\nWe believe that building harmonious couples and families is not only about love, understanding, and commitment, but also about respecting and embracing our cultural values, traditions, and national identity.\n\nPreserving Khmer Culture Means Preserving Our National Identity. Passing Down Our Traditions Means Connecting Our Ancestry with Future Generations.`
-    },
     facebookLinks: [
       { title: lang.value === 'km' ? 'ពិធីមង្គលការ (វីដេអូពេញ)' : 'Grand Wedding (Full Video)', url: 'https://www.facebook.com/share/v/19wCUns8yi/' },
       { title: lang.value === 'km' ? 'ពិធីប្រុងពាលី (Reel)' : 'Kroung Pealy Ceremony (Reel)', url: 'https://www.facebook.com/share/r/1CgoSFeCwe/' },
@@ -1069,62 +934,14 @@ const handleOutsideClick = (e) => {
 };
 
 const handleKeydown = (e) => {
-  if (e.key === 'Escape') {
-    if (isHeritagePopupOpen.value) {
-      closeHeritagePopup();
-      return;
-    }
-    if (isDropdownOpen.value) {
-      isDropdownOpen.value = false;
-    }
-  }
-};
-
-// Cultural Heritage Popup Event State (03 Dec 2026 Profile Frame, 02 Dec 2026 UNESCO Khmer Wedding, 28 Nov 2026 Preah Thong)
-const isHeritagePopupOpen = ref(false);
-const HERITAGE_POPUP_KEY = 'hdc_mainevents_03dec2026_profileframe_popup_seen_v1';
-
-const openHeritagePopup = () => {
-  isHeritagePopupOpen.value = true;
-  document.body.style.overflow = 'hidden';
-};
-
-const closeHeritagePopup = () => {
-  isHeritagePopupOpen.value = false;
-  document.body.style.overflow = '';
-  sessionStorage.setItem(HERITAGE_POPUP_KEY, '1');
-};
-
-const viewGateOpeningPhotos = () => {
-  closeHeritagePopup();
-  selectedCategory.value = currentEventId.value === '28-nov-2026' ? 'preah-thong' : 'all';
-  const galleryEl = document.querySelector('.gallery-main-card');
-  if (galleryEl) {
-    galleryEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (e.key === 'Escape' && isDropdownOpen.value) {
+    isDropdownOpen.value = false;
   }
 };
 
 onMounted(() => {
   document.addEventListener('click', handleOutsideClick);
   document.addEventListener('keydown', handleKeydown);
-
-  if (route.query.popup === 'preah-thong') {
-    currentEventId.value = '28-nov-2026';
-    selectedCategory.value = 'preah-thong';
-    setTimeout(() => {
-      openHeritagePopup();
-    }, 550);
-  } else if (route.query.popup === 'unesco-khmer-wedding') {
-    currentEventId.value = '02-dec-2026';
-    setTimeout(() => {
-      openHeritagePopup();
-    }, 550);
-  } else if (route.query.popup === 'profile-frame-03dec' || !sessionStorage.getItem(HERITAGE_POPUP_KEY)) {
-    currentEventId.value = '03-dec-2026';
-    setTimeout(() => {
-      openHeritagePopup();
-    }, 550);
-  }
 });
 
 onBeforeUnmount(() => {
@@ -2380,353 +2197,32 @@ const closeReelsModal = () => {
   line-height: 1.7;
 }
 
-/* Cultural Heritage Spotlight Banner */
-.heritage-spotlight-banner {
-  margin-top: 20px;
-  padding: 14px 16px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #4b0d1b 0%, #81182f 65%, #9a1d39 100%);
-  border: 1px solid rgba(212, 175, 55, 0.5);
-  box-shadow: 0 8px 22px rgba(129, 24, 47, 0.18);
+/* Inline Event External Action Link */
+.event-inline-actions {
+  margin-top: 16px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  cursor: pointer;
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
-}
-
-.heritage-spotlight-banner:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(129, 24, 47, 0.26);
-}
-
-.heritage-banner-left {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex: 1;
-  min-width: 0;
-}
-
-.heritage-thumb-box {
-  width: 82px;
-  height: 62px;
-  border-radius: 8px;
-  overflow: hidden;
-  border: 1.5px solid rgba(243, 210, 122, 0.7);
-  flex-shrink: 0;
-}
-
-.heritage-thumb-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.heritage-banner-info {
-  min-width: 0;
-  text-align: left;
-}
-
-.heritage-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-family: var(--font-khmer-title);
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #fde68a;
-  background: rgba(255, 255, 255, 0.12);
-  padding: 2px 9px;
-  border-radius: 999px;
-  border: 1px solid rgba(253, 230, 138, 0.35);
-  margin-bottom: 5px;
-}
-
-.heritage-banner-title {
-  margin: 0 0 4px;
-  font-family: var(--font-khmer-title);
-  font-size: 0.96rem;
-  font-weight: 700;
-  color: #ffffff;
-  line-height: 1.38;
-}
-
-.heritage-spotlight-banner .heritage-banner-excerpt {
-  margin: 0;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: #fef3c7 !important;
-  opacity: 1 !important;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.heritage-open-popup-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 9px 15px;
-  background: linear-gradient(135deg, #d4af37 0%, #b68a24 100%);
-  color: #ffffff;
-  border: none;
-  border-radius: 999px;
-  font-family: var(--font-khmer-title);
-  font-size: 0.8rem;
-  font-weight: 700;
-  cursor: pointer;
-  flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-  transition: transform 0.2s ease, opacity 0.2s ease;
-}
-
-.heritage-open-popup-btn:hover {
-  transform: scale(1.04);
-  opacity: 0.95;
-}
-
-@media (max-width: 768px) {
-  .heritage-spotlight-banner {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-  }
-  .heritage-open-popup-btn {
-    justify-content: center;
-    width: 100%;
-  }
-}
-</style>
-
-<style>
-/* Unscoped styles for Teleported Cultural Heritage Popup Event Modal */
-.heritage-popup-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  background: rgba(10, 15, 28, 0.78);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-}
-
-.heritage-popup-modal {
-  position: relative;
-  width: 100%;
-  max-width: 680px;
-  max-height: 90dvh;
-  background: #ffffff;
-  border-radius: 16px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  border: 1px solid rgba(189, 147, 80, 0.55);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-}
-
-.heritage-popup-close {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 5;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: rgba(15, 23, 42, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.heritage-popup-close:hover {
-  background: #81182f;
-  transform: rotate(90deg);
-}
-
-.heritage-popup-hero {
-  position: relative;
-  width: 100%;
-  height: 250px;
-  background: linear-gradient(135deg, #2b060e 0%, #430815 100%);
-  flex-shrink: 0;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.heritage-popup-hero-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-.heritage-popup-hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(67, 8, 21, 0.78) 100%);
-}
-
-.heritage-popup-hero-badges {
-  position: absolute;
-  bottom: 12px;
-  left: 16px;
-  right: 16px;
-  display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
-}
-
-.hp-date-badge,
-.hp-tag-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  font-family: var(--font-khmer-title, sans-serif);
-}
-
-.hp-date-badge {
-  background: rgba(255, 255, 255, 0.94);
-  color: #81182f;
-}
-
-.hp-tag-badge {
-  background: linear-gradient(135deg, #d4af37 0%, #b68a24 100%);
-  color: #ffffff;
-}
-
-.heritage-popup-body {
-  padding: 18px 22px;
-  overflow-y: auto;
-  flex: 1;
-}
-
-.heritage-popup-title {
-  margin: 0 0 8px;
-  font-family: var(--font-khmer-title, sans-serif);
-  font-size: 1.12rem;
-  font-weight: 800;
-  color: #81182f;
-  line-height: 1.48;
-}
-
-.heritage-popup-meta {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 0.82rem;
-  color: #64748b;
-  font-family: var(--font-khmer-title, sans-serif);
-}
-
-.heritage-popup-meta span {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.heritage-popup-divider {
-  height: 1px;
-  background: linear-gradient(90deg, #d4af37, #e2e8f0);
-  margin: 12px 0 14px;
-}
-
-.heritage-popup-text {
-  font-family: var(--font-khmer-body, sans-serif);
-  font-size: 0.92rem;
-  line-height: 1.8;
-  color: #334155;
-}
-
-.heritage-popup-footer {
-  padding: 12px 22px;
-  background: #f8fafc;
-  border-top: 1px solid #e2e8f0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   gap: 10px;
-  flex-wrap: wrap;
 }
 
-.hp-gallery-btn {
+.event-inline-fb-btn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 9px 16px;
-  background: #002d5c;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #1877f2;
   color: #ffffff;
-  border: none;
-  border-radius: 8px;
   font-family: var(--font-khmer-title, sans-serif);
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   font-weight: 700;
-  cursor: pointer;
-  transition: background 0.2s ease;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(24, 119, 242, 0.24);
+  transition: transform 0.2s ease, background 0.2s ease;
 }
 
-.hp-gallery-btn:hover {
-  background: #004080;
-}
-
-.hp-close-text-btn {
-  padding: 9px 18px;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
-  color: #475569;
-  border-radius: 8px;
-  font-family: var(--font-khmer-title, sans-serif);
-  font-size: 0.84rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.hp-close-text-btn:hover {
-  background: #f1f5f9;
-  color: #0f172a;
-}
-
-.heritage-popup-fade-enter-active,
-.heritage-popup-fade-leave-active {
-  transition: opacity 0.25s ease;
-}
-
-.heritage-popup-fade-enter-from,
-.heritage-popup-fade-leave-to {
-  opacity: 0;
-}
-
-@media (max-width: 600px) {
-  .heritage-popup-hero {
-    height: 180px;
-  }
-  .heritage-popup-body {
-    padding: 14px 16px;
-  }
-  .heritage-popup-footer {
-    padding: 10px 16px;
-  }
-  .hp-gallery-btn,
-  .hp-close-text-btn {
-    flex: 1;
-    justify-content: center;
-  }
+.event-inline-fb-btn:hover {
+  background: #0d65d9;
+  transform: translateY(-1px);
 }
 </style>

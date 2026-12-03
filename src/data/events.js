@@ -313,7 +313,7 @@ export const eventsData = {
         "facebookLinks": [
           { "title": "តំណភ្ជាប់ផុស និងបន្ថែមស៊ុមប្រូហ្វាល់ (Facebook)", "url": "https://www.facebook.com/share/p/14zUgMzQrrf/" }
         ],
-        "link": "/events/main-events?popup=profile-frame-03dec",
+        "link": "/events/main-events",
         "desc": "តស់ៗ! នាំគ្នាប្តូរប្រូហ្វាល់ទាំងអស់គ្នាដើម្បីអបអរសាទរ ការដាក់បញ្ចូល “អាពាហ៍ពិពាហ៍ខ្មែរ” ជាសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិ របស់អង្គការយូណេស្កូ នៅទីក្រុងXiamen សាធារណរដ្ឋប្រជាមានិតចិន នៅថ្ងៃទី២ ខែធ្នូ ឆ្នាំ២០២៦\n\n>> តំណភ្ជាប់សម្រាប់បន្ថែមស៊ុមរូបភាពប្រវត្តិរូបនៅក្នុងមតិយោបល់ខាងក្រោម<<\n\nhttps://www.facebook.com/share/p/14zUgMzQrrf/"
       },
       {
@@ -332,7 +332,7 @@ export const eventsData = {
           { "title": "អាពាហ៍ពិពាហ៍ខ្មែរ (វីដេអូ)", "url": "https://www.facebook.com/share/v/1A5MP1Nm5x/" },
           { "title": "ព្រះថោងតោងស្បៃ (វីដេអូ)", "url": "https://www.facebook.com/share/v/1LR4ZdoC2A/" }
         ],
-        "link": "/events/main-events?popup=unesco-khmer-wedding",
+        "link": "/events/main-events",
         "desc": "អបអរសាទរ «អាពាហ៍ពិពាហ៍ខ្មែរ» ដែលត្រូវបានចុះក្នុងបញ្ជីសម្បត្តិបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់អង្គការយូណេស្កូ (UNESCO)✨\n\nមជ្ឈមណ្ឌលសុខដុមរមនា គូព្រេងព្រឹទ្ធ សូមចូលរួមអបអរសាទរយ៉ាងក្លៀវក្លាចំពោះសមិទ្ធផលដ៏មានតម្លៃនេះ ដែលជាមោទនភាពដ៏ធំធេងរបស់ប្រជាជនកម្ពុជា និងជាការទទួលស្គាល់នូវតម្លៃដ៏វិសេសវិសាលនៃប្រពៃណី ទំនៀមទម្លាប់ ពិធីការដ៏ល្អផូរផង់ ព្រមទាំងអត្តសញ្ញាណវប្បធម៌ខ្មែរដែលបានបន្សល់ទុកពីដូនតា។\n\nក្នុងនាមជាមជ្ឈមណ្ឌលដែលលើកកម្ពស់សុខដុមរមនាក្នុងជីវិតគូ និងគ្រួសារ យើងខ្ញុំមានមោទនភាព និងប្តេជ្ញាចូលរួមថែរក្សា លើកតម្កើង និងបន្តផ្សព្វផ្សាយតម្លៃនៃអាពាហ៍ពិពាហ៍ខ្មែរ ដើម្បីឱ្យប្រពៃណីដ៏ផូរផង់នេះបន្តស្ថិតស្ថេរ និងត្រូវបានបន្តពីមួយជំនាន់ទៅមួយជំនាន់។\n\nអាពាហ៍ពិពាហ៍ខ្មែរ មិនត្រឹមតែជាពិធីបង្កើតគ្រួសារថ្មីប៉ុណ្ណោះទេ ប៉ុន្តែជាការបង្ហាញពីសេចក្តីស្រឡាញ់ ការគោរព ការផ្សារភ្ជាប់រវាងគ្រួសារ និងតម្លៃវប្បធម៌ជាតិខ្មែរ។\n\n❤️ គូព្រេងព្រឹទ្ធ – រួមគ្នាថែរក្សាតម្លៃស្នេហា គ្រួសារ និងវប្បធម៌ខ្មែរ។"
       },
       {
@@ -375,7 +375,7 @@ export const eventsData = {
           { "title": "ព្រះថោងតោងស្បៃ (វីដេអូ)", "url": "https://www.facebook.com/share/v/1LR4ZdoC2A/" }
         ],
         "videoIframeUrl": "https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1",
-        "link": "/events/main-events?popup=preah-thong",
+        "link": "/events/main-events",
         "desc": "នាថ្ងៃទី២៨ ខែវិច្ឆិកា ឆ្នាំ២០២៦ លោកស្រី ច័ន្ទ ដាវី សហស្ថាបនិក និងអគ្គនាយិកានៃ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា គូព្រេងព្រឹទ្ធ ព្រមទាំងក្រុមការងារ បានចូលរួមអបអរសាទរក្នុងពិធីបើករបងរមាស និងរបងដំរី នៃមង្គលការដ៏មហោឡារិក ក្រោមអធិបតីភាពដ៏ខ្ពង់ខ្ពស់របស់ ឯកឧត្តមកិត្តិសេដ្ឋាបណ្ឌិត ចម ប្រសិទ្ធ ឧត្តមប្រឹក្សាផ្ទាល់ព្រះមហាក្សត្រ នៃព្រះរាជាណាចក្រកម្ពុជា និងជា អ្នកតំណាងរាស្ត្រមណ្ឌលខេត្តកែប។\n\n«ព្រះថោងតោងស្បៃ» គឺជានិមិត្តរូបដ៏មានអត្ថន័យជ្រាលជ្រៅ ដែលផ្សារភ្ជាប់ទៅនឹងដំណាលរឿងព្រេងអំពីដើមកំណើតនគរខ្មែរ និងជាប្រពៃណីដ៏មានតម្លៃក្នុងពិធីអាពាហ៍ពិពាហ៍ខ្មែរ។\n\nតាមជំនឿ និងដំណាលរឿងព្រេងបុរាណ ព្រះថោងបានតោងស្បៃនាងនាគ ដើម្បីយាងទៅកាន់ឋានភុជង្គនាគ។ រូបភាពនេះបានក្លាយជានិមិត្តរូបនៃសេចក្តីស្រឡាញ់ ភាពស្មោះត្រង់ ការរួមរស់ជាធ្លុងមួយ និងចំណងអាពាហ៍ពិពាហ៍រវាងបុរស និងស្ត្រី។\n\nក្នុងស្មារតីនៃការអភិរក្សអត្តសញ្ញាណជាតិ និងការថែរក្សាមរតកវប្បធម៌ខ្មែរ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា ប្តេជ្ញាចូលរួមថែរក្សា លើកតម្កើង និងបន្តផ្សព្វផ្សាយប្រពៃណីដ៏ល្អផូរផង់នេះ ដល់កូនចៅជំនាន់ក្រោយ។\n\nយើងជឿជាក់ថា ការអភិវឌ្ឍគ្រួសារឱ្យមានសុខដុមរមនា មិនត្រឹមតែផ្អែកលើសេចក្តីស្រឡាញ់ និងការយោគយល់គ្នាប៉ុណ្ណោះទេ ប៉ុន្តែក៏ត្រូវផ្សារភ្ជាប់ជាមួយនឹងការគោរពតម្លៃប្រពៃណី វប្បធម៌ និងអត្តសញ្ញាណជាតិផងដែរ។\n\nថែរក្សាវប្បធម៌ខ្មែរ គឺថែរក្សាអត្តសញ្ញាណជាតិ។ បន្តប្រពៃណីខ្មែរ គឺបន្តមរតកពីបុព្វបុរសទៅកាន់អនាគត។"
       },
       {
@@ -756,7 +756,7 @@ export const eventsData = {
         "facebookLinks": [
           { "title": "Open Facebook Post & Profile Frame Link", "url": "https://www.facebook.com/share/p/14zUgMzQrrf/" }
         ],
-        "link": "/events/main-events?popup=profile-frame-03dec",
+        "link": "/events/main-events",
         "desc": "Let’s all join together in changing our profile pictures to celebrate the inscription of “Khmer Traditional Wedding” on UNESCO’s Representative List of the Intangible Cultural Heritage of Humanity, announced in Xiamen, People’s Republic of China, on December 2, 2026.\n\n>> The link to add the profile frame is in the comments below.\n\nhttps://www.facebook.com/share/p/14zUgMzQrrf/"
       },
       {
@@ -775,7 +775,7 @@ export const eventsData = {
           { "title": "Khmer Wedding Ceremony (Video)", "url": "https://www.facebook.com/share/v/1A5MP1Nm5x/" },
           { "title": "Preah Thong Holding Neang Neak’s Sbai (Video)", "url": "https://www.facebook.com/share/v/1LR4ZdoC2A/" }
         ],
-        "link": "/events/main-events?popup=unesco-khmer-wedding",
+        "link": "/events/main-events",
         "desc": "Congratulations on the Recognition of “Khmer Wedding” as an Intangible Cultural Heritage of Humanity by UNESCO!\n\nKouPrenGPret – Harmony Development Center proudly joins the Cambodian people in celebrating this remarkable achievement, which represents a great source of national pride and international recognition of Cambodia’s rich cultural heritage, beautiful traditions, customs, and unique national identity.\n\nAs a center dedicated to promoting harmony in couples and family life, we take great pride in supporting the preservation, promotion, and continuation of the beautiful values of Khmer marriage traditions, ensuring that this precious cultural heritage will be passed down from generation to generation.\n\nKhmer Wedding is more than just a ceremony marking the beginning of a new family; it symbolizes love, respect, family unity, commitment, and the precious cultural identity of the Khmer people.\n\n❤️ KouPrenGPret promoting Love, Family Harmony, and Khmer Cultural Heritage."
       },
       {
@@ -818,7 +818,7 @@ export const eventsData = {
           { "title": "Preah Thong Holding Neang Neak’s Sbai (Video)", "url": "https://www.facebook.com/share/v/1LR4ZdoC2A/" }
         ],
         "videoIframeUrl": "https://www.youtube.com/embed/Eg1giVRpr0U?rel=0&modestbranding=1&playsinline=1",
-        "link": "/events/main-events?popup=preah-thong",
+        "link": "/events/main-events",
         "desc": "On November 28, 2026, Mrs. Chan Davy, Co-Founder and President of KouPrenGPret Harmony Development Center, together with the working team, had the honor of attending and celebrating the traditional ceremony of opening the Golden and Elephant Gates as part of a grand Cambodian wedding celebration.\n\n“Preah Thong Holding Neang Neak’s Sbai” is a meaningful cultural symbol associated with the ancient Khmer origin legend and an important tradition in Cambodian wedding ceremonies.\n\nAccording to Khmer folklore, Preah Thong held onto Neang Neak’s sbai as he followed her to the underwater Naga Kingdom. This symbolic act represents love, loyalty, unity, mutual respect, and the sacred bond of marriage.\n\nWith a strong commitment to preserving national identity and cultural heritage, KouPrenGPret Harmony Development Center is dedicated to preserving, promoting, and passing down this beautiful Khmer tradition to future generations.\n\nWe believe that building harmonious couples and families is not only about love, understanding, and commitment, but also about respecting and embracing our cultural values, traditions, and national identity.\n\nPreserving Khmer Culture Means Preserving Our National Identity. Passing Down Our Traditions Means Connecting Our Ancestry with Future Generations."
       },
       {
