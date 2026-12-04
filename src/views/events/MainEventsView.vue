@@ -589,7 +589,7 @@ const eventsList = computed(() => [
     hasVideo: false,
     hideGallery: true,
     externalLink: 'https://twb.nz/twb-1w91',
-    externalPreview: dec03RawUrls[0] || '/images/events/khmer-wedding-profile-frame-03-dec-2026.webp',
+    externalPreview: dec03RawUrls[0] || '/images/events/khmer-wedding-profile-frame-03-dec-2026.webp?v=2',
     externalBadge: lang.value === 'km' ? 'គាំទ្រ «អាពាហ៍ពិពាហ៍ខ្មែរ» UNESCO' : 'Support Khmer Wedding • UNESCO',
     externalCardTitle: lang.value === 'km'
       ? 'បង្ហោះរូបភាពរបស់អ្នក ដើម្បីបន្ថែមស៊ុមប្រូហ្វាល់'
