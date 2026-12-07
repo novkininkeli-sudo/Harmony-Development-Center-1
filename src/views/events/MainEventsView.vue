@@ -377,7 +377,47 @@
           </div>
         </div>
 
-        <div v-if="activeEvent.videoIframeUrl" class="video-player-wrapper" :class="{ 'video-short-wrapper': activeEvent.isShort }">
+        <div v-if="activeEvent.videoIframeUrl && activeEvent.tiktokIframeUrl" class="dual-video-players-grid">
+          <div class="dual-video-card">
+            <div class="dual-video-card-label fb-label">
+              <Play size="13" />
+              <span>Facebook Reel</span>
+            </div>
+            <div class="dual-video-frame-wrap">
+              <iframe
+                :src="activeEvent.videoIframeUrl"
+                class="video-iframe-player fb-video-iframe"
+                scrolling="no"
+                frameborder="0"
+                allowfullscreen="true"
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                loading="lazy"
+                title="Facebook Reel Video"
+              ></iframe>
+            </div>
+          </div>
+
+          <div class="dual-video-card">
+            <div class="dual-video-card-label tiktok-label">
+              <Play size="13" />
+              <span>TikTok Video</span>
+            </div>
+            <div class="dual-video-frame-wrap">
+              <iframe
+                :src="activeEvent.tiktokIframeUrl"
+                class="video-iframe-player"
+                scrolling="no"
+                frameborder="0"
+                allowfullscreen="true"
+                allow="autoplay; encrypted-media; picture-in-picture; web-share"
+                loading="lazy"
+                title="TikTok Video"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+
+        <div v-else-if="activeEvent.videoIframeUrl" class="video-player-wrapper" :class="{ 'video-short-wrapper': activeEvent.isShort }">
           <!-- YouTube Embedded Player (Smooth & Direct on all mobile phones & PCs) -->
           <iframe 
             v-if="activeEvent.videoType === 'youtube'"
@@ -407,8 +447,8 @@
         <div class="video-helper-bar">
           <span class="video-helper-text">
             {{ lang === 'km' 
-              ? 'លោកអ្នកអាចទស្សនាវីដេអូដោយផ្ទាល់នៅលើគេហទំព័រ ឬចុចប៊ូតុងខាងលើដើម្បីទស្សនានៅលើ YouTube / Facebook។' 
-              : 'You can watch the video directly on the website or click above to watch on YouTube / Facebook.' }}
+              ? (activeEvent.tiktokUrl ? 'លោកអ្នកអាចទស្សនាវីដេអូដោយផ្ទាល់នៅលើគេហទំព័រ ឬចុចប៊ូតុងខាងលើដើម្បីទស្សនានៅលើ Facebook / TikTok។' : 'លោកអ្នកអាចទស្សនាវីដេអូដោយផ្ទាល់នៅលើគេហទំព័រ ឬចុចប៊ូតុងខាងលើដើម្បីទស្សនានៅលើ YouTube / Facebook។')
+              : (activeEvent.tiktokUrl ? 'You can watch both videos directly on the website or click above to open on Facebook / TikTok.' : 'You can watch the video directly on the website or click above to watch on YouTube / Facebook.') }}
           </span>
         </div>
       </section>
@@ -599,9 +639,13 @@ const eventsList = computed(() => [
     })),
     hasCategories: false,
     hasVideo: true,
+    isShort: true,
     videoType: 'facebook',
+    videoUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
+    videoIframeUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1702846801473643%2F&show_text=false&t=0',
     facebookUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
-    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/'
+    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/',
+    tiktokIframeUrl: 'https://www.tiktok.com/embed/v2/7716471756378082581'
   },
   {
     id: '03-dec-2026',
@@ -735,9 +779,13 @@ const eventsList = computed(() => [
     })),
     hasCategories: false,
     hasVideo: true,
+    isShort: true,
     videoType: 'facebook',
+    videoUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
+    videoIframeUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1702846801473643%2F&show_text=false&t=0',
     facebookUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
-    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/'
+    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/',
+    tiktokIframeUrl: 'https://www.tiktok.com/embed/v2/7716471756378082581'
   },
   {
     id: '23-nov-2026',
@@ -759,9 +807,13 @@ const eventsList = computed(() => [
     })),
     hasCategories: false,
     hasVideo: true,
+    isShort: true,
     videoType: 'facebook',
+    videoUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
+    videoIframeUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1702846801473643%2F&show_text=false&t=0',
     facebookUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
-    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/'
+    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/',
+    tiktokIframeUrl: 'https://www.tiktok.com/embed/v2/7716471756378082581'
   },
   {
     id: '22-nov-2026',
@@ -809,9 +861,13 @@ const eventsList = computed(() => [
     })),
     hasCategories: false,
     hasVideo: true,
+    isShort: true,
     videoType: 'facebook',
+    videoUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
+    videoIframeUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1702846801473643%2F&show_text=false&t=0',
     facebookUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
-    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/'
+    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/',
+    tiktokIframeUrl: 'https://www.tiktok.com/embed/v2/7716471756378082581'
   },
   {
     id: '16-nov-2026',
@@ -833,9 +889,13 @@ const eventsList = computed(() => [
     })),
     hasCategories: false,
     hasVideo: true,
+    isShort: true,
     videoType: 'facebook',
+    videoUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
+    videoIframeUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1702846801473643%2F&show_text=false&t=0',
     facebookUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
-    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/'
+    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/',
+    tiktokIframeUrl: 'https://www.tiktok.com/embed/v2/7716471756378082581'
   },
   {
     id: '15-nov-2026',
@@ -857,9 +917,13 @@ const eventsList = computed(() => [
     })),
     hasCategories: false,
     hasVideo: true,
+    isShort: true,
     videoType: 'facebook',
+    videoUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
+    videoIframeUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1702846801473643%2F&show_text=false&t=0',
     facebookUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
-    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/'
+    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/',
+    tiktokIframeUrl: 'https://www.tiktok.com/embed/v2/7716471756378082581'
   },
   {
     id: '14-nov-2026',
@@ -881,9 +945,13 @@ const eventsList = computed(() => [
     })),
     hasCategories: false,
     hasVideo: true,
+    isShort: true,
     videoType: 'facebook',
+    videoUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
+    videoIframeUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1702846801473643%2F&show_text=false&t=0',
     facebookUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
-    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/'
+    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/',
+    tiktokIframeUrl: 'https://www.tiktok.com/embed/v2/7716471756378082581'
   },
   {
     id: '12-nov-2026',
@@ -905,9 +973,13 @@ const eventsList = computed(() => [
     })),
     hasCategories: false,
     hasVideo: true,
+    isShort: true,
     videoType: 'facebook',
+    videoUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
+    videoIframeUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1702846801473643%2F&show_text=false&t=0',
     facebookUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
-    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/'
+    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/',
+    tiktokIframeUrl: 'https://www.tiktok.com/embed/v2/7716471756378082581'
   },
   {
     id: '07-nov-2026',
@@ -929,9 +1001,13 @@ const eventsList = computed(() => [
     })),
     hasCategories: false,
     hasVideo: true,
+    isShort: true,
     videoType: 'facebook',
+    videoUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
+    videoIframeUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1702846801473643%2F&show_text=false&t=0',
     facebookUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
-    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/'
+    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/',
+    tiktokIframeUrl: 'https://www.tiktok.com/embed/v2/7716471756378082581'
   },
   {
     id: '03-nov-2026',
@@ -953,9 +1029,13 @@ const eventsList = computed(() => [
     })),
     hasCategories: false,
     hasVideo: true,
+    isShort: true,
     videoType: 'facebook',
+    videoUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
+    videoIframeUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1702846801473643%2F&show_text=false&t=0',
     facebookUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
-    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/'
+    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/',
+    tiktokIframeUrl: 'https://www.tiktok.com/embed/v2/7716471756378082581'
   },
   {
     id: '01-nov-2026',
@@ -1661,6 +1741,58 @@ const closeReelsModal = () => {
   border: none;
 }
 
+.dual-video-players-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.dual-video-card {
+  display: flex;
+  flex-direction: column;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+.dual-video-card-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.dual-video-card-label.fb-label {
+  background: linear-gradient(135deg, #1877f2 0%, #0d5bd9 100%);
+}
+
+.dual-video-card-label.tiktok-label {
+  background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+}
+
+.dual-video-frame-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  min-height: 540px;
+  background: #000000;
+}
+
+@media (max-width: 768px) {
+  .dual-video-players-grid {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+  }
+}
+
 .fb-watch-btn {
   display: inline-flex;
   align-items: center;
@@ -2250,6 +2382,58 @@ const closeReelsModal = () => {
   width: 100%;
   height: 100%;
   border: none;
+}
+
+.dual-video-players-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.dual-video-card {
+  display: flex;
+  flex-direction: column;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+.dual-video-card-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.dual-video-card-label.fb-label {
+  background: linear-gradient(135deg, #1877f2 0%, #0d5bd9 100%);
+}
+
+.dual-video-card-label.tiktok-label {
+  background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+}
+
+.dual-video-frame-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  min-height: 540px;
+  background: #000000;
+}
+
+@media (max-width: 768px) {
+  .dual-video-players-grid {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+  }
 }
 
 .fb-watch-btn,
