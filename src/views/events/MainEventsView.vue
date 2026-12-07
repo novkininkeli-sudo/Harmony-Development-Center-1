@@ -435,7 +435,7 @@ import RightSidebar from '../../components/layout/RightSidebar.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
 import TikTokReelsModal from '../../components/common/TikTokReelsModal.vue';
 import { getNov28ReelsList } from '../../data/nov28Reels.js';
-import { getDec03EventPhotos, getDec02EventPhotos, getNov28PreahThongPhotos, getNov28SoatMonPhotos, getNov28KroungPealyPhotos, getNov28GateOpeningPhotos, getNov28PhkaSlaPhotos, getNov28HairStylingPhotos, getNov28EventPhotos, getNov24EventPhotos, getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos, getNov23EventPhotos } from '../../assets/images/main events/index.js';
+import { getDec05EventPhotos, getDec03EventPhotos, getDec02EventPhotos, getNov28PreahThongPhotos, getNov28SoatMonPhotos, getNov28KroungPealyPhotos, getNov28GateOpeningPhotos, getNov28PhkaSlaPhotos, getNov28HairStylingPhotos, getNov28EventPhotos, getNov24EventPhotos, getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos, getNov23EventPhotos } from '../../assets/images/main events/index.js';
 import { 
   Calendar, 
   MapPin, 
@@ -455,8 +455,8 @@ import {
 
 const { t, lang } = useLanguage();
 
-// Current active event selection (defaults to Latest Event: 03-dec-2026)
-const currentEventId = ref('03-dec-2026');
+// Current active event selection (defaults to Latest Event: 05-dec-2026)
+const currentEventId = ref('05-dec-2026');
 
 // Load photos from assets
 const nov28PreahThongRawUrls = getNov28PreahThongPhotos();
@@ -552,6 +552,7 @@ const allNov28Photos = computed(() => {
   return combined;
 });
 
+const dec05RawUrls = getDec05EventPhotos();
 const dec03RawUrls = getDec03EventPhotos();
 const dec02RawUrls = getDec02EventPhotos();
 const nov24RawUrls = getNov24EventPhotos();
@@ -568,8 +569,29 @@ const nov01RawUrls = getMainEventPhotos();
 
 const eventsList = computed(() => [
   {
+    id: '05-dec-2026',
+    dateLabel: lang.value === 'km' ? '០៥ ធ្នូ ២០២៦ (ថ្មី)' : '05 December 2026 (Latest)',
+    tabLabel: lang.value === 'km' ? '០៥ ធ្នូ ២០២៦' : '05 Dec 2026',
+    tabBadge: lang.value === 'km' ? 'ក្បួនដង្ហែផែនមេបា UNESCO' : 'UNESCO Meba Procession',
+    title: lang.value === 'km'
+      ? 'មោទនភាពជាតិខ្មែរ កិត្តិយសនៃការចូលរួម និងស្មារតីអភិរក្សមរតកវប្បធម៌ជាតិ។'
+      : 'Khmer National Pride, the Honor of Participation, and a Commitment to Preserving Our Cultural Heritage.',
+    desc: lang.value === 'km'
+      ? `មោទនភាពជាតិខ្មែរ កិត្តិយសនៃការចូលរួម និងស្មារតីអភិរក្សមរតកវប្បធម៌ជាតិ។\n\nនាថ្ងៃទី៥ ខែធ្នូ ឆ្នាំ២០២៦ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា មានកិត្តិយសចូលរួមក្នុងមហាព្រឹត្តិការណ៍អបអរសាទរ «អាពាហ៍ពិពាហ៍ខ្មែរ» ដែលត្រូវបានចុះក្នុងបញ្ជីបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់ UNESCO តាមរយៈការអញ្ជើញដ៏ខ្ពង់ខ្ពស់ពីក្រសួងវប្បធម៌ និងវិចិត្រសិល្បៈ ដើម្បីចូលរួមក្នុងក្បួនដង្ហែផែនមេបា។\n\nការចូលរួមនេះ ស្របនឹងបេសកកម្ម និងសកម្មភាពរបស់គូព្រេងព្រឹទ្ធ ដែលបានផ្តួចផ្តើមរៀបចំកញ្ចប់អាពាហ៍ពិពាហ៍ខ្មែរបែបប្រពៃណី ដោយផ្តោតលើការលើកតម្កើង អភិរក្ស និងបន្តនូវទំនៀមទម្លាប់ ប្រពៃណី និងគុណតម្លៃដ៏ល្អផូរផង់នៃអាពាហ៍ពិពាហ៍ខ្មែរ ដែលបានបន្សល់ទុកពីបុរាណកាល រហូតដល់បច្ចុប្បន្ន និងបន្តជាកេរដំណែលដ៏មានតម្លៃសម្រាប់មនុស្សជំនាន់ក្រោយ។\n\nជាមួយគ្នានេះ គូព្រេងព្រឹទ្ធប្តេជ្ញាចិត្តក្នុងការភ្ជាប់តម្លៃប្រពៃណីខ្មែរទៅនឹងការកសាងជីវិតគូ និងគ្រួសារប្រកបដោយសេចក្តីស្រឡាញ់ ការយោគយល់ និងសុខដុមរមនា។\n\nថែរក្សាមរតកដូនតា លើកតម្កើងតម្លៃប្រពៃណី និងបន្តកេរដំណែលវប្បធម៌ខ្មែរទៅអនាគត។\n\nគូព្រេងព្រឹទ្ធ\nសុខដុមរមនាក្នុងជីវិត`
+      : `Khmer National Pride, the Honor of Participation, and a Commitment to Preserving Our Cultural Heritage.\n\nOn 5 December 2026, KouPrenGPret Harmony Development Center was honored to participate in the grand celebration of the “Khmer Wedding,” recognized on UNESCO’s Representative List of the Intangible Cultural Heritage of Humanity, following a distinguished invitation from the Ministry of Culture and Fine Arts to take part in the Meba ceremonial procession.\n\nThis participation reflects KouPrenGPret’s mission and ongoing commitment through its traditional Khmer wedding packages, initiated to promote, preserve, and carry forward the beautiful customs, traditions, and cultural values of Khmer weddings. These treasured traditions have been passed down from ancient times to the present and deserve to remain a valuable legacy for generations to come.\n\nFurthermore, KouPrenGPret is committed to connecting the richness of Khmer traditions with the development of loving, understanding, and harmonious relationships and families.\n\nPreserving Our Ancestral Heritage. Honoring Our Traditions. Passing Our Cultural Legacy to Future Generations.\n\nKouPrenGPret\nHarmony in Life`,
+    photos: dec05RawUrls.map((src, index) => ({
+      id: index,
+      src,
+      isDrone: false,
+      originalIndex: index,
+      alt: `05 Dec 2026 UNESCO Khmer Wedding Meba Procession Photo ${index + 1}`
+    })),
+    hasCategories: false,
+    hasVideo: false
+  },
+  {
     id: '03-dec-2026',
-    dateLabel: lang.value === 'km' ? '០៣ ធ្នូ ២០២៦ (ថ្មី)' : '03 December 2026 (Latest)',
+    dateLabel: lang.value === 'km' ? '០៣ ធ្នូ ២០២៦' : '03 December 2026',
     tabLabel: lang.value === 'km' ? '០៣ ធ្នូ ២០២៦' : '03 Dec 2026',
     tabBadge: lang.value === 'km' ? 'ប្តូរប្រូហ្វាល់ UNESCO' : 'Profile Frame UNESCO',
     title: lang.value === 'km'
@@ -936,8 +958,8 @@ const currentEventIndex = computed(() => {
 const isDropdownOpen = ref(false);
 const dropdownRef = ref(null);
 
-const featuredIds = new Set(['03-dec-2026', '02-dec-2026', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026', '15-nov-2026', '14-nov-2026', '12-nov-2026', '07-nov-2026']);
-const recentIds = new Set(['03-dec-2026', '02-dec-2026', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026']);
+const featuredIds = new Set(['05-dec-2026', '03-dec-2026', '02-dec-2026', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026', '15-nov-2026', '14-nov-2026', '12-nov-2026', '07-nov-2026']);
+const recentIds = new Set(['05-dec-2026', '03-dec-2026', '02-dec-2026', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026']);
 
 const isFeaturedEvent = (id) => featuredIds.has(id);
 const isRecentEvent = (id) => recentIds.has(id);
