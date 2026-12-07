@@ -307,6 +307,8 @@ export const eventsData = {
         "location": "គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (ក្បួនដង្ហែផែនមេបា)",
         "tag": "ក្បួនដង្ហែផែនមេបា UNESCO",
         "image": "/images/events/khmer-wedding-meba-05-dec-2026.webp",
+        "facebookUrl": "https://www.facebook.com/share/v/1ELm5Y4qUu/",
+        "tiktokUrl": "https://vt.tiktok.com/ZSs3GHJPf/",
         "link": "/events/main-events",
         "desc": "មោទនភាពជាតិខ្មែរ កិត្តិយសនៃការចូលរួម និងស្មារតីអភិរក្សមរតកវប្បធម៌ជាតិ។\n\nនាថ្ងៃទី៥ ខែធ្នូ ឆ្នាំ២០២៦ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា មានកិត្តិយសចូលរួមក្នុងមហាព្រឹត្តិការណ៍អបអរសាទរ «អាពាហ៍ពិពាហ៍ខ្មែរ» ដែលត្រូវបានចុះក្នុងបញ្ជីបេតិកភណ្ឌវប្បធម៌អរូបីនៃមនុស្សជាតិរបស់ UNESCO តាមរយៈការអញ្ជើញដ៏ខ្ពង់ខ្ពស់ពីក្រសួងវប្បធម៌ និងវិចិត្រសិល្បៈ ដើម្បីចូលរួមក្នុងក្បួនដង្ហែផែនមេបា។\n\nការចូលរួមនេះ ស្របនឹងបេសកកម្ម និងសកម្មភាពរបស់គូព្រេងព្រឹទ្ធ ដែលបានផ្តួចផ្តើមរៀបចំកញ្ចប់អាពាហ៍ពិពាហ៍ខ្មែរបែបប្រពៃណី ដោយផ្តោតលើការលើកតម្កើង អភិរក្ស និងបន្តនូវទំនៀមទម្លាប់ ប្រពៃណី និងគុណតម្លៃដ៏ល្អផូរផង់នៃអាពាហ៍ពិពាហ៍ខ្មែរ ដែលបានបន្សល់ទុកពីបុរាណកាល រហូតដល់បច្ចុប្បន្ន និងបន្តជាកេរដំណែលដ៏មានតម្លៃសម្រាប់មនុស្សជំនាន់ក្រោយ។\n\nជាមួយគ្នានេះ គូព្រេងព្រឹទ្ធប្តេជ្ញាចិត្តក្នុងការភ្ជាប់តម្លៃប្រពៃណីខ្មែរទៅនឹងការកសាងជីវិតគូ និងគ្រួសារប្រកបដោយសេចក្តីស្រឡាញ់ ការយោគយល់ និងសុខដុមរមនា។\n\nថែរក្សាមរតកដូនតា លើកតម្កើងតម្លៃប្រពៃណី និងបន្តកេរដំណែលវប្បធម៌ខ្មែរទៅអនាគត។\n\nគូព្រេងព្រឹទ្ធ\nសុខដុមរមនាក្នុងជីវិត"
       },
@@ -758,6 +760,8 @@ export const eventsData = {
         "location": "KouPrenGPret Harmony Development Center (Meba Ceremonial Procession)",
         "tag": "UNESCO Meba Procession",
         "image": "/images/events/khmer-wedding-meba-05-dec-2026.webp",
+        "facebookUrl": "https://www.facebook.com/share/v/1ELm5Y4qUu/",
+        "tiktokUrl": "https://vt.tiktok.com/ZSs3GHJPf/",
         "link": "/events/main-events",
         "desc": "Khmer National Pride, the Honor of Participation, and a Commitment to Preserving Our Cultural Heritage.\n\nOn 5 December 2026, KouPrenGPret Harmony Development Center was honored to participate in the grand celebration of the “Khmer Wedding,” recognized on UNESCO’s Representative List of the Intangible Cultural Heritage of Humanity, following a distinguished invitation from the Ministry of Culture and Fine Arts to take part in the Meba ceremonial procession.\n\nThis participation reflects KouPrenGPret’s mission and ongoing commitment through its traditional Khmer wedding packages, initiated to promote, preserve, and carry forward the beautiful customs, traditions, and cultural values of Khmer weddings. These treasured traditions have been passed down from ancient times to the present and deserve to remain a valuable legacy for generations to come.\n\nFurthermore, KouPrenGPret is committed to connecting the richness of Khmer traditions with the development of loving, understanding, and harmonious relationships and families.\n\nPreserving Our Ancestral Heritage. Honoring Our Traditions. Passing Our Cultural Legacy to Future Generations.\n\nKouPrenGPret\nHarmony in Life"
       },

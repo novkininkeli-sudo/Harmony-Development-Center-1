@@ -257,7 +257,7 @@
             </h3>
             <span class="video-badge-pill" :class="{ 'youtube-badge': activeEvent.videoType === 'youtube' }">
               <Play size="11" />
-              <span>{{ activeEvent.videoType === 'youtube' ? 'YouTube' : 'Facebook Video' }}</span>
+              <span>{{ activeEvent.videoType === 'youtube' ? 'YouTube' : (activeEvent.facebookUrl && activeEvent.tiktokUrl ? 'Facebook & TikTok' : 'Facebook Video') }}</span>
             </span>
           </div>
 
@@ -281,6 +281,17 @@
               class="fb-watch-btn"
             >
               <span>{{ lang === 'km' ? 'មើលនៅលើ Facebook' : 'Watch on Facebook' }}</span>
+              <ExternalLink size="14" />
+            </a>
+
+            <a 
+              v-if="activeEvent.tiktokUrl"
+              :href="activeEvent.tiktokUrl" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="tiktok-watch-btn"
+            >
+              <span>{{ lang === 'km' ? 'មើលនៅលើ TikTok' : 'Watch on TikTok' }}</span>
               <ExternalLink size="14" />
             </a>
           </div>
@@ -366,7 +377,7 @@
           </div>
         </div>
 
-        <div class="video-player-wrapper" :class="{ 'video-short-wrapper': activeEvent.isShort }">
+        <div v-if="activeEvent.videoIframeUrl" class="video-player-wrapper" :class="{ 'video-short-wrapper': activeEvent.isShort }">
           <!-- YouTube Embedded Player (Smooth & Direct on all mobile phones & PCs) -->
           <iframe 
             v-if="activeEvent.videoType === 'youtube'"
@@ -587,7 +598,10 @@ const eventsList = computed(() => [
       alt: `05 Dec 2026 UNESCO Khmer Wedding Meba Procession Photo ${index + 1}`
     })),
     hasCategories: false,
-    hasVideo: false
+    hasVideo: true,
+    videoType: 'facebook',
+    facebookUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
+    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/'
   },
   {
     id: '03-dec-2026',
@@ -720,7 +734,10 @@ const eventsList = computed(() => [
       alt: `24 Nov 2026 Lord Vishnu Statue Ceremony Photo ${index + 1}`
     })),
     hasCategories: false,
-    hasVideo: false
+    hasVideo: true,
+    videoType: 'facebook',
+    facebookUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
+    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/'
   },
   {
     id: '23-nov-2026',
@@ -741,7 +758,10 @@ const eventsList = computed(() => [
       alt: `23 Nov 2026 LerTeuk Restaurant Grand Opening Photo ${index + 1}`
     })),
     hasCategories: false,
-    hasVideo: false
+    hasVideo: true,
+    videoType: 'facebook',
+    facebookUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
+    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/'
   },
   {
     id: '22-nov-2026',
@@ -788,7 +808,10 @@ const eventsList = computed(() => [
       alt: `17 Nov 2026 Francophonie in Cambodia Photo ${index + 1}`
     })),
     hasCategories: false,
-    hasVideo: false
+    hasVideo: true,
+    videoType: 'facebook',
+    facebookUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
+    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/'
   },
   {
     id: '16-nov-2026',
@@ -809,7 +832,10 @@ const eventsList = computed(() => [
       alt: `16 Nov 2026 FrancoTech 2026 Photo ${index + 1}`
     })),
     hasCategories: false,
-    hasVideo: false
+    hasVideo: true,
+    videoType: 'facebook',
+    facebookUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
+    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/'
   },
   {
     id: '15-nov-2026',
@@ -830,7 +856,10 @@ const eventsList = computed(() => [
       alt: `15 Nov 2026 Board of Directors Meeting Photo ${index + 1}`
     })),
     hasCategories: false,
-    hasVideo: false
+    hasVideo: true,
+    videoType: 'facebook',
+    facebookUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
+    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/'
   },
   {
     id: '14-nov-2026',
@@ -851,7 +880,10 @@ const eventsList = computed(() => [
       alt: `14 Nov 2026 Khmer Journey Arts Festival Photo ${index + 1}`
     })),
     hasCategories: false,
-    hasVideo: false
+    hasVideo: true,
+    videoType: 'facebook',
+    facebookUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
+    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/'
   },
   {
     id: '12-nov-2026',
@@ -872,7 +904,10 @@ const eventsList = computed(() => [
       alt: `12 Nov 2026 Oknha Srey Chanthorn Visit Photo ${index + 1}`
     })),
     hasCategories: false,
-    hasVideo: false
+    hasVideo: true,
+    videoType: 'facebook',
+    facebookUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
+    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/'
   },
   {
     id: '07-nov-2026',
@@ -893,7 +928,10 @@ const eventsList = computed(() => [
       alt: `07 Nov 2026 Run for the Future Photo ${index + 1}`
     })),
     hasCategories: false,
-    hasVideo: false
+    hasVideo: true,
+    videoType: 'facebook',
+    facebookUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
+    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/'
   },
   {
     id: '03-nov-2026',
@@ -914,7 +952,10 @@ const eventsList = computed(() => [
       alt: `03 Nov 2026 Leadership Meeting Photo ${index + 1}`
     })),
     hasCategories: false,
-    hasVideo: false
+    hasVideo: true,
+    videoType: 'facebook',
+    facebookUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
+    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/'
   },
   {
     id: '01-nov-2026',
@@ -1642,6 +1683,30 @@ const closeReelsModal = () => {
   color: #ffffff;
 }
 
+.tiktok-watch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+  color: #ffffff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid rgba(37, 244, 238, 0.45);
+  transition: all var(--transition-fast);
+  box-shadow: 0 2px 8px rgba(17, 24, 39, 0.25);
+}
+
+.tiktok-watch-btn:hover {
+  background: #000000;
+  border-color: rgba(254, 44, 85, 0.75);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(254, 44, 85, 0.28);
+  color: #ffffff;
+}
+
 .video-player-wrapper {
   position: relative;
   width: 100%;
@@ -2187,7 +2252,8 @@ const closeReelsModal = () => {
   border: none;
 }
 
-.fb-watch-btn {
+.fb-watch-btn,
+.tiktok-watch-btn {
     width: 100%;
     justify-content: center;
   }

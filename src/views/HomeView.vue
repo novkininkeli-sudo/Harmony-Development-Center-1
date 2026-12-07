@@ -277,6 +277,16 @@
                         <Play size="14" />
                         <span>Facebook</span>
                       </a>
+                      <a 
+                        v-if="t.events.mainEvents[0].tiktokUrl"
+                        :href="t.events.mainEvents[0].tiktokUrl" 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        class="esp-tiktok-btn"
+                      >
+                        <Play size="14" />
+                        <span>TikTok</span>
+                      </a>
                       <button type="button" class="esp-dismiss-btn" @click="dismissWelcome">
                         {{ lang === 'km' ? 'យល់ហើយ' : 'Got it' }}
                       </button>
@@ -3526,6 +3536,7 @@ p.impact-quote-khmer {
 }
 .esp-youtube-btn,
 .esp-video-btn,
+.esp-tiktok-btn,
 .esp-frame-btn,
 .esp-dismiss-btn {
   display: inline-flex;
@@ -3562,6 +3573,17 @@ p.impact-quote-khmer {
 }
 .esp-video-btn:hover {
   background: #1464cc;
+  transform: translateY(-1px);
+}
+.esp-tiktok-btn {
+  background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+  color: #ffffff;
+  border: 1px solid rgba(37, 244, 238, 0.45);
+  box-shadow: 0 4px 12px rgba(17, 24, 39, 0.35);
+}
+.esp-tiktok-btn:hover {
+  background: #000000;
+  border-color: rgba(254, 44, 85, 0.7);
   transform: translateY(-1px);
 }
 .esp-frame-btn {
