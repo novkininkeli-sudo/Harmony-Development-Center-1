@@ -101,6 +101,86 @@
             {{ activeEvent.desc }}
           </p>
 
+          <!-- Share Event Domain Link Bar -->
+          <div class="event-share-bar" ref="shareRef">
+            <div class="event-share-actions">
+              <button
+                type="button"
+                class="share-main-btn"
+                @click="isShareOpen = !isShareOpen"
+                :aria-expanded="isShareOpen"
+              >
+                <Share2 size="15" />
+                <span>{{ lang === 'km' ? 'ចែករំលែក (Share)' : 'Share Event' }}</span>
+              </button>
+
+              <a
+                :href="facebookShareHref"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="share-platform-btn share-fb"
+                :title="lang === 'km' ? 'ចែករំលែកទៅ Facebook' : 'Share on Facebook'"
+              >
+                <span>Facebook</span>
+              </a>
+
+              <a
+                :href="telegramShareHref"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="share-platform-btn share-tg"
+                :title="lang === 'km' ? 'ចែករំលែកទៅ Telegram' : 'Share on Telegram'"
+              >
+                <Send size="13" />
+                <span>Telegram</span>
+              </a>
+
+              <button
+                type="button"
+                class="share-platform-btn share-ig"
+                @click="shareToInstagramOrMore"
+                :title="lang === 'km' ? 'ចែករំលែកទៅ Instagram / កម្មវិធីផ្សេងៗ' : 'Share to Instagram / More Apps'"
+              >
+                <span>Instagram</span>
+              </button>
+
+              <button
+                type="button"
+                class="share-platform-btn share-copy"
+                @click="copyShareLink()"
+              >
+                <Check v-if="copiedState === 'copied'" size="13" />
+                <Copy v-else size="13" />
+                <span>{{ copiedState === 'copied' ? (lang === 'km' ? 'បានចម្លង!' : 'Copied!') : (lang === 'km' ? 'ចម្លង Link' : 'Copy Link') }}</span>
+              </button>
+            </div>
+
+            <Transition name="dropdown-fade">
+              <div v-if="isShareOpen || copiedState" class="share-link-drawer">
+                <div class="share-url-row">
+                  <input
+                    type="text"
+                    readonly
+                    :value="shareableEventUrl"
+                    class="share-url-input"
+                    @focus="$event.target.select()"
+                    aria-label="Shareable event URL"
+                  />
+                  <button type="button" class="share-drawer-copy-btn" @click="copyShareLink()">
+                    <Check v-if="copiedState === 'copied'" size="14" />
+                    <Copy v-else size="14" />
+                    <span>{{ copiedState === 'copied' ? (lang === 'km' ? 'រួចរាល់' : 'Copied') : (lang === 'km' ? 'ចម្លង' : 'Copy') }}</span>
+                  </button>
+                </div>
+                <p v-if="copiedState === 'instagram'" class="share-hint-msg">
+                  {{ lang === 'km'
+                    ? 'បានចម្លងតំណភ្ជាប់រួចរាល់! សូមបើក Instagram ហើយបិទភ្ជាប់ (Paste) ដើម្បីចែករំលែក។'
+                    : 'Link copied! Open Instagram and paste the link to share.' }}
+                </p>
+              </div>
+            </Transition>
+          </div>
+
           <div
             v-if="activeEvent.externalLink"
             class="twibbon-campaign-card"
@@ -479,7 +559,8 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
+import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import { useLanguage } from '../../composables/useLanguage.js';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
@@ -501,10 +582,15 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  Check
+  Check,
+  Share2,
+  Copy,
+  Send
 } from 'lucide-vue-next';
 
 const { t, lang } = useLanguage();
+const route = useRoute();
+const router = useRouter();
 
 // Current active event selection (defaults to Latest Event: 05-dec-2026)
 const currentEventId = ref('05-dec-2026');
@@ -972,14 +1058,7 @@ const eventsList = computed(() => [
       alt: `12 Nov 2026 Oknha Srey Chanthorn Visit Photo ${index + 1}`
     })),
     hasCategories: false,
-    hasVideo: true,
-    isShort: true,
-    videoType: 'facebook',
-    videoUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
-    videoIframeUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1702846801473643%2F&show_text=false&t=0',
-    facebookUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
-    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/',
-    tiktokIframeUrl: 'https://www.tiktok.com/embed/v2/7716471756378082581'
+    hasVideo: false
   },
   {
     id: '07-nov-2026',
@@ -1000,14 +1079,7 @@ const eventsList = computed(() => [
       alt: `07 Nov 2026 Run for the Future Photo ${index + 1}`
     })),
     hasCategories: false,
-    hasVideo: true,
-    isShort: true,
-    videoType: 'facebook',
-    videoUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
-    videoIframeUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1702846801473643%2F&show_text=false&t=0',
-    facebookUrl: 'https://www.facebook.com/share/v/1ELm5Y4qUu/',
-    tiktokUrl: 'https://vt.tiktok.com/ZSs3GHJPf/',
-    tiktokIframeUrl: 'https://www.tiktok.com/embed/v2/7716471756378082581'
+    hasVideo: false
   },
   {
     id: '03-nov-2026',
@@ -1090,7 +1162,85 @@ const selectedCategory = ref('all');
 const switchEvent = (eventId) => {
   currentEventId.value = eventId;
   selectedCategory.value = 'all';
+  if (route.query.event !== eventId) {
+    router.replace({ query: { ...route.query, event: eventId } });
+  }
 };
+
+// Shareable domain URL & platform sharing helpers
+const isShareOpen = ref(false);
+const shareRef = ref(null);
+const copiedState = ref('');
+let copyTimer = null;
+
+const shareableEventUrl = computed(() => {
+  const base = typeof window !== 'undefined' ? window.location.origin : 'https://kouprengpret.com';
+  return `${base}/events/main-events?event=${encodeURIComponent(activeEvent.value.id)}`;
+});
+
+const facebookShareHref = computed(() =>
+  `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareableEventUrl.value)}`
+);
+
+const telegramShareHref = computed(() =>
+  `https://t.me/share/url?url=${encodeURIComponent(shareableEventUrl.value)}&text=${encodeURIComponent(activeEvent.value.title)}`
+);
+
+const setCopiedFeedback = (mode) => {
+  copiedState.value = mode;
+  if (copyTimer) clearTimeout(copyTimer);
+  copyTimer = setTimeout(() => {
+    copiedState.value = '';
+  }, 3000);
+};
+
+const copyShareLink = async (mode = 'copied') => {
+  const url = shareableEventUrl.value;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    setCopiedFeedback(mode);
+  } catch {
+    setCopiedFeedback(mode);
+  }
+};
+
+const shareToInstagramOrMore = async () => {
+  if (typeof navigator !== 'undefined' && navigator.share) {
+    try {
+      await navigator.share({
+        title: activeEvent.value.title,
+        text: activeEvent.value.title,
+        url: shareableEventUrl.value
+      });
+      return;
+    } catch {
+      // Fallback to copy link if user cancels or browser rejects
+    }
+  }
+  await copyShareLink('instagram');
+};
+
+watch(
+  () => route.query.event,
+  (evId) => {
+    if (evId && eventsList.value.some(e => e.id === evId)) {
+      currentEventId.value = evId;
+      selectedCategory.value = 'all';
+    }
+  },
+  { immediate: true }
+);
 
 const selectEvent = (eventId) => {
   switchEvent(eventId);
@@ -1112,6 +1262,9 @@ const goToNextEvent = () => {
 const handleOutsideClick = (e) => {
   if (dropdownRef.value && !dropdownRef.value.contains(e.target)) {
     isDropdownOpen.value = false;
+  }
+  if (shareRef.value && !shareRef.value.contains(e.target)) {
+    isShareOpen.value = false;
   }
 };
 
@@ -2624,6 +2777,138 @@ const closeReelsModal = () => {
     width: 100% !important;
     max-width: 340px;
     box-sizing: border-box;
+  }
+}
+
+/* ── Event Share Link Bar ── */
+.event-share-bar {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px dashed #e2e8f0;
+}
+
+.event-share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.share-main-btn,
+.share-platform-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-family: var(--font-khmer-title, sans-serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+  white-space: nowrap;
+}
+
+.share-main-btn {
+  background: linear-gradient(135deg, #0b1c3c 0%, #1e3a8a 100%);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(11, 28, 60, 0.2);
+}
+
+.share-main-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(11, 28, 60, 0.28);
+}
+
+.share-platform-btn.share-fb {
+  background: #1877f2;
+  color: #ffffff !important;
+}
+
+.share-platform-btn.share-tg {
+  background: #0088cc;
+  color: #ffffff !important;
+}
+
+.share-platform-btn.share-ig {
+  background: linear-gradient(135deg, #f58529 0%, #dd2a7b 55%, #8134af 100%);
+  color: #ffffff !important;
+}
+
+.share-platform-btn.share-copy {
+  background: #f8fafc;
+  color: #1e293b;
+  border-color: #cbd5e1;
+}
+
+.share-platform-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.share-link-drawer {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.share-url-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.share-url-input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.82rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.share-drawer-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: none;
+  background: #81182f;
+  color: #ffffff;
+  font-family: var(--font-khmer-title, sans-serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.share-drawer-copy-btn:hover {
+  background: #9a1d39;
+}
+
+.share-hint-msg {
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+  color: #0f766e;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .share-url-row {
+    flex-direction: column;
+    align-items: stretch;
   }
 }
 </style>

@@ -287,6 +287,11 @@
                         <Play size="14" />
                         <span>TikTok</span>
                       </a>
+                      <button type="button" class="esp-share-btn" @click="shareSpotlightEvent">
+                        <Check v-if="popupCopied" size="14" />
+                        <Share2 v-else size="14" />
+                        <span>{{ popupCopied ? (lang === 'km' ? 'បានចម្លង!' : 'Copied!') : (lang === 'km' ? 'ចែករំលែក' : 'Share') }}</span>
+                      </button>
                       <button type="button" class="esp-dismiss-btn" @click="dismissWelcome">
                         {{ lang === 'km' ? 'យល់ហើយ' : 'Got it' }}
                       </button>
@@ -730,7 +735,8 @@ import {
   Megaphone,
   Star,
   Zap,
-  Upload
+  Upload,
+  Share2
 } from 'lucide-vue-next';
 
 const { t, lang, openInquiryModal } = useLanguage();
@@ -819,6 +825,26 @@ const dismissWelcome = () => {
   showWelcomePopup.value = false;
   welcomeDismissed.value = true;
   sessionStorage.setItem(POPUP_STORAGE_KEY, '1');
+};
+
+const popupCopied = ref(false);
+const shareSpotlightEvent = async () => {
+  const ev = t.value.events.mainEvents[0];
+  const base = typeof window !== 'undefined' ? window.location.origin : 'https://kouprengpret.com';
+  const url = `${base}${ev?.link || '/events/main-events'}?event=05-dec-2026`;
+  if (typeof navigator !== 'undefined' && navigator.share) {
+    try {
+      await navigator.share({ title: ev?.title || 'KouPrenGPret HDC', text: ev?.title || '', url });
+      return;
+    } catch {
+      // Fallback to clipboard copy
+    }
+  }
+  try {
+    await navigator.clipboard?.writeText(url);
+  } catch { /* ignore */ }
+  popupCopied.value = true;
+  setTimeout(() => { popupCopied.value = false; }, 2500);
 };
 
 const packageList = computed(() => {
@@ -3538,6 +3564,7 @@ p.impact-quote-khmer {
 .esp-video-btn,
 .esp-tiktok-btn,
 .esp-frame-btn,
+.esp-share-btn,
 .esp-dismiss-btn {
   display: inline-flex;
   align-items: center;
@@ -3584,6 +3611,16 @@ p.impact-quote-khmer {
 .esp-tiktok-btn:hover {
   background: #000000;
   border-color: rgba(254, 44, 85, 0.7);
+  transform: translateY(-1px);
+}
+.esp-share-btn {
+  background: linear-gradient(135deg, #0b1c3c 0%, #1e3a8a 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 12px rgba(11, 28, 60, 0.35);
+}
+.esp-share-btn:hover {
+  background: #1e3a8a;
   transform: translateY(-1px);
 }
 .esp-frame-btn {
