@@ -1174,8 +1174,14 @@ const copiedState = ref('');
 let copyTimer = null;
 
 const shareableEventUrl = computed(() => {
-  const base = typeof window !== 'undefined' ? window.location.origin : 'https://kouprengpret.com';
-  return `${base}/events/main-events?event=${encodeURIComponent(activeEvent.value.id)}`;
+  const base = typeof window !== 'undefined' ? window.location.origin : 'https://www.kouprengpret.com';
+  return `${base}/share/${encodeURIComponent(activeEvent.value.id)}/`;
+});
+
+const shareSummaryText = computed(() => {
+  const raw = String(activeEvent.value.desc || '').replace(/\s+/g, ' ').trim();
+  const snippet = raw.length > 140 ? `${raw.slice(0, 137)}...` : raw;
+  return snippet ? `${activeEvent.value.title}\n\n${snippet}` : activeEvent.value.title;
 });
 
 const facebookShareHref = computed(() =>
@@ -1183,7 +1189,7 @@ const facebookShareHref = computed(() =>
 );
 
 const telegramShareHref = computed(() =>
-  `https://t.me/share/url?url=${encodeURIComponent(shareableEventUrl.value)}&text=${encodeURIComponent(activeEvent.value.title)}`
+  `https://t.me/share/url?url=${encodeURIComponent(shareableEventUrl.value)}&text=${encodeURIComponent(shareSummaryText.value)}`
 );
 
 const setCopiedFeedback = (mode) => {
@@ -1220,7 +1226,7 @@ const shareToInstagramOrMore = async () => {
     try {
       await navigator.share({
         title: activeEvent.value.title,
-        text: activeEvent.value.title,
+        text: shareSummaryText.value,
         url: shareableEventUrl.value
       });
       return;

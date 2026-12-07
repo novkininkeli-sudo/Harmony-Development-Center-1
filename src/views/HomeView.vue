@@ -287,14 +287,25 @@
                         <Play size="14" />
                         <span>TikTok</span>
                       </a>
-                      <button type="button" class="esp-share-btn" @click="shareSpotlightEvent">
-                        <Check v-if="popupCopied" size="14" />
-                        <Share2 v-else size="14" />
-                        <span>{{ popupCopied ? (lang === 'km' ? 'បានចម្លង!' : 'Copied!') : (lang === 'km' ? 'ចែករំលែក' : 'Share') }}</span>
+                      <button type="button" class="esp-share-btn" @click="popupShareOpen = !popupShareOpen">
+                        <Share2 size="14" />
+                        <span>{{ lang === 'km' ? 'ចែករំលែក' : 'Share' }}</span>
                       </button>
                       <button type="button" class="esp-dismiss-btn" @click="dismissWelcome">
                         {{ lang === 'km' ? 'យល់ហើយ' : 'Got it' }}
                       </button>
+                    </div>
+
+                    <div v-if="popupShareOpen" class="esp-share-drawer">
+                      <a :href="popupFacebookShareHref" target="_blank" rel="noopener noreferrer" class="esp-mini-share fb">Facebook</a>
+                      <a :href="popupTelegramShareHref" target="_blank" rel="noopener noreferrer" class="esp-mini-share tg">Telegram</a>
+                      <button type="button" class="esp-mini-share ig" @click="sharePopupInstagramOrMore">Instagram</button>
+                      <button type="button" class="esp-mini-share cp" @click="copyPopupShareLink()">
+                        {{ popupCopied === 'copied' ? (lang === 'km' ? 'បានចម្លង!' : 'Copied!') : (lang === 'km' ? 'ចម្លង Link' : 'Copy Link') }}
+                      </button>
+                      <p v-if="popupCopied === 'instagram'" class="esp-share-hint">
+                        {{ lang === 'km' ? 'បានចម្លង Link! សូមបិទភ្ជាប់ក្នុង Instagram' : 'Link copied! Paste in Instagram to share.' }}
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -827,24 +838,40 @@ const dismissWelcome = () => {
   sessionStorage.setItem(POPUP_STORAGE_KEY, '1');
 };
 
-const popupCopied = ref(false);
-const shareSpotlightEvent = async () => {
+const popupShareOpen = ref(false);
+const popupCopied = ref('');
+const popupShareUrl = computed(() => {
+  const base = typeof window !== 'undefined' ? window.location.origin : 'https://www.kouprengpret.com';
+  return `${base}/share/05-dec-2026/`;
+});
+const popupShareText = computed(() => {
   const ev = t.value.events.mainEvents[0];
-  const base = typeof window !== 'undefined' ? window.location.origin : 'https://kouprengpret.com';
-  const url = `${base}${ev?.link || '/events/main-events'}?event=05-dec-2026`;
+  const raw = String(ev?.desc || ev?.subtitle || '').replace(/\s+/g, ' ').trim();
+  const snippet = raw.length > 140 ? `${raw.slice(0, 137)}...` : raw;
+  return snippet ? `${ev?.title || ''}\n\n${snippet}` : (ev?.title || 'KouPrenGPret HDC');
+});
+const popupFacebookShareHref = computed(() =>
+  `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(popupShareUrl.value)}`
+);
+const popupTelegramShareHref = computed(() =>
+  `https://t.me/share/url?url=${encodeURIComponent(popupShareUrl.value)}&text=${encodeURIComponent(popupShareText.value)}`
+);
+const copyPopupShareLink = async (mode = 'copied') => {
+  try {
+    await navigator.clipboard?.writeText(popupShareUrl.value);
+  } catch { /* ignore */ }
+  popupCopied.value = mode;
+  setTimeout(() => { popupCopied.value = ''; }, 2500);
+};
+const sharePopupInstagramOrMore = async () => {
+  const ev = t.value.events.mainEvents[0];
   if (typeof navigator !== 'undefined' && navigator.share) {
     try {
-      await navigator.share({ title: ev?.title || 'KouPrenGPret HDC', text: ev?.title || '', url });
+      await navigator.share({ title: ev?.title || 'KouPrenGPret HDC', text: popupShareText.value, url: popupShareUrl.value });
       return;
-    } catch {
-      // Fallback to clipboard copy
-    }
+    } catch { /* fallback */ }
   }
-  try {
-    await navigator.clipboard?.writeText(url);
-  } catch { /* ignore */ }
-  popupCopied.value = true;
-  setTimeout(() => { popupCopied.value = false; }, 2500);
+  await copyPopupShareLink('instagram');
 };
 
 const packageList = computed(() => {
@@ -3622,6 +3649,44 @@ p.impact-quote-khmer {
 .esp-share-btn:hover {
   background: #1e3a8a;
   transform: translateY(-1px);
+}
+.esp-share-drawer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.esp-mini-share {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-family: var(--font-khmer-title);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+}
+.esp-mini-share.fb { background: #1877f2; }
+.esp-mini-share.tg { background: #0088cc; }
+.esp-mini-share.ig { background: linear-gradient(135deg, #f58529 0%, #dd2a7b 55%, #8134af 100%); }
+.esp-mini-share.cp { background: #334155; }
+.esp-share-hint {
+  width: 100%;
+  margin: 2px 0 0;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #fde68a;
 }
 .esp-frame-btn {
   background: #81182f;
