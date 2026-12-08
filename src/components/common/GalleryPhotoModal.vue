@@ -299,7 +299,16 @@ const singlePhotoShareUrl = computed(() => {
     if (imgPath) params.set('img', imgPath);
     return `${base}/p?${params.toString()}`;
   }
-  return typeof window !== 'undefined' ? window.location.href : base;
+  const currentPath = typeof window !== 'undefined' ? window.location.pathname + window.location.search : '/';
+  const fallbackParams = new URLSearchParams({
+    path: currentPath,
+    lang: lang.value === 'en' ? 'en' : 'km',
+    title: props.title ? `${props.title} (#${num})` : `Photo #${num}`
+  });
+  const descText = props.description || props.subtitle || '';
+  if (descText) fallbackParams.set('desc', descText.slice(0, 220));
+  if (imgPath) fallbackParams.set('img', imgPath);
+  return `${base}/p?${fallbackParams.toString()}`;
 });
 
 const photoContextExcerpt = computed(() => {

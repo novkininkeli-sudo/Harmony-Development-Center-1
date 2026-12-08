@@ -1,71 +1,76 @@
 <template>
-  <div class="global-share-root" ref="rootRef">
-    <Transition name="share-pop">
-      <div v-if="isOpen" class="global-share-popover" role="dialog" aria-label="Share this page">
-        <div class="gs-header">
-          <div class="gs-header-text">
-            <span class="gs-kicker">{{ lang === 'km' ? 'ចែករំលែកមាតិកានេះ' : 'Share This Content' }}</span>
-            <p class="gs-title">{{ pageMeta.title }}</p>
-            <p v-if="pageMeta.desc" class="gs-desc">{{ pageMeta.desc }}</p>
-          </div>
-          <button type="button" class="gs-close" @click="isOpen = false" aria-label="Close">
-            <X :size="15" />
-          </button>
-        </div>
+  <Teleport v-if="slotReady" to="#hdc-inline-share-slot">
+    <div class="content-share-bar" ref="rootRef">
+      <div class="content-share-actions">
+        <button
+          type="button"
+          class="cs-main-btn"
+          @click="isDrawerOpen = !isDrawerOpen"
+          :aria-expanded="isDrawerOpen"
+        >
+          <Share2 :size="14" />
+          <span>{{ lang === 'km' ? 'ចែករំលែក' : 'Share' }}</span>
+        </button>
 
-        <div class="gs-platforms">
-          <a :href="fbHref" target="_blank" rel="noopener noreferrer" class="gs-pill fb">Facebook</a>
-          <a :href="tgHref" target="_blank" rel="noopener noreferrer" class="gs-pill tg">
-            <Send :size="12" />
-            <span>Telegram</span>
-          </a>
-          <button type="button" class="gs-pill ig" @click="shareInstagramOrMore">Instagram</button>
-          <button type="button" class="gs-pill cp-full" @click="copyCaptionAndLink">
-            <Check v-if="copied === 'caption'" :size="12" />
-            <Copy v-else :size="12" />
-            <span>{{ copied === 'caption' ? (lang === 'km' ? 'បានចម្លងអត្ថបទ!' : 'Copied!') : (lang === 'km' ? 'អត្ថបទ & Link' : 'Caption + Link') }}</span>
-          </button>
-          <button type="button" class="gs-pill cp" @click="copyLink">
-            <Check v-if="copied === 'link'" :size="12" />
-            <Copy v-else :size="12" />
-            <span>{{ copied === 'link' ? (lang === 'km' ? 'បានចម្លង!' : 'Copied!') : (lang === 'km' ? 'ចម្លង Link' : 'Copy Link') }}</span>
-          </button>
-        </div>
+        <a :href="fbHref" target="_blank" rel="noopener noreferrer" class="cs-pill fb">Facebook</a>
 
-        <p v-if="copied === 'instagram'" class="gs-hint">
-          {{ lang === 'km'
-            ? 'បានចម្លងអត្ថបទ & Link រួចរាល់! សូមបើក Instagram ហើយបិទភ្ជាប់ (Paste)។'
-            : 'Caption & link copied! Open Instagram and paste to share.' }}
-        </p>
+        <a :href="tgHref" target="_blank" rel="noopener noreferrer" class="cs-pill tg">
+          <Send :size="12" />
+          <span>Telegram</span>
+        </a>
+
+        <button type="button" class="cs-pill ig" @click="shareInstagramOrMore">Instagram</button>
+
+        <button type="button" class="cs-pill cp" @click="copyLink">
+          <Check v-if="copied === 'link'" :size="12" />
+          <Copy v-else :size="12" />
+          <span>{{ copied === 'link' ? (lang === 'km' ? 'បានចម្លង!' : 'Copied!') : (lang === 'km' ? 'ចម្លង Link' : 'Copy Link') }}</span>
+        </button>
       </div>
-    </Transition>
 
-    <button
-      type="button"
-      class="global-share-fab"
-      @click="toggleOpen"
-      :title="lang === 'km' ? 'ចែករំលែកទំព័រនេះ' : 'Share this page'"
-      aria-label="Share this page"
-    >
-      <Share2 :size="17" />
-      <span class="fab-label">{{ lang === 'km' ? 'ចែករំលែក' : 'Share' }}</span>
-    </button>
-  </div>
+      <Transition name="share-slide">
+        <div v-if="isDrawerOpen || copied === 'instagram'" class="cs-drawer">
+          <div class="cs-url-row">
+            <input
+              type="text"
+              readonly
+              :value="shareUrl"
+              class="cs-url-input"
+              @focus="$event.target.select()"
+              aria-label="Shareable content URL"
+            />
+            <button type="button" class="cs-copy-caption-btn" @click="copyCaptionAndLink()">
+              <Check v-if="copied === 'caption'" :size="13" />
+              <Copy v-else :size="13" />
+              <span>{{ copied === 'caption' ? (lang === 'km' ? 'បានចម្លងអត្ថបទ!' : 'Copied!') : (lang === 'km' ? 'ចម្លងអត្ថបទ & Link' : 'Copy Caption + Link') }}</span>
+            </button>
+          </div>
+          <p v-if="copied === 'instagram'" class="cs-hint">
+            {{ lang === 'km'
+              ? 'បានចម្លងអត្ថបទ និងតំណភ្ជាប់រួចរាល់! សូមបើក Instagram ហើយបិទភ្ជាប់ (Paste) ដើម្បីចែករំលែក។'
+              : 'Caption & link copied! Open Instagram and paste to share.' }}
+          </p>
+        </div>
+      </Transition>
+    </div>
+  </Teleport>
 </template>
 
 <script setup>
-import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue';
+import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue';
 import { useRoute } from 'vue-router';
-import { Share2, Send, Copy, Check, X } from 'lucide-vue-next';
+import { Share2, Send, Copy, Check } from 'lucide-vue-next';
 import { useLanguage } from '../../composables/useLanguage.js';
 
 const { lang } = useLanguage();
 const route = useRoute();
 
-const isOpen = ref(false);
+const slotReady = ref(false);
+const isDrawerOpen = ref(false);
 const rootRef = ref(null);
 const copied = ref('');
 let copyTimer = null;
+let mountTimers = [];
 
 const pageMeta = ref({
   title: 'KouPrenGPret - Harmony Development Center',
@@ -73,17 +78,27 @@ const pageMeta = ref({
   img: ''
 });
 
-const capturePageMeta = () => {
-  if (typeof document === 'undefined') return;
-  const main = document.querySelector('main') || document.body;
-  const h1 = main?.querySelector('h1');
+const clearMountTimers = () => {
+  mountTimers.forEach(t => clearTimeout(t));
+  mountTimers = [];
+};
+
+const removeExistingSlot = () => {
+  const existing = document.getElementById('hdc-inline-share-slot');
+  if (existing && existing.parentNode) {
+    existing.parentNode.removeChild(existing);
+  }
+};
+
+const capturePageMeta = (main) => {
+  const h1 = main.querySelector('h1');
   const title = (h1?.textContent || document.title || 'KouPrenGPret HDC').replace(/\s+/g, ' ').trim();
 
-  const pEl = main?.querySelector('.facility-subtitle, .section-sub-title, .page-sub-title, p');
+  const pEl = main.querySelector('.facility-subtitle, .section-sub-title, .page-sub-title, p');
   const rawDesc = (pEl?.textContent || '').replace(/\s+/g, ' ').trim();
   const desc = rawDesc.length > 180 ? `${rawDesc.slice(0, 177)}...` : rawDesc;
 
-  const imgEl = main?.querySelector('img[src]');
+  const imgEl = main.querySelector('img[src]');
   let img = '';
   if (imgEl) {
     const rawSrc = imgEl.getAttribute('src') || '';
@@ -96,14 +111,61 @@ const capturePageMeta = () => {
   pageMeta.value = { title, desc, img };
 };
 
-const toggleOpen = () => {
-  if (!isOpen.value) capturePageMeta();
-  isOpen.value = !isOpen.value;
+const mountInlineShareSlot = () => {
+  if (typeof document === 'undefined') return;
+  // Skip homepage and pages that already render their own inline event share bar
+  if (route.path === '/' || document.querySelector('.event-share-bar')) {
+    slotReady.value = false;
+    removeExistingSlot();
+    return;
+  }
+
+  const main = document.querySelector('main.main-content-pane') || document.querySelector('main');
+  if (!main) return;
+
+  capturePageMeta(main);
+
+  // Find the primary header/title block inside main content
+  const headerAnchor =
+    main.querySelector('header.facility-header-section') ||
+    main.querySelector('header.page-header-section') ||
+    main.querySelector('.section-title-box') ||
+    main.querySelector('header') ||
+    main.querySelector('h1')?.parentElement;
+
+  if (!headerAnchor) return;
+
+  let slot = document.getElementById('hdc-inline-share-slot');
+  if (!slot) {
+    slot = document.createElement('div');
+    slot.id = 'hdc-inline-share-slot';
+    headerAnchor.appendChild(slot);
+  } else if (!headerAnchor.contains(slot)) {
+    headerAnchor.appendChild(slot);
+  }
+
+  slotReady.value = true;
 };
 
-watch(() => route.fullPath, () => {
-  isOpen.value = false;
+const scheduleMount = () => {
+  clearMountTimers();
+  slotReady.value = false;
+  isDrawerOpen.value = false;
   copied.value = '';
+  removeExistingSlot();
+
+  nextTick(() => {
+    mountTimers.push(setTimeout(mountInlineShareSlot, 120));
+    mountTimers.push(setTimeout(mountInlineShareSlot, 400));
+  });
+};
+
+watch(() => route.fullPath, scheduleMount);
+watch(lang, () => {
+  nextTick(() => {
+    const main = document.querySelector('main.main-content-pane') || document.querySelector('main');
+    if (main) capturePageMeta(main);
+  });
 });
 
 const shareUrl = computed(() => {
@@ -156,166 +218,143 @@ const shareInstagramOrMore = async () => {
   await copyCaptionAndLink('instagram');
 };
 
-const onOutsideClick = (e) => {
-  if (isOpen.value && rootRef.value && !rootRef.value.contains(e.target)) {
-    isOpen.value = false;
-  }
-};
-
-onMounted(() => document.addEventListener('click', onOutsideClick));
-onBeforeUnmount(() => document.removeEventListener('click', onOutsideClick));
+onMounted(scheduleMount);
+onBeforeUnmount(() => {
+  clearMountTimers();
+  removeExistingSlot();
+});
 </script>
 
 <style scoped>
-.global-share-root {
-  position: fixed;
-  right: 20px;
-  bottom: 78px;
-  z-index: 980;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 10px;
+.content-share-bar {
+  margin-top: 14px;
+  margin-bottom: 6px;
 }
 
-.global-share-fab {
-  display: inline-flex;
+.content-share-actions {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 7px;
-  height: 42px;
-  padding: 0 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(253, 230, 138, 0.5);
-  background: linear-gradient(135deg, #0b1c3c 0%, #1d4ed8 100%);
-  color: #ffffff;
-  font-family: var(--font-khmer-title, sans-serif);
-  font-size: 0.84rem;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 6px 20px rgba(11, 28, 60, 0.35);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
-.global-share-fab:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(29, 78, 216, 0.42);
-}
-
-.global-share-popover {
-  width: min(330px, calc(100vw - 32px));
-  background: #0f172a;
-  color: #ffffff;
-  border: 1px solid rgba(253, 230, 138, 0.28);
-  border-radius: 16px;
-  padding: 14px;
-  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.45);
-}
-
-.gs-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-  padding-bottom: 10px;
-  margin-bottom: 10px;
-  border-bottom: 1px dashed rgba(255, 255, 255, 0.16);
-}
-
-.gs-kicker {
-  display: inline-block;
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: #fde68a;
-  margin-bottom: 3px;
-}
-
-.gs-title {
-  margin: 0 0 4px;
-  font-size: 0.84rem;
-  font-weight: 700;
-  line-height: 1.4;
-  color: #ffffff;
-}
-
-.gs-desc {
-  margin: 0;
-  font-size: 0.74rem;
-  line-height: 1.4;
-  color: #cbd5e1;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.gs-close {
-  background: rgba(255, 255, 255, 0.1);
-  border: none;
-  color: #e2e8f0;
-  width: 26px;
-  height: 26px;
-  border-radius: 999px;
+.cs-main-btn,
+.cs-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 5px;
+  height: 33px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-family: var(--font-khmer-title, sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none !important;
   cursor: pointer;
-  flex-shrink: 0;
+  border: 1px solid transparent;
+  transition: transform 0.16s ease, filter 0.16s ease;
+  white-space: nowrap;
 }
 
-.gs-platforms {
+.cs-main-btn {
+  background: linear-gradient(135deg, #0b1c3c 0%, #1e3a8a 100%);
+  color: #ffffff;
+}
+
+.cs-pill.fb {
+  background: #1877f2;
+  color: #ffffff !important;
+}
+
+.cs-pill.tg {
+  background: #0088cc;
+  color: #ffffff !important;
+}
+
+.cs-pill.ig {
+  background: linear-gradient(135deg, #f58529 0%, #dd2a7b 55%, #8134af 100%);
+  color: #ffffff !important;
+}
+
+.cs-pill.cp {
+  background: #f8fafc;
+  color: #1e293b;
+  border-color: #cbd5e1;
+}
+
+.cs-main-btn:hover,
+.cs-pill:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.cs-drawer {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.cs-url-row {
   display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
+  align-items: center;
+  gap: 8px;
 }
 
-.gs-pill {
+.cs-url-input {
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.78rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.cs-copy-caption-btn {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  height: 31px;
-  padding: 0 11px;
-  border-radius: 999px;
-  font-size: 0.76rem;
-  font-weight: 700;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: none;
+  background: #0f766e;
   color: #ffffff;
-  text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-family: var(--font-khmer-title, sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
   cursor: pointer;
+  white-space: nowrap;
 }
 
-.gs-pill.fb { background: #1877f2; }
-.gs-pill.tg { background: #0088cc; }
-.gs-pill.ig { background: linear-gradient(135deg, #f58529 0%, #dd2a7b 55%, #8134af 100%); }
-.gs-pill.cp-full { background: #0f766e; }
-.gs-pill.cp { background: #334155; }
-
-.gs-hint {
-  margin: 8px 0 0;
-  font-size: 0.74rem;
-  color: #fde68a;
-  line-height: 1.4;
+.cs-hint {
+  margin: 7px 0 0;
+  font-size: 0.78rem;
+  color: #0f766e;
+  font-weight: 600;
 }
 
-.share-pop-enter-active,
-.share-pop-leave-active {
+.share-slide-enter-active,
+.share-slide-leave-active {
   transition: opacity 0.18s ease, transform 0.18s ease;
 }
 
-.share-pop-enter-from,
-.share-pop-leave-to {
+.share-slide-enter-from,
+.share-slide-leave-to {
   opacity: 0;
-  transform: translateY(8px);
+  transform: translateY(-4px);
 }
 
-@media (max-width: 640px) {
-  .global-share-root {
-    right: 14px;
-    bottom: 72px;
-  }
-  .global-share-fab {
-    height: 38px;
-    padding: 0 13px;
-    font-size: 0.8rem;
+@media (max-width: 600px) {
+  .cs-url-row {
+    flex-direction: column;
+    align-items: stretch;
   }
 }
 </style>
