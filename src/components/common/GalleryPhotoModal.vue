@@ -110,6 +110,14 @@
     <template #footer>
       <div class="modal-footer-share-wrap">
         <div v-if="isPhotoShareOpen || photoCopiedState" class="photo-share-drawer">
+          <div class="photo-share-context">
+            <span class="photo-share-context-badge">
+              {{ lang === 'km' ? `រូបភាពទី ${activeIndex + 1}` : `Photo #${activeIndex + 1}` }}
+            </span>
+            <p class="photo-share-context-title">{{ props.title || 'KouPrenGPret HDC' }}</p>
+            <p v-if="photoContextExcerpt" class="photo-share-context-desc">{{ photoContextExcerpt }}</p>
+          </div>
+
           <div class="photo-share-platforms">
             <a :href="facebookPhotoShareHref" target="_blank" rel="noopener noreferrer" class="photo-share-pill fb">Facebook</a>
             <a :href="telegramPhotoShareHref" target="_blank" rel="noopener noreferrer" class="photo-share-pill tg">
@@ -117,6 +125,11 @@
               <span>Telegram</span>
             </a>
             <button type="button" class="photo-share-pill ig" @click="sharePhotoInstagramOrMore">Instagram</button>
+            <button type="button" class="photo-share-pill cp-full" @click="copyPhotoCaptionAndLink">
+              <Check v-if="photoCopiedState === 'caption'" :size="12" />
+              <Copy v-else :size="12" />
+              <span>{{ photoCopiedState === 'caption' ? (lang === 'km' ? 'បានចម្លងអត្ថបទ!' : 'Caption Copied!') : (lang === 'km' ? 'ចម្លងអត្ថបទ & Link' : 'Copy Caption + Link') }}</span>
+            </button>
             <button type="button" class="photo-share-pill cp" @click="copyPhotoShareLink()">
               <Check v-if="photoCopiedState === 'copied'" :size="12" />
               <Copy v-else :size="12" />
@@ -125,8 +138,8 @@
           </div>
           <p v-if="photoCopiedState === 'instagram'" class="photo-share-hint">
             {{ lang === 'km'
-              ? 'បានចម្លងតំណភ្ជាប់រូបភាពនេះរួចរាល់! សូមបើក Instagram ហើយបិទភ្ជាប់ (Paste) ដើម្បីចែករំលែក។'
-              : 'Photo link copied! Open Instagram and paste to share.' }}
+              ? 'បានចម្លងរូបភាព ខ្លឹមសារពាក់ព័ន្ធ និង Link រួចរាល់! សូមបើក Instagram ហើយបិទភ្ជាប់ (Paste)។'
+              : 'Caption & photo link copied! Open Instagram and paste to share.' }}
           </p>
         </div>
 
@@ -271,19 +284,33 @@ const singlePhotoShareUrl = computed(() => {
   }
   const num = activeIndex.value + 1;
   if (props.eventId) {
-    const params = new URLSearchParams({ event: props.eventId, photo: String(num) });
+    const params = new URLSearchParams({
+      event: props.eventId,
+      photo: String(num),
+      lang: lang.value === 'en' ? 'en' : 'km'
+    });
+    if (photo?.raw?.category) params.set('cat', String(photo.raw.category));
+    if (photo?.raw?.isDrone) params.set('drone', '1');
     if (imgPath) params.set('img', imgPath);
     return `${base}/p?${params.toString()}`;
   }
   return typeof window !== 'undefined' ? window.location.href : base;
 });
 
-const singlePhotoShareText = computed(() => {
+const photoContextExcerpt = computed(() => {
   const rawDesc = String(props.description || '').replace(/\s+/g, ' ').trim();
-  const snippet = rawDesc.length > 120 ? `${rawDesc.slice(0, 117)}...` : rawDesc;
+  if (!rawDesc) return '';
+  if (rawDesc.length <= 180) return rawDesc;
+  const slice = rawDesc.slice(0, 177);
+  const lastSpace = slice.lastIndexOf(' ');
+  return (lastSpace > 110 ? slice.slice(0, lastSpace) : slice) + '...';
+});
+
+const singlePhotoShareText = computed(() => {
   const num = activeIndex.value + 1;
-  const prefix = props.title ? `${props.title} (#${num})` : `Photo #${num}`;
-  return snippet ? `${prefix}\n\n${snippet}` : prefix;
+  const label = lang.value === 'km' ? `រូបភាពទី ${num}` : `Photo #${num}`;
+  const prefix = props.title ? `${props.title} (${label})` : label;
+  return photoContextExcerpt.value ? `${prefix}\n\n${photoContextExcerpt.value}` : prefix;
 });
 
 const facebookPhotoShareHref = computed(() =>
@@ -307,6 +334,14 @@ const copyPhotoShareLink = async (mode = 'copied') => {
   setPhotoCopied(mode);
 };
 
+const copyPhotoCaptionAndLink = async (mode = 'caption') => {
+  const fullText = `${singlePhotoShareText.value}\n\n${singlePhotoShareUrl.value}`;
+  try {
+    await navigator.clipboard?.writeText(fullText);
+  } catch { /* ignore */ }
+  setPhotoCopied(mode);
+};
+
 const sharePhotoInstagramOrMore = async () => {
   if (typeof navigator !== 'undefined' && navigator.share) {
     try {
@@ -318,7 +353,7 @@ const sharePhotoInstagramOrMore = async () => {
       return;
     } catch { /* fallback */ }
   }
-  await copyPhotoShareLink('instagram');
+  await copyPhotoCaptionAndLink('instagram');
 };
 
 // Normalize input photos to { src, thumb, alt }
@@ -973,7 +1008,41 @@ onUnmounted(() => {
 .photo-share-pill.fb { background: #1877f2; }
 .photo-share-pill.tg { background: #0088cc; }
 .photo-share-pill.ig { background: linear-gradient(135deg, #f58529 0%, #dd2a7b 55%, #8134af 100%); }
+.photo-share-pill.cp-full { background: #0f766e; }
 .photo-share-pill.cp { background: #334155; }
+
+.photo-share-context {
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.16);
+  text-align: left;
+}
+
+.photo-share-context-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.18);
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+}
+
+.photo-share-context-title {
+  margin: 0 0 3px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.35;
+}
+
+.photo-share-context-desc {
+  margin: 0;
+  font-size: 0.74rem;
+  color: #cbd5e1;
+  line-height: 1.4;
+}
 
 .photo-share-hint {
   margin: 8px 0 0;

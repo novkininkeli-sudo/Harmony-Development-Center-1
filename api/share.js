@@ -13,10 +13,20 @@ const SLUG_MATCHERS = [
   { slug: '15-nov-2026', match: e => e.image && e.image.includes('15-nov-2026') },
   { slug: '14-nov-2026', match: e => e.image && e.image.includes('14-nov-2026') },
   { slug: '12-nov-2026', match: e => e.image && e.image.includes('12-nov-2026') },
-  { slug: '07-nov-2026', match: e => e.title && e.title.includes('Run for the Future') },
-  { slug: '03-nov-2026', match: e => e.time === '០៣ វិច្ឆិកា ២០២៦' },
-  { slug: '01-nov-2026', match: e => e.time === '០១ វិច្ឆិកា ២០២៦' }
+  { slug: '07-nov-2026', match: e => e.title && (e.title.includes('Run for the Future') || e.desc?.includes('Run for the Future')) },
+  { slug: '03-nov-2026', match: e => e.time === '០៣ វិច្ឆិកា ២០២៦' || e.time === 'November 03, 2026' },
+  { slug: '01-nov-2026', match: e => e.time === '០១ វិច្ឆិកា ២០២៦' || e.time === 'November 01, 2026' }
 ];
+
+const NOV28_CAT_IDS = {
+  'preah-thong': 106,
+  'soat-mon': 1,
+  'kroung-pealy': 105,
+  'gate-opening': 104,
+  'phka-sla': 103,
+  'hair-styling': 102,
+  'wedding': 101
+};
 
 const esc = (s) => String(s || '')
   .replace(/&/g, '&amp;')
@@ -33,25 +43,47 @@ const sanitizeImgPath = (raw) => {
   return trimmed;
 };
 
+const cleanExcerpt = (text, maxLen = 300) => {
+  const normalized = String(text || '').replace(/\s+/g, ' ').trim();
+  if (normalized.length <= maxLen) return normalized;
+  const slice = normalized.slice(0, maxLen - 3);
+  const lastSpace = slice.lastIndexOf(' ');
+  return (lastSpace > maxLen * 0.6 ? slice.slice(0, lastSpace) : slice) + '...';
+};
+
 export default function handler(req, res) {
   const host = req.headers['x-forwarded-host'] || req.headers.host || 'www.kouprengpret.com';
   const proto = req.headers['x-forwarded-proto'] || 'https';
   const origin = `${proto}://${host}`;
 
   const rawEvent = String(req.query?.event || '05-dec-2026').replace(/[^a-z0-9-]/gi, '');
+  const rawLang = req.query?.lang === 'en' ? 'en' : 'km';
+  const rawCat = String(req.query?.cat || '').replace(/[^a-z0-9-]/gi, '');
+  const isDrone = req.query?.drone === '1';
   const rawPhoto = parseInt(String(req.query?.photo || ''), 10);
   const photoNum = Number.isFinite(rawPhoto) && rawPhoto > 0 ? rawPhoto : null;
   const safeImg = sanitizeImgPath(String(req.query?.img || ''));
 
-  const kmEvents = eventsData?.km?.mainEvents || [];
-  const matcher = SLUG_MATCHERS.find(m => m.slug === rawEvent);
-  const ev = (matcher ? kmEvents.find(matcher.match) : null) || kmEvents[0];
+  const langEvents = eventsData?.[rawLang]?.mainEvents || eventsData?.km?.mainEvents || [];
+  let ev = null;
+  if (rawEvent === '28-nov-2026' && rawCat && NOV28_CAT_IDS[rawCat]) {
+    ev = langEvents.find(e => e.id === NOV28_CAT_IDS[rawCat]);
+  }
+  if (!ev) {
+    const matcher = SLUG_MATCHERS.find(m => m.slug === rawEvent);
+    ev = (matcher ? langEvents.find(matcher.match) : null) || langEvents[0];
+  }
 
   const baseTitle = ev?.title || 'គូព្រេងព្រឹទ្ធ | KouPrenGPret - Harmony Development Center';
-  const title = esc(photoNum ? `${baseTitle} — រូបភាពទី ${photoNum}` : baseTitle);
+  const photoLabel = photoNum
+    ? (rawLang === 'en'
+      ? `Photo #${photoNum}${isDrone ? ' (Aerial View)' : ''}`
+      : `រូបភាពទី ${photoNum}${isDrone ? ' (ទិដ្ឋភាពពីលើអាកាស)' : ''}`)
+    : '';
+  const title = esc(photoLabel ? `${baseTitle} — ${photoLabel}` : baseTitle);
 
-  const rawDesc = String(ev?.desc || ev?.subtitle || '').replace(/\s+/g, ' ').trim();
-  const desc = esc(rawDesc.length > 220 ? `${rawDesc.slice(0, 217)}...` : rawDesc);
+  const rawDesc = ev?.desc || ev?.subtitle || '';
+  const desc = esc(cleanExcerpt(rawDesc, 300));
 
   const fallbackImg = ev?.image || '/images/og-image.png';
   const finalImgPath = safeImg || fallbackImg;
@@ -66,7 +98,7 @@ export default function handler(req, res) {
   const safeTargetJs = JSON.stringify(targetUrl);
 
   const html = `<!doctype html>
-<html lang="km">
+<html lang="${rawLang}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -87,8 +119,11 @@ export default function handler(req, res) {
   <meta http-equiv="refresh" content="0;url=${safeTargetAttr}" />
   <script>window.location.replace(${safeTargetJs});</script>
 </head>
-<body style="font-family:sans-serif;text-align:center;padding:40px;color:#0b1c3c;">
-  <p>កំពុងបើករូបភាព និងមាតិកាពាក់ព័ន្ធ... <a href="${safeTargetAttr}">ចុចទីនេះប្រសិនបើមិនដំណើរការដោយស្វ័យប្រវត្តិ</a></p>
+<body style="font-family:sans-serif;max-width:680px;margin:40px auto;padding:20px;text-align:center;color:#0b1c3c;">
+  <img src="${esc(imgUrl)}" alt="${title}" style="max-width:100%;max-height:360px;border-radius:12px;margin-bottom:16px;" />
+  <h1 style="font-size:1.15rem;margin:0 0 10px;">${title}</h1>
+  <p style="font-size:0.95rem;color:#475569;line-height:1.6;">${desc}</p>
+  <p style="margin-top:20px;"><a href="${safeTargetAttr}" style="color:#1d4ed8;font-weight:700;">${rawLang === 'en' ? 'Open full gallery & website' : 'បើកមើលរូបភាព និងវេបសាយទាំងមូល'}</a></p>
 </body>
 </html>`;
 
