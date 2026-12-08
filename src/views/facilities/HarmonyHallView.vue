@@ -24,8 +24,8 @@
           </h1>
           <p class="facility-subtitle">
             {{ lang === 'km'
-              ? 'សាលមហោស្រព និងសន្និសីទពហុបំណងប្រកបដោយផាសុកភាពខ្ពស់ សម្រាប់សិក្ខាសាលា វេទិកាអភិវឌ្ឍន៍គ្រួសារ កិច្ចប្រជុំថ្នាក់ដឹកនាំ និងពិធីជប់លៀងផ្លូវការនៅកោះស្លាកែត ស្ទូឌីយោ'
-              : 'A signature multipurpose convention and gathering hall at Koh Slaket Studios, tailored for executive forums, family harmony seminars, cultural showcases, and formal banquets.' }}
+              ? 'សាលសុខដុមរមនាចំណុះពី ៥០ ដល់ ៣០០ នាក់ បំពាក់ប្រព័ន្ធបច្ចេកវិទ្យាទំនើប — សាលមហោស្រព និងសន្និសីទពហុបំណងប្រកបដោយផាសុកភាពខ្ពស់ សម្រាប់សិក្ខាសាលា វេទិកាអភិវឌ្ឍន៍គ្រួសារ កិច្ចប្រជុំថ្នាក់ដឹកនាំ និងពិធីជប់លៀងផ្លូវការនៅកោះស្លាកែត ស្ទូឌីយោ'
+              : 'Harmony Hall accommodates 50 to 300 guests and is equipped with modern technology — a signature multipurpose convention and gathering hall at Koh Slaket Studios, tailored for executive forums, family harmony seminars, cultural showcases, and formal banquets.' }}
           </p>
           <div class="gold-divider"></div>
         </header>
@@ -35,8 +35,8 @@
           <div class="highlight-card">
             <Users size="20" class="hi-icon" />
             <div>
-              <strong>{{ lang === 'km' ? 'ទំហំធំទូលាយ និងការរៀបចំបត់បែន' : 'Spacious Flexible Seating' }}</strong>
-              <p>{{ lang === 'km' ? 'អាចរៀបចំទម្រង់សន្និសីទ វេទិកាសិក្ខាសាលា ឬពិធីជប់លៀងបានយ៉ាងស្រួល' : 'Adaptable layouts for plenary seminars, theater presentations, roundtable forums, and banquets' }}</p>
+              <strong>{{ lang === 'km' ? 'ចំណុះពី ៥០ ដល់ ៣០០ នាក់' : 'Capacity: 50 to 300 Guests' }}</strong>
+              <p>{{ lang === 'km' ? 'សាលសុខដុមរមនាចំណុះពី ៥០ ដល់ ៣០០ នាក់ បំពាក់ប្រព័ន្ធបច្ចេកវិទ្យាទំនើប និងការរៀបចំបត់បែនតាមកម្មវិធី' : 'Harmony Hall accommodates 50 to 300 guests and is equipped with modern technology, with adaptable layouts for seminars, forums, and banquets' }}</p>
             </div>
           </div>
           <div class="highlight-card">
