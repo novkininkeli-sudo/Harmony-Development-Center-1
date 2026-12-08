@@ -8,22 +8,22 @@
           @click="isDrawerOpen = !isDrawerOpen"
           :aria-expanded="isDrawerOpen"
         >
-          <Share2 :size="14" />
-          <span>{{ lang === 'km' ? 'ចែករំលែក' : 'Share' }}</span>
+          <Share2 :size="15" />
+          <span>{{ lang === 'km' ? 'ចែករំលែក (Share)' : 'Share' }}</span>
         </button>
 
         <a :href="fbHref" target="_blank" rel="noopener noreferrer" class="cs-pill fb">Facebook</a>
 
         <a :href="tgHref" target="_blank" rel="noopener noreferrer" class="cs-pill tg">
-          <Send :size="12" />
+          <Send :size="13" />
           <span>Telegram</span>
         </a>
 
         <button type="button" class="cs-pill ig" @click="shareInstagramOrMore">Instagram</button>
 
         <button type="button" class="cs-pill cp" @click="copyLink">
-          <Check v-if="copied === 'link'" :size="12" />
-          <Copy v-else :size="12" />
+          <Check v-if="copied === 'link'" :size="13" />
+          <Copy v-else :size="13" />
           <span>{{ copied === 'link' ? (lang === 'km' ? 'បានចម្លង!' : 'Copied!') : (lang === 'km' ? 'ចម្លង Link' : 'Copy Link') }}</span>
         </button>
       </div>
@@ -227,15 +227,16 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .content-share-bar {
-  margin-top: 14px;
-  margin-bottom: 6px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px dashed #e2e8f0;
 }
 
 .content-share-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
 }
 
 .cs-main-btn,
@@ -243,23 +244,29 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  height: 33px;
-  padding: 0 12px;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
   border-radius: 999px;
   font-family: var(--font-khmer-title, sans-serif);
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 700;
   text-decoration: none !important;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: transform 0.16s ease, filter 0.16s ease;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
   white-space: nowrap;
 }
 
 .cs-main-btn {
   background: linear-gradient(135deg, #0b1c3c 0%, #1e3a8a 100%);
   color: #ffffff;
+  box-shadow: 0 3px 10px rgba(11, 28, 60, 0.2);
+}
+
+.cs-main-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(11, 28, 60, 0.28);
 }
 
 .cs-pill.fb {
@@ -283,15 +290,14 @@ onBeforeUnmount(() => {
   border-color: #cbd5e1;
 }
 
-.cs-main-btn:hover,
 .cs-pill:hover {
   transform: translateY(-1px);
   filter: brightness(1.06);
 }
 
 .cs-drawer {
-  margin-top: 10px;
-  padding: 10px 12px;
+  margin-top: 12px;
+  padding: 12px 14px;
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
@@ -306,13 +312,13 @@ onBeforeUnmount(() => {
 .cs-url-input {
   flex: 1;
   min-width: 0;
-  height: 34px;
-  padding: 0 10px;
+  height: 36px;
+  padding: 0 12px;
   border-radius: 8px;
   border: 1px solid #cbd5e1;
   background: #ffffff;
   color: #334155;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -320,22 +326,26 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  height: 34px;
-  padding: 0 12px;
+  height: 36px;
+  padding: 0 14px;
   border-radius: 8px;
   border: none;
-  background: #0f766e;
+  background: #81182f;
   color: #ffffff;
   font-family: var(--font-khmer-title, sans-serif);
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
 }
 
+.cs-copy-caption-btn:hover {
+  background: #9a1d39;
+}
+
 .cs-hint {
-  margin: 7px 0 0;
-  font-size: 0.78rem;
+  margin: 8px 0 0;
+  font-size: 0.82rem;
   color: #0f766e;
   font-weight: 600;
 }
