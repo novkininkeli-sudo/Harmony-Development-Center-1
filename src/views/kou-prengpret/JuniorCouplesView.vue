@@ -155,14 +155,25 @@
                     <span>{{ couple.date }}</span>
                   </div>
 
-                  <button 
-                    type="button" 
-                    @click="openCoupleModal(couple)" 
-                    class="btn-view-gallery"
-                  >
-                    <Eye size="13" />
-                    <span>{{ lang === 'km' ? 'មើលរូបភាព' : 'View Photos' }}</span>
-                  </button>
+                  <div class="couple-card-btns">
+                    <button 
+                      type="button" 
+                      @click="openCoupleModal(couple, false)" 
+                      class="btn-view-gallery"
+                    >
+                      <Eye size="13" />
+                      <span>{{ lang === 'km' ? 'មើលរូបភាព' : 'View Photos' }}</span>
+                    </button>
+                    <button
+                      type="button"
+                      @click="openCoupleModal(couple, true)"
+                      class="btn-share-couple"
+                      :title="lang === 'km' ? 'ចែករំលែកគូនេះ' : 'Share this couple'"
+                    >
+                      <Share2 size="13" />
+                      <span>{{ lang === 'km' ? 'ចែករំលែក' : 'Share' }}</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -195,6 +206,8 @@
       :couples="juniorCouples"
       :gallery-resolver="getJuniorCoupleGalleryImages"
       :primary-resolver="getJuniorCouplePrimaryImage"
+      share-base-path="/kou-prengpret/junior-couples"
+      :initial-share-open="openModalWithShare"
       @close="closeCoupleModal"
       @change="(newIdx) => selectedCoupleIdx = newIdx"
     />
@@ -202,7 +215,8 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, computed, watch } from 'vue';
+import { useRoute } from 'vue-router';
 import { useLanguage } from '../../composables/useLanguage.js';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
@@ -213,14 +227,16 @@ import {
 } from '../../assets/images/kou-prengpret-junior/index.js';
 import { 
   UserPlus, Sparkles, Award, Heart, Calendar, 
-  Eye, Images, Maximize2, ArrowRight, CheckCircle2 
+  Eye, Images, Maximize2, ArrowRight, CheckCircle2, Share2 
 } from 'lucide-vue-next';
 
+const route = useRoute();
 const { t, lang } = useLanguage();
 
 // Modal state
 const isModalOpen = ref(false);
 const selectedCoupleIdx = ref(0);
+const openModalWithShare = ref(false);
 
 // Junior Couples list from data
 const juniorCouples = computed(() => {
@@ -238,17 +254,32 @@ function onImageError(e) {
 }
 
 // Open Couple Modal (No audio played)
-function openCoupleModal(couple) {
+function openCoupleModal(couple, withShare = false) {
   if (!couple) return;
   const idx = juniorCouples.value.findIndex(c => c.id === couple.id);
   selectedCoupleIdx.value = idx >= 0 ? idx : 0;
+  openModalWithShare.value = !!withShare;
   isModalOpen.value = true;
 }
 
 // Close Couple Modal
 function closeCoupleModal() {
   isModalOpen.value = false;
+  openModalWithShare.value = false;
 }
+
+watch(
+  () => route.query.couple,
+  (rawCouple) => {
+    if (rawCouple === undefined || rawCouple === null || rawCouple === '') return;
+    const num = parseInt(String(rawCouple), 10);
+    const found = juniorCouples.value.find(c => c.number === num || c.id === num);
+    if (found) {
+      openCoupleModal(found, false);
+    }
+  },
+  { immediate: true }
+);
 </script>
 
 <style scoped>
@@ -258,6 +289,34 @@ function closeCoupleModal() {
   border-radius: var(--radius-md);
   border: 1px solid #e2e8f0;
   box-shadow: 0 4px 20px rgba(0, 45, 92, 0.04);
+}
+
+.couple-card-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-share-couple {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(29, 78, 216, 0.25);
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-family: var(--font-khmer-title, sans-serif);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.btn-share-couple:hover {
+  background: #1d4ed8;
+  color: #ffffff;
+  border-color: #1d4ed8;
 }
 
 /* Breadcrumb Trail */

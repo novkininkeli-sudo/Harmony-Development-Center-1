@@ -24,6 +24,9 @@
     <!-- Mobile Slide-out Drawer Navigation (Categorized A-J Directory + Search) -->
     <MobileNavDrawer />
 
+    <!-- Floating Global Share Button -->
+    <GlobalShareButton />
+
     <!-- Floating Back To Top Button -->
     <BackToTop />
 
@@ -39,6 +42,7 @@ import Header from './components/layout/Header.vue';
 import MobileTopBar from './components/layout/MobileTopBar.vue';
 import MobileNavDrawer from './components/layout/MobileNavDrawer.vue';
 import BackToTop from './components/common/BackToTop.vue';
+import GlobalShareButton from './components/common/GlobalShareButton.vue';
 import NewsTicker from './components/common/NewsTicker.vue';
 import Footer from './components/layout/Footer.vue';
 import InquiryModal from './components/common/InquiryModal.vue';

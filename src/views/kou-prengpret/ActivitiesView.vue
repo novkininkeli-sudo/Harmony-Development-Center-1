@@ -160,14 +160,25 @@
                       <span>{{ founderCouple.date }}</span>
                     </div>
 
-                    <button 
-                      type="button" 
-                      @click="openCoupleModal(founderCouple)" 
-                      class="btn-view-gallery"
-                    >
-                      <Eye size="13" />
-                      <span>{{ lang === 'km' ? 'មើលរូបភាព' : 'View Photo' }}</span>
-                    </button>
+                    <div class="couple-card-btns">
+                      <button 
+                        type="button" 
+                        @click="openCoupleModal(founderCouple, false)" 
+                        class="btn-view-gallery"
+                      >
+                        <Eye size="13" />
+                        <span>{{ lang === 'km' ? 'មើលរូបភាព' : 'View Photo' }}</span>
+                      </button>
+                      <button
+                        type="button"
+                        @click="openCoupleModal(founderCouple, true)"
+                        class="btn-share-couple"
+                        :title="lang === 'km' ? 'ចែករំលែកគូនេះ' : 'Share this couple'"
+                      >
+                        <Share2 size="13" />
+                        <span>{{ lang === 'km' ? 'ចែករំលែក' : 'Share' }}</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -263,14 +274,25 @@
                     <span>{{ couple.date }}</span>
                   </div>
 
-                  <button 
-                    type="button" 
-                    @click="openCoupleModal(couple)" 
-                    class="btn-view-gallery"
-                  >
-                    <Eye size="13" />
-                    <span>{{ lang === 'km' ? 'មើលរូបភាព' : 'View Photo' }}</span>
-                  </button>
+                  <div class="couple-card-btns">
+                    <button 
+                      type="button" 
+                      @click="openCoupleModal(couple, false)" 
+                      class="btn-view-gallery"
+                    >
+                      <Eye size="13" />
+                      <span>{{ lang === 'km' ? 'មើលរូបភាព' : 'View Photo' }}</span>
+                    </button>
+                    <button
+                      type="button"
+                      @click="openCoupleModal(couple, true)"
+                      class="btn-share-couple"
+                      :title="lang === 'km' ? 'ចែករំលែកគូនេះ' : 'Share this couple'"
+                    >
+                      <Share2 size="13" />
+                      <span>{{ lang === 'km' ? 'ចែករំលែក' : 'Share' }}</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -301,6 +323,8 @@
       :is-open="isModalOpen"
       :initial-index="selectedCoupleIdx"
       :couples="allModalCouples"
+      share-base-path="/kou-prengpret/activities"
+      :initial-share-open="openModalWithShare"
       @close="closeCoupleModal"
       @change="(newIdx) => selectedCoupleIdx = newIdx"
     />
@@ -374,7 +398,7 @@ import CouplePhotoModal from '../../components/common/CouplePhotoModal.vue';
 import { getCouplePrimaryImage, getCoupleGalleryImages, hasCoupleQuote } from '../../assets/images/kou-prengpret/index.js';
 import { 
   Award, Sparkles, Calendar, Eye, Images, Heart, Maximize2,
-  Volume2, Play, Pause, X as CloseIcon, UserPlus, ArrowRight, BookOpen, CheckCircle2 
+  Volume2, Play, Pause, X as CloseIcon, UserPlus, ArrowRight, BookOpen, CheckCircle2, Share2 
 } from 'lucide-vue-next';
 
 const route = useRoute();
@@ -408,6 +432,7 @@ function handleDockScrubber(event) {
 // Modal state (Identical pattern to StructureView)
 const isModalOpen = ref(false);
 const selectedCoupleIdx = ref(0);
+const openModalWithShare = ref(false);
 
 // Founder / President Couple (id: 0, isFounder: true) - Strictly No Order Number
 const founderCouple = computed(() => {
@@ -489,10 +514,11 @@ function onImageError(e) {
 }
 
 // Open Couple Modal (matches StructureView openFullScreen)
-function openCoupleModal(couple) {
+function openCoupleModal(couple, withShare = false) {
   if (!couple) return;
   const idx = allModalCouples.value.findIndex(c => c.id === couple.id);
   selectedCoupleIdx.value = idx >= 0 ? idx : 0;
+  openModalWithShare.value = !!withShare;
   isModalOpen.value = true;
   playCoupleAudio(couple);
 }
@@ -500,7 +526,21 @@ function openCoupleModal(couple) {
 // Close Couple Modal
 function closeCoupleModal() {
   isModalOpen.value = false;
+  openModalWithShare.value = false;
 }
+
+watch(
+  () => route.query.couple,
+  (rawCouple) => {
+    if (rawCouple === undefined || rawCouple === null || rawCouple === '') return;
+    const num = parseInt(String(rawCouple), 10);
+    const found = allModalCouples.value.find(c => c.number === num || c.id === num);
+    if (found) {
+      openCoupleModal(found, false);
+    }
+  },
+  { immediate: true }
+);
 </script>
 
 <style scoped>
@@ -509,6 +549,34 @@ function closeCoupleModal() {
   gap: 8px;
   font-size: 0.8rem;
   color: var(--text-muted);
+}
+
+.couple-card-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-share-couple {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(29, 78, 216, 0.25);
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-family: var(--font-khmer-title, sans-serif);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.btn-share-couple:hover {
+  background: #1d4ed8;
+  color: #ffffff;
+  border-color: #1d4ed8;
 }
 .breadcrumb-trail a {
   color: var(--primary-blue);

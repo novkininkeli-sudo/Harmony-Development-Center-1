@@ -51,49 +51,73 @@ const cleanExcerpt = (text, maxLen = 300) => {
   return (lastSpace > maxLen * 0.6 ? slice.slice(0, lastSpace) : slice) + '...';
 };
 
+const sanitizePath = (raw) => {
+  if (!raw || typeof raw !== 'string') return '';
+  const trimmed = raw.trim();
+  if (!trimmed.startsWith('/') || trimmed.startsWith('//') || trimmed.includes('..')) return '';
+  return trimmed;
+};
+
 export default function handler(req, res) {
   const host = req.headers['x-forwarded-host'] || req.headers.host || 'www.kouprengpret.com';
   const proto = req.headers['x-forwarded-proto'] || 'https';
   const origin = `${proto}://${host}`;
 
-  const rawEvent = String(req.query?.event || '05-dec-2026').replace(/[^a-z0-9-]/gi, '');
   const rawLang = req.query?.lang === 'en' ? 'en' : 'km';
-  const rawCat = String(req.query?.cat || '').replace(/[^a-z0-9-]/gi, '');
-  const isDrone = req.query?.drone === '1';
-  const rawPhoto = parseInt(String(req.query?.photo || ''), 10);
-  const photoNum = Number.isFinite(rawPhoto) && rawPhoto > 0 ? rawPhoto : null;
   const safeImg = sanitizeImgPath(String(req.query?.img || ''));
+  const customPath = sanitizePath(String(req.query?.path || ''));
 
-  const langEvents = eventsData?.[rawLang]?.mainEvents || eventsData?.km?.mainEvents || [];
-  let ev = null;
-  if (rawEvent === '28-nov-2026' && rawCat && NOV28_CAT_IDS[rawCat]) {
-    ev = langEvents.find(e => e.id === NOV28_CAT_IDS[rawCat]);
+  let title = '';
+  let desc = '';
+  let imgUrl = '';
+  let targetUrl = '';
+
+  if (customPath) {
+    const customTitle = String(req.query?.title || '').trim();
+    const customDesc = String(req.query?.desc || '').trim();
+    title = esc(customTitle || 'គូព្រេងព្រឹទ្ធ | KouPrenGPret - Harmony Development Center');
+    desc = esc(cleanExcerpt(customDesc || 'គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)', 300));
+    const finalImg = safeImg || '/images/og-image.png';
+    imgUrl = finalImg.startsWith('http') ? finalImg : `${origin}${finalImg}`;
+    targetUrl = customPath;
+  } else {
+    const rawEvent = String(req.query?.event || '05-dec-2026').replace(/[^a-z0-9-]/gi, '');
+    const rawCat = String(req.query?.cat || '').replace(/[^a-z0-9-]/gi, '');
+    const isDrone = req.query?.drone === '1';
+    const rawPhoto = parseInt(String(req.query?.photo || ''), 10);
+    const photoNum = Number.isFinite(rawPhoto) && rawPhoto > 0 ? rawPhoto : null;
+
+    const langEvents = eventsData?.[rawLang]?.mainEvents || eventsData?.km?.mainEvents || [];
+    let ev = null;
+    if (rawEvent === '28-nov-2026' && rawCat && NOV28_CAT_IDS[rawCat]) {
+      ev = langEvents.find(e => e.id === NOV28_CAT_IDS[rawCat]);
+    }
+    if (!ev) {
+      const matcher = SLUG_MATCHERS.find(m => m.slug === rawEvent);
+      ev = (matcher ? langEvents.find(matcher.match) : null) || langEvents[0];
+    }
+
+    const baseTitle = ev?.title || 'គូព្រេងព្រឹទ្ធ | KouPrenGPret - Harmony Development Center';
+    const photoLabel = photoNum
+      ? (rawLang === 'en'
+        ? `Photo #${photoNum}${isDrone ? ' (Aerial View)' : ''}`
+        : `រូបភាពទី ${photoNum}${isDrone ? ' (ទិដ្ឋភាពពីលើអាកាស)' : ''}`)
+      : '';
+    title = esc(photoLabel ? `${baseTitle} — ${photoLabel}` : baseTitle);
+
+    const rawDesc = ev?.desc || ev?.subtitle || '';
+    desc = esc(cleanExcerpt(rawDesc, 300));
+
+    const fallbackImg = ev?.image || '/images/og-image.png';
+    const finalImgPath = safeImg || fallbackImg;
+    imgUrl = finalImgPath.startsWith('http') ? finalImgPath : `${origin}${finalImgPath}`;
+
+    targetUrl = photoNum
+      ? `/events/main-events?event=${encodeURIComponent(rawEvent)}&photo=${photoNum}`
+      : `/events/main-events?event=${encodeURIComponent(rawEvent)}`;
   }
-  if (!ev) {
-    const matcher = SLUG_MATCHERS.find(m => m.slug === rawEvent);
-    ev = (matcher ? langEvents.find(matcher.match) : null) || langEvents[0];
-  }
 
-  const baseTitle = ev?.title || 'គូព្រេងព្រឹទ្ធ | KouPrenGPret - Harmony Development Center';
-  const photoLabel = photoNum
-    ? (rawLang === 'en'
-      ? `Photo #${photoNum}${isDrone ? ' (Aerial View)' : ''}`
-      : `រូបភាពទី ${photoNum}${isDrone ? ' (ទិដ្ឋភាពពីលើអាកាស)' : ''}`)
-    : '';
-  const title = esc(photoLabel ? `${baseTitle} — ${photoLabel}` : baseTitle);
-
-  const rawDesc = ev?.desc || ev?.subtitle || '';
-  const desc = esc(cleanExcerpt(rawDesc, 300));
-
-  const fallbackImg = ev?.image || '/images/og-image.png';
-  const finalImgPath = safeImg || fallbackImg;
-  const imgUrl = finalImgPath.startsWith('http') ? finalImgPath : `${origin}${finalImgPath}`;
-
-  const targetUrl = photoNum
-    ? `/events/main-events?event=${encodeURIComponent(rawEvent)}&photo=${photoNum}`
-    : `/events/main-events?event=${encodeURIComponent(rawEvent)}`;
-
-  const ogUrl = esc(`${origin}${req.url || `/p?event=${rawEvent}`}`);
+  const ogUrl = esc(`${origin}${req.url || '/p'}`);
   const safeTargetAttr = esc(targetUrl);
   const safeTargetJs = JSON.stringify(targetUrl);
 

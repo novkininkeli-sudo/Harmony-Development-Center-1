@@ -184,37 +184,80 @@
 
     <!-- Modal Footer Controls -->
     <template #footer>
-      <div class="modal-footer-nav">
-        <div class="nav-controls-left">
-          <button 
-            v-if="totalCouples > 1"
-            type="button"
-            class="footer-nav-btn"
-            @click="goPrevCouple"
-            :title="lang === 'km' ? 'គូមុន' : 'Previous Couple'"
-          >
-            <ChevronUp :size="16" />
-            <span>{{ lang === 'km' ? 'គូមុន' : 'Previous' }}</span>
-          </button>
-          <button 
-            v-if="totalCouples > 1"
-            type="button"
-            class="footer-nav-btn"
-            @click="goNextCouple"
-            :title="lang === 'km' ? 'គូបន្ទាប់' : 'Next Couple'"
-          >
-            <span>{{ lang === 'km' ? 'គូបន្ទាប់' : 'Next' }}</span>
-            <ChevronDown :size="16" />
-          </button>
+      <div class="couple-modal-footer-wrap">
+        <div v-if="isCoupleShareOpen || coupleCopiedState" class="couple-share-drawer">
+          <div class="couple-share-context">
+            <span class="couple-share-badge">{{ coupleBadge }}</span>
+            <p class="couple-share-title">{{ coupleShareTitle }}</p>
+            <p class="couple-share-desc">{{ coupleSubtitle }}</p>
+          </div>
+          <div class="couple-share-platforms">
+            <a :href="facebookCoupleShareHref" target="_blank" rel="noopener noreferrer" class="couple-share-pill fb">Facebook</a>
+            <a :href="telegramCoupleShareHref" target="_blank" rel="noopener noreferrer" class="couple-share-pill tg">
+              <Send :size="12" />
+              <span>Telegram</span>
+            </a>
+            <button type="button" class="couple-share-pill ig" @click="shareCoupleInstagramOrMore">Instagram</button>
+            <button type="button" class="couple-share-pill cp-full" @click="copyCoupleCaptionAndLink()">
+              <Check v-if="coupleCopiedState === 'caption'" :size="12" />
+              <Copy v-else :size="12" />
+              <span>{{ coupleCopiedState === 'caption' ? (lang === 'km' ? 'បានចម្លងអត្ថបទ!' : 'Copied!') : (lang === 'km' ? 'អត្ថបទ & Link' : 'Caption + Link') }}</span>
+            </button>
+            <button type="button" class="couple-share-pill cp" @click="copyCoupleShareLink()">
+              <Check v-if="coupleCopiedState === 'copied'" :size="12" />
+              <Copy v-else :size="12" />
+              <span>{{ coupleCopiedState === 'copied' ? (lang === 'km' ? 'បានចម្លង!' : 'Copied!') : (lang === 'km' ? 'ចម្លង Link' : 'Copy Link') }}</span>
+            </button>
+          </div>
+          <p v-if="coupleCopiedState === 'instagram'" class="couple-share-hint">
+            {{ lang === 'km' ? 'បានចម្លងអត្ថបទ & Link គូនេះរួចរាល់! សូមបិទភ្ជាប់ក្នុង Instagram។' : 'Couple caption & link copied! Paste in Instagram to share.' }}
+          </p>
         </div>
 
-        <button 
-          type="button" 
-          class="footer-close-btn"
-          @click="handleClose"
-        >
-          {{ lang === 'km' ? 'បិទ' : 'Close' }}
-        </button>
+        <div class="modal-footer-nav">
+          <div class="nav-controls-left">
+            <button 
+              v-if="totalCouples > 1"
+              type="button"
+              class="footer-nav-btn"
+              @click="goPrevCouple"
+              :title="lang === 'km' ? 'គូមុន' : 'Previous Couple'"
+            >
+              <ChevronUp :size="16" />
+              <span>{{ lang === 'km' ? 'គូមុន' : 'Previous' }}</span>
+            </button>
+            <button 
+              v-if="totalCouples > 1"
+              type="button"
+              class="footer-nav-btn"
+              @click="goNextCouple"
+              :title="lang === 'km' ? 'គូបន្ទាប់' : 'Next Couple'"
+            >
+              <span>{{ lang === 'km' ? 'គូបន្ទាប់' : 'Next' }}</span>
+              <ChevronDown :size="16" />
+            </button>
+          </div>
+
+          <div class="nav-controls-right">
+            <button
+              type="button"
+              class="footer-share-btn"
+              @click="isCoupleShareOpen = !isCoupleShareOpen"
+              :title="lang === 'km' ? 'ចែករំលែកគូនេះ' : 'Share this couple'"
+            >
+              <Share2 :size="15" />
+              <span>{{ lang === 'km' ? 'ចែករំលែក' : 'Share' }}</span>
+            </button>
+
+            <button 
+              type="button" 
+              class="footer-close-btn"
+              @click="handleClose"
+            >
+              {{ lang === 'km' ? 'បិទ' : 'Close' }}
+            </button>
+          </div>
+        </div>
       </div>
     </template>
   </BaseModal>
@@ -225,7 +268,7 @@ import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { useLanguage } from '../../composables/useLanguage.js';
 import { useCoupleAudio } from '../../composables/useCoupleAudio.js';
 import BaseModal from './BaseModal.vue';
-import { ChevronUp, ChevronDown, Heart, X, Volume2, Play, Pause, BookOpen } from 'lucide-vue-next';
+import { ChevronUp, ChevronDown, Heart, X, Volume2, Play, Pause, BookOpen, Share2, Send, Copy, Check } from 'lucide-vue-next';
 import { getCouplePrimaryImage, getCoupleGalleryImages } from '../../assets/images/kou-prengpret/index.js';
 
 function isQuoteImage(src) {
@@ -276,6 +319,14 @@ const props = defineProps({
   primaryResolver: {
     type: Function,
     default: null
+  },
+  shareBasePath: {
+    type: String,
+    default: '/kou-prengpret/activities'
+  },
+  initialShareOpen: {
+    type: Boolean,
+    default: false
   }
 });
 
@@ -289,6 +340,88 @@ const thumbsStripRef = ref(null);
 const slideRefs = ref([]);
 const thumbRefs = ref([]);
 const showSwipeHint = ref(true);
+const isCoupleShareOpen = ref(false);
+const coupleCopiedState = ref('');
+let coupleCopyTimer = null;
+
+watch(() => props.isOpen, (open) => {
+  if (open) {
+    isCoupleShareOpen.value = !!props.initialShareOpen;
+  } else {
+    isCoupleShareOpen.value = false;
+    coupleCopiedState.value = '';
+  }
+});
+
+const coupleShareTitle = computed(() => {
+  const c = currentCouple.value;
+  if (!c) return 'គូព្រេងព្រឹទ្ធ | KouPrenGPret';
+  return `${c.husband || ''} ♥ ${c.wife || ''}`.trim();
+});
+
+const coupleShareUrl = computed(() => {
+  const base = typeof window !== 'undefined' ? window.location.origin : 'https://www.kouprengpret.com';
+  const c = currentCouple.value;
+  const num = c?.number ?? currentIndex.value;
+  const targetPath = `${props.shareBasePath}?couple=${encodeURIComponent(String(num))}`;
+  const rawImg = currentGallery.value[photoIndex.value] || '';
+  let imgPath = '';
+  if (rawImg.startsWith('http')) {
+    try { imgPath = new URL(rawImg).pathname; } catch { imgPath = ''; }
+  } else if (rawImg.startsWith('/')) {
+    imgPath = rawImg;
+  }
+  const params = new URLSearchParams({
+    path: targetPath,
+    lang: lang.value === 'en' ? 'en' : 'km',
+    title: `${coupleShareTitle.value} — ${coupleBadge.value}`,
+    desc: coupleSubtitle.value
+  });
+  if (imgPath) params.set('img', imgPath);
+  return `${base}/p?${params.toString()}`;
+});
+
+const coupleShareText = computed(() =>
+  `${coupleShareTitle.value} (${coupleBadge.value})\n${coupleSubtitle.value}`
+);
+
+const facebookCoupleShareHref = computed(() =>
+  `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(coupleShareUrl.value)}`
+);
+
+const telegramCoupleShareHref = computed(() =>
+  `https://t.me/share/url?url=${encodeURIComponent(coupleShareUrl.value)}&text=${encodeURIComponent(coupleShareText.value)}`
+);
+
+const flashCoupleCopied = (mode) => {
+  coupleCopiedState.value = mode;
+  if (coupleCopyTimer) clearTimeout(coupleCopyTimer);
+  coupleCopyTimer = setTimeout(() => { coupleCopiedState.value = ''; }, 2800);
+};
+
+const copyCoupleShareLink = async (mode = 'copied') => {
+  try { await navigator.clipboard?.writeText(coupleShareUrl.value); } catch { /* ignore */ }
+  flashCoupleCopied(mode);
+};
+
+const copyCoupleCaptionAndLink = async (mode = 'caption') => {
+  try { await navigator.clipboard?.writeText(`${coupleShareText.value}\n\n${coupleShareUrl.value}`); } catch { /* ignore */ }
+  flashCoupleCopied(mode);
+};
+
+const shareCoupleInstagramOrMore = async () => {
+  if (typeof navigator !== 'undefined' && navigator.share) {
+    try {
+      await navigator.share({
+        title: coupleShareTitle.value,
+        text: coupleShareText.value,
+        url: coupleShareUrl.value
+      });
+      return;
+    } catch { /* fallback */ }
+  }
+  await copyCoupleCaptionAndLink('instagram');
+};
 
 let isProgrammaticScroll = false;
 let scrollDebounceTimer = null;
@@ -1140,5 +1273,102 @@ onBeforeUnmount(() => {
     width: 38px;
     height: 38px;
   }
+}
+
+.couple-modal-footer-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.nav-controls-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(59, 130, 246, 0.45);
+  background: linear-gradient(135deg, #1d4ed8 0%, #0b1c3c 100%);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.couple-share-drawer {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.couple-share-context {
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.16);
+  text-align: left;
+}
+
+.couple-share-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fde68a;
+  margin-bottom: 3px;
+}
+
+.couple-share-title {
+  margin: 0 0 2px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.couple-share-desc {
+  margin: 0;
+  font-size: 0.74rem;
+  color: #cbd5e1;
+}
+
+.couple-share-platforms {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+}
+
+.couple-share-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 31px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  cursor: pointer;
+}
+
+.couple-share-pill.fb { background: #1877f2; }
+.couple-share-pill.tg { background: #0088cc; }
+.couple-share-pill.ig { background: linear-gradient(135deg, #f58529 0%, #dd2a7b 55%, #8134af 100%); }
+.couple-share-pill.cp-full { background: #0f766e; }
+.couple-share-pill.cp { background: #334155; }
+
+.couple-share-hint {
+  margin: 7px 0 0;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #fde68a;
 }
 </style>
