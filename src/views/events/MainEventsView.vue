@@ -304,6 +304,15 @@
                   <ZoomIn size="14" />
                   <span>{{ lang === 'km' ? 'ពង្រីក' : 'Zoom' }}</span>
                 </div>
+                <button
+                  type="button"
+                  class="photo-share-pill-btn"
+                  @click.stop="openGalleryModal(photo.originalIndex, true)"
+                  :title="lang === 'km' ? 'ចែករំលែករូបនេះ' : 'Share this photo'"
+                  aria-label="Share photo"
+                >
+                  <Share2 size="13" />
+                </button>
                 <span v-if="photo.isDrone" class="drone-tag">Drone</span>
                 <span class="photo-idx-tag">#{{ photo.originalIndex + 1 }}</span>
               </div>
@@ -543,6 +552,9 @@
       v-model:current-index="currentPhotoIndex"
       :title="activeEvent.title"
       :subtitle="lang === 'km' ? 'កោះស្លាកែត ស្ទូឌីយោ និងរីសត • កម្រងរូបភាពគុណភាពខ្ពស់' : 'Koh Slaket Studios & Resort • Official High-Res Highlights'"
+      :event-id="activeEvent.id"
+      :description="activeEvent.desc"
+      :initial-share-open="openModalWithShare"
       @close="closeGalleryModal"
     />
 
@@ -1320,15 +1332,33 @@ const filteredPhotos = computed(() => {
 // Modal state
 const isModalOpen = ref(false);
 const currentPhotoIndex = ref(0);
+const openModalWithShare = ref(false);
 
-const openGalleryModal = (index) => {
+const openGalleryModal = (index, withShare = false) => {
   currentPhotoIndex.value = index;
+  openModalWithShare.value = !!withShare;
   isModalOpen.value = true;
 };
 
 const closeGalleryModal = () => {
   isModalOpen.value = false;
+  openModalWithShare.value = false;
+  if (route.query.photo) {
+    const { photo: _removed, ...rest } = route.query;
+    router.replace({ query: rest });
+  }
 };
+
+watch(
+  () => route.query.photo,
+  (rawPhoto) => {
+    const num = parseInt(String(rawPhoto || ''), 10);
+    if (Number.isFinite(num) && num >= 1 && num <= activeEvent.value.photos.length) {
+      openGalleryModal(num - 1, false);
+    }
+  },
+  { immediate: true }
+);
 
 // TikTok Vertical Reels Modal state
 const isReelsModalOpen = ref(false);
@@ -2784,6 +2814,28 @@ const closeReelsModal = () => {
     max-width: 340px;
     box-sizing: border-box;
   }
+}
+
+.photo-share-pill-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(11, 28, 60, 0.78);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.photo-share-pill-btn:hover {
+  background: #1d4ed8;
+  transform: scale(1.08);
 }
 
 /* ── Event Share Link Bar ── */

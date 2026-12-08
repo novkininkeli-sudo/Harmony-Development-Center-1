@@ -108,37 +108,72 @@
 
     <!-- Modal Footer Controls -->
     <template #footer>
-      <div class="modal-footer-nav">
-        <div class="nav-controls-left">
-          <button 
-            v-if="normalizedPhotos.length > 1"
-            type="button"
-            class="footer-nav-btn"
-            :disabled="activeIndex === 0"
-            @click="scrollToIndex(activeIndex - 1)"
-          >
-            <ChevronUp :size="16" />
-            <span>{{ prevText || (lang === 'km' ? 'ថយក្រោយ' : 'Previous') }}</span>
-          </button>
-          <button 
-            v-if="normalizedPhotos.length > 1"
-            type="button"
-            class="footer-nav-btn"
-            :disabled="activeIndex === normalizedPhotos.length - 1"
-            @click="scrollToIndex(activeIndex + 1)"
-          >
-            <span>{{ nextText || (lang === 'km' ? 'បន្ទាប់' : 'Next') }}</span>
-            <ChevronDown :size="16" />
-          </button>
+      <div class="modal-footer-share-wrap">
+        <div v-if="isPhotoShareOpen || photoCopiedState" class="photo-share-drawer">
+          <div class="photo-share-platforms">
+            <a :href="facebookPhotoShareHref" target="_blank" rel="noopener noreferrer" class="photo-share-pill fb">Facebook</a>
+            <a :href="telegramPhotoShareHref" target="_blank" rel="noopener noreferrer" class="photo-share-pill tg">
+              <Send :size="12" />
+              <span>Telegram</span>
+            </a>
+            <button type="button" class="photo-share-pill ig" @click="sharePhotoInstagramOrMore">Instagram</button>
+            <button type="button" class="photo-share-pill cp" @click="copyPhotoShareLink()">
+              <Check v-if="photoCopiedState === 'copied'" :size="12" />
+              <Copy v-else :size="12" />
+              <span>{{ photoCopiedState === 'copied' ? (lang === 'km' ? 'បានចម្លង!' : 'Copied!') : (lang === 'km' ? 'ចម្លង Link' : 'Copy Link') }}</span>
+            </button>
+          </div>
+          <p v-if="photoCopiedState === 'instagram'" class="photo-share-hint">
+            {{ lang === 'km'
+              ? 'បានចម្លងតំណភ្ជាប់រូបភាពនេះរួចរាល់! សូមបើក Instagram ហើយបិទភ្ជាប់ (Paste) ដើម្បីចែករំលែក។'
+              : 'Photo link copied! Open Instagram and paste to share.' }}
+          </p>
         </div>
 
-        <button 
-          type="button" 
-          class="footer-close-btn"
-          @click="handleClose"
-        >
-          {{ closeTitle || (lang === 'km' ? 'បិទ' : 'Close') }}
-        </button>
+        <div class="modal-footer-nav">
+          <div class="nav-controls-left">
+            <button 
+              v-if="normalizedPhotos.length > 1"
+              type="button"
+              class="footer-nav-btn"
+              :disabled="activeIndex === 0"
+              @click="scrollToIndex(activeIndex - 1)"
+            >
+              <ChevronUp :size="16" />
+              <span>{{ prevText || (lang === 'km' ? 'ថយក្រោយ' : 'Previous') }}</span>
+            </button>
+            <button 
+              v-if="normalizedPhotos.length > 1"
+              type="button"
+              class="footer-nav-btn"
+              :disabled="activeIndex === normalizedPhotos.length - 1"
+              @click="scrollToIndex(activeIndex + 1)"
+            >
+              <span>{{ nextText || (lang === 'km' ? 'បន្ទាប់' : 'Next') }}</span>
+              <ChevronDown :size="16" />
+            </button>
+          </div>
+
+          <div class="nav-controls-right">
+            <button
+              type="button"
+              class="footer-share-btn"
+              @click="isPhotoShareOpen = !isPhotoShareOpen"
+              :title="lang === 'km' ? 'ចែករំលែករូបភាពមួយសន្លឹកនេះ' : 'Share this photo'"
+            >
+              <Share2 :size="15" />
+              <span>{{ lang === 'km' ? 'ចែករំលែករូបនេះ' : 'Share Photo' }}</span>
+            </button>
+
+            <button 
+              type="button" 
+              class="footer-close-btn"
+              @click="handleClose"
+            >
+              {{ closeTitle || (lang === 'km' ? 'បិទ' : 'Close') }}
+            </button>
+          </div>
+        </div>
       </div>
     </template>
   </BaseModal>
@@ -146,7 +181,7 @@
 
 <script setup>
 import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue';
-import { ChevronUp, ChevronDown } from 'lucide-vue-next';
+import { ChevronUp, ChevronDown, Share2, Copy, Send, Check } from 'lucide-vue-next';
 import { useLanguage } from '../../composables/useLanguage.js';
 import BaseModal from './BaseModal.vue';
 
@@ -188,6 +223,18 @@ const props = defineProps({
   nextText: {
     type: String,
     default: ''
+  },
+  eventId: {
+    type: String,
+    default: ''
+  },
+  description: {
+    type: String,
+    default: ''
+  },
+  initialShareOpen: {
+    type: Boolean,
+    default: false
   }
 });
 
@@ -199,6 +246,80 @@ const thumbsStripRef = ref(null);
 const slideRefs = ref([]);
 const thumbRefs = ref([]);
 const showSwipeHint = ref(false);
+const isPhotoShareOpen = ref(false);
+const photoCopiedState = ref('');
+let photoCopyTimer = null;
+
+watch(() => props.isOpen, (open) => {
+  if (open) {
+    isPhotoShareOpen.value = !!props.initialShareOpen;
+  } else {
+    isPhotoShareOpen.value = false;
+    photoCopiedState.value = '';
+  }
+});
+
+const singlePhotoShareUrl = computed(() => {
+  const base = typeof window !== 'undefined' ? window.location.origin : 'https://www.kouprengpret.com';
+  const photo = normalizedPhotos.value[activeIndex.value];
+  const rawSrc = photo?.src || '';
+  let imgPath = '';
+  if (rawSrc.startsWith('http')) {
+    try { imgPath = new URL(rawSrc).pathname; } catch { imgPath = ''; }
+  } else if (rawSrc.startsWith('/')) {
+    imgPath = rawSrc;
+  }
+  const num = activeIndex.value + 1;
+  if (props.eventId) {
+    const params = new URLSearchParams({ event: props.eventId, photo: String(num) });
+    if (imgPath) params.set('img', imgPath);
+    return `${base}/p?${params.toString()}`;
+  }
+  return typeof window !== 'undefined' ? window.location.href : base;
+});
+
+const singlePhotoShareText = computed(() => {
+  const rawDesc = String(props.description || '').replace(/\s+/g, ' ').trim();
+  const snippet = rawDesc.length > 120 ? `${rawDesc.slice(0, 117)}...` : rawDesc;
+  const num = activeIndex.value + 1;
+  const prefix = props.title ? `${props.title} (#${num})` : `Photo #${num}`;
+  return snippet ? `${prefix}\n\n${snippet}` : prefix;
+});
+
+const facebookPhotoShareHref = computed(() =>
+  `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(singlePhotoShareUrl.value)}`
+);
+
+const telegramPhotoShareHref = computed(() =>
+  `https://t.me/share/url?url=${encodeURIComponent(singlePhotoShareUrl.value)}&text=${encodeURIComponent(singlePhotoShareText.value)}`
+);
+
+const setPhotoCopied = (mode) => {
+  photoCopiedState.value = mode;
+  if (photoCopyTimer) clearTimeout(photoCopyTimer);
+  photoCopyTimer = setTimeout(() => { photoCopiedState.value = ''; }, 3000);
+};
+
+const copyPhotoShareLink = async (mode = 'copied') => {
+  try {
+    await navigator.clipboard?.writeText(singlePhotoShareUrl.value);
+  } catch { /* ignore */ }
+  setPhotoCopied(mode);
+};
+
+const sharePhotoInstagramOrMore = async () => {
+  if (typeof navigator !== 'undefined' && navigator.share) {
+    try {
+      await navigator.share({
+        title: props.title || 'KouPrenGPret HDC',
+        text: singlePhotoShareText.value,
+        url: singlePhotoShareUrl.value
+      });
+      return;
+    } catch { /* fallback */ }
+  }
+  await copyPhotoShareLink('instagram');
+};
 
 // Normalize input photos to { src, thumb, alt }
 const normalizedPhotos = computed(() => {
@@ -784,5 +905,80 @@ onUnmounted(() => {
     padding: 6px 16px;
     font-size: 0.82rem;
   }
+}
+
+.modal-footer-share-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.nav-controls-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(59, 130, 246, 0.45);
+  background: linear-gradient(135deg, #1d4ed8 0%, #0b1c3c 100%);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.footer-share-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.35);
+}
+
+.photo-share-drawer {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.photo-share-platforms {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.photo-share-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  cursor: pointer;
+}
+
+.photo-share-pill.fb { background: #1877f2; }
+.photo-share-pill.tg { background: #0088cc; }
+.photo-share-pill.ig { background: linear-gradient(135deg, #f58529 0%, #dd2a7b 55%, #8134af 100%); }
+.photo-share-pill.cp { background: #334155; }
+
+.photo-share-hint {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 0.76rem;
+  color: #fde68a;
 }
 </style>
