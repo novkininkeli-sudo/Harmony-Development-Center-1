@@ -30,38 +30,6 @@
           <div class="gold-divider"></div>
         </header>
 
-        <!-- 3. Key Features Grid -->
-        <div class="venue-highlights-grid">
-          <div class="highlight-card">
-            <Users size="20" class="hi-icon" />
-            <div>
-              <strong>{{ lang === 'km' ? 'ចំណុះពី ៥០ ដល់ ៣០០ នាក់' : 'Capacity: 50 to 300 Guests' }}</strong>
-              <p>{{ lang === 'km' ? 'សាលសុខដុមរមនាចំណុះពី ៥០ ដល់ ៣០០ នាក់ បំពាក់ប្រព័ន្ធបច្ចេកវិទ្យាទំនើប និងការរៀបចំបត់បែនតាមកម្មវិធី' : 'Harmony Hall accommodates 50 to 300 guests and is equipped with modern technology, with adaptable layouts for seminars, forums, and banquets' }}</p>
-            </div>
-          </div>
-          <div class="highlight-card">
-            <Mic size="20" class="hi-icon" />
-            <div>
-              <strong>{{ lang === 'km' ? 'ប្រព័ន្ធសំឡេង និងអេក្រង់ LED ទំនើប' : 'Pro Acoustics & Visual Stage' }}</strong>
-              <p>{{ lang === 'km' ? 'បំពាក់ប្រព័ន្ធសំឡេងស្តង់ដារ ភ្លើងបំភ្លឺ និងបច្ចេកវិទ្យាបង្ហាញរូបភាពច្បាស់ល្អ' : 'Equipped with engineered room acoustics, stage lighting, and crisp LED visual systems' }}</p>
-            </div>
-          </div>
-          <div class="highlight-card">
-            <Sparkles size="20" class="hi-icon" />
-            <div>
-              <strong>{{ lang === 'km' ? 'វេទិកាសិក្ខាសាលា និងកម្មវិធីវប្បធម៌' : 'Seminars & Cultural Galas' }}</strong>
-              <p>{{ lang === 'km' ? 'ទីតាំងគោលសម្រាប់កម្មវិធីបណ្តុះបណ្តាល គូព្រេងព្រឹទ្ធ និងកិច្ចប្រជុំកម្រិតជាតិ' : 'Dedicated host venue for Kou PrenGPret leadership forums, training camps, and cultural ceremonies' }}</p>
-            </div>
-          </div>
-          <div class="highlight-card">
-            <CalendarCheck size="20" class="hi-icon" />
-            <div>
-              <strong>{{ lang === 'km' ? 'សេវាកម្មបដិសណ្ឋារកិច្ចពេញលេញ' : 'Full Hospitality Integration' }}</strong>
-              <p>{{ lang === 'km' ? 'ភ្ជាប់ជាមួយសេវាអាហារសម្រន់ ប៊ូហ្វេ និងកន្លែងស្នាក់នៅក្នុងបរិវេណតែមួយ' : 'Seamlessly paired with coffee breaks, buffet catering, and on-campus retreat accommodation' }}</p>
-            </div>
-          </div>
-        </div>
-
         <!-- 4. Photo Gallery -->
         <section class="gallery-section">
           <div class="gallery-header">
@@ -125,7 +93,7 @@
 
 <script setup>
 import { ref } from 'vue';
-import { Building, Users, Mic, Sparkles, CalendarCheck, Send, Maximize2 } from 'lucide-vue-next';
+import { Building, Send, Maximize2 } from 'lucide-vue-next';
 import { useLanguage } from '../../composables/useLanguage.js';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
