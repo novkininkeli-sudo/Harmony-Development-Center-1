@@ -543,6 +543,34 @@ const routes = [
     component: () => import("../views/contact/index.vue"),
   },
 
+  // Share Link Redirects (handles /p and /share/:eventId cleanly in SPA & local dev without 404)
+  {
+    path: "/p",
+    name: "ShareRedirect",
+    redirect: (to) => {
+      const rawPath = String(to.query.path || "").trim();
+      if (rawPath.startsWith("/") && !rawPath.startsWith("//") && !rawPath.includes("..")) {
+        return rawPath;
+      }
+      const eventId = String(to.query.event || "").trim();
+      const photo = String(to.query.photo || "").trim();
+      if (eventId) {
+        const query = { event: eventId };
+        if (photo) query.photo = photo;
+        return { path: "/events/main-events", query };
+      }
+      return "/";
+    },
+  },
+  {
+    path: "/share/:eventId",
+    name: "EventShareRedirect",
+    redirect: (to) => ({
+      path: "/events/main-events",
+      query: { event: String(to.params.eventId || "05-dec-2026") },
+    }),
+  },
+
   // Catch-all 404 (Standalone)
   {
     path: "/:pathMatch(.*)*",
