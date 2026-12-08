@@ -137,9 +137,15 @@ import hallImg2 from '../../assets/images/hall/217.webp';
 import hallImg3 from '../../assets/images/hall/IMG_4716.webp';
 import campusAerialImg from '../../assets/images/korsala/DJI_0048.webp';
 
+const harmonyHallGlob = import.meta.glob('../../assets/images/harmony-hall/*.webp', { eager: true, import: 'default' });
+const newHarmonyHallImages = Object.keys(harmonyHallGlob)
+  .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))
+  .map(k => harmonyHallGlob[k]);
+
 const { t, lang, openInquiryModal } = useLanguage();
 
 const galleryImages = [
+  ...newHarmonyHallImages,
   hallImg1,
   hallImg2,
   hallImg3,
