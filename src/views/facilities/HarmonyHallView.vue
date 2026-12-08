@@ -98,12 +98,6 @@ import { useLanguage } from '../../composables/useLanguage.js';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
-import { getSeminarPhotos } from '../../assets/images/Seminar-Program-Kou Preng Pret/index.js';
-
-import hallImg1 from '../../assets/images/hall/IMG_1277.webp';
-import hallImg2 from '../../assets/images/hall/217.webp';
-import hallImg3 from '../../assets/images/hall/IMG_4716.webp';
-import campusAerialImg from '../../assets/images/korsala/DJI_0048.webp';
 
 const harmonyHallGlob = import.meta.glob('../../assets/images/harmony-hall/*.webp', { eager: true, import: 'default' });
 const newHarmonyHallImages = Object.keys(harmonyHallGlob)
@@ -112,14 +106,7 @@ const newHarmonyHallImages = Object.keys(harmonyHallGlob)
 
 const { t, lang, openInquiryModal } = useLanguage();
 
-const galleryImages = [
-  ...newHarmonyHallImages,
-  hallImg1,
-  hallImg2,
-  hallImg3,
-  ...getSeminarPhotos('26-May-2026-Koh slaket').slice(0, 6),
-  campusAerialImg
-];
+const galleryImages = [...newHarmonyHallImages];
 
 const isModalOpen = ref(false);
 const currentIdx = ref(0);
