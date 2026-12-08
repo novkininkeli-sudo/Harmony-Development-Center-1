@@ -54,12 +54,68 @@
       </Transition>
     </div>
   </Teleport>
+
+  <!-- Single-Photo Share Lightbox Popup (triggered by per-photo Share icon on any gallery) -->
+  <Teleport to="body">
+    <Transition name="share-slide">
+      <div
+        v-if="activePhotoShare"
+        class="photo-share-modal-backdrop"
+        @click.self="closePhotoShareModal"
+        role="dialog"
+        aria-modal="true"
+      >
+        <div class="photo-share-modal-card">
+          <div class="psm-header">
+            <div class="psm-title-wrap">
+              <span class="psm-badge">{{ lang === 'km' ? `រូបភាពទី ${activePhotoShare.num}` : `Photo #${activePhotoShare.num}` }}</span>
+              <h3 class="psm-title">{{ pageMeta.title }}</h3>
+            </div>
+            <button type="button" class="psm-close-btn" @click="closePhotoShareModal" aria-label="Close">
+              <X :size="16" />
+            </button>
+          </div>
+
+          <div class="psm-preview-wrap">
+            <img :src="activePhotoShare.src" :alt="pageMeta.title" class="psm-preview-img" />
+          </div>
+
+          <p v-if="pageMeta.desc" class="psm-desc">{{ pageMeta.desc }}</p>
+
+          <div class="psm-actions">
+            <a :href="photoFbHref" target="_blank" rel="noopener noreferrer" class="cs-pill fb">Facebook</a>
+            <a :href="photoTgHref" target="_blank" rel="noopener noreferrer" class="cs-pill tg">
+              <Send :size="13" />
+              <span>Telegram</span>
+            </a>
+            <button type="button" class="cs-pill ig" @click="sharePhotoInstagramOrMore">Instagram</button>
+            <button type="button" class="cs-pill psm-cp-full" @click="copyPhotoCaptionAndLink()">
+              <Check v-if="photoCopied === 'caption'" :size="13" />
+              <Copy v-else :size="13" />
+              <span>{{ photoCopied === 'caption' ? (lang === 'km' ? 'បានចម្លងអត្ថបទ!' : 'Copied!') : (lang === 'km' ? 'អត្ថបទ & Link' : 'Caption + Link') }}</span>
+            </button>
+            <button type="button" class="cs-pill cp" @click="copyPhotoLink">
+              <Check v-if="photoCopied === 'link'" :size="13" />
+              <Copy v-else :size="13" />
+              <span>{{ photoCopied === 'link' ? (lang === 'km' ? 'បានចម្លង!' : 'Copied!') : (lang === 'km' ? 'ចម្លង Link' : 'Copy Link') }}</span>
+            </button>
+          </div>
+
+          <p v-if="photoCopied === 'instagram'" class="cs-hint" style="text-align: center;">
+            {{ lang === 'km'
+              ? 'បានចម្លងរូបភាព ខ្លឹមសារពាក់ព័ន្ធ និង Link រួចរាល់! សូមបិទភ្ជាប់ក្នុង Instagram។'
+              : 'Caption & photo link copied! Open Instagram and paste to share.' }}
+          </p>
+        </div>
+      </div>
+    </Transition>
+  </Teleport>
 </template>
 
 <script setup>
 import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue';
 import { useRoute } from 'vue-router';
-import { Share2, Send, Copy, Check } from 'lucide-vue-next';
+import { Share2, Send, Copy, Check, X } from 'lucide-vue-next';
 import { useLanguage } from '../../composables/useLanguage.js';
 
 const { lang } = useLanguage();
@@ -71,6 +127,10 @@ const rootRef = ref(null);
 const copied = ref('');
 let copyTimer = null;
 let mountTimers = [];
+
+const activePhotoShare = ref(null);
+const photoCopied = ref('');
+let photoCopyTimer = null;
 
 const pageMeta = ref({
   title: 'KouPrenGPret - Harmony Development Center',
@@ -88,6 +148,72 @@ const removeExistingSlot = () => {
   if (existing && existing.parentNode) {
     existing.parentNode.removeChild(existing);
   }
+};
+
+const SHARE_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>`;
+
+const GALLERY_CARD_SELECTOR = [
+  '.gallery-thumb-btn',
+  '.gallery-item',
+  '.gallery-card',
+  '.photo-card',
+  '.photo-item',
+  '.house-gallery-item',
+  '.facility-photo-card',
+  '.stacked-photo-card'
+].join(', ');
+
+const attachPerPhotoShareButtons = (main) => {
+  if (!main) return;
+  const cards = main.querySelectorAll(GALLERY_CARD_SELECTOR);
+  let photoCounter = 0;
+
+  cards.forEach((card) => {
+    // Skip cards that already have native share buttons (e.g. MainEventsView)
+    if (card.querySelector('.photo-share-pill-btn') || card.querySelector('.hdc-auto-photo-share-btn')) {
+      return;
+    }
+    const img = card.querySelector('img[src]');
+    if (!img) return;
+    photoCounter += 1;
+    const num = photoCounter;
+
+    // Ensure positioning context so top-right button anchors cleanly inside the photo
+    const computedPos = window.getComputedStyle(card).position;
+    if (computedPos === 'static') {
+      card.style.position = 'relative';
+    }
+
+    const btn = document.createElement('span');
+    btn.className = 'hdc-auto-photo-share-btn';
+    btn.setAttribute('role', 'button');
+    btn.setAttribute('tabindex', '0');
+    btn.setAttribute('title', lang.value === 'km' ? 'ចែករំលែករូបនេះ' : 'Share this photo');
+    btn.setAttribute('aria-label', lang.value === 'km' ? 'ចែករំលែករូបនេះ' : 'Share this photo');
+    btn.innerHTML = SHARE_ICON_SVG;
+
+    const triggerShare = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      capturePageMeta(main);
+      const rawSrc = img.getAttribute('src') || '';
+      let imgPath = '';
+      if (rawSrc.startsWith('http')) {
+        try { imgPath = new URL(rawSrc).pathname; } catch { imgPath = ''; }
+      } else if (rawSrc.startsWith('/')) {
+        imgPath = rawSrc;
+      }
+      activePhotoShare.value = { src: rawSrc, imgPath, num };
+      photoCopied.value = '';
+    };
+
+    btn.addEventListener('click', triggerShare);
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') triggerShare(e);
+    });
+
+    card.appendChild(btn);
+  });
 };
 
 const capturePageMeta = (main) => {
@@ -113,17 +239,18 @@ const capturePageMeta = (main) => {
 
 const mountInlineShareSlot = () => {
   if (typeof document === 'undefined') return;
+  const main = document.querySelector('main.main-content-pane') || document.querySelector('main');
+  if (!main) return;
+
+  capturePageMeta(main);
+  attachPerPhotoShareButtons(main);
+
   // Skip homepage and pages that already render their own inline event share bar
   if (route.path === '/' || document.querySelector('.event-share-bar')) {
     slotReady.value = false;
     removeExistingSlot();
     return;
   }
-
-  const main = document.querySelector('main.main-content-pane') || document.querySelector('main');
-  if (!main) return;
-
-  capturePageMeta(main);
 
   // Find the primary header/title block inside main content
   const headerAnchor =
@@ -151,12 +278,14 @@ const scheduleMount = () => {
   clearMountTimers();
   slotReady.value = false;
   isDrawerOpen.value = false;
+  activePhotoShare.value = null;
   copied.value = '';
+  photoCopied.value = '';
   removeExistingSlot();
 
   nextTick(() => {
     mountTimers.push(setTimeout(mountInlineShareSlot, 120));
-    mountTimers.push(setTimeout(mountInlineShareSlot, 400));
+    mountTimers.push(setTimeout(mountInlineShareSlot, 450));
   });
 };
 
@@ -168,6 +297,7 @@ watch(lang, () => {
   });
 });
 
+// Page Share computed URLs
 const shareUrl = computed(() => {
   const base = typeof window !== 'undefined' ? window.location.origin : 'https://www.kouprengpret.com';
   const params = new URLSearchParams({
@@ -218,12 +348,100 @@ const shareInstagramOrMore = async () => {
   await copyCaptionAndLink('instagram');
 };
 
+// Single-Photo Share Modal computed URLs & actions
+const photoShareUrl = computed(() => {
+  const base = typeof window !== 'undefined' ? window.location.origin : 'https://www.kouprengpret.com';
+  const num = activePhotoShare.value?.num || 1;
+  const params = new URLSearchParams({
+    path: route.fullPath || '/',
+    lang: lang.value === 'en' ? 'en' : 'km',
+    title: `${pageMeta.value.title} (${lang.value === 'km' ? `រូបភាពទី ${num}` : `Photo #${num}`})`
+  });
+  if (pageMeta.value.desc) params.set('desc', pageMeta.value.desc);
+  if (activePhotoShare.value?.imgPath) params.set('img', activePhotoShare.value.imgPath);
+  return `${base}/p?${params.toString()}`;
+});
+
+const photoShareText = computed(() => {
+  const num = activePhotoShare.value?.num || 1;
+  const label = lang.value === 'km' ? `រូបភាពទី ${num}` : `Photo #${num}`;
+  const head = `${pageMeta.value.title} (${label})`;
+  return pageMeta.value.desc ? `${head}\n\n${pageMeta.value.desc}` : head;
+});
+
+const photoFbHref = computed(() =>
+  `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(photoShareUrl.value)}`
+);
+
+const photoTgHref = computed(() =>
+  `https://t.me/share/url?url=${encodeURIComponent(photoShareUrl.value)}&text=${encodeURIComponent(photoShareText.value)}`
+);
+
+const flashPhotoCopied = (mode) => {
+  photoCopied.value = mode;
+  if (photoCopyTimer) clearTimeout(photoCopyTimer);
+  photoCopyTimer = setTimeout(() => { photoCopied.value = ''; }, 2800);
+};
+
+const copyPhotoLink = async () => {
+  try { await navigator.clipboard?.writeText(photoShareUrl.value); } catch { /* ignore */ }
+  flashPhotoCopied('link');
+};
+
+const copyPhotoCaptionAndLink = async (mode = 'caption') => {
+  try { await navigator.clipboard?.writeText(`${photoShareText.value}\n\n${photoShareUrl.value}`); } catch { /* ignore */ }
+  flashPhotoCopied(mode);
+};
+
+const sharePhotoInstagramOrMore = async () => {
+  if (typeof navigator !== 'undefined' && navigator.share) {
+    try {
+      await navigator.share({ title: pageMeta.value.title, text: photoShareText.value, url: photoShareUrl.value });
+      return;
+    } catch { /* fallback */ }
+  }
+  await copyPhotoCaptionAndLink('instagram');
+};
+
+const closePhotoShareModal = () => {
+  activePhotoShare.value = null;
+  photoCopied.value = '';
+};
+
 onMounted(scheduleMount);
 onBeforeUnmount(() => {
   clearMountTimers();
   removeExistingSlot();
 });
 </script>
+
+<style>
+/* Global style for auto-injected per-photo Share icon button (matches MainEventsView) */
+.hdc-auto-photo-share-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 6;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  background: rgba(11, 28, 60, 0.82);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(11, 28, 60, 0.32);
+  transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.hdc-auto-photo-share-btn:hover {
+  background: #1d4ed8;
+  transform: scale(1.08);
+  box-shadow: 0 6px 16px rgba(29, 78, 216, 0.45);
+}
+</style>
 
 <style scoped>
 .content-share-bar {
@@ -290,6 +508,11 @@ onBeforeUnmount(() => {
   border-color: #cbd5e1;
 }
 
+.cs-pill.psm-cp-full {
+  background: #0f766e;
+  color: #ffffff !important;
+}
+
 .cs-pill:hover {
   transform: translateY(-1px);
   filter: brightness(1.06);
@@ -348,6 +571,104 @@ onBeforeUnmount(() => {
   font-size: 0.82rem;
   color: #0f766e;
   font-weight: 600;
+}
+
+/* Single-Photo Share Modal */
+.photo-share-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2200;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.photo-share-modal-card {
+  width: min(480px, 100%);
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 18px 20px 20px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.psm-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.psm-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #9a1d39;
+  background: #fef2f2;
+  border: 1px solid #fecdd3;
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+}
+
+.psm-title {
+  margin: 0;
+  font-family: var(--font-khmer-title, sans-serif);
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0b1c3c;
+  line-height: 1.4;
+}
+
+.psm-close-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.psm-preview-wrap {
+  width: 100%;
+  max-height: 260px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.psm-preview-img {
+  width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  display: block;
+}
+
+.psm-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #475569;
+}
+
+.psm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
 }
 
 .share-slide-enter-active,

@@ -85,6 +85,9 @@
       :current-index="currentIdx"
       :title="lang === 'km' ? 'សាលសុខដុមរមនា (Harmony Hall)' : 'Harmony Hall'"
       :subtitle="lang === 'km' ? 'កោះស្លាកែត ស្ទូឌីយោ — មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា' : 'Koh Slaket Studios — Harmony Development Center'"
+      :description="lang === 'km'
+        ? 'សាលសុខដុមរមនាចំណុះពី ៥០ ដល់ ៣០០ នាក់ បំពាក់ប្រព័ន្ធបច្ចេកវិទ្យាទំនើប — សាលមហោស្រព និងសន្និសីទពហុបំណងប្រកបដោយផាសុកភាពខ្ពស់ សម្រាប់សិក្ខាសាលា វេទិកាអភិវឌ្ឍន៍គ្រួសារ កិច្ចប្រជុំថ្នាក់ដឹកនាំ និងពិធីជប់លៀងផ្លូវការនៅកោះស្លាកែត ស្ទូឌីយោ'
+        : 'Harmony Hall accommodates 50 to 300 guests and is equipped with modern technology — a signature multipurpose convention and gathering hall at Koh Slaket Studios, tailored for executive forums, family harmony seminars, cultural showcases, and formal banquets.'"
       @close="isModalOpen = false"
       @change="currentIdx = $event"
     />
