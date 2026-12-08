@@ -5,7 +5,7 @@
     :subtitle="subtitle"
     :badge="badgeText"
     max-width="2xl"
-    :scrollable="false"
+    :scrollable="true"
     :close-title="closeTitle || (lang === 'km' ? 'បិទ' : 'Close')"
     @close="handleClose"
   >
@@ -103,6 +103,11 @@
             <img :src="photo.thumb || photo.src" :alt="`Thumb ${pIdx + 1}`" loading="lazy" />
           </button>
         </div>
+      </div>
+      <!-- Related Event Big Title & Full Story Content -->
+      <div v-if="props.title || props.description" class="modal-story-card">
+        <h2 v-if="props.title" class="modal-story-title">{{ props.title }}</h2>
+        <p v-if="props.description" class="modal-story-desc">{{ props.description }}</p>
       </div>
     </div>
 
@@ -562,9 +567,7 @@ onUnmounted(() => {
 .gallery-modal-content {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  height: 100%;
-  overflow: hidden;
+  gap: 12px;
 }
 
 /* Stage & Photo (TikTok-Style Vertical Snap Reel) */
@@ -576,9 +579,37 @@ onUnmounted(() => {
   border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 12px 36px rgba(18, 85, 53, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.15);
-  flex: 1 1 auto;
-  min-height: 0;
-  height: calc(84vh - 140px);
+  flex: 0 0 auto;
+  height: 54vh;
+  min-height: 300px;
+  max-height: 540px;
+}
+
+.modal-story-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 18px 20px;
+  text-align: left;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+.modal-story-title {
+  margin: 0 0 12px;
+  font-family: var(--font-khmer-title, sans-serif);
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.55;
+  color: #0b1c3c;
+}
+
+.modal-story-desc {
+  margin: 0;
+  font-family: var(--font-khmer-body, sans-serif);
+  font-size: 0.94rem;
+  line-height: 1.85;
+  color: #334155;
+  white-space: pre-line;
 }
 
 /* TikTok Scroll Feed Container (Vertical Snap Scroll) */
@@ -904,8 +935,19 @@ onUnmounted(() => {
     gap: 0;
   }
   .gallery-photo-stage.tiktok-stage {
-    height: calc(100dvh - 120px);
-    border-radius: 0;
+    height: 48dvh;
+    min-height: 260px;
+    border-radius: 8px;
+  }
+  .modal-story-card {
+    padding: 14px 15px;
+    border-radius: 12px;
+  }
+  .modal-story-title {
+    font-size: 1.02rem;
+  }
+  .modal-story-desc {
+    font-size: 0.88rem;
   }
   .tiktok-photo-slide {
     padding: 0;
