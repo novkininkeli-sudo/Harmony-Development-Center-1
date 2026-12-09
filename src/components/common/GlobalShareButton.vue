@@ -367,8 +367,9 @@ const shareInstagramOrMore = async () => {
 const photoShareUrl = computed(() => {
   const base = typeof window !== 'undefined' ? window.location.origin : 'https://www.kouprengpret.com';
   const num = activePhotoShare.value?.num;
-  if (route.path === '/facilities/harmony-hall' && num) {
-    return `${base}/facilities/harmony-hall?photo=${num}`;
+  const pathname = route.path || '/';
+  if (num && pathname !== '/' && pathname !== '/events/main-events') {
+    return `${base}${pathname}?photo=${num}`;
   }
   return `${base}${route.fullPath || '/'}`;
 });

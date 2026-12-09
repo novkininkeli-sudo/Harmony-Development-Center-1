@@ -1,4 +1,16 @@
+import fs from 'node:fs';
 import { eventsData } from '../src/data/events.js';
+import { kouPrengpretData } from '../src/data/kouPrengpret.js';
+
+let ogManifest = { seniorCouples: {}, juniorCouples: {}, events: {}, routes: {} };
+try {
+  const manifestUrl = new URL('./og-manifest.json', import.meta.url);
+  if (fs.existsSync(manifestUrl)) {
+    ogManifest = JSON.parse(fs.readFileSync(manifestUrl, 'utf8'));
+  }
+} catch {
+  // Fallback to empty manifest if not generated yet
+}
 
 const SLUG_MATCHERS = [
   { slug: '05-dec-2026', match: e => e.id === 109 },
@@ -34,30 +46,35 @@ const ROUTE_META = {
     desc: 'សាលសុខដុមរមនាចំណុះពី ៥០ ដល់ ៣០០ នាក់ បំពាក់ប្រព័ន្ធបច្ចេកវិទ្យាទំនើប — សាលមហោស្រព និងសន្និសីទពហុបំណងនៅកោះស្លាកែត ស្ទូឌីយោ។',
     img: '/images/harmony-hall/hall-01.jpg'
   },
+  '/facilities/lertek': {
+    title: 'ភោជនីយដ្ឋាន លើទឹក (LERTEK) | KouPrenGPret HDC',
+    desc: 'ភោជនីយដ្ឋាន លើទឹក (LERTEK) នៅកោះស្លាកែត ស្ទូឌីយោ — បរិយាកាសស្រស់ស្អាតលើផ្ទៃទឹក និងម្ហូបអាហារឈ្ងុយឆ្ងាញ់។',
+    img: '/images/events/ler-teuk-restaurant-23-nov-2026.webp'
+  },
+  '/restaurant-cafe/lertek': {
+    title: 'ភោជនីយដ្ឋាន លើទឹក (LERTEK) | KouPrenGPret HDC',
+    desc: 'ភោជនីយដ្ឋាន លើទឹក (LERTEK) នៅកោះស្លាកែត ស្ទូឌីយោ — បរិយាកាសស្រស់ស្អាតលើផ្ទៃទឹក និងម្ហូបអាហារឈ្ងុយឆ្ងាញ់។',
+    img: '/images/events/ler-teuk-restaurant-23-nov-2026.webp'
+  },
   '/overview/structure': {
     title: 'រចនាសម្ព័ន្ធស្ថាប័ន (Organizational Structure) | KouPrenGPret HDC',
-    desc: 'រចនាសម្ព័ន្ធដឹកនាំ និងក្រុមប្រឹក្សាភិបាលនៃគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)។',
-    img: '/images/og-image.png'
+    desc: 'រចនាសម្ព័ន្ធដឹកនាំ និងក្រុមប្រឹក្សាភិបាលនៃគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)។'
   },
   '/overview/biography': {
     title: 'ជីវប្រវត្តិស្ថាបនិក (Founders Biography) | KouPrenGPret HDC',
-    desc: 'ជីវប្រវត្តិ និងស្នាដៃរបស់ស្ថាបនិក គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា។',
-    img: '/images/og-image.png'
+    desc: 'ជីវប្រវត្តិ និងស្នាដៃរបស់ស្ថាបនិក គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា។'
   },
   '/kou-prengpret/activities': {
     title: 'គូព្រេងព្រឹទ្ធ Senior (៣៨ គូ) | KouPrenGPret HDC',
-    desc: 'បណ្តាញគូស្វាមីភរិយាគំរូរៀមច្បងទាំង ៣៨ គូ និងគូស្ថាបនិក នៃគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា។',
-    img: '/images/og-image.png'
+    desc: 'បណ្តាញគូស្វាមីភរិយាគំរូរៀមច្បងទាំង ៣៨ គូ និងគូស្ថាបនិក នៃគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា។'
   },
   '/kou-prengpret/junior-couples': {
     title: 'គូព្រេងព្រឹទ្ធ Junior (១០ គូ) | KouPrenGPret HDC',
-    desc: 'បណ្តាញគូស្វាមីភរិយាគំរូជំនាន់ក្រោយទាំង ១០ គូ នៃគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា។',
-    img: '/images/og-image.png'
+    desc: 'បណ្តាញគូស្វាមីភរិយាគំរូជំនាន់ក្រោយទាំង ១០ គូ នៃគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា។'
   },
   '/pillars': {
     title: 'សសរស្តម្ភទាំង ៣ និងគំរូគ្រឹះទាំង ៥ | KouPrenGPret HDC',
-    desc: 'គូជីវិត • អាជីព • គ្រួសារ — គំរូគ្រឹះ និងសសរស្តម្ភទាំង ៥ សម្រាប់ការកសាងភាពសុខដុមរមនាគ្រួសារ។',
-    img: '/images/og-image.png'
+    desc: 'គូជីវិត • អាជីព • គ្រួសារ — គំរូគ្រឹះ និងសសរស្តម្ភទាំង ៥ សម្រាប់ការកសាងភាពសុខដុមរមនាគ្រួសារ។'
   }
 };
 
@@ -118,19 +135,25 @@ export default function handler(req, res) {
   const rawPathParam = sanitizePath(String(req.query?.path || ''));
   const cleanPathname = rawPathParam.split('?')[0];
 
+  const rawPhoto = parseInt(String(req.query?.photo || ''), 10);
+  const photoNum = Number.isFinite(rawPhoto) && rawPhoto > 0 ? rawPhoto : null;
+  const rawCoupleStr = req.query?.couple !== undefined ? String(req.query.couple).replace(/[^0-9]/g, '') : '';
+  const hasCoupleParam = rawCoupleStr !== '';
+  const coupleNum = hasCoupleParam ? parseInt(rawCoupleStr, 10) : null;
+
   let title = '';
   let desc = '';
   let imgUrl = '';
   let targetUrl = rawPathParam || '/';
 
   const isMainEvents = cleanPathname === '/events/main-events' || (!rawPathParam && req.query?.event);
+  const isSeniorCouples = cleanPathname === '/kou-prengpret/activities' && hasCoupleParam;
+  const isJuniorCouples = cleanPathname === '/kou-prengpret/junior-couples' && hasCoupleParam;
 
   if (isMainEvents) {
     const rawEvent = String(req.query?.event || '05-dec-2026').replace(/[^a-z0-9-]/gi, '');
     const rawCat = String(req.query?.cat || '').replace(/[^a-z0-9-]/gi, '');
     const isDrone = req.query?.drone === '1';
-    const rawPhoto = parseInt(String(req.query?.photo || ''), 10);
-    const photoNum = Number.isFinite(rawPhoto) && rawPhoto > 0 ? rawPhoto : null;
 
     const langEvents = eventsData?.[rawLang]?.mainEvents || eventsData?.km?.mainEvents || [];
     let ev = null;
@@ -151,44 +174,63 @@ export default function handler(req, res) {
     title = esc(photoLabel ? `${baseTitle} — ${photoLabel}` : baseTitle);
     desc = esc(firstMeaningfulParagraph(ev?.desc || ev?.subtitle || '', baseTitle, 320));
 
-    const fallbackImg = ev?.image || '/images/og-image.png';
+    const eventPhotos = ogManifest.events?.[rawEvent] || [];
+    const exactEventPhoto = photoNum && eventPhotos[photoNum - 1] ? eventPhotos[photoNum - 1] : '';
+    const fallbackImg = exactEventPhoto || ev?.image || eventPhotos[0] || '/images/og-image.png';
     const finalImgPath = safeImg || fallbackImg;
     imgUrl = finalImgPath.startsWith('http') ? finalImgPath : `${origin}${finalImgPath}`;
 
     targetUrl = photoNum
       ? `/events/main-events?event=${encodeURIComponent(rawEvent)}&photo=${photoNum}`
       : `/events/main-events?event=${encodeURIComponent(rawEvent)}`;
+  } else if (isSeniorCouples || isJuniorCouples) {
+    const listKey = isSeniorCouples ? 'senior' : 'junior';
+    const manifestKey = isSeniorCouples ? 'seniorCouples' : 'juniorCouples';
+    const langList = kouPrengpretData?.[rawLang]?.[listKey] || kouPrengpretData?.km?.[listKey] || [];
+    const couple = langList.find(c => c.number === coupleNum || c.id === coupleNum) || langList[0];
+
+    const names = couple ? `${couple.husband || ''} ♥ ${couple.wife || ''}`.trim() : '';
+    const roleLabel = couple?.isFounder
+      ? (rawLang === 'en' ? 'President & Founder' : 'ប្រធាន និងស្ថាបនិក គូព្រេងព្រឹទ្ធ')
+      : (couple?.orderLabel || (isSeniorCouples ? 'គូព្រេងព្រឹទ្ធ Senior' : 'គូព្រេងព្រឹទ្ធ Junior'));
+
+    const resolvedTitle = names ? `${names} — ${roleLabel}` : (ROUTE_META[cleanPathname]?.title || 'គូព្រេងព្រឹទ្ធ | KouPrenGPret HDC');
+    const dateInfo = couple?.date
+      ? (rawLang === 'en' ? `Joined KouPrenGPret: ${couple.date}. ` : `ក្លាយជាគូព្រេងព្រឹទ្ធគំរូ៖ ${couple.date}។ `)
+      : '';
+    const resolvedDesc = `${dateInfo}${ROUTE_META[cleanPathname]?.desc || 'គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)'}`;
+
+    title = esc(resolvedTitle);
+    desc = esc(cleanExcerpt(resolvedDesc, 300));
+
+    const couplePhotos = ogManifest[manifestKey]?.[String(couple?.number ?? coupleNum)] || [];
+    const photoIdx = photoNum && photoNum >= 1 && photoNum <= couplePhotos.length ? photoNum - 1 : 0;
+    const finalImgPath = safeImg || couplePhotos[photoIdx] || couplePhotos[0] || '/images/og-image.png';
+    imgUrl = finalImgPath.startsWith('http') ? finalImgPath : `${origin}${finalImgPath}`;
+
+    targetUrl = photoNum
+      ? `${cleanPathname}?couple=${coupleNum}&photo=${photoNum}`
+      : `${cleanPathname}?couple=${coupleNum}`;
   } else {
     const routeInfo = ROUTE_META[cleanPathname] || {};
-    const coupleNum = req.query?.couple ? String(req.query.couple).replace(/[^0-9]/g, '') : '';
-    const rawPhoto = parseInt(String(req.query?.photo || ''), 10);
-    const photoNum = Number.isFinite(rawPhoto) && rawPhoto > 0 ? rawPhoto : null;
     const customTitle = String(req.query?.title || '').trim();
     const customDesc = String(req.query?.desc || '').trim();
 
     let resolvedTitle = customTitle || routeInfo.title || 'គូព្រេងព្រឹទ្ធ | KouPrenGPret - Harmony Development Center (HDC)';
-    if (coupleNum && !customTitle) {
-      resolvedTitle = `${resolvedTitle} — គូទី ${coupleNum}`;
-    } else if (photoNum && !customTitle) {
+    if (photoNum && !customTitle) {
       resolvedTitle = `${resolvedTitle} — ${rawLang === 'en' ? `Photo #${photoNum}` : `រូបភាពទី ${photoNum}`}`;
     }
     title = esc(resolvedTitle);
     desc = esc(cleanExcerpt(customDesc || routeInfo.desc || 'គូព្រេងព្រឹទ្ធ KouPrenGPret - មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)', 300));
 
-    let dynamicRouteImg = routeInfo.img || '/images/og-image.png';
-    if (cleanPathname === '/facilities/harmony-hall' && photoNum && photoNum >= 1 && photoNum <= 9) {
-      dynamicRouteImg = `/images/harmony-hall/hall-${String(photoNum).padStart(2, '0')}.jpg`;
-    }
-    const finalImg = safeImg || dynamicRouteImg;
+    const routePhotos = ogManifest.routes?.[cleanPathname] || [];
+    const exactRoutePhoto = photoNum && routePhotos[photoNum - 1] ? routePhotos[photoNum - 1] : '';
+    const finalImg = safeImg || exactRoutePhoto || routePhotos[0] || routeInfo.img || '/images/og-image.png';
     imgUrl = finalImg.startsWith('http') ? finalImg : `${origin}${finalImg}`;
 
-    if (coupleNum && cleanPathname) {
-      targetUrl = `${cleanPathname}?couple=${coupleNum}`;
-    } else if (photoNum && cleanPathname) {
-      targetUrl = `${cleanPathname}?photo=${photoNum}`;
-    } else {
-      targetUrl = rawPathParam || '/';
-    }
+    targetUrl = photoNum && cleanPathname
+      ? `${cleanPathname}?photo=${photoNum}`
+      : (rawPathParam || '/');
   }
 
   const canonicalUrl = `${origin}${targetUrl}`;

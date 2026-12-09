@@ -1,0 +1,597 @@
+{
+  "seniorCouples": {
+    "0": [
+      "/assets/couple-00-DMjKGxtz.webp",
+      "/assets/quote-00-1-Sw0eSRJV.webp",
+      "/assets/quote-00-2-BumySLwv.webp"
+    ],
+    "1": [
+      "/assets/couple-01-CAllNj5n.webp",
+      "/assets/quote-01-1-Cw38tJYM.webp"
+    ],
+    "2": [
+      "/assets/couple-02-Mb9SAto8.webp",
+      "/assets/quote-02-1-BewKkp70.webp",
+      "/assets/quote-02-2-UFX31iU4.webp",
+      "/assets/quote-02-3-Cxhf3oy_.webp"
+    ],
+    "3": [
+      "/assets/couple-03-BVIdbnf7.webp",
+      "/assets/quote-03-1-DV-rqjin.webp"
+    ],
+    "4": [
+      "/assets/couple-04-5juGdNKc.webp",
+      "/assets/quote-04-1-DxMBxyoM.webp",
+      "/assets/quote-04-2-8hq15wPD.webp"
+    ],
+    "5": [
+      "/assets/couple-05-2-CCKj77Tv.webp",
+      "/assets/couple-05-Dc_dECrF.webp",
+      "/assets/quote-05-1-CJh0ZZ9-.webp",
+      "/assets/quote-05-2-BqsJgJ2c.webp"
+    ],
+    "6": [
+      "/assets/couple-06-Co1LkUER.webp",
+      "/assets/quote-06-1-DyGq60Jr.webp",
+      "/assets/quote-06-2-BFWMFR2l.webp"
+    ],
+    "7": [
+      "/assets/couple-07-2-BJeatiAD.webp",
+      "/assets/couple-07-3-C9ePba-2.webp",
+      "/assets/couple-07-4-Du3XIUVk.webp",
+      "/assets/couple-07-hs8Z1H4G.webp",
+      "/assets/quote-07-1-o6DAK9ie.webp",
+      "/assets/quote-07-2-k97yb2MQ.webp"
+    ],
+    "8": [
+      "/assets/couple-08-DC0zKaLB.webp",
+      "/assets/quote-08-1-C8wk4EfD.webp",
+      "/assets/quote-08-2-CNnAL3x_.webp"
+    ],
+    "9": [
+      "/assets/couple-09-nz_3z10E.webp",
+      "/assets/quote-09-1-DhQfHlUX.webp"
+    ],
+    "10": [
+      "/assets/couple-10-D69KRd7I.webp",
+      "/assets/quote-10-1-RH7Zdb9j.webp",
+      "/assets/quote-10-2-C2Ncj03J.webp"
+    ],
+    "11": [
+      "/assets/couple-11-Cg6QSNYN.webp",
+      "/assets/quote-11-1-CLaOiM5K.webp",
+      "/assets/quote-11-2-Dl6VJf_S.webp"
+    ],
+    "12": [
+      "/assets/couple-12-Bdrui0hT.webp",
+      "/assets/quote-12-1-Ce2N2QNU.webp",
+      "/assets/quote-12-2-occXr5FG.webp"
+    ],
+    "13": [
+      "/assets/couple-13-2-D0rHNGes.webp",
+      "/assets/couple-13-3-htQJkkBp.webp",
+      "/assets/couple-13-4-BVUsC_1f.webp",
+      "/assets/couple-13-C1OuC-Uh.webp",
+      "/assets/quote-13-1-DGEgdyZj.webp",
+      "/assets/quote-13-2-BJhKe3sz.webp"
+    ],
+    "14": [
+      "/assets/couple-14-CqgsfV2p.webp",
+      "/assets/quote-14-1-DZQKuSGm.webp",
+      "/assets/quote-14-2-CvAWKie0.webp"
+    ],
+    "15": [
+      "/assets/couple-15-CYXf_cTI.webp",
+      "/assets/quote-15-1-BBiKcYHP.webp",
+      "/assets/quote-15-2-CWV9XdqW.webp",
+      "/assets/quote-15-3-tY2l1A4B.webp"
+    ],
+    "16": [
+      "/assets/couple-16-DAdwfXvq.webp",
+      "/assets/quote-16-1-BiXC9Bmx.webp",
+      "/assets/quote-16-2-DVExKj14.webp",
+      "/assets/quote-16-3-BmgHSqVg.webp"
+    ],
+    "17": [
+      "/assets/couple-17-2-DoIO63EC.webp",
+      "/assets/couple-17-3-DmgRFwiW.webp",
+      "/assets/couple-17-BTzzmndD.webp",
+      "/assets/quote-17-1-D3S-N4T_.webp"
+    ],
+    "18": [
+      "/assets/couple-18-2-2St_twkC.webp",
+      "/assets/couple-18-3-CVAQhe-Q.webp",
+      "/assets/couple-18-fRQLTOnO.webp",
+      "/assets/quote-18-1-JsvI1jiu.webp"
+    ],
+    "19": [
+      "/assets/couple-19-DNl4LB0t.webp",
+      "/assets/quote-19-1-CxvBxFm3.webp"
+    ],
+    "20": [
+      "/assets/couple-20-BgaIBAVd.webp",
+      "/assets/quote-20-1-F0aZ3j48.webp"
+    ],
+    "21": [
+      "/assets/couple-21-2-wQsSFKh-.webp",
+      "/assets/couple-21-BdE1KrKT.webp",
+      "/assets/quote-21-1-BGgshks4.webp"
+    ],
+    "22": [
+      "/assets/couple-22-DmWvKThB.webp",
+      "/assets/quote-22-1-2G50cxqw.webp"
+    ],
+    "23": [
+      "/assets/couple-23-BpFpmZzR.webp",
+      "/assets/quote-23-1-CdzUuFVO.webp"
+    ],
+    "24": [
+      "/assets/couple-24-CCieI7vo.webp",
+      "/assets/quote-24-1-Ba7mrdpc.webp"
+    ],
+    "25": [
+      "/assets/couple-25-DYZO58pI.webp",
+      "/assets/quote-25-1-CuchXEZw.webp"
+    ],
+    "26": [
+      "/assets/couple-26-CFe2gU4D.webp",
+      "/assets/quote-26-1-Cv7a8WJ0.webp"
+    ],
+    "27": [
+      "/assets/couple-27-D0axcj2C.webp",
+      "/assets/quote-27-1-CMzux3ui.webp"
+    ],
+    "28": [
+      "/assets/couple-28-B086eeb-.webp",
+      "/assets/quote-28-1-DWm-vDob.webp"
+    ],
+    "29": [
+      "/assets/couple-29-BH8QljS1.webp",
+      "/assets/quote-29-1-CZSMDyWr.webp"
+    ],
+    "30": [
+      "/assets/couple-30-2-CbvSs-jK.webp",
+      "/assets/couple-30-3-BtU4dZCW.webp",
+      "/assets/couple-30-4-CFZreg-T.webp",
+      "/assets/couple-30-5-DZebTfZj.webp",
+      "/assets/couple-30-BzAWxBdM.webp",
+      "/assets/quote-30-1-dsQAp9wG.webp"
+    ],
+    "31": [
+      "/assets/couple-31-2-CjaUilhT.webp",
+      "/assets/couple-31-3-D_YNep4F.webp",
+      "/assets/couple-31-4-CNn9fFQr.webp",
+      "/assets/couple-31-DPAorIrJ.webp",
+      "/assets/quote-31-1-DmAlw7iX.webp"
+    ],
+    "32": [
+      "/assets/couple-32-2-BRGregig.webp",
+      "/assets/couple-32-3-CO7pcUN_.webp",
+      "/assets/couple-32-4-DUmgW-0V.webp",
+      "/assets/couple-32-5-DI61oWui.webp",
+      "/assets/couple-32-6-BYjznDkD.webp",
+      "/assets/couple-32-7-B4_8pUNb.webp",
+      "/assets/couple-32-TlATKWSb.webp"
+    ],
+    "33": [
+      "/assets/couple-33-2-CdbKaNK8.webp",
+      "/assets/couple-33-3-BmUYP4ai.webp",
+      "/assets/couple-33-cYTjws5b.webp"
+    ],
+    "34": [
+      "/assets/couple-34-2-CcxPq3Dp.webp",
+      "/assets/couple-34-3-KV2bRBXr.webp",
+      "/assets/couple-34-Y4n4tVV9.webp"
+    ],
+    "35": [
+      "/assets/couple-35-2-Dfzy-CEG.webp",
+      "/assets/couple-35-3-DZoV5N4i.webp",
+      "/assets/couple-35-4-NswiJiXr.webp",
+      "/assets/couple-35-C9RDa_dP.webp"
+    ],
+    "36": [
+      "/assets/couple-36-2-uA4pUW8t.webp",
+      "/assets/couple-36-3-BF1EWD6j.webp",
+      "/assets/couple-36-4-DbnSsLlF.webp",
+      "/assets/couple-36-CZP4u3o6.webp"
+    ],
+    "37": [
+      "/assets/couple-37-2-Oc7Y6-9p.webp",
+      "/assets/couple-37-3-DWgEUI9f.webp",
+      "/assets/couple-37-DD9wo9Ao.webp"
+    ],
+    "38": [
+      "/assets/couple-38-2-B4yrDaOV.webp",
+      "/assets/couple-38-3-BdSXp52T.webp",
+      "/assets/couple-38-4-lmRlz-EP.webp",
+      "/assets/couple-38-5--adcRief.webp",
+      "/assets/couple-38-6-H3C_Aato.webp",
+      "/assets/couple-38-7-Czn7qodx.webp",
+      "/assets/couple-38-8-BHMnpqXO.webp",
+      "/assets/couple-38-ORUXydKt.webp"
+    ]
+  },
+  "juniorCouples": {
+    "1": [
+      "/assets/couple-01-2-62GFVqht.webp",
+      "/assets/couple-01-C3SFwVEi.webp"
+    ],
+    "2": [
+      "/assets/couple-02-2-BihnnJ7e.webp",
+      "/assets/couple-02-3-BnEd0eaF.webp",
+      "/assets/couple-02-4-Sd8w9O_t.webp",
+      "/assets/couple-02-E3p-swb1.webp"
+    ],
+    "3": [
+      "/assets/couple-03-2-Bx77Z0HU.webp",
+      "/assets/couple-03-DuVyuR8l.webp"
+    ],
+    "4": [
+      "/assets/couple-04-2-BS8uRstL.webp",
+      "/assets/couple-04-BlEIRtnK.webp"
+    ],
+    "5": [
+      "/assets/couple-05-2-myHaPqfQ.webp",
+      "/assets/couple-05-DHQ1C3ul.webp"
+    ],
+    "6": [
+      "/assets/couple-06-2-DskbHThG.webp",
+      "/assets/couple-06-DpLkWf9k.webp"
+    ],
+    "7": [
+      "/assets/couple-07-2-C298307g.webp",
+      "/assets/couple-07-CTIkUKjv.webp"
+    ],
+    "8": [
+      "/assets/couple-08-2-B8xRFlsj.webp",
+      "/assets/couple-08-DjZdC6jl.webp"
+    ],
+    "9": [
+      "/assets/couple-09-2-DE-PsnYK.webp",
+      "/assets/couple-09-DifFnnPL.webp"
+    ],
+    "10": [
+      "/assets/couple-10-2-C7bdorao.webp",
+      "/assets/couple-10-DzQAIfHC.webp"
+    ]
+  },
+  "events": {
+    "01-nov-2026": [
+      "/assets/1-DIejVr42.webp",
+      "/assets/2-B91O9Hge.webp",
+      "/assets/3-7O4AMvXe.webp",
+      "/assets/4-BfzelsMw.webp",
+      "/assets/5-vk8WsdZ3.webp",
+      "/assets/6-BQ7E3imc.webp",
+      "/assets/7-CyvSftsH.webp",
+      "/assets/8-C855q0xE.webp",
+      "/assets/9-DOgICEUf.webp",
+      "/assets/10-Upb5rRYV.webp",
+      "/assets/11-Cz4W5uXG.webp",
+      "/assets/12-Bmo1M1Bm.webp",
+      "/assets/13-Bw0sUOgw.webp",
+      "/assets/14-CyGnm0rX.webp",
+      "/assets/15-DTXrjIiv.webp",
+      "/assets/16-C5d7VgXd.webp",
+      "/assets/17-Bu4XMgyL.webp",
+      "/assets/18-RGsPb-ch.webp",
+      "/assets/19-Dpa_RNwa.webp",
+      "/assets/20-CHHXWJ0u.webp",
+      "/assets/21-B8KPMoZc.webp",
+      "/assets/22-BjA9oTck.webp",
+      "/assets/23-Bg5pJ1EQ.webp",
+      "/assets/24-BXTmnGhc.webp"
+    ],
+    "02-dec-2026": [
+      "/assets/photo-01-BCHRc8bu.webp",
+      "/assets/photo-02-BvI5IDE2.webp",
+      "/assets/photo-03-BVX0eF1K.webp",
+      "/assets/photo-04-Btrp-8v4.webp",
+      "/assets/photo-05-DWTuLMDL.webp",
+      "/assets/photo-06-fZVx4R_G.webp",
+      "/assets/photo-07-C1Am3x5B.webp",
+      "/assets/photo-08-NTp0kcUQ.webp",
+      "/assets/photo-09-BkgoWDOf.webp",
+      "/assets/photo-10-qaoPuUog.webp",
+      "/assets/photo-11-CwPGEzce.webp",
+      "/assets/photo-12-M3dxGd2s.webp",
+      "/assets/photo-13-DA3DwEoV.webp",
+      "/assets/photo-14-CWCuXgz-.webp",
+      "/assets/photo-15-DTVnyWXJ.webp",
+      "/assets/photo-16-DyjOmaB0.webp",
+      "/assets/photo-17-BF0ECnBK.webp",
+      "/assets/photo-18-BYTpmI7E.webp",
+      "/assets/photo-19-DMuuWynw.webp",
+      "/assets/photo-20-CR1dIy-Z.webp",
+      "/assets/photo-21-BxRxoqBH.webp",
+      "/assets/photo-22-Bdf_S_JV.webp"
+    ],
+    "03-nov-2026": [
+      "/assets/1-CXYlXLFi.webp",
+      "/assets/2-C3Qvg96T.webp",
+      "/assets/3-BcEo44Y3.webp",
+      "/assets/4-Cd3-1QZN.webp",
+      "/assets/5-Dh5vwlfB.webp",
+      "/assets/6-Bb67h1pP.webp",
+      "/assets/7-BkB2R8I7.webp",
+      "/assets/8-CK2aNJJM.webp"
+    ],
+    "03-dec-2026": [
+      "/assets/photo-01-DPqngbpD.webp"
+    ],
+    "05-dec-2026": [
+      "/assets/photo-01-BuqjZbwl.webp",
+      "/assets/photo-02-DVelNHBq.webp",
+      "/assets/photo-03-DMiy-Vy9.webp",
+      "/assets/photo-04-CVpSK8DQ.webp",
+      "/assets/photo-05-CoDBQWhp.webp",
+      "/assets/photo-06-DOrEH3wt.webp",
+      "/assets/photo-07-BS0VD-jU.webp",
+      "/assets/photo-08-BhgLQzMg.webp",
+      "/assets/photo-09-T5gosT3q.webp",
+      "/assets/photo-10-aSvw1_jP.webp",
+      "/assets/photo-11-wDsxOX6X.webp",
+      "/assets/photo-12-DIhqtQMG.webp",
+      "/assets/photo-13-DFgiXvql.webp",
+      "/assets/photo-14-BQZVlpwK.webp",
+      "/assets/photo-15-XARGFbgw.webp",
+      "/assets/photo-16-BdSZFbno.webp",
+      "/assets/photo-17-D6cdsBnA.webp",
+      "/assets/photo-18-D1RLsywJ.webp",
+      "/assets/photo-19-CC1L6co2.webp",
+      "/assets/photo-20-Lf1_1HBI.webp",
+      "/assets/photo-21-BSKTQgpZ.webp",
+      "/assets/photo-23-EDGHlJrM.webp",
+      "/assets/photo-24-Ctb5xKEy.webp",
+      "/assets/photo-25-Dri79Xki.webp",
+      "/assets/photo-26-DiTxo47w.webp",
+      "/assets/photo-27-CvM72ubn.webp",
+      "/assets/photo-29-D53P6KE9.webp",
+      "/assets/photo-31-DkO7cwM-.webp",
+      "/assets/photo-32-DxrQyeNl.webp",
+      "/assets/photo-34-B_ORPIWR.webp",
+      "/assets/photo-35-DrhPkCvB.webp",
+      "/assets/photo-36-DXdJDfp4.webp",
+      "/assets/photo-37-CUX3_UQO.webp",
+      "/assets/photo-38-lvrcps7o.webp",
+      "/assets/photo-39-wnVtUQM3.webp",
+      "/assets/photo-40-31bPuZtw.webp",
+      "/assets/photo-41-CiR4GlpQ.webp",
+      "/assets/photo-42-BcoTRu-d.webp",
+      "/assets/photo-43-DObUQGZV.webp",
+      "/assets/photo-44-CJ7skIxC.webp",
+      "/assets/photo-45-BrGWCAJb.webp",
+      "/assets/photo-48-UcIGzT3p.webp",
+      "/assets/photo-49-BsKbsSzf.webp",
+      "/assets/photo-50-CJbC1baj.webp",
+      "/assets/photo-51-DSm2HG-b.webp",
+      "/assets/photo-52-COBXxCe9.webp",
+      "/assets/photo-53-DJIwFOd6.webp",
+      "/assets/photo-55-edlWUuUb.webp",
+      "/assets/photo-56-BL0PyR7j.webp",
+      "/assets/photo-57-CMD1n8x7.webp",
+      "/assets/photo-59-Okp-jIiE.webp",
+      "/assets/photo-61-yRVtdkPj.webp",
+      "/assets/photo-63-BWZEmi-Y.webp",
+      "/assets/photo-64-Bl9P7r-j.webp"
+    ],
+    "07-nov-2026": [
+      "/assets/1-_Ng1KHno.webp",
+      "/assets/2-B53lpZo6.webp",
+      "/assets/3-BQvbd649.webp",
+      "/assets/4-bDTgT4JK.webp",
+      "/assets/5-Cwtz_hZH.webp",
+      "/assets/6-2NKqXpJu.webp",
+      "/assets/9-CAc4ha-v.webp",
+      "/assets/11-D3O5y6eP.webp",
+      "/assets/13-DChj4rlC.webp",
+      "/assets/14-BiV3K5dg.webp",
+      "/assets/15-DdrS6pXZ.webp",
+      "/assets/16-CAIip-xj.webp",
+      "/assets/17-CwG-2FzC.webp",
+      "/assets/18-C0pQZaEf.webp",
+      "/assets/19-CNWHtXDg.webp",
+      "/assets/20-DT4k_bhf.webp",
+      "/assets/21-CCV0fYR3.webp",
+      "/assets/22-BdU5RBy4.webp"
+    ],
+    "12-nov-2026": [
+      "/assets/1-BjlgjPoj.webp",
+      "/assets/2-DnkP2lgH.webp",
+      "/assets/3-B2mPGBw1.webp",
+      "/assets/4-BmlWhIg3.webp",
+      "/assets/5-CdjSzoq_.webp",
+      "/assets/6-uU8REBQx.webp",
+      "/assets/7-2O1Cs6dW.webp",
+      "/assets/8-BwiMCf9u.webp"
+    ],
+    "14-nov-2026": [
+      "/assets/1-GFn6S_gf.webp",
+      "/assets/2-CMHFVo13.webp",
+      "/assets/3-obVZ2jNz.webp",
+      "/assets/4-DKeyGxm8.webp",
+      "/assets/5-Ba57ifYQ.webp",
+      "/assets/6-DPmU7AD8.webp"
+    ],
+    "15-nov-2026": [
+      "/assets/01-c_1A87wJ.webp",
+      "/assets/02-pZBtXv4P.webp",
+      "/assets/03-DI-_I-eV.webp",
+      "/assets/04-CLDZ7D9w.webp",
+      "/assets/05-Cv3cka65.webp",
+      "/assets/06-DTbW7g5L.webp",
+      "/assets/07-DtHxW7-a.webp",
+      "/assets/08-y6H2HZGd.webp",
+      "/assets/09-C_jrOAJB.webp",
+      "/assets/10-BVPiBsFm.webp",
+      "/assets/11-CJG4m3Pp.webp",
+      "/assets/12-CfdyT4jF.webp"
+    ],
+    "16-nov-2026": [
+      "/assets/1-CYJWiZ-y.webp",
+      "/assets/2-BG68l-zK.webp",
+      "/assets/3-DNgw1dQy.webp",
+      "/assets/4-CwpixRTH.webp",
+      "/assets/5-j5Gyw02Q.webp"
+    ],
+    "17-nov-2026": [
+      "/assets/1-B5pjgmGf.webp",
+      "/assets/2-ByL6OIHp.webp",
+      "/assets/3-ClUb2or3.webp",
+      "/assets/4-2Hwzbocu.webp",
+      "/assets/6-b0kaRNIX.webp",
+      "/assets/8-Dhd8vl1g.webp",
+      "/assets/9-CYsa8E7j.webp",
+      "/assets/10-Biil8_UM.webp",
+      "/assets/11-D3A3GYGw.webp",
+      "/assets/12-Cxpab1sD.webp",
+      "/assets/13-BQA5oRUt.webp",
+      "/assets/14-7OIPuGiz.webp",
+      "/assets/15-C57PRyfl.webp",
+      "/assets/16-tX-i8lVk.webp",
+      "/assets/17-DiX7sPeH.webp",
+      "/assets/18-Cn2ppkEd.webp",
+      "/assets/19-D6bt0S2v.webp",
+      "/assets/20-C1ODd008.webp",
+      "/assets/21-CBxkb2Hg.webp",
+      "/assets/22-Cj11mgVG.webp"
+    ],
+    "22-nov-2026": [
+      "/assets/01-D55Byp60.webp"
+    ],
+    "23-nov-2026": [
+      "/assets/01-KLlsoS-i.webp",
+      "/assets/02-POqdzOV2.webp",
+      "/assets/03-YUvufNYV.webp",
+      "/assets/04-CrJ57B2M.webp",
+      "/assets/05-De_tDKXl.webp",
+      "/assets/06-CHGyjmbl.webp",
+      "/assets/07-DJe0iRcm.webp",
+      "/assets/08-Cq8PK4Pu.webp",
+      "/assets/09-B778QPfm.webp",
+      "/assets/10-CkYrmrqg.webp",
+      "/assets/11-C-YCzlXt.webp",
+      "/assets/12-DsgWttFn.webp",
+      "/assets/13-DToG3cCo.webp",
+      "/assets/14-BWk8sQ4-.webp",
+      "/assets/15-9lV9Nvly.webp",
+      "/assets/16-Dw4tBKoD.webp",
+      "/assets/17-C3BJRNO1.webp",
+      "/assets/18-BdCCMSl_.webp",
+      "/assets/19-DkEUqieA.webp"
+    ],
+    "24-nov-2026": [
+      "/assets/01-C5hdZn0l.webp",
+      "/assets/02-CNG5jANK.webp",
+      "/assets/03-Ci9vOgQh.webp",
+      "/assets/04-Cjvq-qBs.webp",
+      "/assets/05-DKrz_kDL.webp",
+      "/assets/06-BQByNvGY.webp",
+      "/assets/07-CI5HfsUb.webp",
+      "/assets/08-BW7UOXUD.webp",
+      "/assets/09-CMhZC9ad.webp",
+      "/assets/10-BJcF7oB7.webp",
+      "/assets/11-k5L7hYGv.webp",
+      "/assets/12-D6PtqvzY.webp",
+      "/assets/13-CKzbXwG-.webp",
+      "/assets/14-FSe4E86f.webp",
+      "/assets/15-CxqKSrI7.webp",
+      "/assets/16-BokFsM_1.webp",
+      "/assets/17-CM482tEl.webp",
+      "/assets/18-Do5HHLw_.webp",
+      "/assets/19-BjU3dRol.webp",
+      "/assets/20-CPBz-f7y.webp",
+      "/assets/21-HgpVmNah.webp",
+      "/assets/22-yPEU6XGg.webp",
+      "/assets/23-BTHxv8wg.webp",
+      "/assets/24-CRl37-NP.webp",
+      "/assets/25-C4FsLpUk.webp",
+      "/assets/26-BMIjrRuQ.webp",
+      "/assets/27-BWvDWdoN.webp",
+      "/assets/28-Ce49ueGm.webp",
+      "/assets/29-CPrpw9D6.webp",
+      "/assets/30-BatAefkV.webp"
+    ],
+    "28-nov-2026": [
+      "/assets/01-BfE6CABL.webp",
+      "/assets/02-DVbFxJpT.webp",
+      "/assets/03-D37ABynz.webp",
+      "/assets/04-Tw_4rxbJ.webp",
+      "/assets/05-DhNOoPZ5.webp",
+      "/assets/06-B2q78Rxi.webp",
+      "/assets/07-CSAG6CVO.webp",
+      "/assets/08-DthwH815.webp"
+    ]
+  },
+  "routes": {
+    "/facilities/harmony-hall": [
+      "/images/harmony-hall/hall-01.jpg",
+      "/images/harmony-hall/hall-02.jpg",
+      "/images/harmony-hall/hall-03.jpg",
+      "/images/harmony-hall/hall-04.jpg",
+      "/images/harmony-hall/hall-05.jpg",
+      "/images/harmony-hall/hall-06.jpg",
+      "/images/harmony-hall/hall-07.jpg",
+      "/images/harmony-hall/hall-08.jpg",
+      "/images/harmony-hall/hall-09.jpg"
+    ],
+    "/facilities/meeting-hall": [
+      "/assets/217-BcB8CK0R.webp",
+      "/assets/IMG_1277-C8KZXSrI.webp",
+      "/assets/IMG_4716-2uYXeoOy.webp",
+      "/assets/photo_2022-03-03_18-21-10-BTH8IgVO.webp"
+    ],
+    "/facilities/koh-slaket": [
+      "/assets/capture_1772950001974-sfm8zn9n.webp",
+      "/assets/capture_1772950058522-B0QRfg6e.webp",
+      "/assets/01-D55Byp60.webp",
+      "/assets/DJI_0096-Cu33T2y3.webp",
+      "/assets/IMG_0323-Df9qoaj3.webp"
+    ],
+    "/facilities": [
+      "/assets/capture_1772950001974-sfm8zn9n.webp",
+      "/assets/capture_1772950058522-B0QRfg6e.webp",
+      "/assets/01-D55Byp60.webp",
+      "/assets/DJI_0096-Cu33T2y3.webp",
+      "/assets/IMG_0323-Df9qoaj3.webp"
+    ],
+    "/restaurant-cafe/lertek": [
+      "/assets/menu-page-01-CREBqQF9.webp",
+      "/assets/menu-page-02-CPNzzi_n.webp",
+      "/assets/slide-1-vTHfsgxA.webp",
+      "/assets/slide-2-DIRMPq9T.webp",
+      "/assets/slide-3-DPuTTNOr.webp",
+      "/assets/slide-4-BtgcUADr.webp",
+      "/assets/slide-5-DL2m7Wim.webp",
+      "/assets/slide-6-QJu5vc0s.webp",
+      "/assets/slide-7-BijFoE8g.webp",
+      "/assets/slide-8-CnOxue3I.webp",
+      "/assets/slide-9-PWiiBoWh.webp",
+      "/assets/slide-10-C98a9F6u.webp",
+      "/assets/slide-11-BN_mDRHo.webp",
+      "/assets/slide-12-B7OZFzSE.webp"
+    ],
+    "/facilities/lertek": [
+      "/assets/menu-page-01-CREBqQF9.webp",
+      "/assets/menu-page-02-CPNzzi_n.webp",
+      "/assets/slide-1-vTHfsgxA.webp",
+      "/assets/slide-2-DIRMPq9T.webp",
+      "/assets/slide-3-DPuTTNOr.webp",
+      "/assets/slide-4-BtgcUADr.webp",
+      "/assets/slide-5-DL2m7Wim.webp",
+      "/assets/slide-6-QJu5vc0s.webp",
+      "/assets/slide-7-BijFoE8g.webp",
+      "/assets/slide-8-CnOxue3I.webp",
+      "/assets/slide-9-PWiiBoWh.webp",
+      "/assets/slide-10-C98a9F6u.webp",
+      "/assets/slide-11-BN_mDRHo.webp",
+      "/assets/slide-12-B7OZFzSE.webp"
+    ],
+    "/kou-prengpret/activities": [
+      "/assets/couple-00-DMjKGxtz.webp"
+    ],
+    "/kou-prengpret/junior-couples": [
+      "/assets/couple-01-2-62GFVqht.webp"
+    ]
+  }
+}

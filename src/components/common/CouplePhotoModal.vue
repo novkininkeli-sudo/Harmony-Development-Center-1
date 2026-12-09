@@ -363,7 +363,8 @@ const coupleShareUrl = computed(() => {
   const base = typeof window !== 'undefined' ? window.location.origin : 'https://www.kouprengpret.com';
   const c = currentCouple.value;
   const num = c?.number ?? currentIndex.value;
-  return `${base}${props.shareBasePath}?couple=${encodeURIComponent(String(num))}`;
+  const baseLink = `${base}${props.shareBasePath}?couple=${encodeURIComponent(String(num))}`;
+  return photoIndex.value > 0 ? `${baseLink}&photo=${photoIndex.value + 1}` : baseLink;
 });
 
 const coupleShareText = computed(() =>
