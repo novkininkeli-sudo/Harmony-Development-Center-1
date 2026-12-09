@@ -37,7 +37,7 @@ export const kouPrengpretData = {
         "wife": "អ្នកស្រី ច័ន្ទ ដាវី",
         "husbandProfession": "ស្ថាបនិក និងអគ្គនាយក មជ្ឈមណ្ឌល HDC",
         "wifeProfession": "ស្ថាបនិក និងអគ្គនាយិកា មជ្ឈមណ្ឌល HDC",
-        "date": "President and Founder",
+        "date": "President Co-Founder",
         "hasPin": true,
         "role": "ស្ថាបនិក និងប្រធានគូព្រេងព្រឹទ្ធ (President & Founder)",
         "highlight": "គូស្វាមីភរិយាស្ថាបនិកដែលដឹកនាំ និងបង្កើតចក្ខុវិស័យសុភមង្គល និងសុខដុមរមនាគ្រួសារគូព្រេងព្រឹទ្ធ"
@@ -759,7 +759,7 @@ export const kouPrengpretData = {
         "wife": "Mrs. Chan Davy",
         "husbandProfession": "Founder & CEO, HDC Center",
         "wifeProfession": "Founder & CEO, HDC Center",
-        "date": "President & Founder",
+        "date": "President Co-Founder",
         "hasPin": true,
         "role": "President & Founder of KouPrenGPret Network",
         "highlight": "Visionary founders pioneering family harmony, couple leadership, and enduring companionship."
