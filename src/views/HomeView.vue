@@ -842,7 +842,7 @@ const popupShareOpen = ref(false);
 const popupCopied = ref('');
 const popupShareUrl = computed(() => {
   const base = typeof window !== 'undefined' ? window.location.origin : 'https://www.kouprengpret.com';
-  return `${base}/share/05-dec-2026/`;
+  return `${base}/events/main-events?event=05-dec-2026`;
 });
 const popupShareText = computed(() => {
   const ev = t.value.events.mainEvents[0];

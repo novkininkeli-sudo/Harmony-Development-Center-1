@@ -25,6 +25,17 @@
       "destination": "/api/share"
     },
     {
+      "source": "/((?!assets/|images/|fonts/|audio/|share/|api/|favicon|manifest|pwa-|apple-touch).*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|Facebot|TelegramBot|Twitterbot|WhatsApp|LinkedInBot|Slackbot|Discordbot|Pinterest|Zalo).*"
+        }
+      ],
+      "destination": "/api/share?path=/$1"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

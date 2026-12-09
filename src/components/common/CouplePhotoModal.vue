@@ -363,22 +363,7 @@ const coupleShareUrl = computed(() => {
   const base = typeof window !== 'undefined' ? window.location.origin : 'https://www.kouprengpret.com';
   const c = currentCouple.value;
   const num = c?.number ?? currentIndex.value;
-  const targetPath = `${props.shareBasePath}?couple=${encodeURIComponent(String(num))}`;
-  const rawImg = currentGallery.value[photoIndex.value] || '';
-  let imgPath = '';
-  if (rawImg.startsWith('http')) {
-    try { imgPath = new URL(rawImg).pathname; } catch { imgPath = ''; }
-  } else if (rawImg.startsWith('/')) {
-    imgPath = rawImg;
-  }
-  const params = new URLSearchParams({
-    path: targetPath,
-    lang: lang.value === 'en' ? 'en' : 'km',
-    title: `${coupleShareTitle.value} — ${coupleBadge.value}`,
-    desc: coupleSubtitle.value
-  });
-  if (imgPath) params.set('img', imgPath);
-  return `${base}/p?${params.toString()}`;
+  return `${base}${props.shareBasePath}?couple=${encodeURIComponent(String(num))}`;
 });
 
 const coupleShareText = computed(() =>

@@ -1187,7 +1187,7 @@ let copyTimer = null;
 
 const shareableEventUrl = computed(() => {
   const base = typeof window !== 'undefined' ? window.location.origin : 'https://www.kouprengpret.com';
-  return `${base}/share/${encodeURIComponent(activeEvent.value.id)}/`;
+  return `${base}/events/main-events?event=${encodeURIComponent(activeEvent.value.id)}`;
 });
 
 const shareSummaryText = computed(() => {

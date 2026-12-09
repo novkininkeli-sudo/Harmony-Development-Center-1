@@ -28,6 +28,39 @@ const NOV28_CAT_IDS = {
   'wedding': 101
 };
 
+const ROUTE_META = {
+  '/facilities/harmony-hall': {
+    title: 'សាលសុខដុមរមនា (Harmony Hall) | KouPrenGPret HDC',
+    desc: 'សាលសុខដុមរមនាចំណុះពី ៥០ ដល់ ៣០០ នាក់ បំពាក់ប្រព័ន្ធបច្ចេកវិទ្យាទំនើប — សាលមហោស្រព និងសន្និសីទពហុបំណងនៅកោះស្លាកែត ស្ទូឌីយោ។',
+    img: '/images/og-image.png'
+  },
+  '/overview/structure': {
+    title: 'រចនាសម្ព័ន្ធស្ថាប័ន (Organizational Structure) | KouPrenGPret HDC',
+    desc: 'រចនាសម្ព័ន្ធដឹកនាំ និងក្រុមប្រឹក្សាភិបាលនៃគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)។',
+    img: '/images/og-image.png'
+  },
+  '/overview/biography': {
+    title: 'ជីវប្រវត្តិស្ថាបនិក (Founders Biography) | KouPrenGPret HDC',
+    desc: 'ជីវប្រវត្តិ និងស្នាដៃរបស់ស្ថាបនិក គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា។',
+    img: '/images/og-image.png'
+  },
+  '/kou-prengpret/activities': {
+    title: 'គូព្រេងព្រឹទ្ធ Senior (៣៨ គូ) | KouPrenGPret HDC',
+    desc: 'បណ្តាញគូស្វាមីភរិយាគំរូរៀមច្បងទាំង ៣៨ គូ និងគូស្ថាបនិក នៃគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា។',
+    img: '/images/og-image.png'
+  },
+  '/kou-prengpret/junior-couples': {
+    title: 'គូព្រេងព្រឹទ្ធ Junior (១០ គូ) | KouPrenGPret HDC',
+    desc: 'បណ្តាញគូស្វាមីភរិយាគំរូជំនាន់ក្រោយទាំង ១០ គូ នៃគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា។',
+    img: '/images/og-image.png'
+  },
+  '/pillars': {
+    title: 'សសរស្តម្ភទាំង ៣ និងគំរូគ្រឹះទាំង ៥ | KouPrenGPret HDC',
+    desc: 'គូជីវិត • អាជីព • គ្រួសារ — គំរូគ្រឹះ និងសសរស្តម្ភទាំង ៥ សម្រាប់ការកសាងភាពសុខដុមរមនាគ្រួសារ។',
+    img: '/images/og-image.png'
+  }
+};
+
 const esc = (s) => String(s || '')
   .replace(/&/g, '&amp;')
   .replace(/</g, '&lt;')
@@ -43,19 +76,19 @@ const sanitizeImgPath = (raw) => {
   return trimmed;
 };
 
+const sanitizePath = (raw) => {
+  if (!raw || typeof raw !== 'string') return '';
+  const trimmed = raw.trim();
+  if (!trimmed.startsWith('/') || trimmed.startsWith('//') || trimmed.includes('..')) return '';
+  return trimmed;
+};
+
 const cleanExcerpt = (text, maxLen = 300) => {
   const normalized = String(text || '').replace(/\s+/g, ' ').trim();
   if (normalized.length <= maxLen) return normalized;
   const slice = normalized.slice(0, maxLen - 3);
   const lastSpace = slice.lastIndexOf(' ');
   return (lastSpace > maxLen * 0.6 ? slice.slice(0, lastSpace) : slice) + '...';
-};
-
-const sanitizePath = (raw) => {
-  if (!raw || typeof raw !== 'string') return '';
-  const trimmed = raw.trim();
-  if (!trimmed.startsWith('/') || trimmed.startsWith('//') || trimmed.includes('..')) return '';
-  return trimmed;
 };
 
 export default function handler(req, res) {
@@ -65,22 +98,17 @@ export default function handler(req, res) {
 
   const rawLang = req.query?.lang === 'en' ? 'en' : 'km';
   const safeImg = sanitizeImgPath(String(req.query?.img || ''));
-  const customPath = sanitizePath(String(req.query?.path || ''));
+  const rawPathParam = sanitizePath(String(req.query?.path || ''));
+  const cleanPathname = rawPathParam.split('?')[0];
 
   let title = '';
   let desc = '';
   let imgUrl = '';
-  let targetUrl = '';
+  let targetUrl = rawPathParam || '/';
 
-  if (customPath) {
-    const customTitle = String(req.query?.title || '').trim();
-    const customDesc = String(req.query?.desc || '').trim();
-    title = esc(customTitle || 'គូព្រេងព្រឹទ្ធ | KouPrenGPret - Harmony Development Center');
-    desc = esc(cleanExcerpt(customDesc || 'គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)', 300));
-    const finalImg = safeImg || '/images/og-image.png';
-    imgUrl = finalImg.startsWith('http') ? finalImg : `${origin}${finalImg}`;
-    targetUrl = customPath;
-  } else {
+  const isMainEvents = cleanPathname === '/events/main-events' || (!rawPathParam && req.query?.event);
+
+  if (isMainEvents) {
     const rawEvent = String(req.query?.event || '05-dec-2026').replace(/[^a-z0-9-]/gi, '');
     const rawCat = String(req.query?.cat || '').replace(/[^a-z0-9-]/gi, '');
     const isDrone = req.query?.drone === '1';
@@ -104,9 +132,7 @@ export default function handler(req, res) {
         : `រូបភាពទី ${photoNum}${isDrone ? ' (ទិដ្ឋភាពពីលើអាកាស)' : ''}`)
       : '';
     title = esc(photoLabel ? `${baseTitle} — ${photoLabel}` : baseTitle);
-
-    const rawDesc = ev?.desc || ev?.subtitle || '';
-    desc = esc(cleanExcerpt(rawDesc, 300));
+    desc = esc(cleanExcerpt(ev?.desc || ev?.subtitle || '', 300));
 
     const fallbackImg = ev?.image || '/images/og-image.png';
     const finalImgPath = safeImg || fallbackImg;
@@ -115,9 +141,30 @@ export default function handler(req, res) {
     targetUrl = photoNum
       ? `/events/main-events?event=${encodeURIComponent(rawEvent)}&photo=${photoNum}`
       : `/events/main-events?event=${encodeURIComponent(rawEvent)}`;
+  } else {
+    const routeInfo = ROUTE_META[cleanPathname] || {};
+    const coupleNum = req.query?.couple ? String(req.query.couple).replace(/[^0-9]/g, '') : '';
+    const customTitle = String(req.query?.title || '').trim();
+    const customDesc = String(req.query?.desc || '').trim();
+
+    let resolvedTitle = customTitle || routeInfo.title || 'គូព្រេងព្រឹទ្ធ | KouPrenGPret - Harmony Development Center (HDC)';
+    if (coupleNum && !customTitle) {
+      resolvedTitle = `${resolvedTitle} — គូទី ${coupleNum}`;
+    }
+    title = esc(resolvedTitle);
+    desc = esc(cleanExcerpt(customDesc || routeInfo.desc || 'គូព្រេងព្រឹទ្ធ KouPrenGPret - មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)', 300));
+
+    const finalImg = safeImg || routeInfo.img || '/images/og-image.png';
+    imgUrl = finalImg.startsWith('http') ? finalImg : `${origin}${finalImg}`;
+
+    if (coupleNum && cleanPathname) {
+      targetUrl = `${cleanPathname}?couple=${coupleNum}`;
+    } else {
+      targetUrl = rawPathParam || '/';
+    }
   }
 
-  const ogUrl = esc(`${origin}${req.url || '/p'}`);
+  const canonicalUrl = `${origin}${targetUrl}`;
   const safeTargetAttr = esc(targetUrl);
   const safeTargetJs = JSON.stringify(targetUrl);
 
@@ -126,20 +173,20 @@ export default function handler(req, res) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${title} | KouPrenGPret HDC</title>
+  <title>${title}</title>
   <meta name="description" content="${desc}" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="KouPrenGPret - Harmony Development Center" />
   <meta property="og:title" content="${title}" />
   <meta property="og:description" content="${desc}" />
-  <meta property="og:url" content="${ogUrl}" />
+  <meta property="og:url" content="${esc(canonicalUrl)}" />
   <meta property="og:image" content="${esc(imgUrl)}" />
   <meta property="og:image:secure_url" content="${esc(imgUrl)}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${title}" />
   <meta name="twitter:description" content="${desc}" />
   <meta name="twitter:image" content="${esc(imgUrl)}" />
-  <link rel="canonical" href="${esc(origin + targetUrl)}" />
+  <link rel="canonical" href="${esc(canonicalUrl)}" />
   <meta http-equiv="refresh" content="0;url=${safeTargetAttr}" />
   <script>window.location.replace(${safeTargetJs});</script>
 </head>
@@ -147,7 +194,7 @@ export default function handler(req, res) {
   <img src="${esc(imgUrl)}" alt="${title}" style="max-width:100%;max-height:360px;border-radius:12px;margin-bottom:16px;" />
   <h1 style="font-size:1.15rem;margin:0 0 10px;">${title}</h1>
   <p style="font-size:0.95rem;color:#475569;line-height:1.6;">${desc}</p>
-  <p style="margin-top:20px;"><a href="${safeTargetAttr}" style="color:#1d4ed8;font-weight:700;">${rawLang === 'en' ? 'Open full gallery & website' : 'បើកមើលរូបភាព និងវេបសាយទាំងមូល'}</a></p>
+  <p style="margin-top:20px;"><a href="${safeTargetAttr}" style="color:#1d4ed8;font-weight:700;">${rawLang === 'en' ? 'Open full content' : 'បើកមើលមាតិកាពេញលេញ'}</a></p>
 </body>
 </html>`;
 

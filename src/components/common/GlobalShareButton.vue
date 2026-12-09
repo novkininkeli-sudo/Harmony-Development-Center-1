@@ -165,23 +165,50 @@ const GALLERY_CARD_SELECTOR = [
 
 const attachPerPhotoShareButtons = (main) => {
   if (!main) return;
-  const cards = main.querySelectorAll(GALLERY_CARD_SELECTOR);
+  const imgs = main.querySelectorAll('img[src]');
   let photoCounter = 0;
 
-  cards.forEach((card) => {
-    // Skip cards that already have native share buttons (e.g. MainEventsView)
-    if (card.querySelector('.photo-share-pill-btn') || card.querySelector('.hdc-auto-photo-share-btn')) {
+  imgs.forEach((img) => {
+    // Skip tiny icons, logos, avatars, or modal previews
+    if (
+      img.closest('.photo-share-modal-card') ||
+      img.closest('.hdc-auto-photo-share-btn') ||
+      img.closest('.breadcrumb-trail') ||
+      img.closest('.event-switcher-bar') ||
+      img.closest('.couple-card-footer') ||
+      img.closest('.hero-icon-box')
+    ) {
       return;
     }
-    const img = card.querySelector('img[src]');
-    if (!img) return;
+
+    const rect = img.getBoundingClientRect();
+    const w = rect.width || img.naturalWidth || 0;
+    const h = rect.height || img.naturalHeight || 0;
+    // Skip small decorative icons/thumbnails under 110px
+    if ((w > 0 && w < 110) || (h > 0 && h < 80)) return;
+
+    // Anchor on the nearest card/image wrapper, or wrap standalone img's parent safely
+    const container =
+      img.closest(GALLERY_CARD_SELECTOR) ||
+      img.closest('.couple-photo-container') ||
+      img.closest('.leader-photo-wrap') ||
+      img.closest('.img-wrapper') ||
+      img.closest('.image-wrap') ||
+      img.closest('.photo-wrap') ||
+      img.closest('figure') ||
+      img.parentElement;
+
+    if (!container || container === main || container === document.body) return;
+    if (container.querySelector('.photo-share-pill-btn') || container.querySelector('.hdc-auto-photo-share-btn')) {
+      return;
+    }
+
     photoCounter += 1;
     const num = photoCounter;
 
-    // Ensure positioning context so top-right button anchors cleanly inside the photo
-    const computedPos = window.getComputedStyle(card).position;
+    const computedPos = window.getComputedStyle(container).position;
     if (computedPos === 'static') {
-      card.style.position = 'relative';
+      container.style.position = 'relative';
     }
 
     const btn = document.createElement('span');
@@ -197,13 +224,8 @@ const attachPerPhotoShareButtons = (main) => {
       e.stopPropagation();
       capturePageMeta(main);
       const rawSrc = img.getAttribute('src') || '';
-      let imgPath = '';
-      if (rawSrc.startsWith('http')) {
-        try { imgPath = new URL(rawSrc).pathname; } catch { imgPath = ''; }
-      } else if (rawSrc.startsWith('/')) {
-        imgPath = rawSrc;
-      }
-      activePhotoShare.value = { src: rawSrc, imgPath, num };
+      const altText = (img.getAttribute('alt') || '').trim();
+      activePhotoShare.value = { src: rawSrc, alt: altText, num };
       photoCopied.value = '';
     };
 
@@ -212,7 +234,7 @@ const attachPerPhotoShareButtons = (main) => {
       if (e.key === 'Enter' || e.key === ' ') triggerShare(e);
     });
 
-    card.appendChild(btn);
+    container.appendChild(btn);
   });
 };
 
@@ -297,17 +319,10 @@ watch(lang, () => {
   });
 });
 
-// Page Share computed URLs
+// Clean, human-readable page URL (no messy query parameters)
 const shareUrl = computed(() => {
   const base = typeof window !== 'undefined' ? window.location.origin : 'https://www.kouprengpret.com';
-  const params = new URLSearchParams({
-    path: route.fullPath || '/',
-    lang: lang.value === 'en' ? 'en' : 'km',
-    title: pageMeta.value.title
-  });
-  if (pageMeta.value.desc) params.set('desc', pageMeta.value.desc);
-  if (pageMeta.value.img) params.set('img', pageMeta.value.img);
-  return `${base}/p?${params.toString()}`;
+  return `${base}${route.fullPath || '/'}`;
 });
 
 const shareText = computed(() =>
@@ -348,18 +363,10 @@ const shareInstagramOrMore = async () => {
   await copyCaptionAndLink('instagram');
 };
 
-// Single-Photo Share Modal computed URLs & actions
+// Clean, human-readable photo content URL (no messy query parameters)
 const photoShareUrl = computed(() => {
   const base = typeof window !== 'undefined' ? window.location.origin : 'https://www.kouprengpret.com';
-  const num = activePhotoShare.value?.num || 1;
-  const params = new URLSearchParams({
-    path: route.fullPath || '/',
-    lang: lang.value === 'en' ? 'en' : 'km',
-    title: `${pageMeta.value.title} (${lang.value === 'km' ? `រូបភាពទី ${num}` : `Photo #${num}`})`
-  });
-  if (pageMeta.value.desc) params.set('desc', pageMeta.value.desc);
-  if (activePhotoShare.value?.imgPath) params.set('img', activePhotoShare.value.imgPath);
-  return `${base}/p?${params.toString()}`;
+  return `${base}${route.fullPath || '/'}`;
 });
 
 const photoShareText = computed(() => {

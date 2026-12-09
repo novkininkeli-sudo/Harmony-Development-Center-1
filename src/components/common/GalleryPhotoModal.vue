@@ -279,36 +279,12 @@ watch(() => props.isOpen, (open) => {
 
 const singlePhotoShareUrl = computed(() => {
   const base = typeof window !== 'undefined' ? window.location.origin : 'https://www.kouprengpret.com';
-  const photo = normalizedPhotos.value[activeIndex.value];
-  const rawSrc = photo?.src || '';
-  let imgPath = '';
-  if (rawSrc.startsWith('http')) {
-    try { imgPath = new URL(rawSrc).pathname; } catch { imgPath = ''; }
-  } else if (rawSrc.startsWith('/')) {
-    imgPath = rawSrc;
-  }
   const num = activeIndex.value + 1;
   if (props.eventId) {
-    const params = new URLSearchParams({
-      event: props.eventId,
-      photo: String(num),
-      lang: lang.value === 'en' ? 'en' : 'km'
-    });
-    if (photo?.raw?.category) params.set('cat', String(photo.raw.category));
-    if (photo?.raw?.isDrone) params.set('drone', '1');
-    if (imgPath) params.set('img', imgPath);
-    return `${base}/p?${params.toString()}`;
+    return `${base}/events/main-events?event=${encodeURIComponent(props.eventId)}&photo=${num}`;
   }
-  const currentPath = typeof window !== 'undefined' ? window.location.pathname + window.location.search : '/';
-  const fallbackParams = new URLSearchParams({
-    path: currentPath,
-    lang: lang.value === 'en' ? 'en' : 'km',
-    title: props.title ? `${props.title} (#${num})` : `Photo #${num}`
-  });
-  const descText = props.description || props.subtitle || '';
-  if (descText) fallbackParams.set('desc', descText.slice(0, 220));
-  if (imgPath) fallbackParams.set('img', imgPath);
-  return `${base}/p?${fallbackParams.toString()}`;
+  const currentPath = typeof window !== 'undefined' ? window.location.pathname : '/';
+  return `${base}${currentPath}`;
 });
 
 const photoContextExcerpt = computed(() => {
