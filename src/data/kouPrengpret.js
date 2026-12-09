@@ -40,7 +40,9 @@ export const kouPrengpretData = {
         "date": "សហស្ថាបនិក និងអគ្គនាយិកា",
         "hasPin": true,
         "role": "ស្ថាបនិក និងប្រធានគូព្រេងព្រឹទ្ធ (President & Founder)",
-        "highlight": "គូស្វាមីភរិយាស្ថាបនិកដែលដឹកនាំ និងបង្កើតចក្ខុវិស័យសុភមង្គល និងសុខដុមរមនាគ្រួសារគូព្រេងព្រឹទ្ធ"
+        "highlight": "គូស្វាមីភរិយាស្ថាបនិកដែលដឹកនាំ និងបង្កើតចក្ខុវិស័យសុភមង្គល និងសុខដុមរមនាគ្រួសារគូព្រេងព្រឹទ្ធ",
+        "husbandRole": "ស្ថាបនិក និងប្រធានក្រុមប្រឹក្សាភិបាល",
+        "wifeRole": "សហស្ថាបនិក និងអគ្គនាយិកា"
       },
       {
         "id": 1,
@@ -759,10 +761,12 @@ export const kouPrengpretData = {
         "wife": "Mrs. Chan Davy",
         "husbandProfession": "Founder & CEO, HDC Center",
         "wifeProfession": "Founder & CEO, HDC Center",
-        "date": "President & Co-Founder",
+        "date": "Co-Founder & President",
         "hasPin": true,
         "role": "President & Founder of KouPrenGPret Network",
-        "highlight": "Visionary founders pioneering family harmony, couple leadership, and enduring companionship."
+        "highlight": "Visionary founders pioneering family harmony, couple leadership, and enduring companionship.",
+        "husbandRole": "Founder & Chairman",
+        "wifeRole": "Co-Founder & President"
       },
       {
         "id": 1,
