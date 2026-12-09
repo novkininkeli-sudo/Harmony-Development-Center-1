@@ -23,9 +23,7 @@ function generateOgManifestPlugin() {
       const seniorCouples = {}
       const juniorCouples = {}
       const events = {}
-      const routes = {
-        '/facilities/harmony-hall': Array.from({ length: 9 }, (_, i) => `/images/harmony-hall/hall-${String(i + 1).padStart(2, '0')}.jpg`)
-      }
+      const routes = {}
 
       const addToMap = (map, key, url) => {
         if (!map[key]) map[key] = []
@@ -50,23 +48,7 @@ function generateOgManifestPlugin() {
         '01.11.2026': '01-nov-2026'
       }
 
-      const ROUTE_FOLDER_RULES = [
-        { match: 'assets/images/restaurant-cafe/lertek/', routes: ['/restaurant-cafe/lertek', '/facilities/lertek'] },
-        { match: 'assets/images/pillars/', routes: ['/pillars'] },
-        { match: 'assets/images/leaders/', routes: ['/overview/structure'] },
-        { match: 'assets/images/structure/', routes: ['/overview/structure'] },
-        { match: 'assets/images/khmer-house/', routes: ['/accommodation/khmer-house'] },
-        { match: 'assets/images/chic-house/', routes: ['/accommodation/chic-house'] },
-        { match: 'assets/images/french-house/', routes: ['/accommodation/french-house'] },
-        { match: 'assets/images/japanese-house/', routes: ['/accommodation/japanese-house'] },
-        { match: 'assets/images/longvek-house/', routes: ['/accommodation/longvek-house'] },
-        { match: 'assets/images/shore-cafe/', routes: ['/restaurant-cafe/shore-cafe', '/facilities/cafe'] },
-        { match: 'assets/images/lotus-pond/', routes: ['/restaurant-cafe/lotus-pond', '/facilities/restaurant'] },
-        { match: 'assets/images/hall/', routes: ['/facilities/meeting-hall'] },
-        { match: 'assets/images/korsala/', routes: ['/facilities/koh-slaket', '/facilities'] }
-      ]
-
-      // 1. Senior couples primary & extra photos first, then quotes
+      // 1. Senior couples, Junior couples, and Main Events photos
       for (const { key, url } of entries) {
         const mPrimary = key.match(/assets\/images\/kou-prengpret\/couple-(\d+)(?:-\d+)?\.webp$/i)
         if (mPrimary) {
@@ -83,14 +65,9 @@ function generateOgManifestPlugin() {
           const slug = EVENT_FOLDER_TO_SLUG[mEvent[1]]
           if (slug) addToMap(events, slug, url)
         }
-        for (const rule of ROUTE_FOLDER_RULES) {
-          if (key.includes(rule.match)) {
-            for (const r of rule.routes) addToMap(routes, r, url)
-          }
-        }
       }
 
-      // Append Senior couple dictionary quote cards after couple portraits
+      // Append Senior couple dictionary quote cards after portraits
       for (const { key, url } of entries) {
         const mQuote = key.match(/assets\/images\/kou-prengpret\/quotes\/quote-(\d+)-\d+\.webp$/i)
         if (mQuote) {
@@ -98,9 +75,109 @@ function generateOgManifestPlugin() {
         }
       }
 
-      // Default covers for couple listing pages
-      if (seniorCouples['0']?.length) routes['/kou-prengpret/activities'] = [seniorCouples['0'][0]]
-      if (juniorCouples['1']?.length) routes['/kou-prengpret/junior-couples'] = [juniorCouples['1'][0]]
+      // 2. Automatically map EVERY route & alias in src/router/index.js to its exact view images & title
+      const routerPath = path.resolve('src/router/index.js')
+      if (fs.existsSync(routerPath)) {
+        const routerSrc = fs.readFileSync(routerPath, 'utf8')
+
+        // Extract routeTitles map: Key: 'Title'
+        const routeTitles = {}
+        const titleBlockMatch = routerSrc.match(/const\s+routeTitles\s*=\s*\{([\s\S]*?)\};/)
+        if (titleBlockMatch) {
+          const titleRe = /^\s*([A-Za-z0-9_]+)\s*:\s*['"]([^'"]+)['"]/gm
+          let tm
+          while ((tm = titleRe.exec(titleBlockMatch[1])) !== null) {
+            routeTitles[tm[1]] = tm[2]
+          }
+        }
+
+        // Helper: collect all real image assets imported by a manifest chunk (recursively, skipping shared app chunks)
+        const IGNORED_CHUNK_RE = /^(index\.html|_vendor-|_useLanguage-|_GalleryPhotoModal-|_CouplePhotoModal-|_BaseModal-|_Select-|_LeftSidebar-|_RightSidebar-)/i
+        const IGNORED_IMG_RE = /(logo|favicon|apple-touch|pwa-|og-image|placeholder)/i
+
+        const collectAssetsForChunk = (chunkKey, visited = new Set()) => {
+          if (!chunkKey || visited.has(chunkKey) || IGNORED_CHUNK_RE.test(chunkKey)) return []
+          visited.add(chunkKey)
+          const chunk = raw[chunkKey]
+          if (!chunk) return []
+          const imgs = []
+          // First traverse non-shared imports (so slide-1 chunks imported before slide-2 stay in order)
+          if (Array.isArray(chunk.imports)) {
+            for (const imp of chunk.imports) {
+              if (!IGNORED_CHUNK_RE.test(imp)) {
+                imgs.push(...collectAssetsForChunk(imp, visited))
+              }
+            }
+          }
+          if (Array.isArray(chunk.assets)) {
+            for (const a of chunk.assets) {
+              if (/\.(webp|jpe?g|png)$/i.test(a) && !IGNORED_IMG_RE.test(a)) {
+                imgs.push('/' + String(a).replace(/^\/+/, ''))
+              }
+            }
+          }
+          return imgs
+        }
+
+        // Extract every route object with path + optional alias + name + component import
+        const routeBlockRe = /\{[^{}]*path\s*:\s*["']([^"']+)["'][^{}]*component\s*:\s*\(\)\s*=>\s*import\(["']([^"']+)["']\)[^{}]*\}/g
+        let rm
+        while ((rm = routeBlockRe.exec(routerSrc)) !== null) {
+          const block = rm[0]
+          const mainPath = rm[1]
+          const relImport = rm[2]
+          if (mainPath.includes(':') || mainPath === '/') continue
+
+          const nameMatch = block.match(/name\s*:\s*["']([^"']+)["']/)
+          const routeName = nameMatch ? nameMatch[1] : ''
+          const title = routeTitles[routeName] || ''
+
+          const allPaths = [mainPath]
+          const aliasMatch = block.match(/alias\s*:\s*\[([^\]]+)\]/)
+          if (aliasMatch) {
+            const aliasRe = /["']([^"']+)["']/g
+            let am
+            while ((am = aliasRe.exec(aliasMatch[1])) !== null) {
+              if (!am[1].includes(':')) allPaths.push(am[1])
+            }
+          }
+
+          // Resolve '../views/...' -> 'src/views/...'
+          const manifestKey = path.posix.normalize(path.posix.join('src/router', relImport))
+          const rawImgs = collectAssetsForChunk(manifestKey)
+          // Deduplicate and sort naturally (e.g. slide-1 before slide-2)
+          const uniqueImgs = Array.from(new Set(rawImgs)).sort((a, b) =>
+            a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' })
+          )
+
+          for (const p of allPaths) {
+            routes[p] = {
+              title,
+              images: uniqueImgs
+            }
+          }
+        }
+      }
+
+      // Override Harmony Hall with public JPEG OG images (1200px JPEG for maximum Facebook compatibility)
+      routes['/facilities/harmony-hall'] = {
+        title: 'សាលសុខដុមរមនា (Harmony Hall) | KouPrenGPret HDC',
+        images: Array.from({ length: 9 }, (_, i) => `/images/harmony-hall/hall-${String(i + 1).padStart(2, '0')}.jpg`)
+      }
+
+      // Ensure couple listing pages have their founder/first couple photo as cover
+      if (seniorCouples['0']?.length) {
+        routes['/kou-prengpret/activities'] = {
+          title: routes['/kou-prengpret/activities']?.title || 'គូព្រេងព្រឹទ្ធ Senior (៣៨ គូ) | KouPrenGPret HDC',
+          images: [seniorCouples['0'][0]]
+        }
+      }
+      if (juniorCouples['1']?.length) {
+        routes['/kou-prengpret/junior-couples'] = {
+          title: routes['/kou-prengpret/junior-couples']?.title || 'គូព្រេងព្រឹទ្ធ Junior (១០ គូ) | KouPrenGPret HDC',
+          images: [juniorCouples['1'][0]]
+        }
+      }
 
       const outPath = path.resolve('api/og-manifest.json')
       fs.writeFileSync(

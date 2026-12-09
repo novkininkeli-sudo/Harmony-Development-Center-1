@@ -213,17 +213,22 @@ export default function handler(req, res) {
       : `${cleanPathname}?couple=${coupleNum}`;
   } else {
     const routeInfo = ROUTE_META[cleanPathname] || {};
+    const manifestRoute = ogManifest.routes?.[cleanPathname];
+    const routePhotos = Array.isArray(manifestRoute)
+      ? manifestRoute
+      : (Array.isArray(manifestRoute?.images) ? manifestRoute.images : []);
+    const manifestTitle = !Array.isArray(manifestRoute) ? (manifestRoute?.title || '') : '';
+
     const customTitle = String(req.query?.title || '').trim();
     const customDesc = String(req.query?.desc || '').trim();
 
-    let resolvedTitle = customTitle || routeInfo.title || 'គូព្រេងព្រឹទ្ធ | KouPrenGPret - Harmony Development Center (HDC)';
+    let resolvedTitle = customTitle || routeInfo.title || manifestTitle || 'គូព្រេងព្រឹទ្ធ | KouPrenGPret - Harmony Development Center (HDC)';
     if (photoNum && !customTitle) {
       resolvedTitle = `${resolvedTitle} — ${rawLang === 'en' ? `Photo #${photoNum}` : `រូបភាពទី ${photoNum}`}`;
     }
     title = esc(resolvedTitle);
     desc = esc(cleanExcerpt(customDesc || routeInfo.desc || 'គូព្រេងព្រឹទ្ធ KouPrenGPret - មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)', 300));
 
-    const routePhotos = ogManifest.routes?.[cleanPathname] || [];
     const exactRoutePhoto = photoNum && routePhotos[photoNum - 1] ? routePhotos[photoNum - 1] : '';
     const finalImg = safeImg || exactRoutePhoto || routePhotos[0] || routeInfo.img || '/images/og-image.png';
     imgUrl = finalImg.startsWith('http') ? finalImg : `${origin}${finalImg}`;
