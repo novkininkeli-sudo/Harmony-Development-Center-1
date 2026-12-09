@@ -758,7 +758,7 @@ export const kouPrengpretData = {
         "orderLabel": "Founder & Chairman",
         "isFounder": true,
         "husband": "Mr. Pich Chitra",
-        "wife": "Mrs. Chan Davy",
+        "wife": "Ms. Chan Davy",
         "husbandProfession": "Founder & CEO, HDC Center",
         "wifeProfession": "Founder & CEO, HDC Center",
         "date": "Co-Founder & President",

@@ -194,7 +194,7 @@ const memberProfiles = computed(() => {
     {
       slug: 'co-founder-president',
       aliases: ['president', 'chan-davy'],
-      name: isKh ? 'លោកស្រី ចន្ទ័ ដាវី' : 'Mrs. CHAN DAVY',
+      name: isKh ? 'លោកស្រី ចន្ទ័ ដាវី' : 'Ms. CHAN DAVY',
       position: isKh ? 'សហស្ថាបនិក និងប្រធាន' : 'Co-Founder & President',
       subtitle: isKh 
         ? 'សហគ្រិន | ថ្នាក់ដឹកនាំប្រតិបត្តិ | ដៃគូសហគ្រិនជីវិត | អ្នកប្រឹក្សាណែនាំអាជីវកម្ម | អ្នកលើកកម្ពស់សុខដុមរមនាគ្រួសារ' 

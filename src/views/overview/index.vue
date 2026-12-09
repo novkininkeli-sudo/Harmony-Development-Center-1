@@ -150,7 +150,7 @@
           <div class="speech-media">
             <img 
               :src="presidentAvatarSrc" 
-              :alt="t.overview.presidentMessage.speaker || (lang === 'km' ? 'អ្នកស្រី ចាន់ ដាវី' : 'Mrs. Chan Davy')" 
+              :alt="t.overview.presidentMessage.speaker || (lang === 'km' ? 'អ្នកស្រី ចាន់ ដាវី' : 'Ms. Chan Davy')" 
               class="pres-full-img" 
               @error="onPresidentImgError"
             />

@@ -58,7 +58,7 @@
               <span class="dot-sep">•</span>
               <span>🗓️ 01 January 2023</span>
               <span class="dot-sep">•</span>
-              <span>👥 {{ lang === 'km' ? 'ស្ថាបនិក៖ លោក ពេជ្រ ចិត្រា និងលោកស្រី ច័ន្ទ ដាវី' : 'Founders: Mr. Pich Chetra & Mrs. Chan Davy' }}</span>
+              <span>👥 {{ lang === 'km' ? 'ស្ថាបនិក៖ លោក ពេជ្រ ចិត្រា និងលោកស្រី ច័ន្ទ ដាវី' : 'Founders: Mr. Pich Chetra & Ms. Chan Davy' }}</span>
             </div>
           </div>
         </header>
@@ -86,7 +86,7 @@
               <p class="story-p">
                 {{ lang === 'km'
                   ? 'កម្មវិធីនេះត្រូវបានបង្កើតឡើងនៅខែមករា ឆ្នាំ២០២៣ ដោយលោក ពេជ្រ ចិត្រា និងលោកស្រី ច័ន្ទ ដាវី ដែលជាសហគ្រិន និងជាគូស្វាមីភរិយា នៅកោះស្លាកែត ស្ទូឌីយោ ស្រុកកៀនស្វាយ ខេត្តកណ្ដាល ប្រទេសកម្ពុជា។ គោលបំណងដំបូង គឺបង្កើតវេទិកាមួយឱ្យគូស្វាមីភរិយាចែករំលែករឿងរ៉ាវជីវិតអាពាហ៍ពិពាហ៍ដោយបើកចំហ រំឭកពីគុណតម្លៃនៃដំណើរជីវិតរួមគ្នា និងផ្ដល់មេរៀនពីបទពិសោធន៍ដែលអាចជាប្រយោជន៍ដល់គ្រួសារដទៃទៀត។'
-                  : 'Founded in January 2023 by husband-and-wife entrepreneurs Mr. Pich Chetra and Mrs. Chan Davy, KouPrenGPret took shape at Koh Slaket Studios in Kien Svay, Kandal Province, Cambodia. Its purpose was to give married couples a platform to share their stories openly, celebrate their journey together and pass on lessons that could help other families.'
+                  : 'Founded in January 2023 by husband-and-wife entrepreneurs Mr. Pich Chetra and Ms. Chan Davy, KouPrenGPret took shape at Koh Slaket Studios in Kien Svay, Kandal Province, Cambodia. Its purpose was to give married couples a platform to share their stories openly, celebrate their journey together and pass on lessons that could help other families.'
                 }}
               </p>
             </div>
@@ -106,7 +106,7 @@
                 </p>
                 <div class="founder-credit-pill">
                   <Heart size="13" class="heart-ico" />
-                  <span>{{ lang === 'km' ? 'បង្កើតឡើងដោយ៖ លោក ពេជ្រ ចិត្រា & លោកស្រី ច័ន្ទ ដាវី' : 'Created by: Mr. Pich Chetra & Mrs. Chan Davy' }}</span>
+                  <span>{{ lang === 'km' ? 'បង្កើតឡើងដោយ៖ លោក ពេជ្រ ចិត្រា & លោកស្រី ច័ន្ទ ដាវី' : 'Created by: Mr. Pich Chetra & Ms. Chan Davy' }}</span>
                 </div>
               </div>
             </div>

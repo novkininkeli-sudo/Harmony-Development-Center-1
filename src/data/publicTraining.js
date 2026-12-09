@@ -417,7 +417,7 @@ export const publicTrainingData = {
           date: "Sunday, November 15, 2026",
           time: "08:30 AM - 04:30 PM",
           location: "Grand Auditorium HDC Koh Slaket & Online (Zoom)",
-          instructor: "Mrs. Chan Davy and HDC Relationship Specialists",
+          instructor: "Ms. Chan Davy and HDC Relationship Specialists",
           seats: "25 Seats Remaining",
           fee: "Complimentary for Enrolled Members (Pre-registration Required)",
           highlights: [
