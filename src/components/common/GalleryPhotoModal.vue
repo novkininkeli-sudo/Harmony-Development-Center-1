@@ -288,12 +288,17 @@ const singlePhotoShareUrl = computed(() => {
 });
 
 const photoContextExcerpt = computed(() => {
-  const rawDesc = String(props.description || '').replace(/\s+/g, ' ').trim();
-  if (!rawDesc) return '';
-  if (rawDesc.length <= 180) return rawDesc;
-  const slice = rawDesc.slice(0, 177);
+  const parts = String(props.description || props.subtitle || '')
+    .split(/\n+/)
+    .map(p => p.replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+  const normTitle = String(props.title || '').replace(/[។.\s]+/g, '').toLowerCase();
+  const body = parts.find((p, i) => !(i === 0 && p.replace(/[។.\s]+/g, '').toLowerCase() === normTitle)) || parts[0] || '';
+  if (!body) return '';
+  if (body.length <= 320) return body;
+  const slice = body.slice(0, 317);
   const lastSpace = slice.lastIndexOf(' ');
-  return (lastSpace > 110 ? slice.slice(0, lastSpace) : slice) + '...';
+  return (lastSpace > 200 ? slice.slice(0, lastSpace) : slice) + '...';
 });
 
 const singlePhotoShareText = computed(() => {
@@ -304,7 +309,7 @@ const singlePhotoShareText = computed(() => {
 });
 
 const facebookPhotoShareHref = computed(() =>
-  `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(singlePhotoShareUrl.value)}`
+  `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(singlePhotoShareUrl.value)}&quote=${encodeURIComponent(singlePhotoShareText.value)}`
 );
 
 const telegramPhotoShareHref = computed(() =>

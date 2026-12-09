@@ -1191,13 +1191,18 @@ const shareableEventUrl = computed(() => {
 });
 
 const shareSummaryText = computed(() => {
-  const raw = String(activeEvent.value.desc || '').replace(/\s+/g, ' ').trim();
-  const snippet = raw.length > 140 ? `${raw.slice(0, 137)}...` : raw;
-  return snippet ? `${activeEvent.value.title}\n\n${snippet}` : activeEvent.value.title;
+  const parts = String(activeEvent.value.desc || '')
+    .split(/\n+/)
+    .map(p => p.replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+  const normTitle = String(activeEvent.value.title || '').replace(/[។.\s]+/g, '').toLowerCase();
+  const body = parts.find((p, i) => !(i === 0 && p.replace(/[។.\s]+/g, '').toLowerCase() === normTitle)) || parts[0] || '';
+  const paragraph = body.length > 320 ? `${body.slice(0, 317)}...` : body;
+  return paragraph ? `${activeEvent.value.title}\n\n${paragraph}` : activeEvent.value.title;
 });
 
 const facebookShareHref = computed(() =>
-  `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareableEventUrl.value)}`
+  `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareableEventUrl.value)}&quote=${encodeURIComponent(shareSummaryText.value)}`
 );
 
 const telegramShareHref = computed(() =>

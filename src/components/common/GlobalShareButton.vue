@@ -244,7 +244,7 @@ const capturePageMeta = (main) => {
 
   const pEl = main.querySelector('.facility-subtitle, .section-sub-title, .page-sub-title, p');
   const rawDesc = (pEl?.textContent || '').replace(/\s+/g, ' ').trim();
-  const desc = rawDesc.length > 180 ? `${rawDesc.slice(0, 177)}...` : rawDesc;
+  const desc = rawDesc.length > 320 ? `${rawDesc.slice(0, 317)}...` : rawDesc;
 
   const imgEl = main.querySelector('img[src]');
   let img = '';
@@ -330,7 +330,7 @@ const shareText = computed(() =>
 );
 
 const fbHref = computed(() =>
-  `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl.value)}`
+  `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl.value)}&quote=${encodeURIComponent(shareText.value)}`
 );
 
 const tgHref = computed(() =>
@@ -377,7 +377,7 @@ const photoShareText = computed(() => {
 });
 
 const photoFbHref = computed(() =>
-  `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(photoShareUrl.value)}`
+  `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(photoShareUrl.value)}&quote=${encodeURIComponent(photoShareText.value)}`
 );
 
 const photoTgHref = computed(() =>

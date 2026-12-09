@@ -846,12 +846,17 @@ const popupShareUrl = computed(() => {
 });
 const popupShareText = computed(() => {
   const ev = t.value.events.mainEvents[0];
-  const raw = String(ev?.desc || ev?.subtitle || '').replace(/\s+/g, ' ').trim();
-  const snippet = raw.length > 140 ? `${raw.slice(0, 137)}...` : raw;
-  return snippet ? `${ev?.title || ''}\n\n${snippet}` : (ev?.title || 'KouPrenGPret HDC');
+  const parts = String(ev?.desc || ev?.subtitle || '')
+    .split(/\n+/)
+    .map(p => p.replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+  const normTitle = String(ev?.title || '').replace(/[។.\s]+/g, '').toLowerCase();
+  const body = parts.find((p, i) => !(i === 0 && p.replace(/[។.\s]+/g, '').toLowerCase() === normTitle)) || parts[0] || '';
+  const paragraph = body.length > 320 ? `${body.slice(0, 317)}...` : body;
+  return paragraph ? `${ev?.title || ''}\n\n${paragraph}` : (ev?.title || 'KouPrenGPret HDC');
 });
 const popupFacebookShareHref = computed(() =>
-  `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(popupShareUrl.value)}`
+  `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(popupShareUrl.value)}&quote=${encodeURIComponent(popupShareText.value)}`
 );
 const popupTelegramShareHref = computed(() =>
   `https://t.me/share/url?url=${encodeURIComponent(popupShareUrl.value)}&text=${encodeURIComponent(popupShareText.value)}`

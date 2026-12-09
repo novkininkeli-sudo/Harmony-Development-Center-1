@@ -91,6 +91,23 @@ const cleanExcerpt = (text, maxLen = 300) => {
   return (lastSpace > maxLen * 0.6 ? slice.slice(0, lastSpace) : slice) + '...';
 };
 
+const firstMeaningfulParagraph = (text, titleToStrip = '', maxLen = 320) => {
+  const parts = String(text || '')
+    .split(/\n+/)
+    .map(p => p.replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+  const normTitle = String(titleToStrip || '').replace(/[។.\s]+/g, '').toLowerCase();
+  const filtered = parts.filter((p, idx) => {
+    if (idx === 0 && normTitle) {
+      const normP = p.replace(/[។.\s]+/g, '').toLowerCase();
+      if (normP === normTitle || normTitle.startsWith(normP)) return false;
+    }
+    return true;
+  });
+  const chosen = filtered[0] || parts[0] || '';
+  return cleanExcerpt(chosen, maxLen);
+};
+
 export default function handler(req, res) {
   const host = req.headers['x-forwarded-host'] || req.headers.host || 'www.kouprengpret.com';
   const proto = req.headers['x-forwarded-proto'] || 'https';
@@ -132,7 +149,7 @@ export default function handler(req, res) {
         : `រូបភាពទី ${photoNum}${isDrone ? ' (ទិដ្ឋភាពពីលើអាកាស)' : ''}`)
       : '';
     title = esc(photoLabel ? `${baseTitle} — ${photoLabel}` : baseTitle);
-    desc = esc(cleanExcerpt(ev?.desc || ev?.subtitle || '', 300));
+    desc = esc(firstMeaningfulParagraph(ev?.desc || ev?.subtitle || '', baseTitle, 320));
 
     const fallbackImg = ev?.image || '/images/og-image.png';
     const finalImgPath = safeImg || fallbackImg;

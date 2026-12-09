@@ -371,7 +371,7 @@ const coupleShareText = computed(() =>
 );
 
 const facebookCoupleShareHref = computed(() =>
-  `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(coupleShareUrl.value)}`
+  `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(coupleShareUrl.value)}&quote=${encodeURIComponent(coupleShareText.value)}`
 );
 
 const telegramCoupleShareHref = computed(() =>
