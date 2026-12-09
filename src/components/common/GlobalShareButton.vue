@@ -205,6 +205,7 @@ const attachPerPhotoShareButtons = (main) => {
 
     photoCounter += 1;
     const num = photoCounter;
+    container.setAttribute('data-hdc-photo-num', String(num));
 
     const computedPos = window.getComputedStyle(container).position;
     if (computedPos === 'static') {
@@ -266,6 +267,25 @@ const mountInlineShareSlot = () => {
 
   capturePageMeta(main);
   attachPerPhotoShareButtons(main);
+
+  // Auto-open or scroll to ?photo=N on pages that don't handle ?photo natively
+  const rawPhotoQuery = parseInt(String(route.query?.photo || ''), 10);
+  if (
+    Number.isFinite(rawPhotoQuery) &&
+    rawPhotoQuery >= 1 &&
+    route.path !== '/events/main-events' &&
+    route.path !== '/facilities/harmony-hall' &&
+    !main.dataset.hdcPhotoOpened
+  ) {
+    const targetCard = main.querySelector(`[data-hdc-photo-num="${rawPhotoQuery}"]`);
+    if (targetCard) {
+      main.dataset.hdcPhotoOpened = String(rawPhotoQuery);
+      targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (targetCard.matches('button, [role="button"], .gallery-thumb-btn, .gallery-item, .gallery-card, .photo-card')) {
+        setTimeout(() => targetCard.click(), 220);
+      }
+    }
+  }
 
   // Skip homepage and pages that already render their own inline event share bar
   if (route.path === '/' || document.querySelector('.event-share-bar')) {

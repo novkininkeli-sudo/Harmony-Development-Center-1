@@ -48,6 +48,18 @@ function generateOgManifestPlugin() {
         '01.11.2026': '01-nov-2026'
       }
 
+      // Build 28-nov-2026 in the exact 7-folder sequence used by MainEventsView.vue
+      const NOV28_ORDERED_FOLDERS = [
+        '28.11.2026-preah-thong',
+        '28.11.2026',
+        '28.11.2026-soat-mon',
+        '28.11.2026-kroung-pealy',
+        '28.11.2026-gate-opening',
+        '28.11.2026-phka-sla',
+        '28.11.2026-hair-styling'
+      ]
+      const nov28ByFolder = Object.fromEntries(NOV28_ORDERED_FOLDERS.map(f => [f, []]))
+
       // 1. Senior couples, Junior couples, and Main Events photos
       for (const { key, url } of entries) {
         const mPrimary = key.match(/assets\/images\/kou-prengpret\/couple-(\d+)(?:-\d+)?\.webp$/i)
@@ -62,10 +74,16 @@ function generateOgManifestPlugin() {
         }
         const mEvent = key.match(/assets\/images\/main events\/([^/]+)\//i)
         if (mEvent) {
-          const slug = EVENT_FOLDER_TO_SLUG[mEvent[1]]
-          if (slug) addToMap(events, slug, url)
+          const folder = mEvent[1]
+          if (nov28ByFolder[folder]) {
+            nov28ByFolder[folder].push(url)
+          } else {
+            const slug = EVENT_FOLDER_TO_SLUG[folder]
+            if (slug) addToMap(events, slug, url)
+          }
         }
       }
+      events['28-nov-2026'] = NOV28_ORDERED_FOLDERS.flatMap(f => nov28ByFolder[f])
 
       // Append Senior couple dictionary quote cards after portraits
       for (const { key, url } of entries) {
