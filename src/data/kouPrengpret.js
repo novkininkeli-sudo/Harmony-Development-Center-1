@@ -759,7 +759,7 @@ export const kouPrengpretData = {
         "wife": "Mrs. Chan Davy",
         "husbandProfession": "Founder & CEO, HDC Center",
         "wifeProfession": "Founder & CEO, HDC Center",
-        "date": "President Co-Founder",
+        "date": "President & Co-Founder",
         "hasPin": true,
         "role": "President & Founder of KouPrenGPret Network",
         "highlight": "Visionary founders pioneering family harmony, couple leadership, and enduring companionship."
