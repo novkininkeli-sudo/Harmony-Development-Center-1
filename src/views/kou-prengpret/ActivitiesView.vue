@@ -85,14 +85,6 @@
           <div v-if="founderCouple" class="founder-showcase-wrapper">
             <div class="founder-card-container">
               <div class="couple-profile-card founder-profile-card">
-                <!-- Card Header Badge (No sequence number, only Founder badge) -->
-                <div class="card-top-bar founder-card-top-bar">
-                  <span class="founder-badge-label">
-                    <Sparkles size="13" class="gold-sparkle" />
-                    <span>{{ founderCouple.orderLabel }}</span>
-                  </span>
-                </div>
-
                 <!-- Compressed WebP Image Wrapper -->
                 <div class="couple-photo-container founder-photo-container" @click="openCoupleModal(founderCouple)">
                   <img 
@@ -155,13 +147,8 @@
                     </div>
                   </div>
 
-                  <!-- Becoming Date & Action -->
-                  <div class="couple-card-footer">
-                    <div class="date-chip founder-chip">
-                      <Sparkles size="12" class="gold-ico" />
-                      <span>{{ founderCouple.date }}</span>
-                    </div>
-
+                  <!-- Action Buttons -->
+                  <div class="couple-card-footer" style="justify-content: flex-end;">
                     <div class="couple-card-btns">
                       <button 
                         type="button" 
