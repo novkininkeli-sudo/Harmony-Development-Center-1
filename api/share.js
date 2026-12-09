@@ -32,7 +32,7 @@ const ROUTE_META = {
   '/facilities/harmony-hall': {
     title: 'សាលសុខដុមរមនា (Harmony Hall) | KouPrenGPret HDC',
     desc: 'សាលសុខដុមរមនាចំណុះពី ៥០ ដល់ ៣០០ នាក់ បំពាក់ប្រព័ន្ធបច្ចេកវិទ្យាទំនើប — សាលមហោស្រព និងសន្និសីទពហុបំណងនៅកោះស្លាកែត ស្ទូឌីយោ។',
-    img: '/images/og-image.png'
+    img: '/images/harmony-hall/hall-01.jpg'
   },
   '/overview/structure': {
     title: 'រចនាសម្ព័ន្ធស្ថាប័ន (Organizational Structure) | KouPrenGPret HDC',
@@ -161,21 +161,31 @@ export default function handler(req, res) {
   } else {
     const routeInfo = ROUTE_META[cleanPathname] || {};
     const coupleNum = req.query?.couple ? String(req.query.couple).replace(/[^0-9]/g, '') : '';
+    const rawPhoto = parseInt(String(req.query?.photo || ''), 10);
+    const photoNum = Number.isFinite(rawPhoto) && rawPhoto > 0 ? rawPhoto : null;
     const customTitle = String(req.query?.title || '').trim();
     const customDesc = String(req.query?.desc || '').trim();
 
     let resolvedTitle = customTitle || routeInfo.title || 'គូព្រេងព្រឹទ្ធ | KouPrenGPret - Harmony Development Center (HDC)';
     if (coupleNum && !customTitle) {
       resolvedTitle = `${resolvedTitle} — គូទី ${coupleNum}`;
+    } else if (photoNum && !customTitle) {
+      resolvedTitle = `${resolvedTitle} — ${rawLang === 'en' ? `Photo #${photoNum}` : `រូបភាពទី ${photoNum}`}`;
     }
     title = esc(resolvedTitle);
     desc = esc(cleanExcerpt(customDesc || routeInfo.desc || 'គូព្រេងព្រឹទ្ធ KouPrenGPret - មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)', 300));
 
-    const finalImg = safeImg || routeInfo.img || '/images/og-image.png';
+    let dynamicRouteImg = routeInfo.img || '/images/og-image.png';
+    if (cleanPathname === '/facilities/harmony-hall' && photoNum && photoNum >= 1 && photoNum <= 9) {
+      dynamicRouteImg = `/images/harmony-hall/hall-${String(photoNum).padStart(2, '0')}.jpg`;
+    }
+    const finalImg = safeImg || dynamicRouteImg;
     imgUrl = finalImg.startsWith('http') ? finalImg : `${origin}${finalImg}`;
 
     if (coupleNum && cleanPathname) {
       targetUrl = `${cleanPathname}?couple=${coupleNum}`;
+    } else if (photoNum && cleanPathname) {
+      targetUrl = `${cleanPathname}?photo=${photoNum}`;
     } else {
       targetUrl = rawPathParam || '/';
     }

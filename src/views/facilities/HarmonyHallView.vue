@@ -95,7 +95,8 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
+import { useRoute } from 'vue-router';
 import { Building, Send, Maximize2 } from 'lucide-vue-next';
 import { useLanguage } from '../../composables/useLanguage.js';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
@@ -107,6 +108,7 @@ const newHarmonyHallImages = Object.keys(harmonyHallGlob)
   .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))
   .map(k => harmonyHallGlob[k]);
 
+const route = useRoute();
 const { t, lang, openInquiryModal } = useLanguage();
 
 const galleryImages = [...newHarmonyHallImages];
@@ -118,6 +120,17 @@ const openModal = (idx) => {
   currentIdx.value = idx;
   isModalOpen.value = true;
 };
+
+watch(
+  () => route.query.photo,
+  (rawPhoto) => {
+    const num = parseInt(String(rawPhoto || ''), 10);
+    if (Number.isFinite(num) && num >= 1 && num <= galleryImages.length) {
+      openModal(num - 1);
+    }
+  },
+  { immediate: true }
+);
 </script>
 
 <style scoped>

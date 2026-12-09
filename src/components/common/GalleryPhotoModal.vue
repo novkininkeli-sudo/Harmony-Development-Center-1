@@ -284,6 +284,9 @@ const singlePhotoShareUrl = computed(() => {
     return `${base}/events/main-events?event=${encodeURIComponent(props.eventId)}&photo=${num}`;
   }
   const currentPath = typeof window !== 'undefined' ? window.location.pathname : '/';
+  if (currentPath === '/facilities/harmony-hall') {
+    return `${base}/facilities/harmony-hall?photo=${num}`;
+  }
   return `${base}${currentPath}`;
 });
 

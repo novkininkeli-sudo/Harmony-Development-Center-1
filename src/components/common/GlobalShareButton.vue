@@ -366,6 +366,10 @@ const shareInstagramOrMore = async () => {
 // Clean, human-readable photo content URL (no messy query parameters)
 const photoShareUrl = computed(() => {
   const base = typeof window !== 'undefined' ? window.location.origin : 'https://www.kouprengpret.com';
+  const num = activePhotoShare.value?.num;
+  if (route.path === '/facilities/harmony-hall' && num) {
+    return `${base}/facilities/harmony-hall?photo=${num}`;
+  }
   return `${base}${route.fullPath || '/'}`;
 });
 
