@@ -465,9 +465,9 @@ const coupleSubtitle = computed(() => {
   const c = currentCouple.value;
   if (!c) return '';
   if (c.isFounder) {
-    return lang.value === 'km' 
-      ? 'ស្ថាបនិក និងប្រធាន (President and Founder)' 
-      : 'President & Founder';
+    return c.orderLabel || (lang.value === 'km'
+      ? 'ស្ថាបនិក និងប្រធានក្រុមប្រឹក្សាភិបាល'
+      : 'Founder & Chairman');
   }
   if (!c.orderLabel) return '';
   return c.date ? `${c.orderLabel} • ${c.date}` : c.orderLabel;
@@ -477,9 +477,9 @@ const coupleBadge = computed(() => {
   const c = currentCouple.value;
   if (!c) return '';
   if (c.isFounder) {
-    return lang.value === 'km' 
-      ? 'ស្ថាបនិក និងប្រធាន' 
-      : 'President & Founder';
+    return c.orderLabel || (lang.value === 'km'
+      ? 'ស្ថាបនិក និងប្រធានក្រុមប្រឹក្សាភិបាល'
+      : 'Founder & Chairman');
   }
   const hasFounder = props.couples.some(cp => cp.isFounder);
   const actualIndex = hasFounder ? currentIndex.value : currentIndex.value + 1;

@@ -89,7 +89,7 @@
                 <div class="card-top-bar founder-card-top-bar">
                   <span class="founder-badge-label">
                     <Sparkles size="13" class="gold-sparkle" />
-                    <span>{{ lang === 'km' ? 'ស្ថាបនិក និងប្រធាន' : 'President & Founder' }}</span>
+                    <span>{{ founderCouple.orderLabel }}</span>
                   </span>
                 </div>
 
@@ -136,6 +136,7 @@
                     <!-- Husband Name -->
                     <div class="couple-person husband-side">
                       <span class="couple-name">{{ founderCouple.husband }}</span>
+                      <span v-if="founderCouple.husbandRole" class="couple-role-text">{{ founderCouple.husbandRole }}</span>
                     </div>
 
                     <!-- Romantic Heart Connector -->
@@ -150,6 +151,7 @@
                     <!-- Wife Name -->
                     <div class="couple-person wife-side">
                       <span class="couple-name">{{ founderCouple.wife }}</span>
+                      <span v-if="founderCouple.wifeRole" class="couple-role-text wife-role">{{ founderCouple.wifeRole }}</span>
                     </div>
                   </div>
 

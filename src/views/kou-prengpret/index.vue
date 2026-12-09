@@ -523,7 +523,7 @@
                   />
                   <span class="founder-crown-badge">
                     <Sparkles size="12" class="gold-sparkle" />
-                    <span>{{ lang === 'km' ? 'ស្ថាបនិក និងប្រធាន' : 'President & Founder' }}</span>
+                    <span>{{ c.orderLabel }}</span>
                   </span>
                 </div>
                 <div class="founder-content-col">
