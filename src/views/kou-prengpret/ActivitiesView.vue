@@ -250,6 +250,7 @@
                   <!-- Husband Name -->
                   <div class="couple-person husband-side">
                     <span class="couple-name">{{ couple.husband }}</span>
+                    <span v-if="couple.husbandRole" class="couple-role-text">{{ couple.husbandRole }}</span>
                   </div>
 
                   <!-- Romantic Heart Connector -->
@@ -264,6 +265,7 @@
                   <!-- Wife Name -->
                   <div class="couple-person wife-side">
                     <span class="couple-name">{{ couple.wife }}</span>
+                    <span v-if="couple.wifeRole" class="couple-role-text wife-role">{{ couple.wifeRole }}</span>
                   </div>
                 </div>
 
@@ -577,6 +579,28 @@ watch(
   background: #1d4ed8;
   color: #ffffff;
   border-color: #1d4ed8;
+}
+
+.couple-role-text {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border: 1px solid rgba(30, 58, 138, 0.14);
+  color: #334155;
+  font-family: var(--font-khmer-body, sans-serif);
+  font-size: 0.76rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  max-width: 100%;
+}
+
+.couple-role-text.wife-role {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 55%, #fff1f2 100%);
+  border-color: rgba(180, 130, 30, 0.22);
+  color: #5b2333;
 }
 .breadcrumb-trail a {
   color: var(--primary-blue);

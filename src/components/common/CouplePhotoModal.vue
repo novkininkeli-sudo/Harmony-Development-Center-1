@@ -39,6 +39,10 @@
             </button>
           </div>
           <p class="base-modal-subtitle">{{ coupleSubtitle }}</p>
+          <div v-if="currentCouple.husbandRole || currentCouple.wifeRole" class="modal-couple-roles">
+            <span v-if="currentCouple.husbandRole" class="modal-role-chip">• {{ currentCouple.husbandRole }}</span>
+            <span v-if="currentCouple.wifeRole" class="modal-role-chip wife-chip">• {{ currentCouple.wifeRole }}</span>
+          </div>
         </div>
 
         <button 
@@ -1356,5 +1360,23 @@ onBeforeUnmount(() => {
   text-align: center;
   font-size: 0.75rem;
   color: #fde68a;
+}
+
+.modal-couple-roles {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 5px;
+}
+
+.modal-role-chip {
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: #334155;
+  font-weight: 500;
+}
+
+.modal-role-chip.wife-chip {
+  color: #7c2d12;
 }
 </style>
