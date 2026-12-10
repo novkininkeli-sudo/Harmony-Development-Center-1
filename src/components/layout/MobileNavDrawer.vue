@@ -171,7 +171,7 @@
                             :class="['acc-nested-link', { active: $route.path === '/overview/biography/board-sg-spokesperson' }]"
                             @click="onNavClick"
                           >
-                            <span>{{ lang === 'km' ? 'ក្រុមប្រឹក្សាភិបាល អគ្គលេខាធិការ និងអ្នកនាំពាក្យ' : 'Board, SG & Spokesperson' }}</span>
+                            <span>{{ lang === 'km' ? 'ក្រុមប្រឹក្សាភិបាល អគ្គលេខាធិការ និងអ្នកនាំពាក្យ' : 'Board & Secretary General' }}</span>
                           </router-link>
                           <router-link 
                             to="/overview/biography/board-legal-advisor" 

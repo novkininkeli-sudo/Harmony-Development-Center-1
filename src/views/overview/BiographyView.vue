@@ -291,7 +291,7 @@ const memberProfiles = computed(() => {
       slug: 'board-sg-spokesperson',
       aliases: ['spokesperson'],
       name: isKh ? 'លោកស្រី ឌុច លីនដា' : 'Ms. DUCH LINDA',
-      position: isKh ? 'ក្រុមប្រឹក្សាភិបាល អគ្គលេខាធិការ និងអ្នកនាំពាក្យ' : 'Board, SG & Spokesperson',
+      position: isKh ? 'ក្រុមប្រឹក្សាភិបាល អគ្គលេខាធិការ និងអ្នកនាំពាក្យ' : 'Board & Secretary General',
       subtitle: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងអគ្គលេខាធិការ' : 'Board and Secretary General',
       title: isKh ? 'ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'Professional Biography',
       focusLabel: isKh ? 'វិស័យអាទិភាព៖' : 'Focus Areas:',
