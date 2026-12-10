@@ -62,7 +62,7 @@
           <!-- Document Header Block with Large Portrait -->
           <header class="doc-header-row">
             <div class="doc-title-block">
-              <div v-if="activeMember.position && activeMember.slug !== 'founder'" class="role-badge-row">
+              <div v-if="activeMember.position && activeMember.slug !== 'founder' && activeMember.slug !== 'board-sg-spokesperson'" class="role-badge-row">
                 <span class="executive-pos-badge">{{ activeMember.position }}</span>
               </div>
               <h1 class="person-name">{{ activeMember.name }}</h1>
@@ -292,7 +292,7 @@ const memberProfiles = computed(() => {
       aliases: ['spokesperson'],
       name: isKh ? 'លោកស្រី ឌុច លីនដា' : 'Mrs. DUCH LINDA',
       position: isKh ? 'ក្រុមប្រឹក្សាភិបាល អគ្គលេខាធិការ និងអ្នកនាំពាក្យ' : 'Board, SG & Spokesperson',
-      subtitle: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងអគ្គលេខាធិការ និងអ្នកនាំពាក្យ HDC' : 'Board Member, Secretary General & Spokesperson, HDC',
+      subtitle: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងអគ្គលេខាធិការ' : 'Board Member, Secretary General & Spokesperson, HDC',
       title: isKh ? 'ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'Professional Biography',
       focusLabel: isKh ? 'វិស័យអាទិភាព៖' : 'Focus Areas:',
       focus: isKh 
