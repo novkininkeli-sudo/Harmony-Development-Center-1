@@ -295,7 +295,9 @@ const mountInlineShareSlot = () => {
   }
 
   // Find the primary header/title block inside main content
+  const explicitAnchor = main.querySelector('[data-hdc-share-anchor]');
   const headerAnchor =
+    explicitAnchor ||
     main.querySelector('header.facility-header-section') ||
     main.querySelector('header.page-header-section') ||
     main.querySelector('.section-title-box') ||
@@ -304,11 +306,24 @@ const mountInlineShareSlot = () => {
 
   if (!headerAnchor) return;
 
+  // Avoid injecting as a 3rd flex column inside horizontal flex headers
+  const anchorStyle = !explicitAnchor ? window.getComputedStyle(headerAnchor) : null;
+  const insertAfter = Boolean(
+    anchorStyle &&
+    (anchorStyle.display === 'flex' || anchorStyle.display === 'inline-flex' || anchorStyle.display === 'grid') &&
+    anchorStyle.flexDirection !== 'column'
+  );
+
   let slot = document.getElementById('hdc-inline-share-slot');
   if (!slot) {
     slot = document.createElement('div');
     slot.id = 'hdc-inline-share-slot';
-    headerAnchor.appendChild(slot);
+  }
+
+  if (insertAfter) {
+    if (headerAnchor.nextElementSibling !== slot) {
+      headerAnchor.insertAdjacentElement('afterend', slot);
+    }
   } else if (!headerAnchor.contains(slot)) {
     headerAnchor.appendChild(slot);
   }

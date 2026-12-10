@@ -103,6 +103,9 @@
             </div>
           </header>
 
+          <!-- Full-width Inline Share Bar Anchor (kept outside 2-column header flex row) -->
+          <div data-hdc-share-anchor class="bio-share-anchor"></div>
+
           <!-- Introduction Paragraph -->
           <p class="bio-text-para bio-intro-para">
             {{ activeMember.intro }}
@@ -838,12 +841,19 @@ onUnmounted(() => {
   align-items: flex-start;
   justify-content: space-between;
   gap: 28px;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 
 .doc-title-block {
   flex: 1;
+  min-width: 0;
   text-align: left;
+}
+
+.bio-share-anchor {
+  margin: 0 0 24px 0;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #edf2f7;
 }
 
 .person-name {
