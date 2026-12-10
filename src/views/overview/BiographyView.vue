@@ -290,18 +290,18 @@ const memberProfiles = computed(() => {
     {
       slug: 'board-sg-spokesperson',
       aliases: ['spokesperson'],
-      name: isKh ? 'លោកស្រី ឌុច លីនដា' : 'Mrs. DUCH LINDA',
+      name: isKh ? 'លោកស្រី ឌុច លីនដា' : 'Ms. DUCH LINDA',
       position: isKh ? 'ក្រុមប្រឹក្សាភិបាល អគ្គលេខាធិការ និងអ្នកនាំពាក្យ' : 'Board, SG & Spokesperson',
-      subtitle: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងអគ្គលេខាធិការ' : 'Board Member, Secretary General & Spokesperson, HDC',
+      subtitle: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងអគ្គលេខាធិការ' : 'Board and Secretary General',
       title: isKh ? 'ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'Professional Biography',
       focusLabel: isKh ? 'វិស័យអាទិភាព៖' : 'Focus Areas:',
       focus: isKh 
         ? 'ភាពជាសហគ្រិន និងអាជីវកម្ម | ការដឹកនាំស្ថាប័ន និងសមាគម | ការរៀបចំព្រឹត្តិការណ៍ និងមង្គលការ | អាកាសចរណ៍ ទេសចរណ៍ និងភាពជាអ្នកដឹកនាំត្រជាក់' 
-        : 'Institutional Governance | General Secretariat | Strategic Communications & Spokesperson',
+        : 'Entrepreneurship & Business | Institutional & Association Leadership | Events & Wedding Planning | Aviation, Tourism & Cool Leadership',
       image: member6Img,
       intro: isKh
         ? 'លោកស្រី ឌុច លីនដា គឺជាសហគ្រិនថ្នាក់ដឹកនាំស្ថាប័ន និងជាអ្នកអនុវត្តការដឹកនាំបែបស្ងប់ស្ងាត់ ប្រកបដោយបទពិសោធន៍វិជ្ជាជីវៈចម្រុះជាង ៣០ ឆ្នាំ ក្នុងវិស័យអាកាសចរណ៍ ទេសចរណ៍ អាជីវកម្ម និងការដឹកនាំសមាគម។ តាមរយៈបទពិសោធន៍ដ៏សម្បូរបែប លោកស្រី បានស្តែងចេញនូវភាពជាអ្នកដឹកនាំដ៏ឆ្នើម ការគ្រប់គ្រងយុទ្ធសាស្ត្រ ការសម្របសម្រួលស្ថាប័ន និងការទំនាក់ទំនងសាធារណៈប្រកបដោយវិជ្ជាជីវៈ។'
-        : 'Mrs. DUCH LINDA serves as Board Member, Secretary General, and official Spokesperson for the Harmony Development Center (HDC). She oversees institutional affairs, governance coordination, and public communications.',
+        : 'Ms. Duch Linda is an institutional leader and entrepreneur with more than 30 years of diverse professional experience in aviation, tourism, business, and association leadership. Known for a calm and composed leadership style, she brings strong expertise in strategic management, institutional coordination, and professional public relations.',
       sections: isKh
         ? [
             {
@@ -353,19 +353,53 @@ const memberProfiles = computed(() => {
           ]
         : [
             {
-              title: 'Secretariat & Institutional Coordination',
+              title: '',
               paragraphs: [
-                'Directing strategic administrative operations, board proceedings, resolution implementation, and inter-departmental alignment.'
+                'She currently serves as Board and Secretary General of the KouPrenGPret Harmony Development Center, and as a Board Member and Events & Wedding Planner. In the field of women’s entrepreneurship, she has served as Secretary General of the Cambodian Women Entrepreneurs Association (CWEA) since 2024, having been an active member since 2017.',
+                'Beyond her social and institutional work, Ms. Duch Linda is the founder of Royal Curtain, established in 2000, which provides curtain consultation, design, and supply, together with interior decor materials of high quality, elegance, and refinement. Before devoting herself fully to business and association work, she spent more than a decade in aviation and tourism, holding key management roles ranging from tour operations and airline ticketing and reservations management to leading and coordinating cabin crew. She completed intensive training at Malaysia Airlines Academy (MAA) in 1995, covering aviation safety and emergency procedures, conflict resolution, grooming, and etiquette.',
+                'A leader who believes in “Cool Leadership,” Ms. Duch Linda has practiced Dhamma and meditation consistently since 2008. This practice is the foundation of her calm decision-making, strong personal maturity, and ability to manage emotions in difficult circumstances. She continues to develop her capabilities through regional and international programs, including the CIPE “Power in Her” women’s leadership program (November 2024) and the EXCEL Master Class Program, First Cohort (21–23 October 2026), in the Philippines.'
               ]
             },
             {
-              title: 'Public Relations & Spokesperson Stewardship',
+              title: 'Key Leadership & Experience',
               paragraphs: [
-                'Serving as the institutional voice to communicate HDC policies, milestones, and community impact to media and national partners.'
+                '1. Institutional & Association Leadership',
+                '• Board and Secretary General | KouPrenGPret Harmony Development Center',
+                '• Board Member – Events & Wedding Planner | KouPrenGPret Harmony Development Center',
+                '• Secretary General | Cambodian Women Entrepreneurs Association (CWEA), 2024 – present (active member since 2017)',
+                '2. Entrepreneurship',
+                '• Founder | Royal Curtain (established 31 August 2000)',
+                '3. Aviation & Tourism Background',
+                '• Cabin Crew Coordinator | Mekong Airlines (2002 – 2003)',
+                '• Leading Crew | Royal Air Cambodge (1995 – 2002)',
+                '• Inbound Tour Operation Executive | JHC Angkor Tours Cambodia (1994 – 1995)',
+                '• Ticketing & Reservation Supervisor | SK Air (1992 – 1994)'
+              ]
+            },
+            {
+              title: 'International Training & Executive Development',
+              paragraphs: [
+                '• EXCEL Master Class Program – First Cohort | Center for International Private Enterprise (CIPE), Philippines (21–23 October 2026)',
+                '• “Power in Her” Women’s Leadership Program | Center for International Private Enterprise (CIPE), Philippines (November 2024)',
+                '• Cabin Crew & In-Flight Leadership Training | Malaysia Airlines Academy (MAA), 1995 – Safety & Emergency Procedures, Conflict Resolution, Grooming & Etiquette, Aviation Medicine & Crew Resource Management',
+                '• Mindfulness & Cool Leadership: meditation practice and mindful leadership (since 2008)',
+                '• Cool Leadership Course (2024)',
+                '• Leadership & Managing Solutions: leadership and problem resolution',
+                '• Public Speaking & Communication: public speaking and formal communication skills',
+                '• Professional Networking: building and expanding professional business networks',
+                '• KAIZEN (Japan) for Business Improvement (2026): Japanese-style management and business development systems'
+              ]
+            },
+            {
+              title: 'Leadership Philosophy',
+              paragraphs: [
+                'As Board and Secretary General of the KouPrenGPret Harmony Development Center, Ms. Duch Linda brings more than 30 years of professional and leadership experience, together with an entrepreneurial spirit and a mature, principled approach to leadership, to actively support the Center’s mission and deliver positive, measurable results.',
+                'Her leadership philosophy is expressed through “Cool Leadership,” grounded in Dhamma and meditation practice to cultivate inner awareness, calm, and sustainable emotional management. She firmly believes that genuine harmony in the family and in society begins with cultivating peace and calm within each individual, combined with responsible conduct, integrity, and mutual respect.',
+                'Drawing on hands-on experience in problem resolution, institutional coordination, and the advancement of women’s entrepreneurship, she is deeply committed to fostering an environment of growth built on love, trust, and mutual understanding, in order to build happy families and a truly harmonious society.'
               ]
             }
           ],
-      footer: isKh ? 'លោកស្រី ឌុច លីនដា | ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'Mrs. DUCH LINDA | PROFESSIONAL BIOGRAPHY'
+      footer: isKh ? 'លោកស្រី ឌុច លីនដា | ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'Ms. DUCH LINDA | PROFESSIONAL BIOGRAPHY'
     },
     {
       slug: 'board-legal-advisor',
