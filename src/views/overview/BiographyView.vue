@@ -847,7 +847,7 @@ onUnmounted(() => {
 .bio-document-sheet {
   background: #ffffff;
   border-radius: 8px;
-  padding: 44px 52px 48px;
+  padding: 40px 44px 48px;
   box-shadow: 0 4px 24px rgba(0, 45, 92, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
   border: 1px solid #e8ecf1;
   position: relative;
@@ -884,7 +884,7 @@ onUnmounted(() => {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 28px;
+  gap: 24px;
   margin-bottom: 18px;
 }
 
@@ -902,20 +902,21 @@ onUnmounted(() => {
 
 .person-name {
   font-family: var(--font-khmer-title, inherit);
-  font-size: clamp(1.75rem, 2.4vw, 2.2rem);
+  font-size: clamp(1.45rem, 1.9vw, 1.85rem);
   font-weight: 800;
   color: #123e35; /* Dark teal / pine tone matching the PDF header */
-  line-height: 1.75;
+  line-height: 1.5;
   margin: 0 0 8px 0;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.3px;
   text-align: left;
+  white-space: nowrap;
 }
 
 .person-roles {
-  font-size: 1.25rem;
+  font-size: clamp(0.95rem, 1.08vw, 1.08rem);
   font-weight: 600;
   color: #b5852a; /* Warm golden-brown matching the PDF role line */
-  line-height: 1.65;
+  line-height: 1.6;
   margin: 0;
   text-align: left;
 }
@@ -926,7 +927,7 @@ onUnmounted(() => {
 }
 
 .portrait-frame {
-  width: 270px;
+  width: 235px;
   aspect-ratio: 3 / 4;
   border-radius: 12px;
   overflow: hidden;
@@ -1191,8 +1192,12 @@ onUnmounted(() => {
   }
 
   .person-roles {
-    font-size: 1.15rem;
+    font-size: 1.08rem;
     text-align: left;
+  }
+
+  .person-name {
+    white-space: normal;
   }
 
   .doc-subheading {
