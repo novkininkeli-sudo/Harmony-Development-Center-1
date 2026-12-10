@@ -157,7 +157,7 @@
                             :class="['acc-nested-link', { active: $route.path === '/overview/biography' || $route.path === '/overview/biography/founder' }]"
                             @click="onNavClick"
                           >
-                            <span>{{ lang === 'km' ? 'ស្ថាបនិក និងក្រុមប្រឹក្សាភិបាល' : 'Founder & Chairman' }}</span>
+                            <span>{{ lang === 'km' ? 'ស្ថាបនិក និងប្រធានក្រុមប្រឹក្សាភិបាល' : 'Founder & Chairman' }}</span>
                           </router-link>
                           <router-link 
                             to="/overview/biography/co-founder-president" 
@@ -171,35 +171,35 @@
                             :class="['acc-nested-link', { active: $route.path === '/overview/biography/board-sg-spokesperson' }]"
                             @click="onNavClick"
                           >
-                            <span>{{ lang === 'km' ? 'ក្រុមប្រឹក្សាភិបាល អគ្គលេខាធិការ និងអ្នកនាំពាក្យ' : 'Board & Secretary General' }}</span>
+                            <span>{{ lang === 'km' ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងអគ្គលេខាធិការ' : 'Board & Secretary General' }}</span>
                           </router-link>
                           <router-link 
                             to="/overview/biography/board-legal-advisor" 
                             :class="['acc-nested-link', { active: $route.path === '/overview/biography/board-legal-advisor' }]"
                             @click="onNavClick"
                           >
-                            <span>{{ lang === 'km' ? 'ក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាច្បាប់' : 'Board & Legal Advisor' }}</span>
+                            <span>{{ lang === 'km' ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាច្បាប់' : 'Board & Legal Advisor' }}</span>
                           </router-link>
                           <router-link 
                             to="/overview/biography/board-ceo" 
                             :class="['acc-nested-link', { active: $route.path === '/overview/biography/board-ceo' }]"
                             @click="onNavClick"
                           >
-                            <span>{{ lang === 'km' ? 'ក្រុមប្រឹក្សាភិបាល និងអគ្គនាយិកាប្រតិបត្តិ' : 'Board & CEO' }}</span>
+                            <span>{{ lang === 'km' ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងនាយិកាប្រតិបត្តិ' : 'Board & CEO' }}</span>
                           </router-link>
                           <router-link 
                             to="/overview/biography/board-senior-business-advisor" 
                             :class="['acc-nested-link', { active: $route.path === '/overview/biography/board-senior-business-advisor' }]"
                             @click="onNavClick"
                           >
-                            <span>{{ lang === 'km' ? 'ក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាធុរកិច្ចជាន់ខ្ពស់' : 'Board & Senior Business Advisor' }}</span>
+                            <span>{{ lang === 'km' ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាធុរកិច្ចជាន់ខ្ពស់' : 'Board & Senior Business Advisor' }}</span>
                           </router-link>
                           <router-link 
                             to="/overview/biography/board-director-community-development" 
                             :class="['acc-nested-link', { active: $route.path === '/overview/biography/board-director-community-development' || $route.path === '/overview/biography/board-community-development' }]"
                             @click="onNavClick"
                           >
-                            <span>{{ lang === 'km' ? 'ក្រុមប្រឹក្សាភិបាល និងប្រធានផ្នែកអភិវឌ្ឍន៍សហគមន៍' : 'Board & Director of Community Development' }}</span>
+                            <span>{{ lang === 'km' ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងនាយិកាអភិវឌ្ឍន៍សហគមន៍' : 'Board & Director of Community Development' }}</span>
                           </router-link>
                         </div>
                       </transition>
