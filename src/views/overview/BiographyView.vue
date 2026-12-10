@@ -300,7 +300,7 @@ const memberProfiles = computed(() => {
         : 'Institutional Governance | General Secretariat | Strategic Communications & Spokesperson',
       image: member6Img,
       intro: isKh
-        ? 'លោកស្រី ឌុច លីនដា 担任សមាជិកក្រុមប្រឹក្សាភិបាល អគ្គលេខាធិការ និងជាអ្នកនាំពាក្យផ្លូវការនៃមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)។ លោកស្រីទទួលបន្ទុកសម្របសម្រួលកិច្ចការយុទ្ធសាស្ត្រ អភិបាលកិច្ច និងការទំនាក់ទំនងព័ត៌មានផ្លូវការរបស់ស្ថាប័នជូនសាធារណជន និងដៃគូជាតិ-អន្តរជាតិ។'
+        ? 'លោកស្រី ឌុច លីនដា ជាសមាជិកក្រុមប្រឹក្សាភិបាល អគ្គលេខាធិការ និងជាអ្នកនាំពាក្យផ្លូវការនៃមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)។ លោកស្រីទទួលបន្ទុកសម្របសម្រួលកិច្ចការយុទ្ធសាស្ត្រ អភិបាលកិច្ច និងការទំនាក់ទំនងព័ត៌មានផ្លូវការរបស់ស្ថាប័នជូនសាធារណជន និងដៃគូជាតិ-អន្តរជាតិ។'
         : 'Mrs. DUCH LINDA serves as Board Member, Secretary General, and official Spokesperson for the Harmony Development Center (HDC). She oversees institutional affairs, governance coordination, and public communications.',
       sections: [
         {
