@@ -179,7 +179,7 @@ const memberProfiles = computed(() => {
       slug: 'founder',
       aliases: ['founder-board-of-directors'],
       name: isKh ? 'លោក ពេជ្រ ចិត្រា' : 'Mr. PICH CHETRA',
-      position: isKh ? 'ស្ថាបនិក និងក្រុមប្រឹក្សាភិបាល' : 'Founder & Board of Directors',
+      position: isKh ? 'ស្ថាបនិក និងក្រុមប្រឹក្សាភិបាល' : 'Founder & Chairman',
       subtitle: isKh ? 'ស្ថាបនិក និងប្រធានក្រុមប្រឹក្សាភិបាល' : 'Founder & Chairman of the Board of Directors',
       title: isKh ? 'ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'Professional Biography',
       focusLabel: isKh ? 'វិស័យអាជីវកម្ម៖' : 'Business Focus:',

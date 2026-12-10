@@ -94,7 +94,7 @@
                         to="/overview/biography/founder" 
                         :class="['acc-nested-link', { active: $route.path === '/overview/biography' || $route.path === '/overview/biography/founder' }]"
                       >
-                        <span>{{ lang === 'km' ? 'ស្ថាបនិក និងក្រុមប្រឹក្សាភិបាល' : 'Founder & Board of Directors' }}</span>
+                        <span>{{ lang === 'km' ? 'ស្ថាបនិក និងក្រុមប្រឹក្សាភិបាល' : 'Founder & Chairman' }}</span>
                       </router-link>
                       <router-link 
                         to="/overview/biography/co-founder-president" 
