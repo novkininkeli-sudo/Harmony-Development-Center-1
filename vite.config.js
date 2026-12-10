@@ -177,6 +177,47 @@ function generateOgManifestPlugin() {
         }
       }
 
+      // Override /overview/structure with exact DOM display order from StructureView.vue
+      // memberImages = [7.webp, 1.webp, 6.webp, 2.webp, 3.webp, 4.webp, 5.webp]
+      const resolveAsset = (srcKey) => {
+        const entry = raw[srcKey]
+        return entry?.file ? '/' + String(entry.file).replace(/^\/+/, '') : ''
+      }
+      const structureOrderedImgs = [
+        'src/assets/members/7.webp',
+        'src/assets/members/1.webp',
+        'src/assets/members/6.webp',
+        'src/assets/members/2.webp',
+        'src/assets/members/3.webp',
+        'src/assets/members/4.webp',
+        'src/assets/members/5.webp'
+      ].map(resolveAsset).filter(Boolean)
+
+      if (structureOrderedImgs.length) {
+        routes['/overview/structure'] = {
+          title: routes['/overview/structure']?.title || 'Organizational Structure | HDC',
+          images: structureOrderedImgs
+        }
+      }
+
+      // Map individual /overview/biography/:slug routes to each leader's exact portrait
+      const biographyRouteMap = [
+        { paths: ['/overview/biography', '/overview/biography/founder'], title: 'PICH CHETRA — Founder & Chairman | HDC', asset: 'src/assets/man-president.jpg' },
+        { paths: ['/overview/biography/co-founder-president', '/overview/biography/president'], title: 'CHAN DAVY — Co-Founder & President | HDC', asset: 'src/assets/members/1.webp' },
+        { paths: ['/overview/biography/board-sg-spokesperson', '/overview/biography/spokesperson'], title: 'DUCH LINDA — Board & Secretary General | HDC', asset: 'src/assets/members/6.webp' },
+        { paths: ['/overview/biography/board-legal-advisor', '/overview/biography/legal-advisor'], title: 'Ms. SARY BOTHCHAKRYA — Board & Legal Advisor | HDC', asset: 'src/assets/members/2.webp' },
+        { paths: ['/overview/biography/board-ceo', '/overview/biography/ceo'], title: 'H.E. DY RATHA — Board & Chief Executive Officer | HDC', asset: 'src/assets/members/3.webp' },
+        { paths: ['/overview/biography/board-senior-business-advisor', '/overview/biography/senior-business-advisor'], title: 'SYNETH SOUM — Board & Senior Business Advisor | HDC', asset: 'src/assets/members/4.webp' },
+        { paths: ['/overview/biography/board-director-community-development', '/overview/biography/board-community-development'], title: 'Ms. PUTH MORKOTH — Board & Director of Community Development | HDC', asset: 'src/assets/members/5.webp' }
+      ]
+      for (const b of biographyRouteMap) {
+        const imgUrl = resolveAsset(b.asset)
+        if (!imgUrl) continue
+        for (const p of b.paths) {
+          routes[p] = { title: b.title, images: [imgUrl] }
+        }
+      }
+
       // Override Harmony Hall with public JPEG OG images (1200px JPEG for maximum Facebook compatibility)
       routes['/facilities/harmony-hall'] = {
         title: 'សាលសុខដុមរមនា (Harmony Hall) | KouPrenGPret HDC',
