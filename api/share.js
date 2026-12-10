@@ -216,7 +216,9 @@ export default function handler(req, res) {
     const manifestRoute = ogManifest.routes?.[cleanPathname];
     const routePhotos = Array.isArray(manifestRoute)
       ? manifestRoute
-      : (Array.isArray(manifestRoute?.images) ? manifestRoute.images : []);
+      : (rawLang === 'en' && Array.isArray(manifestRoute?.imagesEn) && manifestRoute.imagesEn.length
+        ? manifestRoute.imagesEn
+        : (Array.isArray(manifestRoute?.images) ? manifestRoute.images : []));
     const manifestTitle = !Array.isArray(manifestRoute) ? (manifestRoute?.title || '') : '';
 
     const customTitle = String(req.query?.title || '').trim();

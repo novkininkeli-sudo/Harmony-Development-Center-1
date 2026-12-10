@@ -768,15 +768,7 @@
     "/overview/core-values": {
       "title": "Core Values | HDC",
       "images": [
-        "/assets/banner-en-1-CcxDuJrD.webp",
-        "/assets/banner-en-2-BBLgCE5j.webp",
-        "/assets/banner-en-3-QzCmjFyC.webp",
-        "/assets/banner-en-4-C_gkFRD7.webp",
-        "/assets/banner-en-5-Dp6n__-w.webp",
-        "/assets/banner-en-6-DpBLW1UL.webp",
-        "/assets/banner-en-7-C7Yxgdq5.webp",
-        "/assets/banner-en-8-DIC5IH05.webp",
-        "/assets/banner-en-9-CbiG8IOx.webp",
+        "/assets/main-core-kh-DDcAzO7f.webp",
         "/assets/banner-kh-1-DUT2k2zA.webp",
         "/assets/banner-kh-2-D-MJkpbh.webp",
         "/assets/banner-kh-3-DmSAikz3.webp",
@@ -785,9 +777,19 @@
         "/assets/banner-kh-6-BLWkifq_.webp",
         "/assets/banner-kh-7-kfMS9szp.webp",
         "/assets/banner-kh-8-WZUKJfEy.webp",
-        "/assets/banner-kh-9-DQFHIiaw.webp",
+        "/assets/banner-kh-9-DQFHIiaw.webp"
+      ],
+      "imagesEn": [
         "/assets/main-core-en-5_GxExxj.webp",
-        "/assets/main-core-kh-DDcAzO7f.webp"
+        "/assets/banner-en-1-CcxDuJrD.webp",
+        "/assets/banner-en-2-BBLgCE5j.webp",
+        "/assets/banner-en-3-QzCmjFyC.webp",
+        "/assets/banner-en-4-C_gkFRD7.webp",
+        "/assets/banner-en-5-Dp6n__-w.webp",
+        "/assets/banner-en-6-DpBLW1UL.webp",
+        "/assets/banner-en-7-C7Yxgdq5.webp",
+        "/assets/banner-en-8-DIC5IH05.webp",
+        "/assets/banner-en-9-CbiG8IOx.webp"
       ]
     },
     "/core-values": {

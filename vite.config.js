@@ -250,6 +250,24 @@ function generateOgManifestPlugin() {
         }
       }
 
+      // Override /overview/core-values with exact DOM display order (Main diagram #1, then Banners #1..#9)
+      const coreValuesKmImgs = [
+        'src/assets/images/core-values/main-core-kh.webp',
+        ...Array.from({ length: 9 }, (_, i) => `src/assets/images/core-values/banner-kh-${i + 1}.webp`)
+      ].map(resolveAsset).filter(Boolean)
+      const coreValuesEnImgs = [
+        'src/assets/images/core-values/main-core-en.webp',
+        ...Array.from({ length: 9 }, (_, i) => `src/assets/images/core-values/banner-en-${i + 1}.webp`)
+      ].map(resolveAsset).filter(Boolean)
+
+      if (coreValuesKmImgs.length) {
+        routes['/overview/core-values'] = {
+          title: routes['/overview/core-values']?.title || 'Core Values | HDC',
+          images: coreValuesKmImgs,
+          imagesEn: coreValuesEnImgs
+        }
+      }
+
       // Override Harmony Hall with public JPEG OG images (1200px JPEG for maximum Facebook compatibility)
       routes['/facilities/harmony-hall'] = {
         title: 'សាលសុខដុមរមនា (Harmony Hall) | KouPrenGPret HDC',
