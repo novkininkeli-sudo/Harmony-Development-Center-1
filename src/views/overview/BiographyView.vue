@@ -549,11 +549,11 @@ const memberProfiles = computed(() => {
       name: isKh ? 'លោកស្រី ស៊ុំ សុីណែត' : 'SYNETH SOUM',
       position: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាជាន់ខ្ពស់ផ្នែកធុរកិច្ច' : 'Board & Senior Business Advisor',
       subtitle: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាជាន់ខ្ពស់ផ្នែកធុរកិច្ច' : 'Board & Senior Business Advisor',
-      title: isKh ? 'ប្រវត្តិរូបវិជ្ជាជីវៈ' : 'Professional Biography & Strategic Advisory',
+      title: isKh ? 'ប្រវត្តិរូបវិជ្ជាជីវៈ' : 'Professional Biography',
       focusLabel: isKh ? 'វិស័យជំនាញស្នូល៖' : 'Core Expertise & Focus:',
       focus: isKh 
         ? 'ទីប្រឹក្សាយុទ្ធសាស្ត្រ | អ្នកត្រួសត្រាយផ្លូវក្នុងវិស័យស្វែងរក និងជ្រើសរើសថ្នាក់ដឹកនាំជាន់ខ្ពស់ | អ្នកជំនាញយុទ្ធសាស្ត្រធនធានមនុស្ស និងការអភិវឌ្ឍ | អ្នកណែនាំ និងបណ្តុះបណ្តាលវិជ្ជាជីវៈ' 
-        : 'Strategic Advisor | Executive Search Pioneer | Human Capital & Growth Strategist | Leadership Mentor',
+        : 'Strategic Advisor | Executive Search Pioneer | Human Capital & Growth Strategist | Mentor',
       image: member4Img,
       intro: isKh
         ? 'លោកស្រី ស៊ុំ សុីណែត គឺជាស្រ្តីខ្មែរមួយរូបដែលមានកិត្តិនាមក្នុងវិស័យធុរកិច្ច ជាអ្នកត្រួសត្រាយផ្លូវក្នុងវិស័យធនធានមនុស្ស និងជាទីប្រឹក្សាយុទ្ធសាស្ត្រ ដែលមានបទពិសោធន៍ទូលំទូលាយ។ តាមរយៈអាជីពការងារ លោកស្រីបានចូលរួមចំណែកក្នុងការអភិវឌ្ឍ និងលើកកម្ពស់ទិដ្ឋភាពវិជ្ជាជីវៈសម័យទំនើបនៅកម្ពុជា។ ស្នាដៃការងាររបស់លោកស្រីផ្តោតសំខាន់លើការយល់ដឹង និងការអភិវឌ្ឍសក្តានុពលរបស់មនុស្ស។'
@@ -579,31 +579,13 @@ const memberProfiles = computed(() => {
           ]
         : [
             {
-              title: 'Professional Foundations & Leadership of Great Alliances',
+              title: '',
               paragraphs: [
-                'She built her professional foundation with respected global brands and firms, including Bates Asia, Century 21 (United States), and PwC Cambodia. Equipping herself with international corporate standards and people & culture practices, Syneth founded Great Alliances and led it as CEO for over 15 years.',
-                'At a time when the recruitment landscape was dominated by niche international agencies, she established herself as a formidable local female CEO who proved a homegrown boutique firm could compete—and win—at the highest global standards.'
-              ]
-            },
-            {
-              title: 'A Fulfilling New Chapter & Impactful Advisory Engagement',
-              paragraphs: [
-                'Having successfully stepped back from her high-powered CEO role into a well-deserved retirement, Syneth now approaches advisory work as a deeply fulfilling "fun hustle." In this vibrant next chapter, she focuses her time, wisdom, and energy on impactful initiatives that nurture individuals, strengthen families, and build thriving communities.'
-              ]
-            },
-            {
-              title: 'Senior Business Advisory Role at HDC & Strategic Partnerships',
-              paragraphs: [
-                'Her passion for human potential led her to join Harmony Development Center (HDC) as a Senior Business Advisor. At HDC, Syneth leverages her decades of experience guiding careers and leadership journeys to support the center’s core mission: fostering personal well-being, couples\' relationships, career clarity, and total family harmony.',
-                'Having mentored generations of professionals and balanced high-stakes leadership with personal life, she brings a uniquely empathetic and grounded perspective to life-stage coaching, personal growth, and family dynamics.',
-                'Alongside her work with HDC, she continues to share her executive wisdom as an Advisor to the digital transformation firm BizDimension and professional services firm DFC, helping shape sustainable strategy and leadership growth.'
-              ]
-            },
-            {
-              title: 'Core Philosophy & Guiding Belief',
-              paragraphs: [
-                'Throughout her legacy, Syneth’s core philosophy remains clear: true success begins with the well-being of the individual and the strength of the family.',
-                'Whether helping a leader navigate their career path, supporting couples and families in building harmonious lives, or advising organizations on people strategy, her guiding belief is that when people thrive in both their personal and professional lives, entire communities flourish.'
+                'She built her professional foundation with respected global brands and firms, including Bates Asia, Century 21 (United States), and PwC Cambodia. Equipping herself with international corporate standards and people & culture practices, Syneth founded Great Alliances and led it as CEO for over 15 years. At a time when the recruitment landscape was dominated by niche international agencies, she established herself as a formidable local female CEO who proved a homegrown boutique firm could compete—and win—at the highest global standards.',
+                'Having successfully stepped back from her high-powered CEO role into a well-deserved retirement, Syneth now approaches advisory work as a deeply fulfilling "fun hustle." In this vibrant next chapter, she focuses her time, wisdom, and energy on impactful initiatives that nurture individuals, strengthen families, and build thriving communities.',
+                'Her passion for human potential led her to join Harmony Development Center (HDC) as a Board and Senior Business Advisor. At HDC, Syneth leverages her decades of experience guiding careers and leadership journeys to support the center’s core mission: fostering personal well-being, couples\' relationships, career clarity, and total family harmony. Having mentored generations of professionals and balanced high-stakes leadership with personal life, she brings a uniquely empathetic and grounded perspective to life-stage coaching, personal growth, and family dynamics.',
+                'Alongside her work with HDC, she continues to share her executive wisdom as an Advisor to the digital transformation firm BizDimension and professional services firm DFC, helping shape sustainable strategy and leadership growth.',
+                'Throughout her legacy, Syneth’s core philosophy remains clear: true success begins with the well-being of the individual and the strength of the family. Whether helping a leader navigate their career path, supporting couples and families in building harmonious lives, or advising organizations on people strategy, her guiding belief is that when people thrive in both their personal and professional lives, entire communities flourish.'
               ]
             }
           ],
