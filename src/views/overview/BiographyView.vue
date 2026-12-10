@@ -460,7 +460,7 @@ const memberProfiles = computed(() => {
       aliases: ['ceo'],
       name: isKh ? 'លោកជំទាវ ឌី រដ្ឋា' : 'H.E. DY RATHA',
       position: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងនាយិកាប្រតិបត្តិ' : 'Board & CEO',
-      subtitle: isKh ? 'អគ្គនាយិកាប្រតិបត្តិ និងក្រុមប្រឹក្សាភិបាល' : 'Chief Executive Officer & Board Member',
+      subtitle: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងនាយិកាប្រតិបត្តិ' : 'Chief Executive Officer & Board Member',
       title: isKh ? 'ជីវប្រវត្តិវិជ្ជាជីវៈ និងការដឹកនាំប្រតិបត្តិការ' : 'Executive Leadership Profile',
       focusLabel: isKh ? 'វិស័យអាទិភាព៖' : 'Executive Focus:',
       focus: isKh 
@@ -548,7 +548,7 @@ const memberProfiles = computed(() => {
       aliases: ['senior-business-advisor'],
       name: isKh ? 'លោកស្រី ស៊ុំ សុីណែត' : 'Mrs. SYNETH SOUM',
       position: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាធុរកិច្ចជាន់ខ្ពស់' : 'Board & Senior Business Advisor',
-      subtitle: isKh ? 'ទីប្រឹក្សាជាន់ខ្ពស់ផ្នែកធុរកិច្ច' : 'Senior Business Advisor',
+      subtitle: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាជាន់ខ្ពស់ផ្នែកធុរកិច្ច' : 'Senior Business Advisor',
       title: isKh ? 'ជីវប្រវត្តិវិជ្ជាជីវៈ និងការប្រឹក្សាយុទ្ធសាស្ត្រ' : 'Professional Biography & Strategic Advisory',
       focusLabel: isKh ? 'វិស័យជំនាញស្នូល៖' : 'Core Expertise & Focus:',
       focus: isKh 
@@ -611,7 +611,7 @@ const memberProfiles = computed(() => {
       aliases: ['board-community-development'],
       name: isKh ? 'លោកស្រី ពុធ មរកត' : 'Mrs. PUTH MORKOTH',
       position: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងនាយិកាអភិវឌ្ឍន៍សហគមន៍' : 'Board & Director of Community Development',
-      subtitle: isKh ? 'នាយិកាផ្នែកអភិវឌ្ឍន៍សហគមន៍' : 'Director of Community Development',
+      subtitle: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងនាយិកាអភិវឌ្ឍន៍សហគមន៍' : 'Director of Community Development',
       title: isKh ? 'ជីវប្រវត្តិសង្ខេប និងការងារអភិវឌ្ឍន៍សហគមន៍' : 'Executive Biography & Community Leadership',
       focusLabel: isKh ? 'វិស័យអាទិភាព៖' : 'Focus Areas:',
       focus: isKh 
