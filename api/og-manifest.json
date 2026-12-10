@@ -684,7 +684,7 @@
     "/overview": {
       "title": "Overview | HDC",
       "images": [
-        "/assets/1-ChF2l6RT.webp"
+        "/images/og/leaders/member-1.jpg"
       ]
     },
     "/overview/at-a-glance": {
@@ -750,7 +750,7 @@
     "/overview/president": {
       "title": "President's Message | HDC",
       "images": [
-        "/assets/1-ChF2l6RT.webp"
+        "/images/og/leaders/member-1.jpg"
       ]
     },
     "/overview/purpose": {
@@ -824,13 +824,13 @@
     "/overview/structure": {
       "title": "Organizational Structure | HDC",
       "images": [
-        "/assets/7-B0ZfauT8.webp",
-        "/assets/1-ChF2l6RT.webp",
-        "/assets/6-DqhYBCvr.webp",
-        "/assets/2-CsyAEW4C.webp",
-        "/assets/3-WSJ9Z48q.webp",
-        "/assets/4-P831IvbA.webp",
-        "/assets/5-CPONit8e.webp"
+        "/images/og/leaders/member-7.jpg",
+        "/images/og/leaders/member-1.jpg",
+        "/images/og/leaders/member-6.jpg",
+        "/images/og/leaders/member-2.jpg",
+        "/images/og/leaders/member-3.jpg",
+        "/images/og/leaders/member-4.jpg",
+        "/images/og/leaders/member-5.jpg"
       ]
     },
     "/overview/why-hdc": {
@@ -6202,85 +6202,85 @@
     "/overview/biography": {
       "title": "PICH CHETRA — Founder & Chairman | HDC",
       "images": [
-        "/assets/man-president-DY7XWmEc.jpg"
+        "/images/og/leaders/founder.jpg"
       ]
     },
     "/overview/biography/founder": {
       "title": "PICH CHETRA — Founder & Chairman | HDC",
       "images": [
-        "/assets/man-president-DY7XWmEc.jpg"
+        "/images/og/leaders/founder.jpg"
       ]
     },
     "/overview/biography/co-founder-president": {
       "title": "CHAN DAVY — Co-Founder & President | HDC",
       "images": [
-        "/assets/1-ChF2l6RT.webp"
+        "/images/og/leaders/member-1.jpg"
       ]
     },
     "/overview/biography/president": {
       "title": "CHAN DAVY — Co-Founder & President | HDC",
       "images": [
-        "/assets/1-ChF2l6RT.webp"
+        "/images/og/leaders/member-1.jpg"
       ]
     },
     "/overview/biography/board-sg-spokesperson": {
       "title": "DUCH LINDA — Board & Secretary General | HDC",
       "images": [
-        "/assets/6-DqhYBCvr.webp"
+        "/images/og/leaders/member-6.jpg"
       ]
     },
     "/overview/biography/spokesperson": {
       "title": "DUCH LINDA — Board & Secretary General | HDC",
       "images": [
-        "/assets/6-DqhYBCvr.webp"
+        "/images/og/leaders/member-6.jpg"
       ]
     },
     "/overview/biography/board-legal-advisor": {
       "title": "Ms. SARY BOTHCHAKRYA — Board & Legal Advisor | HDC",
       "images": [
-        "/assets/2-CsyAEW4C.webp"
+        "/images/og/leaders/member-2.jpg"
       ]
     },
     "/overview/biography/legal-advisor": {
       "title": "Ms. SARY BOTHCHAKRYA — Board & Legal Advisor | HDC",
       "images": [
-        "/assets/2-CsyAEW4C.webp"
+        "/images/og/leaders/member-2.jpg"
       ]
     },
     "/overview/biography/board-ceo": {
       "title": "H.E. DY RATHA — Board & Chief Executive Officer | HDC",
       "images": [
-        "/assets/3-WSJ9Z48q.webp"
+        "/images/og/leaders/member-3.jpg"
       ]
     },
     "/overview/biography/ceo": {
       "title": "H.E. DY RATHA — Board & Chief Executive Officer | HDC",
       "images": [
-        "/assets/3-WSJ9Z48q.webp"
+        "/images/og/leaders/member-3.jpg"
       ]
     },
     "/overview/biography/board-senior-business-advisor": {
       "title": "SYNETH SOUM — Board & Senior Business Advisor | HDC",
       "images": [
-        "/assets/4-P831IvbA.webp"
+        "/images/og/leaders/member-4.jpg"
       ]
     },
     "/overview/biography/senior-business-advisor": {
       "title": "SYNETH SOUM — Board & Senior Business Advisor | HDC",
       "images": [
-        "/assets/4-P831IvbA.webp"
+        "/images/og/leaders/member-4.jpg"
       ]
     },
     "/overview/biography/board-director-community-development": {
       "title": "Ms. PUTH MORKOTH — Board & Director of Community Development | HDC",
       "images": [
-        "/assets/5-CPONit8e.webp"
+        "/images/og/leaders/member-5.jpg"
       ]
     },
     "/overview/biography/board-community-development": {
       "title": "Ms. PUTH MORKOTH — Board & Director of Community Development | HDC",
       "images": [
-        "/assets/5-CPONit8e.webp"
+        "/images/og/leaders/member-5.jpg"
       ]
     }
   }

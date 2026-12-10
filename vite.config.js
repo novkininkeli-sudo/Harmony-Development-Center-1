@@ -209,44 +209,47 @@ function generateOgManifestPlugin() {
         }
       }
 
-      // Override /overview/structure with exact DOM display order from StructureView.vue
-      // memberImages = [7.webp, 1.webp, 6.webp, 2.webp, 3.webp, 4.webp, 5.webp]
+      // Override /overview/structure with exact DOM display order using 1200x630 landscape OG cards (so faces are never cropped on Facebook)
       const resolveAsset = (srcKey) => {
         const entry = raw[srcKey]
         return entry?.file ? '/' + String(entry.file).replace(/^\/+/, '') : ''
       }
-      const structureOrderedImgs = [
-        'src/assets/members/7.webp',
-        'src/assets/members/1.webp',
-        'src/assets/members/6.webp',
-        'src/assets/members/2.webp',
-        'src/assets/members/3.webp',
-        'src/assets/members/4.webp',
-        'src/assets/members/5.webp'
-      ].map(resolveAsset).filter(Boolean)
-
-      if (structureOrderedImgs.length) {
-        routes['/overview/structure'] = {
-          title: routes['/overview/structure']?.title || 'Organizational Structure | HDC',
-          images: structureOrderedImgs
-        }
+      routes['/overview/structure'] = {
+        title: routes['/overview/structure']?.title || 'Organizational Structure | HDC',
+        images: [
+          '/images/og/leaders/member-7.jpg',
+          '/images/og/leaders/member-1.jpg',
+          '/images/og/leaders/member-6.jpg',
+          '/images/og/leaders/member-2.jpg',
+          '/images/og/leaders/member-3.jpg',
+          '/images/og/leaders/member-4.jpg',
+          '/images/og/leaders/member-5.jpg'
+        ]
       }
 
-      // Map individual /overview/biography/:slug routes to each leader's exact portrait
+      // Override /overview/president & /overview with 1200x630 landscape OG card for President
+      routes['/overview/president'] = {
+        title: routes['/overview/president']?.title || "President's Message | HDC",
+        images: ['/images/og/leaders/member-1.jpg']
+      }
+      routes['/overview'] = {
+        title: routes['/overview']?.title || 'Overview | HDC',
+        images: ['/images/og/leaders/member-1.jpg']
+      }
+
+      // Map individual /overview/biography/:slug routes to each leader's 1200x630 landscape OG portrait card
       const biographyRouteMap = [
-        { paths: ['/overview/biography', '/overview/biography/founder'], title: 'PICH CHETRA — Founder & Chairman | HDC', asset: 'src/assets/man-president.jpg' },
-        { paths: ['/overview/biography/co-founder-president', '/overview/biography/president'], title: 'CHAN DAVY — Co-Founder & President | HDC', asset: 'src/assets/members/1.webp' },
-        { paths: ['/overview/biography/board-sg-spokesperson', '/overview/biography/spokesperson'], title: 'DUCH LINDA — Board & Secretary General | HDC', asset: 'src/assets/members/6.webp' },
-        { paths: ['/overview/biography/board-legal-advisor', '/overview/biography/legal-advisor'], title: 'Ms. SARY BOTHCHAKRYA — Board & Legal Advisor | HDC', asset: 'src/assets/members/2.webp' },
-        { paths: ['/overview/biography/board-ceo', '/overview/biography/ceo'], title: 'H.E. DY RATHA — Board & Chief Executive Officer | HDC', asset: 'src/assets/members/3.webp' },
-        { paths: ['/overview/biography/board-senior-business-advisor', '/overview/biography/senior-business-advisor'], title: 'SYNETH SOUM — Board & Senior Business Advisor | HDC', asset: 'src/assets/members/4.webp' },
-        { paths: ['/overview/biography/board-director-community-development', '/overview/biography/board-community-development'], title: 'Ms. PUTH MORKOTH — Board & Director of Community Development | HDC', asset: 'src/assets/members/5.webp' }
+        { paths: ['/overview/biography', '/overview/biography/founder'], title: 'PICH CHETRA — Founder & Chairman | HDC', img: '/images/og/leaders/founder.jpg' },
+        { paths: ['/overview/biography/co-founder-president', '/overview/biography/president'], title: 'CHAN DAVY — Co-Founder & President | HDC', img: '/images/og/leaders/member-1.jpg' },
+        { paths: ['/overview/biography/board-sg-spokesperson', '/overview/biography/spokesperson'], title: 'DUCH LINDA — Board & Secretary General | HDC', img: '/images/og/leaders/member-6.jpg' },
+        { paths: ['/overview/biography/board-legal-advisor', '/overview/biography/legal-advisor'], title: 'Ms. SARY BOTHCHAKRYA — Board & Legal Advisor | HDC', img: '/images/og/leaders/member-2.jpg' },
+        { paths: ['/overview/biography/board-ceo', '/overview/biography/ceo'], title: 'H.E. DY RATHA — Board & Chief Executive Officer | HDC', img: '/images/og/leaders/member-3.jpg' },
+        { paths: ['/overview/biography/board-senior-business-advisor', '/overview/biography/senior-business-advisor'], title: 'SYNETH SOUM — Board & Senior Business Advisor | HDC', img: '/images/og/leaders/member-4.jpg' },
+        { paths: ['/overview/biography/board-director-community-development', '/overview/biography/board-community-development'], title: 'Ms. PUTH MORKOTH — Board & Director of Community Development | HDC', img: '/images/og/leaders/member-5.jpg' }
       ]
       for (const b of biographyRouteMap) {
-        const imgUrl = resolveAsset(b.asset)
-        if (!imgUrl) continue
         for (const p of b.paths) {
-          routes[p] = { title: b.title, images: [imgUrl] }
+          routes[p] = { title: b.title, images: [b.img] }
         }
       }
 
