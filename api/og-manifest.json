@@ -683,7 +683,9 @@
   "routes": {
     "/overview": {
       "title": "Overview | HDC",
-      "images": []
+      "images": [
+        "/assets/1-ChF2l6RT.webp"
+      ]
     },
     "/overview/at-a-glance": {
       "title": "KouPrenGPret at a Glance | HDC",
@@ -746,8 +748,10 @@
       ]
     },
     "/overview/president": {
-      "title": "President",
-      "images": []
+      "title": "President's Message | HDC",
+      "images": [
+        "/assets/1-ChF2l6RT.webp"
+      ]
     },
     "/overview/purpose": {
       "title": "Purpose | HDC",
@@ -1001,6 +1005,7 @@
     "/facilities/koh-slaket": {
       "title": "Koh Slaket Studios | HDC",
       "images": [
+        "/assets/01-D55Byp60.webp",
         "/assets/capture_1772950001974-sfm8zn9n.webp",
         "/assets/capture_1772950058522-B0QRfg6e.webp",
         "/assets/DJI_0096-Cu33T2y3.webp",
@@ -1011,13 +1016,15 @@
       "title": "Wellness Center | HDC",
       "images": [
         "/assets/gym-BQltt5Iu.webp",
-        "/assets/massage-CrXRwzu1.webp"
+        "/assets/massage-CrXRwzu1.webp",
+        "/assets/select Swimming pool1-C7cOGwUA.webp"
       ]
     },
     "/facilities/wellness/swimming-pool": {
       "title": "Swimming Pool & Gym | HDC",
       "images": [
         "/assets/IMG_1413-NQWfgn-_.webp",
+        "/assets/select Swimming pool1-C7cOGwUA.webp",
         "/assets/select2-DlO_8vZ1.webp",
         "/assets/vlcsnap-2024-11-02-10h10m01s758-D9IZJxwz.webp"
       ]
@@ -1026,6 +1033,7 @@
       "title": "Swimming Pool & Gym | HDC",
       "images": [
         "/assets/IMG_1413-NQWfgn-_.webp",
+        "/assets/select Swimming pool1-C7cOGwUA.webp",
         "/assets/select2-DlO_8vZ1.webp",
         "/assets/vlcsnap-2024-11-02-10h10m01s758-D9IZJxwz.webp"
       ]
@@ -1034,6 +1042,7 @@
       "title": "Swimming Pool & Gym | HDC",
       "images": [
         "/assets/IMG_1413-NQWfgn-_.webp",
+        "/assets/select Swimming pool1-C7cOGwUA.webp",
         "/assets/select2-DlO_8vZ1.webp",
         "/assets/vlcsnap-2024-11-02-10h10m01s758-D9IZJxwz.webp"
       ]
@@ -1198,6 +1207,8 @@
         "/assets/menu-page-45-C3tlJiqX.webp",
         "/assets/menu-page-46-D7lg8a-V.webp",
         "/assets/menu-page-47-BX51yImW.webp",
+        "/assets/Select-Brg3m7Dq.webp",
+        "/assets/select1-DaMvTTtT.webp",
         "/assets/select4-CiyoAVew.webp",
         "/assets/slide-1-Ya3zJemY.webp",
         "/assets/slide-2-C7bhyZcK.webp",
@@ -1325,6 +1336,8 @@
         "/assets/menu-page-45-C3tlJiqX.webp",
         "/assets/menu-page-46-D7lg8a-V.webp",
         "/assets/menu-page-47-BX51yImW.webp",
+        "/assets/Select-Brg3m7Dq.webp",
+        "/assets/select1-DaMvTTtT.webp",
         "/assets/select4-CiyoAVew.webp",
         "/assets/slide-1-Ya3zJemY.webp",
         "/assets/slide-2-C7bhyZcK.webp",
@@ -1452,6 +1465,8 @@
         "/assets/menu-page-45-C3tlJiqX.webp",
         "/assets/menu-page-46-D7lg8a-V.webp",
         "/assets/menu-page-47-BX51yImW.webp",
+        "/assets/Select-Brg3m7Dq.webp",
+        "/assets/select1-DaMvTTtT.webp",
         "/assets/select4-CiyoAVew.webp",
         "/assets/slide-1-Ya3zJemY.webp",
         "/assets/slide-2-C7bhyZcK.webp",
@@ -1720,6 +1735,7 @@
       "title": "Komping Pouy Ler Restaurant | HDC",
       "images": [
         "/assets/45-CUUSYO0p.webp",
+        "/assets/DJI_0538-NSYMBTcd.webp",
         "/assets/menu-page-01-BbzAPDnr.webp",
         "/assets/menu-page-01-CCr66L2L.webp",
         "/assets/menu-page-01-CREBqQF9.webp",
@@ -1986,6 +2002,8 @@
     "/facilities/restaurant-cafe/cc-mart": {
       "title": "C&C Mart | HDC",
       "images": [
+        "/assets/Select-Brg3m7Dq.webp",
+        "/assets/select1-DaMvTTtT.webp",
         "/assets/slide-1-BH3fCbhk.webp",
         "/assets/slide-2-Bo64-UW9.webp"
       ]
@@ -2061,6 +2079,7 @@
       "title": "Meeting Hall | HDC",
       "images": [
         "/assets/217-BcB8CK0R.webp",
+        "/assets/IMG_1277-C8KZXSrI.webp",
         "/assets/IMG_4716-2uYXeoOy.webp",
         "/assets/photo_2022-03-03_18-21-10-BTH8IgVO.webp"
       ]
@@ -2083,6 +2102,7 @@
       "title": "Recording Studios | HDC",
       "images": [
         "/assets/20210915_191558(0)-D5ThpuN6.webp",
+        "/assets/studio1-DuS4LGP3.webp",
         "/assets/studio2-mYPc-gHZ.webp",
         "/assets/studio5-JAT9PXJq.webp",
         "/assets/studio9-B8IsMEIn.webp"
@@ -2092,6 +2112,7 @@
       "title": "Recording Studios | HDC",
       "images": [
         "/assets/20210915_191558(0)-D5ThpuN6.webp",
+        "/assets/studio1-DuS4LGP3.webp",
         "/assets/studio2-mYPc-gHZ.webp",
         "/assets/studio5-JAT9PXJq.webp",
         "/assets/studio9-B8IsMEIn.webp"
@@ -2101,6 +2122,7 @@
       "title": "Recording Studios | HDC",
       "images": [
         "/assets/20210915_191558(0)-D5ThpuN6.webp",
+        "/assets/studio1-DuS4LGP3.webp",
         "/assets/studio2-mYPc-gHZ.webp",
         "/assets/studio5-JAT9PXJq.webp",
         "/assets/studio9-B8IsMEIn.webp"
@@ -2175,6 +2197,7 @@
         "/assets/53 (2)-B0AsdOcU.webp",
         "/assets/78 (2)-CoVvKKDf.webp",
         "/assets/79 (2)-BESS6_0J.webp",
+        "/assets/82-DAIMUrLY.webp",
         "/assets/85 (2)-DKygzlx_.webp",
         "/assets/88 (2)-Be6VjSnF.webp",
         "/assets/97 (2)-ChRcQfJL.webp",
@@ -2250,6 +2273,7 @@
         "/assets/53 (2)-B0AsdOcU.webp",
         "/assets/78 (2)-CoVvKKDf.webp",
         "/assets/79 (2)-BESS6_0J.webp",
+        "/assets/82-DAIMUrLY.webp",
         "/assets/85 (2)-DKygzlx_.webp",
         "/assets/88 (2)-Be6VjSnF.webp",
         "/assets/97 (2)-ChRcQfJL.webp",
@@ -2325,6 +2349,7 @@
         "/assets/53 (2)-B0AsdOcU.webp",
         "/assets/78 (2)-CoVvKKDf.webp",
         "/assets/79 (2)-BESS6_0J.webp",
+        "/assets/82-DAIMUrLY.webp",
         "/assets/85 (2)-DKygzlx_.webp",
         "/assets/88 (2)-Be6VjSnF.webp",
         "/assets/97 (2)-ChRcQfJL.webp",
@@ -2400,6 +2425,7 @@
         "/assets/53 (2)-B0AsdOcU.webp",
         "/assets/78 (2)-CoVvKKDf.webp",
         "/assets/79 (2)-BESS6_0J.webp",
+        "/assets/82-DAIMUrLY.webp",
         "/assets/85 (2)-DKygzlx_.webp",
         "/assets/88 (2)-Be6VjSnF.webp",
         "/assets/97 (2)-ChRcQfJL.webp",
@@ -2823,7 +2849,8 @@
         "/assets/quote-28-1-DWm-vDob.webp",
         "/assets/quote-29-1-CZSMDyWr.webp",
         "/assets/quote-30-1-dsQAp9wG.webp",
-        "/assets/quote-31-1-DmAlw7iX.webp"
+        "/assets/quote-31-1-DmAlw7iX.webp",
+        "/images/sponsor/P01@4x.png"
       ]
     },
     "/kou-prengpret/activities": {

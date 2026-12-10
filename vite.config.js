@@ -98,14 +98,14 @@ function generateOgManifestPlugin() {
       if (fs.existsSync(routerPath)) {
         const routerSrc = fs.readFileSync(routerPath, 'utf8')
 
-        // Extract routeTitles map: Key: 'Title'
+        // Extract routeTitles map: Key: 'Title' or Key: "Title with 'apostrophe'"
         const routeTitles = {}
         const titleBlockMatch = routerSrc.match(/const\s+routeTitles\s*=\s*\{([\s\S]*?)\};/)
         if (titleBlockMatch) {
-          const titleRe = /^\s*([A-Za-z0-9_]+)\s*:\s*['"]([^'"]+)['"]/gm
+          const titleRe = /^\s*([A-Za-z0-9_]+)\s*:\s*(?:"([^"]+)"|'([^']+)')/gm
           let tm
           while ((tm = titleRe.exec(titleBlockMatch[1])) !== null) {
-            routeTitles[tm[1]] = tm[2]
+            routeTitles[tm[1]] = tm[2] || tm[3] || ''
           }
         }
 
@@ -163,6 +163,38 @@ function generateOgManifestPlugin() {
           // Resolve '../views/...' -> 'src/views/...'
           const manifestKey = path.posix.normalize(path.posix.join('src/router', relImport))
           const rawImgs = collectAssetsForChunk(manifestKey)
+
+          // Also scan the Vue SFC directly for imported images (catches assets hoisted into shared chunks like LeftSidebar)
+          // and public /images/... references
+          const sfcAbsPath = path.resolve(manifestKey)
+          if (fs.existsSync(sfcAbsPath)) {
+            const sfcSrc = fs.readFileSync(sfcAbsPath, 'utf8')
+            const sfcDirPosix = path.posix.dirname(manifestKey)
+
+            const impImgRe = /import\s+\w+\s+from\s+['"]([^'"]+\.(?:webp|jpe?g|png))['"]/gi
+            let im
+            while ((im = impImgRe.exec(sfcSrc)) !== null) {
+              const relImg = im[1]
+              if (IGNORED_IMG_RE.test(relImg)) continue
+              const assetKey = relImg.startsWith('@/')
+                ? 'src/' + relImg.slice(2)
+                : path.posix.normalize(path.posix.join(sfcDirPosix, relImg))
+              const entry = raw[assetKey]
+              if (entry?.file) {
+                rawImgs.push('/' + String(entry.file).replace(/^\/+/, ''))
+              }
+            }
+
+            const pubImgRe = /['"](\/images\/[^'"]+\.(?:webp|jpe?g|png))['"]/gi
+            let pm
+            while ((pm = pubImgRe.exec(sfcSrc)) !== null) {
+              const pubPath = pm[1]
+              if (!IGNORED_IMG_RE.test(pubPath) && fs.existsSync(path.resolve('public', pubPath.replace(/^\/+/, '')))) {
+                rawImgs.push(pubPath)
+              }
+            }
+          }
+
           // Deduplicate and sort naturally (e.g. slide-1 before slide-2)
           const uniqueImgs = Array.from(new Set(rawImgs)).sort((a, b) =>
             a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' })
