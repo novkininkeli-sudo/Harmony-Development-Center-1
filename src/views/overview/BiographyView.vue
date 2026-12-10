@@ -175,7 +175,7 @@ const memberProfiles = computed(() => {
     {
       slug: 'founder',
       aliases: ['founder-board-of-directors'],
-      name: isKh ? 'លោក ពេជ្រ ចិត្រា' : 'Mr. PICH CHETRA',
+      name: isKh ? 'លោក ពេជ្រ ចិត្រា' : 'PICH CHETRA',
       position: isKh ? 'ស្ថាបនិក និងប្រធានក្រុមប្រឹក្សាភិបាល' : 'Founder & Chairman',
       subtitle: isKh ? 'ស្ថាបនិក និងប្រធានក្រុមប្រឹក្សាភិបាល' : 'Founder & Chairman of the Board of Directors',
       title: isKh ? 'ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'Professional Biography',
@@ -194,7 +194,7 @@ const memberProfiles = computed(() => {
     {
       slug: 'co-founder-president',
       aliases: ['president', 'chan-davy'],
-      name: isKh ? 'លោកស្រី ចន្ទ័ ដាវី' : 'Ms. CHAN DAVY',
+      name: isKh ? 'លោកស្រី ចន្ទ័ ដាវី' : 'CHAN DAVY',
       position: isKh ? 'សហស្ថាបនិក និងអគ្គនាយិកា' : 'Co-Founder & President',
       subtitle: isKh 
         ? 'សហស្ថាបនិក និងអគ្គនាយិកា' 
@@ -287,7 +287,7 @@ const memberProfiles = computed(() => {
     {
       slug: 'board-sg-spokesperson',
       aliases: ['spokesperson'],
-      name: isKh ? 'លោកស្រី ឌុច លីនដា' : 'Ms. DUCH LINDA',
+      name: isKh ? 'លោកស្រី ឌុច លីនដា' : 'DUCH LINDA',
       position: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងអគ្គលេខាធិការ' : 'Board & Secretary General',
       subtitle: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងអគ្គលេខាធិការ' : 'Board & Secretary General',
       title: isKh ? 'ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'Professional Biography',
@@ -401,7 +401,7 @@ const memberProfiles = computed(() => {
     {
       slug: 'board-legal-advisor',
       aliases: ['legal-advisor'],
-      name: isKh ? 'លោកស្រី សារី បុត្រចរិយា' : 'Ms. SARY BOTHCHAKRYA',
+      name: isKh ? 'លោកស្រី សារី បុត្រចរិយា' : 'SARY BOTHCHAKRYA',
       position: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាច្បាប់' : 'Board & Legal Advisor',
       subtitle: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាច្បាប់' : 'Board Member & Legal Advisor',
       title: isKh ? 'ជីវប្រវត្តិវិជ្ជាជីវៈ និងបទពិសោធន៍ផ្នែកច្បាប់' : 'Professional Legal Biography & Background',
@@ -546,7 +546,7 @@ const memberProfiles = computed(() => {
     {
       slug: 'board-senior-business-advisor',
       aliases: ['senior-business-advisor'],
-      name: isKh ? 'លោកស្រី ស៊ុំ សុីណែត' : 'Mrs. SYNETH SOUM',
+      name: isKh ? 'លោកស្រី ស៊ុំ សុីណែត' : 'SYNETH SOUM',
       position: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាធុរកិច្ចជាន់ខ្ពស់' : 'Board & Senior Business Advisor',
       subtitle: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាជាន់ខ្ពស់ផ្នែកធុរកិច្ច' : 'Board & Senior Business Advisor',
       title: isKh ? 'ជីវប្រវត្តិវិជ្ជាជីវៈ និងការប្រឹក្សាយុទ្ធសាស្ត្រ' : 'Professional Biography & Strategic Advisory',
@@ -609,7 +609,7 @@ const memberProfiles = computed(() => {
     {
       slug: 'board-director-community-development',
       aliases: ['board-community-development'],
-      name: isKh ? 'លោកស្រី ពុធ មរកត' : 'Ms. PUTH MORKOTH',
+      name: isKh ? 'លោកស្រី ពុធ មរកត' : 'PUTH MORKOTH',
       position: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងនាយិកាអភិវឌ្ឍន៍សហគមន៍' : 'Board & Director of Community Development',
       subtitle: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងនាយិកាអភិវឌ្ឍន៍សហគមន៍' : 'Board & Director of Community Development',
       title: isKh ? 'ជីវប្រវត្តិសង្ខេប និងការងារអភិវឌ្ឍន៍សហគមន៍' : 'Executive Biography & Community Leadership',
