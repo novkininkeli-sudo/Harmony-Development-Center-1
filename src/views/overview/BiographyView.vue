@@ -401,7 +401,7 @@ const memberProfiles = computed(() => {
     {
       slug: 'board-legal-advisor',
       aliases: ['legal-advisor'],
-      name: isKh ? 'លោកស្រី សារី បុត្រចរិយា' : 'SARY BOTHCHAKRYA',
+      name: isKh ? 'លោកស្រី សារី បុត្រចរិយា' : 'Ms. SARY BOTHCHAKRYA',
       position: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាច្បាប់' : 'Board & Legal Advisor',
       subtitle: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាច្បាប់' : 'Board Member & Legal Advisor',
       title: isKh ? 'ជីវប្រវត្តិវិជ្ជាជីវៈ និងបទពិសោធន៍ផ្នែកច្បាប់' : 'Professional Legal Biography & Background',
