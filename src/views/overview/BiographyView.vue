@@ -549,61 +549,64 @@ const memberProfiles = computed(() => {
       name: isKh ? 'លោកស្រី ស៊ុំ សុីណែត' : 'SYNETH SOUM',
       position: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាជាន់ខ្ពស់ផ្នែកធុរកិច្ច' : 'Board & Senior Business Advisor',
       subtitle: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាជាន់ខ្ពស់ផ្នែកធុរកិច្ច' : 'Board & Senior Business Advisor',
-      title: isKh ? 'ជីវប្រវត្តិវិជ្ជាជីវៈ និងការប្រឹក្សាយុទ្ធសាស្ត្រ' : 'Professional Biography & Strategic Advisory',
+      title: isKh ? 'ប្រវត្តិរូបវិជ្ជាជីវៈ' : 'Professional Biography & Strategic Advisory',
       focusLabel: isKh ? 'វិស័យជំនាញស្នូល៖' : 'Core Expertise & Focus:',
       focus: isKh 
-        ? 'យុទ្ធសាស្ត្រធនធានមនុស្ស | ការស្វែងរក និងជ្រើសរើសថ្នាក់ដឹកនាំ | ការអភិវឌ្ឍភាពជាអ្នកដឹកនាំ | យុទ្ធសាស្ត្រអភិវឌ្ឍស្ថាប័ន' 
+        ? 'ទីប្រឹក្សាយុទ្ធសាស្ត្រ | អ្នកត្រួសត្រាយផ្លូវក្នុងវិស័យស្វែងរក និងជ្រើសរើសថ្នាក់ដឹកនាំជាន់ខ្ពស់ | អ្នកជំនាញយុទ្ធសាស្ត្រធនធានមនុស្ស និងការអភិវឌ្ឍ | អ្នកណែនាំ និងបណ្តុះបណ្តាលវិជ្ជាជីវៈ' 
         : 'Strategic Advisor | Executive Search Pioneer | Human Capital & Growth Strategist | Leadership Mentor',
       image: member4Img,
       intro: isKh
-        ? 'លោកស្រី ស៊ុំ សុីណែត គឺជាស្រ្តីខ្មែរមួយរូបដែលមានកិត្តិនាមក្នុងវិស័យធុរកិច្ច ជាអ្នកត្រួសត្រាយផ្លូវក្នុងវិស័យធនធានមនុស្ស និងជាទីប្រឹក្សាយុទ្ធសាស្ត្រ ដែលមានបទពិសោធន៍ទូលំទូលាយ។ តាមរយៈអាជីពការងារ លោកស្រីបានចូលរួមចំណែកក្នុងការអភិវឌ្ឍ និងលើកកម្ពស់ទិដ្ឋភាពវិជ្ជាជីវៈសម័យទំនើបនៅកម្ពុជា។ ស្នាដៃការងាររបស់លោកស្រីផ្តោតសំខាន់លើការយល់ដឹង និងការអភិវឌ្ឍសក្តានុពលរបស់មនុស្ស។ លោកស្រីមានបទពិសោធន៍វិជ្ជាជីវៈការងារជាង ៣០ ឆ្នាំ ក្នុងនោះមានបទពិសោធន៍ជំនាញច្បាស់លាស់រយៈពេល ២៥ ឆ្នាំ លើវិស័យគ្រប់គ្រងធនធានមនុស្ស ការស្វែងរក និងជ្រើសរើសថ្នាក់ដឹកនាំជាន់ខ្ពស់ ការទាក់ទាញ និងជ្រើសរើសធនធានមនុស្ស ការអភិវឌ្ឍភាពជាអ្នកដឹកនាំ និងការរៀបចំយុទ្ធសាស្ត្រអភិវឌ្ឍស្ថាប័ន។'
+        ? 'លោកស្រី ស៊ុំ សុីណែត គឺជាស្រ្តីខ្មែរមួយរូបដែលមានកិត្តិនាមក្នុងវិស័យធុរកិច្ច ជាអ្នកត្រួសត្រាយផ្លូវក្នុងវិស័យធនធានមនុស្ស និងជាទីប្រឹក្សាយុទ្ធសាស្ត្រ ដែលមានបទពិសោធន៍ទូលំទូលាយ។ តាមរយៈអាជីពការងារ លោកស្រីបានចូលរួមចំណែកក្នុងការអភិវឌ្ឍ និងលើកកម្ពស់ទិដ្ឋភាពវិជ្ជាជីវៈសម័យទំនើបនៅកម្ពុជា។ ស្នាដៃការងាររបស់លោកស្រីផ្តោតសំខាន់លើការយល់ដឹង និងការអភិវឌ្ឍសក្តានុពលរបស់មនុស្ស។'
         : 'Mrs. Syneth Soum is a distinguished Cambodian business leader, human capital pioneer, and strategic advisor whose career helped shape the country’s modern professional landscape—and whose life’s work centers on understanding, empowering, and developing people. She brings over 30 years of professional experience, including 25 years of specialized expertise in human resources, executive search, talent acquisition, leadership development, and organizational strategy.',
-      sections: [
-        {
-          title: isKh ? 'មូលដ្ឋានគ្រឹះវិជ្ជាជីវៈ និងការដឹកនាំក្រុមហ៊ុន Great Alliances' : 'Professional Foundations & Leadership of Great Alliances',
-          paragraphs: [
-            isKh
-              ? 'លោកស្រីបានកសាងមូលដ្ឋានគ្រឹះនៃអាជីពវិជ្ជាជីវៈជាមួយស្ថាប័ន និងក្រុមហ៊ុនជាតិ អន្តរជាតិល្បីៗ រួមមាន Bates Asia, Century 21 Real Estate (នៅសហរដ្ឋអាមេរិក) និង PwC Cambodia។ តាមរយៈការបណ្តុះបណ្តាល និងការអភិវឌ្ឍសមត្ថភាពស្របតាមស្តង់ដារសាជីវកម្មអន្តរជាតិ ព្រមទាំងការអនុវត្តល្អៗលើការគ្រប់គ្រងមនុស្ស និងវប្បធម៌ស្ថាប័ន លោកស្រីបានបង្កើតក្រុមហ៊ុន Great Alliances និងដឹកនាំក្រុមហ៊ុនក្នុងតួនាទីជានាយកប្រតិបត្តិ (CEO) អស់រយៈពេលជាង ១៥ ឆ្នាំ។'
-              : 'She built her professional foundation with respected global brands and firms, including Bates Asia, Century 21 (United States), and PwC Cambodia. Equipping herself with international corporate standards and people & culture practices, Syneth founded Great Alliances and led it as CEO for over 15 years.',
-            isKh
-              ? 'ក្នុងអំឡុងពេលដែលទីផ្សារជ្រើសរើសបុគ្គលិក និងធនធានមនុស្សត្រូវបានគ្របដណ្តប់ដោយភ្នាក់ងារអន្តរជាតិឯកទេសជាច្រើន លោកស្រីបានបង្កើតកេរ្តិ៍ឈ្មោះជានាយកប្រតិបត្តិស្ត្រីខ្មែរដ៏ឆ្នើមមួយរូប ដែលបានបង្ហាញឱ្យឃើញថា ក្រុមហ៊ុនក្នុងស្រុកដែលមានជំនាញឯកទេស និងចក្ខុវិស័យច្បាស់លាស់ ក៏អាចប្រកួតប្រជែង និងទទួលបានជោគជ័យក្នុងកម្រិតស្តង់ដារអន្តរជាតិខ្ពស់បំផុតផងដែរ។'
-              : 'At a time when the recruitment landscape was dominated by niche international agencies, she established herself as a formidable local female CEO who proved a homegrown boutique firm could compete—and win—at the highest global standards.'
+      sections: isKh
+        ? [
+            {
+              title: '',
+              paragraphs: [
+                'លោកស្រីមានបទពិសោធន៍វិជ្ជាជីវៈការងារជាង ៣០ ឆ្នាំ ក្នុងនោះមានបទពិសោធន៍ជំនាញច្បាស់លាស់រយៈពេល ២៥ ឆ្នាំ លើវិស័យគ្រប់គ្រងធនធានមនុស្ស ការស្វែងរក និងជ្រើសរើសថ្នាក់ដឹកនាំជាន់ខ្ពស់ ការទាក់ទាញ និងជ្រើសរើសធនធានមនុស្ស ការអភិវឌ្ឍភាពជាអ្នកដឹកនាំ និងការរៀបចំយុទ្ធសាស្ត្រអភិវឌ្ឍស្ថាប័ន។',
+                'លោកស្រី បានកសាងមូលដ្ឋានគ្រឹះនៃអាជីពវិជ្ជាជីវៈជាមួយស្ថាប័ន និងក្រុមហ៊ុនជាតិ អន្តរជាតិ ល្បីៗ រួមមាន Bates Asia, Century 21 Real Estate (នៅសហរដ្ឋអាមេរិក) និង PwC Cambodia។',
+                'តាមរយៈការបណ្តុះបណ្តាល និងការអភិវឌ្ឍសមត្ថភាពស្របតាមស្តង់ដាសាជីវកម្មអន្តរជាតិ ព្រមទាំងការអនុវត្តល្អៗលើការគ្រប់គ្រងមនុស្ស និងវប្បធម៌ស្ថាប័ន លោកស្រីបានបង្កើតក្រុមហ៊ុន Great Alliances និងដឹកនាំក្រុមហ៊ុនក្នុងតួនាទីជានាយកប្រតិបត្តិ (CEO) អស់រយៈពេលជាង ១៥ ឆ្នាំ។',
+                'ក្នុងអំឡុងពេលដែលទីផ្សារជ្រើសរើសបុគ្គលិក និងធនធានមនុស្សត្រូវបានគ្របដណ្តប់ដោយភ្នាក់ងារអន្តរជាតិឯកទេសជាច្រើន លោកស្រីបានបង្កើតកេរ្តិ៍ឈ្មោះជានាយកប្រតិបត្តិស្ត្រីខ្មែរដ៏ឆ្នើមមួយរូប ដែលបានបង្ហាញឱ្យឃើញថា ក្រុមហ៊ុនក្នុងស្រុកដែលមានជំនាញឯកទេស និងចក្ខុវិស័យច្បាស់លាស់ ក៏អាចប្រកួតប្រជែង និងទទួលបានជោគជ័យក្នុងកម្រិតស្តង់ដាអន្តរជាតិខ្ពស់បំផុតផងដែរ។',
+                'បន្ទាប់ពីបានបញ្ចប់តួនាទីជានាយកប្រតិបត្តិដ៏មមាញឹក និងឈានចូលដំណាក់កាលនៃការចូលនិវត្តន៍ប្រកបដោយភាពសក្តិសម លោកស្រី ស៊ុំ សុីណែត បានបន្តជ្រើសរើសការងារប្រឹក្សាយោបល់ជាផ្នែកមួយនៃជីវិតថ្មីដែលពោរពេញដោយភាពរីករាយ និងមានអត្ថន័យបំផុត។ ក្នុងដំណាក់កាលថ្មីនេះ លោកស្រីបានផ្តោតពេលវេលា បទពិសោធន៍ ប្រាជ្ញា និងថាមពលរបស់ខ្លួនលើគំនិតផ្តួចផ្តើមនានា ដែលមានគោលបំណងអភិវឌ្ឍបុគ្គល ពង្រឹងចំណងគ្រួសារ និងកសាងសហគមន៍ឱ្យមានភាពរីកចម្រើនប្រកបដោយចីរភាព។',
+                'ដោយមានចំណង់ចំណូលចិត្តយ៉ាងជ្រាលជ្រៅចំពោះការអភិវឌ្ឍសក្តានុពលរបស់មនុស្ស លោកស្រីបានចូលរួមបម្រើការងារនៅ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (Harmony Development Center – HDC) ក្នុងតួនាទីជាសមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាជាន់ខ្ពស់ផ្នែកធុរកិច្ច (Board & Senior Business Advisor)។',
+                'នៅ HDC លោកស្រីបានប្រើប្រាស់បទពិសោធន៍ដ៏ទូលំទូលាយជាច្រើនឆ្នាំកន្លងមក ដើម្បីផ្តល់ការណែនាំ និងគាំទ្រដល់ដំណើរអភិវឌ្ឍអាជីព និងភាពជាអ្នកដឹកនាំ ស្របតាមបេសកកម្មស្នូលរបស់មជ្ឈមណ្ឌល ដែលផ្តោតលើការលើកកម្ពស់សុខុមាលភាពផ្ទាល់ខ្លួន ការពង្រឹងទំនាក់ទំនងជីវិតគូ ភាពច្បាស់លាស់ក្នុងការកំណត់ទិសដៅអាជីព និងការកសាងភាពសុខដុមរមនានៅក្នុងគ្រួសារ និងសហគមន៍។',
+                'តាមរយៈបទពិសោធន៍ក្នុងការផ្តល់ការណែនាំ និងអភិវឌ្ឍសមត្ថភាពដល់អ្នកជំនាញជាច្រើនជំនាន់ ព្រមទាំងសមត្ថភាពក្នុងការធ្វើឱ្យមានតុល្យភាពរវាងភាពជាអ្នកដឹកនាំក្នុងការងារដែលមានការទទួលខុសត្រូវខ្ពស់ និងជីវិតផ្ទាល់ខ្លួន លោកស្រីបាននាំមកនូវទស្សនៈប្រកបដោយភាពយោគយល់ ការយល់ដឹងស៊ីជម្រៅ និងភាពប្រាកដនិយម ដើម្បីចូលរួមគាំទ្រការអភិវឌ្ឍតាមដំណាក់កាលជីវិត ការរីកចម្រើនផ្ទាល់ខ្លួន និងសុខដុមរមនាក្នុងទំនាក់ទំនងគ្រួសារ។',
+                'ទន្ទឹមនឹងការបំពេញតួនាទីនៅ HDC លោកស្រីក៏បន្តចែករំលែកចំណេះដឹង និងបទពិសោធន៍ក្នុងកម្រិតថ្នាក់ដឹកនាំ តាមរយៈតួនាទីជាទីប្រឹក្សានៅក្រុមហ៊ុនបច្ចេកវិទ្យាឌីជីថល BizDimension ព្រមទាំងក្រុមហ៊ុនផ្តល់សេវាកម្មវិជ្ជាជីវៈ DFC ដោយចូលរួមចំណែកក្នុងការរៀបចំយុទ្ធសាស្ត្រប្រកបដោយចីរភាព និងការអភិវឌ្ឍភាពជាអ្នកដឹកនាំ។',
+                'ពេញមួយដំណើរអាជីព និងស្នាដៃការងាររបស់លោកស្រី ទស្សនវិជ្ជាស្នូលដែលលោកស្រីប្រកាន់ខ្ជាប់នៅតែមានភាពច្បាស់លាស់៖ «ភាពជោគជ័យពិតប្រាកដ ចាប់ផ្តើមចេញពីសុខុមាលភាពរបស់បុគ្គលម្នាក់ៗ និងភាពរឹងមាំនៃគ្រួសារ»។',
+                'មិនថាជាការជួយណែនាំអ្នកដឹកនាំឱ្យកំណត់ទិសដៅ និងអភិវឌ្ឍអាជីព ការគាំទ្រដល់គូស្វាមីភរិយា និងគ្រួសារក្នុងការកសាងជីវិតប្រកបដោយសុខដុមរមនា ឬការផ្តល់ប្រឹក្សាដល់អង្គភាពនានាលើការរៀបចំយុទ្ធសាស្ត្រមនុស្ស និងការអភិវឌ្ឍស្ថាប័នក៏ដោយ ក៏លោកស្រីតែងតែជឿជាក់ថា៖ «នៅពេលដែលមនុស្សម្នាក់ៗរីកចម្រើន និងមានសុភមង្គលទាំងក្នុងជីវិតផ្ទាល់ខ្លួន និងជីវិតវិជ្ជាជីវៈ នោះសហគមន៍ទាំងមូលក៏នឹងរីកចម្រើន និងមានភាពរុងរឿងផងដែរ»។'
+              ]
+            }
           ]
-        },
-        {
-          title: isKh ? 'ដំណាក់កាលថ្មីនៃការចូលនិវត្តន៍ និងការងារប្រឹក្សាយោបល់ប្រកបដោយអត្ថន័យ' : 'A Fulfilling New Chapter & Impactful Advisory Engagement',
-          paragraphs: [
-            isKh
-              ? 'បន្ទាប់ពីបានបញ្ចប់តួនាទីជានាយកប្រតិបត្តិដ៏មមាញឹក និងឈានចូលដំណាក់កាលនៃការចូលនិវត្តន៍ប្រកបដោយភាពសក្តិសម លោកស្រី ស៊ុំ សុីណែត បានបន្តជ្រើសរើសការងារប្រឹក្សាយោបល់ជាផ្នែកមួយនៃជីវិតថ្មីដែលពោរពេញដោយភាពរីករាយ និងមានអត្ថន័យបំផុត ("fun hustle")។ ក្នុងដំណាក់កាលថ្មីនេះ លោកស្រីបានផ្តោតពេលវេលា បទពិសោធន៍ ប្រាជ្ញា និងថាមពលរបស់ខ្លួនលើគំនិតផ្តួចផ្តើមនានា ដែលមានគោលបំណងអភិវឌ្ឍបុគ្គល ពង្រឹងចំណងគ្រួសារ និងកសាងសហគមន៍ឱ្យមានភាពរីកចម្រើនប្រកបដោយចីរភាព។'
-              : 'Having successfully stepped back from her high-powered CEO role into a well-deserved retirement, Syneth now approaches advisory work as a deeply fulfilling "fun hustle." In this vibrant next chapter, she focuses her time, wisdom, and energy on impactful initiatives that nurture individuals, strengthen families, and build thriving communities.'
-          ]
-        },
-        {
-          title: isKh ? 'តួនាទីជាទីប្រឹក្សាជាន់ខ្ពស់ផ្នែកធុរកិច្ចនៅមជ្ឈមណ្ឌល HDC' : 'Senior Business Advisory Role at HDC & Strategic Partnerships',
-          paragraphs: [
-            isKh
-              ? 'ដោយមានចំណង់ចំណូលចិត្តយ៉ាងជ្រាលជ្រៅចំពោះការអភិវឌ្ឍសក្តានុពលរបស់មនុស្ស លោកស្រីបានចូលរួមបម្រើការងារនៅ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (Harmony Development Center – HDC) ក្នុងតួនាទីជា ទីប្រឹក្សាជាន់ខ្ពស់ផ្នែកធុរកិច្ច (Senior Business Advisor)។ នៅ HDC លោកស្រីបានប្រើប្រាស់បទពិសោធន៍ដ៏ទូលំទូលាយជាច្រើនឆ្នាំកន្លងមក ដើម្បីផ្តល់ការណែនាំ និងគាំទ្រដល់ដំណើរអភិវឌ្ឍអាជីព និងភាពជាអ្នកដឹកនាំ ស្របតាមបេសកកម្មស្នូលរបស់មជ្ឈមណ្ឌល ដែលផ្តោតលើការលើកកម្ពស់សុខុមាលភាពផ្ទាល់ខ្លួន ការពង្រឹងទំនាក់ទំនងជីវិតគូ ភាពច្បាស់លាស់ក្នុងការកំណត់ទិសដៅអាជីព និងការកសាងភាពសុខដុមរមនានៅក្នុងគ្រួសារ និងសហគមន៍។'
-              : 'Her passion for human potential led her to join Harmony Development Center (HDC) as a Senior Business Advisor. At HDC, Syneth leverages her decades of experience guiding careers and leadership journeys to support the center’s core mission: fostering personal well-being, couples\' relationships, career clarity, and total family harmony.',
-            isKh
-              ? 'តាមរយៈបទពិសោធន៍ក្នុងការផ្តល់ការណែនាំ និងអភិវឌ្ឍសមត្ថភាពដល់អ្នកជំនាញជាច្រើនជំនាន់ ព្រមទាំងសមត្ថភាពក្នុងការធ្វើឱ្យមានតុល្យភាពរវាងភាពជាអ្នកដឹកនាំក្នុងការងារដែលមានការទទួលខុសត្រូវខ្ពស់ និងជីវិតផ្ទាល់ខ្លួន លោកស្រីបាននាំមកនូវទស្សនៈប្រកបដោយភាពយោគយល់ ការយល់ដឹងស៊ីជម្រៅ និងភាពប្រាកដនិយម ដើម្បីចូលរួមគាំទ្រការអភិវឌ្ឍតាមដំណាក់កាលជីវិត ការរីកចម្រើនផ្ទាល់ខ្លួន និងសុខដុមរមនាក្នុងទំនាក់ទំនងគ្រួសារ។'
-              : 'Having mentored generations of professionals and balanced high-stakes leadership with personal life, she brings a uniquely empathetic and grounded perspective to life-stage coaching, personal growth, and family dynamics.',
-            isKh
-              ? 'ទន្ទឹមនឹងការបំពេញតួនាទីនៅ HDC លោកស្រីក៏បន្តចែករំលែកចំណេះដឹង និងបទពិសោធន៍ក្នុងកម្រិតថ្នាក់ដឹកនាំ តាមរយៈតួនាទីជាទីប្រឹក្សានៅក្រុមហ៊ុនបច្ចេកវិទ្យាឌីជីថល BizDimension ព្រមទាំងក្រុមហ៊ុនផ្តល់សេវាកម្មវិជ្ជាជីវៈ DFC ដោយចូលរួមចំណែកក្នុងការរៀបចំយុទ្ធសាស្ត្រប្រកបដោយចីរភាព និងការអភិវឌ្ឍភាពជាអ្នកដឹកនាំ។'
-              : 'Alongside her work with HDC, she continues to share her executive wisdom as an Advisor to the digital transformation firm BizDimension and professional services firm DFC, helping shape sustainable strategy and leadership growth.'
-          ]
-        },
-        {
-          title: isKh ? 'ទស្សនវិជ្ជាដឹកនាំ និងជំនឿស្នូល' : 'Core Philosophy & Guiding Belief',
-          paragraphs: [
-            isKh
-              ? 'ពេញមួយដំណើរអាជីព និងស្នាដៃការងាររបស់លោកស្រី ទស្សនវិជ្ជាស្នូលដែលលោកស្រីប្រកាន់ខ្ជាប់នៅតែមានភាពច្បាស់លាស់៖ «ភាពជោគជ័យពិតប្រាកដ ចាប់ផ្តើមចេញពីសុខុមាលភាពរបស់បុគ្គលម្នាក់ៗ និងភាពរឹងមាំនៃគ្រួសារ»។'
-              : 'Throughout her legacy, Syneth’s core philosophy remains clear: true success begins with the well-being of the individual and the strength of the family.',
-            isKh
-              ? 'មិនថាជាការជួយណែនាំអ្នកដឹកនាំឱ្យកំណត់ទិសដៅ និងអភិវឌ្ឍអាជីព ការគាំទ្រដល់គូស្វាមីភរិយា និងគ្រួសារក្នុងការកសាងជីវិតប្រកបដោយសុខដុមរមនា ឬការផ្តល់ប្រឹក្សាដល់អង្គភាពនានាលើការរៀបចំយុទ្ធសាស្ត្រមនុស្ស និងការអភិវឌ្ឍស្ថាប័នក៏ដោយ ក៏លោកស្រីតែងតែជឿជាក់ថា៖ «នៅពេលដែលមនុស្សម្នាក់ៗរីកចម្រើន និងមានសុភមង្គលទាំងក្នុងជីវិតផ្ទាល់ខ្លួន និងជីវិតវិជ្ជាជីវៈ នោះសហគមន៍ទាំងមូលក៏នឹងរីកចម្រើន និងមានភាពរុងរឿងផងដែរ»។'
-              : 'Whether helping a leader navigate their career path, supporting couples and families in building harmonious lives, or advising organizations on people strategy, her guiding belief is that when people thrive in both their personal and professional lives, entire communities flourish.'
-          ]
-        }
-      ],
+        : [
+            {
+              title: 'Professional Foundations & Leadership of Great Alliances',
+              paragraphs: [
+                'She built her professional foundation with respected global brands and firms, including Bates Asia, Century 21 (United States), and PwC Cambodia. Equipping herself with international corporate standards and people & culture practices, Syneth founded Great Alliances and led it as CEO for over 15 years.',
+                'At a time when the recruitment landscape was dominated by niche international agencies, she established herself as a formidable local female CEO who proved a homegrown boutique firm could compete—and win—at the highest global standards.'
+              ]
+            },
+            {
+              title: 'A Fulfilling New Chapter & Impactful Advisory Engagement',
+              paragraphs: [
+                'Having successfully stepped back from her high-powered CEO role into a well-deserved retirement, Syneth now approaches advisory work as a deeply fulfilling "fun hustle." In this vibrant next chapter, she focuses her time, wisdom, and energy on impactful initiatives that nurture individuals, strengthen families, and build thriving communities.'
+              ]
+            },
+            {
+              title: 'Senior Business Advisory Role at HDC & Strategic Partnerships',
+              paragraphs: [
+                'Her passion for human potential led her to join Harmony Development Center (HDC) as a Senior Business Advisor. At HDC, Syneth leverages her decades of experience guiding careers and leadership journeys to support the center’s core mission: fostering personal well-being, couples\' relationships, career clarity, and total family harmony.',
+                'Having mentored generations of professionals and balanced high-stakes leadership with personal life, she brings a uniquely empathetic and grounded perspective to life-stage coaching, personal growth, and family dynamics.',
+                'Alongside her work with HDC, she continues to share her executive wisdom as an Advisor to the digital transformation firm BizDimension and professional services firm DFC, helping shape sustainable strategy and leadership growth.'
+              ]
+            },
+            {
+              title: 'Core Philosophy & Guiding Belief',
+              paragraphs: [
+                'Throughout her legacy, Syneth’s core philosophy remains clear: true success begins with the well-being of the individual and the strength of the family.',
+                'Whether helping a leader navigate their career path, supporting couples and families in building harmonious lives, or advising organizations on people strategy, her guiding belief is that when people thrive in both their personal and professional lives, entire communities flourish.'
+              ]
+            }
+          ],
       footer: isKh ? 'លោកស្រី ស៊ុំ សុីណែត | ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'Mrs. SYNETH SOUM | PROFESSIONAL BIOGRAPHY'
     },
     {
