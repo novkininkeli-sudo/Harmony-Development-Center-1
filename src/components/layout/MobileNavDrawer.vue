@@ -192,7 +192,7 @@
                             :class="['acc-nested-link', { active: $route.path === '/overview/biography/board-senior-business-advisor' }]"
                             @click="onNavClick"
                           >
-                            <span>{{ lang === 'km' ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាធុរកិច្ចជាន់ខ្ពស់' : 'Board & Senior Business Advisor' }}</span>
+                            <span>{{ lang === 'km' ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាជាន់ខ្ពស់ផ្នែកធុរកិច្ច' : 'Board & Senior Business Advisor' }}</span>
                           </router-link>
                           <router-link 
                             to="/overview/biography/board-director-community-development" 
