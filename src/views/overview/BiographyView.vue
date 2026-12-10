@@ -197,8 +197,8 @@ const memberProfiles = computed(() => {
       name: isKh ? 'លោកស្រី ចន្ទ័ ដាវី' : 'Ms. CHAN DAVY',
       position: isKh ? 'សហស្ថាបនិក និងអគ្គនាយិកា' : 'Co-Founder & President',
       subtitle: isKh 
-        ? 'សហគ្រិន | ថ្នាក់ដឹកនាំប្រតិបត្តិ | ដៃគូសហគ្រិនជីវិត | អ្នកប្រឹក្សាណែនាំអាជីវកម្ម | អ្នកលើកកម្ពស់សុខដុមរមនាគ្រួសារ' 
-        : 'Entrepreneur | Executive Leader | Couplepreneur | Business Mentor | Advocate for Family Harmony',
+        ? 'សហស្ថាបនិក និងអគ្គនាយិកា' 
+        : 'Co-Founder & President',
       title: isKh ? 'ជីវប្រវត្តិសង្ខេប' : 'Professional Biography',
       focusLabel: isKh ? 'វិស័យជំនាញ និងបទពិសោធន៍៖' : 'Professional Focus:',
       focus: isKh 
