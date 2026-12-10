@@ -1022,18 +1022,18 @@ onUnmounted(() => {
 /* Subheading */
 .doc-subheading {
   font-family: var(--font-khmer-title, inherit);
-  font-size: 1.55rem;
+  font-size: 1.42rem;
   font-weight: 800;
   color: #123e35;
-  margin: 18px 0 10px 0;
-  line-height: 1.65;
+  margin: 14px 0 8px 0;
+  line-height: 1.6;
   text-align: left;
 }
 
 /* Business Focus */
 .business-focus-row {
-  font-size: 1.25rem;
-  line-height: 1.85;
+  font-size: 1.05rem;
+  line-height: 1.75;
   color: #1e293b;
   margin-bottom: 0;
   text-align: left;
@@ -1042,13 +1042,13 @@ onUnmounted(() => {
 .focus-label {
   font-weight: 800;
   color: #0f2e27;
-  font-size: 1.25rem;
+  font-size: 1.05rem;
   margin-right: 6px;
 }
 
 .focus-text {
   color: #334155;
-  font-size: 1.25rem;
+  font-size: 1.05rem;
 }
 
 /* Paragraphs */
