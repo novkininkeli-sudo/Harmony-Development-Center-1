@@ -296,7 +296,7 @@ const memberProfiles = computed(() => {
       title: isKh ? 'ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'Professional Biography',
       focusLabel: isKh ? 'វិស័យអាទិភាព៖' : 'Focus Areas:',
       focus: isKh 
-        ? 'អភិបាលកិច្ចស្ថាប័ន | កិច្ចការលេខាធិការដ្ឋានទូទៅ | ទំនាក់ទំនងសាធារណៈ និងអ្នកនាំពាក្យ' 
+        ? 'ភាពជាសហគ្រិន និងអាជីវកម្ម | ការដឹកនាំស្ថាប័ន និងសមាគម | បណ្តាញទំនាក់ទំនង ព្រឹត្តិការណ៍ និងអ្នកនាំពាក្យ | អាកាសចរណ៍ ទេសចរណ៍ និងភាពជាអ្នកដឹកនាំត្រជាក់' 
         : 'Institutional Governance | General Secretariat | Strategic Communications & Spokesperson',
       image: member6Img,
       intro: isKh
