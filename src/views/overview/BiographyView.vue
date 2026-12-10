@@ -62,9 +62,6 @@
           <!-- Document Header Block with Large Portrait -->
           <header class="doc-header-row">
             <div class="doc-title-block">
-              <div v-if="activeMember.position && activeMember.slug !== 'founder' && activeMember.slug !== 'board-sg-spokesperson'" class="role-badge-row">
-                <span class="executive-pos-badge">{{ activeMember.position }}</span>
-              </div>
               <h1 class="person-name">{{ activeMember.name }}</h1>
               <p class="person-roles">{{ activeMember.subtitle }}</p>
 
