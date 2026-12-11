@@ -175,7 +175,7 @@ const memberProfiles = computed(() => {
     {
       slug: 'founder',
       aliases: ['founder-board-of-directors'],
-      name: isKh ? 'លោក ពេជ្រ ចិត្រា' : 'PICH CHETRA',
+      name: isKh ? 'ពេជ្រ ចិត្រា' : 'PICH CHETRA',
       position: isKh ? 'ស្ថាបនិក និងប្រធានក្រុមប្រឹក្សាភិបាល' : 'Founder & Chairman',
       subtitle: isKh ? 'ស្ថាបនិក និងប្រធានក្រុមប្រឹក្សាភិបាល' : 'Founder & Chairman of the Board of Directors',
       title: isKh ? 'ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'Professional Biography',
@@ -186,15 +186,15 @@ const memberProfiles = computed(() => {
       image: pichChetraImg,
       pdfUrl: isKh ? '/documents/Pich_Chetra_Professional_Biography_KH_Updated.pdf' : '/documents/Pich_Chetra_Professional_Biography_EN.pdf',
       intro: t.value?.overview?.biography?.intro || (isKh 
-        ? 'លោក ពេជ្រ ចិត្រា ជាសហគ្រិន ផលិតករ អ្នកជំរុញការអភិវឌ្ឍសង្គម និងពិធីករជនជាតិខ្មែរ ដែលមានបទពិសោធន៍វិជ្ជាជីវៈជាង ៣០ ឆ្នាំ ក្នុងវិស័យបដិសណ្ឋារកិច្ច ការដឹកនាំសាជីវកម្ម ការគ្រប់គ្រង និងអភិវឌ្ឍម៉ាកយីហោ ព្រមទាំងឧស្សាហកម្មច្នៃប្រឌិត។ ការងាររបស់លោកផ្សារភ្ជាប់នវានុវត្តន៍អាជីវកម្មជាមួយការអភិរក្សវប្បធម៌ខ្មែរ ការអប់រំ និងការលើកកម្ពស់សុខដុមរមនារបស់គូស្វាមីភរិយា អាជីព គ្រួសារ និងសហគមន៍។'
+        ? 'ពេជ្រ ចិត្រា ជាសហគ្រិន ផលិតករ អ្នកជំរុញការអភិវឌ្ឍសង្គម និងពិធីករជនជាតិខ្មែរ ដែលមានបទពិសោធន៍វិជ្ជាជីវៈជាង ៣០ ឆ្នាំ ក្នុងវិស័យបដិសណ្ឋារកិច្ច ការដឹកនាំសាជីវកម្ម ការគ្រប់គ្រង និងអភិវឌ្ឍម៉ាកយីហោ ព្រមទាំងឧស្សាហកម្មច្នៃប្រឌិត។ ការងាររបស់លោកផ្សារភ្ជាប់នវានុវត្តន៍អាជីវកម្មជាមួយការអភិរក្សវប្បធម៌ខ្មែរ ការអប់រំ និងការលើកកម្ពស់សុខដុមរមនារបស់គូស្វាមីភរិយា អាជីព គ្រួសារ និងសហគមន៍។'
         : 'Mr. PICH CHETRA is a Cambodian entrepreneur, producer, advocate, and host with over 30 years of professional experience across hospitality, corporate leadership, brand building, and creative industries. His work integrates business innovation with cultural preservation, education, and marital, career, and family harmony.'),
       sections: t.value?.overview?.biography?.sections || [],
-      footer: isKh ? 'លោក ពេជ្រ ចិត្រា | ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'PICH CHETRA | PROFESSIONAL BIOGRAPHY'
+      footer: isKh ? 'ពេជ្រ ចិត្រា | ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'PICH CHETRA | PROFESSIONAL BIOGRAPHY'
     },
     {
       slug: 'co-founder-president',
       aliases: ['president', 'chan-davy'],
-      name: isKh ? 'លោកស្រី ចន្ទ័ ដាវី' : 'CHAN DAVY',
+      name: isKh ? 'ច័ន្ទ ដាវី' : 'CHAN DAVY',
       position: isKh ? 'សហស្ថាបនិក និងអគ្គនាយិកា' : 'Co-Founder & President',
       subtitle: isKh 
         ? 'សហស្ថាបនិក និងអគ្គនាយិកា' 
@@ -282,7 +282,7 @@ const memberProfiles = computed(() => {
           ]
         }
       ],
-      footer: isKh ? 'លោកស្រី ចន្ទ័ ដាវី | សហស្ថាបនិក និងប្រធាន HDC' : 'CHAN DAVY | CO-FOUNDER & PRESIDENT, HDC'
+      footer: isKh ? 'ច័ន្ទ ដាវី | សហស្ថាបនិក និងប្រធាន HDC' : 'CHAN DAVY | CO-FOUNDER & PRESIDENT, HDC'
     },
     {
       slug: 'board-sg-spokesperson',
@@ -401,7 +401,7 @@ const memberProfiles = computed(() => {
     {
       slug: 'board-legal-advisor',
       aliases: ['legal-advisor'],
-      name: isKh ? 'លោកស្រី សារី បុត្រចរិយា' : 'Ms. SARY BOTHCHAKRYA',
+      name: isKh ? 'សារី បុត្រចរិយា' : 'SARY BOTHCHAKRYA',
       position: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាច្បាប់' : 'Board & Legal Advisor',
       subtitle: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាច្បាប់' : 'Board Member & Legal Advisor',
       title: isKh ? 'ជីវប្រវត្តិវិជ្ជាជីវៈ និងបទពិសោធន៍ផ្នែកច្បាប់' : 'Professional Legal Biography & Background',
@@ -453,7 +453,7 @@ const memberProfiles = computed(() => {
           ]
         }
       ],
-      footer: isKh ? 'លោកស្រី សារី បុត្រចរិយា | ជីវប្រវត្តិវិជ្ជាជីវៈផ្នែកច្បាប់' : 'Ms. SARY BOTHCHAKRYA | PROFESSIONAL LEGAL BACKGROUND'
+      footer: isKh ? 'សារី បុត្រចរិយា | ជីវប្រវត្តិវិជ្ជាជីវៈផ្នែកច្បាប់' : 'Ms. SARY BOTHCHAKRYA | PROFESSIONAL LEGAL BACKGROUND'
     },
     {
       slug: 'board-ceo',
@@ -546,7 +546,7 @@ const memberProfiles = computed(() => {
     {
       slug: 'board-senior-business-advisor',
       aliases: ['senior-business-advisor'],
-      name: isKh ? 'លោកស្រី ស៊ុំ សុីណែត' : 'SYNETH SOUM',
+      name: isKh ? 'ស៊ុំ សុីណែត' : 'SYNETH SOUM',
       position: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាជាន់ខ្ពស់ផ្នែកធុរកិច្ច' : 'Board & Senior Business Advisor',
       subtitle: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាជាន់ខ្ពស់ផ្នែកធុរកិច្ច' : 'Board & Senior Business Advisor',
       title: isKh ? 'ប្រវត្តិរូបវិជ្ជាជីវៈ' : 'Professional Biography',
@@ -624,12 +624,12 @@ const memberProfiles = computed(() => {
               ]
             }
           ],
-      footer: isKh ? 'លោកស្រី ស៊ុំ សុីណែត | ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'Mrs. SYNETH SOUM | PROFESSIONAL BIOGRAPHY'
+      footer: isKh ? 'ស៊ុំ សុីណែត | ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'Mrs. SYNETH SOUM | PROFESSIONAL BIOGRAPHY'
     },
     {
       slug: 'board-director-community-development',
       aliases: ['board-community-development'],
-      name: isKh ? 'លោកស្រី ពុធ មរកត' : 'Ms. PUTH MORKOTH',
+      name: isKh ? 'លោកស្រី ពុធ មរកត' : 'Mrs. PUTH MORKOTH',
       position: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងនាយិកាអភិវឌ្ឍន៍សហគមន៍' : 'Board & Director of Community Development',
       subtitle: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងនាយិកាអភិវឌ្ឍន៍សហគមន៍' : 'Board & Director of Community Development',
       title: isKh ? 'ជីវប្រវត្តិសង្ខេប និងការងារអភិវឌ្ឍន៍សហគមន៍' : 'Executive Biography & Community Leadership',
