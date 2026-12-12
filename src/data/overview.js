@@ -694,7 +694,7 @@ export const overviewData = {
       ]
     },
     "biography": {
-      "name": "ពេជ្រ ចិត្រា",
+      "name": "លោក ពេជ្រ ចិត្រា",
       "subtitle": "ស្ថាបនិក និងប្រធានក្រុមប្រឹក្សាភិបាល",
       "title": "ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប",
       "focusLabel": "វិស័យអាជីវកម្ម៖",
@@ -723,7 +723,7 @@ export const overviewData = {
           ]
         }
       ],
-      "footer": "ពេជ្រ ចិត្រា | ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប"
+      "footer": "លោក ពេជ្រ ចិត្រា | ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប"
     }
   },
   "en": {
@@ -1420,12 +1420,12 @@ export const overviewData = {
       ]
     },
     "biography": {
-      "name": "PICH CHETRA",
+      "name": "Mr. PICH CHETRA",
       "subtitle": "Founder & Chairman of the Board of Directors",
       "title": "Professional Biography",
       "focusLabel": "Business Focus:",
       "focus": "Hospitality & Tourism Innovation | Wellness | Education | Film, Media & Entertainment",
-      "intro": "Pich Chetra is a Cambodian entrepreneur, producer, advocate and host with more than 30 years of professional experience spanning hospitality, corporate leadership, brand management and development, and the creative industries. His work connects business innovation with Khmer cultural preservation, education and the advancement of harmonious couples, families and communities.",
+      "intro": "Mr. Pich Chetra is a Cambodian entrepreneur, producer, advocate and host with more than 30 years of professional experience spanning hospitality, corporate leadership, brand management and development, and the creative industries. His work connects business innovation with Khmer cultural preservation, education and the advancement of harmonious couples, families and communities.",
       "sections": [
         {
           "title": "Business Leadership",
@@ -1445,11 +1445,11 @@ export const overviewData = {
         {
           "title": "Advocacy and Education",
           "paragraphs": [
-            "As Founder and a member of the Board of Directors of Harmony Development Center, Pich Chetra advocates for personal development, stronger relationships, responsible marriage and family harmony through the pillars of Couple, Career and Family. He also shares his experience through speaking and training in entrepreneurship, couplepreneurship, brand management and hospitality."
+            "As Founder and a member of the Board of Directors of Harmony Development Center, Mr. Pich Chetra advocates for personal development, stronger relationships, responsible marriage and family harmony through the pillars of Couple, Career and Family. He also shares his experience through speaking and training in entrepreneurship, couplepreneurship, brand management and hospitality."
           ]
         }
       ],
-      "footer": "PICH CHETRA | PROFESSIONAL BIOGRAPHY"
+      "footer": "Mr. PICH CHETRA | PROFESSIONAL BIOGRAPHY"
     }
   }
 };
