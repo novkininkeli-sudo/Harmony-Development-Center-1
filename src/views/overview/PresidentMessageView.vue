@@ -202,6 +202,7 @@ function onPresidentImgError(e) {
   align-items: center;
   gap: 6px;
   width: 100%;
+  container-type: inline-size;
 }
 
 .pres-position-tag {
@@ -239,17 +240,20 @@ function onPresidentImgError(e) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
+  max-width: 100%;
   margin-top: 8px;
-  padding: 8px 18px;
+  padding: 8px 14px;
   background: #ffffff;
   border-radius: 8px;
   border: 1px solid #e2e8f0;
-  font-size: 0.94rem;
+  font-size: 0.86rem;
+  font-size: clamp(0.76rem, 2.35cqi, 0.88rem);
   font-weight: 500;
   color: #0f3d6c;
   line-height: 1.5;
   text-align: center;
+  white-space: nowrap;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
 }
 
@@ -514,8 +518,9 @@ html[lang="en"] .content-box p.purpose-slogan-text,
     font-size: 0.86rem;
   }
   .pres-welcome-quote {
-    font-size: 0.86rem;
-    padding: 6px 14px;
+    font-size: 0.82rem;
+    padding: 6px 12px;
+    white-space: normal;
   }
   .pres-body-para {
     font-size: 1.02rem;
