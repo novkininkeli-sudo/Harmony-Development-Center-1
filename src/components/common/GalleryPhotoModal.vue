@@ -201,7 +201,7 @@
 import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue';
 import { ChevronUp, ChevronDown, Share2, Copy, Send, Check } from 'lucide-vue-next';
 import { useLanguage } from '../../composables/useLanguage.js';
-import { getPublicShareOrigin, buildFacebookShareUrl } from '../../utils/shareUrl.js';
+import { getPublicShareOrigin, appendShareImgParam, buildFacebookShareUrl } from '../../utils/shareUrl.js';
 import BaseModal from './BaseModal.vue';
 
 const { lang } = useLanguage();
@@ -281,11 +281,14 @@ watch(() => props.isOpen, (open) => {
 const singlePhotoShareUrl = computed(() => {
   const base = getPublicShareOrigin();
   const num = activeIndex.value + 1;
+  const rawSrc = normalizedPhotos.value[activeIndex.value]?.src || '';
   if (props.eventId) {
-    return `${base}/events/main-events?event=${encodeURIComponent(props.eventId)}&photo=${num}`;
+    const url = `${base}/events/main-events?event=${encodeURIComponent(props.eventId)}&photo=${num}`;
+    return appendShareImgParam(url, rawSrc, '/events/main-events');
   }
   const currentPath = typeof window !== 'undefined' ? window.location.pathname : '/';
-  return `${base}${currentPath}?photo=${num}`;
+  const url = `${base}${currentPath}?photo=${num}`;
+  return appendShareImgParam(url, rawSrc, currentPath);
 });
 
 const photoContextExcerpt = computed(() => {

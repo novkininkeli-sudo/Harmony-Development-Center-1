@@ -117,7 +117,7 @@ import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute } from 'vue-router';
 import { Share2, Send, Copy, Check, X } from 'lucide-vue-next';
 import { useLanguage } from '../../composables/useLanguage.js';
-import { getPublicShareOrigin, buildFacebookShareUrl } from '../../utils/shareUrl.js';
+import { getPublicShareOrigin, appendShareImgParam, buildFacebookShareUrl } from '../../utils/shareUrl.js';
 
 const { lang } = useLanguage();
 const route = useRoute();
@@ -397,15 +397,19 @@ const shareInstagramOrMore = async () => {
   await copyCaptionAndLink('instagram');
 };
 
-// Clean, human-readable photo content URL (uses public HTTPS origin so Facebook sharer always attaches the preview)
+// Exact photo share URL (includes the clicked photo's path so Facebook always previews the exact photo selected)
 const photoShareUrl = computed(() => {
   const base = getPublicShareOrigin();
   const num = activePhotoShare.value?.num;
+  const rawSrc = activePhotoShare.value?.src || '';
   const pathname = route.path || '/';
+  let url;
   if (num && pathname !== '/' && pathname !== '/events/main-events') {
-    return `${base}${pathname}?photo=${num}`;
+    url = `${base}${pathname}?photo=${num}`;
+  } else {
+    url = `${base}${route.fullPath || '/'}`;
   }
-  return `${base}${route.fullPath || '/'}`;
+  return appendShareImgParam(url, rawSrc, pathname);
 });
 
 const photoShareText = computed(() => {

@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import { eventsData } from '../src/data/events.js';
 import { kouPrengpretData } from '../src/data/kouPrengpret.js';
 
-let ogManifest = { seniorCouples: {}, juniorCouples: {}, events: {}, routes: {} };
+let ogManifest = { seniorCouples: {}, juniorCouples: {}, events: {}, routes: {}, srcMap: {} };
 try {
   const manifestUrl = new URL('./og-manifest.json', import.meta.url);
   if (fs.existsSync(manifestUrl)) {
@@ -87,10 +87,29 @@ const esc = (s) => String(s || '')
 
 const sanitizeImgPath = (raw) => {
   if (!raw || typeof raw !== 'string') return '';
-  const trimmed = raw.trim();
-  if (!(trimmed.startsWith('/assets/') || trimmed.startsWith('/images/'))) return '';
+  let trimmed = raw.trim();
+  try { trimmed = decodeURIComponent(trimmed); } catch { /* ignore */ }
+  trimmed = trimmed.split('?')[0].split('#')[0];
   if (trimmed.includes('..') || trimmed.includes('//')) return '';
-  return trimmed;
+  if (trimmed.startsWith('/assets/') || trimmed.startsWith('/images/')) {
+    return trimmed;
+  }
+  // Map Vite dev-server /src/assets/... paths to their built /assets/... paths
+  if (trimmed.startsWith('/src/assets/')) {
+    const key = trimmed.slice(1);
+    if (ogManifest.srcMap?.[key]) return ogManifest.srcMap[key];
+  }
+  return '';
+};
+
+const toAbsoluteImageUrl = (origin, imgPath) => {
+  if (!imgPath) return `${origin}/images/og-image.png`;
+  if (imgPath.startsWith('http')) return imgPath.replace(/ /g, '%20');
+  const encodedPath = imgPath
+    .split('/')
+    .map(seg => encodeURIComponent(seg))
+    .join('/');
+  return `${origin}${encodedPath}`;
 };
 
 const sanitizePath = (raw) => {
@@ -178,7 +197,7 @@ export default function handler(req, res) {
     const exactEventPhoto = photoNum && eventPhotos[photoNum - 1] ? eventPhotos[photoNum - 1] : '';
     const fallbackImg = exactEventPhoto || ev?.image || eventPhotos[0] || '/images/og-image.png';
     const finalImgPath = safeImg || fallbackImg;
-    imgUrl = finalImgPath.startsWith('http') ? finalImgPath : `${origin}${finalImgPath}`;
+    imgUrl = toAbsoluteImageUrl(origin, finalImgPath);
 
     targetUrl = photoNum
       ? `/events/main-events?event=${encodeURIComponent(rawEvent)}&photo=${photoNum}`
@@ -206,7 +225,7 @@ export default function handler(req, res) {
     const couplePhotos = ogManifest[manifestKey]?.[String(couple?.number ?? coupleNum)] || [];
     const photoIdx = photoNum && photoNum >= 1 && photoNum <= couplePhotos.length ? photoNum - 1 : 0;
     const finalImgPath = safeImg || couplePhotos[photoIdx] || couplePhotos[0] || '/images/og-image.png';
-    imgUrl = finalImgPath.startsWith('http') ? finalImgPath : `${origin}${finalImgPath}`;
+    imgUrl = toAbsoluteImageUrl(origin, finalImgPath);
 
     targetUrl = photoNum
       ? `${cleanPathname}?couple=${coupleNum}&photo=${photoNum}`
@@ -234,14 +253,19 @@ export default function handler(req, res) {
 
     const exactRoutePhoto = photoNum && routePhotos[photoNum - 1] ? routePhotos[photoNum - 1] : '';
     const finalImg = safeImg || exactRoutePhoto || routePhotos[0] || routeInfo.img || '/images/og-image.png';
-    imgUrl = finalImg.startsWith('http') ? finalImg : `${origin}${finalImg}`;
+    imgUrl = toAbsoluteImageUrl(origin, finalImg);
 
     targetUrl = photoNum && cleanPathname
       ? `${cleanPathname}?photo=${photoNum}`
       : (rawPathParam || '/');
   }
 
-  const canonicalUrl = `${origin}${targetUrl}`;
+  // Keep exact image query in og:url when a specific photo image is requested so Facebook never collides with stale cache
+  const rawImgQuery = String(req.query?.img || '').trim();
+  const canonicalTargetUrl = safeImg && rawImgQuery
+    ? `${targetUrl}${targetUrl.includes('?') ? '&' : '?'}img=${encodeURIComponent(rawImgQuery)}`
+    : targetUrl;
+  const canonicalUrl = `${origin}${canonicalTargetUrl}`;
   const safeTargetAttr = esc(targetUrl);
   const safeTargetJs = JSON.stringify(targetUrl);
 

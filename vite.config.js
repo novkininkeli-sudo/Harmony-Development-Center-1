@@ -384,10 +384,12 @@ function generateOgManifestPlugin() {
         }
       }
 
+      const srcMap = Object.fromEntries(entries.map(({ key, url }) => [key, url]))
+
       const outPath = path.resolve('api/og-manifest.json')
       fs.writeFileSync(
         outPath,
-        JSON.stringify({ seniorCouples, juniorCouples, events, routes }, null, 2),
+        JSON.stringify({ seniorCouples, juniorCouples, events, routes, srcMap }, null, 2),
         'utf8'
       )
       console.log(

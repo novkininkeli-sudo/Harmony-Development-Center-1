@@ -270,7 +270,7 @@
 <script setup>
 import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue';
 import { useLanguage } from '../../composables/useLanguage.js';
-import { getPublicShareOrigin, buildFacebookShareUrl } from '../../utils/shareUrl.js';
+import { getPublicShareOrigin, appendShareImgParam, buildFacebookShareUrl } from '../../utils/shareUrl.js';
 import { useCoupleAudio } from '../../composables/useCoupleAudio.js';
 import BaseModal from './BaseModal.vue';
 import { ChevronUp, ChevronDown, Heart, X, Volume2, Play, Pause, BookOpen, Share2, Send, Copy, Check } from 'lucide-vue-next';
@@ -369,7 +369,9 @@ const coupleShareUrl = computed(() => {
   const c = currentCouple.value;
   const num = c?.number ?? currentIndex.value;
   const baseLink = `${base}${props.shareBasePath}?couple=${encodeURIComponent(String(num))}`;
-  return photoIndex.value > 0 ? `${baseLink}&photo=${photoIndex.value + 1}` : baseLink;
+  const url = photoIndex.value > 0 ? `${baseLink}&photo=${photoIndex.value + 1}` : baseLink;
+  const rawSrc = currentGallery.value[photoIndex.value] || '';
+  return appendShareImgParam(url, rawSrc, props.shareBasePath);
 });
 
 const coupleShareText = computed(() =>
