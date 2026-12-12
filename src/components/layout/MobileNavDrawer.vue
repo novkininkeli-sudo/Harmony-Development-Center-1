@@ -173,6 +173,7 @@
                           >
                             <span>{{ lang === 'km' ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាជាន់ខ្ពស់ផ្នែកធុរកិច្ច' : 'Board & Senior Business Advisor' }}</span>
                           </router-link>
+                          <!-- Hidden per request: Board & Legal Advisor (H.E. Sary Bothchakrya)
                           <router-link 
                             to="/overview/biography/board-legal-advisor" 
                             :class="['acc-nested-link', { active: $route.path === '/overview/biography/board-legal-advisor' }]"
@@ -180,6 +181,7 @@
                           >
                             <span>{{ lang === 'km' ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាច្បាប់' : 'Board & Legal Advisor' }}</span>
                           </router-link>
+                          -->
                           <router-link 
                             to="/overview/biography/board-sg-spokesperson" 
                             :class="['acc-nested-link', { active: $route.path === '/overview/biography/board-sg-spokesperson' }]"

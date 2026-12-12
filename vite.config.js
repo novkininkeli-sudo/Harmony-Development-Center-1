@@ -278,7 +278,7 @@ function generateOgManifestPlugin() {
           '/images/og/leaders/member-7.jpg',
           '/images/og/leaders/member-1.jpg',
           '/images/og/leaders/member-6.jpg',
-          '/images/og/leaders/member-2.jpg',
+          // Hidden per request: '/images/og/leaders/member-2.jpg',
           '/images/og/leaders/member-3.jpg',
           '/images/og/leaders/member-4.jpg',
           '/images/og/leaders/member-5.jpg'
@@ -315,12 +315,14 @@ function generateOgManifestPlugin() {
           desc: 'លោកស្រី ស៊ុំ ស៊ីណែត ជាអ្នកដឹកនាំធុរកិច្ច អ្នកត្រួសត្រាយផ្លូវផ្នែកធនធានមនុស្ស និងជាទីប្រឹក្សាយុទ្ធសាស្ត្រ ដែលមានបទពិសោធន៍ជាង ៣០ ឆ្នាំ។',
           img: '/images/og/leaders/member-4.jpg'
         },
+        /* Hidden per request: H.E. Sary Bothchakrya
         {
           paths: ['/overview/biography/board-legal-advisor', '/overview/biography/legal-advisor'],
           title: 'លោកជំទាវ សារី បុត្រចរិយា (H.E. SARY BOTHCHAKRYA) — សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាច្បាប់ | HDC',
           desc: 'លោកជំទាវ សារី បុត្រចរិយា គឺជាមេធាវីកម្ពុជា ដែលមានបទពិសោធន៍វិជ្ជាជីវៈផ្នែកច្បាប់ជាង ១០ ឆ្នាំ។',
           img: '/images/og/leaders/member-2.jpg'
         },
+        */
         {
           paths: ['/overview/biography/board-sg-spokesperson', '/overview/biography/spokesperson'],
           title: 'លោកស្រី ឌុច លីនដា (Mrs. DUCH LINDA) — សមាជិកក្រុមប្រឹក្សាភិបាល អគ្គលេខាធិការ និងអ្នកនាំពាក្យ | HDC',

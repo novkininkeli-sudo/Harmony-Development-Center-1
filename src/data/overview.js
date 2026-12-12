@@ -565,11 +565,13 @@ export const overviewData = {
           "position": "សមាជិកក្រុមប្រឹក្សាភិបាល និងអគ្គលេខាធិការ",
           "image": "/images/team/member6.webp"
         },
+        /* Hidden per request: H.E. Sary Bothchakrya
         {
           "name": "លោកស្រី សារី បុត្រចរិយា",
           "position": "សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាច្បាប់",
           "image": "/images/team/member2.webp"
         },
+        */
         {
           "name": "លោកជំទាវ ឌី រដ្ឋា",
           "position": "សមាជិកក្រុមប្រឹក្សាភិបាល និងនាយិកាប្រតិបត្តិ",
@@ -1291,11 +1293,13 @@ export const overviewData = {
           "position": "Board & Secretary General",
           "image": "/images/team/member6.webp"
         },
+        /* Hidden per request: H.E. Sary Bothchakrya
         {
           "name": "Ms. SARY BOTHCHAKRYA",
           "position": "Board & Legal Advisor",
           "image": "/images/team/member2.webp"
         },
+        */
         {
           "name": "H.E. DY RATHA",
           "position": "Board & Chief Executive Officer",
