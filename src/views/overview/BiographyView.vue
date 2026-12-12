@@ -360,7 +360,7 @@ const memberProfiles = computed(() => {
     {
       slug: 'board-legal-advisor',
       aliases: ['legal-advisor'],
-      name: isKh ? 'លោកជំទាវ សារី បុត្រចរិយា' : 'H.E. SARY BOTHCHAKRYA',
+      name: isKh ? 'សារី បុត្រចរិយា' : 'SARY BOTHCHAKRYA',
       position: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាច្បាប់' : 'Board & Legal Advisor',
       subtitle: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាច្បាប់' : 'Board Member & Legal Advisor',
       title: isKh ? 'ជីវប្រវត្តិវិជ្ជាជីវៈ និងបទពិសោធន៍ផ្នែកច្បាប់' : 'Professional Legal Biography & Background',
@@ -370,8 +370,8 @@ const memberProfiles = computed(() => {
         : 'Civil & Criminal Litigation | Family Law & Succession | Labour Law | Commercial & Contractual Matters | ADR',
       image: member7Img,
       intro: isKh
-        ? 'លោកជំទាវ សារី បុត្រចរិយា គឺជាមេធាវីកម្ពុជា ដែលបានចុះឈ្មោះជាសមាជិកនៃគណៈមេធាវីនៃព្រះរាជាណាចក្រកម្ពុជា និងមានបទពិសោធន៍វិជ្ជាជីវៈផ្នែកច្បាប់ជាង ១០ ឆ្នាំ។ លោកស្រីមានមូលដ្ឋានជំនាញ និងបទពិសោធន៍យ៉ាងទូលំទូលាយក្នុងវិស័យវិវាទតុលាការ ការដោះស្រាយវិវាទ ការប្រឹក្សាយោបល់ផ្នែកច្បាប់ និងការតំណាងឱ្យអតិថិជន ដោយផ្តល់សេវាច្បាប់ជូនបុគ្គល សហគ្រាស និងអង្គការនានា ក្នុងកិច្ចការផ្លូវច្បាប់ជាច្រើនប្រភេទ។'
-        : 'H.E. SARY BOTHCHAKRYA is a Cambodian lawyer admitted to the Bar Association of the Kingdom of Cambodia, with more than 10 years of professional legal experience. She has developed substantial expertise in litigation, dispute resolution, legal advisory, and client representation, serving individuals, businesses, and organizations in complex legal matters.',
+        ? 'សារី បុត្រចរិយា គឺជាមេធាវីកម្ពុជា ដែលបានចុះឈ្មោះជាសមាជិកនៃគណៈមេធាវីនៃព្រះរាជាណាចក្រកម្ពុជា និងមានបទពិសោធន៍វិជ្ជាជីវៈផ្នែកច្បាប់ជាង ១០ ឆ្នាំ។ លោកស្រីមានមូលដ្ឋានជំនាញ និងបទពិសោធន៍យ៉ាងទូលំទូលាយក្នុងវិស័យវិវាទតុលាការ ការដោះស្រាយវិវាទ ការប្រឹក្សាយោបល់ផ្នែកច្បាប់ និងការតំណាងឱ្យអតិថិជន ដោយផ្តល់សេវាច្បាប់ជូនបុគ្គល សហគ្រាស និងអង្គការនានា ក្នុងកិច្ចការផ្លូវច្បាប់ជាច្រើនប្រភេទ។'
+        : 'SARY BOTHCHAKRYA is a Cambodian lawyer admitted to the Bar Association of the Kingdom of Cambodia, with more than 10 years of professional legal experience. She has developed substantial expertise in litigation, dispute resolution, legal advisory, and client representation, serving individuals, businesses, and organizations in complex legal matters.',
       sections: [
         {
           title: isKh ? 'វិស័យជំនាញ និងការអនុវត្តច្បាប់ស្នូល' : 'Principal Areas of Legal Practice',
@@ -412,7 +412,7 @@ const memberProfiles = computed(() => {
           ]
         }
       ],
-      footer: isKh ? 'លោកជំទាវ សារី បុត្រចរិយា | ជីវប្រវត្តិវិជ្ជាជីវៈផ្នែកច្បាប់' : 'H.E. SARY BOTHCHAKRYA | PROFESSIONAL LEGAL BACKGROUND'
+      footer: isKh ? 'សារី បុត្រចរិយា | ជីវប្រវត្តិវិជ្ជាជីវៈផ្នែកច្បាប់' : 'SARY BOTHCHAKRYA | PROFESSIONAL LEGAL BACKGROUND'
     },
 
     {

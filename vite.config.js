@@ -317,8 +317,8 @@ function generateOgManifestPlugin() {
         },
         {
           paths: ['/overview/biography/board-legal-advisor', '/overview/biography/legal-advisor'],
-          title: 'លោកជំទាវ សារី បុត្រចរិយា (H.E. SARY BOTHCHAKRYA) — សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាច្បាប់ | HDC',
-          desc: 'លោកជំទាវ សារី បុត្រចរិយា គឺជាមេធាវីកម្ពុជា ដែលមានបទពិសោធន៍វិជ្ជាជីវៈផ្នែកច្បាប់ជាង ១០ ឆ្នាំ។',
+          title: 'សារី បុត្រចរិយា (SARY BOTHCHAKRYA) — សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាច្បាប់ | HDC',
+          desc: 'សារី បុត្រចរិយា គឺជាមេធាវីកម្ពុជា ដែលមានបទពិសោធន៍វិជ្ជាជីវៈផ្នែកច្បាប់ជាង ១០ ឆ្នាំ។',
           img: '/images/og/leaders/member-2.jpg'
         },
         {
