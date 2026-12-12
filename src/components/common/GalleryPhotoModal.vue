@@ -201,6 +201,7 @@
 import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue';
 import { ChevronUp, ChevronDown, Share2, Copy, Send, Check } from 'lucide-vue-next';
 import { useLanguage } from '../../composables/useLanguage.js';
+import { getPublicShareOrigin, buildFacebookShareUrl } from '../../utils/shareUrl.js';
 import BaseModal from './BaseModal.vue';
 
 const { lang } = useLanguage();
@@ -278,7 +279,7 @@ watch(() => props.isOpen, (open) => {
 });
 
 const singlePhotoShareUrl = computed(() => {
-  const base = typeof window !== 'undefined' ? window.location.origin : 'https://www.kouprengpret.com';
+  const base = getPublicShareOrigin();
   const num = activeIndex.value + 1;
   if (props.eventId) {
     return `${base}/events/main-events?event=${encodeURIComponent(props.eventId)}&photo=${num}`;
@@ -308,9 +309,7 @@ const singlePhotoShareText = computed(() => {
   return photoContextExcerpt.value ? `${prefix}\n\n${photoContextExcerpt.value}` : prefix;
 });
 
-const facebookPhotoShareHref = computed(() =>
-  `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(singlePhotoShareUrl.value)}&quote=${encodeURIComponent(singlePhotoShareText.value)}`
-);
+const facebookPhotoShareHref = computed(() => buildFacebookShareUrl(singlePhotoShareUrl.value));
 
 const telegramPhotoShareHref = computed(() =>
   `https://t.me/share/url?url=${encodeURIComponent(singlePhotoShareUrl.value)}&text=${encodeURIComponent(singlePhotoShareText.value)}`

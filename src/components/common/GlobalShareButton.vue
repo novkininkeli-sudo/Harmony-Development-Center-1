@@ -117,6 +117,7 @@ import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute } from 'vue-router';
 import { Share2, Send, Copy, Check, X } from 'lucide-vue-next';
 import { useLanguage } from '../../composables/useLanguage.js';
+import { getPublicShareOrigin, buildFacebookShareUrl } from '../../utils/shareUrl.js';
 
 const { lang } = useLanguage();
 const route = useRoute();
@@ -354,9 +355,9 @@ watch(lang, () => {
   });
 });
 
-// Clean, human-readable page URL (no messy query parameters)
+// Clean, human-readable page URL (uses public HTTPS origin so Facebook sharer always attaches the preview)
 const shareUrl = computed(() => {
-  const base = typeof window !== 'undefined' ? window.location.origin : 'https://www.kouprengpret.com';
+  const base = getPublicShareOrigin();
   return `${base}${route.fullPath || '/'}`;
 });
 
@@ -364,9 +365,7 @@ const shareText = computed(() =>
   pageMeta.value.desc ? `${pageMeta.value.title}\n\n${pageMeta.value.desc}` : pageMeta.value.title
 );
 
-const fbHref = computed(() =>
-  `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl.value)}&quote=${encodeURIComponent(shareText.value)}`
-);
+const fbHref = computed(() => buildFacebookShareUrl(shareUrl.value));
 
 const tgHref = computed(() =>
   `https://t.me/share/url?url=${encodeURIComponent(shareUrl.value)}&text=${encodeURIComponent(shareText.value)}`
@@ -398,9 +397,9 @@ const shareInstagramOrMore = async () => {
   await copyCaptionAndLink('instagram');
 };
 
-// Clean, human-readable photo content URL (no messy query parameters)
+// Clean, human-readable photo content URL (uses public HTTPS origin so Facebook sharer always attaches the preview)
 const photoShareUrl = computed(() => {
-  const base = typeof window !== 'undefined' ? window.location.origin : 'https://www.kouprengpret.com';
+  const base = getPublicShareOrigin();
   const num = activePhotoShare.value?.num;
   const pathname = route.path || '/';
   if (num && pathname !== '/' && pathname !== '/events/main-events') {
@@ -416,9 +415,7 @@ const photoShareText = computed(() => {
   return pageMeta.value.desc ? `${head}\n\n${pageMeta.value.desc}` : head;
 });
 
-const photoFbHref = computed(() =>
-  `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(photoShareUrl.value)}&quote=${encodeURIComponent(photoShareText.value)}`
-);
+const photoFbHref = computed(() => buildFacebookShareUrl(photoShareUrl.value));
 
 const photoTgHref = computed(() =>
   `https://t.me/share/url?url=${encodeURIComponent(photoShareUrl.value)}&text=${encodeURIComponent(photoShareText.value)}`

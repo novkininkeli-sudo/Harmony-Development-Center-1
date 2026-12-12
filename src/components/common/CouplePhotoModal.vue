@@ -270,6 +270,7 @@
 <script setup>
 import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue';
 import { useLanguage } from '../../composables/useLanguage.js';
+import { getPublicShareOrigin, buildFacebookShareUrl } from '../../utils/shareUrl.js';
 import { useCoupleAudio } from '../../composables/useCoupleAudio.js';
 import BaseModal from './BaseModal.vue';
 import { ChevronUp, ChevronDown, Heart, X, Volume2, Play, Pause, BookOpen, Share2, Send, Copy, Check } from 'lucide-vue-next';
@@ -364,7 +365,7 @@ const coupleShareTitle = computed(() => {
 });
 
 const coupleShareUrl = computed(() => {
-  const base = typeof window !== 'undefined' ? window.location.origin : 'https://www.kouprengpret.com';
+  const base = getPublicShareOrigin();
   const c = currentCouple.value;
   const num = c?.number ?? currentIndex.value;
   const baseLink = `${base}${props.shareBasePath}?couple=${encodeURIComponent(String(num))}`;
@@ -375,9 +376,7 @@ const coupleShareText = computed(() =>
   `${coupleShareTitle.value} (${coupleBadge.value})\n${coupleSubtitle.value}`
 );
 
-const facebookCoupleShareHref = computed(() =>
-  `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(coupleShareUrl.value)}&quote=${encodeURIComponent(coupleShareText.value)}`
-);
+const facebookCoupleShareHref = computed(() => buildFacebookShareUrl(coupleShareUrl.value));
 
 const telegramCoupleShareHref = computed(() =>
   `https://t.me/share/url?url=${encodeURIComponent(coupleShareUrl.value)}&text=${encodeURIComponent(coupleShareText.value)}`

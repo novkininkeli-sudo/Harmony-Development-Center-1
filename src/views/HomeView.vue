@@ -706,6 +706,7 @@
 <script setup>
 import { computed, ref, onMounted, onUnmounted } from 'vue';
 import { useLanguage } from '../composables/useLanguage.js';
+import { getPublicShareOrigin, buildFacebookShareUrl } from '../utils/shareUrl.js';
 import { packagesData } from '../data/packages.js';
 import LeftSidebar from '../components/layout/LeftSidebar.vue';
 import RightSidebar from '../components/layout/RightSidebar.vue';
@@ -841,7 +842,7 @@ const dismissWelcome = () => {
 const popupShareOpen = ref(false);
 const popupCopied = ref('');
 const popupShareUrl = computed(() => {
-  const base = typeof window !== 'undefined' ? window.location.origin : 'https://www.kouprengpret.com';
+  const base = getPublicShareOrigin();
   return `${base}/events/main-events?event=05-dec-2026`;
 });
 const popupShareText = computed(() => {
@@ -855,9 +856,7 @@ const popupShareText = computed(() => {
   const paragraph = body.length > 320 ? `${body.slice(0, 317)}...` : body;
   return paragraph ? `${ev?.title || ''}\n\n${paragraph}` : (ev?.title || 'KouPrenGPret HDC');
 });
-const popupFacebookShareHref = computed(() =>
-  `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(popupShareUrl.value)}&quote=${encodeURIComponent(popupShareText.value)}`
-);
+const popupFacebookShareHref = computed(() => buildFacebookShareUrl(popupShareUrl.value));
 const popupTelegramShareHref = computed(() =>
   `https://t.me/share/url?url=${encodeURIComponent(popupShareUrl.value)}&text=${encodeURIComponent(popupShareText.value)}`
 );

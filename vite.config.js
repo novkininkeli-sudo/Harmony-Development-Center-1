@@ -239,17 +239,52 @@ function generateOgManifestPlugin() {
 
       // Map individual /overview/biography/:slug routes to each leader's 1200x630 landscape OG portrait card
       const biographyRouteMap = [
-        { paths: ['/overview/biography', '/overview/biography/founder'], title: 'PICH CHETRA — Founder & Chairman | HDC', img: '/images/og/leaders/founder.jpg' },
-        { paths: ['/overview/biography/co-founder-president', '/overview/biography/president'], title: 'CHAN DAVY — Co-Founder & President | HDC', img: '/images/og/leaders/member-1.jpg' },
-        { paths: ['/overview/biography/board-sg-spokesperson', '/overview/biography/spokesperson'], title: 'DUCH LINDA — Board & Secretary General | HDC', img: '/images/og/leaders/member-6.jpg' },
-        { paths: ['/overview/biography/board-legal-advisor', '/overview/biography/legal-advisor'], title: 'Ms. SARY BOTHCHAKRYA — Board & Legal Advisor | HDC', img: '/images/og/leaders/member-2.jpg' },
-        { paths: ['/overview/biography/board-ceo', '/overview/biography/ceo'], title: 'H.E. DY RATHA — Board & Chief Executive Officer | HDC', img: '/images/og/leaders/member-3.jpg' },
-        { paths: ['/overview/biography/board-senior-business-advisor', '/overview/biography/senior-business-advisor'], title: 'SYNETH SOUM — Board & Senior Business Advisor | HDC', img: '/images/og/leaders/member-4.jpg' },
-        { paths: ['/overview/biography/board-director-community-development', '/overview/biography/board-community-development'], title: 'Ms. PUTH MORKOTH — Board & Director of Community Development | HDC', img: '/images/og/leaders/member-5.jpg' }
+        {
+          paths: ['/overview/biography', '/overview/biography/founder'],
+          title: 'លោក ពេជ្រ ចិត្រា (Mr. PICH CHETRA) — ស្ថាបនិក និងប្រធានក្រុមប្រឹក្សាភិបាល | HDC',
+          desc: 'លោក ពេជ្រ ចិត្រា ជាសហគ្រិន ផលិតករ អ្នកជំរុញការអភិវឌ្ឍសង្គម និងពិធីករជនជាតិខ្មែរ ដែលមានបទពិសោធន៍វិជ្ជាជីវៈជាង ៣០ ឆ្នាំ។',
+          img: '/images/og/leaders/founder.jpg'
+        },
+        {
+          paths: ['/overview/biography/co-founder-president', '/overview/biography/president'],
+          title: 'លោកស្រី ច័ន្ទ ដាវី (Mrs. CHAN DAVY) — សហស្ថាបនិក និងអគ្គនាយិកា | HDC',
+          desc: 'លោកស្រី ច័ន្ទ ដាវី គឺជាសហគ្រិន និងថ្នាក់ដឹកនាំប្រតិបត្តិជនជាតិខ្មែរ ដែលមានបទពិសោធន៍វិជ្ជាជីវៈជាង ៣០ ឆ្នាំ។',
+          img: '/images/og/leaders/member-1.jpg'
+        },
+        {
+          paths: ['/overview/biography/board-senior-business-advisor', '/overview/biography/senior-business-advisor'],
+          title: 'លោកស្រី ស៊ុំ ស៊ីណែត (Mrs. SYNETH SOUM) — សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាជាន់ខ្ពស់ផ្នែកធុរកិច្ច | HDC',
+          desc: 'លោកស្រី ស៊ុំ ស៊ីណែត ជាអ្នកដឹកនាំធុរកិច្ច អ្នកត្រួសត្រាយផ្លូវផ្នែកធនធានមនុស្ស និងជាទីប្រឹក្សាយុទ្ធសាស្ត្រ ដែលមានបទពិសោធន៍ជាង ៣០ ឆ្នាំ។',
+          img: '/images/og/leaders/member-4.jpg'
+        },
+        {
+          paths: ['/overview/biography/board-legal-advisor', '/overview/biography/legal-advisor'],
+          title: 'លោកជំទាវ សារី បុត្រចរិយា (H.E. SARY BOTHCHAKRYA) — សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាច្បាប់ | HDC',
+          desc: 'លោកជំទាវ សារី បុត្រចរិយា គឺជាមេធាវីកម្ពុជា ដែលមានបទពិសោធន៍វិជ្ជាជីវៈផ្នែកច្បាប់ជាង ១០ ឆ្នាំ។',
+          img: '/images/og/leaders/member-2.jpg'
+        },
+        {
+          paths: ['/overview/biography/board-sg-spokesperson', '/overview/biography/spokesperson'],
+          title: 'លោកស្រី ឌុច លីនដា (Mrs. DUCH LINDA) — សមាជិកក្រុមប្រឹក្សាភិបាល អគ្គលេខាធិការ និងអ្នកនាំពាក្យ | HDC',
+          desc: 'លោកស្រី ឌុច លីនដា ជាសហគ្រិន និងថ្នាក់ដឹកនាំស្ថាប័ន ដែលមានបទពិសោធន៍វិជ្ជាជីវៈចម្រុះជាង ៣០ ឆ្នាំ។',
+          img: '/images/og/leaders/member-6.jpg'
+        },
+        {
+          paths: ['/overview/biography/board-ceo', '/overview/biography/ceo'],
+          title: 'លោកជំទាវ ឌី រដ្ឋា (H.E. DY RATHA) — សមាជិកក្រុមប្រឹក្សាភិបាល និងនាយិកាប្រតិបត្តិ | HDC',
+          desc: 'លោកជំទាវ ឌី រដ្ឋា ជាថ្នាក់ដឹកនាំប្រតិបត្តិ អ្នកគ្រប់គ្រងផ្នែកអប់រំ និងជាសហគ្រិនកម្ពុជា ដែលមានបទពិសោធន៍ជិត ៣០ ឆ្នាំ។',
+          img: '/images/og/leaders/member-3.jpg'
+        },
+        {
+          paths: ['/overview/biography/board-director-community-development', '/overview/biography/board-community-development'],
+          title: 'លោកស្រី ពុធ មរកត (Mrs. PUTH MORKOTH) — សមាជិកក្រុមប្រឹក្សាភិបាល និងនាយិកាអភិវឌ្ឍន៍សហគមន៍ | HDC',
+          desc: 'លោកស្រី ពុធ មរកត ជានាយិកាអភិវឌ្ឍន៍សហគមន៍ និងជាសមាជិកក្រុមប្រឹក្សាភិបាលនៃមជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)។',
+          img: '/images/og/leaders/member-5.jpg'
+        }
       ]
       for (const b of biographyRouteMap) {
         for (const p of b.paths) {
-          routes[p] = { title: b.title, images: [b.img] }
+          routes[p] = { title: b.title, desc: b.desc, images: [b.img] }
         }
       }
 

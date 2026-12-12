@@ -220,6 +220,7 @@ export default function handler(req, res) {
         ? manifestRoute.imagesEn
         : (Array.isArray(manifestRoute?.images) ? manifestRoute.images : []));
     const manifestTitle = !Array.isArray(manifestRoute) ? (manifestRoute?.title || '') : '';
+    const manifestDesc = !Array.isArray(manifestRoute) ? (manifestRoute?.desc || '') : '';
 
     const customTitle = String(req.query?.title || '').trim();
     const customDesc = String(req.query?.desc || '').trim();
@@ -229,7 +230,7 @@ export default function handler(req, res) {
       resolvedTitle = `${resolvedTitle} — ${rawLang === 'en' ? `Photo #${photoNum}` : `រូបភាពទី ${photoNum}`}`;
     }
     title = esc(resolvedTitle);
-    desc = esc(cleanExcerpt(customDesc || routeInfo.desc || 'គូព្រេងព្រឹទ្ធ KouPrenGPret - មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)', 300));
+    desc = esc(cleanExcerpt(customDesc || routeInfo.desc || manifestDesc || 'គូព្រេងព្រឹទ្ធ KouPrenGPret - មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)', 300));
 
     const exactRoutePhoto = photoNum && routePhotos[photoNum - 1] ? routePhotos[photoNum - 1] : '';
     const finalImg = safeImg || exactRoutePhoto || routePhotos[0] || routeInfo.img || '/images/og-image.png';
@@ -243,6 +244,22 @@ export default function handler(req, res) {
   const canonicalUrl = `${origin}${targetUrl}`;
   const safeTargetAttr = esc(targetUrl);
   const safeTargetJs = JSON.stringify(targetUrl);
+
+  const userAgent = String(req.headers['user-agent'] || '');
+  const isCrawler = /facebookexternalhit|facebot|meta-externalagent|meta-externalfetcher|telegrambot|twitterbot|whatsapp|linkedinbot|slackbot|discordbot|pinterest|zalo/i.test(userAgent);
+  const reqUrl = String(req.url || '');
+  // Only redirect human visitors hitting the /p shortlink; never emit self-redirecting meta-refresh for crawlers
+  const shouldRedirect = !isCrawler && reqUrl.startsWith('/p');
+  const redirectTags = shouldRedirect
+    ? `\n  <meta http-equiv="refresh" content="0;url=${safeTargetAttr}" />\n  <script>window.location.replace(${safeTargetJs});</script>`
+    : '';
+
+  const imgExt = imgUrl.split('?')[0].split('.').pop()?.toLowerCase();
+  const imgMime = imgExt === 'png' ? 'image/png' : imgExt === 'webp' ? 'image/webp' : 'image/jpeg';
+  const isLandscapeOgCard = imgUrl.includes('/images/og/') || imgUrl.endsWith('/images/og-image.png');
+  const imgDimTags = isLandscapeOgCard
+    ? `\n  <meta property="og:image:width" content="1200" />\n  <meta property="og:image:height" content="630" />`
+    : '';
 
   const html = `<!doctype html>
 <html lang="${rawLang}">
@@ -258,13 +275,13 @@ export default function handler(req, res) {
   <meta property="og:url" content="${esc(canonicalUrl)}" />
   <meta property="og:image" content="${esc(imgUrl)}" />
   <meta property="og:image:secure_url" content="${esc(imgUrl)}" />
+  <meta property="og:image:type" content="${imgMime}" />${imgDimTags}
+  <meta property="og:image:alt" content="${title}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${title}" />
   <meta name="twitter:description" content="${desc}" />
   <meta name="twitter:image" content="${esc(imgUrl)}" />
-  <link rel="canonical" href="${esc(canonicalUrl)}" />
-  <meta http-equiv="refresh" content="0;url=${safeTargetAttr}" />
-  <script>window.location.replace(${safeTargetJs});</script>
+  <link rel="canonical" href="${esc(canonicalUrl)}" />${redirectTags}
 </head>
 <body style="font-family:sans-serif;max-width:680px;margin:40px auto;padding:20px;text-align:center;color:#0b1c3c;">
   <img src="${esc(imgUrl)}" alt="${title}" style="max-width:100%;max-height:360px;border-radius:12px;margin-bottom:16px;" />
@@ -275,6 +292,7 @@ export default function handler(req, res) {
 </html>`;
 
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Vary', 'User-Agent');
   res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=300');
   res.status(200).send(html);
 }

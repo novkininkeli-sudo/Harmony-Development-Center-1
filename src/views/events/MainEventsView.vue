@@ -574,6 +574,7 @@
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useLanguage } from '../../composables/useLanguage.js';
+import { getPublicShareOrigin, buildFacebookShareUrl } from '../../utils/shareUrl.js';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
@@ -1186,7 +1187,7 @@ const copiedState = ref('');
 let copyTimer = null;
 
 const shareableEventUrl = computed(() => {
-  const base = typeof window !== 'undefined' ? window.location.origin : 'https://www.kouprengpret.com';
+  const base = getPublicShareOrigin();
   return `${base}/events/main-events?event=${encodeURIComponent(activeEvent.value.id)}`;
 });
 
@@ -1201,9 +1202,7 @@ const shareSummaryText = computed(() => {
   return paragraph ? `${activeEvent.value.title}\n\n${paragraph}` : activeEvent.value.title;
 });
 
-const facebookShareHref = computed(() =>
-  `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareableEventUrl.value)}&quote=${encodeURIComponent(shareSummaryText.value)}`
-);
+const facebookShareHref = computed(() => buildFacebookShareUrl(shareableEventUrl.value));
 
 const telegramShareHref = computed(() =>
   `https://t.me/share/url?url=${encodeURIComponent(shareableEventUrl.value)}&text=${encodeURIComponent(shareSummaryText.value)}`

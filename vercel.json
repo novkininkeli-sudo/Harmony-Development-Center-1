@@ -30,7 +30,7 @@
         {
           "type": "header",
           "key": "user-agent",
-          "value": ".*(facebookexternalhit|Facebot|TelegramBot|Twitterbot|WhatsApp|LinkedInBot|Slackbot|Discordbot|Pinterest|Zalo).*"
+          "value": ".*(facebookexternalhit|Facebot|meta-externalagent|meta-externalfetcher|Meta-ExternalAgent|Meta-ExternalFetcher|TelegramBot|Twitterbot|WhatsApp|LinkedInBot|Slackbot|Discordbot|Pinterest|Zalo).*"
         }
       ],
       "destination": "/api/share?path=/$1"
