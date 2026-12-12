@@ -167,11 +167,11 @@
                             <span>{{ lang === 'km' ? 'សហស្ថាបនិក និងអគ្គនាយិកា' : 'Co-Founder & President' }}</span>
                           </router-link>
                           <router-link 
-                            to="/overview/biography/board-sg-spokesperson" 
-                            :class="['acc-nested-link', { active: $route.path === '/overview/biography/board-sg-spokesperson' }]"
+                            to="/overview/biography/board-senior-business-advisor" 
+                            :class="['acc-nested-link', { active: $route.path === '/overview/biography/board-senior-business-advisor' }]"
                             @click="onNavClick"
                           >
-                            <span>{{ lang === 'km' ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងអគ្គលេខាធិការ' : 'Board & Secretary General' }}</span>
+                            <span>{{ lang === 'km' ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាជាន់ខ្ពស់ផ្នែកធុរកិច្ច' : 'Board & Senior Business Advisor' }}</span>
                           </router-link>
                           <router-link 
                             to="/overview/biography/board-legal-advisor" 
@@ -181,18 +181,18 @@
                             <span>{{ lang === 'km' ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាច្បាប់' : 'Board & Legal Advisor' }}</span>
                           </router-link>
                           <router-link 
+                            to="/overview/biography/board-sg-spokesperson" 
+                            :class="['acc-nested-link', { active: $route.path === '/overview/biography/board-sg-spokesperson' }]"
+                            @click="onNavClick"
+                          >
+                            <span>{{ lang === 'km' ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងអគ្គលេខាធិការ' : 'Board & Secretary General' }}</span>
+                          </router-link>
+                          <router-link 
                             to="/overview/biography/board-ceo" 
                             :class="['acc-nested-link', { active: $route.path === '/overview/biography/board-ceo' }]"
                             @click="onNavClick"
                           >
                             <span>{{ lang === 'km' ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងនាយិកាប្រតិបត្តិ' : 'Board & CEO' }}</span>
-                          </router-link>
-                          <router-link 
-                            to="/overview/biography/board-senior-business-advisor" 
-                            :class="['acc-nested-link', { active: $route.path === '/overview/biography/board-senior-business-advisor' }]"
-                            @click="onNavClick"
-                          >
-                            <span>{{ lang === 'km' ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាជាន់ខ្ពស់ផ្នែកធុរកិច្ច' : 'Board & Senior Business Advisor' }}</span>
                           </router-link>
                           <router-link 
                             to="/overview/biography/board-director-community-development" 

@@ -4,7 +4,7 @@
 
     <main class="main-content-pane">
       <div class="bio-page-wrapper">
-        <!-- Top Action Bar (Breadcrumbs & PDF Download) -->
+        <!-- Top Action Bar (Breadcrumbs) -->
         <div class="bio-top-bar">
           <nav class="breadcrumb-trail" aria-label="Breadcrumb">
             <router-link to="/">{{ t.nav.home }}</router-link>
@@ -19,18 +19,6 @@
               <span class="active-crumb">{{ activeMember.position }}</span>
             </template>
           </nav>
-
-          <!-- PDF Download Button (Available for Founder) -->
-          <a 
-            v-if="activeMember?.pdfUrl" 
-            :href="activeMember.pdfUrl" 
-            target="_blank" 
-            class="bio-pdf-btn"
-            :title="lang === 'km' ? 'ទាញយកឯកសារជីវប្រវត្តិផ្លូវការ (PDF)' : 'Download Official Biography (PDF)'"
-          >
-            <FileDown size="14" />
-            <span>{{ lang === 'km' ? 'ទាញយក PDF' : 'Download PDF' }}</span>
-          </a>
         </div>
 
         <!-- 7 Board Members Quick Navigation Tabs -->
@@ -155,7 +143,7 @@ import { useLanguage } from '../../composables/useLanguage.js';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import LeaderPhotoModal from '../../components/common/LeaderPhotoModal.vue';
-import { Maximize2, X, FileDown } from 'lucide-vue-next';
+import { Maximize2, X } from 'lucide-vue-next';
 
 import pichChetraImg from '../../assets/man-president.jpg';
 import chanDavyImg from '../../assets/president.webp';
@@ -175,7 +163,7 @@ const memberProfiles = computed(() => {
     {
       slug: 'founder',
       aliases: ['founder-board-of-directors'],
-      name: isKh ? 'ពេជ្រ ចិត្រា' : 'PICH CHETRA',
+      name: isKh ? 'លោក ពេជ្រ ចិត្រា' : 'Mr. PICH CHETRA',
       position: isKh ? 'ស្ថាបនិក និងប្រធានក្រុមប្រឹក្សាភិបាល' : 'Founder & Chairman',
       subtitle: isKh ? 'ស្ថាបនិក និងប្រធានក្រុមប្រឹក្សាភិបាល' : 'Founder & Chairman of the Board of Directors',
       title: isKh ? 'ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'Professional Biography',
@@ -184,17 +172,17 @@ const memberProfiles = computed(() => {
         ? 'នវានុវត្តន៍ផ្នែកបដិសណ្ឋារកិច្ច និងទេសចរណ៍ | សុខុមាលភាព | ការអប់រំ | ភាពយន្ត ប្រព័ន្ធផ្សព្វផ្សាយ និងការកម្សាន្ត' 
         : 'Hospitality & Tourism Innovation | Wellness | Education | Film, Media & Entertainment',
       image: pichChetraImg,
-      pdfUrl: isKh ? '/documents/Pich_Chetra_Professional_Biography_KH_Updated.pdf' : '/documents/Pich_Chetra_Professional_Biography_EN.pdf',
       intro: t.value?.overview?.biography?.intro || (isKh 
-        ? 'ពេជ្រ ចិត្រា ជាសហគ្រិន ផលិតករ អ្នកជំរុញការអភិវឌ្ឍសង្គម និងពិធីករជនជាតិខ្មែរ ដែលមានបទពិសោធន៍វិជ្ជាជីវៈជាង ៣០ ឆ្នាំ ក្នុងវិស័យបដិសណ្ឋារកិច្ច ការដឹកនាំសាជីវកម្ម ការគ្រប់គ្រង និងអភិវឌ្ឍម៉ាកយីហោ ព្រមទាំងឧស្សាហកម្មច្នៃប្រឌិត។ ការងាររបស់លោកផ្សារភ្ជាប់នវានុវត្តន៍អាជីវកម្មជាមួយការអភិរក្សវប្បធម៌ខ្មែរ ការអប់រំ និងការលើកកម្ពស់សុខដុមរមនារបស់គូស្វាមីភរិយា អាជីព គ្រួសារ និងសហគមន៍។'
-        : 'Mr. PICH CHETRA is a Cambodian entrepreneur, producer, advocate, and host with over 30 years of professional experience across hospitality, corporate leadership, brand building, and creative industries. His work integrates business innovation with cultural preservation, education, and marital, career, and family harmony.'),
+        ? 'លោក ពេជ្រ ចិត្រា ជាសហគ្រិន ផលិតករ អ្នកជំរុញការអភិវឌ្ឍសង្គម និងពិធីករជនជាតិខ្មែរ ដែលមានបទពិសោធន៍វិជ្ជាជីវៈជាង ៣០ ឆ្នាំ ក្នុងវិស័យបដិសណ្ឋារកិច្ច ការដឹកនាំសាជីវកម្ម ការគ្រប់គ្រង និងអភិវឌ្ឍម៉ាកយីហោ ព្រមទាំងឧស្សាហកម្មច្នៃប្រឌិត។ ការងាររបស់លោកផ្សារភ្ជាប់នវានុវត្តន៍អាជីវកម្មជាមួយការអភិរក្សវប្បធម៌ខ្មែរ ការអប់រំ និងការលើកកម្ពស់សុខដុមរមនារបស់គូស្វាមីភរិយា អាជីព គ្រួសារ និងសហគមន៍។'
+        : 'Mr. Pich Chetra is a Cambodian entrepreneur, producer, advocate, and host with over 30 years of professional experience across hospitality, corporate leadership, brand building, and creative industries. His work integrates business innovation with cultural preservation, education, and marital, career, and family harmony.'),
       sections: t.value?.overview?.biography?.sections || [],
-      footer: isKh ? 'ពេជ្រ ចិត្រា | ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'PICH CHETRA | PROFESSIONAL BIOGRAPHY'
+      footer: isKh ? 'លោក ពេជ្រ ចិត្រា | ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'Mr. Pich Chetra | PROFESSIONAL BIOGRAPHY'
     },
+
     {
       slug: 'co-founder-president',
       aliases: ['president', 'chan-davy'],
-      name: isKh ? 'ច័ន្ទ ដាវី' : 'CHAN DAVY',
+      name: isKh ? 'លោកស្រី ច័ន្ទ ដាវី' : 'Mrs. CHAN DAVY',
       position: isKh ? 'សហស្ថាបនិក និងអគ្គនាយិកា' : 'Co-Founder & President',
       subtitle: isKh 
         ? 'សហស្ថាបនិក និងអគ្គនាយិកា' 
@@ -207,7 +195,7 @@ const memberProfiles = computed(() => {
       image: chanDavyImg,
       intro: isKh
         ? 'លោកស្រី ច័ន្ទ ដាវី គឺជាសហគ្រិន និងថ្នាក់ដឹកនាំប្រតិបត្តិជនជាតិខ្មែរ ដែលមានបទពិសោធន៍វិជ្ជាជីវៈជាង ៣០ឆ្នាំ លើវិស័យគ្រប់គ្រងសាជីវកម្ម អភិវឌ្ឍន៍អាជីវកម្ម ប្រព័ន្ធផ្សព្វផ្សាយ បដិសណ្ឋារកិច្ច និងសហគ្រិនភាព។'
-        : 'Chan Davy is an accomplished Cambodian entrepreneur and executive leader with more than 30 years of professional experience spanning corporate leadership, business development, media, hospitality, and entrepreneurship.',
+        : 'Mrs. Chan Davy is an accomplished Cambodian entrepreneur and executive leader with more than 30 years of professional experience spanning corporate leadership, business development, media, hospitality, and entrepreneurship.',
       sections: [
         {
           title: isKh ? 'ការអប់រំ និងមូលដ្ឋានគ្រឹះវិជ្ជាជីវៈ' : 'Education & Professional Foundations',
@@ -249,13 +237,13 @@ const memberProfiles = computed(() => {
               ? 'ក្នុងនាមជា សហស្ថាបនិក និងនាយិកាគ្រប់គ្រងនៃ Koh Slaket Studios & Resort លោកស្រីបានដើរតួនាទីស្នូលក្នុងការអភិវឌ្ឍគោលដៅទេសចរណ៍ និងបដិសណ្ឋារកិច្ចដ៏មានអត្តសញ្ញាណមួយរបស់កម្ពុជា ដែលរួមបញ្ចូលធម្មជាតិ វប្បធម៌ បទពិសោធន៍ម្ហូបអាហារ ការកម្សាន្ត និងសុខុមាលភាព។'
               : 'As Co-Founder and Managing Director of Koh Slaket Studios & Resort, she has played a central role in developing a distinctive Cambodian destination that integrates hospitality, nature, culture, culinary experiences, and wellness.',
             isKh
-              ? 'ក្រៅពីសមិទ្ធផលក្នុងអាជីព និងអាជីវកម្ម លោកស្រី ដាវី ក៏មានភាពជាដៃគូដ៏រឹងមាំទាំងក្នុងជីវិតគ្រួសារ និងការងារជាមួយស្វាមី គឺ លោក ពេជ្រ ចិត្រា ដែលជាសហគ្រិន អ្នកជំនាញយុទ្ធសាស្ត្រម៉ាកយីហោ ផលិតករច្នៃប្រឌិត និងជាប្រធានក្រុមប្រឹក្សាភិបាលក្រុមហ៊ុន Koh Slaket Studios។'
+              ? 'ក្រៅពីសមិទ្ធផលក្នុងអាជីព និងអាជីវកម្ម លោកស្រី ដាវី ក៏មានភាពជាដៃគូដ៏រឹងមាំទាំងក្នុងជីវិតគ្រួសារ និងការងារជាមួយស្វាមី គឺ លោក លោក ពេជ្រ ចិត្រា ដែលជាសហគ្រិន អ្នកជំនាញយុទ្ធសាស្ត្រម៉ាកយីហោ ផលិតករច្នៃប្រឌិត និងជាប្រធានក្រុមប្រឹក្សាភិបាលក្រុមហ៊ុន Koh Slaket Studios។'
               : 'Beyond her corporate and entrepreneurial achievements, Davy shares a remarkable personal and professional partnership with her husband, Pich Chetra, an accomplished entrepreneur, branding strategist, creative producer, and Chairman of Koh Slaket Studios.',
             isKh
               ? 'អ្នកទាំងពីរបានរួមគ្នាកសាងអាជីវកម្មជាច្រើន ព្រមទាំងចិញ្ចឹមបីបាច់ និងអប់រំកូនចំនួនប្រាំមួយនាក់។ ដំណើរជីវិតរបស់អ្នកទាំងពីរឆ្លុះបញ្ចាំងពីស្មារតីពិតប្រាកដនៃ ភាពជាដៃគូសហគ្រិនរវាងស្វាមីភរិយា (Couplepreneurship) ដែលមនុស្សពីរនាក់បានរួមបញ្ចូលសមត្ថភាព ចែករំលែកការទទួលខុសត្រូវ ជម្នះឧបសគ្គ និងរីកចម្រើនជាមួយគ្នា ទាំងក្នុងជីវិតអាពាហ៍ពិពាហ៍ និងអាជីវកម្ម។'
               : 'Together, they have built several businesses while raising a family of six children. Their journey embodies the true spirit of couplepreneurship—two individuals combining their strengths, sharing responsibilities, overcoming challenges, and growing together in both marriage and business.',
             isKh
-              ? 'ខណៈដែលលោក ពេជ្រ ចិត្រា មានភាពលេចធ្លោលើចក្ខុវិស័យយុទ្ធសាស្ត្រ ការកសាងម៉ាកយីហោ និងការច្នៃប្រឌិត លោកស្រី ដាវី មានភាពរឹងមាំលើការដឹកនាំប្រតិបត្តិ ការគ្រប់គ្រងប្រតិបត្តិការ និងការអភិវឌ្ឍអាជីវកម្ម។ ភាពជាដៃគូរបស់អ្នកទាំងពីរត្រូវបានកសាងឡើងលើមូលដ្ឋាននៃការគោរពគ្នាទៅវិញទៅមក ទំនុកចិត្ត គុណតម្លៃរួម និងការប្តេជ្ញាចិត្តគាំទ្រក្តីប្រាថ្នា និងភាពជោគជ័យរបស់គ្នាទៅវិញទៅមក។'
+              ? 'ខណៈដែលលោក លោក ពេជ្រ ចិត្រា មានភាពលេចធ្លោលើចក្ខុវិស័យយុទ្ធសាស្ត្រ ការកសាងម៉ាកយីហោ និងការច្នៃប្រឌិត លោកស្រី ដាវី មានភាពរឹងមាំលើការដឹកនាំប្រតិបត្តិ ការគ្រប់គ្រងប្រតិបត្តិការ និងការអភិវឌ្ឍអាជីវកម្ម។ ភាពជាដៃគូរបស់អ្នកទាំងពីរត្រូវបានកសាងឡើងលើមូលដ្ឋាននៃការគោរពគ្នាទៅវិញទៅមក ទំនុកចិត្ត គុណតម្លៃរួម និងការប្តេជ្ញាចិត្តគាំទ្រក្តីប្រាថ្នា និងភាពជោគជ័យរបស់គ្នាទៅវិញទៅមក។'
               : 'While Chetra contributes strategic vision, branding expertise, and creative innovation, Davy brings executive leadership, operational management, and business development experience. Their partnership is built upon mutual respect, trust, shared values, and a deep commitment to supporting one another’s aspirations and achievements.'
           ]
         },
@@ -282,12 +270,155 @@ const memberProfiles = computed(() => {
           ]
         }
       ],
-      footer: isKh ? 'ច័ន្ទ ដាវី | សហស្ថាបនិក និងប្រធាន HDC' : 'CHAN DAVY | CO-FOUNDER & PRESIDENT, HDC'
+      footer: isKh ? 'លោកស្រី ច័ន្ទ ដាវី | សហស្ថាបនិក និងប្រធាន HDC' : 'CHAN DAVY | CO-FOUNDER & PRESIDENT, HDC'
     },
+
+    {
+      slug: 'board-senior-business-advisor',
+      aliases: ['senior-business-advisor'],
+      name: isKh ? 'លោកស្រី ស៊ុំ សុីណែត' : 'Mrs. SYNETH SOUM',
+      position: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាជាន់ខ្ពស់ផ្នែកធុរកិច្ច' : 'Board & Senior Business Advisor',
+      subtitle: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាជាន់ខ្ពស់ផ្នែកធុរកិច្ច' : 'Board & Senior Business Advisor',
+      title: isKh ? 'ប្រវត្តិរូបវិជ្ជាជីវៈ' : 'Professional Biography',
+      focusLabel: isKh ? 'វិស័យជំនាញស្នូល៖' : 'Core Expertise & Focus:',
+      focus: isKh 
+        ? 'ទីប្រឹក្សាយុទ្ធសាស្ត្រ | អ្នកត្រួសត្រាយផ្លូវក្នុងវិស័យស្វែងរក និងជ្រើសរើសថ្នាក់ដឹកនាំជាន់ខ្ពស់ | អ្នកជំនាញយុទ្ធសាស្ត្រធនធានមនុស្ស និងការអភិវឌ្ឍ | អ្នកណែនាំ និងបណ្តុះបណ្តាលវិជ្ជាជីវៈ' 
+        : 'Strategic Advisor | Executive Search Pioneer | Human Capital & Growth Strategist | Mentor',
+      image: member4Img,
+      intro: isKh
+        ? 'លោកស្រី ស៊ុំ សុីណែត គឺជាស្រ្តីខ្មែរមួយរូបដែលមានកិត្តិនាមក្នុងវិស័យធុរកិច្ច ជាអ្នកត្រួសត្រាយផ្លូវក្នុងវិស័យធនធានមនុស្ស និងជាទីប្រឹក្សាយុទ្ធសាស្ត្រ ដែលមានបទពិសោធន៍ទូលំទូលាយ។ តាមរយៈអាជីពការងារ លោកស្រីបានចូលរួមចំណែកក្នុងការអភិវឌ្ឍ និងលើកកម្ពស់ទិដ្ឋភាពវិជ្ជាជីវៈសម័យទំនើបនៅកម្ពុជា។ ស្នាដៃការងាររបស់លោកស្រីផ្តោតសំខាន់លើការយល់ដឹង និងការអភិវឌ្ឍសក្តានុពលរបស់មនុស្ស។'
+        : 'Mrs. SYNETH SOUM is a distinguished Cambodian business leader, human capital pioneer, and strategic advisor whose career helped shape the country’s modern professional landscape—and whose life’s work centers on understanding, empowering, and developing people. She brings over 30 years of professional experience, including 25 years of specialized expertise in human resources, executive search, talent acquisition, leadership development, and organizational strategy.',
+      sections: isKh
+        ? [
+            {
+              title: '',
+              paragraphs: [
+                'លោកស្រីមានបទពិសោធន៍វិជ្ជាជីវៈការងារជាង ៣០ ឆ្នាំ ក្នុងនោះមានបទពិសោធន៍ជំនាញច្បាស់លាស់រយៈពេល ២៥ ឆ្នាំ លើវិស័យគ្រប់គ្រងធនធានមនុស្ស ការស្វែងរក និងជ្រើសរើសថ្នាក់ដឹកនាំជាន់ខ្ពស់ ការទាក់ទាញ និងជ្រើសរើសធនធានមនុស្ស ការអភិវឌ្ឍភាពជាអ្នកដឹកនាំ និងការរៀបចំយុទ្ធសាស្ត្រអភិវឌ្ឍស្ថាប័ន។'
+              ]
+            },
+            {
+              title: 'បទពិសោធន៍វិជ្ជាជីវៈ និងការដឹកនាំក្រុមហ៊ុន Great Alliances',
+              paragraphs: [
+                'លោកស្រី បានកសាងមូលដ្ឋានគ្រឹះនៃអាជីពវិជ្ជាជីវៈជាមួយស្ថាប័ន និងក្រុមហ៊ុនជាតិ អន្តរជាតិ ល្បីៗ រួមមាន Bates Asia, Century 21 Real Estate (នៅសហរដ្ឋអាមេរិក) និង PwC Cambodia។',
+                'តាមរយៈការបណ្តុះបណ្តាល និងការអភិវឌ្ឍសមត្ថភាពស្របតាមស្តង់ដាសាជីវកម្មអន្តរជាតិ ព្រមទាំងការអនុវត្តល្អៗលើការគ្រប់គ្រងមនុស្ស និងវប្បធម៌ស្ថាប័ន លោកស្រីបានបង្កើតក្រុមហ៊ុន Great Alliances និងដឹកនាំក្រុមហ៊ុនក្នុងតួនាទីជានាយកប្រតិបត្តិ (CEO) អស់រយៈពេលជាង ១៥ ឆ្នាំ។',
+                'ក្នុងអំឡុងពេលដែលទីផ្សារជ្រើសរើសបុគ្គលិក និងធនធានមនុស្សត្រូវបានគ្របដណ្តប់ដោយភ្នាក់ងារអន្តរជាតិឯកទេសជាច្រើន លោកស្រីបានបង្កើតកេរ្តិ៍ឈ្មោះជានាយកប្រតិបត្តិស្ត្រីខ្មែរដ៏ឆ្នើមមួយរូប ដែលបានបង្ហាញឱ្យឃើញថា ក្រុមហ៊ុនក្នុងស្រុកដែលមានជំនាញឯកទេស និងចក្ខុវិស័យច្បាស់លាស់ ក៏អាចប្រកួតប្រជែង និងទទួលបានជោគជ័យក្នុងកម្រិតស្តង់ដាអន្តរជាតិខ្ពស់បំផុតផងដែរ។'
+              ]
+            },
+            {
+              title: 'ដំណាក់កាលថ្មីនៃការប្រឹក្សាយោបល់ប្រកបដោយអត្ថន័យ',
+              paragraphs: [
+                'បន្ទាប់ពីបានបញ្ចប់តួនាទីជានាយកប្រតិបត្តិដ៏មមាញឹក និងឈានចូលដំណាក់កាលនៃការចូលនិវត្តន៍ប្រកបដោយភាពសក្តិសម លោកស្រី ស៊ុំ សុីណែត បានបន្តជ្រើសរើសការងារប្រឹក្សាយោបល់ជាផ្នែកមួយនៃជីវិតថ្មីដែលពោរពេញដោយភាពរីករាយ និងមានអត្ថន័យបំផុត។ ក្នុងដំណាក់កាលថ្មីនេះ លោកស្រីបានផ្តោតពេលវេលា បទពិសោធន៍ ប្រាជ្ញា និងថាមពលរបស់ខ្លួនលើគំនិតផ្តួចផ្តើមនានា ដែលមានគោលបំណងអភិវឌ្ឍបុគ្គល ពង្រឹងចំណងគ្រួសារ និងកសាងសហគមន៍ឱ្យមានភាពរីកចម្រើនប្រកបដោយចីរភាព។'
+              ]
+            },
+            {
+              title: 'តួនាទីនៅមជ្ឈមណ្ឌល HDC និងកិច្ចសហការយុទ្ធសាស្ត្រ',
+              paragraphs: [
+                'ដោយមានចំណង់ចំណូលចិត្តយ៉ាងជ្រាលជ្រៅចំពោះការអភិវឌ្ឍសក្តានុពលរបស់មនុស្ស លោកស្រីបានចូលរួមបម្រើការងារនៅ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (Harmony Development Center – HDC) ក្នុងតួនាទីជាសមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាជាន់ខ្ពស់ផ្នែកធុរកិច្ច (Board & Senior Business Advisor)។',
+                'នៅ HDC លោកស្រីបានប្រើប្រាស់បទពិសោធន៍ដ៏ទូលំទូលាយជាច្រើនឆ្នាំកន្លងមក ដើម្បីផ្តល់ការណែនាំ និងគាំទ្រដល់ដំណើរអភិវឌ្ឍអាជីព និងភាពជាអ្នកដឹកនាំ ស្របតាមបេសកកម្មស្នូលរបស់មជ្ឈមណ្ឌល ដែលផ្តោតលើការលើកកម្ពស់សុខុមាលភាពផ្ទាល់ខ្លួន ការពង្រឹងទំនាក់ទំនងជីវិតគូ ភាពច្បាស់លាស់ក្នុងការកំណត់ទិសដៅអាជីព និងការកសាងភាពសុខដុមរមនានៅក្នុងគ្រួសារ និងសហគមន៍។',
+                'តាមរយៈបទពិសោធន៍ក្នុងការផ្តល់ការណែនាំ និងអភិវឌ្ឍសមត្ថភាពដល់អ្នកជំនាញជាច្រើនជំនាន់ ព្រមទាំងសមត្ថភាពក្នុងការធ្វើឱ្យមានតុល្យភាពរវាងភាពជាអ្នកដឹកនាំក្នុងការងារដែលមានការទទួលខុសត្រូវខ្ពស់ និងជីវិតផ្ទាល់ខ្លួន លោកស្រីបាននាំមកនូវទស្សនៈប្រកបដោយភាពយោគយល់ ការយល់ដឹងស៊ីជម្រៅ និងភាពប្រាកដនិយម ដើម្បីចូលរួមគាំទ្រការអភិវឌ្ឍតាមដំណាក់កាលជីវិត ការរីកចម្រើនផ្ទាល់ខ្លួន និងសុខដុមរមនាក្នុងទំនាក់ទំនងគ្រួសារ។',
+                'ទន្ទឹមនឹងការបំពេញតួនាទីនៅ HDC លោកស្រីក៏បន្តចែករំលែកចំណេះដឹង និងបទពិសោធន៍ក្នុងកម្រិតថ្នាក់ដឹកនាំ តាមរយៈតួនាទីជាទីប្រឹក្សានៅក្រុមហ៊ុនបច្ចេកវិទ្យាឌីជីថល BizDimension ព្រមទាំងក្រុមហ៊ុនផ្តល់សេវាកម្មវិជ្ជាជីវៈ DFC ដោយចូលរួមចំណែកក្នុងការរៀបចំយុទ្ធសាស្ត្រប្រកបដោយចីរភាព និងការអភិវឌ្ឍភាពជាអ្នកដឹកនាំ។'
+              ]
+            },
+            {
+              title: 'ទស្សនវិជ្ជាដឹកនាំ',
+              paragraphs: [
+                'ពេញមួយដំណើរអាជីព និងស្នាដៃការងាររបស់លោកស្រី ទស្សនវិជ្ជាស្នូលដែលលោកស្រីប្រកាន់ខ្ជាប់នៅតែមានភាពច្បាស់លាស់៖ «ភាពជោគជ័យពិតប្រាកដ ចាប់ផ្តើមចេញពីសុខុមាលភាពរបស់បុគ្គលម្នាក់ៗ និងភាពរឹងមាំនៃគ្រួសារ»។',
+                'មិនថាជាការជួយណែនាំអ្នកដឹកនាំឱ្យកំណត់ទិសដៅ និងអភិវឌ្ឍអាជីព ការគាំទ្រដល់គូស្វាមីភរិយា និងគ្រួសារក្នុងការកសាងជីវិតប្រកបដោយសុខដុមរមនា ឬការផ្តល់ប្រឹក្សាដល់អង្គភាពនានាលើការរៀបចំយុទ្ធសាស្ត្រមនុស្ស និងការអភិវឌ្ឍស្ថាប័នក៏ដោយ ក៏លោកស្រីតែងតែជឿជាក់ថា៖ «នៅពេលដែលមនុស្សម្នាក់ៗរីកចម្រើន និងមានសុភមង្គលទាំងក្នុងជីវិតផ្ទាល់ខ្លួន និងជីវិតវិជ្ជាជីវៈ នោះសហគមន៍ទាំងមូលក៏នឹងរីកចម្រើន និងមានភាពរុងរឿងផងដែរ»។'
+              ]
+            }
+          ]
+        : [
+            {
+              title: 'Professional Foundations & Leadership of Great Alliances',
+              paragraphs: [
+                'She built her professional foundation with respected global brands and firms, including Bates Asia, Century 21 (United States), and PwC Cambodia. Equipping herself with international corporate standards and people & culture practices, Syneth founded Great Alliances and led it as CEO for over 15 years. At a time when the recruitment landscape was dominated by niche international agencies, she established herself as a formidable local female CEO who proved a homegrown boutique firm could compete—and win—at the highest global standards.'
+              ]
+            },
+            {
+              title: 'A Fulfilling New Chapter in Strategic Advisory',
+              paragraphs: [
+                'Having successfully stepped back from her high-powered CEO role into a well-deserved retirement, Syneth now approaches advisory work as a deeply fulfilling "fun hustle." In this vibrant next chapter, she focuses her time, wisdom, and energy on impactful initiatives that nurture individuals, strengthen families, and build thriving communities.'
+              ]
+            },
+            {
+              title: 'Role at HDC & Strategic Partnerships',
+              paragraphs: [
+                'Her passion for human potential led her to join Harmony Development Center (HDC) as a Board and Senior Business Advisor. At HDC, Syneth leverages her decades of experience guiding careers and leadership journeys to support the center’s core mission: fostering personal well-being, couples\' relationships, career clarity, and total family harmony. Having mentored generations of professionals and balanced high-stakes leadership with personal life, she brings a uniquely empathetic and grounded perspective to life-stage coaching, personal growth, and family dynamics.',
+                'Alongside her work with HDC, she continues to share her executive wisdom as an Advisor to the digital transformation firm BizDimension and professional services firm DFC, helping shape sustainable strategy and leadership growth.'
+              ]
+            },
+            {
+              title: 'Leadership Philosophy',
+              paragraphs: [
+                'Throughout her legacy, Syneth’s core philosophy remains clear: true success begins with the well-being of the individual and the strength of the family. Whether helping a leader navigate their career path, supporting couples and families in building harmonious lives, or advising organizations on people strategy, her guiding belief is that when people thrive in both their personal and professional lives, entire communities flourish.'
+              ]
+            }
+          ],
+      footer: isKh ? 'ស៊ុំ សុីណែត | ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'Mrs. Mrs. SYNETH SOUM | PROFESSIONAL BIOGRAPHY'
+    },
+
+    {
+      slug: 'board-legal-advisor',
+      aliases: ['legal-advisor'],
+      name: isKh ? 'លោកជំទាវ សារី បុត្រចរិយា' : 'H.E. SARY BOTHCHAKRYA',
+      position: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាច្បាប់' : 'Board & Legal Advisor',
+      subtitle: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាច្បាប់' : 'Board Member & Legal Advisor',
+      title: isKh ? 'ជីវប្រវត្តិវិជ្ជាជីវៈ និងបទពិសោធន៍ផ្នែកច្បាប់' : 'Professional Legal Biography & Background',
+      focusLabel: isKh ? 'វិស័យជំនាញ៖' : 'Areas of Expertise:',
+      focus: isKh 
+        ? 'វិវាទរដ្ឋប្បវេណី និងព្រហ្មទណ្ឌ | ច្បាប់គ្រួសារ និងសន្តតិកម្ម | ច្បាប់ការងារ | កិច្ចការពាណិជ្ជកម្ម និងកិច្ចសន្យា | ការដោះស្រាយវិវាទក្រៅប្រព័ន្ធតុលាការ (ADR)' 
+        : 'Civil & Criminal Litigation | Family Law & Succession | Labour Law | Commercial & Contractual Matters | ADR',
+      image: member7Img,
+      intro: isKh
+        ? 'លោកជំទាវ សារី បុត្រចរិយា គឺជាមេធាវីកម្ពុជា ដែលបានចុះឈ្មោះជាសមាជិកនៃគណៈមេធាវីនៃព្រះរាជាណាចក្រកម្ពុជា និងមានបទពិសោធន៍វិជ្ជាជីវៈផ្នែកច្បាប់ជាង ១០ ឆ្នាំ។ លោកស្រីមានមូលដ្ឋានជំនាញ និងបទពិសោធន៍យ៉ាងទូលំទូលាយក្នុងវិស័យវិវាទតុលាការ ការដោះស្រាយវិវាទ ការប្រឹក្សាយោបល់ផ្នែកច្បាប់ និងការតំណាងឱ្យអតិថិជន ដោយផ្តល់សេវាច្បាប់ជូនបុគ្គល សហគ្រាស និងអង្គការនានា ក្នុងកិច្ចការផ្លូវច្បាប់ជាច្រើនប្រភេទ។'
+        : 'H.E. SARY BOTHCHAKRYA is a Cambodian lawyer admitted to the Bar Association of the Kingdom of Cambodia, with more than 10 years of professional legal experience. She has developed substantial expertise in litigation, dispute resolution, legal advisory, and client representation, serving individuals, businesses, and organizations in complex legal matters.',
+      sections: [
+        {
+          title: isKh ? 'វិស័យជំនាញ និងការអនុវត្តច្បាប់ស្នូល' : 'Principal Areas of Legal Practice',
+          paragraphs: [
+            isKh
+              ? 'វិស័យជំនាញសំខាន់ៗរបស់លោកស្រីរួមមាន៖ វិវាទរដ្ឋប្បវេណី និងព្រហ្មទណ្ឌ ច្បាប់គ្រួសារ និងសន្តតិកម្ម ច្បាប់ការងារ និងទំនាក់ទំនងការងារ កិច្ចការពាណិជ្ជកម្ម និងកិច្ចសន្យា ព្រមទាំងការដោះស្រាយវិវាទក្រៅប្រព័ន្ធតុលាការ (ADR)។'
+              : 'Her principal areas of practice include civil and criminal litigation, family law and succession matters, labour and employment law, commercial and contractual matters, and alternative dispute resolution (ADR).'
+          ]
+        },
+        {
+          title: isKh ? 'បទពិសោធន៍ការពារសិទ្ធិមនុស្ស និងជំនួយផ្នែកច្បាប់' : 'Human Rights Advocacy & Legal Aid Experience',
+          paragraphs: [
+            isKh
+              ? 'ក្នុងដំណើរអាជីពវិជ្ជាជីវៈ លោកស្រីបានរួមបញ្ចូលបទពិសោធន៍នៃការអនុវត្តវិជ្ជាជីវៈមេធាវីឯកជន ជាមួយនឹងការងារការពារសិទ្ធិមនុស្ស និងការផ្តល់ជំនួយផ្នែកច្បាប់។ លោកស្រីធ្លាប់បំពេញការងាររយៈពេល ៣ ឆ្នាំ នៅមជ្ឈមណ្ឌលសម្ព័ន្ធភាពការងារ និងសិទ្ធិមនុស្ស (CENTRAL) ដោយទទួលបន្ទុកលើការដោះស្រាយវិវាទការងារតាមផ្លូវតុលាការ និងការសម្របសម្រួលដោះស្រាយវិវាទក្រៅប្រព័ន្ធតុលាការ។'
+              : 'Prior to and alongside her private legal practice, Ms. SARY gained valuable experience working with prominent Cambodian human rights and legal aid organizations. She served for three years at the Center for Alliance of Labor and Human Rights (CENTRAL), where she handled labour-related litigation and alternative dispute resolution.',
+            isKh
+              ? 'មុនពេលនោះ លោកស្រីក៏ធ្លាប់បម្រើការងារនៅមជ្ឈមណ្ឌលអប់រំច្បាប់សម្រាប់សហគមន៍ (CLEC) និងអង្គការការពារសិទ្ធិមនុស្សកម្ពុជា (CDP) ដោយបានចូលរួមតំណាង និងការពារក្តីជូនប្រជាពលរដ្ឋដែលរងការរំលោភបំពានសិទ្ធិ និងមិនទទួលបានការការពារស្របតាមច្បាប់។'
+              : 'Previously, she worked with the Community Legal Education Center (CLEC) and Cambodian Defenders Project (CDP), representing and defending individuals whose fundamental rights and legal protections had been abused or violated.'
+          ]
+        },
+        {
+          title: isKh ? 'ការដឹកនាំការិយាល័យមេធាវី VIKNES AND ASSOCIATES' : 'Managing Partner at VIKNES AND ASSOCIATES Law Office',
+          paragraphs: [
+            isKh
+              ? 'បច្ចុប្បន្ន លោកស្រីជាម្ចាស់ និងជាដៃគូគ្រប់គ្រងនៃ ការិយាល័យមេធាវី VIKNES AND ASSOCIATES ដោយទទួលខុសត្រូវលើការដឹកនាំ ការកំណត់ទិសដៅយុទ្ធសាស្ត្រ និងការគ្រប់គ្រងការអនុវត្តវិជ្ជាជីវៈច្បាប់របស់ការិយាល័យ។ លោកស្រីផ្តោតលើការផ្តល់សេវាតំណាងផ្លូវច្បាប់ ការប្រឹក្សាយោបល់ និងដំណោះស្រាយផ្នែកច្បាប់ដែលមានលក្ខណៈជាក់ស្តែង ស្របតាមច្បាប់ និងគិតគូរដល់ផលប្រយោជន៍អាជីវកម្ម ដើម្បីការពារសិទ្ធិ ផលប្រយោជន៍ និងគោលដៅរយៈពេលវែងរបស់អតិថិជន។'
+              : 'As the Owner and Managing Partner of VIKNES AND ASSOCIATES LAW OFFICE, she leads the firm’s legal practice and strategic direction, providing legal representation, advisory services, and practical solutions tailored to clients’ legal and business interests.'
+          ]
+        },
+        {
+          title: isKh ? 'ការចូលរួមបម្រើសេវាច្បាប់ជូនសង្គម និងកម្រិតវប្បធម៌អប់រំ' : 'Public Legal Service & Academic Credentials',
+          paragraphs: [
+            isKh
+              ? 'ក្រៅពីការអនុវត្តវិជ្ជាជីវៈមេធាវីក្នុងវិស័យឯកជន លោកស្រីក៏ជាសមាជិកក្រុមមេធាវីស្ម័គ្រចិត្តរបស់សម្តេចតេជោ ហ៊ុន សែន និងជាសមាជិកក្រុមអ្នកច្បាប់របស់សម្តេចធិបតី ហ៊ុន ម៉ាណែត ផងដែរ។ ការចូលរួមក្នុងកិច្ចការទាំងនេះបង្ហាញពីការបន្តប្តេជ្ញាចិត្តរបស់លោកស្រីចំពោះការបម្រើសេវាច្បាប់ជូនសង្គម និងការចូលរួមចំណែកក្នុងការអភិវឌ្ឍវិស័យច្បាប់នៅកម្ពុជា។'
+              : 'Beyond her private legal practice, Ms. SARY is a member of Samdech Techo Hun Sen’s Voluntary Lawyers Group and a member of Samdech Thipadei Hun Manet’s Jurist Team, reflecting her continued engagement in public legal service.',
+            isKh
+              ? 'កម្រិតវប្បធម៌ និងការអប់រំ៖ លោកស្រីបានបញ្ចប់ការសិក្សាថ្នាក់បរិញ្ញាបត្រនីតិសាស្ត្រ (LL.B.) នៅសាកលវិទ្យាល័យភូមិន្ទនីតិសាស្ត្រ និងវិទ្យាសាស្ត្រសេដ្ឋកិច្ច (RULE) ក្នុងឆ្នាំ ២០០៤ និងទទួលបានសញ្ញាបត្រអនុបណ្ឌិតគ្រប់គ្រងពាណិជ្ជកម្ម (MBA) ដែលសិក្សាជាភាសាអង់គ្លេស ពីសាកលវិទ្យាល័យបច្ចេកវិទ្យាកម្ពុជា។'
+              : 'Academic Qualifications: Ms. SARY holds a Bachelor of Laws (LL.B.) from the Royal University of Law and Economics (RULE), obtained in 2004, and a Master of Business Administration (MBA), with studies in English, from the University of Technology of Cambodia.'
+          ]
+        }
+      ],
+      footer: isKh ? 'លោកជំទាវ សារី បុត្រចរិយា | ជីវប្រវត្តិវិជ្ជាជីវៈផ្នែកច្បាប់' : 'H.E. SARY BOTHCHAKRYA | PROFESSIONAL LEGAL BACKGROUND'
+    },
+
     {
       slug: 'board-sg-spokesperson',
       aliases: ['spokesperson'],
-      name: isKh ? 'លោកស្រី ឌុច លីនដា' : 'Ms. DUCH LINDA',
+      name: isKh ? 'លោកស្រី ឌុច លីនដា' : 'Mrs. DUCH LINDA',
       position: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល អគ្គលេខាធិការ និងអ្នកនាំពាក្យ' : 'Board, Secretary General & Spokesperson',
       subtitle: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល អគ្គលេខាធិការ និងអ្នកនាំពាក្យ' : 'Board, Secretary General & Spokesperson',
       title: isKh ? 'ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'Professional Biography',
@@ -298,7 +429,7 @@ const memberProfiles = computed(() => {
       image: member6Img,
       intro: isKh
         ? 'លោកស្រី ឌុច លីនដា គឺជាសហគ្រិនថ្នាក់ដឹកនាំស្ថាប័ន និងជាអ្នកអនុវត្តការដឹកនាំបែបស្ងប់ស្ងាត់ ប្រកបដោយបទពិសោធន៍វិជ្ជាជីវៈចម្រុះជាង ៣០ ឆ្នាំ ក្នុងវិស័យអាកាសចរណ៍ ទេសចរណ៍ អាជីវកម្ម និងការដឹកនាំសមាគម។ តាមរយៈបទពិសោធន៍ដ៏សម្បូរបែប លោកស្រី បានស្តែងចេញនូវភាពជាអ្នកដឹកនាំដ៏ឆ្នើម ការគ្រប់គ្រងយុទ្ធសាស្ត្រ ការសម្របសម្រួលស្ថាប័ន និងការទំនាក់ទំនងសាធារណៈប្រកបដោយវិជ្ជាជីវៈ។'
-        : 'Ms. Duch Linda is an institutional leader and entrepreneur with more than 30 years of diverse professional experience in aviation, tourism, business, and association leadership. Known for a calm and composed leadership style, she brings strong expertise in strategic management, institutional coordination, and professional public relations.',
+        : 'Mrs. Duch Linda is an institutional leader and entrepreneur with more than 30 years of diverse professional experience in aviation, tourism, business, and association leadership. Known for a calm and composed leadership style, she brings strong expertise in strategic management, institutional coordination, and professional public relations.',
       sections: isKh
         ? [
             {
@@ -396,65 +527,9 @@ const memberProfiles = computed(() => {
               ]
             }
           ],
-      footer: isKh ? 'លោកស្រី ឌុច លីនដា | ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'Ms.DUCH LINDA | PROFESSIONAL BIOGRAPHY'
+      footer: isKh ? 'លោកស្រី ឌុច លីនដា | ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'Mrs.DUCH LINDA | PROFESSIONAL BIOGRAPHY'
     },
-    {
-      slug: 'board-legal-advisor',
-      aliases: ['legal-advisor'],
-      name: isKh ? 'សារី បុត្រចរិយា' : 'SARY BOTHCHAKRYA',
-      position: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាច្បាប់' : 'Board & Legal Advisor',
-      subtitle: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាច្បាប់' : 'Board Member & Legal Advisor',
-      title: isKh ? 'ជីវប្រវត្តិវិជ្ជាជីវៈ និងបទពិសោធន៍ផ្នែកច្បាប់' : 'Professional Legal Biography & Background',
-      focusLabel: isKh ? 'វិស័យជំនាញ៖' : 'Areas of Expertise:',
-      focus: isKh 
-        ? 'វិវាទរដ្ឋប្បវេណី និងព្រហ្មទណ្ឌ | ច្បាប់គ្រួសារ និងសន្តតិកម្ម | ច្បាប់ការងារ | កិច្ចការពាណិជ្ជកម្ម និងកិច្ចសន្យា | ការដោះស្រាយវិវាទក្រៅប្រព័ន្ធតុលាការ (ADR)' 
-        : 'Civil & Criminal Litigation | Family Law & Succession | Labour Law | Commercial & Contractual Matters | ADR',
-      image: member7Img,
-      intro: isKh
-        ? 'លោកស្រី សារី បុត្រចរិយា គឺជាមេធាវីកម្ពុជា ដែលបានចុះឈ្មោះជាសមាជិកនៃគណៈមេធាវីនៃព្រះរាជាណាចក្រកម្ពុជា និងមានបទពិសោធន៍វិជ្ជាជីវៈផ្នែកច្បាប់ជាង ១០ ឆ្នាំ។ លោកស្រីមានមូលដ្ឋានជំនាញ និងបទពិសោធន៍យ៉ាងទូលំទូលាយក្នុងវិស័យវិវាទតុលាការ ការដោះស្រាយវិវាទ ការប្រឹក្សាយោបល់ផ្នែកច្បាប់ និងការតំណាងឱ្យអតិថិជន ដោយផ្តល់សេវាច្បាប់ជូនបុគ្គល សហគ្រាស និងអង្គការនានា ក្នុងកិច្ចការផ្លូវច្បាប់ជាច្រើនប្រភេទ។'
-        : 'Ms. SARY BOTHCHAKRYA is a Cambodian lawyer admitted to the Bar Association of the Kingdom of Cambodia, with more than 10 years of professional legal experience. She has developed substantial expertise in litigation, dispute resolution, legal advisory, and client representation, serving individuals, businesses, and organizations in complex legal matters.',
-      sections: [
-        {
-          title: isKh ? 'វិស័យជំនាញ និងការអនុវត្តច្បាប់ស្នូល' : 'Principal Areas of Legal Practice',
-          paragraphs: [
-            isKh
-              ? 'វិស័យជំនាញសំខាន់ៗរបស់លោកស្រីរួមមាន៖ វិវាទរដ្ឋប្បវេណី និងព្រហ្មទណ្ឌ ច្បាប់គ្រួសារ និងសន្តតិកម្ម ច្បាប់ការងារ និងទំនាក់ទំនងការងារ កិច្ចការពាណិជ្ជកម្ម និងកិច្ចសន្យា ព្រមទាំងការដោះស្រាយវិវាទក្រៅប្រព័ន្ធតុលាការ (ADR)។'
-              : 'Her principal areas of practice include civil and criminal litigation, family law and succession matters, labour and employment law, commercial and contractual matters, and alternative dispute resolution (ADR).'
-          ]
-        },
-        {
-          title: isKh ? 'បទពិសោធន៍ការពារសិទ្ធិមនុស្ស និងជំនួយផ្នែកច្បាប់' : 'Human Rights Advocacy & Legal Aid Experience',
-          paragraphs: [
-            isKh
-              ? 'ក្នុងដំណើរអាជីពវិជ្ជាជីវៈ លោកស្រីបានរួមបញ្ចូលបទពិសោធន៍នៃការអនុវត្តវិជ្ជាជីវៈមេធាវីឯកជន ជាមួយនឹងការងារការពារសិទ្ធិមនុស្ស និងការផ្តល់ជំនួយផ្នែកច្បាប់។ លោកស្រីធ្លាប់បំពេញការងាររយៈពេល ៣ ឆ្នាំ នៅមជ្ឈមណ្ឌលសម្ព័ន្ធភាពការងារ និងសិទ្ធិមនុស្ស (CENTRAL) ដោយទទួលបន្ទុកលើការដោះស្រាយវិវាទការងារតាមផ្លូវតុលាការ និងការសម្របសម្រួលដោះស្រាយវិវាទក្រៅប្រព័ន្ធតុលាការ។'
-              : 'Prior to and alongside her private legal practice, Ms. SARY gained valuable experience working with prominent Cambodian human rights and legal aid organizations. She served for three years at the Center for Alliance of Labor and Human Rights (CENTRAL), where she handled labour-related litigation and alternative dispute resolution.',
-            isKh
-              ? 'មុនពេលនោះ លោកស្រីក៏ធ្លាប់បម្រើការងារនៅមជ្ឈមណ្ឌលអប់រំច្បាប់សម្រាប់សហគមន៍ (CLEC) និងអង្គការការពារសិទ្ធិមនុស្សកម្ពុជា (CDP) ដោយបានចូលរួមតំណាង និងការពារក្តីជូនប្រជាពលរដ្ឋដែលរងការរំលោភបំពានសិទ្ធិ និងមិនទទួលបានការការពារស្របតាមច្បាប់។'
-              : 'Previously, she worked with the Community Legal Education Center (CLEC) and Cambodian Defenders Project (CDP), representing and defending individuals whose fundamental rights and legal protections had been abused or violated.'
-          ]
-        },
-        {
-          title: isKh ? 'ការដឹកនាំការិយាល័យមេធាវី VIKNES AND ASSOCIATES' : 'Managing Partner at VIKNES AND ASSOCIATES Law Office',
-          paragraphs: [
-            isKh
-              ? 'បច្ចុប្បន្ន លោកស្រីជាម្ចាស់ និងជាដៃគូគ្រប់គ្រងនៃ ការិយាល័យមេធាវី VIKNES AND ASSOCIATES ដោយទទួលខុសត្រូវលើការដឹកនាំ ការកំណត់ទិសដៅយុទ្ធសាស្ត្រ និងការគ្រប់គ្រងការអនុវត្តវិជ្ជាជីវៈច្បាប់របស់ការិយាល័យ។ លោកស្រីផ្តោតលើការផ្តល់សេវាតំណាងផ្លូវច្បាប់ ការប្រឹក្សាយោបល់ និងដំណោះស្រាយផ្នែកច្បាប់ដែលមានលក្ខណៈជាក់ស្តែង ស្របតាមច្បាប់ និងគិតគូរដល់ផលប្រយោជន៍អាជីវកម្ម ដើម្បីការពារសិទ្ធិ ផលប្រយោជន៍ និងគោលដៅរយៈពេលវែងរបស់អតិថិជន។'
-              : 'As the Owner and Managing Partner of VIKNES AND ASSOCIATES LAW OFFICE, she leads the firm’s legal practice and strategic direction, providing legal representation, advisory services, and practical solutions tailored to clients’ legal and business interests.'
-          ]
-        },
-        {
-          title: isKh ? 'ការចូលរួមបម្រើសេវាច្បាប់ជូនសង្គម និងកម្រិតវប្បធម៌អប់រំ' : 'Public Legal Service & Academic Credentials',
-          paragraphs: [
-            isKh
-              ? 'ក្រៅពីការអនុវត្តវិជ្ជាជីវៈមេធាវីក្នុងវិស័យឯកជន លោកស្រីក៏ជាសមាជិកក្រុមមេធាវីស្ម័គ្រចិត្តរបស់សម្តេចតេជោ ហ៊ុន សែន និងជាសមាជិកក្រុមអ្នកច្បាប់របស់សម្តេចធិបតី ហ៊ុន ម៉ាណែត ផងដែរ។ ការចូលរួមក្នុងកិច្ចការទាំងនេះបង្ហាញពីការបន្តប្តេជ្ញាចិត្តរបស់លោកស្រីចំពោះការបម្រើសេវាច្បាប់ជូនសង្គម និងការចូលរួមចំណែកក្នុងការអភិវឌ្ឍវិស័យច្បាប់នៅកម្ពុជា។'
-              : 'Beyond her private legal practice, Ms. SARY is a member of Samdech Techo Hun Sen’s Voluntary Lawyers Group and a member of Samdech Thipadei Hun Manet’s Jurist Team, reflecting her continued engagement in public legal service.',
-            isKh
-              ? 'កម្រិតវប្បធម៌ និងការអប់រំ៖ លោកស្រីបានបញ្ចប់ការសិក្សាថ្នាក់បរិញ្ញាបត្រនីតិសាស្ត្រ (LL.B.) នៅសាកលវិទ្យាល័យភូមិន្ទនីតិសាស្ត្រ និងវិទ្យាសាស្ត្រសេដ្ឋកិច្ច (RULE) ក្នុងឆ្នាំ ២០០៤ និងទទួលបានសញ្ញាបត្រអនុបណ្ឌិតគ្រប់គ្រងពាណិជ្ជកម្ម (MBA) ដែលសិក្សាជាភាសាអង់គ្លេស ពីសាកលវិទ្យាល័យបច្ចេកវិទ្យាកម្ពុជា។'
-              : 'Academic Qualifications: Ms. SARY holds a Bachelor of Laws (LL.B.) from the Royal University of Law and Economics (RULE), obtained in 2004, and a Master of Business Administration (MBA), with studies in English, from the University of Technology of Cambodia.'
-          ]
-        }
-      ],
-      footer: isKh ? 'សារី បុត្រចរិយា | ជីវប្រវត្តិវិជ្ជាជីវៈផ្នែកច្បាប់' : 'Ms. SARY BOTHCHAKRYA | PROFESSIONAL LEGAL BACKGROUND'
-    },
+
     {
       slug: 'board-ceo',
       aliases: ['ceo'],
@@ -543,89 +618,7 @@ const memberProfiles = computed(() => {
       ],
       footer: isKh ? 'លោកជំទាវ ឌី រដ្ឋា | ជីវប្រវត្តិវិជ្ជាជីវៈ និងការដឹកនាំប្រតិបត្តិការ' : 'H.E. DY RATHA | EXECUTIVE LEADERSHIP BIOGRAPHY'
     },
-    {
-      slug: 'board-senior-business-advisor',
-      aliases: ['senior-business-advisor'],
-      name: isKh ? 'ស៊ុំ សុីណែត' : 'SYNETH SOUM',
-      position: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាជាន់ខ្ពស់ផ្នែកធុរកិច្ច' : 'Board & Senior Business Advisor',
-      subtitle: isKh ? 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាជាន់ខ្ពស់ផ្នែកធុរកិច្ច' : 'Board & Senior Business Advisor',
-      title: isKh ? 'ប្រវត្តិរូបវិជ្ជាជីវៈ' : 'Professional Biography',
-      focusLabel: isKh ? 'វិស័យជំនាញស្នូល៖' : 'Core Expertise & Focus:',
-      focus: isKh 
-        ? 'ទីប្រឹក្សាយុទ្ធសាស្ត្រ | អ្នកត្រួសត្រាយផ្លូវក្នុងវិស័យស្វែងរក និងជ្រើសរើសថ្នាក់ដឹកនាំជាន់ខ្ពស់ | អ្នកជំនាញយុទ្ធសាស្ត្រធនធានមនុស្ស និងការអភិវឌ្ឍ | អ្នកណែនាំ និងបណ្តុះបណ្តាលវិជ្ជាជីវៈ' 
-        : 'Strategic Advisor | Executive Search Pioneer | Human Capital & Growth Strategist | Mentor',
-      image: member4Img,
-      intro: isKh
-        ? 'លោកស្រី ស៊ុំ សុីណែត គឺជាស្រ្តីខ្មែរមួយរូបដែលមានកិត្តិនាមក្នុងវិស័យធុរកិច្ច ជាអ្នកត្រួសត្រាយផ្លូវក្នុងវិស័យធនធានមនុស្ស និងជាទីប្រឹក្សាយុទ្ធសាស្ត្រ ដែលមានបទពិសោធន៍ទូលំទូលាយ។ តាមរយៈអាជីពការងារ លោកស្រីបានចូលរួមចំណែកក្នុងការអភិវឌ្ឍ និងលើកកម្ពស់ទិដ្ឋភាពវិជ្ជាជីវៈសម័យទំនើបនៅកម្ពុជា។ ស្នាដៃការងាររបស់លោកស្រីផ្តោតសំខាន់លើការយល់ដឹង និងការអភិវឌ្ឍសក្តានុពលរបស់មនុស្ស។'
-        : 'Mrs. Syneth Soum is a distinguished Cambodian business leader, human capital pioneer, and strategic advisor whose career helped shape the country’s modern professional landscape—and whose life’s work centers on understanding, empowering, and developing people. She brings over 30 years of professional experience, including 25 years of specialized expertise in human resources, executive search, talent acquisition, leadership development, and organizational strategy.',
-      sections: isKh
-        ? [
-            {
-              title: '',
-              paragraphs: [
-                'លោកស្រីមានបទពិសោធន៍វិជ្ជាជីវៈការងារជាង ៣០ ឆ្នាំ ក្នុងនោះមានបទពិសោធន៍ជំនាញច្បាស់លាស់រយៈពេល ២៥ ឆ្នាំ លើវិស័យគ្រប់គ្រងធនធានមនុស្ស ការស្វែងរក និងជ្រើសរើសថ្នាក់ដឹកនាំជាន់ខ្ពស់ ការទាក់ទាញ និងជ្រើសរើសធនធានមនុស្ស ការអភិវឌ្ឍភាពជាអ្នកដឹកនាំ និងការរៀបចំយុទ្ធសាស្ត្រអភិវឌ្ឍស្ថាប័ន។'
-              ]
-            },
-            {
-              title: 'បទពិសោធន៍វិជ្ជាជីវៈ និងការដឹកនាំក្រុមហ៊ុន Great Alliances',
-              paragraphs: [
-                'លោកស្រី បានកសាងមូលដ្ឋានគ្រឹះនៃអាជីពវិជ្ជាជីវៈជាមួយស្ថាប័ន និងក្រុមហ៊ុនជាតិ អន្តរជាតិ ល្បីៗ រួមមាន Bates Asia, Century 21 Real Estate (នៅសហរដ្ឋអាមេរិក) និង PwC Cambodia។',
-                'តាមរយៈការបណ្តុះបណ្តាល និងការអភិវឌ្ឍសមត្ថភាពស្របតាមស្តង់ដាសាជីវកម្មអន្តរជាតិ ព្រមទាំងការអនុវត្តល្អៗលើការគ្រប់គ្រងមនុស្ស និងវប្បធម៌ស្ថាប័ន លោកស្រីបានបង្កើតក្រុមហ៊ុន Great Alliances និងដឹកនាំក្រុមហ៊ុនក្នុងតួនាទីជានាយកប្រតិបត្តិ (CEO) អស់រយៈពេលជាង ១៥ ឆ្នាំ។',
-                'ក្នុងអំឡុងពេលដែលទីផ្សារជ្រើសរើសបុគ្គលិក និងធនធានមនុស្សត្រូវបានគ្របដណ្តប់ដោយភ្នាក់ងារអន្តរជាតិឯកទេសជាច្រើន លោកស្រីបានបង្កើតកេរ្តិ៍ឈ្មោះជានាយកប្រតិបត្តិស្ត្រីខ្មែរដ៏ឆ្នើមមួយរូប ដែលបានបង្ហាញឱ្យឃើញថា ក្រុមហ៊ុនក្នុងស្រុកដែលមានជំនាញឯកទេស និងចក្ខុវិស័យច្បាស់លាស់ ក៏អាចប្រកួតប្រជែង និងទទួលបានជោគជ័យក្នុងកម្រិតស្តង់ដាអន្តរជាតិខ្ពស់បំផុតផងដែរ។'
-              ]
-            },
-            {
-              title: 'ដំណាក់កាលថ្មីនៃការប្រឹក្សាយោបល់ប្រកបដោយអត្ថន័យ',
-              paragraphs: [
-                'បន្ទាប់ពីបានបញ្ចប់តួនាទីជានាយកប្រតិបត្តិដ៏មមាញឹក និងឈានចូលដំណាក់កាលនៃការចូលនិវត្តន៍ប្រកបដោយភាពសក្តិសម លោកស្រី ស៊ុំ សុីណែត បានបន្តជ្រើសរើសការងារប្រឹក្សាយោបល់ជាផ្នែកមួយនៃជីវិតថ្មីដែលពោរពេញដោយភាពរីករាយ និងមានអត្ថន័យបំផុត។ ក្នុងដំណាក់កាលថ្មីនេះ លោកស្រីបានផ្តោតពេលវេលា បទពិសោធន៍ ប្រាជ្ញា និងថាមពលរបស់ខ្លួនលើគំនិតផ្តួចផ្តើមនានា ដែលមានគោលបំណងអភិវឌ្ឍបុគ្គល ពង្រឹងចំណងគ្រួសារ និងកសាងសហគមន៍ឱ្យមានភាពរីកចម្រើនប្រកបដោយចីរភាព។'
-              ]
-            },
-            {
-              title: 'តួនាទីនៅមជ្ឈមណ្ឌល HDC និងកិច្ចសហការយុទ្ធសាស្ត្រ',
-              paragraphs: [
-                'ដោយមានចំណង់ចំណូលចិត្តយ៉ាងជ្រាលជ្រៅចំពោះការអភិវឌ្ឍសក្តានុពលរបស់មនុស្ស លោកស្រីបានចូលរួមបម្រើការងារនៅ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (Harmony Development Center – HDC) ក្នុងតួនាទីជាសមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាជាន់ខ្ពស់ផ្នែកធុរកិច្ច (Board & Senior Business Advisor)។',
-                'នៅ HDC លោកស្រីបានប្រើប្រាស់បទពិសោធន៍ដ៏ទូលំទូលាយជាច្រើនឆ្នាំកន្លងមក ដើម្បីផ្តល់ការណែនាំ និងគាំទ្រដល់ដំណើរអភិវឌ្ឍអាជីព និងភាពជាអ្នកដឹកនាំ ស្របតាមបេសកកម្មស្នូលរបស់មជ្ឈមណ្ឌល ដែលផ្តោតលើការលើកកម្ពស់សុខុមាលភាពផ្ទាល់ខ្លួន ការពង្រឹងទំនាក់ទំនងជីវិតគូ ភាពច្បាស់លាស់ក្នុងការកំណត់ទិសដៅអាជីព និងការកសាងភាពសុខដុមរមនានៅក្នុងគ្រួសារ និងសហគមន៍។',
-                'តាមរយៈបទពិសោធន៍ក្នុងការផ្តល់ការណែនាំ និងអភិវឌ្ឍសមត្ថភាពដល់អ្នកជំនាញជាច្រើនជំនាន់ ព្រមទាំងសមត្ថភាពក្នុងការធ្វើឱ្យមានតុល្យភាពរវាងភាពជាអ្នកដឹកនាំក្នុងការងារដែលមានការទទួលខុសត្រូវខ្ពស់ និងជីវិតផ្ទាល់ខ្លួន លោកស្រីបាននាំមកនូវទស្សនៈប្រកបដោយភាពយោគយល់ ការយល់ដឹងស៊ីជម្រៅ និងភាពប្រាកដនិយម ដើម្បីចូលរួមគាំទ្រការអភិវឌ្ឍតាមដំណាក់កាលជីវិត ការរីកចម្រើនផ្ទាល់ខ្លួន និងសុខដុមរមនាក្នុងទំនាក់ទំនងគ្រួសារ។',
-                'ទន្ទឹមនឹងការបំពេញតួនាទីនៅ HDC លោកស្រីក៏បន្តចែករំលែកចំណេះដឹង និងបទពិសោធន៍ក្នុងកម្រិតថ្នាក់ដឹកនាំ តាមរយៈតួនាទីជាទីប្រឹក្សានៅក្រុមហ៊ុនបច្ចេកវិទ្យាឌីជីថល BizDimension ព្រមទាំងក្រុមហ៊ុនផ្តល់សេវាកម្មវិជ្ជាជីវៈ DFC ដោយចូលរួមចំណែកក្នុងការរៀបចំយុទ្ធសាស្ត្រប្រកបដោយចីរភាព និងការអភិវឌ្ឍភាពជាអ្នកដឹកនាំ។'
-              ]
-            },
-            {
-              title: 'ទស្សនវិជ្ជាដឹកនាំ',
-              paragraphs: [
-                'ពេញមួយដំណើរអាជីព និងស្នាដៃការងាររបស់លោកស្រី ទស្សនវិជ្ជាស្នូលដែលលោកស្រីប្រកាន់ខ្ជាប់នៅតែមានភាពច្បាស់លាស់៖ «ភាពជោគជ័យពិតប្រាកដ ចាប់ផ្តើមចេញពីសុខុមាលភាពរបស់បុគ្គលម្នាក់ៗ និងភាពរឹងមាំនៃគ្រួសារ»។',
-                'មិនថាជាការជួយណែនាំអ្នកដឹកនាំឱ្យកំណត់ទិសដៅ និងអភិវឌ្ឍអាជីព ការគាំទ្រដល់គូស្វាមីភរិយា និងគ្រួសារក្នុងការកសាងជីវិតប្រកបដោយសុខដុមរមនា ឬការផ្តល់ប្រឹក្សាដល់អង្គភាពនានាលើការរៀបចំយុទ្ធសាស្ត្រមនុស្ស និងការអភិវឌ្ឍស្ថាប័នក៏ដោយ ក៏លោកស្រីតែងតែជឿជាក់ថា៖ «នៅពេលដែលមនុស្សម្នាក់ៗរីកចម្រើន និងមានសុភមង្គលទាំងក្នុងជីវិតផ្ទាល់ខ្លួន និងជីវិតវិជ្ជាជីវៈ នោះសហគមន៍ទាំងមូលក៏នឹងរីកចម្រើន និងមានភាពរុងរឿងផងដែរ»។'
-              ]
-            }
-          ]
-        : [
-            {
-              title: 'Professional Foundations & Leadership of Great Alliances',
-              paragraphs: [
-                'She built her professional foundation with respected global brands and firms, including Bates Asia, Century 21 (United States), and PwC Cambodia. Equipping herself with international corporate standards and people & culture practices, Syneth founded Great Alliances and led it as CEO for over 15 years. At a time when the recruitment landscape was dominated by niche international agencies, she established herself as a formidable local female CEO who proved a homegrown boutique firm could compete—and win—at the highest global standards.'
-              ]
-            },
-            {
-              title: 'A Fulfilling New Chapter in Strategic Advisory',
-              paragraphs: [
-                'Having successfully stepped back from her high-powered CEO role into a well-deserved retirement, Syneth now approaches advisory work as a deeply fulfilling "fun hustle." In this vibrant next chapter, she focuses her time, wisdom, and energy on impactful initiatives that nurture individuals, strengthen families, and build thriving communities.'
-              ]
-            },
-            {
-              title: 'Role at HDC & Strategic Partnerships',
-              paragraphs: [
-                'Her passion for human potential led her to join Harmony Development Center (HDC) as a Board and Senior Business Advisor. At HDC, Syneth leverages her decades of experience guiding careers and leadership journeys to support the center’s core mission: fostering personal well-being, couples\' relationships, career clarity, and total family harmony. Having mentored generations of professionals and balanced high-stakes leadership with personal life, she brings a uniquely empathetic and grounded perspective to life-stage coaching, personal growth, and family dynamics.',
-                'Alongside her work with HDC, she continues to share her executive wisdom as an Advisor to the digital transformation firm BizDimension and professional services firm DFC, helping shape sustainable strategy and leadership growth.'
-              ]
-            },
-            {
-              title: 'Leadership Philosophy',
-              paragraphs: [
-                'Throughout her legacy, Syneth’s core philosophy remains clear: true success begins with the well-being of the individual and the strength of the family. Whether helping a leader navigate their career path, supporting couples and families in building harmonious lives, or advising organizations on people strategy, her guiding belief is that when people thrive in both their personal and professional lives, entire communities flourish.'
-              ]
-            }
-          ],
-      footer: isKh ? 'ស៊ុំ សុីណែត | ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'Mrs. SYNETH SOUM | PROFESSIONAL BIOGRAPHY'
-    },
+
     {
       slug: 'board-director-community-development',
       aliases: ['board-community-development'],
@@ -770,29 +763,6 @@ onUnmounted(() => {
   color: var(--primary-blue, #002d5c);
 }
 
-.bio-pdf-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
-  color: #1e293b;
-  font-size: 0.8rem;
-  font-weight: 700;
-  padding: 6px 14px;
-  border-radius: 6px;
-  text-decoration: none;
-  transition: all 0.2s ease;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-}
-
-.bio-pdf-btn:hover {
-  background: var(--primary-blue, #002d5c);
-  color: #ffffff;
-  border-color: var(--primary-blue, #002d5c);
-  transform: translateY(-1px);
-}
-
 /* 2. 7 Board Members Quick Navigation Tabs */
 .board-tabs-bar {
   display: flex;
@@ -899,7 +869,7 @@ onUnmounted(() => {
 .bio-document-sheet {
   background: #ffffff;
   border-radius: 8px;
-  padding: 40px 44px 48px;
+  padding: 40px 40px 48px;
   box-shadow: 0 4px 24px rgba(0, 45, 92, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
   border: 1px solid #e8ecf1;
   position: relative;
@@ -936,7 +906,7 @@ onUnmounted(() => {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 24px;
+  gap: 22px;
   margin-bottom: 18px;
 }
 
@@ -944,6 +914,7 @@ onUnmounted(() => {
   flex: 1;
   min-width: 0;
   text-align: left;
+  container-type: inline-size;
 }
 
 .bio-share-anchor {
@@ -954,18 +925,19 @@ onUnmounted(() => {
 
 .person-name {
   font-family: var(--font-khmer-title, inherit);
-  font-size: clamp(1.45rem, 1.9vw, 1.85rem);
+  font-size: clamp(1.15rem, 1.55vw, 1.75rem);
+  font-size: clamp(1.15rem, 6.8cqi, 1.82rem);
   font-weight: 800;
   color: #123e35; /* Dark teal / pine tone matching the PDF header */
-  line-height: 1.5;
+  line-height: 1.48;
   margin: 0 0 8px 0;
-  letter-spacing: 0.3px;
+  letter-spacing: 0;
   text-align: left;
   white-space: nowrap;
 }
 
 .person-roles {
-  font-size: clamp(0.95rem, 1.08vw, 1.08rem);
+  font-size: clamp(0.95rem, 1.05vw, 1.05rem);
   font-weight: 600;
   color: #b5852a; /* Warm golden-brown matching the PDF role line */
   line-height: 1.6;
@@ -979,7 +951,7 @@ onUnmounted(() => {
 }
 
 .portrait-frame {
-  width: 235px;
+  width: 215px;
   aspect-ratio: 3 / 4;
   border-radius: 12px;
   overflow: hidden;
@@ -1039,7 +1011,8 @@ onUnmounted(() => {
 /* Subheading */
 .doc-subheading {
   font-family: var(--font-khmer-title, inherit);
-  font-size: 1.42rem;
+  font-size: 1.22rem;
+  font-size: clamp(1.12rem, 5.2cqi, 1.3rem);
   font-weight: 800;
   color: #123e35;
   margin: 14px 0 8px 0;
@@ -1049,7 +1022,7 @@ onUnmounted(() => {
 
 /* Business Focus */
 .business-focus-row {
-  font-size: 1.05rem;
+  font-size: 1rem;
   line-height: 1.75;
   color: #1e293b;
   margin-bottom: 0;
@@ -1059,13 +1032,13 @@ onUnmounted(() => {
 .focus-label {
   font-weight: 800;
   color: #0f2e27;
-  font-size: 1.05rem;
+  font-size: 1rem;
   margin-right: 6px;
 }
 
 .focus-text {
   color: #334155;
-  font-size: 1.05rem;
+  font-size: 1rem;
 }
 
 /* Paragraphs */
@@ -1246,10 +1219,6 @@ onUnmounted(() => {
   .person-roles {
     font-size: 1.08rem;
     text-align: left;
-  }
-
-  .person-name {
-    white-space: normal;
   }
 
   .doc-subheading {
