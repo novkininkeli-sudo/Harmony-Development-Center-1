@@ -109,8 +109,8 @@ function generateOgManifestPlugin() {
           }
         }
 
-        // Helper: collect all real image assets imported by a manifest chunk (recursively, skipping shared app chunks)
-        const IGNORED_CHUNK_RE = /^(index\.html|_vendor-|_useLanguage-|_GalleryPhotoModal-|_CouplePhotoModal-|_BaseModal-|_Select-|_LeftSidebar-|_RightSidebar-)/i
+        // Helper: collect all real image assets imported by a manifest chunk (recursively, skipping shared app/menu chunks)
+        const IGNORED_CHUNK_RE = /^(index\.html|_vendor-|_useLanguage-|_GalleryPhotoModal-|_CouplePhotoModal-|_BaseModal-|_Select-|_LeftSidebar-|_RightSidebar-|_facilityMenus-|_FacilityMenuSection-)/i
         const IGNORED_IMG_RE = /(logo|favicon|apple-touch|pwa-|og-image|placeholder)/i
 
         const collectAssetsForChunk = (chunkKey, visited = new Set()) => {
@@ -135,6 +135,16 @@ function generateOgManifestPlugin() {
             }
           }
           return imgs
+        }
+
+        // Convert a Vite import.meta.glob pattern relative to sfcDirPosix into a RegExp matching manifest keys
+        const globToRegex = (posixPattern) => {
+          const escaped = posixPattern
+            .replace(/[.+^${}()|[\]\\]/g, '\\$&')
+            .replace(/\*\*/g, '::DOUBLE_STAR::')
+            .replace(/\*/g, '[^/]*')
+            .replace(/::DOUBLE_STAR::/g, '.*')
+          return new RegExp('^' + escaped + '$', 'i')
         }
 
         // Extract every route object with path + optional alias + name + component import
@@ -162,43 +172,91 @@ function generateOgManifestPlugin() {
 
           // Resolve '../views/...' -> 'src/views/...'
           const manifestKey = path.posix.normalize(path.posix.join('src/router', relImport))
-          const rawImgs = collectAssetsForChunk(manifestKey)
+          const sfcOrderedImgs = []
+          const pushImg = (list, url) => {
+            if (url && !list.includes(url)) list.push(url)
+          }
 
-          // Also scan the Vue SFC directly for imported images (catches assets hoisted into shared chunks like LeftSidebar)
-          // and public /images/... references
+          // 1. Scan the Vue SFC directly FIRST so gallery/import order matches exact DOM display order
           const sfcAbsPath = path.resolve(manifestKey)
           if (fs.existsSync(sfcAbsPath)) {
             const sfcSrc = fs.readFileSync(sfcAbsPath, 'utf8')
             const sfcDirPosix = path.posix.dirname(manifestKey)
 
-            const impImgRe = /import\s+\w+\s+from\s+['"]([^'"]+\.(?:webp|jpe?g|png))['"]/gi
+            const varToUrl = {}
+            const importedInOrder = []
+            const impImgRe = /import\s+(\w+)\s+from\s+['"]([^'"]+\.(?:webp|jpe?g|png))['"]/gi
             let im
             while ((im = impImgRe.exec(sfcSrc)) !== null) {
-              const relImg = im[1]
+              const varName = im[1]
+              const relImg = im[2]
               if (IGNORED_IMG_RE.test(relImg)) continue
               const assetKey = relImg.startsWith('@/')
                 ? 'src/' + relImg.slice(2)
                 : path.posix.normalize(path.posix.join(sfcDirPosix, relImg))
               const entry = raw[assetKey]
               if (entry?.file) {
-                rawImgs.push('/' + String(entry.file).replace(/^\/+/, ''))
+                const url = '/' + String(entry.file).replace(/^\/+/, '')
+                varToUrl[varName] = url
+                importedInOrder.push(url)
               }
             }
 
+            // If the SFC defines galleryImages = [...] or photos = [...], honor its exact array order first
+            const galleryArrMatch = sfcSrc.match(/const\s+(?:galleryImages|photos)\s*=\s*\[([\s\S]*?)\];/)
+            if (galleryArrMatch) {
+              const arrBody = galleryArrMatch[1]
+              const tokenRe = /['"](\/images\/[^'"]+\.(?:webp|jpe?g|png))['"]|\b([A-Za-z_$][\w$]*)\b/g
+              let tm
+              while ((tm = tokenRe.exec(arrBody)) !== null) {
+                if (tm[1]) {
+                  if (!IGNORED_IMG_RE.test(tm[1]) && fs.existsSync(path.resolve('public', tm[1].replace(/^\/+/, '')))) {
+                    pushImg(sfcOrderedImgs, tm[1])
+                  }
+                } else if (tm[2] && varToUrl[tm[2]]) {
+                  pushImg(sfcOrderedImgs, varToUrl[tm[2]])
+                }
+              }
+            }
+
+            // Append remaining static SFC imports in exact source order
+            for (const url of importedInOrder) {
+              pushImg(sfcOrderedImgs, url)
+            }
+
+            // Resolve any import.meta.glob(...) patterns in source key natural order
+            const globRe = /import\.meta\.glob\(\s*['"]([^'"]+)['"]/g
+            let gm
+            while ((gm = globRe.exec(sfcSrc)) !== null) {
+              const rawGlob = gm[1]
+              const normalizedGlob = rawGlob.startsWith('@/')
+                ? 'src/' + rawGlob.slice(2)
+                : path.posix.normalize(path.posix.join(sfcDirPosix, rawGlob))
+              const re = globToRegex(normalizedGlob)
+              const matched = entries.filter(e => re.test(e.key) && !IGNORED_IMG_RE.test(e.key))
+              for (const m of matched) {
+                pushImg(sfcOrderedImgs, m.url)
+              }
+            }
+
+            // Append public /images/... references in source order
             const pubImgRe = /['"](\/images\/[^'"]+\.(?:webp|jpe?g|png))['"]/gi
             let pm
             while ((pm = pubImgRe.exec(sfcSrc)) !== null) {
               const pubPath = pm[1]
               if (!IGNORED_IMG_RE.test(pubPath) && fs.existsSync(path.resolve('public', pubPath.replace(/^\/+/, '')))) {
-                rawImgs.push(pubPath)
+                pushImg(sfcOrderedImgs, pubPath)
               }
             }
           }
 
-          // Deduplicate and sort naturally (e.g. slide-1 before slide-2)
-          const uniqueImgs = Array.from(new Set(rawImgs)).sort((a, b) =>
-            a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' })
-          )
+          // 2. Only fall back to compiled chunk asset traversal if the SFC had no direct image imports/globs
+          let uniqueImgs = sfcOrderedImgs
+          if (uniqueImgs.length === 0) {
+            uniqueImgs = Array.from(new Set(collectAssetsForChunk(manifestKey))).sort((a, b) =>
+              a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' })
+            )
+          }
 
           for (const p of allPaths) {
             routes[p] = {
