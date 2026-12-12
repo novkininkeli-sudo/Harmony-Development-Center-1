@@ -93,12 +93,11 @@ import member3Img from '../../assets/members/3.webp';
 import member4Img from '../../assets/members/4.webp';
 import member5Img from '../../assets/members/5.webp';
 import member6Img from '../../assets/members/6.webp';
-// Hidden per request: H.E. Sary Bothchakrya
-// import member7Img from '../../assets/members/2.webp';
+import member7Img from '../../assets/members/2.webp';
 import member8Img from '../../assets/members/7.webp';
 
 
-const memberImages = [ member8Img, member1Img, member6Img, member3Img, member4Img, member5Img];
+const memberImages = [ member8Img, member1Img, member6Img, member7Img, member3Img, member4Img, member5Img];
 
 const getMemberImage = (idx, fallback) => {
   return memberImages[idx] || fallback;

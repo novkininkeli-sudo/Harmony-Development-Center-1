@@ -827,6 +827,7 @@
         "/images/og/leaders/member-7.jpg",
         "/images/og/leaders/member-1.jpg",
         "/images/og/leaders/member-6.jpg",
+        "/images/og/leaders/member-2.jpg",
         "/images/og/leaders/member-3.jpg",
         "/images/og/leaders/member-4.jpg",
         "/images/og/leaders/member-5.jpg"
@@ -5310,6 +5311,20 @@
         "/images/og/leaders/member-4.jpg"
       ]
     },
+    "/overview/biography/board-legal-advisor": {
+      "title": "លោកជំទាវ សារី បុត្រចរិយា (H.E. SARY BOTHCHAKRYA) — សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាច្បាប់ | HDC",
+      "desc": "លោកជំទាវ សារី បុត្រចរិយា គឺជាមេធាវីកម្ពុជា ដែលមានបទពិសោធន៍វិជ្ជាជីវៈផ្នែកច្បាប់ជាង ១០ ឆ្នាំ។",
+      "images": [
+        "/images/og/leaders/member-2.jpg"
+      ]
+    },
+    "/overview/biography/legal-advisor": {
+      "title": "លោកជំទាវ សារី បុត្រចរិយា (H.E. SARY BOTHCHAKRYA) — សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាច្បាប់ | HDC",
+      "desc": "លោកជំទាវ សារី បុត្រចរិយា គឺជាមេធាវីកម្ពុជា ដែលមានបទពិសោធន៍វិជ្ជាជីវៈផ្នែកច្បាប់ជាង ១០ ឆ្នាំ។",
+      "images": [
+        "/images/og/leaders/member-2.jpg"
+      ]
+    },
     "/overview/biography/board-sg-spokesperson": {
       "title": "លោកស្រី ឌុច លីនដា (Mrs. DUCH LINDA) — សមាជិកក្រុមប្រឹក្សាភិបាល អគ្គលេខាធិការ និងអ្នកនាំពាក្យ | HDC",
       "desc": "លោកស្រី ឌុច លីនដា ជាសហគ្រិន និងថ្នាក់ដឹកនាំស្ថាប័ន ដែលមានបទពិសោធន៍វិជ្ជាជីវៈចម្រុះជាង ៣០ ឆ្នាំ។",
@@ -7358,6 +7373,7 @@
     "src/assets/images/Workshop/30-July-2024-Koh Slaket/photo-09.webp": "/assets/photo-09-BhoosMTe.webp",
     "src/assets/man-president.jpg": "/assets/man-president-DY7XWmEc.jpg",
     "src/assets/members/1.webp": "/assets/1-ChF2l6RT.webp",
+    "src/assets/members/2.webp": "/assets/2-CsyAEW4C.webp",
     "src/assets/members/3.webp": "/assets/3-WSJ9Z48q.webp",
     "src/assets/members/4.webp": "/assets/4-P831IvbA.webp",
     "src/assets/members/5.webp": "/assets/5-CPONit8e.webp",

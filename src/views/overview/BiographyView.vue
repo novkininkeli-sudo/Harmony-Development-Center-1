@@ -148,8 +148,7 @@ import { Maximize2, X } from 'lucide-vue-next';
 import pichChetraImg from '../../assets/man-president.jpg';
 import chanDavyImg from '../../assets/president.webp';
 import member6Img from '../../assets/members/6.webp';
-// Hidden per request: H.E. Sary Bothchakrya
-// import member7Img from '../../assets/members/2.webp';
+import member7Img from '../../assets/members/2.webp';
 import member3Img from '../../assets/members/3.webp';
 import member4Img from '../../assets/members/4.webp';
 import member5Img from '../../assets/members/5.webp';
@@ -358,7 +357,6 @@ const memberProfiles = computed(() => {
       footer: isKh ? 'ស៊ុំ សុីណែត | ជីវប្រវត្តិវិជ្ជាជីវៈសង្ខេប' : 'Mrs. Mrs. SYNETH SOUM | PROFESSIONAL BIOGRAPHY'
     },
 
-    /* Hidden per request: H.E. Sary Bothchakrya
     {
       slug: 'board-legal-advisor',
       aliases: ['legal-advisor'],
@@ -416,7 +414,6 @@ const memberProfiles = computed(() => {
       ],
       footer: isKh ? 'លោកជំទាវ សារី បុត្រចរិយា | ជីវប្រវត្តិវិជ្ជាជីវៈផ្នែកច្បាប់' : 'H.E. SARY BOTHCHAKRYA | PROFESSIONAL LEGAL BACKGROUND'
     },
-    */
 
     {
       slug: 'board-sg-spokesperson',
