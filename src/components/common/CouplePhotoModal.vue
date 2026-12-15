@@ -196,7 +196,7 @@
             <p class="couple-share-desc">{{ coupleSubtitle }}</p>
           </div>
           <div class="couple-share-platforms">
-            <a :href="facebookCoupleShareHref" target="_blank" rel="noopener noreferrer" class="couple-share-pill fb">Facebook</a>
+            <a :href="facebookCoupleShareHref" target="_blank" rel="noopener noreferrer" class="couple-share-pill fb" @click="onFacebookCoupleShare">Facebook</a>
             <a :href="telegramCoupleShareHref" target="_blank" rel="noopener noreferrer" class="couple-share-pill tg">
               <Send :size="12" />
               <span>Telegram</span>
@@ -270,7 +270,7 @@
 <script setup>
 import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue';
 import { useLanguage } from '../../composables/useLanguage.js';
-import { getPublicShareOrigin, appendShareImgParam, buildFacebookShareUrl } from '../../utils/shareUrl.js';
+import { getPublicShareOrigin, appendShareImgParam, buildFacebookShareUrl, buildReadMoreCaption, copyCaptionForFacebook } from '../../utils/shareUrl.js';
 import { useCoupleAudio } from '../../composables/useCoupleAudio.js';
 import BaseModal from './BaseModal.vue';
 import { ChevronUp, ChevronDown, Heart, X, Volume2, Play, Pause, BookOpen, Share2, Send, Copy, Check } from 'lucide-vue-next';
@@ -378,7 +378,13 @@ const coupleShareText = computed(() =>
   `${coupleShareTitle.value} (${coupleBadge.value})\n${coupleSubtitle.value}`
 );
 
-const facebookCoupleShareHref = computed(() => buildFacebookShareUrl(coupleShareUrl.value));
+const facebookCoupleShareHref = computed(() =>
+  buildFacebookShareUrl(coupleShareUrl.value, buildReadMoreCaption(coupleShareTitle.value, coupleSubtitle.value))
+);
+
+const onFacebookCoupleShare = () => {
+  copyCaptionForFacebook(buildReadMoreCaption(coupleShareTitle.value, coupleSubtitle.value, coupleShareUrl.value));
+};
 
 const telegramCoupleShareHref = computed(() =>
   `https://t.me/share/url?url=${encodeURIComponent(coupleShareUrl.value)}&text=${encodeURIComponent(coupleShareText.value)}`

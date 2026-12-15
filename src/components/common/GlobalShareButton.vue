@@ -12,7 +12,7 @@
           <span>{{ lang === 'km' ? 'ចែករំលែក (Share)' : 'Share' }}</span>
         </button>
 
-        <a :href="fbHref" target="_blank" rel="noopener noreferrer" class="cs-pill fb">Facebook</a>
+        <a :href="fbHref" target="_blank" rel="noopener noreferrer" class="cs-pill fb" @click="onFacebookShare">Facebook</a>
 
         <a :href="tgHref" target="_blank" rel="noopener noreferrer" class="cs-pill tg">
           <Send :size="13" />
@@ -29,7 +29,7 @@
       </div>
 
       <Transition name="share-slide">
-        <div v-if="isDrawerOpen || copied === 'instagram'" class="cs-drawer">
+        <div v-if="isDrawerOpen || copied === 'instagram' || copied === 'facebook'" class="cs-drawer">
           <div class="cs-url-row">
             <input
               type="text"
@@ -49,6 +49,11 @@
             {{ lang === 'km'
               ? 'បានចម្លងអត្ថបទ និងតំណភ្ជាប់រួចរាល់! សូមបើក Instagram ហើយបិទភ្ជាប់ (Paste) ដើម្បីចែករំលែក។'
               : 'Caption & link copied! Open Instagram and paste to share.' }}
+          </p>
+          <p v-if="copied === 'facebook'" class="cs-hint">
+            {{ lang === 'km'
+              ? 'បានចម្លងចំណងជើង ខ្លឹមសារខ្លី និង (Read more) រួចរាល់! ចុច Paste (Ctrl+V) នៅខាងលើរូបក្នុង Facebook ដើម្បីបង្ហាញ។'
+              : 'Title, summary & Read more copied! Press Ctrl+V (Paste) above the photo in Facebook.' }}
           </p>
         </div>
       </Transition>
@@ -83,7 +88,7 @@
           <p v-if="pageMeta.desc" class="psm-desc">{{ pageMeta.desc }}</p>
 
           <div class="psm-actions">
-            <a :href="photoFbHref" target="_blank" rel="noopener noreferrer" class="cs-pill fb">Facebook</a>
+            <a :href="photoFbHref" target="_blank" rel="noopener noreferrer" class="cs-pill fb" @click="onPhotoFacebookShare">Facebook</a>
             <a :href="photoTgHref" target="_blank" rel="noopener noreferrer" class="cs-pill tg">
               <Send :size="13" />
               <span>Telegram</span>
@@ -106,6 +111,11 @@
               ? 'បានចម្លងរូបភាព ខ្លឹមសារពាក់ព័ន្ធ និង Link រួចរាល់! សូមបិទភ្ជាប់ក្នុង Instagram។'
               : 'Caption & photo link copied! Open Instagram and paste to share.' }}
           </p>
+          <p v-if="photoCopied === 'facebook'" class="cs-hint" style="text-align: center;">
+            {{ lang === 'km'
+              ? 'បានចម្លងចំណងជើង ខ្លឹមសារខ្លី និង (Read more) រួចរាល់! ចុច Paste (Ctrl+V) នៅខាងលើរូបក្នុង Facebook។'
+              : 'Title, summary & Read more copied! Press Ctrl+V (Paste) above the photo in Facebook.' }}
+          </p>
         </div>
       </div>
     </Transition>
@@ -117,7 +127,7 @@ import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute } from 'vue-router';
 import { Share2, Send, Copy, Check, X } from 'lucide-vue-next';
 import { useLanguage } from '../../composables/useLanguage.js';
-import { getPublicShareOrigin, appendShareImgParam, buildFacebookShareUrl } from '../../utils/shareUrl.js';
+import { getPublicShareOrigin, appendShareImgParam, buildFacebookShareUrl, buildReadMoreCaption, copyCaptionForFacebook } from '../../utils/shareUrl.js';
 
 const { lang } = useLanguage();
 const route = useRoute();
@@ -365,7 +375,13 @@ const shareText = computed(() =>
   pageMeta.value.desc ? `${pageMeta.value.title}\n\n${pageMeta.value.desc}` : pageMeta.value.title
 );
 
-const fbHref = computed(() => buildFacebookShareUrl(shareUrl.value));
+const fbQuoteText = computed(() => buildReadMoreCaption(pageMeta.value.title, pageMeta.value.desc));
+const fbHref = computed(() => buildFacebookShareUrl(shareUrl.value, fbQuoteText.value));
+
+const onFacebookShare = () => {
+  copyCaptionForFacebook(buildReadMoreCaption(pageMeta.value.title, pageMeta.value.desc, shareUrl.value));
+  flashCopied('facebook');
+};
 
 const tgHref = computed(() =>
   `https://t.me/share/url?url=${encodeURIComponent(shareUrl.value)}&text=${encodeURIComponent(shareText.value)}`
@@ -419,7 +435,13 @@ const photoShareText = computed(() => {
   return pageMeta.value.desc ? `${head}\n\n${pageMeta.value.desc}` : head;
 });
 
-const photoFbHref = computed(() => buildFacebookShareUrl(photoShareUrl.value));
+const photoFbQuoteText = computed(() => buildReadMoreCaption(pageMeta.value.title, pageMeta.value.desc));
+const photoFbHref = computed(() => buildFacebookShareUrl(photoShareUrl.value, photoFbQuoteText.value));
+
+const onPhotoFacebookShare = () => {
+  copyCaptionForFacebook(buildReadMoreCaption(pageMeta.value.title, pageMeta.value.desc, photoShareUrl.value));
+  flashPhotoCopied('facebook');
+};
 
 const photoTgHref = computed(() =>
   `https://t.me/share/url?url=${encodeURIComponent(photoShareUrl.value)}&text=${encodeURIComponent(photoShareText.value)}`

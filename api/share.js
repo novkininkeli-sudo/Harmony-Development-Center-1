@@ -56,6 +56,16 @@ const ROUTE_META = {
     desc: 'ភោជនីយដ្ឋាន លើទឹក (LERTEK) នៅកោះស្លាកែត ស្ទូឌីយោ — បរិយាកាសស្រស់ស្អាតលើផ្ទៃទឹក និងម្ហូបអាហារឈ្ងុយឆ្ងាញ់។',
     img: '/images/events/ler-teuk-restaurant-23-nov-2026.webp'
   },
+  '/overview': {
+    title: 'អំពីគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)',
+    desc: 'គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា ជួយដល់បុគ្គល គូស្វាមីភរិយា និងក្រុមគ្រួសារ ឱ្យរីកចម្រើនដោយការយល់ដឹង និងសុខដុមរមនា។',
+    img: '/images/og/leaders/member-1.jpg'
+  },
+  '/overview/president': {
+    title: 'សារស្វាគមន៍អគ្គនាយិកា — លោកស្រី ច័ន្ទ ដាវី (Mrs. Chan Davy) | HDC',
+    desc: 'សូមគោរព និងស្វាគមន៍សមាជិក សមាជិកា ដៃគូសហការ និងអ្នកទស្សនាគេហទំព័រទាំងអស់ជាទីមេត្រី! ស្វាមីភរិយារឹងមាំ អាជីពរីកចម្រើន គ្រួសាររុងរឿង និងសហគមន៍មានសុខដុមរមនា។',
+    img: '/images/og/leaders/member-1.jpg'
+  },
   '/overview/structure': {
     title: 'រចនាសម្ព័ន្ធស្ថាប័ន (Organizational Structure) | KouPrenGPret HDC',
     desc: 'រចនាសម្ព័ន្ធដឹកនាំ និងក្រុមប្រឹក្សាភិបាលនៃគូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)។'
@@ -63,6 +73,10 @@ const ROUTE_META = {
   '/overview/biography': {
     title: 'ជីវប្រវត្តិស្ថាបនិក (Founders Biography) | KouPrenGPret HDC',
     desc: 'ជីវប្រវត្តិ និងស្នាដៃរបស់ស្ថាបនិក គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា។'
+  },
+  '/facilities/restaurant-cafe/cc-mart': {
+    title: 'C&C Mart ម៉ាត C&C | KouPrenGPret HDC',
+    desc: 'រីករាយជាមួយការសម្រាកដ៏រីករាយនៅ ម៉ាត C&C ដែលជាកន្លែងផ្តល់ជូននូវអាហារសម្រន់ ភេសជ្ជៈស្រស់ស្រាយ និងសម្ភារៈចាំបាច់ប្រចាំថ្ងៃ។'
   },
   '/kou-prengpret/activities': {
     title: 'គូព្រេងព្រឹទ្ធ Senior (៣៨ គូ) | KouPrenGPret HDC',
@@ -105,11 +119,24 @@ const sanitizeImgPath = (raw) => {
 const toAbsoluteImageUrl = (origin, imgPath) => {
   if (!imgPath) return `${origin}/images/og-image.png`;
   if (imgPath.startsWith('http')) return imgPath.replace(/ /g, '%20');
-  const encodedPath = imgPath
-    .split('/')
-    .map(seg => encodeURIComponent(seg))
-    .join('/');
-  return `${origin}${encodedPath}`;
+  // Pre-generated 1200x630 OG cards can be served directly
+  if (imgPath.startsWith('/images/og/') || imgPath === '/images/og-image.png') {
+    const encodedDirect = imgPath
+      .split('/')
+      .map(seg => encodeURIComponent(seg))
+      .join('/');
+    return `${origin}${encodedDirect}`;
+  }
+  // Wrap every other image through /api/og-image so Facebook ALWAYS gets a full-width 1200x630 JPEG card
+  return `${origin}/api/og-image?src=${encodeURIComponent(imgPath)}`;
+};
+
+const withReadMore = (text, maxLen = 220) => {
+  const suffix = ' (Read more)';
+  const base = cleanExcerpt(text, maxLen - suffix.length);
+  if (!base) return 'KouPrenGPret Harmony Development Center (Read more)';
+  if (/\(read more\)/i.test(base)) return base;
+  return `${base}${suffix}`;
 };
 
 const sanitizePath = (raw) => {
@@ -191,7 +218,7 @@ export default function handler(req, res) {
         : `រូបភាពទី ${photoNum}${isDrone ? ' (ទិដ្ឋភាពពីលើអាកាស)' : ''}`)
       : '';
     title = esc(photoLabel ? `${baseTitle} — ${photoLabel}` : baseTitle);
-    desc = esc(firstMeaningfulParagraph(ev?.desc || ev?.subtitle || '', baseTitle, 320));
+    desc = esc(withReadMore(firstMeaningfulParagraph(ev?.desc || ev?.subtitle || '', baseTitle, 220), 220));
 
     const eventPhotos = ogManifest.events?.[rawEvent] || [];
     const exactEventPhoto = photoNum && eventPhotos[photoNum - 1] ? eventPhotos[photoNum - 1] : '';
@@ -220,7 +247,7 @@ export default function handler(req, res) {
     const resolvedDesc = `${dateInfo}${ROUTE_META[cleanPathname]?.desc || 'គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)'}`;
 
     title = esc(resolvedTitle);
-    desc = esc(cleanExcerpt(resolvedDesc, 300));
+    desc = esc(withReadMore(resolvedDesc, 220));
 
     const couplePhotos = ogManifest[manifestKey]?.[String(couple?.number ?? coupleNum)] || [];
     const photoIdx = photoNum && photoNum >= 1 && photoNum <= couplePhotos.length ? photoNum - 1 : 0;
@@ -244,12 +271,16 @@ export default function handler(req, res) {
     const customTitle = String(req.query?.title || '').trim();
     const customDesc = String(req.query?.desc || '').trim();
 
+    const isSingleLeaderRoute =
+      cleanPathname === '/overview/president' ||
+      cleanPathname === '/overview' ||
+      cleanPathname.startsWith('/overview/biography');
     let resolvedTitle = customTitle || routeInfo.title || manifestTitle || 'គូព្រេងព្រឹទ្ធ | KouPrenGPret - Harmony Development Center (HDC)';
-    if (photoNum && !customTitle) {
+    if (photoNum && !customTitle && !isSingleLeaderRoute) {
       resolvedTitle = `${resolvedTitle} — ${rawLang === 'en' ? `Photo #${photoNum}` : `រូបភាពទី ${photoNum}`}`;
     }
     title = esc(resolvedTitle);
-    desc = esc(cleanExcerpt(customDesc || routeInfo.desc || manifestDesc || 'គូព្រេងព្រឹទ្ធ KouPrenGPret - មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)', 300));
+    desc = esc(withReadMore(customDesc || routeInfo.desc || manifestDesc || 'គូព្រេងព្រឹទ្ធ KouPrenGPret - មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC)', 220));
 
     const exactRoutePhoto = photoNum && routePhotos[photoNum - 1] ? routePhotos[photoNum - 1] : '';
     const finalImg = safeImg || exactRoutePhoto || routePhotos[0] || routeInfo.img || '/images/og-image.png';
@@ -278,9 +309,14 @@ export default function handler(req, res) {
     ? `\n  <meta http-equiv="refresh" content="0;url=${safeTargetAttr}" />\n  <script>window.location.replace(${safeTargetJs});</script>`
     : '';
 
-  const imgExt = imgUrl.split('?')[0].split('.').pop()?.toLowerCase();
-  const imgMime = imgExt === 'png' ? 'image/png' : imgExt === 'webp' ? 'image/webp' : 'image/jpeg';
-  const isLandscapeOgCard = imgUrl.includes('/images/og/') || imgUrl.endsWith('/images/og-image.png');
+  const imgPathOnly = imgUrl.split('?')[0];
+  const imgExt = imgPathOnly.split('.').pop()?.toLowerCase();
+  const isDynamicOgCard = imgUrl.includes('/api/og-image');
+  const imgMime = isDynamicOgCard
+    ? 'image/jpeg'
+    : (imgExt === 'png' ? 'image/png' : imgExt === 'webp' ? 'image/webp' : 'image/jpeg');
+  const isLandscapeOgCard =
+    isDynamicOgCard || imgUrl.includes('/images/og/') || imgUrl.endsWith('/images/og-image.png');
   const imgDimTags = isLandscapeOgCard
     ? `\n  <meta property="og:image:width" content="1200" />\n  <meta property="og:image:height" content="630" />`
     : '';

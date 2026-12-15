@@ -24,11 +24,16 @@ export function getPublicShareOrigin() {
 /**
  * Extract a clean relative image path (/assets/..., /images/..., or /src/assets/...)
  * so api/share.js always serves the exact photo the user clicked Share on.
- * Skips leader portrait routes that intentionally use 1200x630 landscape OG cards.
+ * Skips leader portrait routes that intentionally use pre-designed 1200x630 landscape OG cards.
  */
 export function extractShareImgParam(rawSrc, pathname = '') {
   if (!rawSrc || typeof rawSrc !== 'string') return '';
-  if (pathname.startsWith('/overview/biography') || pathname === '/overview/structure') {
+  if (
+    pathname === '/overview' ||
+    pathname === '/overview/president' ||
+    pathname.startsWith('/overview/biography') ||
+    pathname === '/overview/structure'
+  ) {
     return '';
   }
   let pathOnly = rawSrc.trim();
@@ -65,9 +70,44 @@ export function appendShareImgParam(url, rawSrc, pathname = '') {
 }
 
 /**
- * Build a clean Facebook Sharer URL.
- * Uses only the canonical `u` parameter so Facebook's modern Create Post dialog reliably attaches the link card.
+ * Build a concise, share-ready caption with title, short summary, and "(Read more)" call-to-action.
  */
-export function buildFacebookShareUrl(url) {
-  return `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+export function buildReadMoreCaption(title, desc = '', url = '') {
+  const cleanTitle = String(title || '').replace(/\s+/g, ' ').trim();
+  let cleanDesc = String(desc || '').replace(/\s+/g, ' ').trim();
+  if (cleanDesc.length > 150) {
+    const slice = cleanDesc.slice(0, 147);
+    const lastSpace = slice.lastIndexOf(' ');
+    cleanDesc = `${lastSpace > 90 ? slice.slice(0, lastSpace) : slice}...`;
+  }
+  const lines = [];
+  if (cleanTitle) lines.push(cleanTitle);
+  if (cleanDesc && cleanDesc !== cleanTitle) lines.push(cleanDesc);
+  if (url) {
+    lines.push(`👉 Read more: ${url}`);
+  } else {
+    lines.push('(Read more)');
+  }
+  return lines.join('\n');
+}
+
+/**
+ * Copy the Read-More caption to clipboard silently when the user clicks Facebook Share,
+ * so they can press Ctrl+V / Paste in Facebook's "What's on your mind?" box above the preview card.
+ */
+export function copyCaptionForFacebook(caption) {
+  if (typeof navigator === 'undefined' || !caption) return;
+  try {
+    navigator.clipboard?.writeText(caption)?.catch?.(() => {});
+  } catch { /* ignore */ }
+}
+
+/**
+ * Build a Facebook Sharer URL with the canonical `u` parameter and a concise `quote` with "(Read more)".
+ */
+export function buildFacebookShareUrl(url, quote = '') {
+  const cleanQuote = String(quote || '').replace(/\s+/g, ' ').trim();
+  const shortQuote = cleanQuote.length > 180 ? `${cleanQuote.slice(0, 177)}...` : cleanQuote;
+  const base = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+  return shortQuote ? `${base}&quote=${encodeURIComponent(shortQuote)}` : base;
 }

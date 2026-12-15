@@ -120,6 +120,7 @@
                 rel="noopener noreferrer"
                 class="share-platform-btn share-fb"
                 :title="lang === 'km' ? 'ចែករំលែកទៅ Facebook' : 'Share on Facebook'"
+                @click="onFacebookEventShare"
               >
                 <span>Facebook</span>
               </a>
@@ -574,7 +575,7 @@
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useLanguage } from '../../composables/useLanguage.js';
-import { getPublicShareOrigin, buildFacebookShareUrl } from '../../utils/shareUrl.js';
+import { getPublicShareOrigin, buildFacebookShareUrl, buildReadMoreCaption, copyCaptionForFacebook } from '../../utils/shareUrl.js';
 import LeftSidebar from '../../components/layout/LeftSidebar.vue';
 import RightSidebar from '../../components/layout/RightSidebar.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
@@ -1202,7 +1203,13 @@ const shareSummaryText = computed(() => {
   return paragraph ? `${activeEvent.value.title}\n\n${paragraph}` : activeEvent.value.title;
 });
 
-const facebookShareHref = computed(() => buildFacebookShareUrl(shareableEventUrl.value));
+const facebookShareHref = computed(() =>
+  buildFacebookShareUrl(shareableEventUrl.value, buildReadMoreCaption(activeEvent.value.title, shareSummaryText.value))
+);
+
+const onFacebookEventShare = () => {
+  copyCaptionForFacebook(buildReadMoreCaption(activeEvent.value.title, shareSummaryText.value, shareableEventUrl.value));
+};
 
 const telegramShareHref = computed(() =>
   `https://t.me/share/url?url=${encodeURIComponent(shareableEventUrl.value)}&text=${encodeURIComponent(shareSummaryText.value)}`

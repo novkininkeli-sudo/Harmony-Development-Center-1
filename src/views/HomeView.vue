@@ -297,7 +297,7 @@
                     </div>
 
                     <div v-if="popupShareOpen" class="esp-share-drawer">
-                      <a :href="popupFacebookShareHref" target="_blank" rel="noopener noreferrer" class="esp-mini-share fb">Facebook</a>
+                      <a :href="popupFacebookShareHref" target="_blank" rel="noopener noreferrer" class="esp-mini-share fb" @click="onPopupFacebookShare">Facebook</a>
                       <a :href="popupTelegramShareHref" target="_blank" rel="noopener noreferrer" class="esp-mini-share tg">Telegram</a>
                       <button type="button" class="esp-mini-share ig" @click="sharePopupInstagramOrMore">Instagram</button>
                       <button type="button" class="esp-mini-share cp" @click="copyPopupShareLink()">
@@ -706,7 +706,7 @@
 <script setup>
 import { computed, ref, onMounted, onUnmounted } from 'vue';
 import { useLanguage } from '../composables/useLanguage.js';
-import { getPublicShareOrigin, buildFacebookShareUrl } from '../utils/shareUrl.js';
+import { getPublicShareOrigin, buildFacebookShareUrl, buildReadMoreCaption, copyCaptionForFacebook } from '../utils/shareUrl.js';
 import { packagesData } from '../data/packages.js';
 import LeftSidebar from '../components/layout/LeftSidebar.vue';
 import RightSidebar from '../components/layout/RightSidebar.vue';
@@ -856,7 +856,14 @@ const popupShareText = computed(() => {
   const paragraph = body.length > 320 ? `${body.slice(0, 317)}...` : body;
   return paragraph ? `${ev?.title || ''}\n\n${paragraph}` : (ev?.title || 'KouPrenGPret HDC');
 });
-const popupFacebookShareHref = computed(() => buildFacebookShareUrl(popupShareUrl.value));
+const popupFacebookShareHref = computed(() => {
+  const ev = t.value.events.mainEvents[0];
+  return buildFacebookShareUrl(popupShareUrl.value, buildReadMoreCaption(ev?.title || 'KouPrenGPret HDC', popupShareText.value));
+});
+const onPopupFacebookShare = () => {
+  const ev = t.value.events.mainEvents[0];
+  copyCaptionForFacebook(buildReadMoreCaption(ev?.title || 'KouPrenGPret HDC', popupShareText.value, popupShareUrl.value));
+};
 const popupTelegramShareHref = computed(() =>
   `https://t.me/share/url?url=${encodeURIComponent(popupShareUrl.value)}&text=${encodeURIComponent(popupShareText.value)}`
 );

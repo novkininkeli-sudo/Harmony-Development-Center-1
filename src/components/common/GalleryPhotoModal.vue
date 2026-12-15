@@ -124,7 +124,7 @@
           </div>
 
           <div class="photo-share-platforms">
-            <a :href="facebookPhotoShareHref" target="_blank" rel="noopener noreferrer" class="photo-share-pill fb">Facebook</a>
+            <a :href="facebookPhotoShareHref" target="_blank" rel="noopener noreferrer" class="photo-share-pill fb" @click="onFacebookPhotoShare">Facebook</a>
             <a :href="telegramPhotoShareHref" target="_blank" rel="noopener noreferrer" class="photo-share-pill tg">
               <Send :size="12" />
               <span>Telegram</span>
@@ -201,7 +201,7 @@
 import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue';
 import { ChevronUp, ChevronDown, Share2, Copy, Send, Check } from 'lucide-vue-next';
 import { useLanguage } from '../../composables/useLanguage.js';
-import { getPublicShareOrigin, appendShareImgParam, buildFacebookShareUrl } from '../../utils/shareUrl.js';
+import { getPublicShareOrigin, appendShareImgParam, buildFacebookShareUrl, buildReadMoreCaption, copyCaptionForFacebook } from '../../utils/shareUrl.js';
 import BaseModal from './BaseModal.vue';
 
 const { lang } = useLanguage();
@@ -312,7 +312,13 @@ const singlePhotoShareText = computed(() => {
   return photoContextExcerpt.value ? `${prefix}\n\n${photoContextExcerpt.value}` : prefix;
 });
 
-const facebookPhotoShareHref = computed(() => buildFacebookShareUrl(singlePhotoShareUrl.value));
+const facebookPhotoShareHref = computed(() =>
+  buildFacebookShareUrl(singlePhotoShareUrl.value, buildReadMoreCaption(props.title, photoContextExcerpt.value))
+);
+
+const onFacebookPhotoShare = () => {
+  copyCaptionForFacebook(buildReadMoreCaption(props.title, photoContextExcerpt.value, singlePhotoShareUrl.value));
+};
 
 const telegramPhotoShareHref = computed(() =>
   `https://t.me/share/url?url=${encodeURIComponent(singlePhotoShareUrl.value)}&text=${encodeURIComponent(singlePhotoShareText.value)}`
