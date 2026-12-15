@@ -127,8 +127,8 @@ const toAbsoluteImageUrl = (origin, imgPath) => {
       .join('/');
     return `${origin}${encodedDirect}`;
   }
-  // Wrap every other image through /api/og-image so Facebook ALWAYS gets a full-width 1200x630 JPEG card
-  return `${origin}/api/og-image?src=${encodeURIComponent(imgPath)}`;
+  // Wrap every other image through /api/og-image so Facebook ALWAYS gets a crisp HiDPI 1920x1008 JPEG card
+  return `${origin}/api/og-image?src=${encodeURIComponent(imgPath)}&v=2`;
 };
 
 const withReadMore = (text, maxLen = 220) => {
@@ -315,11 +315,12 @@ export default function handler(req, res) {
   const imgMime = isDynamicOgCard
     ? 'image/jpeg'
     : (imgExt === 'png' ? 'image/png' : imgExt === 'webp' ? 'image/webp' : 'image/jpeg');
-  const isLandscapeOgCard =
-    isDynamicOgCard || imgUrl.includes('/images/og/') || imgUrl.endsWith('/images/og-image.png');
-  const imgDimTags = isLandscapeOgCard
-    ? `\n  <meta property="og:image:width" content="1200" />\n  <meta property="og:image:height" content="630" />`
-    : '';
+  const isStaticOgCard = imgUrl.includes('/images/og/') || imgUrl.endsWith('/images/og-image.png');
+  const imgDimTags = isDynamicOgCard
+    ? `\n  <meta property="og:image:width" content="1920" />\n  <meta property="og:image:height" content="1008" />`
+    : (isStaticOgCard
+      ? `\n  <meta property="og:image:width" content="1200" />\n  <meta property="og:image:height" content="630" />`
+      : '');
 
   const html = `<!doctype html>
 <html lang="${rawLang}">

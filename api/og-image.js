@@ -1,7 +1,8 @@
 import sharp from 'sharp';
 
-const OG_WIDTH = 1200;
-const OG_HEIGHT = 630;
+// HiDPI 1.905:1 landscape canvas (exact Facebook OG ratio, 2.56x pixels vs 1200x630 for razor-sharp text)
+const OG_WIDTH = 1920;
+const OG_HEIGHT = 1008;
 
 const sanitizeSrcPath = (raw) => {
   if (!raw || typeof raw !== 'string') return '';
@@ -24,8 +25,8 @@ const encodePathSegments = (imgPath) =>
     .join('/');
 
 /**
- * Render any source image buffer into a crisp 1200x630 landscape JPEG so Facebook
- * ALWAYS displays a full-width large share card without cropping portraits/squares.
+ * Render any source image buffer into a crisp HiDPI 1920x1008 landscape JPEG so Facebook
+ * ALWAYS displays a full-width, razor-sharp share card without cropping portraits/posters.
  */
 export async function renderOgCardBuffer(inputBuffer) {
   const meta = await sharp(inputBuffer).rotate().metadata();
@@ -37,27 +38,27 @@ export async function renderOgCardBuffer(inputBuffer) {
   if (ratio >= 1.45 && ratio <= 2.15) {
     return sharp(inputBuffer)
       .rotate()
-      .resize(OG_WIDTH, OG_HEIGHT, { fit: 'cover', position: 'centre' })
-      .jpeg({ quality: 86, mozjpeg: true })
+      .resize(OG_WIDTH, OG_HEIGHT, { fit: 'cover', position: 'centre', kernel: sharp.kernel.lanczos3 })
+      .sharpen({ sigma: 0.65, m1: 0.8, m2: 1.5 })
+      .jpeg({ quality: 93, chromaSubsampling: '4:4:4', mozjpeg: true })
       .toBuffer();
   }
 
-  // Portrait, square, or ultra-wide images: place full uncropped image over a soft blurred ambient backdrop
+  // Portrait, square, or ultra-wide images: place full-height uncropped HD image over a clean soft backdrop
   const backdrop = await sharp(inputBuffer)
     .rotate()
     .resize(OG_WIDTH, OG_HEIGHT, { fit: 'cover', position: 'centre' })
-    .blur(26)
-    .modulate({ brightness: 0.82, saturation: 0.85 })
+    .blur(36)
+    .modulate({ brightness: 0.92, saturation: 0.8 })
     .toBuffer();
 
-  const innerPadX = 24;
-  const innerPadY = 18;
   const foreground = await sharp(inputBuffer)
     .rotate()
-    .resize(OG_WIDTH - innerPadX * 2, OG_HEIGHT - innerPadY * 2, {
+    .resize(OG_WIDTH - 16, OG_HEIGHT, {
       fit: 'inside',
       kernel: sharp.kernel.lanczos3
     })
+    .sharpen({ sigma: 0.8, m1: 1.0, m2: 1.8 })
     .toBuffer();
 
   const accentSvg = Buffer.from(
@@ -69,10 +70,10 @@ export async function renderOgCardBuffer(inputBuffer) {
 
   return sharp(backdrop)
     .composite([
-      { input: foreground, gravity: 'centre' },
-      { input: accentSvg, top: 0, left: 0 }
+      { input: accentSvg, top: 0, left: 0 },
+      { input: foreground, gravity: 'centre' }
     ])
-    .jpeg({ quality: 86, mozjpeg: true })
+    .jpeg({ quality: 94, chromaSubsampling: '4:4:4', mozjpeg: true })
     .toBuffer();
 }
 
