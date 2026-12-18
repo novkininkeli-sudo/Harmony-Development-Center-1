@@ -1215,7 +1215,8 @@ let copyTimer = null;
 
 const shareableEventUrl = computed(() => {
   const base = getPublicShareOrigin();
-  return `${base}/events/main-events?event=${encodeURIComponent(activeEvent.value.id)}`;
+  const ver = activeEvent.value.id === '17-dec-2026' ? '&v=2' : '';
+  return `${base}/events/main-events?event=${encodeURIComponent(activeEvent.value.id)}${ver}`;
 });
 
 const shareSummaryText = computed(() => {

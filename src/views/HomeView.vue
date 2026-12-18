@@ -843,7 +843,7 @@ const popupShareOpen = ref(false);
 const popupCopied = ref('');
 const popupShareUrl = computed(() => {
   const base = getPublicShareOrigin();
-  return `${base}/events/main-events?event=17-dec-2026`;
+  return `${base}/events/main-events?event=17-dec-2026&v=2`;
 });
 const popupShareText = computed(() => {
   const ev = t.value.events.mainEvents[0];
