@@ -81,19 +81,15 @@ import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
 import { Building2, ZoomIn, X, ChevronUp, ChevronDown } from 'lucide-vue-next';
 
 import imgDSC07397 from '../../assets/images/cor-nation/DSC07397.webp';
-import imgDSC07403 from '../../assets/images/cor-nation/DSC07403.webp';
 import imgIMG2990 from '../../assets/images/cor-nation/IMG_2990.webp';
 import imgIMG3204 from '../../assets/images/cor-nation/IMG_3204.webp';
-import imgIMG3239 from '../../assets/images/cor-nation/IMG_3239.webp';
 
 const { t, lang } = useLanguage();
 
 const galleryImages = [
   { src: imgDSC07397 },
   { src: imgIMG2990 },
-  { src: imgIMG3204 },
-  { src: imgIMG3239 },
-  { src: imgDSC07403 }
+  { src: imgIMG3204 }
 ];
 
 const isModalOpen = ref(false);

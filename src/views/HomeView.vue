@@ -825,7 +825,7 @@ onUnmounted(() => { if (tickerTimer) clearInterval(tickerTimer); document.body.s
 /* ── Dismiss welcome popup (shown once per session per event) ── */
 const showWelcomePopup = ref(false);
 const welcomeDismissed = ref(false);
-const POPUP_STORAGE_KEY = 'hdc_event_popup_seen_05dec2026_meba_v15';
+const POPUP_STORAGE_KEY = 'hdc_event_popup_seen_17dec2026_wedding_v16';
 onMounted(() => {
   if (!sessionStorage.getItem(POPUP_STORAGE_KEY)) {
     setTimeout(() => { showWelcomePopup.value = true; }, 800);
@@ -843,7 +843,7 @@ const popupShareOpen = ref(false);
 const popupCopied = ref('');
 const popupShareUrl = computed(() => {
   const base = getPublicShareOrigin();
-  return `${base}/events/main-events?event=05-dec-2026`;
+  return `${base}/events/main-events?event=17-dec-2026`;
 });
 const popupShareText = computed(() => {
   const ev = t.value.events.mainEvents[0];
@@ -3325,6 +3325,7 @@ p.impact-quote-khmer {
 .event-spotlight-modal {
   max-width: 470px;
   width: 100%;
+  max-height: calc(100dvh - 32px);
   background: linear-gradient(165deg, #4b0918 0%, var(--hdc-crimson, #7c142b) 50%, #5c0d1f 100%);
   border: 1px solid rgba(212, 175, 106, 0.5);
   border-radius: 20px;
@@ -3544,16 +3545,11 @@ p.impact-quote-khmer {
   border: 1px solid rgba(212, 175, 106, 0.42);
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
   margin-top: 2px;
-  background: #2b060e;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: transparent;
 }
 .esp-thumb-img {
   width: 100%;
   height: auto;
-  max-height: 240px;
-  object-fit: contain;
   display: block;
   transition: transform 0.35s ease;
 }

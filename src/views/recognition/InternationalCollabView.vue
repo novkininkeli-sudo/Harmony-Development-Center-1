@@ -189,21 +189,6 @@
             </div>
           </div>
         </section>
-
-        <!-- 10. Strategic Recommendation for HDC -->
-        <section class="recommendation-box">
-          <div class="rec-header">
-            <div class="rec-badge">
-              <Sparkles size="15" />
-              <span>{{ currentData.recommendation.title }}</span>
-            </div>
-            <h3 class="rec-dept-title">{{ currentData.recommendation.dept }}</h3>
-          </div>
-          <p class="rec-desc">{{ currentData.recommendation.desc }}</p>
-          <p v-if="lang === 'km' && currentData.recommendation.descEn" class="rec-desc-en">
-            {{ currentData.recommendation.descEn }}
-          </p>
-        </section>
       </article>
     </main>
 

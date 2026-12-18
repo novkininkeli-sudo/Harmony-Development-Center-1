@@ -281,7 +281,11 @@
         </div>
 
         <!-- Photos Grid -->
-        <div v-if="filteredPhotos.length > 0" class="photos-grid">
+        <div
+          v-if="filteredPhotos.length > 0"
+          class="photos-grid"
+          :class="{ 'is-single-photo': filteredPhotos.length === 1 }"
+        >
           <div 
             v-for="(photo, idx) in filteredPhotos" 
             :key="photo.id"
@@ -581,7 +585,7 @@ import RightSidebar from '../../components/layout/RightSidebar.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
 import TikTokReelsModal from '../../components/common/TikTokReelsModal.vue';
 import { getNov28ReelsList } from '../../data/nov28Reels.js';
-import { getDec05EventPhotos, getDec03EventPhotos, getDec02EventPhotos, getNov28PreahThongPhotos, getNov28SoatMonPhotos, getNov28KroungPealyPhotos, getNov28GateOpeningPhotos, getNov28PhkaSlaPhotos, getNov28HairStylingPhotos, getNov28EventPhotos, getNov24EventPhotos, getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos, getNov23EventPhotos } from '../../assets/images/main events/index.js';
+import { getDec17EventPhotos, getDec05EventPhotos, getDec03EventPhotos, getDec02EventPhotos, getNov28PreahThongPhotos, getNov28SoatMonPhotos, getNov28KroungPealyPhotos, getNov28GateOpeningPhotos, getNov28PhkaSlaPhotos, getNov28HairStylingPhotos, getNov28EventPhotos, getNov24EventPhotos, getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos, getNov23EventPhotos } from '../../assets/images/main events/index.js';
 import { 
   Calendar, 
   MapPin, 
@@ -606,8 +610,8 @@ const { t, lang } = useLanguage();
 const route = useRoute();
 const router = useRouter();
 
-// Current active event selection (defaults to Latest Event: 05-dec-2026)
-const currentEventId = ref('05-dec-2026');
+// Current active event selection (defaults to Latest Event: 17-dec-2026)
+const currentEventId = ref('17-dec-2026');
 
 // Load photos from assets
 const nov28PreahThongRawUrls = getNov28PreahThongPhotos();
@@ -703,6 +707,7 @@ const allNov28Photos = computed(() => {
   return combined;
 });
 
+const dec17RawUrls = getDec17EventPhotos();
 const dec05RawUrls = getDec05EventPhotos();
 const dec03RawUrls = getDec03EventPhotos();
 const dec02RawUrls = getDec02EventPhotos();
@@ -720,8 +725,29 @@ const nov01RawUrls = getMainEventPhotos();
 
 const eventsList = computed(() => [
   {
+    id: '17-dec-2026',
+    dateLabel: lang.value === 'km' ? '១៧ ធ្នូ ២០២៦ (ថ្មី)' : '17 December 2026 (Latest)',
+    tabLabel: lang.value === 'km' ? '១៧ ធ្នូ ២០២៦' : '17 Dec 2026',
+    tabBadge: lang.value === 'km' ? 'អាពាហ៍ពិពាហ៍គូព្រេងព្រឹទ្ធ' : 'KouPrenGPret Wedding',
+    title: lang.value === 'km'
+      ? '💍 អាពាហ៍ពិពាហ៍គូព្រេងព្រឹទ្ធ — អាពាហ៍ពិពាហ៍ខ្មែរ ថែសុភមង្គលគ្រួសារអស់មួយជីវិត!'
+      : '💍 KouPrenGPret Wedding Services — A Timeless Khmer Wedding. A Lifetime of Family Happiness.',
+    desc: lang.value === 'km'
+      ? `💍 អាពាហ៍ពិពាហ៍គូព្រេងព្រឹទ្ធ\n\nអាពាហ៍ពិពាហ៍ខ្មែរ ថែសុភមង្គលគ្រួសារអស់មួយជីវិត!\n\nធូរចិត្ត សន្សំថវិកា តែទទួលបានសេវារៀបចំពិធីអាពាហ៍ពិពាហ៍ខ្មែរ ដ៏ពេញលេញ និងប្រកបដោយវិជ្ជាជីវៈ ចាប់ពីការត្រៀមរៀបចំរហូតដល់បញ្ចប់កម្មវិធី។\n\nរួមជាមួយទីតាំងដ៏វិសេសនៅ កោះស្លាកែត ស្ទូឌីយោ រមណីយដ្ឋានវប្បធម៌ និងធម្មជាតិដ៏ស្រស់ស្អាត មានបរិយាកាសបៃតង ស្រស់ស្រាយ និងផាសុកភាព ជាទីតាំងរៀបចំពិធីអាពាហ៍ពិពាហ៍ខ្មែរឈានមុខគេប្រចាំប្រទេសកម្ពុជា។\n\nលើសពីការផ្តល់សេវាកម្មក្នុងថ្ងៃមង្គលការ អ្នកក៏នឹងក្លាយជាសមាជិកដ៏មានតម្លៃនៃសហគមន៍គូព្រេងព្រឹទ្ធ ដែលបន្តបង្កើតទំនាក់ទំនងល្អ និងចំណងមិត្តភាពយូរអង្វែង។\n\n✨ កញ្ចប់រៀបចំពិធីអាពាហ៍ពិពាហ៍គ្រប់ជ្រុងជ្រោយ តម្លៃចាប់ពី $9,999 ឡើងទៅ។\n\n📞 099 656 566\n📩 ផ្ញើសារឥឡូវនេះ សម្រាប់ព័ត៌មានលម្អិត និងការកក់កញ្ចប់។`
+      : `💍 KouPrenGPret Wedding Services\n\nA Timeless Khmer Wedding. A Lifetime of Family Happiness.\n\nEnjoy a seamless and stress-free wedding experience with our comprehensive and professional traditional Khmer wedding planning and coordination services, from the initial preparations through to the successful completion of your celebration.\n\nCelebrate your special day at Koh Slaket Studio, a leading cultural and nature resort in Cambodia, where traditional charm meets natural beauty, elegance, and comfort.\n\nBeyond your wedding day, you will become a valued member of the KouPrenGPret community, where meaningful connections and lasting relationships continue to grow.\n\n✨ Comprehensive Traditional Khmer Wedding Packages starting from USD 9,999.\n\n📞 099 656 566\n📩 Contact us today for package details and reservations.`,
+    photos: dec17RawUrls.map((src, index) => ({
+      id: index,
+      src,
+      isDrone: false,
+      originalIndex: index,
+      alt: `17 Dec 2026 KouPrenGPret Wedding Services Photo ${index + 1}`
+    })),
+    hasCategories: false,
+    hasVideo: false
+  },
+  {
     id: '05-dec-2026',
-    dateLabel: lang.value === 'km' ? '០៥ ធ្នូ ២០២៦ (ថ្មី)' : '05 December 2026 (Latest)',
+    dateLabel: lang.value === 'km' ? '០៥ ធ្នូ ២០២៦' : '05 December 2026',
     tabLabel: lang.value === 'km' ? '០៥ ធ្នូ ២០២៦' : '05 Dec 2026',
     tabBadge: lang.value === 'km' ? 'ក្បួនដង្ហែផែនមេបា UNESCO' : 'UNESCO Meba Procession',
     title: lang.value === 'km'
@@ -1165,8 +1191,8 @@ const currentEventIndex = computed(() => {
 const isDropdownOpen = ref(false);
 const dropdownRef = ref(null);
 
-const featuredIds = new Set(['05-dec-2026', '03-dec-2026', '02-dec-2026', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026', '15-nov-2026', '14-nov-2026', '12-nov-2026', '07-nov-2026']);
-const recentIds = new Set(['05-dec-2026', '03-dec-2026', '02-dec-2026', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026']);
+const featuredIds = new Set(['17-dec-2026', '05-dec-2026', '03-dec-2026', '02-dec-2026', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026', '15-nov-2026', '14-nov-2026', '12-nov-2026', '07-nov-2026']);
+const recentIds = new Set(['17-dec-2026', '05-dec-2026', '03-dec-2026', '02-dec-2026', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026']);
 
 const isFeaturedEvent = (id) => featuredIds.has(id);
 const isRecentEvent = (id) => recentIds.has(id);
@@ -1797,6 +1823,34 @@ const closeReelsModal = () => {
 
 .photo-card:hover .gallery-img {
   transform: scale(1.05);
+}
+
+/* Single-photo full-width showcase frame (no cropping, crisp presentation) */
+.photos-grid.is-single-photo {
+  grid-template-columns: 1fr !important;
+  max-width: 100%;
+}
+
+.photos-grid.is-single-photo .photo-card {
+  aspect-ratio: auto;
+  border-radius: 16px;
+  background: #f8fafc;
+  border: 1.5px solid rgba(197, 155, 39, 0.45);
+  box-shadow: 0 10px 30px rgba(0, 45, 92, 0.1);
+}
+
+.photos-grid.is-single-photo .img-wrapper {
+  height: auto;
+}
+
+.photos-grid.is-single-photo .gallery-img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.photos-grid.is-single-photo .photo-card:hover .gallery-img {
+  transform: scale(1.015);
 }
 
 .photo-overlay {

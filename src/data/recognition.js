@@ -264,12 +264,6 @@ export const recognitionData = {
           { "title": "More business and investment connections", "desc": "ពង្រីកបណ្តាញធុរកិច្ច និងវិនិយោគ។" },
           { "title": "Sustainable community development", "desc": "ជំរុញការអភិវឌ្ឍសហគមន៍ប្រកបដោយចីរភាព។" }
         ]
-      },
-      "recommendation": {
-        "title": "អនុសាសន៍សម្រាប់ HDC (My recommendation for HDC)",
-        "dept": "បង្កើតនាយកដ្ឋានសហប្រតិបត្តិការ និងភាពជាដៃគូអន្តរជាតិ (ICPD) – International Cooperation and Partnership Department",
-        "desc": "ដើម្បីដឹកនាំទំនាក់ទំនងអន្តរជាតិ អនុស្សរណៈនៃការយោគយល់ (MoU) ការអភិវឌ្ឍដៃគូ កម្មវិធីផ្លាស់ប្តូរ គម្រោងរួម និងបណ្តាញទំនាក់ទំនងអន្តរជាតិ។ នាយកដ្ឋាននេះអាចក្លាយជាស្ពានដ៏សំខាន់ក្នុងការតភ្ជាប់ HDC ទៅកាន់ពិភពលោក ព្រមទាំងជំរុញបេសកកម្មស្នូលរបស់ខ្លួន។",
-        "descEn": "To lead international relations, MoUs, partner development, exchange programs, joint projects, and international networking. This department can become an important bridge connecting HDC with the world while advancing its core mission."
       }
     }
   },
@@ -538,11 +532,6 @@ export const recognitionData = {
           { "title": "More business and investment connections", "desc": "Facilitate cross-border partnerships, joint ventures, and capital investments." },
           { "title": "Sustainable community development", "desc": "Drive high-impact community empowerment and environmental stewardship." }
         ]
-      },
-      "recommendation": {
-        "title": "My recommendation for HDC",
-        "dept": "Establish an International Cooperation and Partnership Department (ICPD) – នាយកដ្ឋានសហប្រតិបត្តិការ និងភាពជាដៃគូអន្តរជាតិ",
-        "desc": "To lead international relations, MoUs, partner development, exchange programs, joint projects, and international networking. This department can become an important bridge connecting HDC with the world while advancing its core mission."
       }
     }
   }

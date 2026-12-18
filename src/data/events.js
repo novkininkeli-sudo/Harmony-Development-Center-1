@@ -299,6 +299,18 @@ export const eventsData = {
     "subtitle": "តាមដានព័ត៌មានទាន់ហេតុការណ៍ កាលវិភាគកម្មវិធី និងសេចក្តីប្រកាសផ្លូវការរបស់ HDC",
     "mainEvents": [
       {
+        "id": 110,
+        "title": "💍 អាពាហ៍ពិពាហ៍គូព្រេងព្រឹទ្ធ — អាពាហ៍ពិពាហ៍ខ្មែរ ថែសុភមង្គលគ្រួសារអស់មួយជីវិត!",
+        "subtitle": "✨ កញ្ចប់រៀបចំពិធីអាពាហ៍ពិពាហ៍គ្រប់ជ្រុងជ្រោយ តម្លៃចាប់ពី $9,999 ឡើងទៅ • 📞 099 656 566",
+        "date": "ថ្ងៃទី ១៧ ខែ ធ្នូ ឆ្នាំ ២០២៦",
+        "time": "១៧ ធ្នូ ២០២៦",
+        "location": "កោះស្លាកែត ស្ទូឌីយោ — គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា",
+        "tag": "អាពាហ៍ពិពាហ៍គូព្រេងព្រឹទ្ធ",
+        "image": "/images/events/kouprengpret-wedding-services-17-dec-2026.webp",
+        "link": "/events/main-events?event=17-dec-2026",
+        "desc": "💍 អាពាហ៍ពិពាហ៍គូព្រេងព្រឹទ្ធ\n\nអាពាហ៍ពិពាហ៍ខ្មែរ ថែសុភមង្គលគ្រួសារអស់មួយជីវិត!\n\nធូរចិត្ត សន្សំថវិកា តែទទួលបានសេវារៀបចំពិធីអាពាហ៍ពិពាហ៍ខ្មែរ ដ៏ពេញលេញ និងប្រកបដោយវិជ្ជាជីវៈ ចាប់ពីការត្រៀមរៀបចំរហូតដល់បញ្ចប់កម្មវិធី។\n\nរួមជាមួយទីតាំងដ៏វិសេសនៅ កោះស្លាកែត ស្ទូឌីយោ រមណីយដ្ឋានវប្បធម៌ និងធម្មជាតិដ៏ស្រស់ស្អាត មានបរិយាកាសបៃតង ស្រស់ស្រាយ និងផាសុកភាព ជាទីតាំងរៀបចំពិធីអាពាហ៍ពិពាហ៍ខ្មែរឈានមុខគេប្រចាំប្រទេសកម្ពុជា។\n\nលើសពីការផ្តល់សេវាកម្មក្នុងថ្ងៃមង្គលការ អ្នកក៏នឹងក្លាយជាសមាជិកដ៏មានតម្លៃនៃសហគមន៍គូព្រេងព្រឹទ្ធ ដែលបន្តបង្កើតទំនាក់ទំនងល្អ និងចំណងមិត្តភាពយូរអង្វែង។\n\n✨ កញ្ចប់រៀបចំពិធីអាពាហ៍ពិពាហ៍គ្រប់ជ្រុងជ្រោយ តម្លៃចាប់ពី $9,999 ឡើងទៅ។\n\n📞 099 656 566\n📩 ផ្ញើសារឥឡូវនេះ សម្រាប់ព័ត៌មានលម្អិត និងការកក់កញ្ចប់។"
+      },
+      {
         "id": 109,
         "title": "មោទនភាពជាតិខ្មែរ កិត្តិយសនៃការចូលរួម និងស្មារតីអភិរក្សមរតកវប្បធម៌ជាតិ",
         "subtitle": "មហាព្រឹត្តិការណ៍អបអរសាទរ «អាពាហ៍ពិពាហ៍ខ្មែរ» ចុះក្នុងបញ្ជី UNESCO — ក្បួនដង្ហែផែនមេបា",
@@ -751,6 +763,18 @@ export const eventsData = {
     "title": "Main Events & Announcement",
     "subtitle": "Stay informed with real-time news, upcoming summits, and official institutional notices.",
     "mainEvents": [
+      {
+        "id": 110,
+        "title": "💍 KouPrenGPret Wedding Services — A Timeless Khmer Wedding. A Lifetime of Family Happiness.",
+        "subtitle": "✨ Comprehensive Traditional Khmer Wedding Packages starting from USD 9,999 • 📞 099 656 566",
+        "date": "December 17, 2026",
+        "time": "December 17, 2026",
+        "location": "Koh Slaket Studio — KouPrenGPret Harmony Development Center",
+        "tag": "KouPrenGPret Wedding Services",
+        "image": "/images/events/kouprengpret-wedding-services-17-dec-2026.webp",
+        "link": "/events/main-events?event=17-dec-2026",
+        "desc": "💍 KouPrenGPret Wedding Services\n\nA Timeless Khmer Wedding. A Lifetime of Family Happiness.\n\nEnjoy a seamless and stress-free wedding experience with our comprehensive and professional traditional Khmer wedding planning and coordination services, from the initial preparations through to the successful completion of your celebration.\n\nCelebrate your special day at Koh Slaket Studio, a leading cultural and nature resort in Cambodia, where traditional charm meets natural beauty, elegance, and comfort.\n\nBeyond your wedding day, you will become a valued member of the KouPrenGPret community, where meaningful connections and lasting relationships continue to grow.\n\n✨ Comprehensive Traditional Khmer Wedding Packages starting from USD 9,999.\n\n📞 099 656 566\n📩 Contact us today for package details and reservations."
+      },
       {
         "id": 109,
         "title": "Khmer National Pride, the Honor of Participation, and a Commitment to Preserving Our Cultural Heritage",

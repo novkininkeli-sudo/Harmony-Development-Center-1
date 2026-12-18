@@ -1,4 +1,5 @@
 // Dynamic image loader for Main Events photo gallery
+const dec17EventImages = import.meta.glob('./17.12.2026/*.webp', { eager: true, import: 'default' });
 const dec05EventImages = import.meta.glob('./05.12.2026/*.webp', { eager: true, import: 'default' });
 const dec03EventImages = import.meta.glob('./03.12.2026/*.webp', { eager: true, import: 'default' });
 const dec02EventImages = import.meta.glob('./02.12.2026/*.webp', { eager: true, import: 'default' });
@@ -20,6 +21,16 @@ const nov12EventImages = import.meta.glob('./12.11.2026/*.webp', { eager: true, 
 const nov01EventImages = import.meta.glob('./01.11.2026/*.webp', { eager: true, import: 'default' });
 const nov03EventImages = import.meta.glob('./03.11.2026/*.webp', { eager: true, import: 'default' });
 const nov07EventImages = import.meta.glob('./07.11.2026/*.webp', { eager: true, import: 'default' });
+
+/**
+ * Get all compressed WebP photos for 17.12.2026 (KouPrenGPret Wedding Services)
+ * @returns {string[]} Array of image URLs
+ */
+export function getDec17EventPhotos() {
+  return Object.keys(dec17EventImages)
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))
+    .map(k => dec17EventImages[k]);
+}
 
 /**
  * Get all compressed WebP photos for 05.12.2026 (UNESCO Khmer Wedding Meba Procession)
