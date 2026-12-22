@@ -13,6 +13,7 @@ try {
 }
 
 const SLUG_MATCHERS = [
+  { slug: '21-dec-2026', match: e => e.id === 111 },
   { slug: '17-dec-2026', match: e => e.id === 110 },
   { slug: '05-dec-2026', match: e => e.id === 109 },
   { slug: '03-dec-2026', match: e => e.id === 108 },
@@ -39,11 +40,6 @@ const NOV28_CAT_IDS = {
   'phka-sla': 103,
   'hair-styling': 102,
   'wedding': 101
-};
-
-// Dedicated full-bleed 1920x1008 landscape OG banners for poster events (zero blurred sidebars on Facebook)
-const EVENT_OG_BANNERS = {
-  '17-dec-2026': '/images/og/events-17-dec-2026.jpg'
 };
 
 const ROUTE_META = {
@@ -203,7 +199,7 @@ export default function handler(req, res) {
   const isJuniorCouples = cleanPathname === '/kou-prengpret/junior-couples' && hasCoupleParam;
 
   if (isMainEvents) {
-    const rawEvent = String(req.query?.event || '17-dec-2026').replace(/[^a-z0-9-]/gi, '');
+    const rawEvent = String(req.query?.event || '21-dec-2026').replace(/[^a-z0-9-]/gi, '');
     const rawCat = String(req.query?.cat || '').replace(/[^a-z0-9-]/gi, '');
     const isDrone = req.query?.drone === '1';
 
@@ -226,11 +222,10 @@ export default function handler(req, res) {
     title = esc(photoLabel ? `${baseTitle} — ${photoLabel}` : baseTitle);
     desc = esc(withReadMore(firstMeaningfulParagraph(ev?.desc || ev?.subtitle || '', baseTitle, 220), 220));
 
-    const customEventBanner = EVENT_OG_BANNERS[rawEvent] || '';
     const eventPhotos = ogManifest.events?.[rawEvent] || [];
     const exactEventPhoto = photoNum && eventPhotos[photoNum - 1] ? eventPhotos[photoNum - 1] : '';
     const fallbackImg = exactEventPhoto || ev?.image || eventPhotos[0] || '/images/og-image.png';
-    const finalImgPath = customEventBanner || safeImg || fallbackImg;
+    const finalImgPath = safeImg || fallbackImg;
     imgUrl = toAbsoluteImageUrl(origin, finalImgPath);
 
     targetUrl = photoNum
@@ -298,16 +293,11 @@ export default function handler(req, res) {
       : (rawPathParam || '/');
   }
 
-  // Keep exact image / version query in og:url so Facebook fetches fresh full-bleed cards without stale cache collision
+  // Keep exact image query in og:url when a specific photo image is requested so Facebook never collides with stale cache
   const rawImgQuery = String(req.query?.img || '').trim();
-  const rawVerQuery = String(req.query?.v || '').replace(/[^a-z0-9._-]/gi, '');
-  let canonicalTargetUrl = targetUrl;
-  if (safeImg && rawImgQuery) {
-    canonicalTargetUrl += `${canonicalTargetUrl.includes('?') ? '&' : '?'}img=${encodeURIComponent(rawImgQuery)}`;
-  }
-  if (rawVerQuery) {
-    canonicalTargetUrl += `${canonicalTargetUrl.includes('?') ? '&' : '?'}v=${encodeURIComponent(rawVerQuery)}`;
-  }
+  const canonicalTargetUrl = safeImg && rawImgQuery
+    ? `${targetUrl}${targetUrl.includes('?') ? '&' : '?'}img=${encodeURIComponent(rawImgQuery)}`
+    : targetUrl;
   const canonicalUrl = `${origin}${canonicalTargetUrl}`;
   const safeTargetAttr = esc(targetUrl);
   const safeTargetJs = JSON.stringify(targetUrl);
@@ -324,12 +314,11 @@ export default function handler(req, res) {
   const imgPathOnly = imgUrl.split('?')[0];
   const imgExt = imgPathOnly.split('.').pop()?.toLowerCase();
   const isDynamicOgCard = imgUrl.includes('/api/og-image');
-  const isHiDpiBanner = imgUrl.includes('/images/og/events-');
   const imgMime = isDynamicOgCard
     ? 'image/jpeg'
     : (imgExt === 'png' ? 'image/png' : imgExt === 'webp' ? 'image/webp' : 'image/jpeg');
   const isStaticOgCard = imgUrl.includes('/images/og/') || imgUrl.endsWith('/images/og-image.png');
-  const imgDimTags = (isDynamicOgCard || isHiDpiBanner)
+  const imgDimTags = isDynamicOgCard
     ? `\n  <meta property="og:image:width" content="1920" />\n  <meta property="og:image:height" content="1008" />`
     : (isStaticOgCard
       ? `\n  <meta property="og:image:width" content="1200" />\n  <meta property="og:image:height" content="630" />`

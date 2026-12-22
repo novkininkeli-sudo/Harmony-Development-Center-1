@@ -299,6 +299,18 @@ export const eventsData = {
     "subtitle": "តាមដានព័ត៌មានទាន់ហេតុការណ៍ កាលវិភាគកម្មវិធី និងសេចក្តីប្រកាសផ្លូវការរបស់ HDC",
     "mainEvents": [
       {
+        "id": 111,
+        "title": "គូព្រេងព្រឹទ្ធ ចូលរួមក្នុងពិធីសំណេះសំណាលជាមួយស្ត្រីជាថ្នាក់ដឹកនាំក្នុងវិស័យធុរកិច្ច និងសហគ្រិនស្ត្រីកម្ពុជា ក្រោមអធិបតីភាពដ៏ខ្ពង់ខ្ពស់របស់ សម្តេចអគ្គមហាសេនាបតីតេជោ ហ៊ុន សែន",
+        "subtitle": "វិមានសាមគ្គីភាព រាជធានីភ្នំពេញ • ថ្ងៃចន្ទ ទី២១ ខែធ្នូ ឆ្នាំ២០២៦",
+        "date": "ថ្ងៃទី ២១ ខែ ធ្នូ ឆ្នាំ ២០២៦",
+        "time": "២១ ធ្នូ ២០២៦",
+        "location": "វិមានសាមគ្គីភាព រាជធានីភ្នំពេញ",
+        "tag": "សហគ្រិនស្ត្រីកម្ពុជា",
+        "image": "/images/events/women-entrepreneurs-gathering-21-dec-2026.webp",
+        "link": "/events/main-events?event=21-dec-2026",
+        "desc": "នាព្រឹកថ្ងៃចន្ទ ទី២១ ខែធ្នូ ឆ្នាំ២០២៦ លោកស្រី ច័ន្ទ ដាវី អគ្គនាយិកា គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា ព្រមទាំងសមាជិកក្រុមប្រឹក្សាភិបាល និងសមាជិក គូព្រេងព្រឹទ្ធ ជាច្រើនរូប បានអញ្ជើញចូលរួមក្នុងពិធីសំណេះសំណាលជាមួយស្ត្រីជាថ្នាក់ដឹកនាំក្នុងវិស័យធុរកិច្ច និងសហគ្រិនស្ត្រីកម្ពុជា ក្រោមអធិបតីភាពដ៏ខ្ពង់ខ្ពស់របស់ សម្តេចអគ្គមហាសេនាបតីតេជោ ហ៊ុន សែន ប្រធានព្រឹទ្ធសភានៃព្រះរាជាណាចក្រកម្ពុជា នៅវិមានសាមគ្គីភាព រាជធានីភ្នំពេញ។\n\nការចូលរួមនេះ ឆ្លុះបញ្ចាំងពីស្មារតីសាមគ្គីភាព និងការចូលរួមយ៉ាងសកម្មរបស់ គូព្រេងព្រឹទ្ធ ក្នុងកិច្ចការសង្គម ព្រមទាំងការគាំទ្រ និងលើកកម្ពស់តួនាទីស្ត្រីក្នុងភាពជាអ្នកដឹកនាំ វិស័យធុរកិច្ច និងការអភិវឌ្ឍសង្គមជាតិ។\n\nគូព្រេងព្រឹទ្ធ តែងតែផ្តល់តម្លៃដល់ការចូលរួមរបស់សមាជិកគ្រប់រូប ក្នុងការរួមចំណែកដល់សកម្មភាពសង្គម និងការកសាងបណ្តាញសហការគ្នា ដោយជឿជាក់ថា កម្លាំងសាមគ្គីភាព ការគាំទ្រគ្នាទៅវិញទៅមក និងការចែករំលែកសមត្ថភាពរបស់ស្ត្រី គឺជាកត្តាសំខាន់ក្នុងការពង្រឹងភាពរឹងមាំរបស់ស្ត្រីកម្ពុជា និងជំរុញការអភិវឌ្ឍសង្គមឱ្យកាន់តែប្រសើរឡើង។\n\nKouPrenGPret – Harmony in Life\nគូព្រេងព្រឹទ្ធ  សុខដុមរមនាក្នុងជីវិត"
+      },
+      {
         "id": 110,
         "title": "💍 អាពាហ៍ពិពាហ៍គូព្រេងព្រឹទ្ធ — អាពាហ៍ពិពាហ៍ខ្មែរ ថែសុភមង្គលគ្រួសារអស់មួយជីវិត!",
         "subtitle": "✨ កញ្ចប់រៀបចំពិធីអាពាហ៍ពិពាហ៍គ្រប់ជ្រុងជ្រោយ តម្លៃចាប់ពី $9,999 ឡើងទៅ • 📞 099 656 566",
@@ -763,6 +775,18 @@ export const eventsData = {
     "title": "Main Events & Announcement",
     "subtitle": "Stay informed with real-time news, upcoming summits, and official institutional notices.",
     "mainEvents": [
+      {
+        "id": 111,
+        "title": "KouPrenGPret Participates in a Gathering with Female Business Leaders and Women Entrepreneurs of Cambodia, Presided Over by Samdech Akka Moha Sena Padei Techo Hun Sen",
+        "subtitle": "Solidarity Palace, Phnom Penh • Monday, December 21, 2026",
+        "date": "December 21, 2026",
+        "time": "December 21, 2026",
+        "location": "Solidarity Palace, Phnom Penh",
+        "tag": "Women Entrepreneurs Gathering",
+        "image": "/images/events/women-entrepreneurs-gathering-21-dec-2026.webp",
+        "link": "/events/main-events?event=21-dec-2026",
+        "desc": "On the morning of Monday, December 21, 2026, Mrs. Chan Davy, Co-Founder and President of KouPrenGPret – Harmony Development Center, along with board members and numerous KouPrenGPret members, attended a gathering with female business leaders and women entrepreneurs of Cambodia. The event was held under the high presidency of Samdech Akka Moha Sena Padei Techo Hun Sen, President of the Senate of the Kingdom of Cambodia, at the Solidarity Palace in Phnom Penh.\n\nThis participation reflects KouPrenGPret’s spirit of solidarity and active engagement in social affairs, as well as its commitment to supporting and promoting the role of women in leadership, business, and national social development.\n\nKouPrenGPret always values the participation of every member in contributing to social activities and building collaborative networks. We firmly believe that the power of solidarity, mutual support, and the sharing of women's capabilities are key factors in strengthening Cambodian women and driving greater social development.\n\nKouPrenGPret – Harmony in Life"
+      },
       {
         "id": 110,
         "title": "💍 KouPrenGPret Wedding Services — A Timeless Khmer Wedding. A Lifetime of Family Happiness.",

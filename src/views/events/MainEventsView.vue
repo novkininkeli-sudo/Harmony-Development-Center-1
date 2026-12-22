@@ -585,7 +585,7 @@ import RightSidebar from '../../components/layout/RightSidebar.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
 import TikTokReelsModal from '../../components/common/TikTokReelsModal.vue';
 import { getNov28ReelsList } from '../../data/nov28Reels.js';
-import { getDec17EventPhotos, getDec05EventPhotos, getDec03EventPhotos, getDec02EventPhotos, getNov28PreahThongPhotos, getNov28SoatMonPhotos, getNov28KroungPealyPhotos, getNov28GateOpeningPhotos, getNov28PhkaSlaPhotos, getNov28HairStylingPhotos, getNov28EventPhotos, getNov24EventPhotos, getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos, getNov23EventPhotos } from '../../assets/images/main events/index.js';
+import { getDec21EventPhotos, getDec17EventPhotos, getDec05EventPhotos, getDec03EventPhotos, getDec02EventPhotos, getNov28PreahThongPhotos, getNov28SoatMonPhotos, getNov28KroungPealyPhotos, getNov28GateOpeningPhotos, getNov28PhkaSlaPhotos, getNov28HairStylingPhotos, getNov28EventPhotos, getNov24EventPhotos, getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos, getNov23EventPhotos } from '../../assets/images/main events/index.js';
 import { 
   Calendar, 
   MapPin, 
@@ -610,8 +610,8 @@ const { t, lang } = useLanguage();
 const route = useRoute();
 const router = useRouter();
 
-// Current active event selection (defaults to Latest Event: 17-dec-2026)
-const currentEventId = ref('17-dec-2026');
+// Current active event selection (defaults to Latest Event: 21-dec-2026)
+const currentEventId = ref('21-dec-2026');
 
 // Load photos from assets
 const nov28PreahThongRawUrls = getNov28PreahThongPhotos();
@@ -707,6 +707,7 @@ const allNov28Photos = computed(() => {
   return combined;
 });
 
+const dec21RawUrls = getDec21EventPhotos();
 const dec17RawUrls = getDec17EventPhotos();
 const dec05RawUrls = getDec05EventPhotos();
 const dec03RawUrls = getDec03EventPhotos();
@@ -725,8 +726,29 @@ const nov01RawUrls = getMainEventPhotos();
 
 const eventsList = computed(() => [
   {
+    id: '21-dec-2026',
+    dateLabel: lang.value === 'km' ? '២១ ធ្នូ ២០២៦ (ថ្មី)' : '21 December 2026 (Latest)',
+    tabLabel: lang.value === 'km' ? '២១ ធ្នូ ២០២៦' : '21 Dec 2026',
+    tabBadge: lang.value === 'km' ? 'សហគ្រិនស្ត្រីកម្ពុជា' : 'Women Leaders',
+    title: lang.value === 'km'
+      ? 'គូព្រេងព្រឹទ្ធ ចូលរួមក្នុងពិធីសំណេះសំណាលជាមួយស្ត្រីជាថ្នាក់ដឹកនាំក្នុងវិស័យធុរកិច្ច និងសហគ្រិនស្ត្រីកម្ពុជា ក្រោមអធិបតីភាពដ៏ខ្ពង់ខ្ពស់របស់ សម្តេចអគ្គមហាសេនាបតីតេជោ ហ៊ុន សែន'
+      : 'KouPrenGPret Participates in a Gathering with Female Business Leaders and Women Entrepreneurs of Cambodia, Presided Over by Samdech Akka Moha Sena Padei Techo Hun Sen',
+    desc: lang.value === 'km'
+      ? `នាព្រឹកថ្ងៃចន្ទ ទី២១ ខែធ្នូ ឆ្នាំ២០២៦ លោកស្រី ច័ន្ទ ដាវី អគ្គនាយិកា គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា ព្រមទាំងសមាជិកក្រុមប្រឹក្សាភិបាល និងសមាជិក គូព្រេងព្រឹទ្ធ ជាច្រើនរូប បានអញ្ជើញចូលរួមក្នុងពិធីសំណេះសំណាលជាមួយស្ត្រីជាថ្នាក់ដឹកនាំក្នុងវិស័យធុរកិច្ច និងសហគ្រិនស្ត្រីកម្ពុជា ក្រោមអធិបតីភាពដ៏ខ្ពង់ខ្ពស់របស់ សម្តេចអគ្គមហាសេនាបតីតេជោ ហ៊ុន សែន ប្រធានព្រឹទ្ធសភានៃព្រះរាជាណាចក្រកម្ពុជា នៅវិមានសាមគ្គីភាព រាជធានីភ្នំពេញ។\n\nការចូលរួមនេះ ឆ្លុះបញ្ចាំងពីស្មារតីសាមគ្គីភាព និងការចូលរួមយ៉ាងសកម្មរបស់ គូព្រេងព្រឹទ្ធ ក្នុងកិច្ចការសង្គម ព្រមទាំងការគាំទ្រ និងលើកកម្ពស់តួនាទីស្ត្រីក្នុងភាពជាអ្នកដឹកនាំ វិស័យធុរកិច្ច និងការអភិវឌ្ឍសង្គមជាតិ។\n\nគូព្រេងព្រឹទ្ធ តែងតែផ្តល់តម្លៃដល់ការចូលរួមរបស់សមាជិកគ្រប់រូប ក្នុងការរួមចំណែកដល់សកម្មភាពសង្គម និងការកសាងបណ្តាញសហការគ្នា ដោយជឿជាក់ថា កម្លាំងសាមគ្គីភាព ការគាំទ្រគ្នាទៅវិញទៅមក និងការចែករំលែកសមត្ថភាពរបស់ស្ត្រី គឺជាកត្តាសំខាន់ក្នុងការពង្រឹងភាពរឹងមាំរបស់ស្ត្រីកម្ពុជា និងជំរុញការអភិវឌ្ឍសង្គមឱ្យកាន់តែប្រសើរឡើង។\n\nKouPrenGPret – Harmony in Life\nគូព្រេងព្រឹទ្ធ  សុខដុមរមនាក្នុងជីវិត`
+      : `On the morning of Monday, December 21, 2026, Mrs. Chan Davy, Co-Founder and President of KouPrenGPret – Harmony Development Center, along with board members and numerous KouPrenGPret members, attended a gathering with female business leaders and women entrepreneurs of Cambodia. The event was held under the high presidency of Samdech Akka Moha Sena Padei Techo Hun Sen, President of the Senate of the Kingdom of Cambodia, at the Solidarity Palace in Phnom Penh.\n\nThis participation reflects KouPrenGPret’s spirit of solidarity and active engagement in social affairs, as well as its commitment to supporting and promoting the role of women in leadership, business, and national social development.\n\nKouPrenGPret always values the participation of every member in contributing to social activities and building collaborative networks. We firmly believe that the power of solidarity, mutual support, and the sharing of women's capabilities are key factors in strengthening Cambodian women and driving greater social development.\n\nKouPrenGPret – Harmony in Life`,
+    photos: dec21RawUrls.map((src, index) => ({
+      id: index,
+      src,
+      isDrone: false,
+      originalIndex: index,
+      alt: `21 Dec 2026 Gathering with Female Business Leaders & Women Entrepreneurs Photo ${index + 1}`
+    })),
+    hasCategories: false,
+    hasVideo: false
+  },
+  {
     id: '17-dec-2026',
-    dateLabel: lang.value === 'km' ? '១៧ ធ្នូ ២០២៦ (ថ្មី)' : '17 December 2026 (Latest)',
+    dateLabel: lang.value === 'km' ? '១៧ ធ្នូ ២០២៦' : '17 December 2026',
     tabLabel: lang.value === 'km' ? '១៧ ធ្នូ ២០២៦' : '17 Dec 2026',
     tabBadge: lang.value === 'km' ? 'អាពាហ៍ពិពាហ៍គូព្រេងព្រឹទ្ធ' : 'KouPrenGPret Wedding',
     title: lang.value === 'km'
@@ -1191,8 +1213,8 @@ const currentEventIndex = computed(() => {
 const isDropdownOpen = ref(false);
 const dropdownRef = ref(null);
 
-const featuredIds = new Set(['17-dec-2026', '05-dec-2026', '03-dec-2026', '02-dec-2026', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026', '15-nov-2026', '14-nov-2026', '12-nov-2026', '07-nov-2026']);
-const recentIds = new Set(['17-dec-2026', '05-dec-2026', '03-dec-2026', '02-dec-2026', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026']);
+const featuredIds = new Set(['21-dec-2026', '17-dec-2026', '05-dec-2026', '03-dec-2026', '02-dec-2026', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026', '15-nov-2026', '14-nov-2026', '12-nov-2026', '07-nov-2026']);
+const recentIds = new Set(['21-dec-2026', '17-dec-2026', '05-dec-2026', '03-dec-2026', '02-dec-2026', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026']);
 
 const isFeaturedEvent = (id) => featuredIds.has(id);
 const isRecentEvent = (id) => recentIds.has(id);
@@ -1215,8 +1237,7 @@ let copyTimer = null;
 
 const shareableEventUrl = computed(() => {
   const base = getPublicShareOrigin();
-  const ver = activeEvent.value.id === '17-dec-2026' ? '&v=2' : '';
-  return `${base}/events/main-events?event=${encodeURIComponent(activeEvent.value.id)}${ver}`;
+  return `${base}/events/main-events?event=${encodeURIComponent(activeEvent.value.id)}`;
 });
 
 const shareSummaryText = computed(() => {

@@ -825,7 +825,7 @@ onUnmounted(() => { if (tickerTimer) clearInterval(tickerTimer); document.body.s
 /* ── Dismiss welcome popup (shown once per session per event) ── */
 const showWelcomePopup = ref(false);
 const welcomeDismissed = ref(false);
-const POPUP_STORAGE_KEY = 'hdc_event_popup_seen_17dec2026_wedding_v16';
+const POPUP_STORAGE_KEY = 'hdc_event_popup_seen_21dec2026_women_v18';
 onMounted(() => {
   if (!sessionStorage.getItem(POPUP_STORAGE_KEY)) {
     setTimeout(() => { showWelcomePopup.value = true; }, 800);
@@ -843,7 +843,7 @@ const popupShareOpen = ref(false);
 const popupCopied = ref('');
 const popupShareUrl = computed(() => {
   const base = getPublicShareOrigin();
-  return `${base}/events/main-events?event=17-dec-2026&v=2`;
+  return `${base}/events/main-events?event=21-dec-2026`;
 });
 const popupShareText = computed(() => {
   const ev = t.value.events.mainEvents[0];
