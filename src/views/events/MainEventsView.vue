@@ -97,9 +97,7 @@
           <h1 class="section-main-title">
             {{ activeEvent.title }}
           </h1>
-          <p class="section-sub-title" style="white-space: pre-line;">
-            {{ activeEvent.desc }}
-          </p>
+          <p class="section-sub-title" style="white-space: pre-line;"><template v-for="(seg, idx) in activeEventDescSegments" :key="idx"><span v-if="seg.isDate" class="inline-cal-row"><span class="inline-cal-icon" aria-hidden="true"><span class="inline-cal-month">{{ activeEventCalendarParts.month }}</span><span class="inline-cal-day">{{ activeEventCalendarParts.day }}</span></span><span>{{ seg.text }}</span></span><template v-else>{{ seg.text }}</template></template></p>
 
           <!-- Share Event Domain Link Bar -->
           <div class="event-share-bar" ref="shareRef">
@@ -1225,6 +1223,36 @@ const eventsList = computed(() => [
 
 const activeEvent = computed(() => {
   return eventsList.value.find(e => e.id === currentEventId.value) || eventsList.value[0];
+});
+
+const activeEventDescSegments = computed(() => {
+  const desc = String(activeEvent.value?.desc || '');
+  const regex = /📅\s*([^\n]+)/g;
+  const segments = [];
+  let lastIndex = 0;
+  let m;
+  while ((m = regex.exec(desc)) !== null) {
+    if (m.index > lastIndex) {
+      segments.push({ isDate: false, text: desc.slice(lastIndex, m.index) });
+    }
+    segments.push({ isDate: true, text: m[1].trim() });
+    lastIndex = m.index + m[0].length;
+  }
+  if (lastIndex < desc.length) {
+    segments.push({ isDate: false, text: desc.slice(lastIndex) });
+  }
+  return segments;
+});
+
+const activeEventCalendarParts = computed(() => {
+  const match = String(activeEvent.value?.id || '').match(/^(\d{1,2})-([a-z]{3})-(\d{4})/i);
+  if (match) {
+    return {
+      day: String(parseInt(match[1], 10)),
+      month: match[2].toUpperCase()
+    };
+  }
+  return { month: 'DEC', day: '24' };
 });
 
 const currentEventIndex = computed(() => {
@@ -3070,6 +3098,55 @@ const closeReelsModal = () => {
   font-size: 0.82rem;
   color: #0f766e;
   font-weight: 600;
+}
+
+.inline-cal-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  vertical-align: middle;
+}
+
+.inline-cal-icon {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  flex-shrink: 0;
+  width: 26px;
+  height: 27px;
+  box-sizing: border-box;
+  border-radius: 5px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1;
+}
+
+.inline-cal-month {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  padding: 2px 0 1.5px;
+  text-transform: uppercase;
+}
+
+.inline-cal-day {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0f172a;
+  font-size: 11.5px;
+  font-weight: 800;
 }
 
 @media (max-width: 600px) {
