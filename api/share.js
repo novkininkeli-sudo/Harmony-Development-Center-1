@@ -13,6 +13,7 @@ try {
 }
 
 const SLUG_MATCHERS = [
+  { slug: '24-dec-2026', match: e => e.id === 112 },
   { slug: '21-dec-2026', match: e => e.id === 111 },
   { slug: '17-dec-2026', match: e => e.id === 110 },
   { slug: '05-dec-2026', match: e => e.id === 109 },
@@ -199,7 +200,7 @@ export default function handler(req, res) {
   const isJuniorCouples = cleanPathname === '/kou-prengpret/junior-couples' && hasCoupleParam;
 
   if (isMainEvents) {
-    const rawEvent = String(req.query?.event || '21-dec-2026').replace(/[^a-z0-9-]/gi, '');
+    const rawEvent = String(req.query?.event || '24-dec-2026').replace(/[^a-z0-9-]/gi, '');
     const rawCat = String(req.query?.cat || '').replace(/[^a-z0-9-]/gi, '');
     const isDrone = req.query?.drone === '1';
 

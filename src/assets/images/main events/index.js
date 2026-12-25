@@ -1,4 +1,5 @@
 // Dynamic image loader for Main Events photo gallery
+const dec24EventImages = import.meta.glob('./24.12.2026/*.webp', { eager: true, import: 'default' });
 const dec21EventImages = import.meta.glob('./21.12.2026/*.webp', { eager: true, import: 'default' });
 const dec17EventImages = import.meta.glob('./17.12.2026/*.webp', { eager: true, import: 'default' });
 const dec05EventImages = import.meta.glob('./05.12.2026/*.webp', { eager: true, import: 'default' });
@@ -22,6 +23,16 @@ const nov12EventImages = import.meta.glob('./12.11.2026/*.webp', { eager: true, 
 const nov01EventImages = import.meta.glob('./01.11.2026/*.webp', { eager: true, import: 'default' });
 const nov03EventImages = import.meta.glob('./03.11.2026/*.webp', { eager: true, import: 'default' });
 const nov07EventImages = import.meta.glob('./07.11.2026/*.webp', { eager: true, import: 'default' });
+
+/**
+ * Get all compressed WebP photos for 24.12.2026 (CWEA and KouPrenGPret Strategic Partnership MOU)
+ * @returns {string[]} Array of image URLs
+ */
+export function getDec24EventPhotos() {
+  return Object.keys(dec24EventImages)
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))
+    .map(k => dec24EventImages[k]);
+}
 
 /**
  * Get all compressed WebP photos for 21.12.2026 (Gathering with Female Business Leaders & Women Entrepreneurs of Cambodia)
