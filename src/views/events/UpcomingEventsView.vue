@@ -365,7 +365,7 @@
                 <li>
                   {{ lang === 'km' 
                     ? 'Check-in: ម៉ោង ២៖០០ រសៀល ថ្ងៃពុធ ទី០១ ខែកក្កដា ឆ្នាំ២០២៦ នៅកោះស្លាកែតស្ទូឌីយោវីឡា' 
-                    : 'Check-in: 02:00 PM on Wednesday, July 01, 2026 at Koh Slaket Studio Villa' 
+                    : 'Check-in: 02:00 PM on Wednesday, July 01, 2026 at Koh Slaket Studios Villa' 
                   }}
                 </li>
                 <li>

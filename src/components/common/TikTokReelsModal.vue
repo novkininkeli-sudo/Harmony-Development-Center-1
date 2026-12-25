@@ -205,7 +205,7 @@
               <div class="meta-author-row">
                 <span class="author-tag">@KouPrenGPret</span>
                 <span class="bullet">•</span>
-                <span class="venue-tag">Koh Slaket Studio</span>
+                <span class="venue-tag">Koh Slaket Studios</span>
               </div>
             </div>
           </div>

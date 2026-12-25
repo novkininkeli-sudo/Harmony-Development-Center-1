@@ -726,7 +726,7 @@ const recognitionPhotos = computed(() => [
       : 'Ministry of Information Delegation & KouPrenGPret Leadership',
     caption: lang.value === 'km'
       ? 'គណៈប្រតិភូជាន់ខ្ពស់នៃក្រសួងព័ត៌មាន ថ្នាក់ដឹកនាំ និងក្រុមការងារគូព្រេងព្រឹទ្ធ នៅកោះស្លាកែតស្ទូឌីយោ'
-      : 'High-level delegation from the Ministry of Information with KouPrenGPret leadership at Koh Slaket Studio'
+      : 'High-level delegation from the Ministry of Information with KouPrenGPret leadership at Koh Slaket Studios'
   },
   {
     src: recImg3,

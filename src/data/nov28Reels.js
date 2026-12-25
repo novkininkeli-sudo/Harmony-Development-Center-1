@@ -105,7 +105,7 @@ export const getNov28ReelsList = (lang = 'km') => [
   },
   {
     id: 10,
-    title: lang === 'km' ? 'ការចូលរួមរបស់ស្ថាបនិកកោះស្លាកែត ស្ទូឌីយោ' : 'Founder of Koh Slaket Studio Attendance',
+    title: lang === 'km' ? 'ការចូលរួមរបស់ស្ថាបនិកកោះស្លាកែត ស្ទូឌីយោ' : 'Founder of Koh Slaket Studios Attendance',
     subtitle: lang === 'km' ? 'មង្គលការ ២៨ វិច្ឆិកា ២០២៦' : 'Wedding 28 Nov 2026',
     url: 'https://www.facebook.com/share/r/1A1g3CBt6L/',
     facebookUrl: 'https://www.facebook.com/reel/1680337200450067/',

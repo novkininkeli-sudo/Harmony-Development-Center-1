@@ -85,7 +85,7 @@
               <div class="custom-select-box">
                 <select id="filter-location" v-model="selectedLocation" class="styled-dropdown-select">
                   <option value="all">{{ lang === 'km' ? 'ទីតាំងទាំងអស់ (All Locations)' : 'All Locations' }}</option>
-                  <option value="koh-slaket">{{ lang === 'km' ? 'កោះស្លាកែត (Koh Slaket Studio)' : 'Koh Slaket Studio' }}</option>
+                  <option value="koh-slaket">{{ lang === 'km' ? 'កោះស្លាកែត (Koh Slaket Studios)' : 'Koh Slaket Studios' }}</option>
                   <option value="provinces">{{ lang === 'km' ? 'បណ្តាខេត្ត (Provincial Roadshow)' : 'Provincial Roadshow' }}</option>
                 </select>
                 <ChevronDown size="16" class="select-chevron-icon" />

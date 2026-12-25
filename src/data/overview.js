@@ -427,7 +427,7 @@ export const overviewData = {
       },
       "evolution": {
         "title": "ពីបទពិសោធន៍ ទៅជាស្ថាប័ន",
-        "p1": "HDC បានវិវត្តចេញពីគំនិត បទពិសោធន៍ និងការអនុវត្តជាក់ស្តែង ដែលបានអភិវឌ្ឍតាមរយៈ Koh Slaket Studio និងកម្មវិធីនានាដែលផ្តោតលើ សុភមង្គលគ្រួសារ ទំនាក់ទំនងរបស់មនុស្ស ការអភិវឌ្ឍខ្លួន និងការចូលរួមក្នុងសហគមន៍។",
+        "p1": "HDC បានវិវត្តចេញពីគំនិត បទពិសោធន៍ និងការអនុវត្តជាក់ស្តែង ដែលបានអភិវឌ្ឍតាមរយៈ Koh Slaket Studios និងកម្មវិធីនានាដែលផ្តោតលើ សុភមង្គលគ្រួសារ ទំនាក់ទំនងរបស់មនុស្ស ការអភិវឌ្ឍខ្លួន និងការចូលរួមក្នុងសហគមន៍។",
         "p2": "តាមរយៈការធ្វើការជាមួយបុគ្គល និងគ្រួសារដោយផ្ទាល់ គំនិត និងបទពិសោធន៍ទាំងនេះបានពង្រីកទៅជាចក្ខុវិស័យធំជាងមុន គឺការបង្កើត Harmony Development Center ដែលអាចផ្តល់សេវាដល់មនុស្សបានកាន់តែទូលំទូលាយ មានវិជ្ជាជីវៈ និងមានប្រព័ន្ធ។",
         "p3": "ដោយហេតុនេះ KouPrenGPret Harmony Development Center (HDC) ត្រូវបានបង្កើតឡើងជាស្ថាប័នដែលមានគោលបំណងជួយមនុស្ស យល់ពីខ្លួនឯង ពង្រឹងទំនាក់ទំនង អភិវឌ្ឍសមត្ថភាព ស្វែងរកឱកាស និងកសាងជីវិតដែលមានភាពសុខដុមរមនា និងសុខុមាលភាព។"
       },
@@ -1153,7 +1153,7 @@ export const overviewData = {
       },
       "evolution": {
         "title": "From Real-World Experience to an Institution",
-        "p1": "HDC evolved from practical ideas, hands-on experience, and real-world initiatives developed through Koh Slaket Studio and diverse programs focusing on family happiness, human relationships, personal growth, and community engagement.",
+        "p1": "HDC evolved from practical ideas, hands-on experience, and real-world initiatives developed through Koh Slaket Studios and diverse programs focusing on family happiness, human relationships, personal growth, and community engagement.",
         "p2": "Through direct engagement with individuals and families, these grassroots initiatives expanded into a larger, systemic vision: creating the Harmony Development Center to deliver services with broader reach, high professionalism, and structured methodology.",
         "p3": "Consequently, KouPrenGPret Harmony Development Center (HDC) was instituted as an organization dedicated to helping people understand themselves, strengthen relationships, build capacities, discover opportunities, and create lives of lasting harmony and wellbeing."
       },
