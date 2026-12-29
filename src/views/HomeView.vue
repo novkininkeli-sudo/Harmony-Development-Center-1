@@ -825,7 +825,7 @@ onUnmounted(() => { if (tickerTimer) clearInterval(tickerTimer); document.body.s
 /* ── Dismiss welcome popup (shown once per session per event) ── */
 const showWelcomePopup = ref(false);
 const welcomeDismissed = ref(false);
-const POPUP_STORAGE_KEY = 'hdc_event_popup_seen_24dec2026_cwea_v22';
+const POPUP_STORAGE_KEY = 'hdc_event_popup_seen_27dec2026_bod_v23';
 onMounted(() => {
   if (!sessionStorage.getItem(POPUP_STORAGE_KEY)) {
     setTimeout(() => { showWelcomePopup.value = true; }, 800);
@@ -843,7 +843,7 @@ const popupShareOpen = ref(false);
 const popupCopied = ref('');
 const popupShareUrl = computed(() => {
   const base = getPublicShareOrigin();
-  return `${base}/events/main-events?event=24-dec-2026`;
+  return `${base}/events/main-events?event=27-dec-2026`;
 });
 const popupShareText = computed(() => {
   const ev = t.value.events.mainEvents[0];

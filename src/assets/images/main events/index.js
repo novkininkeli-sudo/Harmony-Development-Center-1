@@ -1,4 +1,5 @@
 // Dynamic image loader for Main Events photo gallery
+const dec27EventImages = import.meta.glob('./27.12.2026/*.webp', { eager: true, import: 'default' });
 const dec24EventImages = import.meta.glob('./24.12.2026/*.webp', { eager: true, import: 'default' });
 const dec21EventImages = import.meta.glob('./21.12.2026/*.webp', { eager: true, import: 'default' });
 const dec17EventImages = import.meta.glob('./17.12.2026/*.webp', { eager: true, import: 'default' });
@@ -23,6 +24,16 @@ const nov12EventImages = import.meta.glob('./12.11.2026/*.webp', { eager: true, 
 const nov01EventImages = import.meta.glob('./01.11.2026/*.webp', { eager: true, import: 'default' });
 const nov03EventImages = import.meta.glob('./03.11.2026/*.webp', { eager: true, import: 'default' });
 const nov07EventImages = import.meta.glob('./07.11.2026/*.webp', { eager: true, import: 'default' });
+
+/**
+ * Get all compressed WebP photos for 27.12.2026 (KouPrenGPret Board of Directors Meeting - 2026 Progress Review & 2027 Strategic Direction)
+ * @returns {string[]} Array of image URLs
+ */
+export function getDec27EventPhotos() {
+  return Object.keys(dec27EventImages)
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))
+    .map(k => dec27EventImages[k]);
+}
 
 /**
  * Get all compressed WebP photos for 24.12.2026 (CWEA and KouPrenGPret Strategic Partnership MOU)

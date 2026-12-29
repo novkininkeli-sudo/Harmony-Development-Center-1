@@ -583,7 +583,7 @@ import RightSidebar from '../../components/layout/RightSidebar.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
 import TikTokReelsModal from '../../components/common/TikTokReelsModal.vue';
 import { getNov28ReelsList } from '../../data/nov28Reels.js';
-import { getDec24EventPhotos, getDec21EventPhotos, getDec17EventPhotos, getDec05EventPhotos, getDec03EventPhotos, getDec02EventPhotos, getNov28PreahThongPhotos, getNov28SoatMonPhotos, getNov28KroungPealyPhotos, getNov28GateOpeningPhotos, getNov28PhkaSlaPhotos, getNov28HairStylingPhotos, getNov28EventPhotos, getNov24EventPhotos, getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos, getNov23EventPhotos } from '../../assets/images/main events/index.js';
+import { getDec27EventPhotos, getDec24EventPhotos, getDec21EventPhotos, getDec17EventPhotos, getDec05EventPhotos, getDec03EventPhotos, getDec02EventPhotos, getNov28PreahThongPhotos, getNov28SoatMonPhotos, getNov28KroungPealyPhotos, getNov28GateOpeningPhotos, getNov28PhkaSlaPhotos, getNov28HairStylingPhotos, getNov28EventPhotos, getNov24EventPhotos, getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos, getNov23EventPhotos } from '../../assets/images/main events/index.js';
 import { 
   Calendar, 
   MapPin, 
@@ -608,8 +608,8 @@ const { t, lang } = useLanguage();
 const route = useRoute();
 const router = useRouter();
 
-// Current active event selection (defaults to Latest Event: 24-dec-2026)
-const currentEventId = ref('24-dec-2026');
+// Current active event selection (defaults to Latest Event: 27-dec-2026)
+const currentEventId = ref('27-dec-2026');
 
 // Load photos from assets
 const nov28PreahThongRawUrls = getNov28PreahThongPhotos();
@@ -705,6 +705,7 @@ const allNov28Photos = computed(() => {
   return combined;
 });
 
+const dec27RawUrls = getDec27EventPhotos();
 const dec24RawUrls = getDec24EventPhotos();
 const dec21RawUrls = getDec21EventPhotos();
 const dec17RawUrls = getDec17EventPhotos();
@@ -725,8 +726,29 @@ const nov01RawUrls = getMainEventPhotos();
 
 const eventsList = computed(() => [
   {
+    id: '27-dec-2026',
+    dateLabel: lang.value === 'km' ? '២៧ ធ្នូ ២០២៦ (ថ្មី)' : '27 December 2026 (Latest)',
+    tabLabel: lang.value === 'km' ? '២៧ ធ្នូ ២០២៦' : '27 Dec 2026',
+    tabBadge: lang.value === 'km' ? 'កិច្ចប្រជុំ BOD' : 'BOD Meeting',
+    title: lang.value === 'km'
+      ? 'កិច្ចប្រជុំក្រុមប្រឹក្សាភិបាល KouPrenGPret ស្តីពីការពិនិត្យវឌ្ឍនភាពការងារឆ្នាំ២០២៦ និងការកំណត់ទិសដៅយុទ្ធសាស្ត្រឆ្នាំ២០២៧'
+      : 'KouPrenGPret Board of Directors Meeting — On the 2026 Progress Review and 2027 Strategic Direction',
+    desc: lang.value === 'km'
+      ? `ពីទិសដៅយុទ្ធសាស្ត្រ ឆ្ពោះទៅរកការអនុវត្តប្រកបដោយប្រសិទ្ធភាព និងលទ្ធផលជាក់ស្តែង\n\nនារសៀលថ្ងៃអាទិត្យ ទី២៧ ខែធ្នូ ឆ្នាំ២០២៦ វេលាម៉ោង ៣:៣០ នាទីរសៀល KouPrenGPret បានរៀបចំកិច្ចប្រជុំក្រុមប្រឹក្សាភិបាល នៅសាលសុខដុមរមនា នៃកោះស្លាកែតស្ទូឌីយោ ក្រោមការដឹកនាំរបស់លោក ពេជ្រ ចិត្រា ស្ថាបនិក និងប្រធានក្រុមប្រឹក្សាភិបាល ដោយមានវត្តមានចូលរួមពីសមាជិកក្រុមប្រឹក្សាភិបាលគ្រប់ៗរូប។\n\nកិច្ចប្រជុំនេះមានគោលបំណងពិនិត្យឡើងវិញនូវវឌ្ឍនភាព សមិទ្ធផល បទពិសោធន៍ និងបញ្ហាប្រឈមនានាក្នុងឆ្នាំ២០២៦ ព្រមទាំងពិភាក្សាកំណត់ទិសដៅយុទ្ធសាស្ត្រ និងអាទិភាពការងារសម្រាប់ឆ្នាំ២០២៧ ដោយផ្អែកលើគោលដៅ គោលការណ៍ និងទិសដៅអភិវឌ្ឍន៍របស់ KouPrenGPret។\n\nតាមរយៈការពិភាក្សា ក្រុមប្រឹក្សាភិបាលបានផ្តោតលើការបន្តពង្រឹងមូលដ្ឋានការងារ និងការរៀបចំផែនការអនុវត្តឱ្យកាន់តែមានភាពច្បាស់លាស់។ ចាប់ពីខែមករា ឆ្នាំ២០២៧ តទៅ ទិសដៅយុទ្ធសាស្ត្រនឹងត្រូវបម្លែងទៅជាផែនការប្រតិបត្តិការ ដែលមានការកំណត់គោលដៅ អាទិភាព សកម្មភាព ទំនួលខុសត្រូវ កាលកំណត់ និងសូចនាករវាស់វែងលទ្ធផល ព្រមទាំងមានយន្តការតាមដាន និងវាយតម្លៃការអនុវត្តជាបន្តបន្ទាប់។\n\nដើម្បីធានាបាននូវភាពស្របគ្នារវាងទិសដៅយុទ្ធសាស្ត្រ និងផែនការប្រតិបត្តិការ ព្រមទាំងប្រសិទ្ធភាពនៃការអនុវត្ត ផែនការនឹងត្រូវរៀបចំជាកម្រិតប្រចាំខែ ប្រចាំត្រីមាស និងប្រចាំឆ្នាំ ដោយមានការកំណត់អាទិភាព និងការត្រួតពិនិត្យវឌ្ឍនភាពជាបន្តបន្ទាប់។\n\nជាមួយគ្នានេះ កិច្ចប្រជុំក៏បានពិភាក្សាអំពីការពង្រឹងកិច្ចសហប្រតិបត្តិការ ការពង្រីកភាពជាដៃគូ និងការកៀរគរធនធាន ការគាំទ្រ និងការចូលរួមពីដៃគូពាក់ព័ន្ធ និងអ្នកមានសក្តានុពល ដើម្បីរួមចំណែកជំរុញការអភិវឌ្ឍសមត្ថភាពបុគ្គល ការរីកចម្រើនក្នុងអាជីព ទំនាក់ទំនងគូស្វាមីភរិយា សុខុមាលភាពគ្រួសារ និងការចូលរួមអភិវឌ្ឍសង្គម ស្របតាមគោលបំណង និងបេសកកម្មរបស់ KouPrenGPret។\n\nកិច្ចប្រជុំបានបញ្ចប់ទៅប្រកបដោយបរិយាកាសនៃការយោគយល់គ្នា ការផ្លាស់ប្តូរទស្សនៈប្រកបដោយស្ថាបនា និងការឯកភាពលើទិសដៅយុទ្ធសាស្ត្ររួម។ សមាជិកក្រុមប្រឹក្សាភិបាលបានបង្ហាញនូវស្មារតីសាមគ្គីភាព ការទទួលខុសត្រូវ និងការប្តេជ្ញាចិត្តរួម ក្នុងការរួមចំណែកជំរុញបេសកកម្ម និងការអភិវឌ្ឍរបស់ KouPrenGPret ឱ្យកាន់តែរីកចម្រើន និងមានប្រសិទ្ធភាពខ្ពស់។\n\nKouPrenGPret\nHarmony in Life\nសុខដុមរមនាក្នុងជីវិត`
+      : `From Strategic Direction to Effective Execution and Tangible Results\n\nOn the afternoon of Sunday, December 27, 2026, at 3:30 PM, KouPrenGPret held its Board of Directors meeting at Harmony Hall, Koh Slaket Studios. The meeting was chaired by Mr. Pich Chetra, Founder and Chairman of the Board, with all board members in attendance.\n\nThe meeting aimed to review the progress, achievements, experiences, and challenges of 2026, while also discussing and setting strategic directions and work priorities for 2027 based on KouPrenGPret’s goals, principles, and development roadmap.\n\nDuring the discussions, the Board focused on continuing to strengthen the organization's foundation and creating clearer implementation plans. Starting in January 2027, these strategic directions will be translated into operational plans that define clear objectives, priorities, activities, responsibilities, timelines, and key performance indicators, along with ongoing monitoring and evaluation mechanisms.\n\nTo ensure alignment between strategic direction and operational plans—as well as effective execution—the plans will be organized on a monthly, quarterly, and annual basis, with clear priorities and continuous progress reviews.\n\nIn addition, the meeting discussed strengthening cooperation, expanding partnerships, and mobilizing resources, support, and participation from relevant partners and potential stakeholders. These efforts aim to promote personal development, career growth, marital relationships, family well-being, and social development, in line with KouPrenGPret’s purpose and mission.\n\nThe meeting concluded in an atmosphere of mutual understanding, constructive exchange of views, and agreement on a shared strategic direction. All board members demonstrated solidarity, responsibility, and a shared commitment to advancing KouPrenGPret’s mission and growth even more effectively.\n\nKouPrenGPret\nHarmony in Life`,
+    photos: dec27RawUrls.map((src, index) => ({
+      id: index,
+      src,
+      isDrone: false,
+      originalIndex: index,
+      alt: `27 Dec 2026 KouPrenGPret Board of Directors Meeting Photo ${index + 1}`
+    })),
+    hasCategories: false,
+    hasVideo: false
+  },
+  {
     id: '24-dec-2026',
-    dateLabel: lang.value === 'km' ? '២៤ ធ្នូ ២០២៦ (ថ្មី)' : '24 December 2026 (Latest)',
+    dateLabel: lang.value === 'km' ? '២៤ ធ្នូ ២០២៦' : '24 December 2026',
     tabLabel: lang.value === 'km' ? '២៤ ធ្នូ ២០២៦' : '24 Dec 2026',
     tabBadge: lang.value === 'km' ? 'អនុស្សរណៈ CWEA' : 'CWEA MOU',
     title: lang.value === 'km'
@@ -1263,8 +1285,8 @@ const currentEventIndex = computed(() => {
 const isDropdownOpen = ref(false);
 const dropdownRef = ref(null);
 
-const featuredIds = new Set(['24-dec-2026', '21-dec-2026', '17-dec-2026', '05-dec-2026', '03-dec-2026', '02-dec-2026', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026', '15-nov-2026', '14-nov-2026', '12-nov-2026', '07-nov-2026']);
-const recentIds = new Set(['24-dec-2026', '21-dec-2026', '17-dec-2026', '05-dec-2026', '03-dec-2026', '02-dec-2026', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026']);
+const featuredIds = new Set(['27-dec-2026', '24-dec-2026', '21-dec-2026', '17-dec-2026', '05-dec-2026', '03-dec-2026', '02-dec-2026', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026', '15-nov-2026', '14-nov-2026', '12-nov-2026', '07-nov-2026']);
+const recentIds = new Set(['27-dec-2026', '24-dec-2026', '21-dec-2026', '17-dec-2026', '05-dec-2026', '03-dec-2026', '02-dec-2026', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026']);
 
 const isFeaturedEvent = (id) => featuredIds.has(id);
 const isRecentEvent = (id) => recentIds.has(id);
