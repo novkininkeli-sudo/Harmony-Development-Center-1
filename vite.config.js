@@ -49,7 +49,8 @@ function generateOgManifestPlugin() {
         '12.11.2026': '12-nov-2026',
         '07.11.2026': '07-nov-2026',
         '03.11.2026': '03-nov-2026',
-        '01.11.2026': '01-nov-2026'
+        '01.11.2026': '01-nov-2026',
+        '25.09.2026': '25-sep-2026'
       }
 
       // Build 28-nov-2026 in the exact 7-folder sequence used by MainEventsView.vue

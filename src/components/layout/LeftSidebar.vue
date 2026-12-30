@@ -595,12 +595,6 @@
                   </button>
                   <transition name="accordion">
                     <div v-show="openSections.mou" class="nested-group-items">
-                       <router-link 
-                        to="/events/mou/governor-of-mondulkiri" 
-                        :class="['acc-nested-link', { active: $route.path === '/events/mou/governor-of-mondulkiri' }]"
-                      >
-                        <span>Courtesy Visit Governor of Mondulkiri</span>
-                      </router-link>
                       <router-link 
                         to="/events/mou/min-of-culture-fine-arts" 
                         :class="['acc-nested-link', { active: $route.path === '/events/mou/min-of-culture-fine-arts' }]"

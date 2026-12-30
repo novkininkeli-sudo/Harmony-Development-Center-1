@@ -24,6 +24,7 @@ const nov12EventImages = import.meta.glob('./12.11.2026/*.webp', { eager: true, 
 const nov01EventImages = import.meta.glob('./01.11.2026/*.webp', { eager: true, import: 'default' });
 const nov03EventImages = import.meta.glob('./03.11.2026/*.webp', { eager: true, import: 'default' });
 const nov07EventImages = import.meta.glob('./07.11.2026/*.webp', { eager: true, import: 'default' });
+const sep25EventImages = import.meta.glob('./25.09.2026/*.webp', { eager: true, import: 'default' });
 
 /**
  * Get all compressed WebP photos for 27.12.2026 (KouPrenGPret Board of Directors Meeting - 2026 Progress Review & 2027 Strategic Direction)
@@ -278,6 +279,16 @@ export function getNov07EventPhotos() {
   return Object.keys(nov07EventImages)
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))
     .map(k => nov07EventImages[k]);
+}
+
+/**
+ * Get all compressed WebP photos for 25.09.2026 (Courtesy Visit Governor of Mondulkiri)
+ * @returns {string[]} Array of image URLs
+ */
+export function getSep25EventPhotos() {
+  return Object.keys(sep25EventImages)
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))
+    .map(k => sep25EventImages[k]);
 }
 
 /**

@@ -106,11 +106,6 @@ const titlesMap = {
     km: 'Ministry of Information (មីនា ២០២២)',
     en: 'Ministry of Information (March 2022)',
     photoKey: 'info-2022'
-  },
-  'governor-of-mondulkiri': {
-    km: 'Courtesy Visit Governor of Mondulkiri (២៥ កញ្ញា ២០២៦)',
-    en: 'Courtesy Visit Governor of Mondulkiri (September 25, 2026)',
-    photoKey: 'mondulkiri-2026'
   }
 };
 

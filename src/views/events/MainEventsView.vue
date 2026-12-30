@@ -583,7 +583,7 @@ import RightSidebar from '../../components/layout/RightSidebar.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
 import TikTokReelsModal from '../../components/common/TikTokReelsModal.vue';
 import { getNov28ReelsList } from '../../data/nov28Reels.js';
-import { getDec27EventPhotos, getDec24EventPhotos, getDec21EventPhotos, getDec17EventPhotos, getDec05EventPhotos, getDec03EventPhotos, getDec02EventPhotos, getNov28PreahThongPhotos, getNov28SoatMonPhotos, getNov28KroungPealyPhotos, getNov28GateOpeningPhotos, getNov28PhkaSlaPhotos, getNov28HairStylingPhotos, getNov28EventPhotos, getNov24EventPhotos, getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos, getNov23EventPhotos } from '../../assets/images/main events/index.js';
+import { getDec27EventPhotos, getDec24EventPhotos, getDec21EventPhotos, getDec17EventPhotos, getDec05EventPhotos, getDec03EventPhotos, getDec02EventPhotos, getNov28PreahThongPhotos, getNov28SoatMonPhotos, getNov28KroungPealyPhotos, getNov28GateOpeningPhotos, getNov28PhkaSlaPhotos, getNov28HairStylingPhotos, getNov28EventPhotos, getNov24EventPhotos, getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos, getNov23EventPhotos, getSep25EventPhotos } from '../../assets/images/main events/index.js';
 import { 
   Calendar, 
   MapPin, 
@@ -723,6 +723,7 @@ const nov12RawUrls = getNov12EventPhotos();
 const nov07RawUrls = getNov07EventPhotos();
 const nov03RawUrls = getTodayEventPhotos();
 const nov01RawUrls = getMainEventPhotos();
+const sep25RawUrls = getSep25EventPhotos();
 
 const eventsList = computed(() => [
   {
@@ -1240,6 +1241,27 @@ const eventsList = computed(() => [
     hasVideo: true,
     videoUrl: 'https://www.facebook.com/kouprengpret/videos/2375841119822345/',
     videoIframeUrl: 'https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fkouprengpret%2Fvideos%2F2375841119822345%2F&show_text=false&t=0'
+  },
+  {
+    id: '25-sep-2026',
+    dateLabel: lang.value === 'km' ? '២៥ កញ្ញា ២០២៦' : '25 September 2026',
+    tabLabel: lang.value === 'km' ? '២៥ កញ្ញា ២០២៦' : '25 Sep 2026',
+    tabBadge: lang.value === 'km' ? 'ជំនួបសម្តែងការគួរសម' : 'Courtesy Visit',
+    title: lang.value === 'km'
+      ? 'ជំនួបសម្តែងការគួរសមជាមួយ អភិបាលខេត្តមណ្ឌលគិរី (២៥ កញ្ញា ២០២៦)'
+      : 'Courtesy Visit Governor of Mondulkiri (September 25, 2026)',
+    desc: lang.value === 'km'
+      ? 'ជំនួបសម្តែងការគួរសមរវាងគណៈប្រតិភូ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC) ជាមួយឯកឧត្តមអភិបាលនៃគណៈអភិបាលខេត្តមណ្ឌលគិរី នាថ្ងៃទី ២៥ ខែ កញ្ញា ឆ្នាំ ២០២៦។'
+      : 'Official courtesy visit by the delegation of KouPrenGPret Harmony Development Center (HDC) with the Governor of Mondulkiri Province on September 25, 2026.',
+    photos: sep25RawUrls.map((src, index) => ({
+      id: index,
+      src,
+      isDrone: false,
+      originalIndex: index,
+      alt: `25 Sep 2026 Courtesy Visit Governor of Mondulkiri Photo ${index + 1}`
+    })),
+    hasCategories: false,
+    hasVideo: false
   }
 ]);
 

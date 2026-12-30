@@ -31,7 +31,8 @@ const SLUG_MATCHERS = [
   { slug: '12-nov-2026', match: e => e.image && e.image.includes('12-nov-2026') },
   { slug: '07-nov-2026', match: e => e.title && (e.title.includes('Run for the Future') || e.desc?.includes('Run for the Future')) },
   { slug: '03-nov-2026', match: e => e.time === '០៣ វិច្ឆិកា ២០២៦' || e.time === 'November 03, 2026' },
-  { slug: '01-nov-2026', match: e => e.time === '០១ វិច្ឆិកា ២០២៦' || e.time === 'November 01, 2026' }
+  { slug: '01-nov-2026', match: e => e.time === '០១ វិច្ឆិកា ២០២៦' || e.time === 'November 01, 2026' },
+  { slug: '25-sep-2026', match: e => e.id === 6 || (e.image && e.image.includes('25-sep-2026')) }
 ];
 
 const NOV28_CAT_IDS = {

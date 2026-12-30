@@ -518,9 +518,8 @@ const routes = [
   {
     path: "/events/mou/governor-of-mondulkiri",
     alias: ["/events/mou/courtesy-visit-governor-of-mondulkiri", "/events/mou/mondulkiri"],
-    name: "MouMondulkiri",
-    component: () => import("../views/events/MouDetailView.vue"),
-    props: { slug: "governor-of-mondulkiri" }
+    name: "MouMondulkiriRedirect",
+    redirect: { path: "/events/main-events", query: { event: "25-sep-2026" } }
   },
 
   // Public Training & Learning Resources (Goal 4 & Goal 5)

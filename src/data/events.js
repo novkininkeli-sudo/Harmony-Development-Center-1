@@ -754,6 +754,18 @@ export const eventsData = {
         "tag": "កម្មវិធីពិសេស",
         "image": "/images/events/priceless-memories-cover.webp",
         "desc": "ជំនួបពិភាក្សាការងារ និងស្វែងរកឱកាសវិនិយោគជាយុទ្ធសាស្ត្ររវាងថ្នាក់ដឹកនាំ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍ ហាម៉ូនី (HDC) ជាមួយដៃគូវិនិយោគិនមកពីប្រទេសជប៉ុន និងសហរដ្ឋអាមេរិក។"
+      },
+      {
+        "id": 6,
+        "title": "ជំនួបសម្តែងការគួរសមជាមួយ អភិបាលខេត្តមណ្ឌលគិរី",
+        "subtitle": "Courtesy Visit Governor of Mondulkiri • ថ្ងៃទី ២៥ ខែ កញ្ញា ឆ្នាំ ២០២៦",
+        "date": "ថ្ងៃទី ២៥ ខែ កញ្ញា ឆ្នាំ ២០២៦",
+        "time": "២៥ កញ្ញា ២០២៦",
+        "location": "ខេត្តមណ្ឌលគិរី (Mondulkiri Province)",
+        "tag": "ជំនួបសម្តែងការគួរសម",
+        "image": "/images/events/governor-of-mondulkiri-25-sep-2026.webp",
+        "link": "/events/main-events?event=25-sep-2026",
+        "desc": "ជំនួបសម្តែងការគួរសមរវាងគណៈប្រតិភូ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (HDC) ជាមួយឯកឧត្តមអភិបាលនៃគណៈអភិបាលខេត្តមណ្ឌលគិរី នាថ្ងៃទី ២៥ ខែ កញ្ញា ឆ្នាំ ២០២៦។"
       }
     ],
     "agenda": pricelessMemoriesAgenda.km,
@@ -1255,6 +1267,18 @@ export const eventsData = {
         "tag": "Upcoming Highlight",
         "image": "/images/events/priceless-memories-cover.webp",
         "desc": "A strategic meeting and investment dialogue between Harmony Development Center (HDC) leadership and distinguished investors from Japan and the United States."
+      },
+      {
+        "id": 6,
+        "title": "Courtesy Visit Governor of Mondulkiri",
+        "subtitle": "Official Courtesy Visit • September 25, 2026",
+        "date": "September 25, 2026",
+        "time": "September 25, 2026",
+        "location": "Mondulkiri Province",
+        "tag": "Courtesy Visit",
+        "image": "/images/events/governor-of-mondulkiri-25-sep-2026.webp",
+        "link": "/events/main-events?event=25-sep-2026",
+        "desc": "Official courtesy visit by the delegation of KouPrenGPret Harmony Development Center (HDC) with the Governor of Mondulkiri Province on September 25, 2026."
       }
     ],
     "agenda": pricelessMemoriesAgenda.en,
