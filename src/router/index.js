@@ -566,7 +566,7 @@ const routes = [
     name: "EventShareRedirect",
     redirect: (to) => ({
       path: "/events/main-events",
-      query: { event: String(to.params.eventId || "27-dec-2026") },
+      query: { event: String(to.params.eventId || "31-dec-2026") },
     }),
   },
 

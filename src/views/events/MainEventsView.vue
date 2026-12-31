@@ -583,7 +583,7 @@ import RightSidebar from '../../components/layout/RightSidebar.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
 import TikTokReelsModal from '../../components/common/TikTokReelsModal.vue';
 import { getNov28ReelsList } from '../../data/nov28Reels.js';
-import { getDec27EventPhotos, getDec24EventPhotos, getDec21EventPhotos, getDec17EventPhotos, getDec05EventPhotos, getDec03EventPhotos, getDec02EventPhotos, getNov28PreahThongPhotos, getNov28SoatMonPhotos, getNov28KroungPealyPhotos, getNov28GateOpeningPhotos, getNov28PhkaSlaPhotos, getNov28HairStylingPhotos, getNov28EventPhotos, getNov24EventPhotos, getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos, getNov23EventPhotos, getSep25EventPhotos } from '../../assets/images/main events/index.js';
+import { getDec31EventPhotos, getDec27EventPhotos, getDec24EventPhotos, getDec21EventPhotos, getDec17EventPhotos, getDec05EventPhotos, getDec03EventPhotos, getDec02EventPhotos, getNov28PreahThongPhotos, getNov28SoatMonPhotos, getNov28KroungPealyPhotos, getNov28GateOpeningPhotos, getNov28PhkaSlaPhotos, getNov28HairStylingPhotos, getNov28EventPhotos, getNov24EventPhotos, getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos, getNov23EventPhotos, getSep25EventPhotos } from '../../assets/images/main events/index.js';
 import { 
   Calendar, 
   MapPin, 
@@ -608,8 +608,8 @@ const { t, lang } = useLanguage();
 const route = useRoute();
 const router = useRouter();
 
-// Current active event selection (defaults to Latest Event: 27-dec-2026)
-const currentEventId = ref('27-dec-2026');
+// Current active event selection (defaults to Latest Event: 31-dec-2026)
+const currentEventId = ref('31-dec-2026');
 
 // Load photos from assets
 const nov28PreahThongRawUrls = getNov28PreahThongPhotos();
@@ -705,6 +705,7 @@ const allNov28Photos = computed(() => {
   return combined;
 });
 
+const dec31RawUrls = getDec31EventPhotos();
 const dec27RawUrls = getDec27EventPhotos();
 const dec24RawUrls = getDec24EventPhotos();
 const dec21RawUrls = getDec21EventPhotos();
@@ -727,8 +728,29 @@ const sep25RawUrls = getSep25EventPhotos();
 
 const eventsList = computed(() => [
   {
+    id: '31-dec-2026',
+    dateLabel: lang.value === 'km' ? '៣១ ធ្នូ ២០២៦ (ថ្មី)' : '31 December 2026 (Latest)',
+    tabLabel: lang.value === 'km' ? '៣១ ធ្នូ ២០២៦' : '31 Dec 2026',
+    tabBadge: 'Brand Leadership 2027',
+    title: lang.value === 'km'
+      ? 'BRAND LEADERSHIP 2027 — ពីផលិតផលខ្មែរ ឆ្ពោះទៅម៉ាកយីហោសកល (From Khmer Products to Global Brands)'
+      : 'BRAND LEADERSHIP 2027 — From Khmer Products to Global Brands',
+    desc: lang.value === 'km'
+      ? `BRAND LEADERSHIP 2027 — ពីផលិតផលខ្មែរ ឆ្ពោះទៅម៉ាកយីហោសកល (From Khmer Products to Global Brands)\nកសាងម៉ាកយីហោកម្ពុជាសម្រាប់ពិភពលោក (Building Cambodian Brands for the World)\n\nគូព្រេងព្រឹទ្ធ – មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (KouPrenGPret – Harmony Development Center) មានមោទនភាពសូមប្រកាសអំពីកម្មវិធីដ៏ធំប្រចាំឆ្នាំ «BRAND LEADERSHIP 2027» ក្រោមមូលបទ «ពីផលិតផលខ្មែរ ឆ្ពោះទៅម៉ាកយីហោសកល — កសាងម៉ាកយីហោកម្ពុជាសម្រាប់ពិភពលោក» ដែលនឹងប្រព្រឹត្តទៅនៅ កោះស្លាកែតស្ទូឌីយោ (Koh Slaket Studios)។\n\nកម្មវិធីនេះត្រូវបានរៀបចំឡើងក្នុងគោលបំណងជំរុញ និងលើកកម្ពស់សមត្ថភាពភាពជាអ្នកដឹកនាំម៉ាកយីហោ សហគ្រិនភាព និងការកសាងគុណតម្លៃផលិតផលខ្មែរ ឱ្យឈានឆ្ពោះទៅកាន់ស្តង់ដារ និងទីផ្សារអន្តរជាតិ ដោយរួមបញ្ចូលនូវអត្តសញ្ញាណជាតិ នវានុវត្តន៍ គុណភាព និងការអភិវឌ្ឍប្រកបដោយសុខដុមរមនា និងចីរភាព។\n\n✨ ចាប់បើកទទួលចុះឈ្មោះឆាប់ៗនេះ (REGISTRATION OPENS SOON)\n🏛️ រៀបចំដោយ៖ គូព្រេងព្រឹទ្ធ – មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (KouPrenGPret – Harmony Development Center)\n📍 ទីតាំង៖ កោះស្លាកែតស្ទូឌីយោ (Koh Slaket Studios)\n\nKouPrenGPret – Harmony in Life\nគូព្រេងព្រឹទ្ធ សុខដុមរមនាក្នុងជីវិត`
+      : `BRAND LEADERSHIP 2027 — From Khmer Products to Global Brands\nBuilding Cambodian Brands for the World\n\nKouPrenGPret – Harmony Development Center is proud to announce BRAND LEADERSHIP 2027 under the theme “From Khmer Products to Global Brands — Building Cambodian Brands for the World,” to be hosted at Koh Slaket Studios.\n\nThis flagship initiative is designed to empower Cambodian entrepreneurs, producers, and business leaders with strategic brand leadership, global positioning, and sustainable value creation—elevating authentic Khmer products into competitive, trusted brands on the world stage.\n\n✨ REGISTRATION OPENS SOON\n🏛️ Organized by: KouPrenGPret – Harmony Development Center\n📍 Venue: Koh Slaket Studios\n\nKouPrenGPret – Harmony in Life`,
+    photos: dec31RawUrls.map((src, index) => ({
+      id: index,
+      src,
+      isDrone: false,
+      originalIndex: index,
+      alt: `BRAND LEADERSHIP 2027 — From Khmer Products to Global Brands Poster ${index + 1}`
+    })),
+    hasCategories: false,
+    hasVideo: false
+  },
+  {
     id: '27-dec-2026',
-    dateLabel: lang.value === 'km' ? '២៧ ធ្នូ ២០២៦ (ថ្មី)' : '27 December 2026 (Latest)',
+    dateLabel: lang.value === 'km' ? '២៧ ធ្នូ ២០២៦' : '27 December 2026',
     tabLabel: lang.value === 'km' ? '២៧ ធ្នូ ២០២៦' : '27 Dec 2026',
     tabBadge: lang.value === 'km' ? 'កិច្ចប្រជុំ BOD' : 'BOD Meeting',
     title: lang.value === 'km'
@@ -1307,8 +1329,8 @@ const currentEventIndex = computed(() => {
 const isDropdownOpen = ref(false);
 const dropdownRef = ref(null);
 
-const featuredIds = new Set(['27-dec-2026', '24-dec-2026', '21-dec-2026', '17-dec-2026', '05-dec-2026', '03-dec-2026', '02-dec-2026', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026', '15-nov-2026', '14-nov-2026', '12-nov-2026', '07-nov-2026']);
-const recentIds = new Set(['27-dec-2026', '24-dec-2026', '21-dec-2026', '17-dec-2026', '05-dec-2026', '03-dec-2026', '02-dec-2026', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026']);
+const featuredIds = new Set(['31-dec-2026', '27-dec-2026', '24-dec-2026', '21-dec-2026', '17-dec-2026', '05-dec-2026', '03-dec-2026', '02-dec-2026', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026', '15-nov-2026', '14-nov-2026', '12-nov-2026', '07-nov-2026']);
+const recentIds = new Set(['31-dec-2026', '27-dec-2026', '24-dec-2026', '21-dec-2026', '17-dec-2026', '05-dec-2026', '03-dec-2026', '02-dec-2026', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026']);
 
 const isFeaturedEvent = (id) => featuredIds.has(id);
 const isRecentEvent = (id) => recentIds.has(id);
@@ -1405,8 +1427,9 @@ const shareToInstagramOrMore = async () => {
 watch(
   () => route.query.event,
   (evId) => {
-    if (evId && eventsList.value.some(e => e.id === evId)) {
-      currentEventId.value = evId;
+    const resolvedId = evId === 'brand-leadership-2027' ? '31-dec-2026' : evId;
+    if (resolvedId && eventsList.value.some(e => e.id === resolvedId)) {
+      currentEventId.value = resolvedId;
       selectedCategory.value = 'all';
     }
   },
@@ -1944,7 +1967,8 @@ const closeReelsModal = () => {
 /* Single-photo full-width showcase frame (no cropping, crisp presentation) */
 .photos-grid.is-single-photo {
   grid-template-columns: 1fr !important;
-  max-width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
 }
 
 .photos-grid.is-single-photo .photo-card {

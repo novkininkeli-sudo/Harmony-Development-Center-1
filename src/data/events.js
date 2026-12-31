@@ -299,7 +299,26 @@ export const eventsData = {
     "subtitle": "តាមដានព័ត៌មានទាន់ហេតុការណ៍ កាលវិភាគកម្មវិធី និងសេចក្តីប្រកាសផ្លូវការរបស់ HDC",
     "mainEvents": [
       {
+        "id": 114,
+        "slug": "31-dec-2026",
+        "title": "BRAND LEADERSHIP 2027 — ពីផលិតផលខ្មែរ ឆ្ពោះទៅម៉ាកយីហោសកល (From Khmer Products to Global Brands)",
+        "subtitle": "កសាងម៉ាកយីហោកម្ពុជាសម្រាប់ពិភពលោក • ចាប់បើកចុះឈ្មោះឆាប់ៗនេះ • កោះស្លាកែតស្ទូឌីយោ",
+        "date": "ថ្ងៃទី ៣១ ខែ ធ្នូ ឆ្នាំ ២០២៦",
+        "time": "ឆ្នាំ ២០២៧ • ចាប់បើកចុះឈ្មោះឆាប់ៗនេះ",
+        "location": "កោះស្លាកែតស្ទូឌីយោ (Koh Slaket Studios)",
+        "tag": "Brand Leadership 2027",
+        "image": "/images/events/brand-leadership-2027.webp",
+        "link": "/events/main-events?event=31-dec-2026",
+        "popupTopLabel": "កម្មវិធីធំប្រចាំឆ្នាំ",
+        "popupBigLabel": "2027",
+        "popupSubLabel": "ចាប់បើកចុះឈ្មោះឆាប់ៗនេះ",
+        "durationLabel": "បើកចុះឈ្មោះឆាប់ៗនេះ",
+        "canInquire": true,
+        "desc": "BRAND LEADERSHIP 2027 — ពីផលិតផលខ្មែរ ឆ្ពោះទៅម៉ាកយីហោសកល (From Khmer Products to Global Brands)\nកសាងម៉ាកយីហោកម្ពុជាសម្រាប់ពិភពលោក (Building Cambodian Brands for the World)\n\nគូព្រេងព្រឹទ្ធ – មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (KouPrenGPret – Harmony Development Center) មានមោទនភាពសូមប្រកាសអំពីកម្មវិធីដ៏ធំប្រចាំឆ្នាំ «BRAND LEADERSHIP 2027» ក្រោមមូលបទ «ពីផលិតផលខ្មែរ ឆ្ពោះទៅម៉ាកយីហោសកល — កសាងម៉ាកយីហោកម្ពុជាសម្រាប់ពិភពលោក» ដែលនឹងប្រព្រឹត្តទៅនៅ កោះស្លាកែតស្ទូឌីយោ (Koh Slaket Studios)។\n\nកម្មវិធីនេះត្រូវបានរៀបចំឡើងក្នុងគោលបំណងជំរុញ និងលើកកម្ពស់សមត្ថភាពភាពជាអ្នកដឹកនាំម៉ាកយីហោ សហគ្រិនភាព និងការកសាងគុណតម្លៃផលិតផលខ្មែរ ឱ្យឈានឆ្ពោះទៅកាន់ស្តង់ដារ និងទីផ្សារអន្តរជាតិ ដោយរួមបញ្ចូលនូវអត្តសញ្ញាណជាតិ នវានុវត្តន៍ គុណភាព និងការអភិវឌ្ឍប្រកបដោយសុខដុមរមនា និងចីរភាព។\n\n✨ ចាប់បើកទទួលចុះឈ្មោះឆាប់ៗនេះ (REGISTRATION OPENS SOON)\n🏛️ រៀបចំដោយ៖ គូព្រេងព្រឹទ្ធ – មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា (KouPrenGPret – Harmony Development Center)\n📍 ទីតាំង៖ កោះស្លាកែតស្ទូឌីយោ (Koh Slaket Studios)\n\nKouPrenGPret – Harmony in Life\nគូព្រេងព្រឹទ្ធ សុខដុមរមនាក្នុងជីវិត"
+      },
+      {
         "id": 113,
+        "slug": "27-dec-2026",
         "title": "កិច្ចប្រជុំក្រុមប្រឹក្សាភិបាល KouPrenGPret ស្តីពីការពិនិត្យវឌ្ឍនភាពការងារឆ្នាំ២០២៦ និងការកំណត់ទិសដៅយុទ្ធសាស្ត្រឆ្នាំ២០២៧",
         "subtitle": "ពីទិសដៅយុទ្ធសាស្ត្រ ឆ្ពោះទៅរកការអនុវត្តប្រកបដោយប្រសិទ្ធភាព និងលទ្ធផលជាក់ស្តែង",
         "date": "ថ្ងៃទី ២៧ ខែ ធ្នូ ឆ្នាំ ២០២៦",
@@ -771,6 +790,13 @@ export const eventsData = {
     "agenda": pricelessMemoriesAgenda.km,
     "announcements": [
       {
+        "id": 6,
+        "title": "សេចក្តីជូនដំណឹង៖ កម្មវិធី «BRAND LEADERSHIP 2027 — ពីផលិតផលខ្មែរ ឆ្ពោះទៅម៉ាកយីហោសកល» ចាប់បើកចុះឈ្មោះឆាប់ៗនេះ",
+        "date": "ថ្ងៃទី ៣១ ខែ ធ្នូ ឆ្នាំ ២០២៦",
+        "category": "កម្មវិធីធំឆ្នាំ ២០២៧",
+        "desc": "រៀបចំដោយ គូព្រេងព្រឹទ្ធ – មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា នៅកោះស្លាកែតស្ទូឌីយោ ក្រោមមូលបទ «កសាងម៉ាកយីហោកម្ពុជាសម្រាប់ពិភពលោក (Building Cambodian Brands for the World)»។ ចាប់បើកទទួលចុះឈ្មោះឆាប់ៗនេះ!"
+      },
+      {
         "id": 1,
         "title": "គូព្រេងព្រឹទ្ធ (HDC) ចូលរួមក្នុងព្រឹត្តិការណ៍ «Run for the Future» ដើម្បីកុមារកម្ពុជា",
         "date": "ថ្ងៃទី ០៧ ខែ វិច្ឆិកា ឆ្នាំ ២០២៦",
@@ -812,7 +838,26 @@ export const eventsData = {
     "subtitle": "Stay informed with real-time news, upcoming summits, and official institutional notices.",
     "mainEvents": [
       {
+        "id": 114,
+        "slug": "31-dec-2026",
+        "title": "BRAND LEADERSHIP 2027 — From Khmer Products to Global Brands",
+        "subtitle": "Building Cambodian Brands for the World • Registration Opens Soon • Koh Slaket Studios",
+        "date": "December 31, 2026",
+        "time": "2027 • Registration Opens Soon",
+        "location": "Koh Slaket Studios",
+        "tag": "Brand Leadership 2027",
+        "image": "/images/events/brand-leadership-2027.webp",
+        "link": "/events/main-events?event=31-dec-2026",
+        "popupTopLabel": "GLOBAL BRAND SUMMIT",
+        "popupBigLabel": "2027",
+        "popupSubLabel": "Registration Opens Soon",
+        "durationLabel": "Registration Opens Soon",
+        "canInquire": true,
+        "desc": "BRAND LEADERSHIP 2027 — From Khmer Products to Global Brands\nBuilding Cambodian Brands for the World\n\nKouPrenGPret – Harmony Development Center is proud to announce BRAND LEADERSHIP 2027 under the theme “From Khmer Products to Global Brands — Building Cambodian Brands for the World,” to be hosted at Koh Slaket Studios.\n\nThis flagship initiative is designed to empower Cambodian entrepreneurs, producers, and business leaders with strategic brand leadership, global positioning, and sustainable value creation—elevating authentic Khmer products into competitive, trusted brands on the world stage.\n\n✨ REGISTRATION OPENS SOON\n🏛️ Organized by: KouPrenGPret – Harmony Development Center\n📍 Venue: Koh Slaket Studios\n\nKouPrenGPret – Harmony in Life"
+      },
+      {
         "id": 113,
+        "slug": "27-dec-2026",
         "title": "KouPrenGPret Board of Directors Meeting — On the 2026 Progress Review and 2027 Strategic Direction",
         "subtitle": "From Strategic Direction to Effective Execution and Tangible Results",
         "date": "December 27, 2026",
@@ -1283,6 +1328,13 @@ export const eventsData = {
     ],
     "agenda": pricelessMemoriesAgenda.en,
     "announcements": [
+      {
+        "id": 6,
+        "title": "Official Announcement: BRAND LEADERSHIP 2027 — From Khmer Products to Global Brands (Registration Opens Soon)",
+        "date": "December 31, 2026",
+        "category": "2027 Flagship Program",
+        "desc": "Organized by KouPrenGPret – Harmony Development Center at Koh Slaket Studios under the theme 'Building Cambodian Brands for the World.' Registration opens soon!"
+      },
       {
         "id": 1,
         "title": "KouPrenGPret (HDC) Participated in 'Run for the Future' for Cambodian Children",

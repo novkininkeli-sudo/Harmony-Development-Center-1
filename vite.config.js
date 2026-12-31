@@ -31,6 +31,7 @@ function generateOgManifestPlugin() {
       }
 
       const EVENT_FOLDER_TO_SLUG = {
+        '31.12.2026': '31-dec-2026',
         '27.12.2026': '27-dec-2026',
         '24.12.2026': '24-dec-2026',
         '21.12.2026': '21-dec-2026',

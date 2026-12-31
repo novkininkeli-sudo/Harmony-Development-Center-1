@@ -161,13 +161,13 @@
           <Teleport to="body">
             <transition name="popup-fade">
               <div
-                v-if="showWelcomePopup && t.events.mainEvents[0]"
+                v-if="showWelcomePopup && activePopupEvent"
                 class="hdc-popup-overlay"
                 @click.self="dismissWelcome"
                 role="dialog"
                 aria-modal="true"
               >
-                <div class="hdc-popup-modal event-spotlight-modal">
+                <div ref="popupModalRef" class="hdc-popup-modal event-spotlight-modal">
                   <!-- Top accent bar -->
                   <div class="esp-top-bar">
                     <span class="esp-live-dot">
@@ -185,9 +185,9 @@
                   <!-- Date block -->
                   <div class="esp-date-block">
                     <div class="esp-date-pill">
-                      <span class="esp-month-label">{{ formatEventDate(t.events.mainEvents[0].date).month }}</span>
-                      <span class="esp-day-range">{{ formatEventDate(t.events.mainEvents[0].date).day }}</span>
-                      <span class="esp-year-label">{{ lang === 'km' ? 'ឆ្នាំ ២០២៦' : '2026' }}</span>
+                      <span class="esp-month-label">{{ activePopupEvent.popupTopLabel || formatEventDate(activePopupEvent.date).month }}</span>
+                      <span class="esp-day-range">{{ activePopupEvent.popupBigLabel || formatEventDate(activePopupEvent.date).day }}</span>
+                      <span class="esp-year-label">{{ activePopupEvent.popupSubLabel || formatPopupYear(activePopupEvent.date) }}</span>
                     </div>
                   </div>
 
@@ -199,35 +199,35 @@
                   <!-- Event info -->
                   <div class="esp-event-info">
                     <h2 class="esp-event-title">
-                      {{ t.events.mainEvents[0].title }}
+                      {{ activePopupEvent.title }}
                     </h2>
                     <p class="esp-event-subtitle">
-                      {{ t.events.mainEvents[0].subtitle || (lang === 'km' ? 'រួមគ្នាពង្រឹងភាពជាដៃគូ ការទទួលខុសត្រូវ និងកិច្ចសហការ' : 'Strengthening Partnership, Accountability & Collaboration') }}
+                      {{ activePopupEvent.subtitle || (lang === 'km' ? 'រួមគ្នាពង្រឹងភាពជាដៃគូ ការទទួលខុសត្រូវ និងកិច្ចសហការ' : 'Strengthening Partnership, Accountability & Collaboration') }}
                     </p>
 
                     <div class="esp-meta-strip">
                       <div class="esp-meta-chip">
                         <MapPin size="13" class="esp-loc-ico" />
-                        <span>{{ t.events.mainEvents[0].location }}</span>
+                        <span>{{ activePopupEvent.location }}</span>
                       </div>
                       <div class="esp-meta-chip esp-meta-chip-sm">
                         <Clock size="13" class="esp-dur-ico" />
-                        <span>{{ lang === 'km' ? '១ ថ្ងៃពេញ' : 'Full Day Event' }}</span>
+                        <span>{{ activePopupEvent.durationLabel || (lang === 'km' ? '១ ថ្ងៃពេញ' : 'Full Day Event') }}</span>
                       </div>
                     </div>
 
                     <!-- Event Spotlight Media (Image and/or Video) -->
-                    <div v-if="t.events.mainEvents[0].image" class="esp-image-wrap">
+                    <div v-if="activePopupEvent.image" class="esp-image-wrap">
                       <img 
-                        :src="t.events.mainEvents[0].image" 
-                        :alt="t.events.mainEvents[0].title" 
+                        :src="activePopupEvent.image" 
+                        :alt="activePopupEvent.title" 
                         class="esp-thumb-img" 
                         loading="eager" 
                       />
                     </div>
-                    <div v-else-if="t.events.mainEvents[0].videoIframeUrl" class="esp-video-wrap">
+                    <div v-else-if="activePopupEvent.videoIframeUrl" class="esp-video-wrap">
                       <iframe 
-                        :src="t.events.mainEvents[0].videoIframeUrl" 
+                        :src="activePopupEvent.videoIframeUrl" 
                         class="esp-fb-iframe"
                         scrolling="no" 
                         frameborder="0" 
@@ -241,25 +241,34 @@
 
                   <!-- Actions (Clean 2-row hierarchy) -->
                   <div class="esp-actions">
-                    <router-link :to="t.events.mainEvents[0].link || '/events/main-events'" class="esp-detail-btn" @click="dismissWelcome">
+                    <router-link :to="activePopupEvent.link || '/events/main-events'" class="esp-detail-btn" @click="closePopupOnNavigate">
                       <CalendarCheck size="16" />
                       <span>{{ lang === 'km' ? 'មើលកម្មវិធីលម្អិត' : 'View Full Program' }}</span>
                     </router-link>
 
                     <div class="esp-secondary-actions">
+                      <button
+                        v-if="activePopupEvent.canInquire"
+                        type="button"
+                        class="esp-frame-btn"
+                        @click="openPopupInquiry"
+                      >
+                        <Send size="13" />
+                        <span>{{ lang === 'km' ? 'សាកសួរព័ត៌មាន' : 'Inquire' }}</span>
+                      </button>
                       <a
-                        v-if="t.events.mainEvents[0].externalUrl"
-                        :href="t.events.mainEvents[0].externalUrl"
+                        v-if="activePopupEvent.externalUrl"
+                        :href="activePopupEvent.externalUrl"
                         target="_blank"
                         rel="noopener noreferrer"
                         class="esp-frame-btn"
                       >
                         <Upload size="14" />
-                        <span>{{ t.events.mainEvents[0].externalLabel || (lang === 'km' ? 'បង្ហោះរូបភាព' : 'Upload Photo') }}</span>
+                        <span>{{ activePopupEvent.externalLabel || (lang === 'km' ? 'បង្ហោះរូបភាព' : 'Upload Photo') }}</span>
                       </a>
                       <a 
-                        v-if="t.events.mainEvents[0].youtubeUrl || (t.events.mainEvents[0].videoType === 'youtube' && t.events.mainEvents[0].videoUrl)"
-                        :href="t.events.mainEvents[0].youtubeUrl || t.events.mainEvents[0].videoUrl" 
+                        v-if="activePopupEvent.youtubeUrl || (activePopupEvent.videoType === 'youtube' && activePopupEvent.videoUrl)"
+                        :href="activePopupEvent.youtubeUrl || activePopupEvent.videoUrl" 
                         target="_blank" 
                         rel="noopener noreferrer" 
                         class="esp-youtube-btn"
@@ -268,8 +277,8 @@
                         <span>YouTube</span>
                       </a>
                       <a 
-                        v-if="t.events.mainEvents[0].facebookUrl || (t.events.mainEvents[0].videoType === 'facebook' && t.events.mainEvents[0].videoUrl)"
-                        :href="t.events.mainEvents[0].facebookUrl || t.events.mainEvents[0].videoUrl" 
+                        v-if="activePopupEvent.facebookUrl || (activePopupEvent.videoType === 'facebook' && activePopupEvent.videoUrl)"
+                        :href="activePopupEvent.facebookUrl || activePopupEvent.videoUrl" 
                         target="_blank" 
                         rel="noopener noreferrer" 
                         class="esp-video-btn"
@@ -278,8 +287,8 @@
                         <span>Facebook</span>
                       </a>
                       <a 
-                        v-if="t.events.mainEvents[0].tiktokUrl"
-                        :href="t.events.mainEvents[0].tiktokUrl" 
+                        v-if="activePopupEvent.tiktokUrl"
+                        :href="activePopupEvent.tiktokUrl" 
                         target="_blank" 
                         rel="noopener noreferrer" 
                         class="esp-tiktok-btn"
@@ -742,12 +751,12 @@ import {
   MapPin,
   Clock,
   Calendar,
-  ChevronRight,
   ChevronDown,
   Megaphone,
   Star,
   Zap,
   Upload,
+  Play,
   Share2
 } from 'lucide-vue-next';
 
@@ -822,10 +831,26 @@ const startTicker = () => {
 onMounted(() => startTicker());
 onUnmounted(() => { if (tickerTimer) clearInterval(tickerTimer); document.body.style.overflow = ''; });
 
-/* ── Dismiss welcome popup (shown once per session per event) ── */
+/* ── Dismiss welcome popup (single latest event, once per session) ── */
+const POPUP_STORAGE_KEY = 'hdc_event_popup_seen_brand_leadership_2027_v26';
+const POPUP_EVENT_SLUG = '31-dec-2026';
+const popupModalRef = ref(null);
 const showWelcomePopup = ref(false);
 const welcomeDismissed = ref(false);
-const POPUP_STORAGE_KEY = 'hdc_event_popup_seen_27dec2026_bod_v24';
+const activePopupEvent = computed(() =>
+  (t.value?.events?.mainEvents || []).find(e => e.id === 114) || t.value?.events?.mainEvents?.[0] || null
+);
+
+const formatPopupYear = (dateStr) => {
+  const str = String(dateStr || '');
+  const kmMatch = str.match(/ឆ្នាំ\s*([០-៩]{4})/);
+  if (lang.value === 'km') {
+    return kmMatch ? `ឆ្នាំ ${kmMatch[1]}` : 'ឆ្នាំ ២០២៦';
+  }
+  const enMatch = str.match(/\b(20\d{2})\b/);
+  return enMatch ? enMatch[1] : '2026';
+};
+
 onMounted(() => {
   if (!sessionStorage.getItem(POPUP_STORAGE_KEY)) {
     setTimeout(() => { showWelcomePopup.value = true; }, 800);
@@ -833,20 +858,40 @@ onMounted(() => {
     showWelcomePopup.value = false;
   }
 });
+
 const dismissWelcome = () => {
   showWelcomePopup.value = false;
   welcomeDismissed.value = true;
+  popupShareOpen.value = false;
+  popupCopied.value = '';
   sessionStorage.setItem(POPUP_STORAGE_KEY, '1');
+};
+
+const closePopupOnNavigate = () => {
+  popupShareOpen.value = false;
+  popupCopied.value = '';
+  showWelcomePopup.value = false;
+  sessionStorage.setItem(POPUP_STORAGE_KEY, '1');
+};
+
+const openPopupInquiry = () => {
+  const evTitle = activePopupEvent.value?.title || 'BRAND LEADERSHIP 2027';
+  popupShareOpen.value = false;
+  popupCopied.value = '';
+  showWelcomePopup.value = false;
+  sessionStorage.setItem(POPUP_STORAGE_KEY, '1');
+  openInquiryModal({ title: evTitle, type: 'event' });
 };
 
 const popupShareOpen = ref(false);
 const popupCopied = ref('');
 const popupShareUrl = computed(() => {
   const base = getPublicShareOrigin();
-  return `${base}/events/main-events?event=27-dec-2026`;
+  const slug = activePopupEvent.value?.slug || POPUP_EVENT_SLUG;
+  return `${base}/events/main-events?event=${slug}`;
 });
 const popupShareText = computed(() => {
-  const ev = t.value.events.mainEvents[0];
+  const ev = activePopupEvent.value;
   const parts = String(ev?.desc || ev?.subtitle || '')
     .split(/\n+/)
     .map(p => p.replace(/\s+/g, ' ').trim())
@@ -857,11 +902,11 @@ const popupShareText = computed(() => {
   return paragraph ? `${ev?.title || ''}\n\n${paragraph}` : (ev?.title || 'KouPrenGPret HDC');
 });
 const popupFacebookShareHref = computed(() => {
-  const ev = t.value.events.mainEvents[0];
+  const ev = activePopupEvent.value;
   return buildFacebookShareUrl(popupShareUrl.value, buildReadMoreCaption(ev?.title || 'KouPrenGPret HDC', popupShareText.value));
 });
 const onPopupFacebookShare = () => {
-  const ev = t.value.events.mainEvents[0];
+  const ev = activePopupEvent.value;
   copyCaptionForFacebook(buildReadMoreCaption(ev?.title || 'KouPrenGPret HDC', popupShareText.value, popupShareUrl.value));
 };
 const popupTelegramShareHref = computed(() =>
@@ -875,7 +920,7 @@ const copyPopupShareLink = async (mode = 'copied') => {
   setTimeout(() => { popupCopied.value = ''; }, 2500);
 };
 const sharePopupInstagramOrMore = async () => {
-  const ev = t.value.events.mainEvents[0];
+  const ev = activePopupEvent.value;
   if (typeof navigator !== 'undefined' && navigator.share) {
     try {
       await navigator.share({ title: ev?.title || 'KouPrenGPret HDC', text: popupShareText.value, url: popupShareUrl.value });

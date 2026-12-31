@@ -1,4 +1,5 @@
 // Dynamic image loader for Main Events photo gallery
+const dec31EventImages = import.meta.glob('./31.12.2026/*.webp', { eager: true, import: 'default' });
 const dec27EventImages = import.meta.glob('./27.12.2026/*.webp', { eager: true, import: 'default' });
 const dec24EventImages = import.meta.glob('./24.12.2026/*.webp', { eager: true, import: 'default' });
 const dec21EventImages = import.meta.glob('./21.12.2026/*.webp', { eager: true, import: 'default' });
@@ -25,6 +26,16 @@ const nov01EventImages = import.meta.glob('./01.11.2026/*.webp', { eager: true, 
 const nov03EventImages = import.meta.glob('./03.11.2026/*.webp', { eager: true, import: 'default' });
 const nov07EventImages = import.meta.glob('./07.11.2026/*.webp', { eager: true, import: 'default' });
 const sep25EventImages = import.meta.glob('./25.09.2026/*.webp', { eager: true, import: 'default' });
+
+/**
+ * Get all compressed WebP photos for 31.12.2026 (BRAND LEADERSHIP 2027 — From Khmer Products to Global Brands)
+ * @returns {string[]} Array of image URLs
+ */
+export function getDec31EventPhotos() {
+  return Object.keys(dec31EventImages)
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))
+    .map(k => dec31EventImages[k]);
+}
 
 /**
  * Get all compressed WebP photos for 27.12.2026 (KouPrenGPret Board of Directors Meeting - 2026 Progress Review & 2027 Strategic Direction)

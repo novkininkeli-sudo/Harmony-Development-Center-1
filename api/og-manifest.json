@@ -602,6 +602,9 @@
       "/assets/photo-14-C0__7byn.webp",
       "/assets/photo-15-QEvewnq8.webp"
     ],
+    "31-dec-2026": [
+      "/assets/photo-01-BIl8xxWV.webp"
+    ],
     "28-nov-2026": [
       "/assets/01-BVZz7FPe.webp",
       "/assets/02-CXipxkM-.webp",
@@ -4677,6 +4680,7 @@
         "/assets/DSC_6513-CjFqAhfV.webp",
         "/assets/DSC_6514-BdFmkPlG.webp",
         "/assets/photo-01-BCHRc8bu.webp",
+        "/assets/photo-01-BIl8xxWV.webp",
         "/assets/photo-01-BuqjZbwl.webp",
         "/assets/photo-01-DPqngbpD.webp",
         "/assets/photo-01-DU711_OA.webp",
@@ -5176,6 +5180,7 @@
         "/assets/DSC_6513-CjFqAhfV.webp",
         "/assets/DSC_6514-BdFmkPlG.webp",
         "/assets/photo-01-BCHRc8bu.webp",
+        "/assets/photo-01-BIl8xxWV.webp",
         "/assets/photo-01-BuqjZbwl.webp",
         "/assets/photo-01-DPqngbpD.webp",
         "/assets/photo-01-DU711_OA.webp",
@@ -6719,6 +6724,7 @@
     "src/assets/images/main events/28.11.2026/06.webp": "/assets/06-B2q78Rxi.webp",
     "src/assets/images/main events/28.11.2026/07.webp": "/assets/07-CSAG6CVO.webp",
     "src/assets/images/main events/28.11.2026/08.webp": "/assets/08-DthwH815.webp",
+    "src/assets/images/main events/31.12.2026/photo-01.webp": "/assets/photo-01-BIl8xxWV.webp",
     "src/assets/images/MOU/Min of Art-18-Feb-2025/IMG_1255.webp": "/assets/IMG_1255-D1UfnBLg.webp",
     "src/assets/images/MOU/Min of Art-18-Feb-2025/IMG_1260.webp": "/assets/IMG_1260-DvqSgzQ0.webp",
     "src/assets/images/MOU/Min of Art-18-Feb-2025/IMG_1270.webp": "/assets/IMG_1270-BCkmRM1e.webp",
