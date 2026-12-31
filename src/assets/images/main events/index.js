@@ -1,4 +1,5 @@
 // Dynamic image loader for Main Events photo gallery
+const jan012027EventImages = import.meta.glob('./01.01.2027/*.webp', { eager: true, import: 'default' });
 const dec31EventImages = import.meta.glob('./31.12.2026/*.webp', { eager: true, import: 'default' });
 const dec27EventImages = import.meta.glob('./27.12.2026/*.webp', { eager: true, import: 'default' });
 const dec24EventImages = import.meta.glob('./24.12.2026/*.webp', { eager: true, import: 'default' });
@@ -26,6 +27,16 @@ const nov01EventImages = import.meta.glob('./01.11.2026/*.webp', { eager: true, 
 const nov03EventImages = import.meta.glob('./03.11.2026/*.webp', { eager: true, import: 'default' });
 const nov07EventImages = import.meta.glob('./07.11.2026/*.webp', { eager: true, import: 'default' });
 const sep25EventImages = import.meta.glob('./25.09.2026/*.webp', { eager: true, import: 'default' });
+
+/**
+ * Get all compressed WebP blessing posters for 01.01.2027 (Happy New Year 2027!)
+ * @returns {string[]} Array of image URLs in exact blessing order
+ */
+export function getJan012027EventPhotos() {
+  return Object.keys(jan012027EventImages)
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))
+    .map(k => jan012027EventImages[k]);
+}
 
 /**
  * Get all compressed WebP photos for 31.12.2026 (BRAND LEADERSHIP 2027 — From Khmer Products to Global Brands)

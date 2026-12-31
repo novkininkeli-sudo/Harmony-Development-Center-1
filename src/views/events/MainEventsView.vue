@@ -225,7 +225,35 @@
       </div>
 
       <!-- Photo Gallery Section -->
-      <section v-if="!activeEvent.hideGallery" class="content-box gallery-main-card">
+      <section v-if="!activeEvent.hideGallery" class="content-box gallery-main-card" :class="{ 'ny2027-showcase-section': activeEvent.isBlessingGallery }">
+        <!-- Festive Royal New Year 2027 Banner (shown for 01-jan-2027) -->
+        <div v-if="activeEvent.isBlessingGallery" class="ny2027-royal-hero">
+          <div class="ny2027-sparkles" aria-hidden="true">
+            <span class="ny-star s1">✦</span>
+            <span class="ny-star s2">✧</span>
+            <span class="ny-star s3">✦</span>
+            <span class="ny-star s4">✧</span>
+            <span class="ny-star s5">✦</span>
+            <span class="ny-star s6">✧</span>
+          </div>
+          <div class="ny2027-hero-inner">
+            <span class="ny2027-eyebrow">
+              <Sparkles size="13" />
+              <span>{{ lang === 'km' ? 'សារជូនពរឆ្នាំថ្មីផ្លូវការ • ០១ មករា ២០២៧' : 'OFFICIAL NEW YEAR BLESSINGS • 01 JAN 2027' }}</span>
+              <Sparkles size="13" />
+            </span>
+            <div class="ny2027-year-display">2027</div>
+            <h2 class="ny2027-hero-title">
+              {{ lang === 'km' ? 'ជូនពរឆ្នាំថ្មី ២០២៧ !' : 'Happy New Year 2027!' }}
+            </h2>
+            <p class="ny2027-hero-sub">
+              {{ lang === 'km'
+                ? 'គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា • សុខដុមរមនាក្នុងជីវិត'
+                : 'KouPrenGPret – Harmony Development Center • Harmony in Life' }}
+            </p>
+          </div>
+        </div>
+
         <div class="gallery-controls-header">
           <div class="header-left">
             <Camera size="18" class="gold-ico" />
@@ -280,7 +308,53 @@
 
         <!-- Photos Grid -->
         <div
-          v-if="filteredPhotos.length > 0"
+          v-if="filteredPhotos.length > 0 && activeEvent.isBlessingGallery"
+          class="ny2027-blessing-grid"
+        >
+          <article
+            v-for="photo in filteredPhotos"
+            :key="photo.id"
+            class="ny2027-blessing-card"
+            role="button"
+            tabindex="0"
+            :title="lang === 'km' ? 'ចុចដើម្បីមើលរូបភាពធំ' : 'Click to view full poster'"
+            @click="openGalleryModal(photo.originalIndex)"
+            @keydown.enter="openGalleryModal(photo.originalIndex)"
+            @keydown.space.prevent="openGalleryModal(photo.originalIndex)"
+          >
+            <div class="ny2027-card-frame">
+              <img
+                :src="photo.src"
+                :alt="photo.alt"
+                class="ny2027-poster-img"
+                loading="lazy"
+              />
+              <span class="ny2027-order-ribbon">{{ String(photo.originalIndex + 1).padStart(2, '0') }}</span>
+              <button
+                type="button"
+                class="ny2027-share-fab"
+                @click.stop="openGalleryModal(photo.originalIndex, true)"
+                :title="lang === 'km' ? 'ចែករំលែកសារជូនពរនេះ' : 'Share this blessing poster'"
+                aria-label="Share blessing poster"
+              >
+                <Share2 size="14" />
+              </button>
+              <div class="ny2027-hover-veil">
+                <span class="ny2027-zoom-chip">
+                  <ZoomIn size="14" />
+                  <span>{{ lang === 'km' ? 'ពង្រីកមើលច្បាស់' : 'View Full Poster' }}</span>
+                </span>
+              </div>
+            </div>
+            <div class="ny2027-card-footer">
+              <span class="ny2027-honoree-name">{{ lang === 'km' ? photo.captionKm : photo.captionEn }}</span>
+              <span class="ny2027-honoree-role">{{ lang === 'km' ? photo.roleKm : photo.roleEn }}</span>
+            </div>
+          </article>
+        </div>
+
+        <div
+          v-else-if="filteredPhotos.length > 0"
           class="photos-grid"
           :class="{ 'is-single-photo': filteredPhotos.length === 1 }"
         >
@@ -583,7 +657,7 @@ import RightSidebar from '../../components/layout/RightSidebar.vue';
 import GalleryPhotoModal from '../../components/common/GalleryPhotoModal.vue';
 import TikTokReelsModal from '../../components/common/TikTokReelsModal.vue';
 import { getNov28ReelsList } from '../../data/nov28Reels.js';
-import { getDec31EventPhotos, getDec27EventPhotos, getDec24EventPhotos, getDec21EventPhotos, getDec17EventPhotos, getDec05EventPhotos, getDec03EventPhotos, getDec02EventPhotos, getNov28PreahThongPhotos, getNov28SoatMonPhotos, getNov28KroungPealyPhotos, getNov28GateOpeningPhotos, getNov28PhkaSlaPhotos, getNov28HairStylingPhotos, getNov28EventPhotos, getNov24EventPhotos, getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos, getNov23EventPhotos, getSep25EventPhotos } from '../../assets/images/main events/index.js';
+import { getJan012027EventPhotos, getDec31EventPhotos, getDec27EventPhotos, getDec24EventPhotos, getDec21EventPhotos, getDec17EventPhotos, getDec05EventPhotos, getDec03EventPhotos, getDec02EventPhotos, getNov28PreahThongPhotos, getNov28SoatMonPhotos, getNov28KroungPealyPhotos, getNov28GateOpeningPhotos, getNov28PhkaSlaPhotos, getNov28HairStylingPhotos, getNov28EventPhotos, getNov24EventPhotos, getMainEventPhotos, getTodayEventPhotos, getNov07EventPhotos, getNov12EventPhotos, getNov14EventPhotos, getNov15EventPhotos, getNov16EventPhotos, getNov17EventPhotos, getNov22EventPhotos, getNov23EventPhotos, getSep25EventPhotos } from '../../assets/images/main events/index.js';
 import { 
   Calendar, 
   MapPin, 
@@ -608,8 +682,8 @@ const { t, lang } = useLanguage();
 const route = useRoute();
 const router = useRouter();
 
-// Current active event selection (defaults to Latest Event: 31-dec-2026)
-const currentEventId = ref('31-dec-2026');
+// Current active event selection (defaults to Latest Event: 01-jan-2027)
+const currentEventId = ref('01-jan-2027');
 
 // Load photos from assets
 const nov28PreahThongRawUrls = getNov28PreahThongPhotos();
@@ -705,6 +779,45 @@ const allNov28Photos = computed(() => {
   return combined;
 });
 
+const jan012027RawUrls = getJan012027EventPhotos();
+const jan012027BlessingMeta = [
+  {
+    captionKm: 'លោក ពេជ្រ ចិត្រា និង លោកស្រី ច័ន្ទ ដាវី',
+    roleKm: 'ស្ថាបនិក & ប្រធានក្រុមប្រឹក្សាភិបាល • សហស្ថាបនិក & អគ្គនាយិកា',
+    captionEn: 'Mr. Pich Chetra & Mrs. Chan Davy',
+    roleEn: 'Founder & Chairman • Co-Founder & President'
+  },
+  {
+    captionKm: 'អ្នកស្រី ឌុច លីនដា',
+    roleKm: 'អគ្គលេខា និងអ្នកនាំពាក្យ',
+    captionEn: 'Mrs. Duch Linda',
+    roleEn: 'Secretary General & Spokesperson'
+  },
+  {
+    captionKm: 'ឯកឧត្តមបណ្ឌិត រស់ ប៉ារ៉ាឌី',
+    roleKm: 'ទីប្រឹក្សា',
+    captionEn: 'H.E. Dr. Ros Parady',
+    roleEn: 'Advisor'
+  },
+  {
+    captionKm: 'លោកស្រី ស៊ុំ ស៊ីណែត',
+    roleKm: 'សមាជិកក្រុមប្រឹក្សាភិបាល',
+    captionEn: 'Mrs. Sum Sinet',
+    roleEn: 'Board Member'
+  },
+  {
+    captionKm: 'លោក ពុធ មរកត',
+    roleKm: 'នាយកអភិវឌ្ឍន៍សហគមន៍',
+    captionEn: 'Mr. Puth Morokot',
+    roleEn: 'Director of Community Development'
+  },
+  {
+    captionKm: 'សារីបុត្រ ចរិយា',
+    roleKm: 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាច្បាប់',
+    captionEn: 'Mrs. Saryboth Chariya',
+    roleEn: 'Board Member & Legal Advisor'
+  }
+];
 const dec31RawUrls = getDec31EventPhotos();
 const dec27RawUrls = getDec27EventPhotos();
 const dec24RawUrls = getDec24EventPhotos();
@@ -728,8 +841,42 @@ const sep25RawUrls = getSep25EventPhotos();
 
 const eventsList = computed(() => [
   {
+    id: '01-jan-2027',
+    dateLabel: lang.value === 'km' ? '០១ មករា ២០២៧ (ថ្មី)' : '01 January 2027 (Latest)',
+    tabLabel: lang.value === 'km' ? '០១ មករា ២០២៧' : '01 Jan 2027',
+    tabBadge: lang.value === 'km' ? 'ឆ្នាំថ្មី ២០២៧' : 'New Year 2027',
+    title: lang.value === 'km'
+      ? 'ជូនពរឆ្នាំថ្មី ២០២៧ ! — សុខភាពល្អបរិបូរណ៍ សុភមង្គល វិបុលសុខ និងជោគជ័យគ្រប់ភារកិច្ច'
+      : 'Happy New Year 2027! — Wishing You Abundant Health, Happiness, Prosperity & Success',
+    desc: lang.value === 'km'
+      ? `ជូនពរឆ្នាំថ្មី ២០២៧ !\n\nក្នុងឱកាសដ៏មង្គលសួស្តីនៃឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ យើងខ្ញុំតំណាងឱ្យ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា សូមគោរពជូនពរជ័យ សិរីមង្គល វិបុលសុខ មហាប្រសើរ ជូនចំពោះថ្នាក់ដឹកនាំ ស្ថាបនិក សមាជិកក្រុមប្រឹក្សាភិបាល ទីប្រឹក្សា ដៃគូសហការ និងសមាជិក សមាជិកាទាំងអស់ ព្រមទាំងក្រុមគ្រួសារ សូមប្រកបដោយសុខភាពល្អបរិបូរណ៍ សុភមង្គល វិបុលសុខ និងជោគជ័យត្រចះត្រចង់គ្រប់ភារកិច្ច។\n\nសូមឱ្យឆ្នាំថ្មី ២០២៧ នាំមកនូវថាមពលថ្មី ឱកាសថ្មីៗ និងសមិទ្ធផលដ៏ត្រចះត្រចង់ ដើម្បីរួមចំណែកលើកកម្ពស់សុខដុមរមនាក្នុងជីវិត គ្រួសារ និងសង្គមជាតិ។\n\nគូព្រេងព្រឹទ្ធ – សុខដុមរមនាក្នុងជីវិត\nKouPrenGPret – Harmony in Life`
+      : `Happy New Year 2027!\n\nOn the joyous occasion of New Year 2027, KouPrenGPret – Harmony Development Center extends our warmest wishes and heartfelt blessings to our Founders, Chairman, President, Board of Directors, Advisors, valued partners, and beloved members, along with their families, for abundant health, happiness, prosperity, and resounding success in every endeavor.\n\nMay the New Year 2027 bring renewed energy, inspiring opportunities, and remarkable achievements as we continue promoting harmony in life, families, and society.\n\nKouPrenGPret – Harmony in Life`,
+    photos: jan012027RawUrls.map((src, index) => {
+      const meta = jan012027BlessingMeta[index] || {
+        captionKm: `សារជូនពរឆ្នាំថ្មី ២០២៧ #${index + 1}`,
+        roleKm: 'គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា',
+        captionEn: `Happy New Year 2027 Blessing #${index + 1}`,
+        roleEn: 'KouPrenGPret Harmony Development Center'
+      };
+      return {
+        id: index,
+        src,
+        isDrone: false,
+        originalIndex: index,
+        captionKm: meta.captionKm,
+        roleKm: meta.roleKm,
+        captionEn: meta.captionEn,
+        roleEn: meta.roleEn,
+        alt: `Happy New Year 2027 Blessing Poster ${index + 1} - ${meta.captionEn}`
+      };
+    }),
+    isBlessingGallery: true,
+    hasCategories: false,
+    hasVideo: false
+  },
+  {
     id: '31-dec-2026',
-    dateLabel: lang.value === 'km' ? '៣១ ធ្នូ ២០២៦ (ថ្មី)' : '31 December 2026 (Latest)',
+    dateLabel: lang.value === 'km' ? '៣១ ធ្នូ ២០២៦' : '31 December 2026',
     tabLabel: lang.value === 'km' ? '៣១ ធ្នូ ២០២៦' : '31 Dec 2026',
     tabBadge: 'Brand Leadership 2027',
     title: lang.value === 'km'
@@ -1329,8 +1476,8 @@ const currentEventIndex = computed(() => {
 const isDropdownOpen = ref(false);
 const dropdownRef = ref(null);
 
-const featuredIds = new Set(['31-dec-2026', '27-dec-2026', '24-dec-2026', '21-dec-2026', '17-dec-2026', '05-dec-2026', '03-dec-2026', '02-dec-2026', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026', '15-nov-2026', '14-nov-2026', '12-nov-2026', '07-nov-2026']);
-const recentIds = new Set(['31-dec-2026', '27-dec-2026', '24-dec-2026', '21-dec-2026', '17-dec-2026', '05-dec-2026', '03-dec-2026', '02-dec-2026', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026']);
+const featuredIds = new Set(['01-jan-2027', '31-dec-2026', '27-dec-2026', '24-dec-2026', '21-dec-2026', '17-dec-2026', '05-dec-2026', '03-dec-2026', '02-dec-2026', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026', '15-nov-2026', '14-nov-2026', '12-nov-2026', '07-nov-2026']);
+const recentIds = new Set(['01-jan-2027', '31-dec-2026', '27-dec-2026', '24-dec-2026', '21-dec-2026', '17-dec-2026', '05-dec-2026', '03-dec-2026', '02-dec-2026', '28-nov-2026', '24-nov-2026', '23-nov-2026', '22-nov-2026', '17-nov-2026', '16-nov-2026']);
 
 const isFeaturedEvent = (id) => featuredIds.has(id);
 const isRecentEvent = (id) => recentIds.has(id);
@@ -3215,6 +3362,270 @@ const closeReelsModal = () => {
   color: #0f172a;
   font-size: 11.5px;
   font-weight: 800;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ROYAL NEW YEAR 2027 BLESSING GALLERY SHOWCASE
+   ═══════════════════════════════════════════════════════════════ */
+.ny2027-showcase-section {
+  background: linear-gradient(180deg, #071734 0%, #0b2248 45%, #071630 100%) !important;
+  border: 1.5px solid rgba(212, 175, 55, 0.55) !important;
+  box-shadow: 0 20px 50px rgba(5, 16, 40, 0.35), inset 0 1px 0 rgba(254, 240, 138, 0.22) !important;
+}
+
+.ny2027-showcase-section .gallery-controls-header {
+  border-bottom-color: rgba(212, 175, 55, 0.25);
+}
+
+.ny2027-showcase-section .gallery-heading {
+  color: #fef3c7;
+}
+
+.ny2027-showcase-section .count-pill {
+  background: rgba(212, 175, 55, 0.2);
+  color: #fde68a;
+  border-color: rgba(253, 230, 138, 0.45);
+}
+
+.ny2027-royal-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  padding: 28px 20px 26px;
+  margin-bottom: 22px;
+  background: radial-gradient(circle at 50% 25%, rgba(28, 74, 145, 0.85) 0%, rgba(7, 23, 52, 0.96) 75%);
+  border: 1.5px solid rgba(243, 208, 138, 0.48);
+  box-shadow: inset 0 0 40px rgba(212, 175, 55, 0.14), 0 12px 30px rgba(0, 0, 0, 0.28);
+  text-align: center;
+}
+
+.ny2027-sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ny-star {
+  position: absolute;
+  color: #fde68a;
+  animation: nyStarTwinkle 3.2s ease-in-out infinite;
+  text-shadow: 0 0 12px rgba(253, 224, 71, 0.85);
+}
+
+.ny-star.s1 { top: 14%; left: 10%; font-size: 16px; animation-delay: 0s; }
+.ny-star.s2 { top: 22%; right: 12%; font-size: 20px; animation-delay: 0.7s; }
+.ny-star.s3 { bottom: 20%; left: 16%; font-size: 14px; animation-delay: 1.4s; }
+.ny-star.s4 { top: 45%; left: 5%; font-size: 12px; animation-delay: 2.1s; }
+.ny-star.s5 { bottom: 18%; right: 14%; font-size: 16px; animation-delay: 1.1s; }
+.ny-star.s6 { top: 52%; right: 6%; font-size: 13px; animation-delay: 2.5s; }
+
+@keyframes nyStarTwinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.88) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.22) rotate(18deg); }
+}
+
+.ny2027-hero-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.ny2027-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.16);
+  border: 1px solid rgba(253, 230, 138, 0.45);
+  color: #fde68a;
+  font-family: var(--font-khmer-title, sans-serif);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.ny2027-year-display {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 6px;
+  background: linear-gradient(180deg, #fffbeb 0%, #fde68a 40%, #d4af37 85%, #a16207 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 18px rgba(212, 175, 55, 0.45));
+  margin-top: 2px;
+}
+
+.ny2027-hero-title {
+  margin: 0;
+  font-family: var(--font-khmer-title, sans-serif);
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.ny2027-hero-sub {
+  margin: 0;
+  font-family: var(--font-khmer-title, sans-serif);
+  font-size: 0.86rem;
+  color: rgba(254, 243, 199, 0.88);
+}
+
+.ny2027-blessing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.ny2027-blessing-card {
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(16, 44, 92, 0.9) 0%, rgba(7, 22, 49, 0.98) 100%);
+  border: 2px solid rgba(212, 175, 55, 0.65);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.ny2027-blessing-card:hover {
+  transform: translateY(-5px);
+  border-color: #fde68a;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45), 0 0 24px rgba(212, 175, 55, 0.32);
+}
+
+.ny2027-card-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #071630;
+}
+
+.ny2027-poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.ny2027-blessing-card:hover .ny2027-poster-img {
+  transform: scale(1.025);
+}
+
+.ny2027-order-ribbon {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  min-width: 34px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fde68a 0%, #d4af37 60%, #a16207 100%);
+  color: #0b1c3c;
+  font-size: 0.78rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  z-index: 2;
+}
+
+.ny2027-share-fab {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(253, 230, 138, 0.6);
+  background: rgba(7, 23, 52, 0.78);
+  color: #fde68a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 3;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.ny2027-share-fab:hover {
+  background: #d4af37;
+  color: #071734;
+  transform: scale(1.08);
+}
+
+.ny2027-hover-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 62%, rgba(5, 16, 38, 0.78) 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 16px;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.ny2027-blessing-card:hover .ny2027-hover-veil {
+  opacity: 1;
+}
+
+.ny2027-zoom-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.94);
+  color: #071734;
+  font-family: var(--font-khmer-title, sans-serif);
+  font-size: 0.78rem;
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.ny2027-card-footer {
+  padding: 13px 14px 14px;
+  text-align: center;
+  border-top: 1px solid rgba(212, 175, 55, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ny2027-honoree-name {
+  font-family: var(--font-khmer-title, sans-serif);
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #fde68a;
+  line-height: 1.45;
+}
+
+.ny2027-honoree-role {
+  font-family: var(--font-khmer-title, sans-serif);
+  font-size: 0.75rem;
+  color: rgba(226, 232, 240, 0.85);
+  line-height: 1.4;
+}
+
+@media (max-width: 680px) {
+  .ny2027-blessing-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
 }
 
 @media (max-width: 600px) {

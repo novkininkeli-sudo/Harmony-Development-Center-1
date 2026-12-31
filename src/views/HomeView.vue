@@ -167,12 +167,18 @@
                 role="dialog"
                 aria-modal="true"
               >
-                <div ref="popupModalRef" class="hdc-popup-modal event-spotlight-modal">
+                <div ref="popupModalRef" class="hdc-popup-modal event-spotlight-modal" :class="{ 'is-newyear-2027': isNewYear2027Popup }">
+                  <div v-if="isNewYear2027Popup" class="esp-ny-sparkles" aria-hidden="true">
+                    <span class="esp-star st1">✦</span>
+                    <span class="esp-star st2">✧</span>
+                    <span class="esp-star st3">✦</span>
+                    <span class="esp-star st4">✧</span>
+                  </div>
                   <!-- Top accent bar -->
                   <div class="esp-top-bar">
                     <span class="esp-live-dot">
                       <span class="dot-pulse"></span>
-                      <span>{{ lang === 'km' ? 'កម្មវិធីពិសេស' : 'Featured Event' }}</span>
+                      <span>{{ isNewYear2027Popup ? (lang === 'km' ? 'សួស្តីឆ្នាំថ្មី ២០២៧' : 'Happy New Year 2027') : (lang === 'km' ? 'កម្មវិធីពិសេស' : 'Featured Event') }}</span>
                     </span>
                     <div class="esp-top-right">
                       <span class="esp-org-label">HDC</span>
@@ -216,8 +222,44 @@
                       </div>
                     </div>
 
-                    <!-- Event Spotlight Media (Image and/or Video) -->
-                    <div v-if="activePopupEvent.image" class="esp-image-wrap">
+                    <!-- Event Spotlight Media (Interactive New Year 2027 Blessing Carousel OR Image/Video) -->
+                    <div
+                      v-if="isNewYear2027Popup && ny2027PopupPhotos.length"
+                      class="esp-image-wrap esp-ny-carousel"
+                      @mouseenter="nyPopupPaused = true"
+                      @mouseleave="nyPopupPaused = false"
+                    >
+                      <div class="esp-ny-stage">
+                        <img
+                          :src="ny2027PopupPhotos[nyPopupIdx]"
+                          :alt="activePopupEvent.title + ' #' + (nyPopupIdx + 1)"
+                          class="esp-thumb-img esp-ny-poster-img"
+                          loading="eager"
+                        />
+                        <button type="button" class="esp-ny-nav prev" @click="stepNyPopup(-1)" aria-label="Previous blessing">
+                          <ChevronLeft size="18" />
+                        </button>
+                        <button type="button" class="esp-ny-nav next" @click="stepNyPopup(1)" aria-label="Next blessing">
+                          <ChevronRight size="18" />
+                        </button>
+                        <span class="esp-ny-counter">{{ nyPopupIdx + 1 }} / {{ ny2027PopupPhotos.length }}</span>
+                      </div>
+                      <div class="esp-ny-caption-bar">
+                        <span class="esp-ny-recipient">{{ lang === 'km' ? ny2027PopupLabels[nyPopupIdx]?.km : ny2027PopupLabels[nyPopupIdx]?.en }}</span>
+                        <div class="esp-ny-dots">
+                          <button
+                            v-for="(_, dIdx) in ny2027PopupPhotos"
+                            :key="dIdx"
+                            type="button"
+                            class="esp-ny-dot"
+                            :class="{ active: nyPopupIdx === dIdx }"
+                            @click="nyPopupIdx = dIdx"
+                            :aria-label="'Poster ' + (dIdx + 1)"
+                          >{{ dIdx + 1 }}</button>
+                        </div>
+                      </div>
+                    </div>
+                    <div v-else-if="activePopupEvent.image" class="esp-image-wrap">
                       <img 
                         :src="activePopupEvent.image" 
                         :alt="activePopupEvent.title" 
@@ -717,6 +759,7 @@ import { computed, ref, onMounted, onUnmounted } from 'vue';
 import { useLanguage } from '../composables/useLanguage.js';
 import { getPublicShareOrigin, buildFacebookShareUrl, buildReadMoreCaption, copyCaptionForFacebook } from '../utils/shareUrl.js';
 import { packagesData } from '../data/packages.js';
+import { getJan012027EventPhotos } from '../assets/images/main events/index.js';
 import LeftSidebar from '../components/layout/LeftSidebar.vue';
 import RightSidebar from '../components/layout/RightSidebar.vue';
 import logoImg from '@/assets/images/logo/logo.png';
@@ -751,6 +794,8 @@ import {
   MapPin,
   Clock,
   Calendar,
+  ChevronLeft,
+  ChevronRight,
   ChevronDown,
   Megaphone,
   Star,
@@ -832,23 +877,40 @@ onMounted(() => startTicker());
 onUnmounted(() => { if (tickerTimer) clearInterval(tickerTimer); document.body.style.overflow = ''; });
 
 /* ── Dismiss welcome popup (single latest event, once per session) ── */
-const POPUP_STORAGE_KEY = 'hdc_event_popup_seen_brand_leadership_2027_v26';
-const POPUP_EVENT_SLUG = '31-dec-2026';
+const POPUP_STORAGE_KEY = 'hdc_event_popup_seen_01jan2027_newyear_v27';
+const POPUP_EVENT_SLUG = '01-jan-2027';
 const popupModalRef = ref(null);
 const showWelcomePopup = ref(false);
 const welcomeDismissed = ref(false);
 const activePopupEvent = computed(() =>
-  (t.value?.events?.mainEvents || []).find(e => e.id === 114) || t.value?.events?.mainEvents?.[0] || null
+  (t.value?.events?.mainEvents || []).find(e => e.id === 115) || t.value?.events?.mainEvents?.[0] || null
 );
+const isNewYear2027Popup = computed(() => activePopupEvent.value?.id === 115);
+const ny2027PopupPhotos = getJan012027EventPhotos();
+const ny2027PopupLabels = [
+  { km: '០១ • លោក ពេជ្រ ចិត្រា និង លោកស្រី ច័ន្ទ ដាវី', en: '01 • Mr. Pich Chetra & Mrs. Chan Davy' },
+  { km: '០២ • អ្នកស្រី ឌុច លីនដា', en: '02 • Mrs. Duch Linda' },
+  { km: '០៣ • ឯកឧត្តមបណ្ឌិត រស់ ប៉ារ៉ាឌី', en: '03 • H.E. Dr. Ros Parady' },
+  { km: '០៤ • លោកស្រី ស៊ុំ ស៊ីណែត', en: '04 • Mrs. Sum Sinet' },
+  { km: '០៥ • លោក ពុធ មរកត', en: '05 • Mr. Puth Morokot' },
+  { km: '០៦ • សារីបុត្រ ចរិយា', en: '06 • Mrs. Saryboth Chariya' }
+];
+const nyPopupIdx = ref(0);
+const nyPopupPaused = ref(false);
+let nyPopupTimer = null;
+const stepNyPopup = (delta) => {
+  if (!ny2027PopupPhotos.length) return;
+  nyPopupIdx.value = (nyPopupIdx.value + delta + ny2027PopupPhotos.length) % ny2027PopupPhotos.length;
+};
 
 const formatPopupYear = (dateStr) => {
   const str = String(dateStr || '');
   const kmMatch = str.match(/ឆ្នាំ\s*([០-៩]{4})/);
   if (lang.value === 'km') {
-    return kmMatch ? `ឆ្នាំ ${kmMatch[1]}` : 'ឆ្នាំ ២០២៦';
+    return kmMatch ? `ឆ្នាំ ${kmMatch[1]}` : 'ឆ្នាំ ២០២៧';
   }
   const enMatch = str.match(/\b(20\d{2})\b/);
-  return enMatch ? enMatch[1] : '2026';
+  return enMatch ? enMatch[1] : '2027';
 };
 
 onMounted(() => {
@@ -857,7 +919,13 @@ onMounted(() => {
   } else {
     showWelcomePopup.value = false;
   }
+  nyPopupTimer = setInterval(() => {
+    if (showWelcomePopup.value && isNewYear2027Popup.value && !nyPopupPaused.value) {
+      stepNyPopup(1);
+    }
+  }, 4500);
 });
+onUnmounted(() => { if (nyPopupTimer) clearInterval(nyPopupTimer); });
 
 const dismissWelcome = () => {
   showWelcomePopup.value = false;
@@ -3600,6 +3668,156 @@ p.impact-quote-khmer {
 }
 .esp-image-wrap:hover .esp-thumb-img {
   transform: scale(1.03);
+}
+
+/* ── Royal Midnight Navy & Gold New Year 2027 Popup Edition ── */
+.event-spotlight-modal.is-newyear-2027 {
+  background: linear-gradient(165deg, #061530 0%, #0d2a58 48%, #07193a 100%);
+  border: 1.5px solid rgba(243, 208, 138, 0.7);
+  box-shadow:
+    0 26px 70px rgba(3, 10, 28, 0.78),
+    0 0 36px rgba(212, 175, 55, 0.25),
+    inset 0 1px 0 rgba(254, 240, 138, 0.32);
+}
+.event-spotlight-modal.is-newyear-2027::before {
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.32) 0%, transparent 72%);
+}
+.event-spotlight-modal.is-newyear-2027 .esp-day-range {
+  background: linear-gradient(180deg, #fffbeb 0%, #fde68a 48%, #d4af37 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 16px rgba(212, 175, 55, 0.45));
+}
+.event-spotlight-modal.is-newyear-2027 .esp-year-label {
+  color: #fde68a;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+.esp-ny-sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.esp-star {
+  position: absolute;
+  color: #fde68a;
+  text-shadow: 0 0 10px rgba(253, 224, 71, 0.9);
+  animation: espNyTwinkle 3s ease-in-out infinite;
+}
+.esp-star.st1 { top: 46px; left: 26px; font-size: 14px; animation-delay: 0s; }
+.esp-star.st2 { top: 64px; right: 32px; font-size: 16px; animation-delay: 0.8s; }
+.esp-star.st3 { top: 132px; left: 48px; font-size: 11px; animation-delay: 1.5s; }
+.esp-star.st4 { top: 126px; right: 54px; font-size: 12px; animation-delay: 2.2s; }
+@keyframes espNyTwinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+.esp-ny-carousel {
+  border: 1.5px solid rgba(243, 208, 138, 0.65);
+  background: #06142e;
+}
+.esp-ny-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #06142e;
+}
+.esp-ny-poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.esp-ny-carousel:hover .esp-ny-poster-img {
+  transform: none;
+}
+.esp-ny-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(253, 230, 138, 0.6);
+  background: rgba(6, 21, 48, 0.72);
+  color: #fde68a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(5px);
+  transition: background 0.2s ease, transform 0.2s ease;
+  z-index: 2;
+}
+.esp-ny-nav:hover {
+  background: #d4af37;
+  color: #061530;
+  transform: translateY(-50%) scale(1.08);
+}
+.esp-ny-nav.prev { left: 10px; }
+.esp-ny-nav.next { right: 10px; }
+.esp-ny-counter {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(6, 21, 48, 0.78);
+  border: 1px solid rgba(253, 230, 138, 0.55);
+  color: #fde68a;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+.esp-ny-caption-bar {
+  padding: 10px 12px 11px;
+  background: linear-gradient(180deg, rgba(10, 31, 68, 0.96) 0%, rgba(6, 20, 46, 0.98) 100%);
+  border-top: 1px solid rgba(212, 175, 55, 0.42);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.esp-ny-recipient {
+  font-family: var(--font-khmer-title);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fef3c7;
+  line-height: 1.35;
+}
+.esp-ny-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.esp-ny-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(254, 243, 199, 0.8);
+  font-size: 0.7rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+.esp-ny-dot:hover {
+  border-color: #fde68a;
+  color: #ffffff;
+}
+.esp-ny-dot.active {
+  background: linear-gradient(135deg, #fde68a 0%, #d4af37 100%);
+  color: #061530;
+  border-color: #fffbeb;
+  box-shadow: 0 0 10px rgba(253, 224, 71, 0.55);
 }
 .esp-actions {
   display: flex;

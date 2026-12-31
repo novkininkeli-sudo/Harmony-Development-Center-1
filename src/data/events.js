@@ -299,6 +299,23 @@ export const eventsData = {
     "subtitle": "តាមដានព័ត៌មានទាន់ហេតុការណ៍ កាលវិភាគកម្មវិធី និងសេចក្តីប្រកាសផ្លូវការរបស់ HDC",
     "mainEvents": [
       {
+        "id": 115,
+        "slug": "01-jan-2027",
+        "title": "ជូនពរឆ្នាំថ្មី ២០២៧ ! — សុខភាពល្អបរិបូរណ៍ សុភមង្គល វិបុលសុខ និងជោគជ័យគ្រប់ភារកិច្ច",
+        "subtitle": "សារជូនពរឆ្នាំថ្មី ២០២៧ ពី គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា • ថ្ងៃទី ០១ ខែ មករា ឆ្នាំ ២០២៧",
+        "date": "ថ្ងៃទី ០១ ខែ មករា ឆ្នាំ ២០២៧",
+        "time": "០១ មករា ២០២៧",
+        "location": "គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា",
+        "tag": "ជូនពរឆ្នាំថ្មី ២០២៧",
+        "image": "/images/events/happy-new-year-2027-01-jan-2027.webp",
+        "link": "/events/main-events?event=01-jan-2027",
+        "popupTopLabel": "មករា",
+        "popupBigLabel": "០១",
+        "popupSubLabel": "ឆ្នាំ ២០២៧",
+        "durationLabel": "ជូនពរឆ្នាំថ្មី ២០២៧",
+        "desc": "ជូនពរឆ្នាំថ្មី ២០២៧ !\n\nក្នុងឱកាសដ៏មង្គលសួស្តីនៃឆ្នាំថ្មី ឆ្នាំសកល ២០២៧ យើងខ្ញុំតំណាងឱ្យ គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា សូមគោរពជូនពរជ័យ សិរីមង្គល វិបុលសុខ មហាប្រសើរ ជូនចំពោះថ្នាក់ដឹកនាំ ស្ថាបនិក សមាជិកក្រុមប្រឹក្សាភិបាល ទីប្រឹក្សា ដៃគូសហការ និងសមាជិក សមាជិកាទាំងអស់ ព្រមទាំងក្រុមគ្រួសារ សូមប្រកបដោយសុខភាពល្អបរិបូរណ៍ សុភមង្គល វិបុលសុខ និងជោគជ័យត្រចះត្រចង់គ្រប់ភារកិច្ច។\n\nសូមឱ្យឆ្នាំថ្មី ២០២៧ នាំមកនូវថាមពលថ្មី ឱកាសថ្មីៗ និងសមិទ្ធផលដ៏ត្រចះត្រចង់ ដើម្បីរួមចំណែកលើកកម្ពស់សុខដុមរមនាក្នុងជីវិត គ្រួសារ និងសង្គមជាតិ។\n\nគូព្រេងព្រឹទ្ធ – សុខដុមរមនាក្នុងជីវិត\nKouPrenGPret – Harmony in Life"
+      },
+      {
         "id": 114,
         "slug": "31-dec-2026",
         "title": "BRAND LEADERSHIP 2027 — ពីផលិតផលខ្មែរ ឆ្ពោះទៅម៉ាកយីហោសកល (From Khmer Products to Global Brands)",
@@ -837,6 +854,23 @@ export const eventsData = {
     "title": "Main Events & Announcement",
     "subtitle": "Stay informed with real-time news, upcoming summits, and official institutional notices.",
     "mainEvents": [
+      {
+        "id": 115,
+        "slug": "01-jan-2027",
+        "title": "Happy New Year 2027! — Wishing You Abundant Health, Happiness, Prosperity & Success",
+        "subtitle": "New Year 2027 Blessings from KouPrenGPret Harmony Development Center • January 01, 2027",
+        "date": "January 01, 2027",
+        "time": "January 01, 2027",
+        "location": "KouPrenGPret Harmony Development Center",
+        "tag": "Happy New Year 2027",
+        "image": "/images/events/happy-new-year-2027-01-jan-2027.webp",
+        "link": "/events/main-events?event=01-jan-2027",
+        "popupTopLabel": "JAN",
+        "popupBigLabel": "01",
+        "popupSubLabel": "2027",
+        "durationLabel": "New Year 2027 Blessings",
+        "desc": "Happy New Year 2027!\n\nOn the joyous occasion of New Year 2027, KouPrenGPret – Harmony Development Center extends our warmest wishes and heartfelt blessings to our Founders, Chairman, President, Board of Directors, Advisors, valued partners, and beloved members, along with their families, for abundant health, happiness, prosperity, and resounding success in every endeavor.\n\nMay the New Year 2027 bring renewed energy, inspiring opportunities, and remarkable achievements as we continue promoting harmony in life, families, and society.\n\nKouPrenGPret – Harmony in Life"
+      },
       {
         "id": 114,
         "slug": "31-dec-2026",
