@@ -904,13 +904,13 @@ onMounted(() => startTicker());
 onUnmounted(() => { if (tickerTimer) clearInterval(tickerTimer); document.body.style.overflow = ''; });
 
 /* ── Dismiss welcome popup (single latest event, once per session) ── */
-const POPUP_STORAGE_KEY = 'hdc_event_popup_seen_01jan2027_newyear_v29';
-const POPUP_EVENT_SLUG = '01-jan-2027';
+const POPUP_STORAGE_KEY = 'hdc_event_popup_seen_brand_leadership_2027_v30';
+const POPUP_EVENT_SLUG = '31-dec-2026';
 const popupModalRef = ref(null);
 const showWelcomePopup = ref(false);
 const welcomeDismissed = ref(false);
 const activePopupEvent = computed(() =>
-  (t.value?.events?.mainEvents || []).find(e => e.id === 115) || t.value?.events?.mainEvents?.[0] || null
+  (t.value?.events?.mainEvents || []).find(e => e.id === 114) || t.value?.events?.mainEvents?.[0] || null
 );
 const isNewYear2027Popup = computed(() => activePopupEvent.value?.id === 115);
 const ny2027PopupPhotos = getJan012027EventPhotos();
