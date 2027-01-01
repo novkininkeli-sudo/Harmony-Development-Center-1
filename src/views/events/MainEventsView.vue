@@ -794,28 +794,34 @@ const jan012027BlessingMeta = [
     roleEn: 'Secretary General & Spokesperson'
   },
   {
-    captionKm: 'ឯកឧត្តមបណ្ឌិត រស់ ប៉ារ៉ាឌី',
-    roleKm: 'ទីប្រឹក្សា',
-    captionEn: 'H.E. Dr. Ros Parady',
-    roleEn: 'Advisor'
-  },
-  {
     captionKm: 'លោកស្រី ស៊ុំ ស៊ីណែត',
     roleKm: 'សមាជិកក្រុមប្រឹក្សាភិបាល',
     captionEn: 'Mrs. Sum Sinet',
     roleEn: 'Board Member'
   },
   {
-    captionKm: 'លោក ពុធ មរកត',
-    roleKm: 'នាយកអភិវឌ្ឍន៍សហគមន៍',
-    captionEn: 'Mr. Puth Morokot',
+    captionKm: 'លោកស្រី ពុធ មរកត',
+    roleKm: 'នាយិកាអភិវឌ្ឍន៍សហគមន៍',
+    captionEn: 'Mrs. Puth Morokot',
     roleEn: 'Director of Community Development'
+  },
+  {
+    captionKm: 'លោកជំទាវ ឌី រដ្ឋា',
+    roleKm: 'សមាជិកក្រុមប្រឹក្សាភិបាល និងនាយិកាប្រតិបត្តិ',
+    captionEn: 'Lok Chumteav Dy Ratha',
+    roleEn: 'Board Member & Executive Director'
   },
   {
     captionKm: 'សារីបុត្រ ចរិយា',
     roleKm: 'សមាជិកក្រុមប្រឹក្សាភិបាល និងទីប្រឹក្សាច្បាប់',
     captionEn: 'Mrs. Saryboth Chariya',
     roleEn: 'Board Member & Legal Advisor'
+  },
+  {
+    captionKm: 'លោកជំទាវ ចាន់ ភារី',
+    roleKm: 'ប្រធានសមាគមសហគ្រិនស្ត្រីកម្ពុជា',
+    captionEn: 'Lok Chumteav Chan Pheary',
+    roleEn: 'President of Cambodia Women Entrepreneurs Association (CWEA)'
   }
 ];
 const dec31RawUrls = getDec31EventPhotos();

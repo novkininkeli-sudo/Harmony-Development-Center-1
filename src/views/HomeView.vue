@@ -877,7 +877,7 @@ onMounted(() => startTicker());
 onUnmounted(() => { if (tickerTimer) clearInterval(tickerTimer); document.body.style.overflow = ''; });
 
 /* ── Dismiss welcome popup (single latest event, once per session) ── */
-const POPUP_STORAGE_KEY = 'hdc_event_popup_seen_01jan2027_newyear_v27';
+const POPUP_STORAGE_KEY = 'hdc_event_popup_seen_01jan2027_newyear_v28';
 const POPUP_EVENT_SLUG = '01-jan-2027';
 const popupModalRef = ref(null);
 const showWelcomePopup = ref(false);
@@ -890,10 +890,11 @@ const ny2027PopupPhotos = getJan012027EventPhotos();
 const ny2027PopupLabels = [
   { km: '០១ • លោក ពេជ្រ ចិត្រា និង លោកស្រី ច័ន្ទ ដាវី', en: '01 • Mr. Pich Chetra & Mrs. Chan Davy' },
   { km: '០២ • អ្នកស្រី ឌុច លីនដា', en: '02 • Mrs. Duch Linda' },
-  { km: '០៣ • ឯកឧត្តមបណ្ឌិត រស់ ប៉ារ៉ាឌី', en: '03 • H.E. Dr. Ros Parady' },
-  { km: '០៤ • លោកស្រី ស៊ុំ ស៊ីណែត', en: '04 • Mrs. Sum Sinet' },
-  { km: '០៥ • លោក ពុធ មរកត', en: '05 • Mr. Puth Morokot' },
-  { km: '០៦ • សារីបុត្រ ចរិយា', en: '06 • Mrs. Saryboth Chariya' }
+  { km: '០៣ • លោកស្រី ស៊ុំ ស៊ីណែត', en: '03 • Mrs. Sum Sinet' },
+  { km: '០៤ • លោកស្រី ពុធ មរកត', en: '04 • Mrs. Puth Morokot' },
+  { km: '០៥ • លោកជំទាវ ឌី រដ្ឋា', en: '05 • Lok Chumteav Dy Ratha' },
+  { km: '០៦ • សារីបុត្រ ចរិយា', en: '06 • Mrs. Saryboth Chariya' },
+  { km: '០៧ • លោកជំទាវ ចាន់ ភារី', en: '07 • Lok Chumteav Chan Pheary (CWEA)' }
 ];
 const nyPopupIdx = ref(0);
 const nyPopupPaused = ref(false);
