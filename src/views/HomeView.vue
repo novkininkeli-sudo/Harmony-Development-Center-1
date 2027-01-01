@@ -188,39 +188,66 @@
                     </div>
                   </div>
 
-                  <!-- Date block -->
-                  <div class="esp-date-block">
-                    <div class="esp-date-pill">
-                      <span class="esp-month-label">{{ activePopupEvent.popupTopLabel || formatEventDate(activePopupEvent.date).month }}</span>
-                      <span class="esp-day-range">{{ activePopupEvent.popupBigLabel || formatEventDate(activePopupEvent.date).day }}</span>
-                      <span class="esp-year-label">{{ activePopupEvent.popupSubLabel || formatPopupYear(activePopupEvent.date) }}</span>
+                  <!-- Festive Royal 2027 Hero Header (for New Year 2027 Popup) -->
+                  <div v-if="isNewYear2027Popup" class="esp-ny2027-hero-card">
+                    <div class="esp-ny2027-hero-stars" aria-hidden="true">
+                      <span class="eh-star s1">✦</span>
+                      <span class="eh-star s2">✧</span>
+                      <span class="eh-star s3">✦</span>
+                      <span class="eh-star s4">✧</span>
                     </div>
+                    <span class="esp-ny2027-eyebrow">
+                      <Sparkles size="12" />
+                      <span>{{ lang === 'km' ? 'សារជូនពរឆ្នាំថ្មីផ្លូវការ • ០១ មករា ២០២៧' : 'OFFICIAL NEW YEAR BLESSINGS • 01 JAN 2027' }}</span>
+                      <Sparkles size="12" />
+                    </span>
+                    <div class="esp-ny2027-year">2027</div>
+                    <h2 class="esp-ny2027-title">
+                      {{ lang === 'km' ? 'ជូនពរឆ្នាំថ្មី ២០២៧ !' : 'Happy New Year 2027!' }}
+                    </h2>
+                    <p class="esp-ny2027-sub">
+                      {{ lang === 'km'
+                        ? 'គូព្រេងព្រឹទ្ធ មជ្ឈមណ្ឌលអភិវឌ្ឍន៍សុខដុមរមនា • សុខដុមរមនាក្នុងជីវិត'
+                        : 'KouPrenGPret – Harmony Development Center • Harmony in Life' }}
+                    </p>
                   </div>
 
-                  <!-- Divider -->
-                  <div class="esp-divider">
-                    <span class="esp-divider-star">✦</span>
-                  </div>
+                  <!-- Standard Date block & Divider (for other events) -->
+                  <template v-else>
+                    <div class="esp-date-block">
+                      <div class="esp-date-pill">
+                        <span class="esp-month-label">{{ activePopupEvent.popupTopLabel || formatEventDate(activePopupEvent.date).month }}</span>
+                        <span class="esp-day-range">{{ activePopupEvent.popupBigLabel || formatEventDate(activePopupEvent.date).day }}</span>
+                        <span class="esp-year-label">{{ activePopupEvent.popupSubLabel || formatPopupYear(activePopupEvent.date) }}</span>
+                      </div>
+                    </div>
+
+                    <div class="esp-divider">
+                      <span class="esp-divider-star">✦</span>
+                    </div>
+                  </template>
 
                   <!-- Event info -->
                   <div class="esp-event-info">
-                    <h2 class="esp-event-title">
-                      {{ activePopupEvent.title }}
-                    </h2>
-                    <p class="esp-event-subtitle">
-                      {{ activePopupEvent.subtitle || (lang === 'km' ? 'រួមគ្នាពង្រឹងភាពជាដៃគូ ការទទួលខុសត្រូវ និងកិច្ចសហការ' : 'Strengthening Partnership, Accountability & Collaboration') }}
-                    </p>
+                    <template v-if="!isNewYear2027Popup">
+                      <h2 class="esp-event-title">
+                        {{ activePopupEvent.title }}
+                      </h2>
+                      <p class="esp-event-subtitle">
+                        {{ activePopupEvent.subtitle || (lang === 'km' ? 'រួមគ្នាពង្រឹងភាពជាដៃគូ ការទទួលខុសត្រូវ និងកិច្ចសហការ' : 'Strengthening Partnership, Accountability & Collaboration') }}
+                      </p>
 
-                    <div class="esp-meta-strip">
-                      <div class="esp-meta-chip">
-                        <MapPin size="13" class="esp-loc-ico" />
-                        <span>{{ activePopupEvent.location }}</span>
+                      <div class="esp-meta-strip">
+                        <div class="esp-meta-chip">
+                          <MapPin size="13" class="esp-loc-ico" />
+                          <span>{{ activePopupEvent.location }}</span>
+                        </div>
+                        <div class="esp-meta-chip esp-meta-chip-sm">
+                          <Clock size="13" class="esp-dur-ico" />
+                          <span>{{ activePopupEvent.durationLabel || (lang === 'km' ? '១ ថ្ងៃពេញ' : 'Full Day Event') }}</span>
+                        </div>
                       </div>
-                      <div class="esp-meta-chip esp-meta-chip-sm">
-                        <Clock size="13" class="esp-dur-ico" />
-                        <span>{{ activePopupEvent.durationLabel || (lang === 'km' ? '១ ថ្ងៃពេញ' : 'Full Day Event') }}</span>
-                      </div>
-                    </div>
+                    </template>
 
                     <!-- Event Spotlight Media (Interactive New Year 2027 Blessing Carousel OR Image/Video) -->
                     <div
@@ -877,7 +904,7 @@ onMounted(() => startTicker());
 onUnmounted(() => { if (tickerTimer) clearInterval(tickerTimer); document.body.style.overflow = ''; });
 
 /* ── Dismiss welcome popup (single latest event, once per session) ── */
-const POPUP_STORAGE_KEY = 'hdc_event_popup_seen_01jan2027_newyear_v28';
+const POPUP_STORAGE_KEY = 'hdc_event_popup_seen_01jan2027_newyear_v29';
 const POPUP_EVENT_SLUG = '01-jan-2027';
 const popupModalRef = ref(null);
 const showWelcomePopup = ref(false);
@@ -3719,6 +3746,89 @@ p.impact-quote-khmer {
 .esp-ny-carousel {
   border: 1.5px solid rgba(243, 208, 138, 0.65);
   background: #06142e;
+}
+.esp-ny2027-hero-card {
+  position: relative;
+  overflow: hidden;
+  margin: 12px 22px 10px;
+  padding: 18px 14px 16px;
+  border-radius: 14px;
+  background: radial-gradient(circle at 50% 25%, rgba(28, 74, 145, 0.85) 0%, rgba(7, 23, 52, 0.96) 78%);
+  border: 1.5px solid rgba(243, 208, 138, 0.52);
+  box-shadow: inset 0 0 32px rgba(212, 175, 55, 0.14), 0 8px 22px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  z-index: 1;
+}
+.esp-ny2027-hero-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.eh-star {
+  position: absolute;
+  color: #fde68a;
+  text-shadow: 0 0 10px rgba(253, 224, 71, 0.85);
+  animation: espNyTwinkle 3.2s ease-in-out infinite;
+}
+.eh-star.s1 { top: 14%; left: 8%; font-size: 13px; animation-delay: 0s; }
+.eh-star.s2 { top: 20%; right: 9%; font-size: 15px; animation-delay: 0.7s; }
+.eh-star.s3 { bottom: 18%; left: 12%; font-size: 11px; animation-delay: 1.4s; }
+.eh-star.s4 { bottom: 16%; right: 11%; font-size: 13px; animation-delay: 2.1s; }
+.esp-ny2027-eyebrow {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.16);
+  border: 1px solid rgba(253, 230, 138, 0.45);
+  color: #fde68a;
+  font-family: var(--font-khmer-title);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+.esp-ny2027-year {
+  position: relative;
+  z-index: 1;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2.85rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 5px;
+  background: linear-gradient(180deg, #fffbeb 0%, #fde68a 42%, #d4af37 85%, #a16207 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 16px rgba(212, 175, 55, 0.45));
+  margin-top: 2px;
+}
+.esp-ny2027-title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--font-khmer-title);
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+.esp-ny2027-sub {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--font-khmer-title);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #fef3c7 !important;
+  opacity: 0.94;
+  line-height: 1.45;
 }
 .esp-ny-stage {
   position: relative;

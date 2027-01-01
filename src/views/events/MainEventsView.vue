@@ -3480,8 +3480,10 @@ const closeReelsModal = () => {
 .ny2027-hero-sub {
   margin: 0;
   font-family: var(--font-khmer-title, sans-serif);
-  font-size: 0.86rem;
-  color: rgba(254, 243, 199, 0.88);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #fef3c7 !important;
+  opacity: 0.94;
 }
 
 .ny2027-blessing-grid {
